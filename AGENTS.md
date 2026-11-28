@@ -1,20 +1,28 @@
 # cas-dsl Agent Instructions
 
-## Grounding & Architecture
+## Grounding & Workflow
 
-Read [`SPEC.md`](SPEC.md) and [`PLAN.md`](PLAN.md) before changing code.
+Read the [constitution](.specify/memory/constitution.md) and the selected feature's
+[spec](specs/001-categorical-research-language/spec.md),
+[plan](specs/001-categorical-research-language/plan.md),
+[execution contract](specs/001-categorical-research-language/contracts/execution.md)
+and [tasks](specs/001-categorical-research-language/tasks.md) before changing code.
+Follow [CONTRIBUTING.md](CONTRIBUTING.md).
 
-- **Single semantic authority:** `dzackgarza/lean-categories` owns all categories, functors, classifiers, operations, universal constructions, cells, admissions, and proof tactics. Never invent local category tables, method-name heuristics, or fallback routes.
-- **Language split:**
-  - `CasElaborator/` (Lean 4.33.0): parses `.cas`, maintains `ContextTelescope` (`BindingId`), resolves structural routes and C6 agreement, runs upstream Lean admission/evaluation tactics, and emits flat closed ANF JSON. Keep pure algorithmic modules (`Syntax`, `Types`, `Routes`, `Anf`, `Planner`) free of `Mathlib` imports so unit loops compile in ~2s; isolate `LeanCategories` environment loading to `CasElaborator/Bridge.lean` and `CasElaborator/Main.lean`.
-  - `src/cas_runtime/` (Python 3.12+): semantics-blind ANF virtual machine and `cas-computation/2` leaf client (`cas_port`). Never infer mathematical meaning from Python types or carrier shapes.
-- **Immutable acceptance corpus:** `tests/acceptance/*.cas` (17 permanent files) and `tests/acceptance/extensions/*.cas` (15 extension files) are never edited to accommodate a leaf or kernel bug.
-- **Anti-bloat invariants (enforced by `just check-caps`):**
-  1. `SPEC.md` + `PLAN.md` ≤ 400 lines total.
-  2. `CasElaborator/` ≤ 6,000 production lines; zero `Expr.mdata` usage.
-  3. `src/cas_runtime/` ≤ 2,000 production lines; zero imports of `CasElaborator` or `tests/acceptance` in leaves.
-  4. Zero git-tracked runtime logs or timing JSONL files.
-- **Container & resource discipline:** Use `sage-research` (`ghcr.io/dzackgarza/sage:develop`, via `bash -c`, never `bash -lc`) with `LEAN_NUM_THREADS=1` and symlinked `.lake/packages` so upstream `mathlib` and `lean_categories` `.olean`s are reused without recompilation.
+Use the installed Spec Kit workflows. Run
+`~/ai/scripts/speckit-prerequisites --json --require-tasks` from the repo root.
+The selected feature is `001-categorical-research-language`; work on main.
+Use implement/converge cycles on the first unfinished vertical story. Do not
+regenerate its completed planning artifacts, introduce independent task ledgers
+or restore the archived kernel-first order. The roadmap is
+[cas-dsl#1](https://github.com/dzackgarza/cas-dsl/issues/1).
+
+Lean consumes the actual lean-categories mathematical authority and emits typed
+closed ANF; Python executes it through the released leaf contract. Keep the fixed
+17+15 .cas acceptance files unchanged. Use the current shared sage-research
+Lean/Mathlib closure; no archived-worktree dependency or separate toolchain.
+Keep feedback focused and exercise the actual public mathematical result before
+marking a story complete. The constitution defines the simplicity limits.
 
 > Source: `PR_GUIDANCE.md` in `ai`.
 

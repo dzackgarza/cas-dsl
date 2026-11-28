@@ -1,0 +1,183 @@
+# Feature Specification: Categorical Mathematical Research Language
+
+**Feature Branch**: `main` | **Created**: 2026-11-28 | **Status**: Specified, implementation open
+
+**Input**: [Successor roadmap #1](https://github.com/dzackgarza/cas-dsl/issues/1), issues #2–#6,
+the approved mathematical execution model and unchanged [acceptance corpus](../../tests/acceptance/).
+[Historical source](https://github.com/dzackgarza/lean-cas-dsl/blob/db211fb/specs/001-categorical-research-language/spec.md)
+defines the original complete questions, independent trials and later delivery scopes; its
+kernel-first ordering and administrative machinery are not inherited.
+
+## User Scenarios & Testing *(mandatory)*
+
+### User Story 1 - Evaluate sets, cardinals and rings (Priority: P1)
+
+A researcher defines objects and computes exact cardinals and arithmetic in a specified
+ring, retaining named objects across cells. The researcher can tell a missing engine
+implementation from an ambiguous or invalid mathematical expression.
+**Why this priority**: First usable mathematical computation and shared composition path.
+**Independent Test**: [#2](https://github.com/dzackgarza/cas-dsl/issues/2), real session,
+selected original set/cardinal and ring statements, and negative controls.
+**Acceptance Scenarios**:
+1. Given the real category implementations, when the researcher asserts
+   `|(ℤ/4)^3| = 64` and `2 · 3 = 6 in ℤ`, both hold by registered computation;
+   numerals, multiplication and equality use the actual categorical constructions.
+2. Given a named finite product or power, later cardinality and property operations use
+   the retained object, structural transport and target constructor. Infinite and empty
+   cases retain their actual cardinal meanings.
+3. Given no implementation, the same meaningful request fails with NoImplementation;
+   given genuinely unagreed routes, the source call fails with AmbiguousRoute before
+   any leaf call. A failed cell leaves earlier objects unchanged.
+
+### User Story 2 - Construct and compose maps and universal objects (Priority: P2)
+
+A researcher constructs graphs, maps, products, coproducts, pullbacks and linear-algebra
+objects, uses their actual legs and mediators, and admits constrained elements.
+**Why this priority**: Subsequent calculations depend on actual selected maps.
+**Independent Test**: [#3](https://github.com/dzackgarza/cas-dsl/issues/3), all of
+sets.cas, finite_sets.cas, numbers.cas, fractions.cas, functions.cas, inverses.cas and
+linear_algebra.cas.
+**Acceptance Scenarios**:
+1. Given a selected cone/cocone, applying its leg and universal factor uses that
+   occurrence and the defining maps, not another equal apex.
+2. Given a map or matrix, composition, application, kernel/image and later operations
+   preserve the actual source and target; inclusions and admissions require their
+   independent evidence, including the declared domain of inversion.
+
+### User Story 3 - Refine and transport structures; compute lattices (Priority: P3)
+
+A researcher queries properties, keeps simultaneous refinements, changes presentations,
+uses higher comparisons and fibration transport, and calculates with formed lattices.
+**Why this priority**: Prescribed research depends on actual refined and transported data.
+**Independent Test**: [#4](https://github.com/dzackgarza/cas-dsl/issues/4), lattices.cas,
+RX01–RX08 and both RX-LIFT files in full.
+**Acceptance Scenarios**:
+1. Given independently justified classifier evidence, refine the binding without losing
+   its identity or other selected structures. True, false and unknown remain distinct.
+2. Given distinct presentations of F₉ or multiple structural routes, use the actual
+   comparison, direction, map action and higher data; reject unresolved ambiguity.
+3. Given the prescribed MonoLift, each of its four stages consumes the actual preceding
+   data; the universal factor uses the complete selected lift and remains reusable.
+   The full 22-binding continuation, negative and nonzero factor cases are unchanged.
+
+### User Story 4 - Execute the full mathematical language (Priority: P4)
+
+A researcher combines polynomial rings, affine algebra/scheme placement, factorizations,
+differentials, exact and approximate calculus, formal series, progressions and callable or
+indexed infinite families with earlier results.
+**Why this priority**: The baseline must support connected research beyond elementary algebra.
+**Independent Test**: [#5](https://github.com/dzackgarza/cas-dsl/issues/5), all 32 fixed files.
+**Acceptance Scenarios**:
+1. Given the specified rings, polynomials, domains, binders and maps, run every unchanged
+   permanent assertion and every positive extension; preserve the required selected
+   data, exact values, approximation relations and later uses.
+2. Given RX09's rejected constant-one series or RX10's same-question implementation
+   controls, reject at the prescribed stage or report the actual execution outcome.
+   Lazy/infinite objects are not enumerated merely to construct or inspect them.
+
+### User Story 5 - Continue live research and extend the language (Priority: P5)
+
+A researcher runs connected notebook cells, inspects available operations and selected
+data, recovers from failed cells, and uses independently added mathematical definitions
+and leaf implementations without editing the existing kernel.
+**Why this priority**: Usable research delivery and genericity are the final baseline.
+**Independent Test**: [#6](https://github.com/dzackgarza/cas-dsl/issues/6), live executed
+notebook, prescribed independent frozen-extension trials and lifecycle controls.
+**Acceptance Scenarios**:
+1. Given a live notebook, complete all prescribed connected real-engine workflows
+   (at least four across three areas, 17 original connected assertions); retain
+   intermediate bindings and actual maps, render mathematical output and expose
+   selected context, provenance, applicable operations and unavailable implementations.
+2. Given failed/cancelled cells, closed or replaced workers, retained/deferred results
+   and stale references, preserve earlier valid bindings, refuse stale use and avoid
+   partial publication or implicit replay; inert inspection performs no computation.
+3. Given independently chosen extension entries and new or replaced leaves after the
+   relevant baseline freeze, run every prescribed positive and negative trial with
+   zero accommodating changes to the old kernel, contract, objects, leaves or consumer.
+
+### Edge Cases
+
+Same carrier or definitionally equal expression with different chosen structures; competing
+first-binding routes; multiple valid choices; missing upstream evidence; zero powers,
+infinite and empty sets; wrong but well-formed replies; malformed or missing mandatory data;
+failure/unknown/timeout/cancellation; stale generations and repeated deferred use;
+unavailable backend with a valid question; negative admission; exact versus approximate
+requests. An absent or changed leaf does not redefine any mathematical question.
+
+## Requirements *(mandatory)*
+
+### Functional Requirements
+
+- **FR-001**: Interpret every supported complete question using only independently fixed
+  categorical declarations, domains, parameters, hypotheses, notation and proof procedures.
+- **FR-002**: Keep meaning, applicability, selected questions and expected relations
+  invariant under provider removal, replacement, order and arbitrary reply behavior.
+- **FR-003**: Resolve first-binding structural inheritance and constructor-functor
+  composition with actual object/morphism actions and whole-family agreement or explicit
+  permitted designation; reject unresolved ambiguity before execution.
+- **FR-004**: Retain occurrence identity and complete typed selected data, including
+  refinements, maps, cones, lifts, cells, dependent parameters, comparisons and choices.
+- **FR-005**: Execute the independently specified computational obligations using the
+  selected operation and input form; separate formal discharge from computation and
+  distinguish all declared error and unknown strata. No backend fallback decides meaning.
+- **FR-006**: Provide reusable set, cardinal, ring, morphism, universal, linear-algebra,
+  classifier, lattice, polynomial, scheme, differential, calculus, series and indexed
+  operations sufficient for the complete unchanged public corpus.
+- **FR-007**: Retain named bindings and actual result occurrences across successful
+  cells; rollback failure/cancellation; maintain precise lifetime of owners, captures,
+  lazy/deferred values, selected fields and subsequent uses.
+- **FR-008**: Provide live notebook execution, mathematical output and inert discovery,
+  completion and inspection with exact selected context and actual implementation status.
+- **FR-009**: Permit both directions of generic extension and computational replacement
+  through the public contract without accommodating changes to existing mathematics,
+  kernel, leaf implementations or acceptance. Missing definitions are upstream work.
+- **FR-010**: Independently assess complete selected questions, primitive correctness
+  and real computations; establish generic preservation separately from actual delivery.
+  Reject incomplete, substituted or weaker expectations.
+- **FR-011**: Maintain fast warm cell feedback, reproducible compatible deployment and
+  useful compact diagnostics; defer computation on construction/inspection until demanded.
+
+### Key Entities
+
+- **Question/reading**: full independently selected judgement, including context and demand.
+- **Binding**: a distinct occurrence with type, selected data and valid lifetime.
+- **Computational obligation**: formal operation/input form and complete selected arguments.
+- **Result/handle**: actual output and retained maps/fields/choices; not semantic authority.
+- **Cell/session**: ordered source, committed context and actual outcomes; failed cells do not publish.
+
+## Success Criteria *(mandatory)*
+
+### Measurable Outcomes
+
+- **SC-001**: US1 real positive and negative cases hold at their prescribed strata;
+  warm cardinal/ring cell feedback <2 s after explicit worker/engine initialization.
+- **SC-002**: US2 seven named files and US3 lattice/RX01–08/RX-LIFT files meet every
+  unchanged expectation, preserving actual selected data and full continuations.
+- **SC-003**: All 153 permanent questions and 134 positive extension questions in 14
+  files, plus prescribed negative/control outcomes across all 15 extension files,
+  are accounted for exactly once, with complete selected judgements and actual results.
+- **SC-004**: US5 live notebook, all original connected workflows and frozen trials,
+  with zero accommodating changes and all lifecycle/inspection controls, succeed.
+- **SC-005**: Original source/meaning invariance, independent primitive assessment,
+  generic composition/continuation preservation and actual delivery arguments hold
+  separately. All original applicable fixed and independent controls hold; no test-only
+  semantic authority, skipped prerequisites or proxy completion.
+- **SC-006**: One published compatible implementation tuple passes the baseline, including
+  final full 99-root 3×3 kernel <60 s on the measured host and full RX-LIFT shared 200000
+  heartbeats/22 bindings; no shortened specimen or higher-limit substitute.
+  Ordinary focused development feedback stays within the existing 300 s bound.
+  The final performance phase does not block unrelated functionality.
+
+## Assumptions
+
+The original .cas corpus and independent mathematical sources are the acceptance oracle;
+the source-approved architecture and shared container are given. The old specification's
+V1 A–F obligations remain the full baseline: its SC-001–008, 010–013 and 015–017
+fix the detailed controls and budgets, not an additional kernel-first sequence.
+The old separate full-B0/broad parity, client, deployment and research scope
+(SC-009, 018–029 and original issues #19–#23, #68, #34, #3, #8, #13) is not discarded
+or moved into the first slices. The successor's later consumer recovery is separately
+owned by [#7](https://github.com/dzackgarza/cas-dsl/issues/7),
+[#8](https://github.com/dzackgarza/cas-dsl/issues/8) and
+[#9](https://github.com/dzackgarza/cas-dsl/issues/9); every original valid assertion
+must be recovered with independent evidence after the initial baseline.

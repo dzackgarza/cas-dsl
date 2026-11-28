@@ -33,4 +33,16 @@ just build
 just test
 ```
 
-See [`SPEC.md`](SPEC.md) for the mathematical execution model and ANF wire specification, and [`PLAN.md`](PLAN.md) for vertical slices and acceptance gates.
+## Specification and development
+
+[Constitution](.specify/memory/constitution.md) ·
+[Feature specification](specs/001-categorical-research-language/spec.md) ·
+[Implementation plan](specs/001-categorical-research-language/plan.md) ·
+[Execution contract](specs/001-categorical-research-language/contracts/execution.md) ·
+[Tasks](specs/001-categorical-research-language/tasks.md) ·
+[Validation guide](specs/001-categorical-research-language/quickstart.md)
+
+Use the standard Spec Kit implement/converge workflow on the active feature,
+starting with the first unfinished vertical story. The existing implementation
+is a checkpoint, not a completed slice. The original acceptance corpus and
+mathematical authority remain unchanged.
