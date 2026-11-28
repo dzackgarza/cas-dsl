@@ -51,18 +51,29 @@ No seals, separate approval service or bookkeeping gate.
 
 The [category-owned mathematical API specifications](https://github.com/dzackgarza/lean-cas-dsl-leaves/tree/main/specs)
 identify the actual categorical signatures and introduction versions.
-The released contract derives its exact types from the accepted Lean
-declarations. For a Sets morphism f:X→Y, application to x:1→X returns
-the actual point f∘x:1→Y. A scalar result is thus a point of its selected
-mathematical object (e.g. the integers), not a host primitive.
-Functor object/map actions instead return the actual target-category
-objects and arrows. In particular rank/cardinality return objects of
-Cardinals, annihilator returns an object of Ideals(R), and matrix rank
-returns a point of the natural-number object. Retain the corresponding
-actual selected types throughout encoding, admission and later use.
-An integer, array or handle in the transport represents a mathematical
-value of that type; the contract must not introduce new mathematical
-result types from the transport's encoding vocabulary.
+The mathematical universe is the (∞,2)-categorical foundation of
+lean-categories. The selected ordinary realization interprets a point
+h_X:*→C by its actual object of C and h_f:*→Map_C(X,Y) by its actual
+morphism; a point of a concrete underlying set uses the registered
+singleton realization. Preserve the selected classifiers, higher
+comparisons and dependent parameters needed by the declared interface.
+The released contract derives its types from the accepted declarations
+and applicable adequacy comparisons, not from the native representation.
+
+An operation retains the actual arity/index object and selected
+coherent action. A fixed binary map is not implicitly variadic;
+an admitted finite-family operation is evaluated on its specified
+family. In the ordinary model a fused engine calculation of such an
+operation must satisfy its actual composite and comparison laws.
+For ideal generation retain the actual regular-module image and
+inclusion, and any demanded free cover or generator lift. A principal
+generator is a point of the selected generator fibre, not the ideal
+itself. Rank is a cardinal object, including rank of a matrix's image.
+A finite numerical engine result represents its finite cardinal via
+the declared comparison. A point of ℕ is a different observation
+obtained by the admitted inverse finite-cardinal comparison.
+All encodings preserve their actual mathematical denotation and
+complete dependent data.
 
 The category-version interface identifies the actual accepted category/family,
 the selected parameters and the supported input presentations and port

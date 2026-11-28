@@ -173,6 +173,32 @@ requests. An absent or changed leaf does not redefine any mathematical question.
 - **FR-011**: Maintain fast warm cell feedback, reproducible compatible deployment and
   useful compact diagnostics; defer computation on construction/inspection until demanded.
 
+- **FR-012 — Higher mathematics (restored original FR-021)**: Retain the
+  universe-stratified (∞,2)-categorical semantics of the formal owner's
+  FOUNDATIONS.md, including points, generalized elements, mapping objects,
+  functors, natural transformations and higher modifications. Classifier
+  membership retains the selected homotopy-fibre point. Operation and
+  diagram-extension classifiers retain all boundaries, fillers and matching
+  compatibilities. Use the actual ordinary categorical model for its admitted
+  truncated domains; establish independently the adequacy of every reduction
+  for each promised observation, action, substitution, composition and
+  continuation. The appropriate stable/derived ∞-category is the semantic
+  object for homological constructions, not an ordinary-category substitute.
+  This restores the full [original higher-mathematics requirement](https://github.com/dzackgarza/lean-cas-dsl/blob/main/specs/001-categorical-research-language/spec.md)
+  and constitutional C7; it does not require general higher-cell execution
+  before an ordinary mathematical workload can be implemented.
+- **FR-013 — Coherent arity and presentation operations**: Use the admitted
+  operation classifiers and their actual indexed/operadic action; preserve
+  the difference between a binary map, an associative fold, a symmetric
+  finite-family construction and a chosen inverse lift. For commutative
+  rings, generate ideals from the actual free-module morphisms and their
+  image factorizations. Select generator presentations in their fibres;
+  normalized gcd is the principal-generator choice on its admitted domain.
+  The cardinal-valued rank of a matrix is rank of its actual linear-map
+  image, with an explicit finite-cardinal/natural comparison. Preserve
+  the chosen scalar ring, index object, presentation and comparison through
+  later calls. See [the mathematical analysis](research.md#higher-categorical-semantics-and-intrinsic-invariants).
+
 ### Key Entities
 
 - **Question/reading**: full independently selected judgement, including context and demand.
