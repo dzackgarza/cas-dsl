@@ -2,11 +2,15 @@
 
 ## Decisions and alternatives
 
-- **Formal semantics / thin executor.** Use a persistent Lean worker with the actual
-  upstream catalogue; execute closed ANF in Python. This preserves the approved
-  reset's authority boundary and avoids compiling process I/O and handle management
-  in Lean. Reject both the old monolithic interpreter and the prototype's printed
-  declaration metadata and local name tables. The archived
+- **Lean kernel / language-neutral computation.** Keep the entire mathematical
+  kernel in Lean with the actual upstream catalogue. Closed plans carry already
+  selected obligations to leaves. Use existing interoperability for necessary I/O
+  and handle mechanics; a separate VM or Python runtime is not required. Choose
+  the smallest compatible mechanism for the public session, including direct Lean
+  execution/FFI or a thin native host (e.g. Rust), based on the actual integration,
+  not the libraries inside leaves. SageMath/SymPy access, PyO3 or native symbolic
+  engines are provider implementation choices, not kernel architecture decisions.
+  Reject the old interpreter's printed declaration metadata and local name tables. The archived
   [worked model](https://github.com/dzackgarza/lean-cas-dsl/blob/db211fb/specs/architecture.md)
   and [constitution](https://github.com/dzackgarza/lean-cas-dsl/blob/db211fb/.specify/memory/constitution.md)
   retain the mathematical source, including first-binding routes and explicit preferred
@@ -15,8 +19,8 @@
   input-form address, actual selected arguments and an explicit execution profile.
   Runtime equality is not mathematical inference: equality is formally discharged
   or a declared computed predicate. Reject ordered candidate forms and guessed
-  category/carrier IDs. The leaf manifest and SDK are owned by the released contract;
-  the prototype's vendored SDK is not another owner.
+  category/carrier IDs. The released leaf contract owns the manifest and protocol.
+  A reference SDK in one language does not require that language at either endpoint.
 - **One session publication point.** The worker owns persistent typed context states;
   the runtime holds an opaque context token alongside its handles. Elaborate from the
   committed token, stage a successor and publish the pair only after success.

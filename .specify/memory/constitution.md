@@ -3,11 +3,18 @@
 ## Core Principles
 
 ### I. The product is mathematics
-The purpose is a growing categorical language in which a researcher performs actual
-mathematical work. A construction, operation or result must remain usable in subsequent
-mathematics. Specifications describe the research capabilities, not an agent's activity.
-Deliver the complete original mathematical requirements. A plan, clean architecture,
-passing internal test or recorded explanation is not a substitute for a working capability.
+The purpose is to let researchers construct and compose mathematical objects and maps,
+state propositions and compute answers in a single categorical language. Its defining
+advantage over an engine-specific CAS is that mathematical growth and computational
+growth are independent: a new formal construction gains its applicable interfaces
+from its categorical relationships, and a new general operation reaches existing
+applicable objects without changing their implementations. A result retains its
+selected mathematical data for subsequent use. Engines may be replaced or absent
+without changing what the user can meaningfully ask.
+
+Deliver this actual research capability through complete public workflows, not a
+catalogue, a second mathematical hierarchy, an engine wrapper or an isolated
+demonstration. Passing tests of the machinery alone do not establish delivery.
 
 ### II. Mathematical meaning has one independent authority
 The independent mathematical development fixes the definitions, domains, laws, notation,
@@ -29,16 +36,44 @@ the ambiguity before execution. Parameter projection alone does not license inhe
 An accepted new object or operation must participate in the existing generic mechanisms
 without accommodating changes to old definitions or implementations.
 
-### IV. The computational boundary is not a second mathematical authority
-The language determines and retains the complete mathematical question; the computation
-provider realizes its independently specified operation. Only upstream-authorized formal
-procedures discharge formal propositions. Unfolding a definition into declared operations
-is composition, not permission to compute their values in the interpreter. Providers may
-use mature algorithms, libraries and other computational operations through their public
-interfaces. They return data, not mathematical proofs or new semantic rules. Do not
-require a formal proof from a leaf for every numerical answer. Invalid, ambiguous,
+### IV. The kernel is Lean; computational leaves are language-agnostic
+
+There are three distinct responsibilities:
+
+- **Mathematical authority:** `lean-categories` in Lean defines the mathematics,
+  domains, laws, constructions, notation, interfaces and independent obligations.
+- **Kernel:** the entire mathematical language implementation is in Lean. It reads
+  source, elaborates and checks the selected question against that authority, resolves
+  structural routes and registered realizations, composes declared operations, and
+  retains typed context and actual selections. It formally discharges propositions
+  only through authorized procedures. It does not compute a leaf's mathematical value.
+- **Leaves:** independent computational providers implement the exact operation and
+  input form selected by the kernel through the published language-neutral contract.
+  A leaf owns its algorithms, engine dependencies and private representations. It
+  may use any implementation language or library. Its answers are computational data,
+  not new mathematical definitions, laws or proofs.
+
+An optional host or bridge is not another kernel: it carries the checked requests
+and opaque handles, performs generic I/O, lifecycle and transaction mechanics, and
+returns replies. It does not interpret mathematical data or select mathematical
+routes. No particular host language, VM or extra process is a product requirement.
+Python, Rust, SageMath, SymPy and other engine dependencies on the leaf side impose
+no dependency or language choice on the kernel or bridge. Do not import an engine
+into the core to avoid a leaf call or make a language-specific provider API the
+public leaf contract.
+
+For example, in `2 * 3 = 6 in ℤ`, Lean determines the actual ring, its inherited
+multiplication, numeral maps and equality obligation. Leaves realize those selected
+computations; the bridge cannot calculate the answer, reinterpret the ring or choose
+another input form. A registered formal proof procedure may settle a proposition
+without a leaf. Unfolding a definition into declared operations is composition,
+not execution of those operations. Removing an implementing leaf leaves the same
+mathematical question well formed, with the declared missing-implementation outcome.
+Replacing it with a conforming provider in another language needs no core change.
+
+Do not require proof certificates for ordinary numerical answers. Invalid, ambiguous,
 unimplemented, unavailable, unknown, malformed and wrong outcomes remain distinct.
-Exactness, stated approximation relations and valid selected choices remain intact.
+Exactness, approximation relations and selected choices remain intact.
 
 ### V. Prove the claim actually made
 Three obligations must not be conflated:
@@ -182,4 +217,4 @@ Constitutional amendments require an explicit owner decision and an ordinary
 versioned source change; use semantic versioning and reconcile affected requirements.
 No additional approval or enforcement machinery is implied.
 
-**Version**: 2.7.0 | **Ratified**: 2026-11-28 | **Last Amended**: 2026-11-28
+**Version**: 2.8.0 | **Ratified**: 2026-11-28 | **Last Amended**: 2026-11-28

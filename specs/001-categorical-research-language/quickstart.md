@@ -2,15 +2,16 @@
 
 Run from the repository on the shared sage-research environment using its compatible
 Lean/Mathlib closure. Run `~/ai/scripts/speckit-prerequisites --json --require-spec --require-tasks`
-for the selected feature. Development uses `just build` and the smallest relevant
-Lean or pytest test. Existing Slice 1 focused tests:
+for the selected feature. Use `just build` and the smallest relevant public test
+once the replacement exists. The existing Python test client preserves the Slice 1
+public-behavior cases; adapt it to the actual session interface, not vice versa:
 
 ```sh
 just build
 just acceptance tests/python/test_slice1_mvp.py
 ```
 
-These tests alone are not the Slice 1 exit: T003–T007 repair the semantic boundary,
+These tests alone are not the Slice 1 exit: T003–T007 establish the semantic boundary,
 realization selection, transaction state and public source coverage. The first
 complete public source run must execute both actual cardinal/ring assertions and
 the absent-leaf and source-level ambiguity cases. Measure warm execution after
