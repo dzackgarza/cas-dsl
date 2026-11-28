@@ -1,0 +1,1 @@
+../../../.specify/extensions/frontier-simplify/.specify-dev/agent-commands/claude/speckit-frontier-simplify-audit/SKILL.md
