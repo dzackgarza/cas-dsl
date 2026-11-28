@@ -1,103 +1,151 @@
 # Tasks: Categorical Mathematical Research Language
 
-**Input**: [spec](spec.md), [plan](plan.md), [research](research.md),
-[data model](data-model.md), [execution contract](contracts/execution.md).
-**Tests**: Use actual public source and independent expectations; reproduce defects
-before fixing them. Keep the fixed corpus unchanged.
-**Organization**: All implementation tasks below belong to the generic kernel.
-Story names identify integration consumers, not source-module names. Mathematical
-declarations, protocol changes and [computational realizations](https://github.com/dzackgarza/lean-cas-dsl-leaves/issues/8) are work in their
-own repositories. Do not add category-specific cases, leaves or engine dependencies
-here. Test the kernel's actual reading and dispatch without requiring computed
-answers; execute each complete story with real registered leaves at its integration
-exit. All original acceptance requirements remain due.
+**Input:** [spec](spec.md), [plan](plan.md), [literal DSL](contracts/dsl.md),
+[public contract](contracts/execution.md), [category versions](category-versions.md).
 
-## Format: `[ID] [P?] [Story] Description`
+There is one common kernel implementation. Category versions are the milestones.
+The following tasks coordinate work across the actual owners; they are not a
+sequence of generic kernel subsystems. Do not wait for a complete kernel before
+implementing a real leaf, or for a complete surface parser before computing.
+The first real finite symbolic Sets/Cardinals computation is part of releasing
+the contract. All original mathematical acceptance remains due.
 
-Paths and implementation assignments are local to cas-dsl. External repositories supply inputs through their published interfaces.
+## Establish the interfaces first
 
-## Phase 1: Setup (Shared Infrastructure)
+- [ ] T001 Fix the literal DSL and independent acceptance inputs before
+  implementation. Use contracts/dsl.md, the unchanged 32 original files, the
+  retained session cases and the category-version source cases. Check the syntax
+  and mathematical meaning against all originals; preserve the expected relations
+  and negative strata. Establish one shared compatible Lean/Mathlib tuple.
+  Complete the exact initial formal prerequisites of Sets@0, Core(Sets)@0 as
+  needed, and Cardinals@0 at lean-categories.
+- [ ] T002 Complete, test and release the actual typed kernel–leaf contract at
+  lean-cas-dsl-leaf-contracts, including the matching Rust binding, then pin the
+  released compatible revision. Use the existing Lean connection and framed
+  stdio, no second host runtime. Establish the real Lean client ↔ Rust first
+  category call, including cardinality and later use, exact input/output shapes,
+  failure strata, malformed reply and lifecycle. Use the initial category implementations from T004–T006
+  and the initial kernel from T003; these are concurrent work, not dependencies
+  on their full later completion. No protocol freeze is claimed until those
+  executable checks pass.
 
-- [ ] T001 Align `lean-toolchain`, `lake-manifest.json`, `lakefile.lean` and `justfile` with the current single shared sage-research dependency tuple (sage#13, issue #2 TOOLCHAIN); build without the archived checkout.
+## Common kernel (develop with the category versions)
 
-## Phase 2: Foundational (Prerequisites for the first real story)
+- [ ] T003 Implement the common Lean kernel in CasElaborator/ against the frozen
+  contract and actual typed upstream declarations. First provide the persistent
+  checked Lean invocation/session API, using actual selected constructions and
+  registrations, and run the first real category computation. Use the same API
+  for all subsequent leaves. Implement complete generic reading, typed catalogue
+  loading and source-dependent admission/registered proof discharge, exact
+  first-binding inheritance and whole-family comparison or permitted designation,
+  constructor-functor object/map actions, numeral/literal maps, selected
+  occurrence/refinement/choice context, dependent endpoints, limits/colimits with
+  actual legs and mediators, natural cells and fibration maps, prescribed lift
+  sequences with all earlier outputs, parameterized constructors and binders,
+  lazy/callable/indexed values, exact realization selection and typed reply
+  admission. Keep contexts and live handles atomic, handle failure, cancellation,
+  close/restart, capture ownership and deferred use without replay. Provide inert
+  discovery/inspection and mathematical rendering. After the direct runtime path
+  works, implement generic elaboration of the fixed DSL over that API and the
+  selective public .cas acceptance driver and normal test recipes. Test the actual
+  reading/dispatch/continuation mechanism separately from numerical correctness.
+  No mathematical category, port implementation, engine dependency, name table
+  or duplicate contract belongs in the kernel. Complete these mechanisms in the
+  context of real category-version workloads below, not as a kernel-first gate.
 
-- [ ] T002 Use the released language-neutral leaf contract and actual registrations in the shared environment. Select the smallest compatible host/interop mechanism if needed; verify the real handshake and registered call without a local SDK copy or dependency on a leaf's language. A missing contract feature belongs to lean-cas-dsl-leaf-contracts, not a local shim.
+## Category versions (independent milestones at their owners)
 
-## Phase 3: Generic reading, route selection and execution (US1 integration)
+Each task below requires the actual formal interface, complete real ports and
+the mathematical acceptance specified in [category-versions.md](category-versions.md).
+The numbers identify tasks; they are not a serial schedule. The first three
+are the initial concurrent realization needed by T002. All later versions
+follow their actual categorical prerequisites, in parallel with T003.
 
-**Goal**: #2, actual source-to-engine arithmetic and cardinality with correct authority.
-**Independent Test**: Both positive computations, missing registration, source-level C6 refusal, retained bindings and warm feedback (SC-001).
+- [ ] T004 Deliver `cat.sets@0` at the mathematical and leaf owners; run its declared mathematical acceptance.
+- [ ] T005 Deliver `cat.core_sets@0` at the mathematical and leaf owners; run its declared mathematical acceptance.
+- [ ] T006 Deliver `cat.cardinals@0` at the mathematical and leaf owners; run its declared mathematical acceptance.
+- [ ] T007 Deliver `cat.sets@1` at the mathematical and leaf owners; run its declared mathematical acceptance.
+- [ ] T008 Deliver `cat.cardinals@1` at the mathematical and leaf owners; run its declared mathematical acceptance.
+- [ ] T009 Deliver `cat.cardinalities@0` at the mathematical and leaf owners; run its declared mathematical acceptance.
+- [ ] T010 Deliver `cat.sets@2` at the mathematical and leaf owners; run its declared mathematical acceptance.
+- [ ] T011 Deliver `cat.finite_sets@0` at the mathematical and leaf owners; run its declared mathematical acceptance.
+- [ ] T012 Deliver `cat.core_sets@1` at the mathematical and leaf owners; run its declared mathematical acceptance.
+- [ ] T013 Deliver `cat.subobjects_sets@0` at the mathematical and leaf owners; run its declared mathematical acceptance.
+- [ ] T014 Deliver `cat.boolean_algebras@0` at the mathematical and leaf owners; run its declared mathematical acceptance.
+- [ ] T015 Deliver `cat.partial_orders@0` at the mathematical and leaf owners; run its declared mathematical acceptance.
+- [ ] T016 Deliver `cat.linear_orders@0` at the mathematical and leaf owners; run its declared mathematical acceptance.
+- [ ] T017 Deliver `cat.magmas@0` at the mathematical and leaf owners; run its declared mathematical acceptance.
+- [ ] T018 Deliver `cat.semigroups@0` at the mathematical and leaf owners; run its declared mathematical acceptance.
+- [ ] T019 Deliver `cat.monoids@0` at the mathematical and leaf owners; run its declared mathematical acceptance.
+- [ ] T020 Deliver `cat.groups@0` at the mathematical and leaf owners; run its declared mathematical acceptance.
+- [ ] T021 Deliver `cat.additive_magmas@0` at the mathematical and leaf owners; run its declared mathematical acceptance.
+- [ ] T022 Deliver `cat.additive_semigroups@0` at the mathematical and leaf owners; run its declared mathematical acceptance.
+- [ ] T023 Deliver `cat.additive_monoids@0` at the mathematical and leaf owners; run its declared mathematical acceptance.
+- [ ] T024 Deliver `cat.additive_groups@0` at the mathematical and leaf owners; run its declared mathematical acceptance.
+- [ ] T025 Deliver `cat.additive_commutative_monoids@0` at the mathematical and leaf owners; run its declared mathematical acceptance.
+- [ ] T026 Deliver `cat.semirings@0` at the mathematical and leaf owners; run its declared mathematical acceptance.
+- [ ] T027 Deliver `cat.rings@0` at the mathematical and leaf owners; run its declared mathematical acceptance.
+- [ ] T028 Deliver `cat.commutative_monoids@0` at the mathematical and leaf owners; run its declared mathematical acceptance.
+- [ ] T029 Deliver `cat.commutative_rings@0` at the mathematical and leaf owners; run its declared mathematical acceptance.
+- [ ] T030 Deliver `cat.fields@0` at the mathematical and leaf owners; run its declared mathematical acceptance.
+- [ ] T031 Deliver `cat.core_groups@0` at the mathematical and leaf owners; run its declared mathematical acceptance.
+- [ ] T032 Deliver `cat.sets@3` at the mathematical and leaf owners; run its declared mathematical acceptance.
+- [ ] T033 Deliver `cat.modules_r@0` at the mathematical and leaf owners; run its declared mathematical acceptance.
+- [ ] T034 Deliver `cat.modules_total@0` at the mathematical and leaf owners; run its declared mathematical acceptance.
+- [ ] T035 Deliver `cat.arrows_modules_r@0` at the mathematical and leaf owners; run its declared mathematical acceptance.
+- [ ] T036 Deliver `cat.subobjects_modules_r@0` at the mathematical and leaf owners; run its declared mathematical acceptance.
+- [ ] T037 Deliver `cat.core_subobjects_modules_r@0` at the mathematical and leaf owners; run its declared mathematical acceptance.
+- [ ] T038 Deliver `cat.core_modules_r@0` at the mathematical and leaf owners; run its declared mathematical acceptance.
+- [ ] T039 Deliver `cat.bil_wform@0` at the mathematical and leaf owners; run its declared mathematical acceptance.
+- [ ] T040 Deliver `cat.bilin_module@0` at the mathematical and leaf owners; run its declared mathematical acceptance.
+- [ ] T041 Deliver `cat.arrows_bilin_module@0` at the mathematical and leaf owners; run its declared mathematical acceptance.
+- [ ] T042 Deliver `cat.integral_lattice@0` at the mathematical and leaf owners; run its declared mathematical acceptance.
+- [ ] T043 Deliver `cat.rings@1` at the mathematical and leaf owners; run its declared mathematical acceptance.
+- [ ] T044 Deliver `cat.commutative_rings@1` at the mathematical and leaf owners; run its declared mathematical acceptance.
+- [ ] T045 Deliver `cat.algebras@0` at the mathematical and leaf owners; run its declared mathematical acceptance.
+- [ ] T046 Deliver `cat.schemes@0` at the mathematical and leaf owners; run its declared mathematical acceptance.
+- [ ] T047 Deliver `cat.schemes_over_ring@0` at the mathematical and leaf owners; run its declared mathematical acceptance.
+- [ ] T048 Deliver `cat.sets@4` at the mathematical and leaf owners; run its declared mathematical acceptance.
+- [ ] T049 Deliver `cat.hausdorff_topological_commutative_monoids@0` at the mathematical and leaf owners; run its declared mathematical acceptance.
+- [ ] T050 Deliver `cat.rings@2` at the mathematical and leaf owners; run its declared mathematical acceptance.
+- [ ] T051 Deliver `cat.sets@5` at the mathematical and leaf owners; run its declared mathematical acceptance.
 
-- [ ] T003 [US1] Add the public .cas acceptance driver and `justfile` acceptance/test recipes; exercise the original cardinal/ring source, empty-manifest and genuine source ambiguity controls, with independent expected outcomes. Retain all independent session cases in [the validation guide](quickstart.md) through the actual public session; no synthetic probe substitutes for a public assertion.
-- [ ] T004 [US1] Load the actual upstream typed Lean catalogue and implement generic source reading, admission and registered formal evaluation; derive entries and readings from typed declarations, not printed metadata or local mathematical spelling tables. Use upstream declarations; implement any missing formal declaration at its upstream owner, not locally (FR-001/002).
-- [ ] T005 [US1] Implement complete generic first-binding structural route resolution, whole-family comparison and permitted explicit designation. Preserve actual constructor-functor transport, all registered literal maps, selected operation and exact input form; refuse unagreed source readings before dispatch. No local mathematical tables or candidate fallback (FR-003/005, #2 ROUTE).
-- [ ] T006 [US1] Implement the single closed ANF schema and checked selected-context/occurrence model in the Lean kernel and its necessary mechanical execution interface. Commit opaque context and handles atomically; validate full replies, distinguish error strata and perform declared equality instead of host-language mathematical inference. Prove behavior through a failed cell and subsequent successful reuse (FR-004/005/007, #2 WIRE/STATE).
-- [ ] T007 [US1] Run all US1 source tests against independently implemented leaves through the public-session acceptance driver and focused suite; establish both required positive computations, negative strata and warm <2 s (SC-001).
+No version requires a computational leaf for a purely formally settled question.
+Reuse existing implementations and the actual selected structural actions.
+Do not introduce a category-specific kernel subsystem.
 
-**Checkpoint**: US1 is a usable mathematical session, not a protocol-peer observation.
+## Integrated mathematical acceptance
 
-## Phase 4: Generic dependent morphisms and selected constructions (US2 integration)
+- [ ] T052 Run the original first set/cardinal/ring source and session acceptance:
+  genuine ambiguity before any leaf call, empty registration, retained bindings,
+  rollback and inert discovery. Both required real arithmetic/cardinality
+  computations and the original warm <2s feedback hold (SC-001).
+- [ ] T053 Run the seven unchanged files sets.cas, finite_sets.cas, numbers.cas,
+  fractions.cas, functions.cas, inverses.cas and linear_algebra.cas in full,
+  then lattices.cas, RX01–08 and both full RX-LIFT files. Preserve every selected
+  occurrence, full dependent data, actual comparison, positive/negative control
+  and complete continuation (SC-002).
+- [ ] T054 Run all 153 permanent assertions and 134 positive extension assertions
+  in 14 files, with all prescribed negative/control outcomes across all 15 RX
+  files. Keep every original statement, expected relation and same-question
+  condition (SC-003).
+- [ ] T055 Integrate the actual Lean session with lean-jupyter-kernel at its owner.
+  Run the live multi-cell notebook, at least four connected real-engine workflows
+  across three areas with all 17 original connected assertions, complete actual
+  lifecycle/cancellation/inspection and stale-owner controls. Freeze the actual
+  applicable implementation tuple and run all original independent extension
+  and replacement trials with zero accommodating edits. Fix the general mechanism
+  when a trial exposes a gap; no weakening of the trial (SC-004).
+- [ ] T056 Establish the original independent complete-reading/meaning invariance,
+  primitive correctness assessment, generic composition/continuation preservation
+  and actual whole-product delivery obligations separately (SC-005). Run the
+  complete original 99-root 3×3 kernel workload within 60s and the full RX-LIFT
+  22-binding workload within the original shared 200000 heartbeats budget.
+  Publish one reproducible compatible tuple and run full baseline acceptance and
+  normal tests at the owners; maintain the original focused-feedback budget
+  (SC-006). All original later full-B0/parity/client/deployment and recovered
+  research-consumer obligations remain due as stated in spec.md and #7–#10.
 
-**Goal**: #3, actual maps and retained universal data in subsequent computations.
-**Independent Test**: The seven complete named .cas files (SC-002).
-
-- [ ] T008 [US2] Extend the public-session acceptance driver with the independent seven-file source suite and selected-occurrence, dependent endpoint, admission and wrong-domain regressions.
-- [ ] T009 [US2] Extend the generic registered literal, morphism, application, composition, dependent-parameter and admission mechanisms; use upstream evidence and actual endpoints, never shape matching.
-- [ ] T010 [US2] Extend generic execution and retained selected-construction data for all declared limits, colimits, fields and universal maps; validate mandatory fields and the exact parent occurrence.
-- [ ] T011 [US2] Run all seven files in `tests/acceptance/` through the public driver against independent registered leaves; retain every result and refusal (FR-004–006, SC-002).
-
-## Phase 5: Generic refinements, coherence and transport (US3 integration)
-
-**Goal**: #4, actual selected refinements, comparisons, lifts and formed lattices.
-**Independent Test**: lattices.cas, RX01–RX08 and both full RX-LIFT files (SC-002).
-
-- [ ] T012 [US3] Add the unchanged RX01–08, RX-LIFT and lattice cases to the public-session acceptance driver; include unresolved comparisons, distinct equal-carrier selections, nonzero factors and all 22 retained bindings.
-- [ ] T013 [US3] Implement classifier evidence, true/false/unknown properties and simultaneous retained refinements in `CasElaborator/Elaborate.lean` and the typed context; propagate actual functor/cell components, fibration maps and nonidentity presentation comparisons through the common route mechanism.
-- [ ] T014 [US3] Implement complete prescribed MonoLift stages and factorization with exact retained earlier outputs in `CasElaborator/Anf.lean`, elaboration and mechanical execution; preserve actual selected arrows and module forms, not only apices or tags.
-- [ ] T015 [US3] Execute all named files under `tests/acceptance/` with independent registered leaves, all prescribed transports and positive/negative lift outcomes (FR-003–006, SC-002).
-
-## Phase 6: Generic parameterized operations, binders and deferred values (US4 integration)
-
-**Goal**: #5, all 32 unchanged fixed source files.
-**Independent Test**: Every original question, positive result and protected refusal (SC-003).
-
-- [ ] T016 [US4] Extend the public-session acceptance driver to all fixed files and original RX09/RX10 outcome and provider controls; retain exact source questions and independently authored expected relations.
-- [ ] T017 [US4] Extend the generic typed reader to compose registered parameterized construction, operation and morphism entries. Exercise the prescribed polynomial, multivariable, scheme and differential consumers; all concrete definitions and computations remain external.
-- [ ] T018 [US4] Extend generic typed elaboration, deferred execution and retained context for registered binders, exact/approximate requests and callable/indexed lazy families. Exercise the prescribed calculus, series and progression consumers using external declarations and realizations. Discharge only registered evidence; no evaluation merely to construct or inspect.
-- [ ] T019 [US4] Execute every fixed `tests/acceptance/` file, including original read-time rejection, composed operations and all fixed same-question execution controls. Repair actual gaps at their owner until SC-003 holds; preserve earlier stories.
-
-## Phase 7: User Story 5 - Live notebook and generic extension (Priority: P5)
-
-**Goal**: #6, a usable research session with independent extension.
-**Independent Test**: Actual connected notebooks, lifecycle/inspection controls and frozen trials (SC-004).
-
-- [ ] T020 [US5] Exercise the real multi-cell notebook path and prescribed lifecycle, cancellation, inspection and extension scenarios in public-session tests and lean-jupyter-kernel's integration tests, with original fixed expectations and independent trial inputs.
-- [ ] T021 [US5] Integrate the public Lean-kernel session with lean-jupyter-kernel; deliver actual mathematical rendering, inert discovery and inspection, selected context/provenance and available/unavailable implementation information.
-- [ ] T022 [US5] Complete owner-generation, capture, deferred result, session close/restart, cancellation and failure behavior in the Lean kernel and session/transport mechanics; enforce complete reply admission, no stale dispatch, no implicit replay and atomic publication.
-- [ ] T023 [US5] Execute all original connected research workflows and the live notebook, including the 17 original connected assertions across the required areas. Reuse actual intermediate values and maps; all original lifecycle and inert queries hold (FR-007/008).
-- [ ] T024 [US5] Freeze the applicable baseline (mathematics, kernel, contract, objects, leaves, consumer and expectations); run every prescribed independently selected extension/replacement trial through the public interfaces. Repair the general mechanism and refreeze if a trial exposes a defect, never accommodate its concrete example (FR-009, SC-004).
-
-## Phase 8: Complete baseline acceptance
-
-- [ ] T025 Establish and verify the original separate complete-reading/meaning-invariance, conditional generic preservation and independent actual-delivery obligations (FR-010, SC-005) against the Lean kernel, any mechanical bridge and real leaves; use the full historical independent controls referenced in spec.md, not finite controls in place of the general argument.
-- [ ] T026 Meet SC-006 on the full original inputs (99-root 3×3 kernel and full 22-binding RX-LIFT), with recorded phase timings and the correct shared environment; run the complete baseline and `just test` in both cas-dsl and lean-cas-dsl-leaves. Repair the responsible mechanism, not the budget or the workload.
-
-## Dependencies & Execution Order
-
-T001–T002 establish the necessary environment/contract; T003–T007 deliver US1.
-Then US2 → US3 → US4 → US5 → full baseline acceptance. Within a story,
-test the generic kernel behavior, implement the required mechanism and execute the full
-integration exit. The same implementation must consume other admitted declarations
-without accommodating edits; never implement a mathematical subject in the kernel. No future story's
-unrelated proof or infrastructure work blocks the present story. Independent
-source/engine work may run concurrently when dependencies permit, but no two
-agents should rewrite the common reader or execution mechanism concurrently.
-
-## Implementation Strategy
-
-Use speckit-implement and speckit-converge on the generic kernel mechanisms needed
-by the first unfinished integration story. A convergence finding must identify a missing original
-requirement or a real defect, not create a separate procedural prerequisite.
-Keep the original acceptance and all five exits intact. Later full-B0/parity
-and recovered research-consumer issues #7–#9 remain separate as specified.
+Use native Spec Kit implement/converge and the existing Frontier Simplify
+extension. Continue actual category and kernel work; do not build administrative
+milestone machinery or evidence ledgers.

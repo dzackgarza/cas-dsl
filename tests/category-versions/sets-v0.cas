@@ -1,0 +1,21 @@
+-- Finite symbolic subsets, interpreted independently of any computational engine.
+test sets_v0.two_symbols "Two distinct formal symbols":
+  assert |{"a", "b"}| = 2
+
+test sets_v0.repeated_symbol "Repetition does not change a set":
+  assert |{"a", "a", "b"}| = 2
+
+test sets_v0.empty "The empty subset of Symbols":
+  assert |({} in 𝒫(Symbols))| = 0
+
+test sets_v0.membership "a belongs to the displayed subset":
+  assert "a" ∈ {"a", "b"}
+
+test sets_v0.nonmembership "c does not belong to the displayed subset":
+  assert "c" ∉ {"a", "b"}
+
+let A := {"a", "b"}
+let B := {"b", "a"}
+
+test sets_v0.extensionality "The order of the displayed symbols is irrelevant":
+  assert A = B

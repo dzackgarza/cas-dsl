@@ -1,64 +1,84 @@
-# Public Session and Execution Contract
+# Kernel–leaf contract and typed runtime
 
-## Mathematical source
+## Boundary to freeze first
 
-The public cell is the unchanged .cas language and its independent mathematical
-interpretation, defined by [the original corpus](../../../tests/acceptance/) and
-[the formal source](https://github.com/dzackgarza/lean-categories). The session exposes
-cell execution, inert inspection and close; the notebook adapter uses that session.
-No surface spelling, domain, comparison or fallback route is defined by a leaf.
+Use the existing [leaf contract owner](https://github.com/dzackgarza/lean-cas-dsl-leaf-contracts),
+not a new VM or a duplicate protocol. A leaf implements one category or
+parameterized category family at a stated version of its declared interface.
+A registration addresses one port of that leaf. One executable can serve many
+category interfaces; a backend is not a category. The selected typed
+lean-categories catalogue gives every operation, input form, dependent
+argument/result signature, functor action and formal admission rule.
 
-## Lean kernel ↔ mechanical execution
+The initial architecture is entirely Lean on the kernel side. Import
+`CasContract.Registration`, `CasContract.Port` and `CasContract.Failure` as a
+direct Lake dependency. Use the existing length-framed stdio transport and
+Lean process handles. The contract owner publishes the matching statically
+typed Rust bindings (Serde), along with the Lean binding and canonical schema.
+No Python core, Python SDK copy, independent JSON ANF protocol or Lean–Rust
+host is needed. The protocol remains language neutral for external providers.
 
-The mathematical kernel loads the accepted formal environment once. It alone
-checks source and context, selects routes and realizations and prepares closed
-typed execution plans. If an external bridge is used, its logical interface
-includes `elaborate_cell` (source, committed context token, execution profile)
-and inert inspection. Initialization supplies an empty token. Successful
-elaboration returns a closed program and candidate context token; failure returns
-its stratum and diagnostic. The kernel owns typed context and validates its
-tokens/generations. Any bridge holds tokens as opaque data. Publish the new context
-and actual exports only after successful execution; discard the candidate and staged
-values otherwise. No independent worker state advances on failure.
+Complete cas-computation/2 or release the minimal compatible successor at the
+contract owner before relying on it. The published f3f351e revision contains
+Lean connection/framing and partial computational structures; it is not a
+verified complete v2 freeze. The published wire format, Lean codecs and Rust
+codecs must agree, including all the following logical data. Use the owner's
+existing field names and concrete representation, correcting any omissions
+there once. No second hand-authored schema.
 
-Use one closed instruction algebra with ordered bindings (distinct IDs) and named
-exports; arguments reference prior bindings or live inputs. References and literal
-data are disjoint. If serialized, use the single tagged schema below; the logical
-interface also permits direct typed calls. No mandatory JSON-line worker boundary,
-separate VM or host language follows from this contract. Only the Lean kernel
-produces mathematical instructions and selects the realization; mechanical execution
-cannot reinterpret them.
-
-| op | Required payload and effect |
+| Boundary type | Required information and behavior |
 |---|---|
-| value | Structured descriptor/literal, no I/O or semantic evaluation. |
-| formal_true / formal_false | Upstream-settled proposition, no leaf call. |
-| call | `operation`, `input_form`, `args` and the exact kernel-selected realization under the explicit profile. Mechanical execution dispatches only that selection. |
-| project | Parent binding and declared field/leg index; no search for equivalent objects. |
-| lift_sequence | Four exact prescribed port calls with earlier output refs; a later factor call uses the complete retained lift. No named-mathematics algorithm in the bridge. |
-| lambda | Callable handle and explicit captured bindings. |
-| assert_eq / assert_bool | Reference to a formally discharged or computed predicate result; enforce expected truth, not host-language equality or coercion. Unknown stays unknown. |
+| Category interface | Catalogue category/family and parameters, declared interface version, exact declared constructors, input/result forms, operations, morphisms, functor actions, mandatory fields and dependent signatures. |
+| Registration | Admitted category implementation/version, exact operation/input-form address, concrete executable registration, admitted explicit route designation if applicable. One process may serve several categories. |
+| Handshake | Protocol version, backend identity and session generation; verify it against the selected registration. |
+| Call | Unique request identity, exact kernel-selected operation and input form, complete checked arguments and selected data, target registration; no ordered fallback candidates. |
+| Reply | Same request identity; successful typed inline value or scoped handle/declared structured output; or distinct unsupported, unknown, cancellation, failure or malformed outcomes. Validate mandatory fields and owner generation before use. |
+| Lifetime | Explicit live connection, capture/handle ownership, disposal, close, suspended/deferred calls and resume; no implicit retry/replay or acceptance of stale handles. |
 
-For cardinality of the named residue power, the source-selected realization can be the
-manifest pair `meth.cardinality`, `obj.sets.integers_mod_power`, not a guessed
-`cat.sets` registration. When a packet crosses an interface, its encoder and decoder must agree on the
-single schema above; do not maintain a second handwritten packet grammar. A missing
-registration reports NoImplementation; an unresolved mathematical ambiguity produces
-no program/dispatch. Multiple eligible realizations without an admitted selection
-produce realization ambiguity, not a new mathematical reading.
+The exact versioned wire contract is frozen by the first real Lean client ↔ Rust
+Sets/Cardinals leaf execution: handshake, construction of a finite symbolic set,
+cardinality, retained handle use, empty manifest, malformed reply, process
+failure and close/restart. Pin the tested contract commit and compatible shared
+Lean/Mathlib tuple. Freeze the public data/protocol interface, not a permanently
+fixed list of categories. New declarations and leaf versions use that interface.
+No seals, separate approval service or bookkeeping gate.
 
-## Kernel dispatch ↔ computational leaf
+## Direct Lean session API
 
-Use the released [cas-computation/2 contract](https://github.com/dzackgarza/lean-cas-dsl-leaf-contracts)
-and its language-appropriate interface, including exact operation/input/backend registration, framing, negotiation,
-typed argument/result data, mandatory fields, error/unknown outcomes, suspension/resume
-and lifetime. Leaves are arbitrary conforming executables, not Python plugins.
-Neither the kernel nor any bridge imports their engine libraries to perform the
-obligation. Mechanical execution neither interprets carrier types nor tries a different
-registration after a failed dispatch. Leaf output is data, never a proof or new
-declaration. Validate the complete reply and ownership before staging. Formal
-admission/interpretation is performed only under independently supplied procedures.
+The first consumer is a typed Lean invocation, not a DSL parser. A persistent
+session holds the actual checked formal environment, typed context, admitted
+registrations, distinct binding occurrences, selected structures and live
+computational handles. It accepts a checked construction/operation with its
+actual declaration, parameters, formal arguments and dependent selected data;
+resolves the mathematical routes and the exact realization; issues its checked
+call; admits the reply; and returns/retains the selected result. This may be an
+unpretty Lean function or command invoked by `lake env lean`. Do not require
+serialization between kernel components. Use the upstream typed registry,
+route and comparison APIs.
 
-Protocol peers cover missing/malformed/unavailable/wrong replies and lifecycle
-controls. Actual successful mathematical acceptance uses real engines and independent
-expectations. Preserve the full original fixed-context and extension controls.
+Source elaboration subsequently supplies the same checked invocation and
+context; it does not duplicate dispatch or execution. Only Lean selects
+mathematical meanings, comparisons, proof procedures and the exact
+realization. An absent registration produces NoImplementation; unagreed
+mathematical routes produce AmbiguousRoute before dispatch. Multiple eligible
+realizations without a licensed selection produce implementation ambiguity.
+
+A checked plan can contain binding, formal discharge, declared invocation,
+projection, abstraction with captures and assertion. Represent it with Lean
+types; a separate serialized ANF instruction set is not required. For
+`MonoLift`, invoke the actual declared sequence of ports with retained earlier
+outputs and the declared factorization; never encode a category-specific
+algorithm in the executor. The same principle applies to registered limits,
+comparisons, binders and other dependent operations.
+
+Publish checked context and actual outputs together after successful completion.
+A failed or cancelled cell does not advance either. Inspection/discovery is
+inert; equality and predicates use the formal or declared computed relation,
+not serialization, host-language equality or shape matching. No core component
+computes a declared leaf operation. Leaves retain private engine representations;
+only the published computational data cross their boundary.
+
+Kernel mechanism tests may use a peer to observe actual checked calls and reply
+admission. Mathematical acceptance uses real leaves and independently fixed
+mathematical statements. All prescribed lifecycle, same-question and extension
+controls remain due.

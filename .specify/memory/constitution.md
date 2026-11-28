@@ -14,8 +14,10 @@ without changing what the user can meaningfully ask.
 
 The product spans separate repositories. This repository is the category-agnostic
 kernel, not the mathematics catalogue or the collection of computational providers.
-A set, ring, lattice or new category is a consumer of the generic kernel, not a
-subsystem to implement inside it. Concrete definitions, mathematical spelling
+The unit of extension is a category, including a parameterized category family.
+Each leaf is an implementation of a category's declared computational interface;
+a backend process may host several such leaves. An individual operation is a port
+of a leaf, not a leaf in its own right. A category is not a kernel subsystem. Concrete definitions, mathematical spelling
 interpretations and declarations belong in lean-categories. Concrete computational
 implementations and their registrations belong outside the kernel, in the leaves.
 The kernel provides the public session and independent end-to-end acceptance.
@@ -55,16 +57,21 @@ There are three distinct responsibilities:
   structural routes and registered realizations, composes declared operations, and
   retains typed context and actual selections. It formally discharges propositions
   only through authorized procedures. It does not compute a leaf's mathematical value.
-- **Leaves:** independent computational providers implement the exact operation and
-  input form selected by the kernel through the published language-neutral contract.
-  A leaf owns its algorithms, engine dependencies and private representations. It
-  may use any implementation language or library. Its answers are computational data,
+- **Leaves:** a leaf implements a category (or category family), at a specified
+  version of its independently declared interface. Its constructors, maps, operations
+  and structural functor actions realize the exact ports selected by the kernel. A
+  leaf owns its algorithms, engine dependencies and private representations. The
+  public contract imposes no provider implementation language. Its answers are computational data,
   not new mathematical definitions, laws or proofs.
 
 An optional host or bridge is not another kernel: it carries the checked requests
 and opaque handles, performs generic I/O, lifecycle and transaction mechanics, and
 returns replies. It does not interpret mathematical data or select mathematical
 routes. No particular host language, VM or extra process is a product requirement.
+All newly authored kernel, contract and leaf-adapter implementation code is
+statically typed. A dynamic-language engine can be used behind a typed leaf
+adapter or as an external conforming provider; its language is not part of the
+public contract.
 Python, Rust, SageMath, SymPy and other engine dependencies on the leaf side impose
 no dependency or language choice on the kernel or bridge. Do not import an engine
 into the core to avoid a leaf call or make a language-specific provider API the
@@ -108,9 +115,14 @@ generality; use actual source-to-result executions to establish delivered behavi
 Acceptance expectations must not be authored to fit the candidate.
 
 ### VI. Deliver mathematical functionality in usable increments
-Build and test real, connected mathematical capabilities as early as possible.
-Extend the common mechanisms in the context of their actual uses, rather than
-building a complete abstract infrastructure before any real computation. A missing
+Develop the common kernel and real category leaves together. Fix the DSL and the
+public kernel–leaf interface before implementing against them. Mathematical acceptance
+consists of independently true literal DSL statements; it is fixed before implementing
+the category version. A typed runtime may execute the same questions before the surface
+reader exists. Establish successive explicit category-interface versions, with actual
+upstream definitions and structural dependencies, computational realizations and real
+mathematical acceptance. The kernel is not a linear list of category subsystems or a
+sequence of isolated generic-infrastructure milestones. A missing
 input is substantive work at its mathematical, contract, environment or engine owner;
 complete it and return to the consumer. Independent authorship governs the source
 of definitions, acceptance and implementation obligations, not which contributor
@@ -232,4 +244,4 @@ Constitutional amendments require an explicit owner decision and an ordinary
 versioned source change; use semantic versioning and reconcile affected requirements.
 No additional approval or enforcement machinery is implied.
 
-**Version**: 2.9.0 | **Ratified**: 2026-11-28 | **Last Amended**: 2026-11-28
+**Version**: 2.10.0 | **Ratified**: 2026-11-28 | **Last Amended**: 2026-11-28

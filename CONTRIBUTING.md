@@ -11,9 +11,12 @@ important failure patterns to avoid.
 | MATH002 | Reconstruct a cone, map, lift or choice from an equal apex/carrier. | Retain and reuse its selected occurrence and complete dependent data. |
 | MATH003 | Treat a leaf result or decoding as formal evidence, or choose another registration after failure. | Separate upstream discharge from exact declared computation and independently assess the result. |
 | TEST001 | Demand a real numerical answer as evidence of a kernel-only mechanism, or claim mathematical delivery from a peer. | Observe actual typed reading, dispatch, reply admission and retained data with a peer or absent registration. Separately execute the unchanged mathematical acceptance with real leaves. |
-| TEST002 | Rebuild unrelated dependencies or run all suites for a small edit; block future runs on timing records. | Use the smallest real focused regression; retain compact timings and run full acceptance at the story/milestone exit. |
-| PLAN001 | An all-kernel-first prerequisite, unassigned dependency wait or meta-verification task displaces the story. | Repair the needed source-owner dependency and deliver the current vertical capability through implement/converge. |
+| TEST002 | Rebuild unrelated dependencies or run all suites for a small edit; block future runs on timing records. | Use the smallest real focused regression; retain compact timings and run the actual category-version acceptance at its exit. |
+| PLAN001 | An all-kernel-first prerequisite, unassigned dependency wait or meta-verification task displaces the story. | Repair the needed source-owner dependency and deliver the actual category version with the common kernel through implement/converge. |
 
-Make the simplest implementation that satisfies the complete spec. Use the
+All new authored implementation code is statically typed: Lean in the kernel,
+Lean/Rust at the contract owner and Rust for new leaf adapters. Category-specific
+engine code is external to the kernel. Make the simplest implementation that
+satisfies the complete spec. Use the
 shared research container and released leaf contract; mature engines belong in the leaves. Commit and push
 directly to main; do not alter the independent acceptance to fit code.

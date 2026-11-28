@@ -16,11 +16,17 @@ implement the selected obligations. The mathematical kernel is entirely Lean ove
 lean-categories. The leaf contract is language-neutral; any host outside Lean is
 only a mechanical bridge. This repository owns the generic kernel, public session
 and independent acceptance, not concrete mathematical declarations or computational
-implementations. The stories below are integrated product behavior, not a list of
-category-specific kernel subsystems. Formal declarations and realization code are
+implementations. Each leaf implements a version of a category's interface. The stories below preserve
+the complete product behavior; [category versions](category-versions.md) are the
+implementation milestones. The kernel is developed concurrently with real leaves,
+not as a separate serial project. Formal declarations and realization code are
 developed in their respective owner repositories. Kernel behavior is independently
 testable with absent registrations or protocol peers; real mathematical acceptance
 additionally requires actual leaves. See constitution I–V.
+
+The [literal DSL](contracts/dsl.md) and the original source cases fix the acceptance
+statements before implementation. Surface elaboration is not needed to begin
+executing the same mathematical questions through a typed Lean runtime.
 
 ## User Scenarios & Testing *(mandatory)*
 
