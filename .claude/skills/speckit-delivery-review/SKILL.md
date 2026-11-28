@@ -6,7 +6,9 @@ description: Apply the existing Frontier Simplify audit to actual mathematical d
 # Mathematical delivery review
 
 Read the constitution and the installed frontier-simplify and frontier-simplify-audit
-skills. Use a fresh reviewer at milestones and when a constitutional trigger fires.
+skills. Use the existing agent/subagent capability for a fresh reviewer at milestones
+and when a constitutional trigger fires. If unavailable, do the source review yourself
+without claiming independence; reviewer availability must not stop mathematical work.
 Read the original mathematical requirements and source before the implementer's
 classification or defense. A review is due at the milestones and intervals in the
 constitution; do not repeat a review of the same unchanged scope.
