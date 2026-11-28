@@ -1,15 +1,19 @@
 # cas-dsl
 
-A categorical computer-algebra language for mathematical research. Its purpose is
-to make independently defined mathematical constructions, operations and their
-compositions reusable across objects and computational engines. Adding mathematics
-must extend the applicable interfaces through the categorical structure, not by
-editing a second runtime hierarchy. Adding an engine must not change the mathematics.
+A categorical computer-algebra language for mathematical research. Mathematical
+growth through categorical relationships and computational growth through
+independent category implementations are separate. A result is a mathematical
+object with selected structure, reusable in subsequent work.
 
-This repository is the generic Lean kernel, not a repository of category-specific
-implementations or computational leaves. It contains the independent acceptance
-suite. Mathematics and computation are supplied by separate packages; the kernel
-contains neither a sets subsystem nor an algebra subsystem.
+**This repository is the one generic Lean kernel. A leaf is a category
+implementation.** A computational operation is one port of that category;
+an engine may realize several categories. The kernel consumes the mathematical
+authority and the published typed leaf interface. It contains neither concrete
+category definitions nor computational leaves. It owns the public session and
+independent mathematical acceptance.
+
+The [constitution](.specify/memory/constitution.md) fixes these responsibilities
+and the development invariants for every feature, regardless of the current plan.
 
 > Supersedes the archived [lean-cas-dsl](https://github.com/dzackgarza/lean-cas-dsl).
 > The [roadmap](https://github.com/dzackgarza/cas-dsl/issues/1) owns delivery.
@@ -24,14 +28,18 @@ contains neither a sets subsystem nor an algebra subsystem.
 | Category leaves (each implements one versioned category interface) | [leaves](https://github.com/dzackgarza/lean-cas-dsl-leaves), in any language |
 | I/O, opaque handles and session mechanics | Lean using the existing CasContract transport |
 
-The kernel determines the complete mathematical question; the leaf computes it.
-There is no mathematical interpreter outside Lean and no required Python runtime.
-A leaf is a category implementation, not an operation or a choice of engine.
-A native Rust leaf or an external SageMath implementation can satisfy the same
-contract without changes to the kernel. New project implementation code uses Lean
-and Rust; the released protocol remains language-neutral. Engine-specific libraries belong
-to leaves, not the core. See [constitution IV](.specify/memory/constitution.md#iv-the-kernel-is-lean-computational-leaves-are-language-agnostic)
-and the [execution contract](specs/001-categorical-research-language/contracts/execution.md).
+The kernel determines the complete mathematical question; a leaf computes its
+selected obligations. The checked Lean runtime is usable without the surface
+reader. External engines can use any language, but new project implementation
+code is statically typed; the current plan uses Lean and Rust. Engine libraries
+are leaf dependencies, not kernel dependencies.
+
+Fix the literal DSL and its independent mathematical acceptance before
+implementation. Establish and freeze the typed kernel–leaf contract with the
+first real leaf. Develop the common kernel and successive versions of actual
+categories concurrently. Every version specifies its formal prerequisites,
+supported interface, real computational implementation and mathematical
+acceptance. Surface elaboration uses the same checked runtime.
 
 ## Quickstart
 
@@ -52,9 +60,6 @@ just test
 [Tasks](specs/001-categorical-research-language/tasks.md) ·
 [Validation guide](specs/001-categorical-research-language/quickstart.md)
 
-Freeze the typed contract and literal DSL first. Develop the common kernel and the
-first category versions together, beginning with finite symbolic Sets and Cardinals;
-exercise the checked Lean runtime before implementing surface elaboration. Use the
-[category milestones](specs/001-categorical-research-language/category-versions.md).
-The original acceptance corpus, public-behavior requirements and mathematical
-authority remain unchanged.
+The current [category milestones](specs/001-categorical-research-language/category-versions.md)
+start with finite symbolic Sets and Cardinals. The original mathematical
+acceptance corpus remains unchanged.

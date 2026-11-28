@@ -1,45 +1,47 @@
 # cas-dsl Agent Instructions
 
-## Grounding & Workflow
+## Purpose and invariants
 
-Read the [constitution](.specify/memory/constitution.md) and the selected feature's
-[spec](specs/001-categorical-research-language/spec.md),
+This repository is the single generic Lean kernel of a categorical CAS. Read
+the [constitution](.specify/memory/constitution.md), which governs every feature
+and implementation plan. In particular:
+
+- A leaf **is a category implementation**. A port is an operation of that
+  category; an engine can implement several categories. The kernel contains
+  neither category-specific mathematics nor computational leaves.
+- lean-categories defines mathematics; lean-cas-dsl-leaf-contracts publishes
+  the typed, language-neutral interface; lean-cas-dsl-leaves realizes category
+  interfaces. The Lean kernel consumes them without private engine knowledge.
+- Fix the literal mathematical DSL and independent acceptance first; establish
+  the released typed kernel–leaf contract with the first real leaf. Run the
+  checked Lean runtime before requiring surface elaboration.
+- Milestones are individual category versions with their actual upstream
+  mathematical prerequisites and literal mathematical acceptance. Develop the
+  common kernel and real leaves together, following categorical dependencies.
+- New implementation code is statically typed. The kernel is Lean; use the
+  current plan's Rust leaf adapters and existing contract transport. External
+  engines remain language-agnostic; their dependencies never enter the kernel.
+- Keep the original acceptance questions and expected outcomes fixed. Test
+  actual mathematical delivery with real category leaves, not synthetic peers
+  or outputs selected to fit the implementation.
+
+## Grounding and workflow
+
+Read the active feature [specification](specs/001-categorical-research-language/spec.md),
 [plan](specs/001-categorical-research-language/plan.md),
 [execution contract](specs/001-categorical-research-language/contracts/execution.md),
 [literal DSL](specs/001-categorical-research-language/contracts/dsl.md),
 [category versions](specs/001-categorical-research-language/category-versions.md)
-and [tasks](specs/001-categorical-research-language/tasks.md) before changing code.
+and [tasks](specs/001-categorical-research-language/tasks.md).
 Follow [CONTRIBUTING.md](CONTRIBUTING.md).
 
-Use the native Spec Kit workflow and its installed
+Work on main using the native Spec Kit implement/converge workflow and its
 [Frontier Simplify extension](.specify/extensions/frontier-simplify/extension.yml).
-Follow the constitution's review cadence using the extension's
-`speckit.frontier-simplify.plan` and `speckit.frontier-simplify.audit`
-commands, as configured in [.specify/extensions.yml](.specify/extensions.yml).
-Use the current Spec Kit skill, including its hook instructions; no separate
-review workflow is required.
-The selected feature is `001-categorical-research-language`; work on main.
-Use implement/converge on the first executable category version and its actual
-dependencies, developing the one common kernel concurrently with real leaves. The contract and literal DSL are fixed before coding
-against them. Do not create isolated infrastructure milestones or duplicate ledgers. The roadmap is
-[cas-dsl#1](https://github.com/dzackgarza/cas-dsl/issues/1).
-
-This repository implements only the generic Lean kernel and its public session.
-No concrete category, mathematical definition, notation meaning, operation
-implementation or computational leaf belongs here. A leaf is an implementation of a category or category family, not an operation.
-Develop the common kernel with real category leaves, at the category versions in
-[the plan](specs/001-categorical-research-language/plan.md). No category-specific
-implementation belongs in the kernel. Use Lean for the entire kernel and Rust
-for new typed leaf adapters; the leaf protocol is language neutral. Read constitution I–IV. Category declarations
-belong in lean-categories; computational implementations and registrations in
-lean-cas-dsl-leaves; the published protocol in lean-cas-dsl-leaf-contracts.
-The kernel consumes those interfaces. Any mechanical bridge has no mathematical
-or engine-specific responsibilities. Keep the fixed 17+15 .cas corpus unchanged.
-Test the kernel's reading, selected calls and retained data independently of
-numerical answers; test actual answers through separately supplied real leaves.
-Use the current shared Lean/Mathlib closure, not archived dependencies.
-Keep feedback focused and exercise the actual public mathematical result before
-marking a story complete. The feature plan records the current engineering limits.
+Follow the constitution's review cadence and the configured extension hooks.
+Deliver the first executable category version and its actual prerequisites,
+not a separate infrastructure phase. Use the shared Lean/Mathlib closure,
+not archived dependencies. The [roadmap](https://github.com/dzackgarza/cas-dsl/issues/1)
+owns the original delivery requirements.
 
 > Source: `PR_GUIDANCE.md` in `ai`.
 
