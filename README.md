@@ -33,17 +33,25 @@ and the development invariants for every feature, regardless of the current plan
 | I/O, opaque handles and session mechanics | Lean using the existing CasContract transport |
 
 The kernel determines the complete mathematical question; a leaf computes its
-selected obligations. The checked Lean runtime is usable without the surface
-reader. The kernel is Lean, with statically typed shared contract machinery.
-Leaves, including their adapters, can use any language and directly invoke
-their engine's existing API. Engine libraries are leaf dependencies, not
-kernel dependencies. Do not impose another host language on leaf authors.
+selected obligations using existing mathematical software. The checked Lean
+runtime is usable without the surface reader. The public contract supplies
+category signatures, reusable marshalling and invocation/lifetime machinery.
+
+**Adding a category implementation.** Use the accepted mathematical interface
+at lean-categories and the corresponding public interface at the contract
+owner. In the engine's own language, bind the constructors, maps and operations
+to its native API and register the implementation. Reuse existing adapters
+and retain actual engine objects and returned maps. The kernel supplies the
+same categorical composition and inherited operations for every implementation.
+For example, a Sage Sets implementation wires the selected finite extent to
+`Set(points)` and cardinality to `S.cardinality()`. The leaf returns the
+declared data; the kernel composes it with other categories.
 
 Fix the literal DSL and its independent mathematical acceptance before
 implementation. Establish and freeze the typed kernel–leaf contract with the
 first real leaf. Develop the common kernel and successive versions of actual
 categories concurrently. Every version specifies its formal prerequisites,
-supported interface, real computational implementation and mathematical
+supported interface, existing computational implementation and mathematical
 acceptance. Surface elaboration uses the same checked runtime.
 
 ## Quickstart
