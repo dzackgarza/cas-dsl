@@ -89,31 +89,52 @@ Measure before optimizing and address the actual dominant cost. Do not turn the
 measurement system, its metadata or its archival integrity into a project of its own.
 Construction and inspection must not force expensive computation without a demand.
 
-### VIII. Keep the project centered on mathematical delivery
+### VIII. Mathematical delivery versus supporting work
 
-Classify the planned work and actual code by purpose: mathematical deliverables
-(including their real implementation and acceptance tests), or supporting work
-(builds, governance, instrumentation, reporting, and other infrastructure).
-Support work is necessary in moderation; it is not a mathematical deliverable.
-Every plan must lead quickly to a usable mathematical result. Prefer an existing
-solution or the simplest implementation serving that result. Do not plan an
-infrastructure project in anticipation of future mathematics.
+Classify all planned work and repository LOC into two classes:
+- **Mathematical delivery:** directly implements, states or tests a required public
+  mathematical operation, judgement, construction, continuation or research workflow.
+- **Support:** everything else, including build, governance, planning machinery,
+  diagnostics, timing, archives, test harnesses and their own tests.
 
-Review the project at each milestone and at least daily during active development.
-Look at the actual mathematical results, code and recent Git history, including
-rough LOC totals for both classes. If support work dominates recent development,
-substantial code growth produces little mathematical capability, or repeated fixes
-fail to establish the same invariant, stop extending the suspect design. Conduct a
-fresh adversarial analysis: could this abstraction or process be unnecessary or
-fundamentally wrong? Read and apply [frontier-simplify](https://github.com/MongLong0214/frontier-simplify)
-and its audit skill. Delete or replace unnecessary machinery; restart from a
-simpler design if necessary. Preserve mathematical requirements and real tests.
+Classify by actual behavior, not names, author explanations or future intentions.
+An elaborator that preserves a selected cone contributes to mathematics; a test of
+a timing record's hash does not. Necessary support is still support. An unused
+generic mechanism is not mathematical delivery merely because a future use is
+plausible. Classify mixed files by their constituent code.
 
-Long defensive commit explanations, proliferating rules, repeated claims of
-verification and accumulating failed attempts are warning signs, not evidence
-of usefulness. Judge the source and delivered behavior, not the author's account.
-The review is part of ordinary planning and implementation; it needs no new
-software, formal accounting, approval system or permanent report.
+During Spec Kit planning, identify the mathematical result of each milestone and
+classify its tasks accordingly. Estimate the supporting work as well as the
+mathematical work; put support at its first real use, not in an open-ended
+preliminary infrastructure milestone. Prefer reuse to new code.
+
+At every milestone and once per active day, review the actual results and both
+classes of LOC in the repository and recent Git diffs. Count added lines, not
+just net growth, so repeatedly rewriting machinery remains visible. The following
+are hard triggers for a fresh adversarial review:
+- Support accounts for more than 25% of additions in the preceding 24 hours
+  of work, once at least 200 lines have been added.
+- 500 supporting LOC have been added since the last review, even if the ratio
+  above has not been reached.
+- Two attempts to repair the same fundamental abstraction have failed, or a
+  process prevents mathematical work from proceeding.
+
+Count standard imported tools as support in the repository inventory; distinguish
+their unmodified upstream code from agent-authored additions in the growth ratios.
+These thresholds trigger judgment, not a code quota or an acceptance condition.
+
+Do not continue enlarging the suspect design before the review. A fresh reviewer
+must challenge the abstraction and ask whether the work should exist at all,
+using [frontier-simplify and its audit skill](https://github.com/MongLong0214/frontier-simplify).
+Inspect the code, mathematical outcomes and the actual history, including repeated
+failed repairs and lengthy commit explanations defending work without new mathematical
+behavior. Such explanations cannot justify classifying support as delivery.
+Delete unnecessary work, replace a broken abstraction, or reset the affected
+implementation when warranted. Repair the cause and resume the mathematical task.
+Keep the original mathematical requirements and real behavioral tests.
+
+Use ordinary Git diffs and line counts in the normal Spec Kit review. No new
+classifier, ledger, approval gate, automated enforcement or audit-report project.
 
 ## Development Workflow
 
@@ -140,4 +161,4 @@ Constitutional amendments require an explicit owner decision and an ordinary
 versioned source change; use semantic versioning and reconcile affected requirements.
 No additional approval or enforcement machinery is implied.
 
-**Version**: 2.2.0 | **Ratified**: 2026-11-28 | **Last Amended**: 2026-11-28
+**Version**: 2.3.0 | **Ratified**: 2026-11-28 | **Last Amended**: 2026-11-28
