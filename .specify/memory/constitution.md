@@ -86,6 +86,29 @@ Measure before optimizing and address the actual dominant cost. Do not turn the
 measurement system, its metadata or its archival integrity into a project of its own.
 Construction and inspection must not force expensive computation without a demand.
 
+### VIII. Detect displacement of mathematical work early
+
+At each Spec Kit milestone review, and once per active day between milestones, a fresh
+reviewer examines the source and Git diff since the preceding review. Classify all lines
+by their actual purpose: **deliverable** if they directly implement, specify or test a
+required mathematical capability or its necessary public behavior; **support** otherwise,
+including governance, test infrastructure, reporting, telemetry and review machinery.
+Count additions and removals in both classes. Mixed files are classified by changed
+behavior, not filename; doubtful lines count as support. Commit messages and claimed
+future benefits are not evidence of a mathematical contribution.
+
+If support additions exceed deliverable additions, invoke an adversarial review of the
+work, not a new gate. Also review immediately if a process prevents mathematical work,
+an abstraction repeatedly fails the same invariant, or code grows without corresponding
+public capability. Apply [frontier-simplify and its audit skill](https://github.com/MongLong0214/frontier-simplify)
+to identify unnecessary machinery and defective assumptions. Delete, simplify or replace
+the responsible design when warranted; reconsider the architecture or reset the work when
+incremental repairs perpetuate the defect. Preserve genuine mathematical requirements,
+tests and necessary boundaries. Act on the findings and resume mathematical work.
+The ratio is a warning, not an acceptance target. Use ordinary Git inspection and the
+existing milestone review; do not build a classifier, ledger, enforcement system or
+additional review workflow to implement this rule.
+
 ## Development Workflow
 
 Use standard Spec Kit to state the product requirements, choose a design, execute
@@ -107,4 +130,4 @@ Constitutional amendments require an explicit owner decision and an ordinary
 versioned source change; use semantic versioning and reconcile affected requirements.
 No additional approval or enforcement machinery is implied.
 
-**Version**: 2.0.0 | **Ratified**: 2026-11-28 | **Last Amended**: 2026-11-28
+**Version**: 2.1.0 | **Ratified**: 2026-11-28 | **Last Amended**: 2026-11-28
