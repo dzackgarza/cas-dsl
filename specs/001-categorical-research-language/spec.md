@@ -8,6 +8,15 @@ the approved mathematical execution model and unchanged [acceptance corpus](../.
 defines the original complete questions, independent trials and later delivery scopes; its
 kernel-first ordering and administrative machinery are not inherited.
 
+## Purpose and responsibility boundary
+
+Mathematical growth and computational growth are independent: formal categorical
+relationships supply applicable interfaces and compositions; computational leaves
+implement the selected obligations. The mathematical kernel is entirely Lean over
+lean-categories. The leaf contract is language-neutral; any host outside Lean is
+only a mechanical bridge. Neither a provider's language nor its libraries dictate
+kernel or host implementation. See constitution IV.
+
 ## User Scenarios & Testing *(mandatory)*
 
 ### User Story 1 - Evaluate sets, cardinals and rings (Priority: P1)
@@ -130,7 +139,8 @@ requests. An absent or changed leaf does not redefine any mathematical question.
   completion and inspection with exact selected context and actual implementation status.
 - **FR-009**: Permit both directions of generic extension and computational replacement
   through the public contract without accommodating changes to existing mathematics,
-  kernel, leaf implementations or acceptance. Missing definitions are upstream work.
+  kernel, leaf implementations or acceptance, including conforming providers written
+  in different languages. Missing definitions are upstream work.
 - **FR-010**: Independently assess complete selected questions, primitive correctness
   and real computations; establish generic preservation separately from actual delivery.
   Reject incomplete, substituted or weaker expectations.
@@ -171,7 +181,7 @@ requests. An absent or changed leaf does not redefine any mathematical question.
 ## Assumptions
 
 The original .cas corpus and independent mathematical sources are the acceptance oracle;
-the source-approved architecture and shared container are given. The old specification's
+the mathematical responsibility boundary and shared container are given. The old specification's
 V1 A–F obligations remain the full baseline: its SC-001–008, 010–013 and 015–017
 fix the detailed controls and budgets, not an additional kernel-first sequence.
 The old separate full-B0/broad parity, client, deployment and research scope

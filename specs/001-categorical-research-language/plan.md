@@ -7,27 +7,30 @@ and the original fixed mathematical acceptance, as preserved in the specificatio
 
 ## Summary
 
-Build a persistent Lean elaborator against the actual upstream mathematical declarations
-and a small Python executor for closed, typed, occurrence-indexed ANF. Deliver one
+Build the mathematical kernel in Lean against actual upstream declarations.
+Execute its closed typed, occurrence-indexed plans through the language-neutral leaf
+contract; use a minimal mechanical bridge only where needed. Deliver one
 real mathematical story at a time, from source to actual engines and checked results.
-The prototype at `55ca799` is a starting point, not the design authority.
+Implement afresh against the authoritative declarations and execution contract.
 
 ## Technical Context
 
-**Language/Version**: Lean and Mathlib at the single current shared research-image tuple;
-Python 3.12+ compatible with the contract SDK and configured engines.
-**Primary Dependencies**: lean-categories, lean-cas-dsl-leaf-contracts, lean-cas-dsl-leaves,
-lean-jupyter-kernel, mature Sage/GAP/Catlab/PARI/Singular/SymPy routines.
+**Language/Version**: Lean and Mathlib at the single current shared research-image tuple.
+There is no prescribed bridge or leaf implementation language. Reuse the simplest established
+Lean interoperability mechanism compatible with the shared toolchain.
+**Core Dependencies**: lean-categories and lean-cas-dsl-leaf-contracts.
+**Integration**: lean-jupyter-kernel and registered leaves. Sage/GAP/Catlab/PARI/
+Singular/SymPy or native libraries are leaf dependencies, not core dependencies.
 **Storage**: In-memory typed session/occurrence state and backend handles; existing source,
 manifest and independent acceptance files; durable compact logs outside Git.
-**Testing**: Public session and .cas assertions, targeted Lean/pytest tests, real leaf
+**Testing**: Public session and .cas assertions, targeted Lean and public-session tests, real leaf
 execution, original independent/frozen trials and live notebook.
 **Target Platform**: Linux sage-research container; no per-checkout Lean/Mathlib fork.
 **Project Type**: Mathematical language elaborator, session runtime and notebook integration.
 **Performance Goals**: SC-001/006; explicit initialization, lazy construction, focused
 feedback, final full-input performance budgets.
 **Constraints**: Current engineering choices are a Lean elaborator (≤6000 production
-lines), a Python executor (≤2000 production lines), no Expr.mdata occurrence side
+lines), any necessary mechanical bridge (≤2000 production lines regardless of language), no Expr.mdata occurrence side
 channel, and an active spec+plan of ≤400 lines. Keep raw runtime logs and timing
 JSONL out of Git; retain compact durable timing records with the repository and
 associated results. Use the shared research container and released public contract,
@@ -41,9 +44,9 @@ research consumers and broader parity remain separate obligations.
 - I–III: Deliver real mathematical computations; use independently accepted typed
   declarations and retain complete selected occurrence data. No printed-metadata
   parser, guessed family or carrier dispatch.
-- IV–V: The Lean worker owns mathematical context; Python holds opaque context tokens
-  and live handles, executes the one closed ANF contract, and commits only on success.
-  Use the contract-owned SDK. Formal discharge, generic preservation and real
+- IV–V: The Lean kernel owns mathematical context, resolution and selected plans.
+  Any bridge holds opaque tokens and handles and performs only mechanical execution
+  and atomic publication. Use the released language-neutral contract. Formal discharge, generic preservation and real
   computation each establish their own claim; no proxy acceptance.
 - VI–VII: Start with sets/cardinals/rings, fix actual source-owner dependencies,
   and extend through the real vertical stories. Maintain focused public regression
@@ -61,15 +64,17 @@ research consumers and broader parity remain separate obligations.
 
 ```text
 CasElaborator/       syntax, typed context/selection, upstream bridge, ANF, worker
-src/cas_runtime/    wire decoding, exact dispatch, handles, session transaction
-tests/python/       public-session and boundary regressions
+mechanical bridge   only necessary I/O, exact dispatch, handles and session mechanics
+tests/              public-session and boundary regressions
 tests/acceptance/   original independent .cas files (unchanged)
 ```
 
-**Structure Decision**: Keep semantic elaboration in Lean and execution in Python.
-Separate pure reader/route algorithms from the persistent imported environment.
-Generated formal exports may be derived indexes, not substitutes for typed authority.
-Use the released leaf contract SDK; do not maintain a second copy here.
+**Structure Decision**: Keep the whole mathematical kernel in Lean; do not create a
+second language-specific core. Separate pure reader/route algorithms from the imported
+environment. Use the released leaf contract directly or its appropriate binding.
+A closed ANF is a typed execution plan, not a requirement for a separate VM or JSON
+transport. Prefer existing Lean integration to hand-rolled interop; select a bridge
+implementation using the actual shared environment in T001–T002, not leaf libraries.
 Notebook changes belong in lean-jupyter-kernel. Category declarations and implementations
 belong to lean-categories and lean-cas-dsl-leaves respectively.
 
@@ -92,9 +97,9 @@ building unrelated functionality. See [quickstart](quickstart.md) for validation
 
 ## Complexity Tracking
 
-No constitutional exception is proposed. Current implementation violations are defects
-to repair in US1, not exceptions. The original #2 audit identifies toolchain, wire,
-selected input-form and state ownership gaps; [research](research.md) and
+No constitutional exception is proposed. US1 must satisfy the actual mathematical
+and execution contracts from its first implementation. The original #2 audit
+identifies toolchain, wire, selected input-form and state ownership gaps; [research](research.md) and
 [execution contract](contracts/execution.md) settle their design, [tasks](tasks.md)
 assign the actual remediation. Preserve all prior mathematical obligations and
 the later issue-owned delivery scopes in the specification.
