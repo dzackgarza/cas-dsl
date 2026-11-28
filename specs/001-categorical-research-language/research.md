@@ -31,8 +31,8 @@ not evidence of a complete v2 interface.
 This choice removes the need for a separate host interpreter, a Lean-to-host
 serialization layer, a second VM and a second copy of the session state.
 It does not require Python, PyO3 or a native CAS dependency in the kernel.
-Use Rust and Serde for new typed leaf adapters against that same public
-contract. The concrete protocol is fixed with the first real category version,
+Use the engine's natural language binding against that same public contract;
+Rust/Serde is an option for native adapters, not a leaf language requirement. The concrete protocol is fixed with the first real category version,
 not with a host-language choice.
 
 ### Alternative: Rust host with embedded Lean
@@ -119,22 +119,96 @@ not substitutes for the kernel, mathematical catalogue or public contract.
 
 | Library | Documented scope | Use in category implementations |
 |---|---|---|
-| [Rust BTreeSet](https://doc.rust-lang.org/std/collections/struct.BTreeSet.html) | Ordered unique-element sets and standard set operations. | Selected for the initial finite symbolic set version with `String` atoms; use its construction, membership, equality, length and set operations. Preserve actual declared extents/maps and use typed pair and tagged-union values where required. |
+| [SageMath sets](https://doc.sagemath.org/html/en/reference/sets/sage/sets/set.html), [SymPy sets](https://docs.sympy.org/latest/modules/sets.html) and GAP collections | Existing concrete and symbolic mathematical set implementations. | SageMath is the selected initial Sets engine; reuse its existing leaf adapters and the declared set/limit/map ports. SymPy and GAP remain usable where their actual operations match the formal domain. |
 | [PyO3](https://docs.rs/pyo3/latest/pyo3/) | Rust bindings to the Python interpreter, including importing and invoking Python modules from a Rust executable. | Optional adapter dependency for leaves using existing SageMath or SymPy routines. Its Rust types and interpreter lifetime model do not make arbitrary Python engine objects checked mathematical values; decode through the declared interface. |
 | [Sagebrush](https://sagebrush.space/) ([source](https://github.com/sagemathinc/sagebrush), [engine overview](https://sagebrush.space/articles/number-theory/)) | Native Rust computational engines including exact linear algebra, polynomials and number theory, exposed through notebook/CLI and Python interfaces. | Candidate for actual ring, module, matrix and number-theory ports. Verify the particular native crate/API and complete selected outputs, especially bases, maps and transformations; not a blanket SageMath replacement. |
 | [Symox](https://pypi.org/project/symox/) | Described by the [package index](https://getsafety.com/packages/pypi/symox) as Rust symbolic mathematics with a SymPy-compatible Python API. | Possible symbolic leaf engine. The native Rust interface, license, supported operations and compatibility remain unverified; do not select it merely because its implementation is Rust. |
 | [Symplex](https://docs.rs/symplex/latest/symplex/) ([matrix API](https://docs.rs/symplex/latest/symplex/matrix/index.html)) | Native symbolic expressions, exact rational arithmetic, sets, calculus, polynomials and exact matrices, including Hermite and Smith normal forms. | Candidate for exact linear algebra, polynomial, symbolic and lattice ports. Use the actual required exact domain and defining maps; independent acceptance assesses its computations. Its symbolic model or proof export is not mathematical authority for the kernel. |
 | Existing SageMath/passagemath, SymPy, GAP, PARI, FLINT, Singular, Macaulay2, Julia/Catlab/Oscar | Established computational systems with existing routines and existing leaf adapters where available. | Reuse actual supported computations at the leaf owner, through native bindings, a typed adapter or the existing external process contract. Do not rewrite an available algorithm merely to eliminate an engine's private implementation language. |
 
-Use `num-bigint` and `num-rational` for the initial exact integer/rational
-values. Select more specialized libraries for later category versions according
-to their actual independently declared domains and outputs, not their
-advertised feature count or implementation language. The native candidates
-above have not been built or executed in the shared image; none is a new
-mandatory dependency or a substitute for an already working realization.
+Retain each selected CAS's exact integer/rational and mathematical object
+representations within its leaf. Use `num-bigint`/`num-rational` where an
+independent Rust adapter genuinely needs exact boundary data, not to replace
+engine computations. Select libraries for category versions according to the
+actual independently declared domains, complete outputs and existing
+realizations. The additional native CAS candidates above have not been built
+or executed in the shared image; none is a new mandatory dependency or a
+substitute for an already working realization.
 The Rust contract binding is owned by the contract repository, not copied into
 individual leaves or the kernel. See [category versions](category-versions.md)
 for the actual mathematical work.
+
+### Sets engine
+
+Use **SageMath** for the initial finite-symbol Sets, Core(Sets) and Cardinals
+realizations. The installed research image already provides it, and
+[lean-cas-dsl-leaves](https://github.com/dzackgarza/lean-cas-dsl-leaves/tree/8fbf395/backends)
+already has `sage_backend.py`, `sage_set_limits.py`, `sage_power_set.py`,
+`sage_fin_rev.py` and `sage_symbolic.py`. Reuse their real engine calls and
+compatible ports. Correct their boundary decoding and mathematical defects at
+the leaf owner; do not replace them with a bespoke finite-set library.
+Use the direct Sage API and existing Sage adapters first. PyO3 is only needed
+if a particular native adapter has an actual interoperability requirement.
+There is no Python orchestration layer in the kernel. Keep existing conforming
+providers available through the same public contract. Do not add a mandatory
+Rust wrapper to a Python engine or rewrite its calculations in Rust.
+
+| Declared operation | Existing Sage computational API |
+|---|---|
+| Finite extent of decoded formal symbols | `Set(points)` |
+| Cardinality | `S.cardinality()` |
+| Membership / extensional equality | `x in S` / `S == T`, at the selected domain |
+| Subset, union, intersection, difference, symmetric difference | `issubset`, `union`, `intersection`, `difference`, `symmetric_difference` |
+| Product | `cartesian_product([S, T])` with actual factors and projection data |
+| Coproduct | `DisjointUnionEnumeratedSets(Family([S, T]), keepkey=True)`, retaining the source tags and injections |
+| Power set | `Subsets(S)`, including its exact cardinality |
+| Named number domains | Existing Sage parents `ZZ`, `QQ`, `Zmod(n)`, enumerated sets and the existing symbolic APIs |
+
+These are engine calls, not new mathematical declarations or public wire
+schemas. The leaf returns the required selected objects and maps, not only
+cardinalities. Preserve native engine values rather than comparing printed
+expressions or serializations as mathematical equality. The engine's
+`Infinity` alone does not distinguish countable and uncountable cardinality;
+encode the declared countable cardinal only where the actual domain supplies
+that information.
+
+Sage's [set reference](https://doc.sagemath.org/html/en/reference/sets/sage/sets/set.html),
+[enumerated-set reference](https://doc.sagemath.org/html/en/reference/sets/sage/sets/finite_enumerated_set.html),
+[Cartesian-product reference](https://doc.sagemath.org/html/en/reference/combinat/sage/combinat/cartesian_product.html),
+[tagged disjoint union](https://doc.sagemath.org/html/en/reference/sets/sage/sets/disjoint_union_enumerated_sets.html)
+and [subsets](https://doc.sagemath.org/html/en/reference/combinat/sage/combinat/subset.html)
+document the APIs. Direct checks in the existing shared image on 2026-11-29,
+Sage 11.0.beta5, established duplicate elimination, extensional equality,
+empty set, membership, finite set operations, Cartesian-product cardinality
+and enumeration, tagged disjoint-union cardinality/membership, power-set
+cardinality and named integer/rational/residue domains. `FiniteEnumeratedSet`
+preserved repetitions and enumeration order; it is not a replacement for
+`Set` on unordered input. Direct construction of a Cartesian-product element
+by calling the product on a pair of strings raised `NotImplementedError`
+with these Sage factors; use its actual enumerated elements and selected
+maps rather than assuming arbitrary point coercions work.
+
+**Alternatives:** SymPy exposes `FiniteSet`, `ProductSet`, `PowerSet`,
+`ImageSet`, `ConditionSet` and symbolic named domains; it is a credible
+alternative and useful for symbolic subsets. A direct test of distinct
+`Symbol`/string-expression atoms in the installed SymPy returned undecided
+nonmembership, so its literal encoding must respect the declared decidable
+symbol equality. [GAP collections](https://docs.gap-system.org/doc/ref/chap30.html)
+provide established finite set operations and are already used for residue
+sets and groups. [Julia sets](https://docs.julialang.org/en/v1/base/collections/)
+provide established collection operations, with CAS implementations available
+through the Julia ecosystem. [Sagebrush](https://sagebrush.space/) is a
+candidate for native research computations; its complete set and selected-map
+interface has not been established here. These are valid engines when the
+required mathematical interfaces are supported. Sage is selected because
+its relevant calls are already available and used in the deployed leaf
+repository. Standard Rust collections are suitable for adapter storage, but
+choosing them instead of a CAS would discard existing mathematical
+implementation coverage for no demonstrated benefit.
+
+The engine API checks are not a completed leaf implementation. The first
+category still needs the upstream typed extent/literal declarations and the
+released category interface, real invocation and independent acceptance.
 
 ## Mathematical sources and growth
 

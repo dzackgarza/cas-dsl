@@ -18,9 +18,14 @@ and implementation plan. In particular:
 - Milestones are individual category versions with their actual upstream
   mathematical prerequisites and literal mathematical acceptance. Develop the
   common kernel and real leaves together, following categorical dependencies.
-- New implementation code is statically typed. The kernel is Lean; use the
-  current plan's Rust leaf adapters and existing contract transport. External
-  engines remain language-agnostic; their dependencies never enter the kernel.
+- **Reuse existing CAS code first in every leaf.** The purpose of the kernel
+  and contract is to make existing mathematical software compose with almost
+  no new code. Prefer direct native engine calls and existing adapters. Do
+  not build a replacement set algebra or other mathematical library to avoid
+  an engine dependency or use a preferred language.
+- The kernel is Lean and shared contract machinery is statically typed.
+  Leaves and their adapters are completely language-agnostic. No mandatory
+  Rust or Python wrapper; engine dependencies never enter the kernel.
 - Keep the original acceptance questions and expected outcomes fixed. Test
   actual mathematical delivery with real category leaves, not synthetic peers
   or outputs selected to fit the implementation.

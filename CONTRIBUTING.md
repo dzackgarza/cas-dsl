@@ -14,9 +14,13 @@ important failure patterns to avoid.
 | TEST002 | Rebuild unrelated dependencies or run all suites for a small edit; block future runs on timing records. | Use the smallest real focused regression; retain compact timings and run the actual category-version acceptance at its exit. |
 | PLAN001 | An all-kernel-first prerequisite, unassigned dependency wait or meta-verification task displaces the story. | Repair the needed source-owner dependency and deliver the actual category version with the common kernel through implement/converge. |
 
-All new authored implementation code is statically typed: Lean in the kernel,
-Lean/Rust at the contract owner and Rust for new leaf adapters. Category-specific
-engine code is external to the kernel. Make the simplest implementation that
-satisfies the complete spec. Use the
+The kernel and shared contract machinery are statically typed; leaves are
+language-agnostic, including their adapters. Every leaf uses existing suitable
+CAS/library functionality first. Reuse existing working adapters, native
+representations and actual engine APIs; implement only genuinely missing
+computations. Rewriting functioning engine code or adding wrappers solely to
+enforce a preferred language is prohibited. The generic interface should make
+the necessary wiring small. Make the simplest implementation that satisfies
+the complete spec. Use the
 shared research container and released leaf contract; mature engines belong in the leaves. Commit and push
 directly to main; do not alter the independent acceptance to fit code.

@@ -5,8 +5,12 @@
 ### I. Purpose and unit of mathematical growth
 
 The product is a categorical computer-algebra language for actual mathematical
-research. Researchers construct objects and maps, state propositions, compute
-answers and compose the results in subsequent mathematics. Mathematical growth
+research. Its fundamental purpose is to make existing computer algebra systems
+and mathematical software compose through independently formalized categorical
+interfaces, with as little new computational code and adapter glue as possible.
+Researchers construct objects and maps, state propositions, compute answers
+using existing implementations and compose their results across categories and
+engines. This project is not another CAS implementation. Mathematical growth
 and computational growth are independent: a new formal construction acquires
 its interfaces through its declared categorical relationships, and a new
 general operation reaches every object to which it applies. Neither requires
@@ -79,12 +83,36 @@ handle ownership and session mechanics may use a thin statically typed bridge
 where needed, but it cannot interpret mathematics, choose a route or implement
 an operation. A second VM or semantic runtime is not required.
 
-New project implementation code is statically typed; the current architecture
-uses Lean and Rust. Do not introduce Python or dynamically typed adapter glue
-into the kernel, contract or newly authored leaf implementations. Existing
-external conforming engines may use any language, including Python; their
-libraries and implementation choices cannot impose dependencies on the kernel.
-Use mature computational implementations through the published boundary.
+The kernel and shared contract machinery are statically typed. A leaf,
+including its adapter, may be implemented in any language. The public typed
+contract is a constraint on mathematical inputs, results and invocation,
+not on the implementation language of its providers. Use each existing
+engine's natural public interface. Neither Python nor Rust is a required
+leaf language; do not interpose an unnecessary language bridge. Engine
+libraries and implementation choices never impose dependencies on the kernel.
+
+**CAS-first leaf implementation is mandatory.** Every leaf first reuses
+existing CAS implementations, mathematical libraries and existing working
+adapters that realize its declared interface. A leaf should normally be
+thin wiring: decode the selected mathematical inputs into native engine
+objects, invoke existing computations, and retain/encode their actual
+results, including the required maps and dependent data. The kernel and
+public contract exist to make this wiring almost trivial. They must not
+require a leaf to reproduce the mathematics, inheritance, generic
+composition or representation machinery already supplied by their owners.
+
+Select the engine(s) for a category version by their actual mathematical
+coverage, correct input/output interfaces, interoperability and cost of
+reuse, not by language preference or avoidance of CAS dependencies. A
+working conforming implementation is reused rather than rewritten merely
+to use a different language. Only implement a missing computation when
+the required behavior is not supplied by suitable existing software;
+use established algorithms and reuse all available primitives. Do not
+turn that exception into a general-purpose mathematical library or a
+new CAS. If ordinary existing computations require substantial new
+glue, simplify the contract or generic kernel mechanism at its owner
+without weakening the mathematical interface. This is an implementation
+principle, not a requirement for a separate engine-selection audit.
 
 For example, in `2 * 3 = 6 in ℤ`, the kernel selects the actual numeral maps,
 inherited operations and equality from the mathematical authority. Leaves
@@ -147,8 +175,10 @@ serial kernel mechanisms. Each version specifies:
    and structural actions, including dependent data and hypotheses.
 2. The actual formal declarations and category-interface dependencies required
    at lean-categories before implementing the corresponding leaf.
-3. The computational implementation of that interface, using existing engines
-   and ordinary established algorithms rather than inventing a CAS.
+3. The existing CAS/library interfaces and actual adapter calls that realize
+   the category version with minimal new code. Implement only genuinely missing
+   computations at the leaf owner. Do not plan a new engine where a suitable
+   existing implementation already exists.
 4. Independently true literal DSL statements that exercise the required
    interface, together with the required negative and continuation cases.
 
@@ -199,8 +229,22 @@ These are explicit prohibitions, not merely examples of undesirable style:
   realization ambiguity.
 - **Interpreter mathematics:** computing a declared leaf operation in the interpreter
   (including literal special cases), inventing local numeral or transport semantics,
-  or deciding mathematical equality by raw/canonical JSON, printed strings, or Python
+  or deciding mathematical equality by raw/canonical JSON, printed strings, or host
   object equality instead of the declared formal or computational predicate.
+- **Reimplementing existing CAS functionality:** writing a replacement set algebra,
+  arithmetic engine, symbolic expression system, linear-algebra implementation,
+  algorithm or general mathematical object hierarchy when a suitable existing CAS
+  or library already supplies the required computation. Do not replace reusable
+  engine code with home-grown code merely to avoid a dependency, use a preferred
+  language or pass a bounded acceptance example. Standard containers may support
+  adapter mechanics; they must not displace available mathematical implementations.
+- **Language coercion and excessive glue:** requiring leaves to use the kernel's
+  language, a particular SDK language, Rust, Python or a particular engine
+  representation; wrapping an otherwise usable engine adapter in another language
+  just to meet a language preference; reproducing categorical inference, inherited
+  operations, mathematical definitions or another generic execution framework in
+  leaves. Prefer direct use of existing computational APIs and a single public
+  contract.
 - **Inert queries with computational effects:** executing a leaf to answer
   `implemented` or an inspection/discovery query; treating failed computation as
   mathematical falsity or a missing registration. Preserve unknown and each failure
@@ -229,8 +273,11 @@ and implement the required behavior at its proper mathematical or computational 
 ## Engineering Principles
 
 ### VII. Simplicity and fast feedback serve mathematical correctness
-Use the simplest design that satisfies the full requirements. Reuse established
-mathematical algorithms and infrastructure rather than inventing machinery.
+Use the simplest design that satisfies the full requirements. Minimize new
+code by reusing existing CAS functionality, established mathematical libraries,
+their native APIs and existing infrastructure. Prefer a small adapter to
+reimplementation; prefer eliminating unnecessary glue to building a framework
+to manage it. Reuse is a product requirement, not an optional optimization.
 Keep the ordinary edit-to-result loop fast: exercise the smallest relevant public
 regression with its real dependency closure, keep setup explicit, and reserve
 necessary long runs for completed capabilities and milestones. A slow or incorrect
@@ -273,7 +320,8 @@ acceptance gates or required reports.
 ## Governance
 
 The constitution fixes the purpose, repository ownership, category-as-leaf
-identity, the single Lean kernel, typed public boundary, implementation typing
+identity, the single Lean kernel, CAS-first reuse, minimal wiring, complete
+leaf-language independence, the typed public boundary, kernel/contract typing
 policy, mathematical acceptance and category-version development principles.
 These govern every feature, including a replacement implementation or a
 regenerated plan. Feature specifications fix user-visible mathematics and
@@ -284,4 +332,4 @@ Constitutional amendments require an explicit owner decision and an ordinary
 versioned source change; use semantic versioning and reconcile affected requirements.
 No additional approval or enforcement machinery is implied.
 
-**Version**: 2.11.0 | **Ratified**: 2026-11-28 | **Last Amended**: 2026-11-28
+**Version**: 3.0.0 | **Ratified**: 2026-11-28 | **Last Amended**: 2026-11-28

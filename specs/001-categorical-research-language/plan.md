@@ -16,22 +16,26 @@ record why a separate Rust host is not selected, including lean-rs, lean-rs-host
 and Telltale. If native hosting becomes necessary, use compatible existing
 bindings to the same checked Lean API; no second mathematical runtime.
 
-**Leaf implementation**: one logical leaf per category or category family and
-interface version. A process may host several leaves. New project code uses
-statically typed Lean and Rust, not Python or dynamically typed glue. The public
-protocol is still language-agnostic; existing external providers remain valid.
-Author the Rust binding to the *same* frozen contract at its owner, using Rust
-enums/structs and Serde codecs, not another semantic model. Use Rust stable/Cargo
-and pin the compatible resolved dependencies in Cargo.lock. First finite-set
-leaf uses `std::collections::BTreeSet<String>` for formal symbols; use its
-`len`, membership and set operations. Use `num-bigint`/ `num-rational` for exact
-integer/rational data and established libraries or existing Sage/GAP/FLINT/PARI/
-Singular/Catlab realizations for higher categories. Reuse engine bindings through
-typed Rust adapters (PyO3 only inside a leaf for a Python engine). Do not rewrite
-mature algorithms or create a general engine abstraction. Existing working leaf
-ports are reusable external computations, not a reason to introduce Python in the
-core. See the [computational library comparison](research.md#computational-library-selection),
-including Sagebrush, Symox and Symplex.
+**Leaf implementation**: one leaf per category or category family and interface
+version; an engine process can realize multiple categories. Every leaf reuses
+existing CAS/library operations first, using the engine's own representations and
+existing adapters wherever suitable. Leaf implementation languages are unrestricted.
+Use the released typed protocol directly or its appropriate existing language
+binding. Rust/Serde is a native binding option at the contract owner, not a
+mandatory wrapper for every engine. Keep shared contract machinery statically typed.
+
+Select the installed SageMath CAS for Sets/Core(Sets)/Cardinals. Reuse the existing
+Sage leaf adapters and `sage.all.Set`, membership, extensional equality and
+`cardinality()`. Successive versions use Sage's existing products, tagged disjoint
+unions, subsets, maps and named domains. Prefer direct Sage/Python API wiring for
+the Sage leaf; use PyO3 only when there is a concrete native-adapter need.
+Use existing Sage/GAP/SymPy/FLINT/PARI/Singular/Julia/Catlab/Oscar and other
+computational implementations for later categories. Do not construct a new
+computational hierarchy, rewrite available algorithms or wrap an engine merely to
+enforce a leaf language. Ordinary typed containers support adapter mechanics;
+mathematical computations come from suitable existing software. Implement only
+genuinely missing computations using established algorithms and existing primitives.
+See [computational library selection](research.md#computational-library-selection).
 
 **Notebook**: lean-jupyter-kernel consumes the same session; no separate
 mathematical interpreter. Build/test in the existing shared research environment;
@@ -48,7 +52,7 @@ no archived checkout or separate Lean/Mathlib installation.
    request/reply/error/handle/capture/lifetime semantics, exact input form and
    selected realization. Retain published cas-computation/2 if it suffices; do not
    invent a competing protocol. Fix the shared dependency tuple. Verify the real
-   Lean client ↔ Rust leaf handshake and complete request/reply/error/handle path
+   Lean client ↔ actual Sage-backed leaf handshake and complete request/reply/error/handle path
    using the actual first category. Pin the tested contract commit/version. This is
    the first implementation task, not a claimed existing freeze. The freeze is
    ordinary versioned API compatibility, not credential isolation or a seal.
