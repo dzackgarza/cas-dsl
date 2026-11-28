@@ -215,10 +215,35 @@ closed family of required interfaces as soon as its actual inputs can be
 supplied. Grow the common kernel with these real consumers.
 
 Each category has its own specification and research at the computational
-owner. Specify concrete supported domains, actual declaration identities
-and dependent signatures, required object and morphism actions, complete
-results and subsequent uses. Extend earlier supported domains without
-changing the mathematical semantics. The research identifies the existing
+owner. Enumerate its mathematical API with the first required
+category-version tag for each operation and each extension of its supported
+domain. Specify the actual objects, morphisms, predicates, and functor
+actions, their mathematical parameters and hypotheses, and their complete
+dependent result signatures. Identify the accepted declarations or the
+precise mathematical interfaces to establish upstream.
+
+**Every computational input and result has its actual mathematical type.**
+For a structured object X and its selected carrier functor U, an element
+of X is a point of U(X). For example, the gcd map is a morphism of Sets
+from the product of two copies of the integer object to the integer object.
+Applying it returns a point of the selected integers. Cardinality is instead
+a functor from Core(Sets) to the discrete category of cardinals; the
+annihilator of a module is the actual ideal object in the discrete category
+of ideals of its scalar ring. A numerical encoding denotes that point or
+object; it does not replace its mathematical type. A construction returns
+its actual object and the declared defining maps. Use the actual Lean
+declarations to define the signatures, including dependent parameters
+and admission hypotheses. Introduce missing mathematical objects and
+morphisms at lean-categories, and generate the public computational
+interface from those declarations. The kernel and leaf contract do not
+supply an alternative ontology of result types.
+
+An API operation is a mathematical computation or construction. The
+shared contract provides invocation and representation machinery; each
+engine's native values and routines implement the stated mathematical
+operations. Extend earlier supported domains without changing their
+mathematical semantics.
+The research identifies the existing
 engine APIs, representations and conversions that realize those interfaces.
 Use the actual selected owner of a declaration; a parameter category or an
 engine library is not a substitute owner.
@@ -294,4 +319,4 @@ work order within these invariants. Owner directions prevail. Amend durable
 principles through an explicit owner decision and an ordinary versioned source
 change, using semantic versioning and reconciling affected requirements.
 
-**Version**: 3.4.0 | **Ratified**: 2026-11-28 | **Last Amended**: 2026-11-29
+**Version**: 3.5.0 | **Ratified**: 2026-11-28 | **Last Amended**: 2026-11-29

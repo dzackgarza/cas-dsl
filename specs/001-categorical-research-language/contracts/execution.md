@@ -49,6 +49,21 @@ No seals, separate approval service or bookkeeping gate.
 
 ## Category versions and mathematical interface composition
 
+The [category-owned mathematical API specifications](https://github.com/dzackgarza/lean-cas-dsl-leaves/tree/main/specs)
+identify the actual categorical signatures and introduction versions.
+The released contract derives its exact types from the accepted Lean
+declarations. For a Sets morphism f:X→Y, application to x:1→X returns
+the actual point f∘x:1→Y. A scalar result is thus a point of its selected
+mathematical object (e.g. the integers), not a host primitive.
+Functor object/map actions instead return the actual target-category
+objects and arrows. In particular rank/cardinality return objects of
+Cardinals, annihilator returns an object of Ideals(R), and matrix rank
+returns a point of the natural-number object. Retain the corresponding
+actual selected types throughout encoding, admission and later use.
+An integer, array or handle in the transport represents a mathematical
+value of that type; the contract must not introduce new mathematical
+result types from the transport's encoding vocabulary.
+
 The category-version interface identifies the actual accepted category/family,
 the selected parameters and the supported input presentations and port
 domains. For a port, the declaration identifies the actual source/owner,

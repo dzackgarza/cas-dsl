@@ -8,7 +8,7 @@
 | Selected structure | Declaration, actual parameters and dependent bindings, selected data/choice and formal evidence; includes morphism endpoints, cone/legs, lift stages, cells and presentations as applicable. Each dependent reference names its actual occurrence. |
 | Checked question | Source, checked context, full selected reading, applicability/domain evidence, relation/demand, operation and exact input form when computational. Independent expected relation is not provider-authored. |
 | Checked invocation/plan | Typed Lean construction or operation, parameters, checked arguments, selected route/evidence, exact registration and input form. Sequential invocations reference actual earlier results and live input bindings. No separate host wire format. |
-| Computational value | Inline data or opaque live handle with kernel/owner generation and required captures/fields; projections refer to exact parent occurrence and declared port. The leaf's private representation is never a mathematical type or exposed as mathematical meaning. |
+| Computational value | Actual selected mathematical type and parameters (point of the declared set, object of a category, morphism with actual endpoints, or declared dependent construction data); its representation is inline data or an opaque live handle with kernel/owner generation and required captures/fields. Projections refer to the exact parent occurrence and declared port. The leaf's private representation is never a mathematical type or exposed as mathematical meaning. |
 | Cell result | Success with actual outcomes and exported bindings or a typed refusal/failure. Formal result, computed result, unknown and invalidity remain distinct. |
 
 ## State and validation
