@@ -65,7 +65,10 @@ input is substantive work at its mathematical, contract, environment or engine o
 complete it and return to the consumer. Independent authorship governs the source
 of definitions, acceptance and implementation obligations, not which contributor
 may do authorized work in another repository. Do not impose credential isolation,
-seals or irreversible approvals to enforce a rule of conduct.
+seals or irreversible approvals to enforce a rule of conduct. If a process blocks
+the work it was designed to support, repair or remove the process. Use ordinary
+mathematical judgment, including elementary algorithms when mature implementations
+are absent; do not turn engineering guidance into a prohibition on doing the work.
 
 ## Engineering Principles
 
@@ -75,7 +78,7 @@ mathematical algorithms and infrastructure rather than inventing machinery.
 Keep the ordinary edit-to-result loop fast: exercise the smallest relevant public
 regression with its real dependency closure, keep setup explicit, and reserve
 necessary long runs for completed capabilities and milestones. A slow or incorrect
-feedback loop is an immediate defect; final workload optimization and independent
+feedback loop is a defect to simplify and repair, not a reason to forbid running it; final workload optimization and independent
 whole-product trials do not block unrelated missing functionality.
 
 Use tiered public-behavior tests and test-first defect repair. Protocol peers check
@@ -86,34 +89,41 @@ Measure before optimizing and address the actual dominant cost. Do not turn the
 measurement system, its metadata or its archival integrity into a project of its own.
 Construction and inspection must not force expensive computation without a demand.
 
-### VIII. Detect displacement of mathematical work early
+### VIII. Keep the project centered on mathematical delivery
 
-At each Spec Kit milestone review, and once per active day between milestones, a fresh
-reviewer examines the source and Git diff since the preceding review. Classify all lines
-by their actual purpose: **deliverable** if they directly implement, specify or test a
-required mathematical capability or its necessary public behavior; **support** otherwise,
-including governance, test infrastructure, reporting, telemetry and review machinery.
-Count additions and removals in both classes. Mixed files are classified by changed
-behavior, not filename; doubtful lines count as support. Commit messages and claimed
-future benefits are not evidence of a mathematical contribution.
+Classify the planned work and actual code by purpose: mathematical deliverables
+(including their real implementation and acceptance tests), or supporting work
+(builds, governance, instrumentation, reporting, and other infrastructure).
+Support work is necessary in moderation; it is not a mathematical deliverable.
+Every plan must lead quickly to a usable mathematical result. Prefer an existing
+solution or the simplest implementation serving that result. Do not plan an
+infrastructure project in anticipation of future mathematics.
 
-If support additions exceed deliverable additions, invoke an adversarial review of the
-work, not a new gate. Also review immediately if a process prevents mathematical work,
-an abstraction repeatedly fails the same invariant, or code grows without corresponding
-public capability. Apply [frontier-simplify and its audit skill](https://github.com/MongLong0214/frontier-simplify)
-to identify unnecessary machinery and defective assumptions. Delete, simplify or replace
-the responsible design when warranted; reconsider the architecture or reset the work when
-incremental repairs perpetuate the defect. Preserve genuine mathematical requirements,
-tests and necessary boundaries. Act on the findings and resume mathematical work.
-The ratio is a warning, not an acceptance target. Use ordinary Git inspection and the
-existing milestone review; do not build a classifier, ledger, enforcement system or
-additional review workflow to implement this rule.
+Review the project at each milestone and at least daily during active development.
+Look at the actual mathematical results, code and recent Git history, including
+rough LOC totals for both classes. If support work dominates recent development,
+substantial code growth produces little mathematical capability, or repeated fixes
+fail to establish the same invariant, stop extending the suspect design. Conduct a
+fresh adversarial analysis: could this abstraction or process be unnecessary or
+fundamentally wrong? Read and apply [frontier-simplify](https://github.com/MongLong0214/frontier-simplify)
+and its audit skill. Delete or replace unnecessary machinery; restart from a
+simpler design if necessary. Preserve mathematical requirements and real tests.
+
+Long defensive commit explanations, proliferating rules, repeated claims of
+verification and accumulating failed attempts are warning signs, not evidence
+of usefulness. Judge the source and delivered behavior, not the author's account.
+The review is part of ordinary planning and implementation; it needs no new
+software, formal accounting, approval system or permanent report.
 
 ## Development Workflow
 
 Use standard Spec Kit to state the product requirements, choose a design, execute
 the dependency-ordered work and converge against those same requirements.
-Keep the specification, design and task list distinct. Only actual prerequisites
+Keep the specification, design and task list distinct. Plan small functional
+milestones with concrete mathematical outcomes and regular design reviews.
+Review the plan itself for the displacement described in VIII before implementing
+it. Convergence must reconsider failed abstractions, not just append patches and
+administrative tasks. Only actual prerequisites
 of a capability may block that capability; no checklist, review report, timing
 record or optional workflow output creates a new completion condition by itself.
 Do not schedule a new administrative task in place of the mathematical work it
@@ -130,4 +140,4 @@ Constitutional amendments require an explicit owner decision and an ordinary
 versioned source change; use semantic versioning and reconcile affected requirements.
 No additional approval or enforcement machinery is implied.
 
-**Version**: 2.1.0 | **Ratified**: 2026-11-28 | **Last Amended**: 2026-11-28
+**Version**: 2.2.0 | **Ratified**: 2026-11-28 | **Last Amended**: 2026-11-28
