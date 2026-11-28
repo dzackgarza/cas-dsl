@@ -543,7 +543,7 @@ than generalize field rank to arbitrary rings by fiat.
 
 The comparison n↦#Fin(n) identifies discrete ℕ with the full
 subcategory of Disc(Cardinal) on finite cardinals. Injectivity
-is Mathlib Cardinal.natCast_injective, and every finite cardinal
+is Mathlib Nat.cast_injective (using the CharZero instance for Cardinal), and every finite cardinal
 has this form by the definition of finiteness. Its inverse is
 the finite-cardinal observation, not unrestricted Cardinal.toNat
 (which sends infinite cardinals to zero). If ordered observations
