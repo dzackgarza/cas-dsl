@@ -60,15 +60,22 @@ no archived checkout or separate Lean/Mathlib installation.
 
 ## Milestones: category versions, not kernel subsystems
 
-The [category-version integration table](category-versions.md) links to each
-category's own formal-interface specification and engine research and fixes
-its independent mathematical acceptance. Implement the initial finite symbolic Sets and Cardinals
-versions immediately after the boundary is available. Other category versions may
-proceed in parallel as their actual categorical prerequisites become available.
-A leaf is not an operation, subject-area bundle or an engine; every version is an
-implementation of a category's declared interface. Multiple category versions may
-share one engine process. Generic kernel implementation evolves with these real
-consumers and must work unchanged with further admitted declarations.
+Select the broad, thin, mathematically closed interfaces strategy in
+[research.md](research.md#mathematical-scaffolding). The spike supplies the
+recovery target; the current formal interfaces determine the implementation
+dependencies. Use the [category-version integration table](category-versions.md):
+finite extents/maps/predicates/cardinals first; then broad concrete scalar,
+algebra and ordinary module interfaces; extend exact algebraic and symbolic
+computations, including the full spike; deepen the specialized formed-module
+and lattice interfaces when their selected ordinary inputs exist. These
+frontiers may overlap. There is no global all-v0-before-v1 rule or complete-Sets
+gate. Develop the mutually dependent finite set/subobject interfaces together.
+Use the actual registered owner of each operation; parameters in another
+category are dependencies, not an ownership transfer.
+
+Every category has its own specification and version. Each leaf can use
+the same native CAS routines as other leaves. The common kernel develops
+with these real consumers, not as successive subject-specific components.
 
 Before implementing a category version, its actual Lean definitions, domains,
 constructors, operation signatures, structural functor actions, laws and
@@ -85,8 +92,8 @@ The public DSL implementation follows the direct runtime path, rather than
 blocking category work on parser completeness. Add the generic reader, dependent
 selection, proof discharge, declared transport, and session mechanics as needed by
 the already fixed source cases. The old five user stories remain full integration
-requirements, not five sequential source-module tasks. All 153 permanent and 134
-positive extension assertions, all protected controls, live notebook, frozen
+requirements, not five sequential source-module tasks. The full mathematically valid original spike (including requirements absent
+from the fixed corpus), all 153 permanent and 134 positive extension assertions, all protected controls, live notebook, frozen
 extension trials, 99-root and full RX-LIFT budgets remain due. Preserve the broader
 B0/parity and research-consumer requirements in spec.md.
 

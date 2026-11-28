@@ -30,6 +30,16 @@ The [literal DSL](contracts/dsl.md) and the original source cases fix the accept
 statements before implementation. Surface elaboration is not needed to begin
 executing the same mathematical questions through a typed Lean runtime.
 
+Recover the mathematically valid computations and required language features of
+the original [spike specification](https://github.com/dzackgarza/lean-cas-dsl/blob/73bfb11/SPEC.md)
+and [archived spike inventory](https://github.com/dzackgarza/lean-cas-dsl/blob/db211fb/specs/001-categorical-research-language/research/spike-inventory.md),
+in addition to the entire fixed acceptance corpus. Admit missing true literal
+cases independently of the implementation, correcting invalid historical
+expectations by the actual mathematical definitions (e.g. root multiplicities
+and selected enumerations). The initial exact algebraic workloads should work
+before general symbolic set or calculus support; the entire recovery scope
+remains required, together with the original full-B0 and later parity scope.
+
 ## User Scenarios & Testing *(mandatory)*
 
 ### User Story 1 - Evaluate sets, cardinals and rings (Priority: P1)

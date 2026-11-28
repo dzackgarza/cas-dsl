@@ -138,3 +138,179 @@ The old [formal source selection contract](https://github.com/dzackgarza/lean-ca
 continues to govern complete reading, whole-family agreement, admitted
 designation, choices and dependent selected data. No old implementation or
 generated metadata parser is inherited.
+
+## Mathematical scaffolding
+
+### Decision
+
+Use breadth-first mathematical growth with closed concrete interfaces, directed
+by spike recovery. A category implementation is a versioned supported domain
+of its actual interface, not a claim to implement every computation possible
+in the category. Start with small usable extents and maps, then connect a
+wide graph of concrete algebraic parents, maps, actions and outputs. Deepen
+each interface when another mathematical workload demands it. Retain the
+spike as a minimum mathematical recovery target, not as an architecture or
+as a list of special cases to implement.
+
+There are three distinct strategies:
+
+- Direct recovery of the spike gives a concrete independent target and favors
+  existing CAS algorithms, but its original local operations and artificial
+  receiver classes cannot determine the new categorical decomposition.
+- Strict bottom-up completion gives a useful ordering for structural
+  prerequisites but overconstrains delivery if it requires a complete lower
+  category before any higher category. The structural graph is not a DAG,
+  and result and parameter dependencies are not generally structural arrows.
+  General sets and functions are much broader than the concrete domains
+  required for elementary arithmetic and rational linear algebra.
+- Broad concrete interfaces plus demand-driven deepening permit early
+  composability. Use the actual selected categorical data of a mathematical
+  question to determine its required interface, then extend the category
+  versions together until that workload works. This preserves both the
+  foundational discipline and the spike's concrete target.
+
+The third is the selected plan. This is an engineering choice, not a theorem
+that category theory mandates one development order. The
+[Sage category framework](https://doc.sagemath.org/html/en/reference/categories/sage/categories/primer.html)
+shows how generic operations on structured parents can be shared across
+existing implementations. [Catlab's categorical algebra interfaces](https://algebraicjulia.github.io/Catlab.jl/stable/apis/categorical_algebra/)
+show existing finite-map and limit data with actual cones, not just cardinality
+answers. These are examples of reusable computational interfaces, not
+requirements to replace the engine decisions in the individual leaf research.
+
+### What recovery means
+
+Use the original [SPEC.md at 73bfb11](https://github.com/dzackgarza/lean-cas-dsl/blob/73bfb11/SPEC.md),
+the [first spike tests at a69aeb8](https://github.com/dzackgarza/lean-cas-dsl/blob/a69aeb8/tests/test_e2e.py),
+and the already researched [spike inventory at db211fb](https://github.com/dzackgarza/lean-cas-dsl/blob/db211fb/specs/001-categorical-research-language/research/spike-inventory.md).
+The latter covers the original notebooks, specification, roundtrip and
+end-to-end tests and Lean tests, including the expanded spike at 32e6872.
+Reuse that inventory rather than invent a second list.
+
+Its 157 computational rows include 92 carried by the then fixed workloads,
+9 partly carried and 56 not carried; the inventory also identifies 38
+non-category features and 18 spike ceilings. These are archival counts,
+not current execution results. The two sets of acceptance obligations are
+not interchangeable: the original 32 fixed files remain unchanged and
+the valid missing spike questions must be admitted and executed as well.
+A refusal outside the promised spike is not itself a successful computation
+to recover, but later accepted workload obligations remain due. Preserve
+the original B0 and parity scopes of the [archived specification](https://github.com/dzackgarza/lean-cas-dsl/blob/db211fb/specs/001-categorical-research-language/spec.md)
+as well as the successor's extended research scope.
+
+The early historical tests already exercise integer and residue arithmetic,
+integer factorization, polynomial coefficient change and factorization,
+rational matrix inverse and determinant, a cyclic integer module's
+annihilator, arithmetic progressions and selected indexing, cardinality,
+structured missing-implementation and failure atomicity. These are a useful
+early connected target after the initial finite interface. The expanded
+spike adds exact algebraic real/complex values, finite and symbolic sets
+and functions, subspace equality, images and kernels, calculus, differentials
+and primitives, and series/truncation. A scope limited to the current
+permanent and extension files alone misses parts of this target.
+
+Use the archived proposed assertions as mathematical candidates, not an
+oracle to copy uncritically. For example, a double root gives a one-element
+root support but a multiplicity-two root multiset; the historical first
+spike's integer indexing order and the expanded spike's selected
+Denumerable order differ. Make the selected enumeration explicit, and
+admit the appropriate actual root result type. Recover the later selected
+spike convention using its actual ranking and inverse, rather than pretending
+countability determines it. The leaf author gets the admitted interface,
+not the independent fixture answers.
+
+### The dependency relation
+
+For a selected mathematical question and its required continuations,
+take the closure of the actual formal declarations, supported typed
+inputs, outputs, maps, hypotheses, comparisons and demanded computational
+ports needed to execute it. Close under the prerequisites of each included
+obligation. If the same interface participates in several questions, use
+their union: the union of closed sets of obligations is closed, because
+each included obligation and all of its prerequisites belong to one of
+those closed sets. This observation explains why mutually dependent selected
+interfaces can be delivered jointly and why unrelated operations need not
+precede a given workload. It is not a new dependency solver, generated
+registry or progress system. Resolve the actual route in Lean and exercise
+the actual leaves and continuations.
+
+The [previous structural scaffold](https://github.com/dzackgarza/lean-cas-dsl/blob/db211fb/specs/001-categorical-research-language/research/scaffolding.md)
+was a source-derived snapshot with 100 registered categories, 49 reaching
+Sets under its chosen cut and 51 not doing so. It cut the outgoing Sets
+edges to calculate a height. Its
+[category-scope assignment](https://github.com/dzackgarza/lean-cas-dsl/blob/db211fb/specs/001-categorical-research-language/research/category-scope.md)
+placed rows in the latest category in that ordering, including parameter
+categories. Those are historical research aids, not authority for operation
+ownership or a complete execution dependency order.
+
+The following concrete corrections are supported by the current inspected
+lean-categories source at c22a329 (paths under
+LeanCategories/Catalogue/Semantics):
+
+1. **Sets and subobjects are mutually dependent even in the finite domain.**
+   Foundation/Subsets declares structural functors in both directions,
+   fun.sets.whole_subset and fun.subobjects_sets.domain. Therefore a
+   strict topological order of these two categories is impossible: either
+   one would have to be strictly earlier than the other. Moreover the
+   membership/equality methods belong to Subobjects(Sets); the corresponding
+   functors from Core(Subobjects(Sets)) have point/subset predicate element
+   categories as targets. These interfaces belong in the initial finite
+   frontier, not after Sets@2. Foundation/Cardinality declares the separate
+   fun.sets.cardinality from Core(Sets) to Cardinals. FiniteSubsetLiterals
+   gives a point of a power object via Finset; the initial actual finite
+   extent, selected inclusion and quoted-symbol ambient must be available
+   independently upstream.
+2. **Algebra branches and has coherence obligations.** The direct ring
+   multiplicative-monoid path and its semiring path have the registered
+   comparison in Algebra/ComputationDerivations; Algebra/NamedRings and
+   AdditiveOperations also compare the actual underlying-carrier actions.
+   The additive and multiplicative structures must remain distinct.
+   The complete existing RX05 workload is an early algebraic target, not
+   a sample of ring arithmetic in isolation. The construction graph contains
+   more than one structural path; verify the required whole-family agreement
+   rather than choosing one route by order.
+3. **Module parameters and output categories are real dependencies.**
+   Modules/CatalogueRegistration has a ring-parameterized family and its
+   fibre inclusion, underlying action, projection and reindexing. The
+   projection to the scalar ring is not structural inheritance. In
+   Modules/Rank and Modules/Operations the rank and annihilator functors
+   have domain Core(Modules) and targets Cardinals and Ideals,
+   respectively. The latter was absent from the successor's milestone
+   table. The ordinary arrow kernel/image/cokernel/coimage constructions
+   also require actual subobject/quotient objects and defining maps.
+   These interfaces can be developed on rational vector spaces and selected
+   residue modules without completing all formed-module computations.
+4. **Countability and enumeration are different.** Foundation/CatalogueRegistration
+   provides the countable and enumerated classifications; Foundation/Rankings
+   registers selected finite and countable rankings, realized positions,
+   index maps and nth. Its nth is a map defined on realized positions, not
+   an arbitrary integer index into every countable set. Establish the
+   named selected integer/rational rankings before recovering those calls.
+5. **Parameters do not transfer an operation's ownership.**
+   Algebra/NumberSystems and Semirings register gcd and primality as
+   Sets morphisms; Algebra/Polynomials registers the polynomial maps,
+   including full factorization data; Algebra/LinearAlgebra registers
+   determinant, trace, rank, characteristic polynomial, kernel and span
+   maps in Sets, and matrix-linear-map construction in Modules. A selected
+   polynomial ring, field or module parameter must exist, but does not
+   move a Sets-owned port to a ring leaf. Extend those concrete Sets
+   interfaces concurrently with the relevant algebraic versions.
+
+For example, the residue module can be specified with the existing
+restricted-regular construction in Modules/IntegerResidueModules. For the
+actual quotient map q : Z → Z/4, the annihilator of the restricted module
+is ker(q) = (4): every element of ker(q) acts as zero, and an annihilator
+element acts as zero on the class of 1, hence lies in ker(q). An independent
+acceptance question must compare the returned *ideal* with the actual
+principal ideal in Ideals(Z), not compare a scalar generator with an
+untyped string. The admitted ideal-value constructor/equality and exact
+computational interface still need to be established upstream.
+
+The [integration table](category-versions.md) selects the initial finite,
+broad elementary algebra, exact algebraic/symbolic and formed/lattice
+frontiers. They can overlap as soon as a particular workload's prerequisites
+exist. All category-local specifications and engine choices remain with the
+leaf repository. This analysis is based on inspected declarations and
+historical workload sources; the current full typed catalogue and
+computation closure must be checked on the compatible published tuple
+before treating any of these versions as executable.
