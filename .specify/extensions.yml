@@ -1,0 +1,21 @@
+hooks:
+  before_plan:
+    - extension: frontier-simplify
+      command: frontier-simplify
+      optional: false
+      description: Use Frontier Simplify when choosing the design; classify planned work by mathematical delivery versus support.
+  after_tasks:
+    - extension: frontier-simplify
+      command: frontier-simplify
+      optional: false
+      description: Review the actual plan and tasks for support-first milestones and unnecessary machinery; simplify before implementing.
+  before_implement:
+    - extension: frontier-simplify
+      command: speckit.delivery-review
+      optional: false
+      description: Review LOC and mathematical outcomes if due; reuse the current review and continue implementation.
+  before_converge:
+    - extension: frontier-simplify
+      command: speckit.delivery-review
+      optional: false
+      description: At a substantive milestone or visible drift, inspect the LOC trend and mathematical outcomes; reconsider failed designs and remove unnecessary machinery. Reuse any current review.

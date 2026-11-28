@@ -4,8 +4,10 @@
 [data model](data-model.md), [execution contract](contracts/execution.md).
 **Tests**: Use actual public source and independent expectations; reproduce defects
 before fixing them. Keep the fixed corpus unchanged.
-**Organization**: Each phase delivers a usable vertical capability. All tasks are open
-until their actual behavior holds; no claim derives from the existing prototype.
+**Organization**: Each story delivers a usable vertical capability. Setup and
+provisioning are support; actual mathematical source and behavioral tests are
+product. Follow the constitution's delivery-review cadence.
+All tasks remain open until their actual behavior holds.
 
 ## Format: `[ID] [P?] [Story] Description`
 

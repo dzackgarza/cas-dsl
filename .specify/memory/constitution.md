@@ -65,7 +65,10 @@ input is substantive work at its mathematical, contract, environment or engine o
 complete it and return to the consumer. Independent authorship governs the source
 of definitions, acceptance and implementation obligations, not which contributor
 may do authorized work in another repository. Do not impose credential isolation,
-seals or irreversible approvals to enforce a rule of conduct.
+seals or irreversible approvals to enforce a rule of conduct. If a process blocks
+the work it was designed to support, repair or remove the process. Use ordinary
+mathematical judgment, including elementary algorithms when mature implementations
+are absent; do not turn engineering guidance into a prohibition on doing the work.
 
 ## Engineering Principles
 
@@ -75,7 +78,7 @@ mathematical algorithms and infrastructure rather than inventing machinery.
 Keep the ordinary edit-to-result loop fast: exercise the smallest relevant public
 regression with its real dependency closure, keep setup explicit, and reserve
 necessary long runs for completed capabilities and milestones. A slow or incorrect
-feedback loop is an immediate defect; final workload optimization and independent
+feedback loop is a defect to simplify and repair, not a reason to forbid running it. Final workload optimization and independent
 whole-product trials do not block unrelated missing functionality.
 
 Use tiered public-behavior tests and test-first defect repair. Protocol peers check
@@ -86,15 +89,30 @@ Measure before optimizing and address the actual dominant cost. Do not turn the
 measurement system, its metadata or its archival integrity into a project of its own.
 Construction and inspection must not force expensive computation without a demand.
 
+### VIII. Mathematical delivery versus supporting work
+
+Classify planned work and repository LOC by their actual purpose: mathematical
+implementation, definitions and behavioral tests are product; governance, build
+infrastructure, instrumentation and their tests are support. Necessary support
+remains support. Plan milestones around working mathematical capabilities.
+
+Apply Frontier Simplify when planning. At each mathematical milestone, and during
+prolonged implementation at least once per active day without a milestone review,
+use its audit to compare product and support LOC, recent support-only churn and
+actual mathematical results. Review sooner if a design repeatedly fails or a
+process obstructs the work. The [delivery review](../../.claude/skills/speckit-delivery-review/SKILL.md)
+gives the measurement method. When machinery rivals the product or growth fails
+to deliver mathematics, challenge the design, delete unnecessary work and replace
+failed abstractions. Restart an implementation when that is simpler than patching.
+Keep the mathematical requirements and genuine behavioral tests.
+
 ## Development Workflow
 
-Use standard Spec Kit to state the product requirements, choose a design, execute
-the dependency-ordered work and converge against those same requirements.
-Keep the specification, design and task list distinct. Only actual prerequisites
-of a capability may block that capability; no checklist, review report, timing
-record or optional workflow output creates a new completion condition by itself.
-Do not schedule a new administrative task in place of the mathematical work it
-was meant to support. Record general contribution lessons in CONTRIBUTING.md.
+Use Spec Kit to specify, plan, implement and converge on real mathematical
+capabilities. Its CLI surfaces the Frontier Simplify planning and review hooks.
+Apply them at their named stages, using an existing review if it already covers
+the work. Reviews guide the next implementation decision; they are not new tasks,
+acceptance gates or required reports.
 
 ## Governance
 
@@ -107,4 +125,4 @@ Constitutional amendments require an explicit owner decision and an ordinary
 versioned source change; use semantic versioning and reconcile affected requirements.
 No additional approval or enforcement machinery is implied.
 
-**Version**: 2.0.0 | **Ratified**: 2026-11-28 | **Last Amended**: 2026-11-28
+**Version**: 2.6.1 | **Ratified**: 2026-11-28 | **Last Amended**: 2026-11-28
