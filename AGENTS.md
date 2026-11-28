@@ -26,13 +26,12 @@ Read the skill files and carry out their instructions with the tools available:
   inspect actual Git changes, run the upstream measurement helper, and act on findings.
 - At substantial change reviews and repeated repair rounds, apply frontier-simplify-review.
 
-The native Spec Kit [hooks](.specify/extensions.yml) are convenience entry points
-for harnesses that dispatch them, not the source of these obligations. An agent
-following the workflow directly must perform the same reviews itself; do not
-repeat a review already completed for the same scope. No external runner required.
-
-Use the installed Spec Kit workflows. Run
-`~/ai/scripts/speckit-prerequisites --json --require-tasks` from the repo root.
+Use the installed Spec Kit workflow and its shared CLI from the repository root:
+`~/ai/scripts/speckit-prerequisites --step <plan|tasks|implement|converge|analyze> --json`.
+It uses the upstream artifact checks/setup and surfaces the configured
+[hooks](.specify/extensions.yml) for that step, including when there is no slash
+command harness. Execute the required before/after hooks at their named stage;
+do not repeat a hook already completed for the same scope.
 The selected feature is `001-categorical-research-language`; work on main.
 Use implement/converge cycles on the first unfinished vertical story. Do not
 regenerate its completed planning artifacts, introduce independent task ledgers

@@ -1,7 +1,7 @@
 # Quickstart and Validation
 
 Run from the repository on the shared sage-research environment using its compatible
-Lean/Mathlib closure. Run `~/ai/scripts/speckit-prerequisites --json --require-tasks`
+Lean/Mathlib closure. Run `~/ai/scripts/speckit-prerequisites --step implement --json`
 for the selected feature. Development uses `just build` and the smallest relevant
 Lean or pytest test. Existing Slice 1 focused tests:
 
