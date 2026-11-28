@@ -122,7 +122,7 @@ not substitutes for the kernel, mathematical catalogue or public contract.
 | [SageMath sets](https://doc.sagemath.org/html/en/reference/sets/sage/sets/set.html), [SymPy sets](https://docs.sympy.org/latest/modules/sets.html) and GAP collections | Existing concrete and symbolic mathematical set implementations. | SageMath is the selected initial Sets engine; reuse its existing leaf adapters and the declared set/limit/map ports. SymPy and GAP remain usable where their actual operations match the formal domain. |
 | [PyO3](https://docs.rs/pyo3/latest/pyo3/) | Rust bindings to the Python interpreter, including importing and invoking Python modules from a Rust executable. | Optional adapter dependency for leaves using existing SageMath or SymPy routines. Its Rust types and interpreter lifetime model do not make arbitrary Python engine objects checked mathematical values; decode through the declared interface. |
 | [Sagebrush](https://sagebrush.space/) ([source](https://github.com/sagemathinc/sagebrush), [engine overview](https://sagebrush.space/articles/number-theory/)) | Native Rust computational engines including exact linear algebra, polynomials and number theory, exposed through notebook/CLI and Python interfaces. | Candidate for actual ring, module, matrix and number-theory ports. Verify the particular native crate/API and complete selected outputs, especially bases, maps and transformations; not a blanket SageMath replacement. |
-| [Symox](https://pypi.org/project/symox/) | Described by the [package index](https://getsafety.com/packages/pypi/symox) as Rust symbolic mathematics with a SymPy-compatible Python API. | Possible symbolic leaf engine. The native Rust interface, license, supported operations and compatibility remain unverified; do not select it merely because its implementation is Rust. |
+| [Symox](https://github.com/keckj/symox) ([structural sets](https://github.com/keckj/symox/blob/e8d05c733916713167c14ff5a17cb104ef0ad93a/docs/symbolic-sets.md)) | Rust symbolic engine and SymPy-compatible Python API, including native scalar sets and additional structural set objects. | Real candidate for symbolic leaf computations. Source documentation specifies finite power-set enumeration limits and incomplete mixed structural set algebra; evaluate the required domains rather than assume SymPy parity. |
 | [Symplex](https://docs.rs/symplex/latest/symplex/) ([matrix API](https://docs.rs/symplex/latest/symplex/matrix/index.html)) | Native symbolic expressions, exact rational arithmetic, sets, calculus, polynomials and exact matrices, including Hermite and Smith normal forms. | Candidate for exact linear algebra, polynomial, symbolic and lattice ports. Use the actual required exact domain and defining maps; independent acceptance assesses its computations. Its symbolic model or proof export is not mathematical authority for the kernel. |
 | Existing SageMath/passagemath, SymPy, GAP, PARI, FLINT, Singular, Macaulay2, Julia/Catlab/Oscar | Established computational systems with existing routines and existing leaf adapters where available. | Reuse actual supported computations at the leaf owner, through native bindings, a typed adapter or the existing external process contract. Do not rewrite an available algorithm merely to eliminate an engine's private implementation language. |
 
@@ -188,23 +188,58 @@ by calling the product on a pair of strings raised `NotImplementedError`
 with these Sage factors; use its actual enumerated elements and selected
 maps rather than assuming arbitrary point coercions work.
 
-**Alternatives:** SymPy exposes `FiniteSet`, `ProductSet`, `PowerSet`,
-`ImageSet`, `ConditionSet` and symbolic named domains; it is a credible
-alternative and useful for symbolic subsets. A direct test of distinct
-`Symbol`/string-expression atoms in the installed SymPy returned undecided
-nonmembership, so its literal encoding must respect the declared decidable
-symbol equality. [GAP collections](https://docs.gap-system.org/doc/ref/chap30.html)
-provide established finite set operations and are already used for residue
-sets and groups. [Julia sets](https://docs.julialang.org/en/v1/base/collections/)
-provide established collection operations, with CAS implementations available
-through the Julia ecosystem. [Sagebrush](https://sagebrush.space/) is a
-candidate for native research computations; its complete set and selected-map
-interface has not been established here. These are valid engines when the
-required mathematical interfaces are supported. Sage is selected because
-its relevant calls are already available and used in the deployed leaf
-repository. Standard Rust collections are suitable for adapter storage, but
-choosing them instead of a CAS would discard existing mathematical
-implementation coverage for no demonstrated benefit.
+#### Comparative engine selection
+
+Select against the actual category-version obligations, not merely finite
+containers. Sets@0 needs exact symbol equality, membership and cardinality;
+Sets@1 additionally needs products, tagged coproducts, powers and their
+actual maps; Sets@2–3 extend to named domains, finite maps and pullbacks,
+symbolic subsets/images and non-enumerating representations. Later categories
+also need to consume these native results. Prefer existing integrations and
+complete mathematical outputs over the language or size of an engine.
+
+| Candidate and primary source | Evidence and disposition |
+|---|---|
+| SageMath 11.0.beta5 ([Sets](https://doc.sagemath.org/html/en/reference/sets/sage/sets/set.html), [Cartesian products](https://doc.sagemath.org/html/en/reference/sets/sage/sets/cartesian_product.html)) | Installed: the finite-symbol and finite-construction checks above pass. Actual product elements admit native projections; powers have exact cardinalities without enumeration. Named algebraic parents, existing maps and existing Sage set/limit/cardinal/other leaf adapters make reuse particularly direct. Selected for the first finite/named-domain versions, not as a universal set-theory engine. |
+| [SymPy 1.14.0](https://docs.sympy.org/latest/modules/sets.html) | Installed: native `FiniteSet`, `ProductSet`, `DisjointUnion`, `PowerSet`, `ImageSet`, `ConditionSet` and named sets. Finite construction, membership/equality, algebra, products, coproducts and powers passed with exact encoded string atoms. Free `Symbol` and `Str` expressions do not supply decidable distinct-atom membership in these tests. Stronger direct representation for symbolic set expressions; use for the declared symbolic image/predicate ports when appropriate. A Sage-compatible algebraic parent/map and the exact cardinal contract still require appropriate wiring. |
+| [passagemath-categories](https://passagemath.org/docs/latest/html/en/reference/spkg/sagemath_categories.html) | The modular Sage-derived distribution explicitly includes Sets, category constructions, basic rings/fields and combinatorics. Its [Cartesian-product API](https://passagemath.org/docs/latest/html/en/reference/sets/sage/sets/cartesian_product.html) exposes native projections and cardinality. This is an attractive deployment alternative for the same Sage-family adapter, particularly for standalone wheels, not a reason to reimplement the leaf. The actual shared image contains Sage rather than a tested passagemath distribution; verify dependency/API compatibility before switching. |
+| GAP 4.16.1 ([proper sets](https://docs.gap-system.org/doc/ref/chap21.html), [collections](https://docs.gap-system.org/doc/ref/chap30.html), [combinations](https://docs.gap-system.org/doc/ref/chap16.html)) | Installed: `Set`, `Size`, `IsEqualSet`, membership, union/intersection/difference, `Cartesian`, `Combinations` and tagged products pass. `Size(Integers)` returns infinity. A viable finite-set engine; retain existing GAP group and residue computations. The existing Sage limit/parent integrations would require new equivalents or cross-engine mappings if all initial Sets operations moved to GAP. |
+| Julia 1.12.7 ([Base sets](https://docs.julialang.org/en/v1/base/collections/), [Combinatorics.jl](https://juliamath.github.io/Combinatorics.jl/), Oscar) | Installed: Base `Set{String}`, cardinality, membership, equality, algebra and `Iterators.product` pass. Oscar is installed; the standalone Combinatorics package was not found on the active load path. Combinatorics/Oscar/Catlab are candidates for richer constructions; this check does not establish those category interfaces. Native Julia is viable but would require a new leaf-side binding and integration for the selected set ports. |
+| [Macaulay2 1.24.11](https://macaulay2.com/doc/Macaulay2/share/doc/Macaulay2/Macaulay2Doc/html/___Set.html) | Installed: `set`, `#`, membership, `===`, set algebra, `**` product and `subsets` pass on string atoms. An actual alternative for finite sets; its commutative algebra and scheme operations are valuable elsewhere. No existing M2 category provider in this leaf repository; reuse it for appropriate algebraic computations rather than require it to replace existing set/limit integrations. |
+| [Sagebrush](https://github.com/sagemathinc/sagebrush/tree/ee16120cf2d60eb951118768818b5f960d3054ea) | Source and documentation inspected, not installed/executed here. Its Rust engine workspace supplies arithmetic, exact linear algebra, polynomials, number theory and symbolic calculus. The [Magma set catalogue](https://github.com/sagemathinc/sagebrush/blob/ee16120cf2d60eb951118768818b5f960d3054ea/catalog/magma/sets.json) documents `Subsets` for enumerated sets with partial compatibility. The public native-engine inventory and inspected source paths do not establish a ready-made full Sets/selected-map adapter. Candidate for supported mathematical computations; not selected merely for Rust. |
+| [Symox](https://github.com/keckj/symox/tree/e8d05c733916713167c14ff5a17cb104ef0ad93a) | Source inspected, not installed/executed here. The [structural-set documentation](https://github.com/keckj/symox/blob/e8d05c733916713167c14ff5a17cb104ef0ad93a/docs/symbolic-sets.md) describes native finite/product/image/condition sets plus Python structural `PowerSet` and `DisjointUnion` with cardinality/membership. Power-set enumeration is limited to 16 base elements; mixed structural/native set algebra has documented gaps. A meaningful SymPy-compatible candidate, but a switch needs actual behavioral compatibility on the required set domains, not just API-name coverage. |
+
+**Direct comparison in the shared research image, 2026-11-29.** For the
+finite tests the decoded atoms were distinct strings; in SymPy an exploratory
+exact atom code used `Integer(int.from_bytes(b"\x01" + atom.encode("utf-8"), "big"))`
+in a separately selected symbol domain. The leading nonzero byte makes the
+encoding reversible; it is a test encoding, not a prescribed public
+representation. For both Sage and SymPy the two sets of sizes 2 and 3 with
+one shared atom gave a product of size 6, disjoint union of size 5 and
+two-atom power set of size 4. Sage also returned actual product projections,
+the zero-factor product cardinal 1, and the empty times infinite cardinal 0.
+For a 100-element finite base, Sage `Subsets(Set(range(100))).cardinality()`
+returned exactly `1267650600228229401496703205376` without materializing
+the power set. SymPy's `PowerSet(FiniteSet(*range(100)))` returned the same
+integer from its native `__len__()` method, while Python's `len()` raised
+`OverflowError`. Thus SymPy can compute that cardinal but the adapter must
+avoid truncation through Python's index-sized length protocol. These checks
+compare actual APIs, not performance benchmarks or end-to-end leaf tests.
+
+**Decision:** keep the Sage-family implementations as the initial concrete
+Sets/Core(Sets)/Cardinals provider, using the installed Sage and its existing
+adapter/parent/map code. Direct string atom support, exact arbitrary-size
+cardinalities and existing limit and algebraic-parent integration are concrete
+reuse advantages. Reuse SymPy's existing symbolic set constructions for
+later image/condition/interval-style ports when they match the formal domain.
+Passagemath is a compatible-interface deployment candidate subject to actual
+dependency verification. GAP, Julia and M2 are viable engines, rather than
+failed alternatives; use their native computations wherever they reduce work.
+Sagebrush and Symox have specific documented capabilities worth evaluating
+at the relevant category version. This choice is not a claim that Sage is
+globally optimal, fastest, or implements all mathematical sets. It preserves
+one language-neutral contract and lets a category implementation combine
+engines, retaining its actual maps and native values.
 
 The engine API checks are not a completed leaf implementation. The first
 category still needs the upstream typed extent/literal declarations and the

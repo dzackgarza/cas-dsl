@@ -23,10 +23,13 @@ argument/result codecs, handle storage, registration and invocation from the
 contract binding. Retain native objects and actual dependent results. One
 engine process may implement multiple category interfaces.
 
-Select installed SageMath for Sets/Core(Sets)/Cardinals. Reuse the existing
+Select installed SageMath for initial Sets/Core(Sets)/Cardinals, based on the
+[comparative engine evaluation](research.md#comparative-engine-selection). Reuse the existing
 Sage adapters and `Set`, membership, extensional equality and `cardinality()`;
 then its Cartesian products, tagged disjoint unions, subsets, maps and named
-domains. Use the existing Python binding directly. Other categories reuse
+domains. Use the existing Python binding directly. Reuse SymPy's native
+symbolic set constructions for the later image/condition-set ports where
+the declared domain matches. Other categories reuse
 Sage/GAP/SymPy/FLINT/PARI/Singular/Julia/Catlab/Oscar and other existing
 computational implementations. Rust/Serde and PyO3 are options for native
 adapters where useful. Compose available engine routines for missing
