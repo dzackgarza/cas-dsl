@@ -1,23 +1,15 @@
 # cas-dsl
 
-A categorical computer-algebra language for mathematical research, designed
-to make existing computer algebra systems and mathematical libraries compose
-through a common formal interface with minimal new code. Each leaf reuses
-existing computational implementations first and is normally just thin
-wiring to them. Leaves are completely language-agnostic. Mathematical growth
-through categorical relationships and computational growth through independent
-category implementations are separate. Results retain their selected structure
-for reuse in subsequent work. The project does not implement another CAS.
+A categorical computer-algebra language for mathematical research. Use existing
+CAS and mathematical libraries together: construct objects and maps, compute
+answers, and compose the results through independently formalized categorical
+interfaces. The aim is to expose existing computations with minimal new code.
 
-**This repository is the one generic Lean kernel. A leaf is a category
-implementation.** A computational operation is one port of that category;
-an engine may realize several categories. The kernel consumes the mathematical
-authority and the published typed leaf interface. It contains neither concrete
-category definitions nor computational leaves. It owns the public session and
-independent mathematical acceptance.
-
-The [constitution](.specify/memory/constitution.md) fixes these responsibilities
-and the development invariants for every feature, regardless of the current plan.
+Each leaf implements a category. It can use any suitable engine or combination
+of engines, in their natural languages. One common Lean kernel determines
+mathematical meaning, selects the actual declared computations and composes
+their results. The [constitution](.specify/memory/constitution.md) defines
+the purpose and architecture of every implementation.
 
 > Supersedes the archived [lean-cas-dsl](https://github.com/dzackgarza/lean-cas-dsl).
 > The [roadmap](https://github.com/dzackgarza/cas-dsl/issues/1) owns delivery.
@@ -32,36 +24,29 @@ and the development invariants for every feature, regardless of the current plan
 | Category leaves (each implements one versioned category interface) | [leaves](https://github.com/dzackgarza/lean-cas-dsl-leaves), in any language |
 | I/O, opaque handles and session mechanics | Lean using the existing CasContract transport |
 
-The kernel determines the complete mathematical question; a leaf computes its
-selected obligations using existing mathematical software. The checked Lean
-runtime is usable without the surface reader. The public contract supplies
-category signatures, reusable marshalling and invocation/lifetime machinery.
+## Adding a category implementation
 
-**Adding a category implementation.** Use the accepted mathematical interface
-at lean-categories and the corresponding public interface at the contract
-owner. In the engine's own language, bind the constructors, maps and operations
-to its native API and register the implementation. Reuse existing adapters
-and retain actual engine objects and returned maps. The kernel supplies the
-same categorical composition and inherited operations for every implementation.
-For example, a Sage Sets implementation wires the selected finite extent to
-`Set(points)` and cardinality to `S.cardinality()`. The leaf returns the
-declared data; the kernel composes it with other categories.
+Read the accepted category interface from lean-categories and the corresponding
+public contract. Import the existing engine and the released contract binding.
+Connect the declared constructors, maps and operations to the native engine
+calls; register the category version. The shared binding handles invocation,
+data codecs and native-value lifetimes. The kernel supplies categorical
+selection and composition for all registered implementations.
 
-Fix the literal DSL and its independent mathematical acceptance before
-implementation. Establish and freeze the typed kernel–leaf contract with the
-first real leaf. Develop the common kernel and successive versions of actual
-categories concurrently. Every version specifies its formal prerequisites,
-supported interface, existing computational implementation and mathematical
-acceptance. Surface elaboration uses the same checked runtime.
+For example, use Sage's `Set(points)` and `S.cardinality()` to realize
+finite-set construction and cardinality. The leaf returns the declared data;
+the kernel retains the selected object and composes it with other categories.
 
-## Quickstart
+## Development
 
-Once the implementation exists, use `sage-research` (`ghcr.io/dzackgarza/sage:develop`) or the host wrappers:
+Fix literal DSL mathematics and independent acceptance first. Develop the common
+checked Lean runtime with real category leaves, starting with the first category
+version and its actual formal prerequisites. Establish the public contract
+with that real implementation; surface elaboration consumes the same runtime.
 
-```bash
-just build
-just test
-```
+The replacement implementation is under development. Use the shared research
+container (`ghcr.io/dzackgarza/sage:develop`) and the
+[validation guide](specs/001-categorical-research-language/quickstart.md).
 
 ## Specification and development
 

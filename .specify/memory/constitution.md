@@ -4,336 +4,257 @@
 
 ### I. Purpose and unit of mathematical growth
 
-The product is a categorical computer-algebra language for actual mathematical
-research. Its fundamental purpose is to make existing computer algebra systems
-and mathematical software compose through independently formalized categorical
-interfaces, with as little new computational code and adapter glue as possible.
-Researchers construct objects and maps, state propositions, compute answers
-using existing implementations and compose their results across categories and
-engines. This project is not another CAS implementation. Mathematical growth
-and computational growth are independent: a new formal construction acquires
-its interfaces through its declared categorical relationships, and a new
-general operation reaches every object to which it applies. Neither requires
-maintaining a second mathematical hierarchy. Installing, replacing or removing
-an engine cannot change the mathematical questions that may be asked.
+Build a categorical computer-algebra language in which researchers can use
+existing mathematical software together. Formalize the mathematics once in
+lean-categories, implement the common language once in Lean, and expose the
+computations already provided by existing CAS and mathematical libraries
+through small, interchangeable category implementations. The product is the
+composition of these implementations, not another CAS.
 
-**The unit of implementation and extension is a category. A leaf implements a
-category, including a parameterized category family.** A computational port is
-one operation of that interface, not a leaf. An engine or process can realize
-several categories; it is not itself a category. Implement a category in
-successive versions with explicitly stated mathematical domains and interfaces.
-Do not claim an entire category when only a bounded version is implemented.
+A researcher can construct objects and maps, state propositions, compute
+answers, and use the resulting objects and their selected structure in later
+mathematics. Mathematical growth comes from the formal categorical
+relationships. Computational growth comes from implementing their interfaces.
+A new object gains the operations that apply through its structural maps; a
+new general operation becomes usable by all objects to which it applies.
+Extend either side through the same generic mechanisms, without editing
+existing mathematics, leaves or kernel to accommodate each new category.
 
-**There is one generic Lean kernel.** It is not organized into mathematical
-subject modules or successive category-specific interpreters. It consumes
-independently declared mathematical interfaces and actual computational leaves.
-Sets, rings, modules and every other category are consumers of this one kernel.
-Adding a category version through the established mechanisms requires no
-category-specific accommodating change to the kernel. The kernel owns the
-public session and independent mathematical acceptance; it owns neither
-mathematical definitions nor computational leaf implementations.
+A **leaf is an implementation of a category**, possibly a parameterized
+category family. A port is one operation of that interface. An engine can
+realize several categories. Develop versions of each category with explicitly
+stated supported mathematical domains and complete interfaces for those
+domains. There is one common Lean kernel for all categories.
 
 ### II. Mathematical meaning has one independent authority
-The independent mathematical development fixes the definitions, domains, laws, notation,
-constructions, comparison cells, proof procedures and abstract computational obligations
-before an implementation is assessed. The implementation and its providers cannot
-choose their own meaning, admissibility, correctness relation or acceptance expectations.
-An independent mathematical correction may change an erroneous requirement; a failed
-implementation cannot. Computational availability, selection, failure and wrong replies
-do not change the meaning of the same fully selected question.
+
+lean-categories supplies the definitions, domains, parameters, hypotheses,
+laws, notation, constructions, structural functors, comparison cells, proof
+procedures and abstract computational obligations. Establish the mathematical
+interface independently of any engine. Use actual checked Lean declarations
+and their typed relationships as the kernel's semantic input. Grammar
+recognizes syntax; the accepted declarations give it mathematical meaning.
+Generated indexes and serialized exports publish information about the
+declarations; the checked declarations remain authoritative.
+
+A fully selected question has the same meaning, admissibility and expected
+result under every choice, absence, replacement, ordering or behavior of
+computational providers. Correct an erroneous mathematical statement by
+independent mathematical reasoning at its source.
 
 ### III. Composition preserves selected mathematical data
-Retain the actual objects, maps, presentations, parameters, choices, evidence and
-universal data on which each dependent use relies. Equal carriers or definitionally equal
-expressions do not identify different selections or occurrences. The public interfaces of
-accepted categories and their structural functors determine applicable constructions,
-methods and their compositions. Resolve competing mathematical readings only by the
-accepted comparison/equality rules or an explicitly permitted selection; otherwise refuse
-the ambiguity before execution. Parameter projection alone does not license inheritance.
-An accepted new object or operation must participate in the existing generic mechanisms
-without accommodating changes to old definitions or implementations.
+
+Represent each binding occurrence by explicit typed state that retains the
+actual selected objects, maps, presentations, parameters, choices, comparison
+cells and universal data. A selected structure is more than its carrier or
+apex. Carry its defining maps and witnesses into the next operation. Use
+explicit occurrence identity, rather than expression metadata (Expr.mdata)
+or reconstruction from equal expressions, endpoints or printed names.
+
+Resolve applicable interfaces by the declared structural functors and their
+actual object and morphism actions. Compute the complete first-binding
+candidate family for an inherited operation or composite construction.
+Establish agreement for the whole relevant family through the admitted
+comparisons/equalities, or use an explicitly licensed designation of the
+surviving binding. Report unresolved mathematical ambiguity before dispatch.
+If a resource limit interrupts discovery, report incomplete resolution rather
+than a successful judgment on a truncated family. Parameter projection,
+string equality and path ordering supply neither structural inheritance nor
+mathematical agreement.
 
 ### IV. The Lean kernel and the public typed contract
 
-The repository boundaries follow their mathematical responsibilities:
+The following division makes existing mathematics and computational software
+independently reusable.
 
-- **lean-categories** owns all mathematics, including each category's objects,
-  maps, laws, dependent signatures, notation meanings, constructions, structural
-  functors, comparisons and computational obligations.
-- **cas-dsl** is the entire mathematical kernel, in Lean. It interprets source
-  against actual typed declarations, retains checked context and selections,
-  resolves structural inheritance and exact realizations, composes declared
-  operations, admits returned data and discharges propositions by authorized
-  formal procedures. It never computes a leaf's mathematical value.
-- **lean-cas-dsl-leaf-contracts** owns the one published typed category
-  implementation interface and invocation/data protocol. The interface is
-  derived from the accepted mathematics. It defines no mathematics and imposes
-  no provider language. Every call uses the exact selected operation, input
-  form, dependent arguments and realization. Every reply is untrusted data
-  admitted under that contract.
-- **lean-cas-dsl-leaves** supplies independent category implementations against
-  the released contract. A leaf owns its algorithms, private representations,
-  dependencies and internal control logic. It cannot change the mathematical
-  obligation or the conditions of acceptance.
+| Owner | What it supplies |
+| --- | --- |
+| lean-categories | The mathematical authority described in II: accepted typed category interfaces and independently fixed computational obligations. |
+| cas-dsl | One generic Lean kernel: checked reading, structural selection, exact realization selection, generic composition, formal proof discharge, retained context, public session and independent acceptance. |
+| lean-cas-dsl-leaf-contracts | One published typed, language-neutral invocation/data contract; generated category-version signatures and reusable bindings, codecs, registration, dispatch, handles, failures and lifetime services. |
+| lean-cas-dsl-leaves | Actual category implementations, primarily wiring to existing CAS/library code, with native engine objects, algorithms and private representations. |
 
-The entire mathematical kernel is Lean, including the typed runtime interface.
-Surface elaboration is a client of that runtime, not another interpreter or
-a prerequisite for invoking checked mathematical operations. Transport, I/O,
-handle ownership and session mechanics may use a thin statically typed bridge
-where needed, but it cannot interpret mathematics, choose a route or implement
-an operation. A second VM or semantic runtime is not required.
+**Implement a leaf by binding existing mathematical software.** Choose an
+existing CAS or mathematical library that supplies the category's operations.
+Reuse suitable existing implementations and adapters first. In the language
+natural to that engine, import its native API and the published category
+interface, bind the constructors, maps and operations to the existing
+routines, and register the category version. Decode the declared inputs and
+return the actual results and dependent data through the shared binding;
+reuse native values and maps across calls. Combine existing engines and
+routines where useful. Implement genuinely missing computations with
+established algorithms and available primitives.
 
-The kernel and shared contract machinery are statically typed. A leaf,
-including its adapter, may be implemented in any language. The public typed
-contract is a constraint on mathematical inputs, results and invocation,
-not on the implementation language of its providers. Use each existing
-engine's natural public interface. Neither Python nor Rust is a required
-leaf language; do not interpose an unnecessary language bridge. Engine
-libraries and implementation choices never impose dependencies on the kernel.
+Make the shared contract sufficient for this work: a leaf author should be
+able to expose an ordinary existing computation by supplying essentially
+the corresponding engine call. Improve the shared bindings or kernel if
+routine wiring becomes complicated. Select engines by mathematical coverage,
+complete result interfaces and ease of reuse. A replacement set algebra,
+arithmetic engine or symbolic library is contrary to the purpose when the
+required computations already exist. A leaf and its adapter may use any
+language. Use the engine's natural interface and the released binding or
+public protocol; a language-specific SDK is one implementation of the
+contract, not a requirement imposed on other providers.
 
-**The intended leaf is an adapter to existing mathematical software.**
-For each category version, select an existing CAS or mathematical library
-that supplies its interface, preferably an implementation already in use.
-Write the leaf in the language natural to that engine. Import the published
-category interface and the engine library, bind the interface's constructors,
-operations and maps to existing engine calls, and register the category
-implementation. Adapt arguments and results only as needed to preserve the
-declared mathematics. Reuse the same native objects in subsequent calls.
-A leaf may combine suitable libraries and existing leaves. Implement missing
-computations by composing available routines or using established algorithms.
+**Implement the common kernel by consuming the declared interfaces.** The
+entire mathematical kernel and checked runtime are Lean. Its common execution
+path has the following responsibilities:
 
-The shared contract supplies the complete implementable category signatures,
-argument and result representations, reusable codecs, registration, invocation,
-handle ownership and lifecycle machinery. A provider uses the appropriate
-released language binding or speaks the public protocol directly. It should
-be able to contribute an ordinary existing computation by supplying essentially
-the corresponding engine call. When this is difficult, improve the shared
-interface or binding so the same simplification benefits every leaf.
+1. Interpret the question and retain its checked context using the actual
+   typed declarations and selected data of II and III.
+2. Select the exact computational operation, input form and eligible
+   registered realization. At the selected form, zero eligible realizations
+   gives missing implementation, one gives the call, and several require an
+   admitted selection or produce realization ambiguity. Keep the chosen
+   realization and its inputs throughout execution.
+3. Invoke the selected leaf through the single released contract. **All
+   mathematical calculations belong to leaves.** The kernel composes
+   declared calls and may settle propositions by registered formal proof
+   procedures; it computes no declared leaf operation. Neither a kernel
+   literal special case, protocol validation nor a mechanical bridge is a
+   computational implementation. Use the declared mathematical equality or
+   predicate, rather than serialized data, printed terms or raw host equality.
+4. Admit the complete declared result, retain its actual selected fields and
+   owned handles, and pass them to subsequent operations. Keep context and
+   computational state consistent: publish both on success, roll back both on
+   failure or cancellation, and release owned resources according to the
+   contract. Inspection and implementation discovery read checked state and
+   registrations; computational work starts only when demanded.
 
-The kernel consumes registered category implementations through this interface.
-It handles mathematical selection, inherited interfaces, generic composition,
-cross-category calls and the retained mathematical context once for all leaves.
-For a product or lift, for example, it supplies the selected operands and
-dependent data and retains the returned object and defining maps for later
-uses. The leaf performs the actual computation through its engine. The
-independent acceptance exercises the resulting mathematics, regardless of
-which conforming provider computes it.
+The public contract carries exact selected calls, complete typed arguments
+and results, native-value handles and distinct outcomes. Mathematical
+meaning, semantic ambiguity and formal proof discharge belong to Lean.
+Leaf answers are computational data, not formal proof or mathematical
+authority. Ordinary computations do not require proof certificates. Preserve
+invalid, semantic ambiguity, missing implementation, realization ambiguity,
+unavailable, unknown, malformed and internal-error outcomes distinctly.
+An independently judged wrong answer is a computational result, not a new
+failure stratum. Preserve declared exactness and approximation relations. Report the actual selected call's failure rather
+than retrying a different form or realization.
 
-For finite sets the implementation work is to connect the declared extent,
-membership, equality and cardinality to an existing CAS's set constructor,
-membership, equality and cardinality operations. For modules it is to connect
-the actual scalar ring, module and map interface to an existing module
-implementation. The same approach applies to every category. Choose the
-engine by mathematical coverage and ease of reuse. Success means making
-existing computations available and composable through the common language,
-with the least additional computational and integration code.
+For example, for finite sets a leaf binds the declared extent, membership,
+equality and cardinality to a CAS's existing set and cardinality operations.
+The kernel selects the actual set and cardinality functor and composes the
+result with other accepted operations. For a product or lift, it retains the
+returned object and the actual defining maps, so later operations can use
+that selected construction.
 
-For example, in `2 * 3 = 6 in ℤ`, the kernel selects the actual numeral maps,
-inherited operations and equality from the mathematical authority. Leaves
-compute the selected obligations. A registered formal procedure can settle a
-proposition without computing a leaf value. Unfolding a definition into
-registered operations is composition, not permission for the kernel to compute
-their values. Removing a leaf preserves the mathematical question and yields
-the declared missing-implementation outcome; replacement by a conforming leaf
-does not require changing the kernel.
-
-Do not require proof certificates for ordinary computed answers. Invalid,
-ambiguous, unimplemented, unavailable, unknown, malformed and wrong outcomes
-remain distinct. Exactness, approximation relations and selected choices remain
-intact.
+Keep the typed contract and generic shared machinery statically typed;
+language-specific provider bindings use the natural languages of their
+engines. Surface elaboration and notebook clients consume the same checked
+Lean runtime. If transport requires a bridge, give it only mechanical I/O,
+handle, lifecycle and transaction responsibilities. Reuse the released
+contract and its SDKs rather than introducing a second semantic runtime
+or private protocol.
 
 ### V. Prove the claim actually made
-Three obligations must not be conflated:
-1. Semantic safety: for a fixed accepted mathematical context and question, every
-   permitted provider behavior leaves meaning, applicability and expected results intact.
-2. Conditional correctness: assuming the primitive computations satisfy their
-   independently fixed obligations, the generic composition and subsequent uses
-   preserve those obligations and actual selected data.
-3. Delivery: the actual published implementation and providers perform the entire
-   required public workload, including its continuations, protected negative cases
-   and independent extensions.
 
-Kernel evidence observes the actual typed reading, prepared operation and operands,
-route and realization selection, dispatch, reply admission, retained data and later
-uses. A protocol peer or absent registration can exercise these without computing
-a mathematical answer. Numerical correctness is independently assessed using actual
-leaves; it is not a prerequisite for testing a generic kernel mechanism. The full
-end-to-end workloads must still succeed with real leaves.
+Establish three separate properties of the product:
 
-Neither a generic argument nor a passing specimen discharges another obligation.
-Assess against independent mathematics and the unchanged acceptance requirements,
-including the original full-input workloads. Establish general claims at their
-generality; use actual source-to-result executions to establish delivered behavior.
-Acceptance expectations must not be authored to fit the candidate.
+1. Semantic safety: for every accepted context and question, provider
+   behavior leaves meaning, applicability and independently fixed
+   expectations intact.
+2. Conditional correctness: assuming the primitive computations satisfy
+   their declared obligations, generic composition and later uses preserve
+   those obligations and the actual selected data.
+3. Delivery: the published compatible implementation tuple and real leaves
+   execute the entire required public workload, including its continuations,
+   negative cases and independent extensions.
+
+Prove the first two at their stated generality. Test the actual checked
+kernel path, selected requests, admission and retained data; a protocol peer
+or absent registration is appropriate evidence for those mechanisms.
+Assess computational results against independent mathematics, using real
+registered leaves and the complete public acceptance corpus. Keep literal
+mathematical expectations independent of the implementation under test.
+Use real source ambiguities and actual full workloads for their respective
+acceptance requirements. Each test establishes the property and path that it
+actually exercises. Assess delivery by completed mathematical behavior.
 
 ### VI. Development is driven by actual category versions
 
-Fix the public mathematical language and its independent acceptance statements
-before implementing against them. Acceptance uses literal DSL mathematics with
-independently justified expected relations, not backend-specific examples or
-implementation-generated answers. Negative controls specify the required
-outcomes. The acceptance remains fixed while implementations change.
+Begin with the literal mathematical DSL and independently justified
+acceptance statements, including the required failure outcomes and subsequent
+uses. The source questions are the specification, even while executing the
+same checked questions through a direct Lean runtime.
 
-Establish and publish the typed kernel–leaf contract at the beginning of
-development, exercising its actual boundary with the first real category
-implementation. Freeze the compatible interface and protocol version before
-dependent implementations rely on it. Later categories extend the interface
-through the same mechanisms; a necessary incompatible contract correction is
-a deliberate versioned change at the contract owner, not a private dialect or
-a fallback. Freezing is ordinary API versioning, not a seal or approval service.
+Establish the public typed kernel–leaf contract at the beginning of
+development by exercising it with the first real category implementation.
+Publish and pin the compatible interface and protocol version before relying
+on it in subsequent category versions. Use ordinary API versioning for
+necessary interface corrections and the same contract for newly accepted
+categories.
 
-The milestones are versions of individual categories, not subjects, engines or
-serial kernel mechanisms. Each version specifies:
+For each category version:
 
-1. Its exact supported mathematical objects, morphisms, constructors, operations
-   and structural actions, including dependent data and hypotheses.
-2. The actual formal declarations and category-interface dependencies required
-   at lean-categories before implementing the corresponding leaf.
-3. The existing CAS/library interfaces and actual adapter calls that realize
-   the category version with minimal new code. Implement only genuinely missing
-   computations at the leaf owner. Do not plan a new engine where a suitable
-   existing implementation already exists.
-4. Independently true literal DSL statements that exercise the required
-   interface, together with the required negative and continuation cases.
+1. Specify its exact supported objects, morphisms, constructors, operations,
+   structural actions, dependent data and hypotheses, together with literal
+   mathematical acceptance.
+2. Establish its actual required definitions and categorical dependencies in
+   lean-categories.
+3. Connect the published category interface to suitable existing CAS/library
+   code at the leaf owner.
+4. Develop the necessary common Lean kernel mechanisms with that real leaf.
+   Exercise the direct checked runtime, then execute the literal DSL
+   statements through the same runtime and verify all required results.
 
-Develop the common kernel and real category versions concurrently. Establish
-a direct checked runtime path with the first real leaf before spending work on
-surface elaboration. The runtime may initially be unpretty; the literal DSL
-and its mathematical meaning are already specified. The completed category
-version must execute its actual source acceptance through the common kernel.
-A protocol peer can establish a boundary behavior, not mathematical delivery.
-Independent category versions proceed as their actual mathematical dependencies
-permit. No requirement for a complete kernel precedes real leaf development;
-no category-specific interpreter is a substitute for the common kernel.
-
-Missing declarations, ports or engine capabilities are actual work at their
-owning repository; complete them there and return to the consumer. Independent
-authorship concerns the sources of definitions, obligations and acceptance, not
-which contributor may do authorized work. Do not impose credential isolation,
-seals or irreversible approvals to enforce a rule of conduct. If supporting
-machinery obstructs its intended mathematical work, repair or remove it.
-
-## Forbidden constructions
-
-These are explicit prohibitions, not merely examples of undesirable style:
-
-- **Local mathematical authority:** category, constructor, literal, method or operation
-  name tables, hard-coded mathematical IDs and cases, and closed local classifications
-  (such as a `TermKind` enum) that substitute for the upstream typed declarations.
-  Grammar and notation may parse syntax; they may not independently assign mathematics.
-- **Textual semantic recovery:** parsing printed Lean expressions, metadata, edge lists
-  or exported JSON to recover types, declarations, applicability or comparisons in place
-  of the actual checked Lean data. Derived indexes and serialization of already selected
-  data are permitted; they are not independent semantic authorities.
-- **Loss and reconstruction of selections:** discarding a selected route, map, cone,
-  leg, presentation, parameter or witness; reconstructing it from an apex, carrier,
-  category name, printed expression, endpoint match or definitionally equal object;
-  using `Expr.mdata` as an occurrence-identity or selected-structure side channel.
-- **False route resolution:** arbitrary search-depth or candidate-count cutoffs that
-  silently omit admissible readings; agreement by string or edge-list equality;
-  resolving unagreed routes by enumeration order; claiming whole-family agreement after checking
-  only a subset. A resource limit may report incomplete resolution, never a successful
-  mathematical judgment based on the truncated search.
-- **Backend-dependent mathematics:** substituting a category or carrier ID for the
-  selected input form; emitting ordered fallback input forms; choosing by first installed
-  registration, priority, cost, Python type or data shape; retrying a different route
-  or registration after failure. Resolve the mathematical question independently,
-  and retain the exact selected realization. Zero eligible realizations is a missing
-  implementation; multiple eligible realizations without an admitted selection is
-  realization ambiguity.
-- **Interpreter mathematics:** computing a declared leaf operation in the interpreter
-  (including literal special cases), inventing local numeral or transport semantics,
-  or deciding mathematical equality by raw/canonical JSON, printed strings, or host
-  object equality instead of the declared formal or computational predicate.
-- **Reinventing existing functionality:** replacing available suitable CAS/library
-  computations or working adapters with new implementations; adding a local
-  mathematical library, alternate language wrapper or duplicate generic
-  infrastructure instead of binding the existing API.
-- **Inert queries with computational effects:** executing a leaf to answer
-  `implemented` or an inspection/discovery query; treating failed computation as
-  mathematical falsity or a missing registration. Preserve unknown and each failure
-  stratum rather than converting them into a successful result.
-- **Lossy or independently advancing session state:** exporting only category names,
-  descriptors and IDs in place of complete checked context; committing the worker's
-  context separately from its runtime values, or publishing results from a failed cell.
-- **Duplicate execution contracts:** locally copying or forking the leaf SDK,
-  inventing parallel ANF schemas or negotiation protocols, accepting incomplete
-  replies, or maintaining a legacy protocol fallback instead of the released contract.
-- **Obsolete dependencies:** using an archived implementation's package directory,
-  a divergent Lean/Mathlib closure, or a stale export as a substitute for the current
-  authoritative environment.
-- **Synthetic acceptance:** adding production test-only endpoints, fabricating a
-  catalogue diamond to claim source-level ambiguity refusal, hard-coding computed
-  answers to satisfy tests, or treating internal checks, mocks, shortened inputs and passing examples
-  as evidence of the required independent mathematical behavior. Synthetic fixtures
-  may test the mechanism they actually exercise, not stand in for the public path.
-- **Self-serving process:** credential isolation and seals, timing-record integrity
-  machinery, review ledgers, and artificial workflow or feedback restrictions that
-  displace or block the mathematical work they were intended to support.
-
-A construction violating these prohibitions is not a foundation to extend. Remove it
-and implement the required behavior at its proper mathematical or computational owner.
+Work on the common kernel and real category versions together, proceeding
+according to their actual categorical dependencies. Start with the smallest
+real mathematical interface. Develop surface elaboration over the working
+checked runtime; milestones are working category versions. Complete missing
+definitions, contract capabilities and computations at their actual owners
+and integrate them. Supply leaf authors with the accepted mathematical interfaces, released
+contract and engine resources. Derive independent acceptance separately at
+the kernel owner. Independence concerns those mathematical sources, rather
+than credential isolation or which contributor performs the work.
+Use ordinary versioned changes and publish actual working mathematical
+capabilities.
 
 ## Engineering Principles
 
 ### VII. Simplicity and fast feedback serve mathematical correctness
-Use the simplest design that satisfies the full requirements. Minimize new
-code by reusing existing CAS functionality, established mathematical libraries,
-their native APIs and existing infrastructure. Prefer a small adapter to
-reimplementation; prefer eliminating unnecessary glue to building a framework
-to manage it. Reuse is a product requirement, not an optional optimization.
-Keep the ordinary edit-to-result loop fast: exercise the smallest relevant public
-regression with its real dependency closure, keep setup explicit, and reserve
-necessary long runs for completed capabilities and milestones. A slow or incorrect
-feedback loop is a defect to simplify and repair, not a reason to forbid running it. Final workload optimization and independent
-whole-product trials do not block unrelated missing functionality.
 
-Use tiered public-behavior tests and test-first defect repair. Protocol peers check
-protocol and error behavior, not positive mathematical delivery. Retain useful
-application/test logs and compact durable measurements of test and computation costs
-(including setup, fixtures and nested work, with input, environment and revision).
-Measure before optimizing and address the actual dominant cost. Do not turn the
-measurement system, its metadata or its archival integrity into a project of its own.
-Construction and inspection must not force expensive computation without a demand.
+Reuse existing CAS implementations, libraries, bindings and infrastructure.
+Prefer small native engine adapters and common reusable interfaces. Keep
+supporting machinery proportional to the mathematical capabilities it delivers.
+Work in the current shared compatible Lean/Mathlib environment, with released
+dependencies and actual source declarations.
+
+Exercise the smallest relevant real public regression during development.
+Use test-first defect repair, tiered tests and full required acceptance at
+mathematical milestones. Measure actual feedback and computation costs,
+including setup, inputs, environment, revision and nested work. Retain compact
+durable measurements and useful logs. Improve the actual dominant cost;
+keep routine construction and inspection lazy. Final optimization and
+independent whole-product trials proceed alongside other required functionality.
 
 ### VIII. Mathematical delivery versus supporting work
 
-Classify planned work and repository LOC by their actual purpose: mathematical
-implementation, definitions and behavioral tests are product; governance, build
-infrastructure, instrumentation and their tests are support. Necessary support
-remains support. Plan milestones around working mathematical capabilities.
-
-Apply Frontier Simplify when planning. At each mathematical milestone, and during
-prolonged implementation at least once per active day without a milestone review,
-use its audit to compare product and support LOC, recent support-only churn and
-actual mathematical results. Review sooner if a design repeatedly fails or a
-process obstructs the work. The [delivery review](../extensions/frontier-simplify/commands/speckit.frontier-simplify.audit.md)
-gives the measurement method. When machinery rivals the product or growth fails
-to deliver mathematics, challenge the design, delete unnecessary work and replace
-failed abstractions. Restart an implementation when that is simpler than patching.
-Keep the mathematical requirements and genuine behavioral tests.
+Use the native Spec Kit workflow and Frontier Simplify extension. At planning,
+at each mathematical milestone and at least once per active day during
+prolonged implementation, assess actual mathematical results, product versus
+support LOC and recent supporting churn using the
+[delivery review](../extensions/frontier-simplify/commands/speckit.frontier-simplify.audit.md).
+Review sooner when the architecture repeatedly fails or supporting machinery
+obstructs delivery. Simplify or replace the problematic implementation while
+preserving the mathematical requirements and genuine behavioral tests.
+The reviews inform the implementation decisions in the ordinary workflow.
 
 ## Development Workflow
 
-Use Spec Kit to specify, plan, implement and converge on real mathematical
-capabilities. Use the native Frontier Simplify extension hooks.
-Apply them at their named stages, using an existing review if it already covers
-the work. Reviews guide the next implementation decision; they are not new tasks,
-acceptance gates or required reports.
+Use Spec Kit to specify, plan, implement and converge on working mathematical
+category versions. Apply the configured Frontier Simplify hooks at their
+named stages, reusing existing reviews that cover the work. Resolve substantive
+dependencies and defects in the owning artifacts through ordinary source
+changes.
 
 ## Governance
 
-The constitution fixes the purpose, repository ownership, category-as-leaf
-identity, the single Lean kernel, CAS-first reuse, minimal wiring, complete
-leaf-language independence, the typed public boundary, kernel/contract typing
-policy, mathematical acceptance and category-version development principles.
-These govern every feature, including a replacement implementation or a
-regenerated plan. Feature specifications fix user-visible mathematics and
-acceptance; plans select compatible libraries, representations, transport,
-versions, budgets and concrete work order within those invariants. A plan does
-not authorize changing an invariant. Owner directions prevail.
-Constitutional amendments require an explicit owner decision and an ordinary
-versioned source change; use semantic versioning and reconcile affected requirements.
-No additional approval or enforcement machinery is implied.
+The constitution governs every feature and replacement implementation.
+Specifications fix user-visible mathematical behavior and acceptance; plans
+select compatible representations, libraries, versions, transport, budgets and
+work order within these invariants. Owner directions prevail. Amend durable
+principles through an explicit owner decision and an ordinary versioned source
+change, using semantic versioning and reconciling affected requirements.
 
-**Version**: 3.1.0 | **Ratified**: 2026-11-28 | **Last Amended**: 2026-11-28
+**Version**: 3.2.0 | **Ratified**: 2026-11-28 | **Last Amended**: 2026-11-29

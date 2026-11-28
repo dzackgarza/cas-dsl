@@ -1,53 +1,46 @@
 # cas-dsl Agent Instructions
 
-## Purpose and invariants
+## What this project builds
 
-This repository is the single generic Lean kernel of a categorical CAS. Read
-the [constitution](.specify/memory/constitution.md), which governs every feature
-and implementation plan. In particular:
+Make existing computer algebra systems compose through a single categorical
+language. Read the [constitution](.specify/memory/constitution.md) for the
+architecture, actual responsibilities and correctness requirements.
 
-- A leaf **is a category implementation**. A port is an operation of that
-  category; an engine can implement several categories. The kernel contains
-  neither category-specific mathematics nor computational leaves.
-- lean-categories defines mathematics; lean-cas-dsl-leaf-contracts publishes
-  the typed, language-neutral interface; lean-cas-dsl-leaves realizes category
-  interfaces. The Lean kernel consumes them without private engine knowledge.
-- Fix the literal mathematical DSL and independent acceptance first; establish
-  the released typed kernel–leaf contract with the first real leaf. Run the
-  checked Lean runtime before requiring surface elaboration.
-- Milestones are individual category versions with their actual upstream
-  mathematical prerequisites and literal mathematical acceptance. Develop the
-  common kernel and real leaves together, following categorical dependencies.
-- For every category version, find the existing suitable mathematical
-  software, import its native API and the public category interface, bind
-  the declared constructors/maps/operations to the engine calls, and register
-  the category implementation. Reuse native values and actual returned maps
-  across calls. The contract supplies reusable binding, codec, dispatch and
-  lifetime machinery; improve it at its owner if routine wiring is difficult.
-- The kernel is Lean. Choose each leaf and adapter's language to suit its
-  engine, using the released language binding or public protocol. Compose
-  existing computations through the kernel's generic categorical mechanisms.
-- Keep the original acceptance questions and expected outcomes fixed. Test
-  actual mathematical delivery with real category leaves, not synthetic peers
-  or outputs selected to fit the implementation.
+This repository implements the common Lean kernel. Each leaf implements a
+category by wiring its published interface to existing mathematical software
+in the engine's natural language. lean-categories owns the mathematics;
+lean-cas-dsl-leaf-contracts owns the shared typed contract and bindings;
+lean-cas-dsl-leaves owns the computations. The kernel selects and composes
+these implementations using the actual typed mathematical declarations,
+retaining the selected objects and maps. Mathematical calculations belong
+to leaves.
 
-## Grounding and workflow
+## Work on the next mathematical capability
 
-Read the active feature [specification](specs/001-categorical-research-language/spec.md),
-[plan](specs/001-categorical-research-language/plan.md),
-[execution contract](specs/001-categorical-research-language/contracts/execution.md),
+Read the active feature's [specification](specs/001-categorical-research-language/spec.md),
 [literal DSL](specs/001-categorical-research-language/contracts/dsl.md),
-[category versions](specs/001-categorical-research-language/category-versions.md)
+[category versions](specs/001-categorical-research-language/category-versions.md),
+[plan](specs/001-categorical-research-language/plan.md),
+[execution contract](specs/001-categorical-research-language/contracts/execution.md)
 and [tasks](specs/001-categorical-research-language/tasks.md).
 Follow [CONTRIBUTING.md](CONTRIBUTING.md).
 
-Work on main using the native Spec Kit implement/converge workflow and its
-[Frontier Simplify extension](.specify/extensions/frontier-simplify/extension.yml).
-Follow the constitution's review cadence and the configured extension hooks.
-Deliver the first executable category version and its actual prerequisites,
-not a separate infrastructure phase. Use the shared Lean/Mathlib closure,
-not archived dependencies. The [roadmap](https://github.com/dzackgarza/cas-dsl/issues/1)
-owns the original delivery requirements.
+Begin with the selected category version's independent mathematical acceptance.
+Complete its actual formal prerequisites and typed public interface. Connect
+the appropriate existing CAS routines through their native API and contract
+binding. Develop the common kernel with the real category implementation,
+using the checked Lean runtime directly before surface elaboration. Establish
+the released contract with the first real category, and execute the literal
+DSL acceptance through that same runtime.
+
+Use the current shared Lean/Mathlib closure and work directly on main. Follow
+the native Spec Kit implement/converge workflow and
+[Frontier Simplify extension](.specify/extensions/frontier-simplify/extension.yml),
+including the constitution's review cadence. The
+[roadmap](https://github.com/dzackgarza/cas-dsl/issues/1) preserves the complete
+delivery requirements.
+
+## Shared contribution review
 
 > Source: `PR_GUIDANCE.md` in `ai`.
 
