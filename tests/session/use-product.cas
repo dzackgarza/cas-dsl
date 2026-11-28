@@ -1,0 +1,4 @@
+assert |A| = 6
+assert |A × A| = 36
+assert A.is_finite()
+assert ℤ.is_finite() = false

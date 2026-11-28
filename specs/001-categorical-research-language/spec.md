@@ -14,8 +14,13 @@ Mathematical growth and computational growth are independent: formal categorical
 relationships supply applicable interfaces and compositions; computational leaves
 implement the selected obligations. The mathematical kernel is entirely Lean over
 lean-categories. The leaf contract is language-neutral; any host outside Lean is
-only a mechanical bridge. Neither a provider's language nor its libraries dictate
-kernel or host implementation. See constitution IV.
+only a mechanical bridge. This repository owns the generic kernel, public session
+and independent acceptance, not concrete mathematical declarations or computational
+implementations. The stories below are integrated product behavior, not a list of
+category-specific kernel subsystems. Formal declarations and realization code are
+developed in their respective owner repositories. Kernel behavior is independently
+testable with absent registrations or protocol peers; real mathematical acceptance
+additionally requires actual leaves. See constitution I–V.
 
 ## User Scenarios & Testing *(mandatory)*
 
@@ -129,9 +134,11 @@ requests. An absent or changed leaf does not redefine any mathematical question.
 - **FR-005**: Execute the independently specified computational obligations using the
   selected operation and input form; separate formal discharge from computation and
   distinguish all declared error and unknown strata. No backend fallback decides meaning.
-- **FR-006**: Provide reusable set, cardinal, ring, morphism, universal, linear-algebra,
+- **FR-006**: The generic kernel must consume the upstream declarations and registered
+  realizations needed for all set, cardinal, ring, morphism, universal, linear-algebra,
   classifier, lattice, polynomial, scheme, differential, calculus, series and indexed
-  operations sufficient for the complete unchanged public corpus.
+  operations in the complete unchanged public corpus. No category-specific mathematical
+  interpretation or computational implementation is supplied by the kernel.
 - **FR-007**: Retain named bindings and actual result occurrences across successful
   cells; rollback failure/cancellation; maintain precise lifetime of owners, captures,
   lazy/deferred values, selected fields and subsequent uses.
