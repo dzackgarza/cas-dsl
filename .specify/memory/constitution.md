@@ -70,6 +70,63 @@ the work it was designed to support, repair or remove the process. Use ordinary
 mathematical judgment, including elementary algorithms when mature implementations
 are absent; do not turn engineering guidance into a prohibition on doing the work.
 
+## Forbidden constructions
+
+These are explicit prohibitions, not merely examples of undesirable style:
+
+- **Local mathematical authority:** category, constructor, literal, method or operation
+  name tables, hard-coded mathematical IDs and cases, and closed local classifications
+  (such as a `TermKind` enum) that substitute for the upstream typed declarations.
+  Grammar and notation may parse syntax; they may not independently assign mathematics.
+- **Textual semantic recovery:** parsing printed Lean expressions, metadata, edge lists
+  or exported JSON to recover types, declarations, applicability or comparisons in place
+  of the actual checked Lean data. Derived indexes and serialization of already selected
+  data are permitted; they are not independent semantic authorities.
+- **Loss and reconstruction of selections:** discarding a selected route, map, cone,
+  leg, presentation, parameter or witness; reconstructing it from an apex, carrier,
+  category name, printed expression, endpoint match or definitionally equal object;
+  using `Expr.mdata` as an occurrence-identity or selected-structure side channel.
+- **False route resolution:** arbitrary search-depth or candidate-count cutoffs that
+  silently omit admissible readings; agreement by string or edge-list equality;
+  resolving unagreed routes by enumeration order; claiming whole-family agreement after checking
+  only a subset. A resource limit may report incomplete resolution, never a successful
+  mathematical judgment based on the truncated search.
+- **Backend-dependent mathematics:** substituting a category or carrier ID for the
+  selected input form; emitting ordered fallback input forms; choosing by first installed
+  registration, priority, cost, Python type or data shape; retrying a different route
+  or registration after failure. Resolve the mathematical question independently,
+  and retain the exact selected realization. Zero eligible realizations is a missing
+  implementation; multiple eligible realizations without an admitted selection is
+  realization ambiguity.
+- **Interpreter mathematics:** computing a declared leaf operation in the interpreter
+  (including literal special cases), inventing local numeral or transport semantics,
+  or deciding mathematical equality by raw/canonical JSON, printed strings, or Python
+  object equality instead of the declared formal or computational predicate.
+- **Inert queries with computational effects:** executing a leaf to answer
+  `implemented` or an inspection/discovery query; treating failed computation as
+  mathematical falsity or a missing registration. Preserve unknown and each failure
+  stratum rather than converting them into a successful result.
+- **Lossy or independently advancing session state:** exporting only category names,
+  descriptors and IDs in place of complete checked context; committing the worker's
+  context separately from its runtime values, or publishing results from a failed cell.
+- **Duplicate execution contracts:** locally copying or forking the leaf SDK,
+  inventing parallel ANF schemas or negotiation protocols, accepting incomplete
+  replies, or maintaining a legacy protocol fallback instead of the released contract.
+- **Obsolete dependencies:** using an archived implementation's package directory,
+  a divergent Lean/Mathlib closure, or a stale export as a substitute for the current
+  authoritative environment.
+- **Synthetic acceptance:** adding production test-only endpoints, fabricating a
+  catalogue diamond to claim source-level ambiguity refusal, hard-coding computed
+  answers to satisfy tests, or treating internal checks, mocks, shortened inputs and passing examples
+  as evidence of the required independent mathematical behavior. Synthetic fixtures
+  may test the mechanism they actually exercise, not stand in for the public path.
+- **Self-serving process:** credential isolation and seals, timing-record integrity
+  machinery, review ledgers, and artificial workflow or feedback restrictions that
+  displace or block the mathematical work they were intended to support.
+
+A construction violating these prohibitions is not a foundation to extend. Remove it
+and implement the required behavior at its proper mathematical or computational owner.
+
 ## Engineering Principles
 
 ### VII. Simplicity and fast feedback serve mathematical correctness
@@ -125,4 +182,4 @@ Constitutional amendments require an explicit owner decision and an ordinary
 versioned source change; use semantic versioning and reconcile affected requirements.
 No additional approval or enforcement machinery is implied.
 
-**Version**: 2.6.2 | **Ratified**: 2026-11-28 | **Last Amended**: 2026-11-28
+**Version**: 2.7.0 | **Ratified**: 2026-11-28 | **Last Amended**: 2026-11-28
