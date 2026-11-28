@@ -1,7 +1,7 @@
 # Literal CAS language (v1 source contract)
 
 The independently fixed questions in `tests/acceptance/` (32 files),
-`tests/session/` and `tests/category-versions/` are normative source inputs.
+`tests/session/`, `tests/category-versions/` and `tests/spike/` are normative source inputs.
 Their mathematical interpretation is supplied by lean-categories and the
 [original mathematical input contract](https://github.com/dzackgarza/lean-cas-dsl/blob/db211fb/specs/001-categorical-research-language/contracts/mathematical-input.md).
 This file fixes surface notation, not a second mathematical catalogue.
@@ -13,8 +13,7 @@ The direct typed Lean session does not depend on parsing this syntax.
 Unicode identifiers (including Lean quoted names `«…»`) and mathematical
 operator glyphs are accepted. Whitespace and line breaks separate tokens;
 a multiline balanced expression is one expression. `--` begins a line comment.
-Numerals are exact integer/rational expressions unless the selected formal
-domain prescribes approximation. Double-quoted atoms denote formal symbols
+Numerals are exact; a bare scalar numeral uses the admitted integer reading unless the selected formal domain determines another. The chosen real and complex exact domains retain their actual algebraic values. Approximation is an explicitly requested computation with its own result type. Double-quoted atoms denote formal symbols
 with equality of their decoded strings, not variable names or engine expressions.
 Double-quoted test descriptions are labels, not mathematical inputs.
 
@@ -24,21 +23,24 @@ can be empty where the selected declaration admits zero arguments.
 ```ebnf
 item        = statement | "test" identifier string ":" statement ;
 statement   = "let" identifier [":" expression] ":=" expression
+            | identifier ":=" expression
             | "let" identifier ("in" | "∈") expression
-            | "let" identifier "(" patterns ")" ":=" expression
+            | "let" identifier "(" patterns ")" (":=" | "=") expression
             | "assume" identifier ":" expression
             | "context" "do" {item} "end"
             | "inspect" "assumptions"
-            | "assert" ["implemented"] expression ["using" "(" expression ")"] ;
+            | "assert" ["implemented"] expression ["using" "(" expression ")"]
+            | "#capabilities" | "#capability_gaps" | "#canonical_maps"
+            | "#explain_route" expression | expression ;
 patterns    = pattern {"," pattern} ;
 pattern     = identifier | "(" patterns ")" ;
 arguments   = [expression {"," expression}] ;
 atom        = identifier | numeral | string | "(" expression ")"
             | "{" arguments "}"
             | "{" identifier "∈" expression "|" expression "}"
-            | "{" expression "|" identifier "∈" expression "}"
-            | "{" expression {"," expression} "," "..." "}"
-            | "{" graphEntries "}" ":" expression
+            | "{" expression "|" identifier "∈" expression ["," expression] "}"
+            | "{" expression {"," expression} "," "..." ["," expression] "}"
+            | "{" [graphEntries] "}" ":" expression
             | "(" expression "," expression {"," expression} ")"
             | "[" arguments {";" arguments} "]"
             | "|" expression "|"
@@ -61,7 +63,7 @@ left except nonassociative relations):
 | Arrow `→` | 55 |
 | Map abstraction `x ↦ e`, tuple-pattern abstraction | 51 |
 | Placement `e in C` and `e in C using (proof(...))` | 50 |
-| Relations `= ∈ ∉ ⊆ ≤ < is` | 45 |
+| Relations `= ≠ ∈ ∉ ⊆ ≤ < is` | 45 |
 | Conjunction `and` | 35 |
 
 A prefix construction or registered map selection is an expression at atom
@@ -116,6 +118,132 @@ when no type is inferable. The same registered mechanism applies to finite
 literals in any admitted domain with decidable equality. The required formal
 object, literal, extent construction, evidence and computational ports are
 lean-categories work before the corresponding leaf version.
+
+## Selected finite algebraic structures
+
+The independent source file tests/category-versions/algebra-v0.cas exercises
+finite algebraic structures on actual labeled extents, not only structures
+forgotten from named rings. The required mathematical constructors are
+Magma(X,m), Semigroup(X,m), Monoid(X,m,u), Group(X,m,u,j), and their
+Additive-prefixed analogues. Here m : X × X → X is an actual total map;
+u : X is the chosen unit (additive zero), and j : X → X is the selected
+inverse (additive negation). Construct the actual corresponding category
+objects by the accepted declarations and classifier/structure maps; require
+the appropriate associative, unit and inverse laws only for the relevant
+structure. For the finite graph presentations, formal admission can use
+independently checked finite decidability of those laws. GroupMap(G,H,h)
+admits the actual map h on the selected underlying carriers with the
+group-homomorphism laws. The same selected operation and map survive
+forgetting. The constructor and evaluation interfaces must be registered
+at lean-categories if absent; the spellings are source obligations, not
+claims that those registrations already exist.
+
+The flip table is nonassociative: m(m(a,a),a)=a but m(a,m(a,a))=b.
+The left-zero operation is associative since both triple products equal
+the first operand. The xor table is the transported addition table of
+Z/2 under a↔0, b↔1, hence associative with identity a and both elements
+self-inverse. These prove the fixture's actual structure admissions and
+the negative semigroup case independently of any engine response.
+
+## Recovered spike notation and declared interfaces
+
+Use the historical [language requirements](https://github.com/dzackgarza/lean-cas-dsl/blob/db211fb/specs/001-categorical-research-language/research/spike-inventory.md#features)
+and the independent [recovery source questions](../../../tests/spike/README.md).
+(The latter are under tests/spike at the repository root.) The following
+forms specify the mathematical reading; they are not names of private
+engine methods. Register their actual declarations at lean-categories
+before implementing their corresponding leaf ports.
+
+- A declared ranked set admits indexing at its actual realized positions.
+  X[k] is application of the selected nth map, not a polynomial constructor
+  in that reading. RankedIntegers() and RankedRationals() denote
+  EnumeratedSetCat objects with the chosen Mathlib Denumerable.ofNat
+  bijections and their inverses. RankedSingleton(S) selects the unique
+  ranking by Fin 1 of the extent of an admitted singleton S; its singleton
+  evidence must come from the mathematical authority. A computed cardinal
+  alone is not that formal evidence. An unranked set has no nth reading.
+- A bounded progression {a,b,...,c} in an admitted arithmetic domain uses
+  the selected nonzero step b-a and the compatible endpoint; the extent
+  consists of the terms up to that endpoint. An unbounded progression
+  uses its selected index domain and is lazy. Comprehensions with a guard
+  use the actual selected subset and image maps; the comma guard restricts
+  the stated binder domain. An image of a constant on a nonempty domain
+  is its singleton, not an enumeration of the domain.
+- For nonzero integer input, factorization() returns the normalized unit
+  and finite multiset of positive prime factors. The unit is an integer
+  unit, support() gives its prime support, multiplicity(p) gives the
+  count, and product() reconstructs the input. Zero does not admit this
+  nonzero domain. On integers is_prime means the prime-element predicate
+  (so negative associates are allowed), distinct from Nat.Prime.
+  Polynomial factorization uses the existing declared nonzero input,
+  polynomial unit and multiset of normalized factors. The returned
+  factors_with_multiplicity() retains its multiset and admits size(),
+  support() and multiplicity. Polynomial roots() retains the existing
+  finite root support; roots_with_multiplicity() returns the actual
+  Mathlib Polynomial.roots multiset on the admitted domain. The multiset
+  size is total multiplicity, not set cardinality. On finite cardinal
+  values, exponentiation is Cardinal.power with its finite result, not
+  exponentiation on a syntactic set description.
+- sqrt uses the selected nonnegative real square root in its admitted
+  real reading; on the complex domain the principal branch is selected,
+  with the positive imaginary root on the negative real axis. Exact
+  algebraic points carry the selected inclusion into the real or complex
+  field. For approximate(x, ε), admit ε as a positive rational and
+  return the selected exact source x, rational value q, requested ε
+  and a rational positive error bound δ ≤ ε with |q-x| < δ. The named
+  projections source(), value(), tolerance() and error_bound() read
+  those actual fields. The approximation result is not itself a
+  scalar or proof. The historical map x to ℝ/O(ε) notation is an alias
+  for this choice-bearing request, not formation of a quotient ring.
+- PrincipalIdeal(R,a) denotes the ideal generated by the actual element a
+  of the selected ring R. In this workload R is commutative; for integer
+  ideals use the actual Ideal.span singleton and its admitted equality
+  interface. RestrictedRegularModule(R,S,q) uses the supplied scalar
+  homomorphism q. Its annihilator is a value in the declared ideal
+  category at R. The module's carrier is accessed by its structural
+  route or selected underlying functor, not by identifying a module with
+  a bare set.
+- Modules(R) denotes the fixed-ring family application at the selected R.
+  A tuple-pattern lambda into a module is admitted as a module morphism
+  only by its actual linearity evidence; support the coordinate-linear
+  formulas in the recovered source. A matrix acting on a tuple is a
+  single application to that vector. PolynomialDerivativeLinearMap(K)
+  for the selected characteristic-zero field K denotes the K-linear
+  polynomial derivative on the polynomial module. ConstantPolynomialSubmodule(K)
+  denotes the subobject of that very module given by the constants map,
+  not a different set object. Their kernel/equality uses the actual
+  subobject interface.
+- R[[t]]/(t^n) is the selected quotient by the ideal generated by t^n
+  (n a natural number); the corresponding map is the quotient
+  homomorphism. R[[t]]/O(t^n) denotes truncation to that precision for
+  display, with the actual quotient value, not a new field. Compare
+  truncated series in that quotient; [t^k]f for the untruncated f reads
+  its actual coefficient map. The coefficientwise map of formal series
+  along an admitted ring inclusion retains that map. The Taylor and
+  series constructors keep the actual callable coefficient descriptions
+  and summability evidence rather than eager finite approximations.
+
+The spelling aliases NN, ZZ, QQ, RR, CC and their backslash variants,
+->, |->, and the historical relation aliases resolve to the same declared
+mathematical notation. Bare assignment is checked binding syntax.
+A bare expression displays its result; a bare proposition may display
+true, false or unknown without being an assertion. Reserved e and i
+cannot be rebound; ordinary registered constants such as d and π can
+be shadowed by an admitted local binding. Parenthesized receivers, explicit
+ascriptions and local names use the same typed reader. The generic
+contributed syntax extension must preserve the formal selection boundary.
+
+The diagnostics above are inert queries over the committed checked
+environment and public registrations. Expose the selected mathematical
+route, actual comparisons, declaration anchors and available native
+implementation provenance without executing a computation. Render the
+mathematical value once, using LaTeX when available and useful plain text
+otherwise. A choice or error bound accompanies the result it qualifies.
+A real notebook cell may also contain an ordinary Lean command through
+the supported Lean client; document-order rerun uses the same live
+session. Preserve the full independent display, diagnostic, failure
+and extension behavior of the original spike; the archived private
+runtime, installers and provider-specific routes are not the architecture.
 
 ## Reading and execution
 

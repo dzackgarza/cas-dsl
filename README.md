@@ -39,14 +39,24 @@ the kernel retains the selected object and composes it with other categories.
 
 ## Development
 
-Fix literal DSL mathematics and independent acceptance first. Develop the common
-checked Lean runtime with real category leaves, starting with the first category
-version and its actual formal prerequisites. Establish the public contract
-with that real implementation; surface elaboration consumes the same runtime.
+Build a usable graph of concrete category implementations: finite sets and
+maps with their actual predicate/cardinality interfaces; exact scalar and
+algebraic parents and maps; ordinary modules, kernels, quotients and ideals;
+then deeper algebraic, symbolic and formed mathematics. Develop these
+interfaces together as the actual selected mathematical dependencies permit.
+Recover the original spike's valid mathematics and language capabilities as
+well as the complete independently specified successor workloads.
+
+A category version defines supported domains, not a new category or a
+restriction on the mathematical meaning of its operations. Each has its own
+specification and research at the computational owner. Specify the literal
+mathematical questions first; establish the public typed contract with the
+first real category implementations. Develop the common checked Lean runtime
+and its surface reader with those consumers. See the [mathematical scaffolding](specs/001-categorical-research-language/research.md#mathematical-scaffolding)
+and [category-version milestones](specs/001-categorical-research-language/category-versions.md).
 
 The replacement implementation is under development. Use the shared research
-container (`ghcr.io/dzackgarza/sage:develop`) and the
-[validation guide](specs/001-categorical-research-language/quickstart.md).
+container and [validation guide](specs/001-categorical-research-language/quickstart.md).
 
 ## Specification and development
 

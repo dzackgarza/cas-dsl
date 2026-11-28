@@ -1,0 +1,109 @@
+let p(x) := x³ - 2x + 1 in ℤ[x]
+let pQ := map p to ℚ[x]
+test spike.P10.factor "The cubic factors by the root one; the quadratic discriminant is five":
+  assert (pQ in ℚ[x] ∖ 0).factors() = {x - 1, x² + x - 1}
+test spike.P10.evaluate "Coefficient inclusion preserves the root one":
+  assert pQ(1) = 0
+test spike.P11.coefficient_inclusion "Integral coefficients embed in the rationals":
+  assert p ∈ ℚ[x]
+test spike.P11.half_not_integral "A rational half is not an integral constant polynomial":
+  assert 1/2 ∉ ℤ[x]
+test spike.P11.half_rational "One half is a rational constant polynomial":
+  assert 1/2 ∈ ℚ[x]
+test spike.P11.nonintegral_coefficient "The constant coefficient is one half":
+  assert x + 1/2 ∉ ℤ[x]
+test spike.P12.integer_roots "The quadratic factor has no rational roots":
+  assert (p in ℤ[x] ∖ 0).roots() = {1}
+let p2(x) := x² - 3x + 2 in ℚ[x]
+test spike.P12.two_roots "Factor as (x-1)(x-2)":
+  assert (p2 in ℚ[x] ∖ 0).roots() = {1, 2}
+let p1(x) := 2x - 1 in ℚ[x]
+test spike.P12.half_root "The unique root of two x minus one":
+  assert (p1 in ℚ[x] ∖ 0).roots() = {1/2}
+let dbl(x) := x² - 2x + 1 in ℚ[x]
+test spike.P13.support "The polynomial is (x-1)^2; its support of roots has one element":
+  assert (dbl in ℚ[x] ∖ 0).roots() = {1}
+let mult := (dbl in ℚ[x] ∖ 0).roots_with_multiplicity()
+test spike.P13.total_multiplicity "The actual multiset has total multiplicity two":
+  assert mult.size() = 2
+test spike.P13.multiplicity "The root one occurs twice":
+  assert mult.multiplicity(1) = 2
+test spike.P13.multiset_support "Its underlying root support has one element":
+  assert mult.support() = {1}
+let q(x) := x² - 2 in ℚ[x]
+test spike.P14.surds "Both opposite square roots are in the complex coefficient field":
+  assert ((map q to ℂ[x]) in ℂ[x] ∖ 0).roots() = {√2, -√2}
+let ps(x) := x - √2 in ℂ[x]
+test spike.P14.linear_surd "A monic linear polynomial has the displayed unique root":
+  assert (ps in ℂ[x] ∖ 0).roots() = {√2}
+let pi(x) := x - i in ℂ[x]
+test spike.P14.linear_i "The imaginary unit is the root":
+  assert (pi in ℂ[x] ∖ 0).roots() = {i}
+let pn(x) := x² + 1 in ℂ[x]
+test spike.P14.complex_pair "The two square roots of minus one":
+  assert (pn in ℂ[x] ∖ 0).roots() = {i, -i}
+let pc1(x) := x - (1 + 2i) in ℂ[x]
+test spike.P14.linear_complex "The displayed complex coefficient is the unique root":
+  assert (pc1 in ℂ[x] ∖ 0).roots() = {1 + 2i}
+let p5(x) := x^5 - x^4 - x^3 + x² - 2x + 2 in ℤ[x]
+test spike.P15.factor "The polynomial is (x-1)(x²-2)(x²+1)":
+  assert (p5 in ℤ[x] ∖ 0).factors() = {x - 1, x² - 2, x² + 1}
+test spike.P15.rational_roots "Neither quadratic factor has rational roots":
+  assert ((map p5 to ℚ[x]) in ℚ[x] ∖ 0).roots() = {1}
+let roots := {a ∈ ℂ | p5(a) = 0} in 𝒫(ℂ)
+test spike.P15.complex_roots "The two quadratics each have two distinct complex roots, distinct from one":
+  assert roots = {1, √2, -√2, i, -i}
+test spike.P15.count "The five displayed roots are distinct":
+  assert |roots| = 5
+test spike.P15.sum "Opposite roots cancel":
+  assert ∑_{a ∈ roots} a = 1 in ℂ
+test spike.P15.product "Product of the two radical roots is minus two, product of i and minus i is one":
+  assert ∏_{a ∈ roots} a = -2 in ℂ
+let pc := map p to ℂ[x]
+test spike.P16.placement "The actual coefficient map lands in complex polynomials":
+  assert pc ∈ ℂ[x]
+test spike.P16.degree "The leading coefficient remains one":
+  assert pc.deg() = 3
+test spike.P16.evaluate_one "One is the integer linear factor's root":
+  assert pc(1) = 0
+test spike.P16.evaluate_plus "Quadratic formula for x²+x-1":
+  assert pc((-1 + √5)/2) = 0
+test spike.P16.evaluate_minus "The second root from the quadratic formula":
+  assert pc((-1 - √5)/2) = 0
+let lr(x) := 2x² - 2 in ℚ[x]
+let factorLR := (lr in ℚ[x] ∖ 0).factorization()
+test spike.P17.unit "With monic factors, the unit equals the leading coefficient":
+  assert factorLR.unit() = 2 in ℚ[x]
+test spike.P17.product "The full actual factorization reconstructs the polynomial":
+  assert factorLR.product() = lr
+let factorOne := (1 in ℚ[x] ∖ 0).factorization()
+test spike.P17.one "The constant unit one has empty irreducible factor support":
+  assert factorOne.product() = 1 in ℚ[x]
+let neg(x) := -2x - 2 in ℤ[x]
+let factorNeg := (neg in ℤ[x] ∖ 0).factorization()
+test spike.P17.negative_unit "Normalize integer polynomial irreducibles by positive leading coefficient":
+  assert factorNeg.unit() = -1 in ℤ[x]
+test spike.P17.negative_product "The unit and irreducible factors reconstruct the negative polynomial":
+  assert factorNeg.product() = neg
+test spike.P18.multiply "Distributivity of the two linear factors":
+  assert (1 + 2x) · (1 + 3x) = 1 + 5x + 6x² in ℤ[x]
+test spike.P18.evaluate "Eight minus four plus one":
+  assert p(2) = 5 in ℤ
+let twiceSquare(x) := 2x² in ℤ[x]
+let threeMinus(x) := 3 - x in ℤ[x]
+test spike.P18.square_eval "Twice nine":
+  assert twiceSquare(3) = 18
+test spike.P18.linear_eval "Three minus one":
+  assert threeMinus(1) = 2
+let r := map p to ℚ[x]
+let rroots := {a ∈ ℂ | r(a) = 0} in 𝒫(ℂ)
+test spike.K05.roots "The cubic is the linear factor times x²+x-1":
+  assert rroots = {1, (-1 + √5)/2, (-1 - √5)/2}
+test spike.K03.sum "The sum of the two quadratic roots is minus one":
+  assert ∑_{a ∈ rroots} a = 0
+test spike.K04.product "The product of the two quadratic roots is minus one":
+  assert ∏_{a ∈ rroots} a = -1
+test spike.P17.one_factors "A unit has no irreducible factors":
+  assert factorOne.factors_with_multiplicity().size() = 0
+test spike.P17.negative_content "The nonunit constant factor two is retained over integers":
+  assert factorNeg.factors_with_multiplicity().support() = {2, x + 1} in 𝒫(ℤ[x])

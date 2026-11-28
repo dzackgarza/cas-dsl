@@ -314,3 +314,43 @@ leaf repository. This analysis is based on inspected declarations and
 historical workload sources; the current full typed catalogue and
 computation closure must be checked on the compatible published tuple
 before treating any of these versions as executable.
+
+
+### Check against the typed imported catalogue
+
+The shared Lean environment was queried through LeanCategories.Catalogue.Semantics
+and semanticState rather than a printed-metadata parser. On the installed
+prebuilt catalogue it returned 96 categories and 58 immediate structural edges.
+The actual edges include Sets ↔ Subobjects(Sets) and Core(Sets) ↔
+Core(Subobjects(Sets)). Cardinality is nonstructural from Core(Sets) to
+Cardinals; the point/subset predicate functors start at Core(Subobjects(Sets)).
+The modules fibre inclusion is structural; reindexing, underlying and
+projection are nonstructural in the queried state. Rank and annihilator have
+distinct actual cardinal/ideal result categories. Kernel/image/cokernel
+constructions retain their actual subobject or quotient interfaces.
+
+The query also exposes a stale-build discrepancy: the inspected
+Algebra/ComputationDerivations.lean declares the ring-to-semiring and
+semiring-to-monoid routes, and Algebra/AdditiveOperations.lean declares the
+additive-group-to-additive-monoid route, but those edges were not present in
+the imported prebuilt state. Thus this is evidence about the installed
+typed state, not proof that it is the complete current source catalogue.
+Resolve the shared source/build tuple before interface release and before
+claiming whole-family agreement or coverage. Do not derive a competing
+catalogue from this observation.
+
+The selected Mathlib Denumerable equivalences were evaluated independently
+on indices 0 through 4: integers give 0, -1, 1, -2, 2 and rationals give
+0, -1, -1/2, 1, 1/2. These are the choices used by the named ranking
+obligations, not a canonical ordering of every countable set. The actual
+chosen ranking and inverse are part of the formal interface.
+
+The category research records the subsequent native API probes on the
+installed Sage/GAP image. In particular finite labeled operation tables,
+factorization units and multiplicities, principal integer ideals, exact
+complex square roots, rational interval endpoints, repeated polynomial
+roots, exact matrix kernels/images and lazy power-series coefficient
+evaluation were exercised. These verify individual native APIs, not the
+complete leaf, shared contract or checked runtime. The independent
+recovery source and its mathematical justification live in
+[tests/spike](../../tests/spike/README.md).

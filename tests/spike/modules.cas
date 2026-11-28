@@ -1,0 +1,23 @@
+let R := ℤ in Rings
+let Scomm := ZMod(4) in CommutativeRings
+let S := view Scomm along «fun.commutative_rings.ring»()
+let q := map integerCoefficients(Scomm) along «fun.commutative_rings.ring»()
+let F := RestrictedRegularModule(R, S, q)
+test spike.R01.annihilator "An integer kills the module exactly when it kills the class of one":
+  assert F.annihilator() = PrincipalIdeal(R, 4)
+test spike.R02.cardinality "The underlying set has four residue classes":
+  assert F.cardinality() = 4
+test spike.R02.member "Two denotes a residue in the actual module carrier":
+  assert 2 ∈ F
+test spike.R03.set_eq "The underlying carrier consists of the four residue classes":
+  assert F.set_eq({0, 1, 2, 3} in 𝒫(ZMod(4) in Sets))
+let Tcomm := ZMod(12) in CommutativeRings
+let T := view Tcomm along «fun.commutative_rings.ring»()
+let q12 := map integerCoefficients(Tcomm) along «fun.commutative_rings.ring»()
+let G := RestrictedRegularModule(R, T, q12)
+test spike.R01.twelve "An integer annihilates the quotient iff it is divisible by twelve":
+  assert G.annihilator() = PrincipalIdeal(R, 12)
+test spike.R01.generator_action "Four kills every class in the first module":
+  assert 4 • 1 = 0 in F
+test spike.R01.nonannihilator "Two does not kill the class of one":
+  assert (2 • 1 = 0 in F) = false

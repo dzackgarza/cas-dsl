@@ -37,7 +37,7 @@ no archived checkout or separate Lean/Mathlib installation.
 ## First work: specify and freeze the public interfaces
 
 1. Fix the [literal mathematical DSL](contracts/dsl.md), all 32 original .cas files,
-   and the supplemental category-version source cases. These are independently true
+   and the supplemental category-version and [spike-recovery source cases](../../tests/spike/README.md). These are independently true
    mathematical questions (plus explicitly designated negative controls). Define
    their meaning before building code; preserve their assertions.
 2. Finish and release the kernel–leaf contract at its owning repository: one
@@ -84,16 +84,16 @@ dependency revision. Correct a missing formal declaration there, not in the
 kernel or leaf. Use the published concrete contract to implement the category at
 lean-cas-dsl-leaves (implementation issue [#8](https://github.com/dzackgarza/lean-cas-dsl-leaves/issues/8)).
 For every version: perform the selected computations via the real leaf, then
-execute the specified literal DSL cases through the same kernel. A finite version
-has a stated supported domain, not falsely complete Sets. Missing operations
+execute the specified literal DSL cases through the same kernel. A version has concrete port domains and retained outputs, not falsely
+complete Sets. Computation and formal interpretation remain independent. Missing operations
 outside it remain missing implementations, not type errors.
 
 The public DSL implementation follows the direct runtime path, rather than
 blocking category work on parser completeness. Add the generic reader, dependent
 selection, proof discharge, declared transport, and session mechanics as needed by
 the already fixed source cases. The old five user stories remain full integration
-requirements, not five sequential source-module tasks. The full mathematically valid original spike (including requirements absent
-from the fixed corpus), all 153 permanent and 134 positive extension assertions, all protected controls, live notebook, frozen
+requirements, not five sequential source-module tasks. The full mathematically valid original spike (including the added source
+questions and protected negative cells), all 153 permanent and 134 positive extension assertions, all protected controls, live notebook, frozen
 extension trials, 99-root and full RX-LIFT budgets remain due. Preserve the broader
 B0/parity and research-consumer requirements in spec.md.
 

@@ -1,0 +1,89 @@
+test spike.N11.complex "The two coordinates are real":
+  assert 2 + 2i ∈ ℂ
+test spike.N18.sqrt8 "Both sides are nonnegative and square to eight":
+  assert sqrt(8) = 2 · sqrt(2) in ℝ
+test spike.N18.sqrt9 "The nonnegative square root of nine":
+  assert sqrt(9) = 3 in ℝ
+test spike.N18.sqrt_half "Both sides are nonnegative and square to one half":
+  assert sqrt(1/2) = (1/2) · sqrt(2) in ℝ
+test spike.N18.sqrt_negative "Principal complex square root has nonnegative imaginary part on the negative real axis":
+  assert sqrt(-4) = 2 · i in ℂ
+test spike.N19.square "The defining equation of the positive square root":
+  assert sqrt(2) · sqrt(2) = 2 in ℝ
+test spike.N19.conjugate_product "One minus two":
+  assert (1 + sqrt(2)) · (1 - sqrt(2)) = -1 in ℝ
+test spike.N19.power "Square the same exact algebraic value":
+  assert sqrt(2)^2 = 2 in ℝ
+test spike.N19.inverse "Multiply numerator and denominator by the positive root":
+  assert 1/sqrt(2) = (1/2) · sqrt(2) in ℝ
+test spike.N20.irrational "A reduced rational square root of two would have both numerator and denominator even":
+  assert √2 ∉ ℚ
+test spike.N20.nonreal "Imaginary coordinate two is nonzero":
+  assert 2 + 2i ∉ ℝ
+let a := sqrt(2) in ℝ
+test spike.N21.imag "The real-to-complex inclusion has imaginary coordinate zero":
+  assert a.im() = 0
+test spike.N21.real "The real coordinate recovers the included real":
+  assert a.re() = a
+test spike.N21.bar "Conjugation fixes the real line":
+  assert a.bar() = a
+test spike.N21.abs "The chosen square root is positive":
+  assert |a| = a
+test spike.N21.negative_abs "One is less than the positive square root of two":
+  assert |1 - a| = a - 1
+test spike.N27.real_to_complex "The selected inclusion preserves the integer three":
+  assert (map (3 in ℝ) to ℂ) = 3 in ℂ
+let S := {√2, -√2} in 𝒫(ℝ)
+test spike.F16.algebraic_sum "Opposite real roots cancel":
+  assert ∑_{x ∈ S} x = 0 in ℝ
+test spike.F16.algebraic_product "The product is minus two":
+  assert ∏_{x ∈ S} x = -2 in ℝ
+
+let ap := approximate(a, 1/10^10)
+test spike.N17.error "Actual returned rational is within the requested tolerance":
+  assert |ap.value() - a| < 1/10^10
+test spike.N17.source "Retain the same exact real, not the rounded number as a replacement":
+  assert ap.source() = a
+test spike.N17.tolerance "The requested tolerance is retained":
+  assert ap.tolerance() = 1/10^10 in ℚ
+test spike.N17.achieved "The reported rational error bound is a positive bound no larger than the request":
+  assert 0 < ap.error_bound() and ap.error_bound() ≤ ap.tolerance() and |ap.value() - a| < ap.error_bound()
+let ap2 := approximate(a, 1/100)
+let ap3 := approximate(a, 1/2^53)
+let ap4 := approximate(1/3 in ℝ, 1/3)
+let ap5 := approximate(3 in ℝ, 1/100)
+let ap6 := approximate(1/a, 1/10^10)
+let ap7 := approximate(-a, 1/10^10)
+test spike.N17.hundredth "Choice of approximation is constrained by its actual error":
+  assert |ap2.value() - a| < 1/100
+test spike.N17.binary_tolerance "The tolerance remains exact rational data":
+  assert |ap3.value() - a| < 1/2^53
+test spike.N17.rational_input "Approximation of a rational real":
+  assert |ap4.value() - 1/3| < 1/3
+test spike.N17.integer_input "Approximation of the integer three as a real":
+  assert |ap5.value() - 3| < 1/100
+test spike.N17.inverse_input "Approximation of the actual inverse radical":
+  assert |ap6.value() - 1/a| < 1/10^10
+test spike.N17.negative_input "Approximation of the negative radical":
+  assert |ap7.value() + a| < 1/10^10
+
+test spike.Q01.irrational_member "The positive root of two is complex and not rational":
+  assert √2 ∈ ℂ - ℚ
+test spike.Q01.nonreal_member "Nonzero imaginary coordinate excludes rationals":
+  assert 2 + 2i ∈ ℂ - ℚ
+test spike.Q01.rational_excluded "The integer one belongs to the included rationals":
+  assert 1 ∉ ℂ - ℚ
+test spike.Q01.half_excluded "One half belongs to the included rationals":
+  assert 1/2 ∉ ℂ - ℚ
+test spike.Q01.two_roots "Both opposite square roots are irrational":
+  assert {√2, -√2} ⊆ ℂ - ℚ
+test spike.N07.nonrational_real "The real sqrt(2) is not in the image of the rationals":
+  assert (ℝ ⊆ ℚ) = false
+test spike.N07.nonintegral_rational "One half is not in the image of the integers":
+  assert (ℚ ⊆ ℤ) = false
+test spike.N07.integer_real "Composite of the selected integer-rational and rational-real inclusions":
+  assert ℤ ⊆ ℝ
+test spike.N07.rational_complex "Composite of the selected rational-real and real-complex inclusions":
+  assert ℚ ⊆ ℂ
+test spike.N07.natural_integer "The usual inclusion of nonnegative integers":
+  assert ℕ ⊆ ℤ

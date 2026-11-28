@@ -1,0 +1,52 @@
+let f := x ↦ 3x² + x + 1 in ℚ[x]
+let dlinear := PolynomialDerivativeLinearMap(ℚ)
+let K := dlinear.ker()
+test spike.I01.kernel "In characteristic zero the derivative vanishes exactly on constants":
+  assert K = ConstantPolynomialSubmodule(ℚ)
+test spike.I03.coset "Two representatives differing by a constant give the same primitive coset":
+  assert ∫ f dx = x³ + (1/2)x² + x + 7 + ℚ
+test spike.I04.cardinality "Translation by a primitive bijects the rational constants with the coset":
+  assert |∫ f dx| = ℵ₀
+let Fs := {h ∈ ∫ f dx | h(0) = 0} in 𝒫(ℚ[x])
+let orderedFs := RankedSingleton(Fs)
+let F := orderedFs[0]
+test spike.I06.selected_primitive "The unique primitive with value zero at zero":
+  assert F = x³ + (1/2)x² + x in ℚ[x]
+test spike.I09.member "The derivative of the chosen primitive is f":
+  assert F ∈ ∫ f dx
+test spike.I09.at_zero "All displayed monomials have positive degree":
+  assert F(0) = 0
+let Gs := {h ∈ ∫ f dx | h(0) = 5} in 𝒫(ℚ[x])
+let orderedGs := RankedSingleton(Gs)
+let G := orderedGs[0]
+test spike.I10.selected_primitive "The primitive differs from F by the constant five":
+  assert G = x³ + (1/2)x² + x + 5 in ℚ[x]
+test spike.I10.at_zero "The value is the added constant":
+  assert G(0) = 5
+
+test spike.L03.nonconvergence "Sine takes values one and minus one on two sequences tending to infinity":
+  assert (t ↦ sin(t) in ℝ → ℝ) ∉ ConvergentAtInfinity
+let expf := t ↦ exp(t) in ℝ → ℝ
+let Tf := (expf in C^∞).taylor_expansion(0)
+test spike.L07.third "The third coefficient is one divided by three factorial":
+  assert [t^3]Tf = 1/6
+test spike.L07.fifth "The fifth coefficient is one divided by five factorial":
+  assert [t^5]Tf = 1/120
+let truncExp := map Tf to ℝ[[t]]/(t^6)
+test spike.L07.truncate "Truncation is equality modulo the sixth power of the variable":
+  assert truncExp = 1 + t + (1/2)t² + (1/6)t³ + (1/24)t^4 + (1/120)t^5 in ℝ[[t]]/(t^6)
+let g := t ↦ sin(t) in ℝ → ℝ
+let Tg := (g in C^∞).taylor_expansion(0)
+test spike.L09.seventh "The seventh coefficient is negative one divided by seven factorial":
+  assert [t^7]Tg = -1/5040
+let truncSin := map Tg to ℝ[[t]]/(t^8)
+test spike.L09.truncate "Only the odd powers below eight survive":
+  assert truncSin = t - (1/6)t³ + (1/120)t^5 - (1/5040)t^7 in ℝ[[t]]/(t^8)
+let s := ∑_{n ∈ ℕ} n² · t^n in ℤ[[t]]
+let truncS := map s to ℤ[[t]]/(t^5)
+test spike.E10.truncate "The coefficients for indices zero to four are their squares":
+  assert truncS = t + 4t² + 9t³ + 16t^4 in ℤ[[t]]/(t^5)
+test spike.Q02.inclusion "The coefficientwise inclusion of rationals in reals is injective":
+  assert ℚ[[t]] ⊆ ℝ[[t]]
+test spike.Q02.not_reverse "The constant real series sqrt(2) is not rational coefficient":
+  assert (ℝ[[t]] ⊆ ℚ[[t]]) = false

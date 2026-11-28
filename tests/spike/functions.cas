@@ -1,0 +1,62 @@
+let S := {n ∈ ℤ | n² ≤ 20}
+test spike.C04.bound "Sixteen is at most twenty":
+  assert 4 ∈ S
+test spike.C04.negative_bound "Negative four has the same square":
+  assert -4 ∈ S
+test spike.C04.outside "Twenty-five exceeds twenty":
+  assert 5 ∉ S
+test spike.C05.empty_int "Every integer minus itself is zero":
+  assert {n ∈ ℤ | n - n < 0} = ({} in 𝒫(ℤ))
+test spike.C05.empty_nat "Zero times every natural is zero":
+  assert {n ∈ ℕ | 0 < 0·n} = ({} in 𝒫(ℕ))
+let m2 : ℕ → ℕ := n ↦ 2n
+let E := {2n | n ∈ ℕ}
+test spike.C07.large_even "Twice five hundred billion":
+  assert 10^12 ∈ E
+test spike.C08.large_odd "An odd integer is not divisible by two":
+  assert 10^12 + 1 ∉ E
+test spike.C12.bounded_image "The six natural indices below six":
+  assert {m2(n) | n ∈ ℕ, n < 6} = {0, 2, 4, 6, 8, 10}
+test spike.C13.constant "The nonempty natural domain maps constantly to seven":
+  assert {7 | n ∈ ℕ} = {7}
+let A := {1, 2, 3} in 𝒫(ℕ)
+test spike.C14.subset "Two and four are even":
+  assert {2, 4} ⊆ E
+test spike.C14.not_subset "One belongs to A but not E":
+  assert (A ⊆ E) = false
+let r(x) := x³ - 2x + 1 in ℚ[x]
+test spike.C15.rational_roots "The quadratic factor has nonsquare discriminant five":
+  assert {a ∈ ℚ | r(a) = 0} = {1}
+test spike.C15.fibre "The constant coefficient is one":
+  assert 0 ∈ {a ∈ ℚ | r(a) = 1}
+test spike.C13.degree_constant "The polynomial is monic of degree three":
+  assert {r.deg() | n ∈ ℕ} = {3}
+let f(t) := t^2 in ℝ → ℝ
+let g(t) := t^3 in ℝ → ℝ
+test spike.H05.composite "The sixth power of two":
+  assert (f ∘ g)(2) = 64
+test spike.H06.double "Twice three":
+  assert m2(3) = 6
+let square : ℕ → ℕ := n ↦ n²
+test spike.H06.square "Three squared":
+  assert square(3) = 9
+let k(t) := t + 7 in ℤ/5 → ℤ/5
+let expectedK(t) := t + 2 in ℤ/5 → ℤ/5
+test spike.H07.apply "Eleven has residue one modulo five":
+  assert k(4) = 1 in ℤ/5
+test spike.H07.whole_map "Seven and two denote the same residue":
+  assert k = expectedK
+let X := {0, 1, 2, ...}
+let Y := {0, 2, 4, ...}
+test spike.E03.distinct "One belongs to the naturals but not the even naturals":
+  assert (X = Y) = false
+test spike.Q03.countable "The displayed progression is all naturals":
+  assert X.cardinality() = ℵ₀
+test spike.C02.small_bound "The integers of square at most four are minus two through two":
+  assert {n ∈ ℤ | n² ≤ 4} = {-2, -1, 0, 1, 2}
+test spike.E04.even_square "The square of two is even":
+  assert 2 ∈ {n ∈ ℕ | n^2 ∈ 2ℕ}
+test spike.E05.primes_thirteen "Thirteen has no prime divisor at most its square root":
+  assert 13 ∈ {n ∈ ℕ | n.is_prime()}
+test spike.E05.composite_fifteen "Fifteen is three times five":
+  assert 15 ∉ {n ∈ ℕ | n.is_prime()}
