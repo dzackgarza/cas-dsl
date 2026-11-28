@@ -16,8 +16,13 @@ reviewing substantial changes:
 [frontier-simplify-review](.claude/skills/frontier-simplify-review/SKILL.md).
 These are the unmodified upstream skills from
 [1dcc72e](https://github.com/MongLong0214/frontier-simplify/tree/1dcc72ed7d16d24d1f338f169f585094f32a6c56).
-Use their actual measurement and review guidance; for the optional PR review runner
-use the upstream installation outside this repository, never a new local gate.
+Use their actual measurement and review guidance. The native Spec Kit hooks in
+[.specify/extensions.yml](.specify/extensions.yml) invoke these skills during planning
+and implementation/convergence. At each implementation phase checkpoint, and
+before starting another task if the daily or drift threshold is reached, invoke
+[speckit-delivery-review](.claude/skills/speckit-delivery-review/SKILL.md).
+It uses Git and the upstream read-only audit helper, not a new verification gate.
+The optional external PR review runner is not a prerequisite.
 
 
 Use the installed Spec Kit workflows. Run

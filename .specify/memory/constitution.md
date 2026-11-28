@@ -92,16 +92,20 @@ Construction and inspection must not force expensive computation without a deman
 ### VIII. Mathematical delivery versus supporting work
 
 Classify all planned work and repository LOC into two classes:
-- **Mathematical delivery:** directly implements, states or tests a required public
-  mathematical operation, judgement, construction, continuation or research workflow.
-- **Support:** everything else, including build, governance, planning machinery,
+- **Mathematical delivery:** source that directly implements a required public
+  mathematical operation, judgement, construction, continuation or research workflow,
+  independent mathematical definitions and acceptance assertions, and real behavior tests.
+- **Support:** everything else, including build, governance, planning prose and machinery,
   diagnostics, timing, archives, test harnesses and their own tests.
 
 Classify by actual behavior, not names, author explanations or future intentions.
 An elaborator that preserves a selected cone contributes to mathematics; a test of
 a timing record's hash does not. Necessary support is still support. An unused
 generic mechanism is not mathematical delivery merely because a future use is
-plausible. Classify mixed files by their constituent code.
+plausible. Classify mixed files by their constituent code. The reviewer reads
+the original mathematical requirements and source before the author's classification;
+unsubstantiated classifications default to support. Product-directed but defective
+code is not a delivered mathematical outcome.
 
 During Spec Kit planning, identify the mathematical result of each milestone and
 classify its tasks accordingly. Estimate the supporting work as well as the
@@ -118,12 +122,15 @@ in the inventory but report it separately from project-authored support; do not
 mistake an unchanged upstream Spec Kit installation for agent-built ceremony.
 
 A fresh adversarial review is mandatory when any of these holds:
-- Project-authored support approaches or exceeds mathematical delivery in total LOC
-  (1:1 is a hard trigger, not a target); a widening gap is an early warning.
-- Support accounts for more than 25% of additions in the preceding 24 hours of
-  work, once at least 200 lines have been added, or 500 support LOC have been added
-  since the last review. Count gross additions so rewrites cannot hide churn.
-- Support-only maintenance dominates recent commits; two attempts to repair the
+- Project-authored support equals or exceeds mathematical delivery in standing LOC
+  (1:1 is a hard trigger, not a target); compare with the implementation and
+  behavior tests alone as well, so inherited acceptance files cannot hide drift.
+  A rising ratio is an early warning.
+- Project-authored support accounts for more than 25% of local additions in the
+  preceding 24 hours, once at least 200 lines have been added, or 500 local support
+  LOC have been added since the last review. Count gross additions so rewrites
+  cannot hide churn; report imported unchanged tools and inherited specimens separately.
+- Over half of recent development commits only maintain support; two attempts to repair the
   same fundamental abstraction have failed; or a process prevents mathematical work.
 
 These are review triggers, not quotas or proxies for correctness. Use the standing
@@ -143,8 +150,10 @@ Delete unnecessary work, replace a broken abstraction, or reset the affected
 implementation when warranted. Repair the cause and resume the mathematical task.
 Keep the original mathematical requirements and real behavioral tests.
 
-Use ordinary Git diffs and line counts in the normal Spec Kit review. No new
-classifier, ledger, approval gate, automated enforcement or audit-report project.
+Use [speckit-delivery-review](../../.claude/skills/speckit-delivery-review/SKILL.md)
+and the upstream read-only audit helper at the native Spec Kit hooks and phase
+checkpoints. Record the actual counts and findings briefly in the existing milestone
+issue. No new classifier, ledger, approval gate or audit-report project.
 
 ## Development Workflow
 
@@ -153,9 +162,9 @@ the dependency-ordered work and converge against those same requirements.
 Keep the specification, design and task list distinct. Plan small functional
 milestones with concrete mathematical outcomes and regular design reviews.
 Apply `frontier-simplify` to each plan before implementation. Apply
-`frontier-simplify-audit` at the reviews required in VIII. Convergence must reconsider failed abstractions, not just append patches and
-administrative tasks. Only actual prerequisites
-of a capability may block that capability; no checklist, review report, timing
+`frontier-simplify-audit` at the reviews required in VIII. Convergence must
+reconsider failed abstractions, not just append patches and administrative tasks.
+Only actual prerequisites of a capability may block that capability; no checklist, review report, timing
 record or optional workflow output creates a new completion condition by itself.
 Do not schedule a new administrative task in place of the mathematical work it
 was meant to support. Record general contribution lessons in CONTRIBUTING.md.
@@ -171,4 +180,4 @@ Constitutional amendments require an explicit owner decision and an ordinary
 versioned source change; use semantic versioning and reconcile affected requirements.
 No additional approval or enforcement machinery is implied.
 
-**Version**: 2.4.0 | **Ratified**: 2026-11-28 | **Last Amended**: 2026-11-28
+**Version**: 2.5.0 | **Ratified**: 2026-11-28 | **Last Amended**: 2026-11-28
