@@ -48,10 +48,11 @@ research consumers and broader parity remain separate obligations.
   Any bridge holds opaque tokens and handles and performs only mechanical execution
   and atomic publication. Use the released language-neutral contract. Formal discharge, generic preservation and real
   computation each establish their own claim; no proxy acceptance.
-- VI–VII: Start with sets/cardinals/rings, fix actual source-owner dependencies,
-  and extend through the real vertical stories. Maintain focused public regression
-  feedback, lightweight timing and actual independent trials/final workload checks
-  when the applicable capabilities exist. Reuse existing engines and standard tools.
+- VI–VII: Develop generic mechanisms using the first integration story as a consumer.
+  Test actual prepared requests, admission and selected-data preservation separately
+  from their numerical answers. Fix missing declarations and realizations only at
+  their owners; run the complete integration story against real leaves. Keep feedback
+  focused and preserve the independent trials and final workload checks.
 
 ## Project Structure
 
@@ -80,6 +81,13 @@ belong to lean-categories and lean-cas-dsl-leaves respectively.
 
 ## Delivery order
 
+These are integration milestones for the whole product, not kernel implementation
+packages. In cas-dsl the implementation tasks concern only generic mechanisms
+(e.g. reading registered constructors and composing typed functor actions).
+Category-specific definitions are upstream; computational work is owned by [lean-cas-dsl-leaves#8](https://github.com/dzackgarza/lean-cas-dsl-leaves/issues/8).
+A kernel test may inspect a selected request with a protocol peer without a
+real engine implementation. An integration milestone requires real results.
+
 | Story | Issue | Vertical capability / exit |
 |---|---|---|
 | US1 | #2 | Sets, cardinals, rings, actual constructor transport; both real computations and refusal cases, warm <2 s |
@@ -88,9 +96,13 @@ belong to lean-categories and lean-cas-dsl-leaves respectively.
 | US4 | #5 | Polynomial, scheme, calculus, differentials, series and indexed objects; every original .cas outcome |
 | US5 | #6 | Live notebook, lifecycle/discovery and independent frozen extension; full original connected workloads |
 
-Implement and converge each story before moving on. If a category, operation, proof,
-port or engine routine is missing, complete the necessary source-owner change and
-return to the story. Use the smallest representative test for an edit; at each story
+Implement and converge the generic mechanisms needed by each story, then run its
+integration acceptance. Missing category/operation declarations or proof procedures
+are lean-categories work; missing protocol features are leaf-contract work;
+missing computations are leaf work. Do not implement any of these in the kernel.
+A contributor may switch to the owning repository to resolve the dependency, then
+return to the consumer. An absent leaf does not prevent testing the generic reading
+and dispatch mechanism. Use the smallest representative test for an edit; at each story
 exit run its complete public acceptance and preserve earlier stories. Final independent
 arguments/trials and performance are part of baseline completion, not preconditions to
 building unrelated functionality. See [quickstart](quickstart.md) for validation.

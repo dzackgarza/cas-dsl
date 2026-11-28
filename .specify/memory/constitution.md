@@ -12,9 +12,17 @@ applicable objects without changing their implementations. A result retains its
 selected mathematical data for subsequent use. Engines may be replaced or absent
 without changing what the user can meaningfully ask.
 
-Deliver this actual research capability through complete public workflows, not a
-catalogue, a second mathematical hierarchy, an engine wrapper or an isolated
-demonstration. Passing tests of the machinery alone do not establish delivery.
+The product spans separate repositories. This repository is the category-agnostic
+kernel, not the mathematics catalogue or the collection of computational providers.
+A set, ring, lattice or new category is a consumer of the generic kernel, not a
+subsystem to implement inside it. Concrete definitions, mathematical spelling
+interpretations and declarations belong in lean-categories. Concrete computational
+implementations and their registrations belong outside the kernel, in the leaves.
+The kernel provides the public session and independent end-to-end acceptance.
+
+Deliver the complete research capability through those interfaces, not a second
+mathematical hierarchy or engine wrapper. Adding a category or provider through
+an existing extension mechanism requires no accommodating kernel source change.
 
 ### II. Mathematical meaning has one independent authority
 The independent mathematical development fixes the definitions, domains, laws, notation,
@@ -85,6 +93,13 @@ Three obligations must not be conflated:
 3. Delivery: the actual published implementation and providers perform the entire
    required public workload, including its continuations, protected negative cases
    and independent extensions.
+
+Kernel evidence observes the actual typed reading, prepared operation and operands,
+route and realization selection, dispatch, reply admission, retained data and later
+uses. A protocol peer or absent registration can exercise these without computing
+a mathematical answer. Numerical correctness is independently assessed using actual
+leaves; it is not a prerequisite for testing a generic kernel mechanism. The full
+end-to-end workloads must still succeed with real leaves.
 
 Neither a generic argument nor a passing specimen discharges another obligation.
 Assess against independent mathematics and the unchanged acceptance requirements,
@@ -217,4 +232,4 @@ Constitutional amendments require an explicit owner decision and an ordinary
 versioned source change; use semantic versioning and reconcile affected requirements.
 No additional approval or enforcement machinery is implied.
 
-**Version**: 2.8.0 | **Ratified**: 2026-11-28 | **Last Amended**: 2026-11-28
+**Version**: 2.9.0 | **Ratified**: 2026-11-28 | **Last Amended**: 2026-11-28

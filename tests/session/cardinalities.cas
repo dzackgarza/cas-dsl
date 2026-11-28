@@ -1,0 +1,6 @@
+let X := (ℤ/4)^3
+assert |X| = 64
+assert |(ℤ/7)^1| = 7
+assert |(ℤ/5)^0| = 1
+assert |ℤ| = ℵ₀
+assert |ℕ| = ℵ₀

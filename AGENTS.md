@@ -22,12 +22,16 @@ regenerate its completed planning artifacts, introduce independent task ledgers
 or restore the archived kernel-first order. The roadmap is
 [cas-dsl#1](https://github.com/dzackgarza/cas-dsl/issues/1).
 
-The entire mathematical kernel is Lean over lean-categories. It fixes the question;
-language-agnostic leaves compute its selected obligations through the released
-contract. Any host/bridge is only mechanical transport and lifecycle support,
-not a second kernel. Leaf libraries (including SageMath or SymPy) never justify
-core dependencies or dictate the bridge language. Read constitution IV before
-designing the boundary. Keep the fixed 17+15 .cas acceptance files unchanged.
+This repository implements only the generic Lean kernel and its public session.
+No concrete category, mathematical definition, notation meaning, operation
+implementation or computational leaf belongs here. Sets and rings are acceptance
+consumers, not kernel modules. Read constitution I–IV. Category declarations
+belong in lean-categories; computational implementations and registrations in
+lean-cas-dsl-leaves; the published protocol in lean-cas-dsl-leaf-contracts.
+The kernel consumes those interfaces. Any mechanical bridge has no mathematical
+or engine-specific responsibilities. Keep the fixed 17+15 .cas corpus unchanged.
+Test the kernel's reading, selected calls and retained data independently of
+numerical answers; test actual answers through separately supplied real leaves.
 Use the current shared Lean/Mathlib closure, not archived dependencies.
 Keep feedback focused and exercise the actual public mathematical result before
 marking a story complete. The feature plan records the current engineering limits.

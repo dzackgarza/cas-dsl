@@ -6,6 +6,11 @@ compositions reusable across objects and computational engines. Adding mathemati
 must extend the applicable interfaces through the categorical structure, not by
 editing a second runtime hierarchy. Adding an engine must not change the mathematics.
 
+This repository is the generic Lean kernel, not a repository of category-specific
+implementations or computational leaves. It contains the independent acceptance
+suite. Mathematics and computation are supplied by separate packages; the kernel
+contains neither a sets subsystem nor an algebra subsystem.
+
 > Supersedes the archived [lean-cas-dsl](https://github.com/dzackgarza/lean-cas-dsl).
 > The [roadmap](https://github.com/dzackgarza/cas-dsl/issues/1) owns delivery.
 

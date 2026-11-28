@@ -1,0 +1,2 @@
+let RolledBack := Fin(5)
+assert |KeepMe| = 99
