@@ -47,6 +47,35 @@ Lean/Mathlib tuple. Freeze the public data/protocol interface, not a permanently
 fixed list of categories. New declarations and leaf versions use that interface.
 No seals, separate approval service or bookkeeping gate.
 
+## Implementing a category through the public interface
+
+The contract owner publishes an implementor-facing view of each category
+version: native-decodable argument/result signatures, constructors, methods,
+morphisms and immediate functor actions, and the registration addresses.
+A reusable binding in the provider's language supplies framing, request
+dispatch, data codecs, handle storage and release, and error replies. Use
+the existing bindings and public protocol; the provider need not know the
+kernel's internal term or session representation.
+
+A category implementation supplies its engine imports and the mapping from
+those declared ports to native engine routines. A handler receives the
+declared inputs (or resolves their supplied live handles), converts to
+native values when necessary, calls the existing routine and returns the
+complete declared result through the binding. Keep native results available
+for subsequent requests. Register the supported category version and its
+implemented ports together. Existing leaf code and compatible external
+providers are reused in the same way. Generic wire and lifecycle handling
+belongs to the reusable binding, not to each category handler.
+
+For Sets@0, use Sage's actual `Set(points)`, membership, equality and
+`cardinality()` on the decoded exact atoms. Use the existing contract's
+`serve` and value encoders, completing their actual typed signatures at
+the contract owner. The remaining adapter-specific work is the conversion
+between the declared symbol/extent/inclusion data and Sage's native set,
+and encoding the selected finite cardinal. These are the actual intended
+engine calls, not a new protocol example or a claim that the current
+versioned category registration is already implemented.
+
 ## Direct Lean session API
 
 The first consumer is a typed Lean invocation, not a DSL parser. A persistent

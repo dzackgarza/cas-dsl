@@ -91,28 +91,42 @@ engine's natural public interface. Neither Python nor Rust is a required
 leaf language; do not interpose an unnecessary language bridge. Engine
 libraries and implementation choices never impose dependencies on the kernel.
 
-**CAS-first leaf implementation is mandatory.** Every leaf first reuses
-existing CAS implementations, mathematical libraries and existing working
-adapters that realize its declared interface. A leaf should normally be
-thin wiring: decode the selected mathematical inputs into native engine
-objects, invoke existing computations, and retain/encode their actual
-results, including the required maps and dependent data. The kernel and
-public contract exist to make this wiring almost trivial. They must not
-require a leaf to reproduce the mathematics, inheritance, generic
-composition or representation machinery already supplied by their owners.
+**The intended leaf is an adapter to existing mathematical software.**
+For each category version, select an existing CAS or mathematical library
+that supplies its interface, preferably an implementation already in use.
+Write the leaf in the language natural to that engine. Import the published
+category interface and the engine library, bind the interface's constructors,
+operations and maps to existing engine calls, and register the category
+implementation. Adapt arguments and results only as needed to preserve the
+declared mathematics. Reuse the same native objects in subsequent calls.
+A leaf may combine suitable libraries and existing leaves. Implement missing
+computations by composing available routines or using established algorithms.
 
-Select the engine(s) for a category version by their actual mathematical
-coverage, correct input/output interfaces, interoperability and cost of
-reuse, not by language preference or avoidance of CAS dependencies. A
-working conforming implementation is reused rather than rewritten merely
-to use a different language. Only implement a missing computation when
-the required behavior is not supplied by suitable existing software;
-use established algorithms and reuse all available primitives. Do not
-turn that exception into a general-purpose mathematical library or a
-new CAS. If ordinary existing computations require substantial new
-glue, simplify the contract or generic kernel mechanism at its owner
-without weakening the mathematical interface. This is an implementation
-principle, not a requirement for a separate engine-selection audit.
+The shared contract supplies the complete implementable category signatures,
+argument and result representations, reusable codecs, registration, invocation,
+handle ownership and lifecycle machinery. A provider uses the appropriate
+released language binding or speaks the public protocol directly. It should
+be able to contribute an ordinary existing computation by supplying essentially
+the corresponding engine call. When this is difficult, improve the shared
+interface or binding so the same simplification benefits every leaf.
+
+The kernel consumes registered category implementations through this interface.
+It handles mathematical selection, inherited interfaces, generic composition,
+cross-category calls and the retained mathematical context once for all leaves.
+For a product or lift, for example, it supplies the selected operands and
+dependent data and retains the returned object and defining maps for later
+uses. The leaf performs the actual computation through its engine. The
+independent acceptance exercises the resulting mathematics, regardless of
+which conforming provider computes it.
+
+For finite sets the implementation work is to connect the declared extent,
+membership, equality and cardinality to an existing CAS's set constructor,
+membership, equality and cardinality operations. For modules it is to connect
+the actual scalar ring, module and map interface to an existing module
+implementation. The same approach applies to every category. Choose the
+engine by mathematical coverage and ease of reuse. Success means making
+existing computations available and composable through the common language,
+with the least additional computational and integration code.
 
 For example, in `2 * 3 = 6 in ℤ`, the kernel selects the actual numeral maps,
 inherited operations and equality from the mathematical authority. Leaves
@@ -231,20 +245,10 @@ These are explicit prohibitions, not merely examples of undesirable style:
   (including literal special cases), inventing local numeral or transport semantics,
   or deciding mathematical equality by raw/canonical JSON, printed strings, or host
   object equality instead of the declared formal or computational predicate.
-- **Reimplementing existing CAS functionality:** writing a replacement set algebra,
-  arithmetic engine, symbolic expression system, linear-algebra implementation,
-  algorithm or general mathematical object hierarchy when a suitable existing CAS
-  or library already supplies the required computation. Do not replace reusable
-  engine code with home-grown code merely to avoid a dependency, use a preferred
-  language or pass a bounded acceptance example. Standard containers may support
-  adapter mechanics; they must not displace available mathematical implementations.
-- **Language coercion and excessive glue:** requiring leaves to use the kernel's
-  language, a particular SDK language, Rust, Python or a particular engine
-  representation; wrapping an otherwise usable engine adapter in another language
-  just to meet a language preference; reproducing categorical inference, inherited
-  operations, mathematical definitions or another generic execution framework in
-  leaves. Prefer direct use of existing computational APIs and a single public
-  contract.
+- **Reinventing existing functionality:** replacing available suitable CAS/library
+  computations or working adapters with new implementations; adding a local
+  mathematical library, alternate language wrapper or duplicate generic
+  infrastructure instead of binding the existing API.
 - **Inert queries with computational effects:** executing a leaf to answer
   `implemented` or an inspection/discovery query; treating failed computation as
   mathematical falsity or a missing registration. Preserve unknown and each failure
@@ -332,4 +336,4 @@ Constitutional amendments require an explicit owner decision and an ordinary
 versioned source change; use semantic versioning and reconcile affected requirements.
 No additional approval or enforcement machinery is implied.
 
-**Version**: 3.0.0 | **Ratified**: 2026-11-28 | **Last Amended**: 2026-11-28
+**Version**: 3.1.0 | **Ratified**: 2026-11-28 | **Last Amended**: 2026-11-28

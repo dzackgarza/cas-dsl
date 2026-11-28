@@ -16,26 +16,23 @@ record why a separate Rust host is not selected, including lean-rs, lean-rs-host
 and Telltale. If native hosting becomes necessary, use compatible existing
 bindings to the same checked Lean API; no second mathematical runtime.
 
-**Leaf implementation**: one leaf per category or category family and interface
-version; an engine process can realize multiple categories. Every leaf reuses
-existing CAS/library operations first, using the engine's own representations and
-existing adapters wherever suitable. Leaf implementation languages are unrestricted.
-Use the released typed protocol directly or its appropriate existing language
-binding. Rust/Serde is a native binding option at the contract owner, not a
-mandatory wrapper for every engine. Keep shared contract machinery statically typed.
+**Leaf implementation**: import the released category interface and an existing
+CAS/library in the engine's natural language. Bind its constructors, maps,
+operations and structural actions to native engine calls, using reusable
+argument/result codecs, handle storage, registration and invocation from the
+contract binding. Retain native objects and actual dependent results. One
+engine process may implement multiple category interfaces.
 
-Select the installed SageMath CAS for Sets/Core(Sets)/Cardinals. Reuse the existing
-Sage leaf adapters and `sage.all.Set`, membership, extensional equality and
-`cardinality()`. Successive versions use Sage's existing products, tagged disjoint
-unions, subsets, maps and named domains. Prefer direct Sage/Python API wiring for
-the Sage leaf; use PyO3 only when there is a concrete native-adapter need.
-Use existing Sage/GAP/SymPy/FLINT/PARI/Singular/Julia/Catlab/Oscar and other
-computational implementations for later categories. Do not construct a new
-computational hierarchy, rewrite available algorithms or wrap an engine merely to
-enforce a leaf language. Ordinary typed containers support adapter mechanics;
-mathematical computations come from suitable existing software. Implement only
-genuinely missing computations using established algorithms and existing primitives.
-See [computational library selection](research.md#computational-library-selection).
+Select installed SageMath for Sets/Core(Sets)/Cardinals. Reuse the existing
+Sage adapters and `Set`, membership, extensional equality and `cardinality()`;
+then its Cartesian products, tagged disjoint unions, subsets, maps and named
+domains. Use the existing Python binding directly. Other categories reuse
+Sage/GAP/SymPy/FLINT/PARI/Singular/Julia/Catlab/Oscar and other existing
+computational implementations. Rust/Serde and PyO3 are options for native
+adapters where useful. Compose available engine routines for missing
+computations. The [execution contract](contracts/execution.md#implementing-a-category-through-the-public-interface)
+describes the author-facing interface; the [engine selection](research.md#computational-library-selection)
+records actual APIs and alternatives.
 
 **Notebook**: lean-jupyter-kernel consumes the same session; no separate
 mathematical interpreter. Build/test in the existing shared research environment;

@@ -14,13 +14,12 @@ important failure patterns to avoid.
 | TEST002 | Rebuild unrelated dependencies or run all suites for a small edit; block future runs on timing records. | Use the smallest real focused regression; retain compact timings and run the actual category-version acceptance at its exit. |
 | PLAN001 | An all-kernel-first prerequisite, unassigned dependency wait or meta-verification task displaces the story. | Repair the needed source-owner dependency and deliver the actual category version with the common kernel through implement/converge. |
 
-The kernel and shared contract machinery are statically typed; leaves are
-language-agnostic, including their adapters. Every leaf uses existing suitable
-CAS/library functionality first. Reuse existing working adapters, native
-representations and actual engine APIs; implement only genuinely missing
-computations. Rewriting functioning engine code or adding wrappers solely to
-enforce a preferred language is prohibited. The generic interface should make
-the necessary wiring small. Make the simplest implementation that satisfies
-the complete spec. Use the
-shared research container and released leaf contract; mature engines belong in the leaves. Commit and push
-directly to main; do not alter the independent acceptance to fit code.
+Implement each category by binding its declared interface to existing CAS or
+mathematical-library calls. Reuse working adapters and the shared contract's
+codecs, dispatch and lifetime machinery. Write the smallest conversions and
+missing computations necessary for the declared result, preserving native
+values and actual dependent data. Use the engine's natural language. Implement
+shared categorical behavior once in the Lean kernel; improve shared bindings
+at the contract owner when this reduces leaf work. Exercise the real
+mathematical acceptance through the common session. Use the shared research
+environment and released contract. Commit and push directly to main.
