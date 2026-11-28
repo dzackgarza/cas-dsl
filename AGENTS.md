@@ -5,7 +5,9 @@
 Read the [constitution](.specify/memory/constitution.md) and the selected feature's
 [spec](specs/001-categorical-research-language/spec.md),
 [plan](specs/001-categorical-research-language/plan.md),
-[execution contract](specs/001-categorical-research-language/contracts/execution.md)
+[execution contract](specs/001-categorical-research-language/contracts/execution.md),
+[literal DSL](specs/001-categorical-research-language/contracts/dsl.md),
+[category versions](specs/001-categorical-research-language/category-versions.md)
 and [tasks](specs/001-categorical-research-language/tasks.md) before changing code.
 Follow [CONTRIBUTING.md](CONTRIBUTING.md).
 
@@ -17,15 +19,18 @@ commands, as configured in [.specify/extensions.yml](.specify/extensions.yml).
 Use the current Spec Kit skill, including its hook instructions; no separate
 review workflow is required.
 The selected feature is `001-categorical-research-language`; work on main.
-Use implement/converge cycles on the first unfinished vertical story. Do not
-regenerate its completed planning artifacts, introduce independent task ledgers
-or restore the archived kernel-first order. The roadmap is
+Use implement/converge on the first executable category version and its actual
+dependencies, developing the one common kernel concurrently with real leaves. The contract and literal DSL are fixed before coding
+against them. Do not create isolated infrastructure milestones or duplicate ledgers. The roadmap is
 [cas-dsl#1](https://github.com/dzackgarza/cas-dsl/issues/1).
 
 This repository implements only the generic Lean kernel and its public session.
 No concrete category, mathematical definition, notation meaning, operation
-implementation or computational leaf belongs here. Sets and rings are acceptance
-consumers, not kernel modules. Read constitution I–IV. Category declarations
+implementation or computational leaf belongs here. A leaf is an implementation of a category or category family, not an operation.
+Develop the common kernel with real category leaves, at the category versions in
+[the plan](specs/001-categorical-research-language/plan.md). No category-specific
+implementation belongs in the kernel. Use Lean for the entire kernel and Rust
+for new typed leaf adapters; the leaf protocol is language neutral. Read constitution I–IV. Category declarations
 belong in lean-categories; computational implementations and registrations in
 lean-cas-dsl-leaves; the published protocol in lean-cas-dsl-leaf-contracts.
 The kernel consumes those interfaces. Any mechanical bridge has no mathematical

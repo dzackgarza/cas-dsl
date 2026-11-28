@@ -1,0 +1,21 @@
+-- The same extensional finite-symbol construction works at different sizes.
+let X := {"a", "b"}
+let Y := {"b", "c", "d"}
+
+test sets_v1.product "Two times three distinct ordered pairs":
+  assert |X × Y| = 6
+
+test sets_v1.coproduct "Disjoint union has two plus three elements":
+  assert |X ⊔ Y| = 5
+
+test sets_v1.power "Two independent binary choices":
+  assert |𝒫(X)| = 4
+
+test sets_v1.union "The common element is counted once":
+  assert |X ∪ Y| = 4
+
+test sets_v1.intersection "Exactly one common symbol":
+  assert |X ∩ Y| = 1
+
+test sets_v1.difference "Exactly one symbol of X is absent from Y":
+  assert |X \ Y| = 1

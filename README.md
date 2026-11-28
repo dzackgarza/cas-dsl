@@ -21,13 +21,15 @@ contains neither a sets subsystem nor an algebra subsystem.
 | Definitions, laws, interfaces, comparisons and formal obligations | [lean-categories](https://github.com/dzackgarza/lean-categories) (Lean) |
 | Entire mathematical kernel: source reading, typed elaboration, route/realization selection, proof discharge, retained context | cas-dsl (Lean) |
 | Language-neutral manifest, invocation, data and failure protocol | [leaf contracts](https://github.com/dzackgarza/lean-cas-dsl-leaf-contracts) |
-| Algorithms and actual computational realizations | [leaves](https://github.com/dzackgarza/lean-cas-dsl-leaves), in any language |
-| I/O, opaque handles and session mechanics | Generic host/bridge, only as needed |
+| Category leaves (each implements one versioned category interface) | [leaves](https://github.com/dzackgarza/lean-cas-dsl-leaves), in any language |
+| I/O, opaque handles and session mechanics | Lean using the existing CasContract transport |
 
 The kernel determines the complete mathematical question; the leaf computes it.
 There is no mathematical interpreter outside Lean and no required Python runtime.
-A Python-based SageMath leaf, a native Rust leaf, or another executable can implement
-the same contract without changes to the kernel. Engine-specific libraries belong
+A leaf is a category implementation, not an operation or a choice of engine.
+A native Rust leaf or an external SageMath implementation can satisfy the same
+contract without changes to the kernel. New project implementation code uses Lean
+and Rust; the released protocol remains language-neutral. Engine-specific libraries belong
 to leaves, not the core. See [constitution IV](.specify/memory/constitution.md#iv-the-kernel-is-lean-computational-leaves-are-language-agnostic)
 and the [execution contract](specs/001-categorical-research-language/contracts/execution.md).
 
@@ -46,10 +48,13 @@ just test
 [Feature specification](specs/001-categorical-research-language/spec.md) ·
 [Implementation plan](specs/001-categorical-research-language/plan.md) ·
 [Execution contract](specs/001-categorical-research-language/contracts/execution.md) ·
+[Literal DSL](specs/001-categorical-research-language/contracts/dsl.md) ·
 [Tasks](specs/001-categorical-research-language/tasks.md) ·
 [Validation guide](specs/001-categorical-research-language/quickstart.md)
 
-Use the standard Spec Kit implement/converge workflow on the active feature,
-starting with Slice 1. The rejected prototype is not the implementation baseline.
+Freeze the typed contract and literal DSL first. Develop the common kernel and the
+first category versions together, beginning with finite symbolic Sets and Cardinals;
+exercise the checked Lean runtime before implementing surface elaboration. Use the
+[category milestones](specs/001-categorical-research-language/category-versions.md).
 The original acceptance corpus, public-behavior requirements and mathematical
 authority remain unchanged.

@@ -1,117 +1,106 @@
 # Implementation Plan: Categorical Mathematical Research Language
 
-**Branch**: `main` | **Date**: 2026-11-28 | **Spec**: [spec.md](spec.md)
+**Branch**: main | **Spec**: [spec.md](spec.md) | **Roadmap**: [#1](https://github.com/dzackgarza/cas-dsl/issues/1)
 
-**Input**: The five delivery slices in [#1](https://github.com/dzackgarza/cas-dsl/issues/1)
-and the original fixed mathematical acceptance, as preserved in the specification.
+## Architecture and stack
 
-## Summary
+**Kernel**: Lean, using the current shared Lean/Mathlib tuple and actual typed
+`LeanCategories.Catalogue` declarations, not an export interpreter. Build a persistent
+Lean session whose checked invocation API can be used directly from Lean.
+Reuse `CasContract.Registration`, `CasContract.Port` and `CasContract.Failure` from
+lean-cas-dsl-leaf-contracts; add the released contract as a direct Lake dependency.
+The existing `Conn`, frame codecs and Lean `IO.Process.spawn` suffice as the
+initial transport. No second VM, Lean↔host wire protocol, host runtime or FFI is
+needed. Use ordinary typed Lean calls. Do not introduce a Rust bridge unless a
+specific integration limitation requires it; only transport may cross it.
 
-Build the mathematical kernel in Lean against actual upstream declarations.
-Execute its closed typed, occurrence-indexed plans through the language-neutral leaf
-contract; use a minimal mechanical bridge only where needed. Deliver one
-real mathematical story at a time, from source to actual engines and checked results.
-Implement afresh against the authoritative declarations and execution contract.
+**Leaf implementation**: one logical leaf per category or category family and
+interface version. A process may host several leaves. New project code uses
+statically typed Lean and Rust, not Python or dynamically typed glue. The public
+protocol is still language-agnostic; existing external providers remain valid.
+Author the Rust binding to the *same* frozen contract at its owner, using Rust
+enums/structs and Serde codecs, not another semantic model. Use Rust stable/Cargo
+and pin the compatible resolved dependencies in Cargo.lock. First finite-set
+leaf uses `std::collections::BTreeSet<String>` for formal symbols; use its
+`len`, membership and set operations. Use `num-bigint`/ `num-rational` for exact
+integer/rational data and established libraries or existing Sage/GAP/FLINT/PARI/
+Singular/Catlab realizations for higher categories. Reuse engine bindings through
+typed Rust adapters (PyO3 only inside a leaf for a Python engine). Do not rewrite
+mature algorithms or create a general engine abstraction. Existing working leaf
+ports are reusable external computations, not a reason to introduce Python in the
+core. See [research](research.md).
 
-## Technical Context
+**Notebook**: lean-jupyter-kernel consumes the same session; no separate
+mathematical interpreter. Build/test in the existing shared research environment;
+no archived checkout or separate Lean/Mathlib installation.
 
-**Language/Version**: Lean and Mathlib at the single current shared research-image tuple.
-There is no prescribed bridge or leaf implementation language. Reuse the simplest established
-Lean interoperability mechanism compatible with the shared toolchain.
-**Core Dependencies**: lean-categories and lean-cas-dsl-leaf-contracts.
-**Integration**: lean-jupyter-kernel and registered leaves. Sage/GAP/Catlab/PARI/
-Singular/SymPy or native libraries are leaf dependencies, not core dependencies.
-**Storage**: In-memory typed session/occurrence state and backend handles; existing source,
-manifest and independent acceptance files; durable compact logs outside Git.
-**Testing**: Public session and .cas assertions, targeted Lean and public-session tests, real leaf
-execution, original independent/frozen trials and live notebook.
-**Target Platform**: Linux sage-research container; no per-checkout Lean/Mathlib fork.
-**Project Type**: Mathematical language elaborator, session runtime and notebook integration.
-**Performance Goals**: SC-001/006; explicit initialization, lazy construction, focused
-feedback, final full-input performance budgets.
-**Constraints**: Current engineering choices are a Lean elaborator (≤6000 production
-lines), any necessary mechanical bridge (≤2000 production lines regardless of language), no Expr.mdata occurrence side
-channel, and an active spec+plan of ≤400 lines. Keep raw runtime logs and timing
-JSONL out of Git; retain compact durable timing records with the repository and
-associated results. Use the shared research container and released public contract,
-not the archived package directory. These are plan constraints, not mathematical
-axioms or constitutional completion conditions. The original acceptance remains fixed.
-**Scale/Scope**: Five baseline stories and their complete original acceptance; later
-research consumers and broader parity remain separate obligations.
+## First work: specify and freeze the public interfaces
 
-## Constitution Check
+1. Fix the [literal mathematical DSL](contracts/dsl.md), all 32 original .cas files,
+   and the supplemental category-version source cases. These are independently true
+   mathematical questions (plus explicitly designated negative controls). Define
+   their meaning before building code; preserve their assertions.
+2. Finish and release the kernel–leaf contract at its owning repository: one
+   versioned typed category interface and wire protocol, actual data shapes,
+   request/reply/error/handle/capture/lifetime semantics, exact input form and
+   selected realization. Retain published cas-computation/2 if it suffices; do not
+   invent a competing protocol. Fix the shared dependency tuple. Verify the real
+   Lean client ↔ Rust leaf handshake and complete request/reply/error/handle path
+   using the actual first category. Pin the tested contract commit/version. This is
+   the first implementation task, not a claimed existing freeze. The freeze is
+   ordinary versioned API compatibility, not credential isolation or a seal.
+   Subsequent new categories add mathematical interfaces through the same contract.
+3. Use the checked Lean invocation API directly with the first real leaf. The
+   unpretty interface is acceptable: give actual formal declarations, parameters,
+   checked arguments and selected operations to the runtime. No .cas parser or
+   pretty printer is a prerequisite. Observe the actual mathematical result, not a
+   synthetic substitute. Then implement generic elaboration of the frozen source
+   syntax. Run the same literal .cas cases through the public session; never change
+   the questions to fit the implementation.
 
-- I–III: Deliver real mathematical computations; use independently accepted typed
-  declarations and retain complete selected occurrence data. No printed-metadata
-  parser, guessed family or carrier dispatch.
-- IV–V: The Lean kernel owns mathematical context, resolution and selected plans.
-  Any bridge holds opaque tokens and handles and performs only mechanical execution
-  and atomic publication. Use the released language-neutral contract. Formal discharge, generic preservation and real
-  computation each establish their own claim; no proxy acceptance.
-- VI–VII: Develop generic mechanisms using the first integration story as a consumer.
-  Test actual prepared requests, admission and selected-data preservation separately
-  from their numerical answers. Fix missing declarations and realizations only at
-  their owners; run the complete integration story against real leaves. Keep feedback
-  focused and preserve the independent trials and final workload checks.
+## Milestones: category versions, not kernel subsystems
 
-## Project Structure
+The [category version table](category-versions.md) fixes each category's required
+upstream interface, structural dependencies, chosen engine and mathematical
+acceptance cases. Implement the initial finite symbolic Sets and Cardinals
+versions immediately after the boundary is available. Other category versions may
+proceed in parallel as their actual categorical prerequisites become available.
+A leaf is not an operation, subject-area bundle or an engine; every version is an
+implementation of a category's declared interface. Multiple category versions may
+share one engine process. Generic kernel implementation evolves with these real
+consumers and must work unchanged with further admitted declarations.
 
-### Documentation (this feature)
+Before implementing a category version, its actual Lean definitions, domains,
+constructors, operation signatures, structural functor actions, laws and
+computational obligations must exist at lean-categories, checked at the selected
+dependency revision. Correct a missing formal declaration there, not in the
+kernel or leaf. Use the published concrete contract to implement the category at
+lean-cas-dsl-leaves (implementation issue [#8](https://github.com/dzackgarza/lean-cas-dsl-leaves/issues/8)).
+For every version: perform the selected computations via the real leaf, then
+execute the specified literal DSL cases through the same kernel. A finite version
+has a stated supported domain, not falsely complete Sets. Missing operations
+outside it remain missing implementations, not type errors.
 
-`spec.md`, `plan.md`, `research.md`, `data-model.md`, `contracts/execution.md`,
-`quickstart.md`, `tasks.md`, `checklists/requirements.md`.
+The public DSL implementation follows the direct runtime path, rather than
+blocking category work on parser completeness. Add the generic reader, dependent
+selection, proof discharge, declared transport, and session mechanics as needed by
+the already fixed source cases. The old five user stories remain full integration
+requirements, not five sequential source-module tasks. All 153 permanent and 134
+positive extension assertions, all protected controls, live notebook, frozen
+extension trials, 99-root and full RX-LIFT budgets remain due. Preserve the broader
+B0/parity and research-consumer requirements in spec.md.
 
-### Source Code (repository root)
+## Verification and limits
 
-```text
-CasElaborator/       syntax, typed context/selection, upstream bridge, ANF, worker
-mechanical bridge   only necessary I/O, exact dispatch, handles and session mechanics
-tests/              public-session and boundary regressions
-tests/acceptance/   original independent .cas files (unchanged)
-```
-
-**Structure Decision**: Keep the whole mathematical kernel in Lean; do not create a
-second language-specific core. Separate pure reader/route algorithms from the imported
-environment. Use the released leaf contract directly or its appropriate binding.
-A closed ANF is a typed execution plan, not a requirement for a separate VM or JSON
-transport. Prefer existing Lean integration to hand-rolled interop; select a bridge
-implementation using the actual shared environment in T001–T002, not leaf libraries.
-Notebook changes belong in lean-jupyter-kernel. Category declarations and implementations
-belong to lean-categories and lean-cas-dsl-leaves respectively.
-
-## Delivery order
-
-These are integration milestones for the whole product, not kernel implementation
-packages. In cas-dsl the implementation tasks concern only generic mechanisms
-(e.g. reading registered constructors and composing typed functor actions).
-Category-specific definitions are upstream; computational work is owned by [lean-cas-dsl-leaves#8](https://github.com/dzackgarza/lean-cas-dsl-leaves/issues/8).
-A kernel test may inspect a selected request with a protocol peer without a
-real engine implementation. An integration milestone requires real results.
-
-| Story | Issue | Vertical capability / exit |
-|---|---|---|
-| US1 | #2 | Sets, cardinals, rings, actual constructor transport; both real computations and refusal cases, warm <2 s |
-| US2 | #3 | Graphs, maps, cones/legs/mediators, inclusions and matrices; seven full named files |
-| US3 | #4 | Classifiers, retained cells/reindexing/presentations, MonoLift and lattices; RX01–08 and both full RX-LIFT files |
-| US4 | #5 | Polynomial, scheme, calculus, differentials, series and indexed objects; every original .cas outcome |
-| US5 | #6 | Live notebook, lifecycle/discovery and independent frozen extension; full original connected workloads |
-
-Implement and converge the generic mechanisms needed by each story, then run its
-integration acceptance. Missing category/operation declarations or proof procedures
-are lean-categories work; missing protocol features are leaf-contract work;
-missing computations are leaf work. Do not implement any of these in the kernel.
-A contributor may switch to the owning repository to resolve the dependency, then
-return to the consumer. An absent leaf does not prevent testing the generic reading
-and dispatch mechanism. Use the smallest representative test for an edit; at each story
-exit run its complete public acceptance and preserve earlier stories. Final independent
-arguments/trials and performance are part of baseline completion, not preconditions to
-building unrelated functionality. See [quickstart](quickstart.md) for validation.
-
-## Complexity Tracking
-
-No constitutional exception is proposed. US1 must satisfy the actual mathematical
-and execution contracts from its first implementation. The original #2 audit
-identifies toolchain, wire, selected input-form and state ownership gaps; [research](research.md) and
-[execution contract](contracts/execution.md) settle their design, [tasks](tasks.md)
-assign the actual remediation. Preserve all prior mathematical obligations and
-the later issue-owned delivery scopes in the specification.
+Separate typed kernel reading/dispatch evidence, correctness of the independently
+specified category computation and whole-product delivery. A peer proves the
+first only; real registered leaves prove actual execution, and independent
+mathematics fixes the expected results. Keep the initial feedback under the
+existing warm budget. No hand-authored mathematical ID tables, metadata parsing,
+truncated agreement search, host equality, alternate input fallback, stale
+context reconstruction or test-only endpoints. Reuse the typed upstream registry
+and its route/comparison APIs. Keep kernel source ≤6000 lines, any necessary
+mechanical bridge ≤2000, active spec+plan ≤400; no Expr.mdata side channels or
+tracked raw runtime logs. These limits are engineering choices, not evidence
+of correctness. Use existing Spec Kit implement/converge and Frontier Simplify
+reviews; no additional administration.

@@ -7,7 +7,21 @@ and protocol peers can exercise these without numerical computations. Integratio
 uses separately registered real leaves. T003 establishes the public acceptance driver
 and its test recipes.
 
-## Slice 1: independent session cases
+## First real category versions
+
+Use the direct typed Lean session against the released contract and actual Rust
+finite-set and cardinal leaves. Construct an arbitrary finite collection of
+formal symbols through the declared extent construction, compute cardinality
+and membership through the real selected ports, retain the result and use it
+again. This is the earliest real computation; no surface parser is needed.
+Freeze the actual verified contract revision in T002.
+
+Once the reader exists, run tests/category-versions/sets-v0.cas and
+sets-v1.cas through the same API. These cases are the literal independent
+mathematical acceptance of the initial Sets/Core(Sets)/Cardinals versions,
+not examples to hard-code.
+
+## Original set/cardinal/ring session cases
 
 The unchanged corpus is in `tests/acceptance/`. Supplementary source cells in
 `tests/session/` preserve the genuine session cases of the removed prototype
@@ -28,9 +42,10 @@ resolver graph or special test endpoint.
 
 ## Complete acceptance
 
-Run the seven original named files at US2, the complete lattice/RX01–08/RX-LIFT
-files at US3 and all 32 unchanged files at US4. Execute every original fixed
-same-question control and independently expected outcome. At US5 execute the live
+Run each category version's complete source cases as its actual dependencies
+become available. Retain the original integration exits: the seven named files,
+all lattice/RX01–08/RX-LIFT files, all 32 unchanged files, every original fixed
+same-question control and independently expected outcome. Execute the live
 notebook, connected workflows, lifecycle controls and frozen extension trials.
 Complete the full original performance budgets. Source checks alone are not
 mathematical acceptance.
