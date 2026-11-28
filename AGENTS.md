@@ -9,29 +9,18 @@ Read the [constitution](.specify/memory/constitution.md) and the selected featur
 and [tasks](specs/001-categorical-research-language/tasks.md) before changing code.
 Follow [CONTRIBUTING.md](CONTRIBUTING.md).
 
-Load and apply the upstream review skills when planning, reviewing milestones or
-reviewing substantial changes:
-[frontier-simplify](.claude/skills/frontier-simplify/SKILL.md),
-[frontier-simplify-audit](.claude/skills/frontier-simplify-audit/SKILL.md),
-[frontier-simplify-review](.claude/skills/frontier-simplify-review/SKILL.md).
-These are the unmodified upstream skills from
-[1dcc72e](https://github.com/MongLong0214/frontier-simplify/tree/1dcc72ed7d16d24d1f338f169f585094f32a6c56).
-These reviews apply to every agent, including remote ChatGPT sessions and agents
-executing several Spec Kit steps directly rather than through slash commands.
-Read the skill files and carry out their instructions with the tools available:
-- Before planning and after forming the task list, apply frontier-simplify.
-- On entering implementation, check whether a delivery review is due. At each
-  milestone, before continuing past a daily or drift trigger, and before
-  convergence, execute [speckit-delivery-review](.claude/skills/speckit-delivery-review/SKILL.md):
-  inspect actual Git changes, run the upstream measurement helper, and act on findings.
-- At substantial change reviews and repeated repair rounds, apply frontier-simplify-review.
+Use the installed [Frontier Simplify](.claude/skills/frontier-simplify/SKILL.md),
+[audit](.claude/skills/frontier-simplify-audit/SKILL.md) and
+[review](.claude/skills/frontier-simplify-review/SKILL.md) skills as directed by
+the constitution. At substantive mathematical milestones or visible drift,
+apply [delivery review](.claude/skills/speckit-delivery-review/SKILL.md) and act on
+the findings instead of creating another review task.
 
 Use the installed Spec Kit workflow and its shared CLI from the repository root:
 `~/ai/scripts/speckit-prerequisites --step <plan|tasks|implement|converge|analyze> --json`.
 It uses the upstream artifact checks/setup and surfaces the configured
-[hooks](.specify/extensions.yml) for that step, including when there is no slash
-command harness. Execute the required before/after hooks at their named stage;
-do not repeat a hook already completed for the same scope.
+[hooks](.specify/extensions.yml), including for remote agents. Apply the hooks
+at the named stage without repeating an unchanged review.
 The selected feature is `001-categorical-research-language`; work on main.
 Use implement/converge cycles on the first unfinished vertical story. Do not
 regenerate its completed planning artifacts, introduce independent task ledgers

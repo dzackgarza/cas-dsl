@@ -9,18 +9,8 @@ hooks:
       command: frontier-simplify
       optional: false
       description: Review the actual plan and tasks for support-first milestones and unnecessary machinery; simplify before implementing.
-  before_implement:
-    - extension: frontier-simplify
-      command: speckit.delivery-review
-      optional: false
-      description: Inspect recent Git changes and run the mathematical delivery review if due or triggered.
-  after_implement:
-    - extension: frontier-simplify
-      command: speckit.delivery-review
-      optional: false
-      description: Review the completed milestone or changed implementation using actual LOC and mathematical results; do not duplicate an unchanged review.
   before_converge:
     - extension: frontier-simplify
       command: speckit.delivery-review
       optional: false
-      description: Review drift and repeated abstraction failures before appending more remediation tasks; reconsider the design rather than adding process.
+      description: At a substantive milestone or visible drift, inspect the LOC trend and mathematical outcomes; reconsider failed designs and remove unnecessary machinery. Reuse any current review.

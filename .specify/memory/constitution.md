@@ -78,7 +78,7 @@ mathematical algorithms and infrastructure rather than inventing machinery.
 Keep the ordinary edit-to-result loop fast: exercise the smallest relevant public
 regression with its real dependency closure, keep setup explicit, and reserve
 necessary long runs for completed capabilities and milestones. A slow or incorrect
-feedback loop is a defect to simplify and repair, not a reason to forbid running it; final workload optimization and independent
+feedback loop is a defect to simplify and repair, not a reason to forbid running it. Final workload optimization and independent
 whole-product trials do not block unrelated missing functionality.
 
 Use tiered public-behavior tests and test-first defect repair. Protocol peers check
@@ -91,83 +91,30 @@ Construction and inspection must not force expensive computation without a deman
 
 ### VIII. Mathematical delivery versus supporting work
 
-Classify all planned work and repository LOC into two classes:
-- **Mathematical delivery:** source that directly implements a required public
-  mathematical operation, judgement, construction, continuation or research workflow,
-  independent mathematical definitions and acceptance assertions, and real behavior tests.
-- **Support:** everything else, including build, governance, planning prose and machinery,
-  diagnostics, timing, archives, test harnesses and their own tests.
+Distinguish direct mathematical work (including implementation and behavioral tests)
+from support work (including governance, infrastructure, instrumentation and planning).
+Necessary support is still support. Plan milestones around working mathematical
+capabilities, adding support at the point of use.
 
-Classify by actual behavior, not names, author explanations or future intentions.
-An elaborator that preserves a selected cone contributes to mathematics; a test of
-a timing record's hash does not. Necessary support is still support. An unused
-generic mechanism is not mathematical delivery merely because a future use is
-plausible. Classify mixed files by their constituent code. The reviewer reads
-the original mathematical requirements and source before the author's classification;
-unsubstantiated classifications default to support. Product-directed but defective
-code is not a delivered mathematical outcome.
-
-During Spec Kit planning, identify the mathematical result of each milestone and
-classify its tasks accordingly. Estimate the supporting work as well as the
-mathematical work; put support at its first real use, not in an open-ended
-preliminary infrastructure milestone. Prefer reuse to new code.
-
-At every milestone and once per active development day, measure the two standing LOC
-totals and their trajectory from Git, following the upstream [ceremony ratio
-case study](https://github.com/MongLong0214/frontier-simplify/blob/main/assets/hero.svg).
-Also measure recent additions by class and the share of commits devoted solely to
-maintaining support machinery. Read the diffs: commit subjects, explanations and
-claims of rigor are leads, not classifications. Include standard imported tooling
-in the inventory but report it separately from project-authored support; do not
-mistake an unchanged upstream Spec Kit installation for agent-built ceremony.
-
-A fresh adversarial review is mandatory when any of these holds:
-- Project-authored support equals or exceeds mathematical delivery in standing LOC
-  (1:1 is a hard trigger, not a target); compare with the implementation and
-  behavior tests alone as well, so inherited acceptance files cannot hide drift.
-  A rising ratio is an early warning.
-- Project-authored support accounts for more than 25% of local additions in the
-  preceding 24 hours, once at least 200 lines have been added, or 500 local support
-  LOC have been added since the last review. Count gross additions so rewrites
-  cannot hide churn; report imported unchanged tools and inherited specimens separately.
-- Over half of recent development commits only maintain support; two attempts to repair the
-  same fundamental abstraction have failed; or a process prevents mathematical work.
-
-These are review triggers, not quotas or proxies for correctness. Use the standing
-ratio to expose the burden already accumulated, the rolling additions and maintenance
-commits to expose continuing displacement, and actual mathematical outcomes to judge
-whether the design works. Do not inflate product code to improve a ratio.
-
-Do not continue enlarging the suspect design before the review. A fresh reviewer
-must challenge the abstraction and ask whether the work should exist at all,
-using the installed `frontier-simplify-audit` skill. Apply `frontier-simplify`
-when planning or remediating process; use `frontier-simplify-review` for substantial
-change reviews and repeated repair rounds.
-Inspect the code, mathematical outcomes and the actual history, including repeated
-failed repairs and lengthy commit explanations defending work without new mathematical
-behavior. Such explanations cannot justify classifying support as delivery.
-Delete unnecessary work, replace a broken abstraction, or reset the affected
-implementation when warranted. Repair the cause and resume the mathematical task.
-Keep the original mathematical requirements and real behavioral tests.
-
-Use [speckit-delivery-review](../../.claude/skills/speckit-delivery-review/SKILL.md)
-and the upstream read-only audit helper at the native Spec Kit hooks and phase
-checkpoints. Record the actual counts and findings briefly in the existing milestone
-issue. No new classifier, ledger, approval gate or audit-report project.
+At meaningful milestones, apply [Frontier Simplify](https://github.com/MongLong0214/frontier-simplify)
+and its audit skill. Compare standing product and support LOC, their historical trend,
+recent support-only churn and actual mathematical results. Count by purpose and behavior,
+not by the author's rationale; distinguish imported tooling and inherited specimens.
+Reasonable estimates suffice. If machinery rivals product code, support work dominates
+recent development, or repeated repairs produce no mathematical progress, reconsider the
+design adversarially. Delete or replace unnecessary machinery and failed abstractions,
+including restarting the affected implementation when warranted. Repair obstructive
+processes immediately. Keep mathematical requirements and genuine behavioral tests.
 
 ## Development Workflow
 
-Use standard Spec Kit to state the product requirements, choose a design, execute
-the dependency-ordered work and converge against those same requirements.
-Keep the specification, design and task list distinct. Plan small functional
-milestones with concrete mathematical outcomes and regular design reviews.
-Apply `frontier-simplify` to each plan before implementation. Apply
-`frontier-simplify-audit` at the reviews required in VIII. Convergence must
-reconsider failed abstractions, not just append patches and administrative tasks.
-Only actual prerequisites of a capability may block that capability; no checklist, review report, timing
-record or optional workflow output creates a new completion condition by itself.
-Do not schedule a new administrative task in place of the mathematical work it
-was meant to support. Record general contribution lessons in CONTRIBUTING.md.
+Use Spec Kit to specify mathematical outcomes, plan small functional milestones,
+implement and converge. Apply the installed Frontier Simplify skills when planning
+and at substantive milestone reviews. The existing CLI hooks surface the review
+instructions. See [delivery review](../../.claude/skills/speckit-delivery-review/SKILL.md)
+for the repository-specific measurement method. Reviews should lead to better
+mathematical work, not another deliverable, approval gate or recurring report.
+Record useful findings with the existing work. Do not repeat unchanged reviews.
 
 ## Governance
 
@@ -180,4 +127,4 @@ Constitutional amendments require an explicit owner decision and an ordinary
 versioned source change; use semantic versioning and reconcile affected requirements.
 No additional approval or enforcement machinery is implied.
 
-**Version**: 2.5.0 | **Ratified**: 2026-11-28 | **Last Amended**: 2026-11-28
+**Version**: 2.6.0 | **Ratified**: 2026-11-28 | **Last Amended**: 2026-11-28

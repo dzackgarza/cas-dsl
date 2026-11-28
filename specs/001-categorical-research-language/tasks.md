@@ -4,12 +4,9 @@
 [data model](data-model.md), [execution contract](contracts/execution.md).
 **Tests**: Use actual public source and independent expectations; reproduce defects
 before fixing them. Keep the fixed corpus unchanged.
-**Organization**: Each story delivers a usable vertical capability. T001 and SDK
-provisioning in T002 are support; the acceptance driver infrastructure in T003 is
-support, while its mathematical assertions are product. Subsequent story tasks
-are product-directed; classify any support code separately, irrespective of task
-title. At each phase checkpoint invoke speckit-delivery-review using actual Git
-and public outcomes; also invoke it when the daily or drift threshold is reached.
+**Organization**: Each story delivers a usable vertical capability. Setup and
+provisioning are support; actual mathematical source and behavioral tests are
+product. Apply the constitution's delivery review at substantive milestones.
 All tasks remain open until their actual behavior holds.
 
 ## Format: `[ID] [P?] [Story] Description`
