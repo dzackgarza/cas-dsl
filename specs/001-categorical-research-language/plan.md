@@ -23,16 +23,20 @@ argument/result codecs, handle storage, registration and invocation from the
 contract binding. Retain native objects and actual dependent results. One
 engine process may implement multiple category interfaces.
 
-Select installed SageMath for Sets/Core(Sets)/Cardinals. Reuse the existing
-Sage adapters and `Set`, membership, extensional equality and `cardinality()`;
-then its Cartesian products, tagged disjoint unions, subsets, maps and named
-domains. Use the existing Python binding directly. Other categories reuse
-Sage/GAP/SymPy/FLINT/PARI/Singular/Julia/Catlab/Oscar and other existing
-computational implementations. Rust/Serde and PyO3 are options for native
-adapters where useful. Compose available engine routines for missing
-computations. The [execution contract](contracts/execution.md#implementing-a-category-through-the-public-interface)
-describes the author-facing interface; the [engine selection](research.md#computational-library-selection)
-records actual APIs and alternatives.
+Select the tested Sage-family APIs for initial Sets/Core(Sets)/Cardinals:
+use the installed SageMath and existing adapters, with direct module imports
+that also work in the tested passagemath distribution. Bind `Set`,
+`cardinality()`, native set algebra, products/projections, tagged disjoint
+unions, `Subsets` and `FiniteSetMaps` through the existing Python binding.
+Use the concrete existing product/filter pullback and native finite maps.
+Use SymPy for declared symbolic image/condition/interval set ports. Other
+categories reuse existing CAS implementations in their natural languages.
+The [comparative engine evaluation](research.md#comparative-engine-selection)
+records the actual results for Sage, passagemath, SymPy, Sagebrush, Symox,
+GAP, Julia and Macaulay2, and the selected native interfaces.
+Compose available engine routines for missing computations.
+The [execution contract](contracts/execution.md#implementing-a-category-through-the-public-interface)
+describes the author-facing interface.
 
 **Notebook**: lean-jupyter-kernel consumes the same session; no separate
 mathematical interpreter. Build/test in the existing shared research environment;
