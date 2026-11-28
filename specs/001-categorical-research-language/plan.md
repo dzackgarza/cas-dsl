@@ -23,20 +23,12 @@ argument/result codecs, handle storage, registration and invocation from the
 contract binding. Retain native objects and actual dependent results. One
 engine process may implement multiple category interfaces.
 
-Select the tested Sage-family APIs for initial Sets/Core(Sets)/Cardinals:
-use the installed SageMath and existing adapters, with direct module imports
-that also work in the tested passagemath distribution. Bind `Set`,
-`cardinality()`, native set algebra, products/projections, tagged disjoint
-unions, `Subsets` and `FiniteSetMaps` through the existing Python binding.
-Use the concrete existing product/filter pullback and native finite maps.
-Use SymPy for declared symbolic image/condition/interval set ports. Other
-categories reuse existing CAS implementations in their natural languages.
-The [comparative engine evaluation](research.md#comparative-engine-selection)
-records the actual results for Sage, passagemath, SymPy, Sagebrush, Symox,
-GAP, Julia and Macaulay2, and the selected native interfaces.
-Compose available engine routines for missing computations.
+Each category owns its [specification and implementation research](https://github.com/dzackgarza/lean-cas-dsl-leaves/tree/main/specs).
+Use the actual native APIs chosen there. Begin with the [Sets](https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/main/specs/001-sets/spec.md),
+[Core(Sets)](https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/main/specs/002-core-sets/spec.md) and
+[Cardinals](https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/main/specs/003-cardinals/spec.md) implementations.
 The [execution contract](contracts/execution.md#implementing-a-category-through-the-public-interface)
-describes the author-facing interface.
+describes the common author-facing interface.
 
 **Notebook**: lean-jupyter-kernel consumes the same session; no separate
 mathematical interpreter. Build/test in the existing shared research environment;
@@ -53,7 +45,7 @@ no archived checkout or separate Lean/Mathlib installation.
    request/reply/error/handle/capture/lifetime semantics, exact input form and
    selected realization. Retain published cas-computation/2 if it suffices; do not
    invent a competing protocol. Fix the shared dependency tuple. Verify the real
-   Lean client ↔ actual Sage-backed leaf handshake and complete request/reply/error/handle path
+   Lean client ↔ first actual category leaf handshake and complete request/reply/error/handle path
    using the actual first category. Pin the tested contract commit/version. This is
    the first implementation task, not a claimed existing freeze. The freeze is
    ordinary versioned API compatibility, not credential isolation or a seal.
@@ -68,9 +60,9 @@ no archived checkout or separate Lean/Mathlib installation.
 
 ## Milestones: category versions, not kernel subsystems
 
-The [category version table](category-versions.md) fixes each category's required
-upstream interface, structural dependencies, chosen engine and mathematical
-acceptance cases. Implement the initial finite symbolic Sets and Cardinals
+The [category-version integration table](category-versions.md) links to each
+category's own formal-interface specification and engine research and fixes
+its independent mathematical acceptance. Implement the initial finite symbolic Sets and Cardinals
 versions immediately after the boundary is available. Other category versions may
 proceed in parallel as their actual categorical prerequisites become available.
 A leaf is not an operation, subject-area bundle or an engine; every version is an

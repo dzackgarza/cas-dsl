@@ -40,7 +40,7 @@ there once. No second hand-authored schema.
 | Lifetime | Explicit live connection, capture/handle ownership, disposal, close, suspended/deferred calls and resume; no implicit retry/replay or acceptance of stale handles. |
 
 The exact versioned wire contract is frozen by the first real Lean client ↔
-Sage-backed Sets/Cardinals leaf execution: handshake, construction of a finite symbolic set,
+actual Sets/Cardinals leaf execution: handshake, construction of a finite symbolic set,
 cardinality, retained handle use, empty manifest, malformed reply, process
 failure and close/restart. Pin the tested contract commit and compatible shared
 Lean/Mathlib tuple. Freeze the public data/protocol interface, not a permanently
@@ -67,14 +67,10 @@ implemented ports together. Existing leaf code and compatible external
 providers are reused in the same way. Generic wire and lifecycle handling
 belongs to the reusable binding, not to each category handler.
 
-For Sets@0, use Sage's actual `Set(points)`, membership, equality and
-`cardinality()` on the decoded exact atoms. Use the existing contract's
-`serve` and value encoders, completing their actual typed signatures at
-the contract owner. The remaining adapter-specific work is the conversion
-between the declared symbol/extent/inclusion data and Sage's native set,
-and encoding the selected finite cardinal. These are the actual intended
-engine calls, not a new protocol example or a claim that the current
-versioned category registration is already implemented.
+For a concrete example, see the [Sets implementation specification](https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/main/specs/001-sets/spec.md)
+and its category-local engine research. Native API choices and data conversion
+details are owned there; the common contract carries their declared inputs,
+outputs and lifetime behavior.
 
 ## Direct Lean session API
 

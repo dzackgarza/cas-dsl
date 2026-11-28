@@ -22,7 +22,7 @@ the contract. All original mathematical acceptance remains due.
 - [ ] T002 Complete, test and release the actual typed kernel–leaf contract at
   lean-cas-dsl-leaf-contracts, including the binding used by the first real engine, then
   pin the released compatible revision. Use the existing Lean connection and framed
-  stdio, no second host runtime. Establish the real Lean client ↔ Sage-backed first
+  stdio, no second host runtime. Establish the real Lean client ↔ first real
   category call, including cardinality and later use, exact input/output shapes,
   failure strata, malformed reply and lifecycle. Use the initial category implementations from T004–T006
   and the initial kernel from T003; these are concurrent work, not dependencies
@@ -55,13 +55,14 @@ the contract. All original mathematical acceptance remains due.
 
 ## Category versions (independent milestones at their owners)
 
-Each task below requires the actual formal interface, complete real ports and
-the mathematical acceptance specified in [category-versions.md](category-versions.md).
+Each task below consumes the category's individual specification and engine
+research at the leaf owner and the mathematical acceptance specified in
+[category-versions.md](category-versions.md).
 The numbers identify tasks; they are not a serial schedule. The first three
 are the initial concurrent realization needed by T002. All later versions
 follow their actual categorical prerequisites, in parallel with T003.
 
-- [ ] T004 Deliver `cat.sets@0` at the mathematical and leaf owners by wiring the declared extent, inclusion, membership, equality and cardinality interface to existing Sage `Set` operations; reuse the Sage leaf adapters and run its declared mathematical acceptance.
+- [ ] T004 Deliver [`cat.sets@0`](https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/main/specs/001-sets/spec.md#version-0) at the mathematical and leaf owners; run its declared mathematical acceptance.
 - [ ] T005 Deliver `cat.core_sets@0` at the mathematical and leaf owners; run its declared mathematical acceptance.
 - [ ] T006 Deliver `cat.cardinals@0` at the mathematical and leaf owners; run its declared mathematical acceptance.
 - [ ] T007 Deliver `cat.sets@1` at the mathematical and leaf owners; run its declared mathematical acceptance.

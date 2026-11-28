@@ -19,13 +19,15 @@ to leaves.
 
 Read the active feature's [specification](specs/001-categorical-research-language/spec.md),
 [literal DSL](specs/001-categorical-research-language/contracts/dsl.md),
-[category versions](specs/001-categorical-research-language/category-versions.md),
+[category integration milestones](specs/001-categorical-research-language/category-versions.md),
 [plan](specs/001-categorical-research-language/plan.md),
 [execution contract](specs/001-categorical-research-language/contracts/execution.md)
 and [tasks](specs/001-categorical-research-language/tasks.md).
 Follow [CONTRIBUTING.md](CONTRIBUTING.md).
 
-Begin with the selected category version's independent mathematical acceptance.
+Follow the selected category's own specification and research at the leaf
+owner, linked from the integration milestones. Begin with its independent
+mathematical acceptance.
 Complete its actual formal prerequisites and typed public interface. Connect
 the appropriate existing CAS routines through their native API and contract
 binding. Develop the common kernel with the real category implementation,
