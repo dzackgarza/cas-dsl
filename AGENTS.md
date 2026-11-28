@@ -9,17 +9,13 @@ Read the [constitution](.specify/memory/constitution.md) and the selected featur
 and [tasks](specs/001-categorical-research-language/tasks.md) before changing code.
 Follow [CONTRIBUTING.md](CONTRIBUTING.md).
 
-Use the installed [Frontier Simplify](.claude/skills/frontier-simplify/SKILL.md),
-[audit](.claude/skills/frontier-simplify-audit/SKILL.md) and
-[review](.claude/skills/frontier-simplify-review/SKILL.md) skills as directed by
-the constitution. Follow its [delivery review](.claude/skills/speckit-delivery-review/SKILL.md)
-cadence, including during prolonged implementation.
-
-Use the installed Spec Kit workflow and its shared CLI from the repository root:
-`~/ai/scripts/speckit-prerequisites --step <plan|tasks|implement|converge|analyze> --json`.
-It uses the upstream artifact checks/setup and surfaces the configured
-[hooks](.specify/extensions.yml), including for remote agents. Apply the hooks
-at the named stage without repeating an unchanged review.
+Use the native Spec Kit workflow and its installed
+[Frontier Simplify extension](.specify/extensions/frontier-simplify/extension.yml).
+Follow the constitution's review cadence using the extension's
+`speckit.frontier-simplify.plan` and `speckit.frontier-simplify.audit`
+commands, as configured in [.specify/extensions.yml](.specify/extensions.yml).
+Use the current Spec Kit skill, including its hook instructions; no separate
+review workflow is required.
 The selected feature is `001-categorical-research-language`; work on main.
 Use implement/converge cycles on the first unfinished vertical story. Do not
 regenerate its completed planning artifacts, introduce independent task ledgers
