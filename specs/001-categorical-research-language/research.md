@@ -1,23 +1,143 @@
 # Design decisions
 
-- **Lean-only kernel:** the contract already provides Lean-side types and process
-  transport in `CasContract.Port` and manifest/failure types in the other
-  `CasContract` modules. The published revision
-  [f3f351e](https://github.com/dzackgarza/lean-cas-dsl-leaf-contracts/tree/f3f351e)
-  has `Conn`, `writeFrame`, `readFrame`, `call` and `stop`. Reconcile its
-  version and current typed request/result needs before freezing. Its existing
-  older Lean pin and JSON reply decoder are not evidence of complete v2 support.
-  [Lean process API](https://lean-lang.org/doc/reference/latest/IO/Processes/)
-  supplies subprocess handles without another host. Telltale and Lean–Rust
-  embedding are unnecessary for this initial architecture.
-- **Rust leaf glue:** [BTreeSet](https://doc.rust-lang.org/std/collections/struct.BTreeSet.html)
-  supplies finite set construction, length, membership, union, intersection and
-  difference without a mathematical library. `String` is sufficient for formal
-  symbolic atoms. [PyO3](https://docs.rs/pyo3/latest/pyo3/) is confined to leaves
-  using existing Sage/SymPy routines; the public boundary stays typed and language
-  neutral. Use established exact arithmetic and matrix/polynomial libraries or
-  existing engine adapters, not a new CAS. The Rust contract binding is owned by
-  the contract repository, not copied into the kernel or individual leaves.
+## Runtime placement
+
+The invariant is mathematical authority versus computational realization, not
+Lean versus a particular engine language. The entire mathematical kernel is
+Lean. An optional host may implement only mechanical execution and interoperability.
+Engine access (SageMath, SymPy or otherwise) is not a reason to select a host
+language: a leaf is a category implementation, and its engine dependencies
+remain private to that leaf.
+
+### Selected architecture: direct Lean runtime
+
+Use a persistent checked Lean session and the existing length-framed stdio
+transport from the public leaf contract. Source elaboration and notebook
+clients invoke the same checked session API. Lean owns selected contexts,
+requests, realization selection, reply admission and atomic publication.
+The leaf process owns its algorithms and private values; the session retains
+only the declared data and scoped computational handles.
+
+The released [CasContract.Port source at f3f351e](https://github.com/dzackgarza/lean-cas-dsl-leaf-contracts/blob/f3f351e0a16666dd259f803e85efc44a8ee2df8c/CasContract/Port.lean#L1710-L1751)
+already implements `Conn`, `writeFrame` and `readFrame` using
+`IO.Process.Child` and length-prefixed UTF-8 JSON. Its
+[`call`](https://github.com/dzackgarza/lean-cas-dsl-leaf-contracts/blob/f3f351e0a16666dd259f803e85efc44a8ee2df8c/CasContract/Port.lean#L1808-L1827)
+sends an operation with arguments and reads the matching reply. Reuse these
+mechanics, along with the [Lean process API](https://lean-lang.org/doc/reference/latest/IO/Processes/).
+Complete the actual typed category-version, exact input-form, reply and
+lifetime contract at its owner; the old string/JSON call and its decoder are
+not evidence of a complete v2 interface.
+
+This choice removes the need for a separate host interpreter, a Lean-to-host
+serialization layer, a second VM and a second copy of the session state.
+It does not require Python, PyO3 or a native CAS dependency in the kernel.
+Use Rust and Serde for new typed leaf adapters against that same public
+contract. The concrete protocol is fixed with the first real category version,
+not with a host-language choice.
+
+### Alternative: Rust host with embedded Lean
+
+A separate Rust host could provide generic execution, session lifecycle,
+opaque handle management, transactions and notebook transport while calling
+the actual Lean kernel in-process. It need not communicate with Lean through
+a custom JSON-line subprocess. This alternative has the following boundary:
+
+```text
+client / notebook
+        |
+Rust host: mechanical I/O, lifecycle, selected-call dispatch
+        | typed Lean exports / existing FFI
+Lean kernel: actual catalogue, checked questions, routes, context
+        |
+        +-- exact selected calls through the public leaf contract
+                |
+                +-- Rust-native category leaf
+                +-- Rust adapter -> PyO3 -> SageMath / SymPy
+                +-- external engine category leaf
+```
+
+This is an alternative transport/host architecture, not a second mathematical
+kernel. Lean must still own the checked context, dependent selections, formal
+admission and exact operation/realization selection. Rust may carry opaque
+Lean references or checked call data, not reconstruct their meaning from
+printed terms. A host can perform transaction mechanics but cannot advance
+an independent mathematical context. PyO3 belongs only inside the appropriate
+leaf. In-process Lean embedding does not require in-process loading of untrusted
+computational engines; the category contract can retain separate processes.
+
+Existing interoperability libraries are substantial alternatives to writing
+a bespoke host bridge:
+
+| Library | Actual documented capability | Design disposition |
+|---|---|---|
+| [lean-rs 0.12.0](https://docs.rs/lean-rs/0.12.0/lean_rs/) | Native Lean runtime initialization, Lake capability loading, typed exported functions, lifetime-bound Lean handles and callback registration. Calling exports still requires correct native signatures and ownership. | Preferred starting point if a native Rust host is actually needed; reuse its typed FFI rather than writing raw bindings. |
+| [lean-rs-host 0.12.0](https://docs.rs/lean-rs-host/0.12.0/lean_rs_host/) | Higher-level host/session API, imported Lean environments, elaboration and checking, session reuse, diagnostics and cancellation facilities. Uses bundled Lean export shims and consumer capabilities. | Suitable candidate when the host needs those services; for only calling typed exports, its documentation recommends the smaller lean-rs dependency. Neither is the CAS category contract. |
+| [Lean FFI](https://lean-lang.org/doc/reference/latest/Run-Time-Code/Foreign-Function-Interface/) | `@[export]` and `@[extern]` through the C ABI, with Lean-specific object ownership and initialization. The official manual describes the interface as unstable. | Existing primitive beneath native hosting. Do not invent an FFI layer or assume arbitrary Lean/Rust structs have a shared layout. |
+| [Telltale Lean Bridge 6.0.0](https://docs.rs/telltale-lean-bridge/6.0.0/telltale_lean_bridge/) | Bidirectional conversion of Telltale session types to Lean-compatible JSON, with a Lean subprocess runner for protocol verification. | Useful reference for typed protocol interchange and cross-validation, not a general Lean FFI or CAS runtime. No Telltale protocol machine is required by this design. |
+
+Embedding could eliminate a custom Lean subprocess manager and the
+Lean/host packet grammar, as well as the rejected Python orchestration stack.
+These are prospective benefits if a host is needed, not measured improvements
+over the selected direct Lean path. The direct path already avoids that host
+boundary entirely. The category contract, actual mathematical selections,
+leaf process lifecycle and independent acceptance remain necessary either way.
+
+**Decision:** implement the direct Lean session first. There is presently
+no demonstrated integration requirement for an extra host process, native
+embedding or second execution runtime. This is a concrete choice of the
+smaller architecture, not a claim that Rust hosting is impossible or that its
+libraries are inferior. If an actual notebook/client or transport requirement
+makes native hosting useful, consume the same checked Lean API with an existing
+Lean–Rust binding. Reuse the existing category contract without inventing a
+new interpreter. Native hosting is not a prerequisite to the first leaf.
+
+### Toolchain compatibility
+
+Observed in the shared `sage-research` container on 2026-11-29: Lean
+`4.37.0-rc1` (compiler commit `0b77e12952ad39077d80d8bd6b66d601f225c321`),
+Cargo `1.85.1`, and the lean-categories checkout at
+`c22a329c74060129923d2f1ee78ff5a9ef5f3e5b`. The published cas-dsl toolchain
+file still names Lean 4.33.0. Reconcile the actual shared dependency tuple in
+the existing first task; do not create a separate toolchain for hosting.
+
+The [lean-rs compatibility policy](https://jcreinhold.github.io/lean-rs/architecture/02-versioning-and-compatibility.html)
+ties support to its explicit toolchain table and Lean header digests.
+The public crate documentation establishes its APIs, not compatibility with
+this image. The supported-toolchain entry and Rust minimum compiler version
+for the observed release have not been established here, and no native host
+has been built with the actual lean-categories environment. If native hosting
+is selected, use a compatible published version, load the real Lake-built
+catalogue capability, call actual exported typed functions and preserve the
+existing session and lifetime behavior. Do not infer compatibility from the
+presence of a crate or downgrade the project's shared Lean/Mathlib closure to
+make an optional bridge work.
+
+## Computational library selection
+
+The following libraries are candidates for realizing category interfaces,
+not substitutes for the kernel, mathematical catalogue or public contract.
+
+| Library | Documented scope | Use in category implementations |
+|---|---|---|
+| [Rust BTreeSet](https://doc.rust-lang.org/std/collections/struct.BTreeSet.html) | Ordered unique-element sets and standard set operations. | Selected for the initial finite symbolic set version with `String` atoms; use its construction, membership, equality, length and set operations. Preserve actual declared extents/maps and use typed pair and tagged-union values where required. |
+| [PyO3](https://docs.rs/pyo3/latest/pyo3/) | Rust bindings to the Python interpreter, including importing and invoking Python modules from a Rust executable. | Optional adapter dependency for leaves using existing SageMath or SymPy routines. Its Rust types and interpreter lifetime model do not make arbitrary Python engine objects checked mathematical values; decode through the declared interface. |
+| [Sagebrush](https://sagebrush.space/) ([source](https://github.com/sagemathinc/sagebrush), [engine overview](https://sagebrush.space/articles/number-theory/)) | Native Rust computational engines including exact linear algebra, polynomials and number theory, exposed through notebook/CLI and Python interfaces. | Candidate for actual ring, module, matrix and number-theory ports. Verify the particular native crate/API and complete selected outputs, especially bases, maps and transformations; not a blanket SageMath replacement. |
+| [Symox](https://pypi.org/project/symox/) | Described by the [package index](https://getsafety.com/packages/pypi/symox) as Rust symbolic mathematics with a SymPy-compatible Python API. | Possible symbolic leaf engine. The native Rust interface, license, supported operations and compatibility remain unverified; do not select it merely because its implementation is Rust. |
+| [Symplex](https://docs.rs/symplex/latest/symplex/) ([matrix API](https://docs.rs/symplex/latest/symplex/matrix/index.html)) | Native symbolic expressions, exact rational arithmetic, sets, calculus, polynomials and exact matrices, including Hermite and Smith normal forms. | Candidate for exact linear algebra, polynomial, symbolic and lattice ports. Use the actual required exact domain and defining maps; independent acceptance assesses its computations. Its symbolic model or proof export is not mathematical authority for the kernel. |
+| Existing SageMath/passagemath, SymPy, GAP, PARI, FLINT, Singular, Macaulay2, Julia/Catlab/Oscar | Established computational systems with existing routines and existing leaf adapters where available. | Reuse actual supported computations at the leaf owner, through native bindings, a typed adapter or the existing external process contract. Do not rewrite an available algorithm merely to eliminate an engine's private implementation language. |
+
+Use `num-bigint` and `num-rational` for the initial exact integer/rational
+values. Select more specialized libraries for later category versions according
+to their actual independently declared domains and outputs, not their
+advertised feature count or implementation language. The native candidates
+above have not been built or executed in the shared image; none is a new
+mandatory dependency or a substitute for an already working realization.
+The Rust contract binding is owned by the contract repository, not copied into
+individual leaves or the kernel. See [category versions](category-versions.md)
+for the actual mathematical work.
+
+## Mathematical sources and growth
+
 - **Actual formal source:** the existing catalogue already owns named sets,
   finite subsets, cardinality, finite-set graph literals, and structural actions.
   `FiniteSubsetLiterals.lean` interprets a finite literal as a point of a power

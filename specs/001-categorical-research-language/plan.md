@@ -9,10 +9,12 @@
 Lean session whose checked invocation API can be used directly from Lean.
 Reuse `CasContract.Registration`, `CasContract.Port` and `CasContract.Failure` from
 lean-cas-dsl-leaf-contracts; add the released contract as a direct Lake dependency.
-The existing `Conn`, frame codecs and Lean `IO.Process.spawn` suffice as the
-initial transport. No second VM, Lean↔host wire protocol, host runtime or FFI is
-needed. Use ordinary typed Lean calls. Do not introduce a Rust bridge unless a
-specific integration limitation requires it; only transport may cross it.
+Select the existing `Conn`, frame codecs and Lean `IO.Process.spawn` for
+initial transport. Use ordinary typed Lean calls, not a second VM or host wire
+protocol. The [runtime decision and alternatives](research.md#runtime-placement)
+record why a separate Rust host is not selected, including lean-rs, lean-rs-host
+and Telltale. If native hosting becomes necessary, use compatible existing
+bindings to the same checked Lean API; no second mathematical runtime.
 
 **Leaf implementation**: one logical leaf per category or category family and
 interface version. A process may host several leaves. New project code uses
@@ -28,7 +30,8 @@ Singular/Catlab realizations for higher categories. Reuse engine bindings throug
 typed Rust adapters (PyO3 only inside a leaf for a Python engine). Do not rewrite
 mature algorithms or create a general engine abstraction. Existing working leaf
 ports are reusable external computations, not a reason to introduce Python in the
-core. See [research](research.md).
+core. See the [computational library comparison](research.md#computational-library-selection),
+including Sagebrush, Symox and Symplex.
 
 **Notebook**: lean-jupyter-kernel consumes the same session; no separate
 mathematical interpreter. Build/test in the existing shared research environment;
