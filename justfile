@@ -62,16 +62,7 @@ _check-caps:
     fi
 
 [private]
-_ensure-lake-packages:
-    #!/usr/bin/env bash
-    set -euo pipefail
-    mkdir -p .lake
-    if [ ! -L .lake/packages ] && [ ! -e .lake/packages ] && [ -d /home/dzack/.local/share/docker/volumes/sage-repos/_data/v1-integration-20261106/lean-cas-dsl/.lake/packages ]; then
-        ln -s /repos/v1-integration-20261106/lean-cas-dsl/.lake/packages .lake/packages
-    fi
-
-[private]
-_build-lean: _ensure-lake-packages
+_build-lean:
     #!/usr/bin/env bash
     set -euo pipefail
     export DOCKER_HOST="unix:///run/user/$(id -u)/docker.sock"
