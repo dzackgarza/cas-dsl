@@ -1,9 +1,13 @@
 # cas-dsl
 
-A categorical computer-algebra language for mathematical research. Mathematical
-growth through categorical relationships and computational growth through
-independent category implementations are separate. A result is a mathematical
-object with selected structure, reusable in subsequent work.
+A categorical computer-algebra language for mathematical research, designed
+to make existing computer algebra systems and mathematical libraries compose
+through a common formal interface with minimal new code. Each leaf reuses
+existing computational implementations first and is normally just thin
+wiring to them. Leaves are completely language-agnostic. Mathematical growth
+through categorical relationships and computational growth through independent
+category implementations are separate. Results retain their selected structure
+for reuse in subsequent work. The project does not implement another CAS.
 
 **This repository is the one generic Lean kernel. A leaf is a category
 implementation.** A computational operation is one port of that category;
@@ -30,9 +34,10 @@ and the development invariants for every feature, regardless of the current plan
 
 The kernel determines the complete mathematical question; a leaf computes its
 selected obligations. The checked Lean runtime is usable without the surface
-reader. External engines can use any language, but new project implementation
-code is statically typed; the current plan uses Lean and Rust. Engine libraries
-are leaf dependencies, not kernel dependencies.
+reader. The kernel is Lean, with statically typed shared contract machinery.
+Leaves, including their adapters, can use any language and directly invoke
+their engine's existing API. Engine libraries are leaf dependencies, not
+kernel dependencies. Do not impose another host language on leaf authors.
 
 Fix the literal DSL and its independent mathematical acceptance before
 implementation. Establish and freeze the typed kernel–leaf contract with the

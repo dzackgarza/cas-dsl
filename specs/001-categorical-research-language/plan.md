@@ -16,25 +16,26 @@ record why a separate Rust host is not selected, including lean-rs, lean-rs-host
 and Telltale. If native hosting becomes necessary, use compatible existing
 bindings to the same checked Lean API; no second mathematical runtime.
 
-**Leaf implementation**: one logical leaf per category or category family and
-interface version. A process may host several leaves. New project code uses
-statically typed Lean and Rust, not Python or dynamically typed glue. The public
-protocol is still language-agnostic; existing external providers remain valid.
-Author the Rust binding to the *same* frozen contract at its owner, using Rust
-enums/structs and Serde codecs, not another semantic model. Use Rust stable/Cargo
-and pin the compatible resolved dependencies in Cargo.lock. Use the installed
-SageMath CAS as the initial Sets/Core(Sets)/Cardinals engine, reusing the existing
-Sage set, limit and symbolic leaf adapters. The finite-symbol interface is wiring
-to `sage.all.Set`, membership, extensional equality and `cardinality()`; successive
-versions reuse Sage's Cartesian products, tagged disjoint unions, subsets,
-maps and named domains. Use typed Rust adapters and PyO3 only on the leaf side
-for new Sage bindings, retaining compatible existing external adapters.
-Reuse existing Sage/SymPy/GAP/FLINT/PARI/Singular/Catlab computations across
-later categories. Use the CAS's own exact number and mathematical object
-representations; ordinary typed containers are internal storage, not a new CAS.
-Choose engines by supported mathematical interfaces and reuse, not by avoiding
-CAS dependencies. No private engine library or algorithm belongs in the core. See the [computational library comparison](research.md#computational-library-selection),
-including Sagebrush, Symox and Symplex.
+**Leaf implementation**: one leaf per category or category family and interface
+version; an engine process can realize multiple categories. Every leaf reuses
+existing CAS/library operations first, using the engine's own representations and
+existing adapters wherever suitable. Leaf implementation languages are unrestricted.
+Use the released typed protocol directly or its appropriate existing language
+binding. Rust/Serde is a native binding option at the contract owner, not a
+mandatory wrapper for every engine. Keep shared contract machinery statically typed.
+
+Select the installed SageMath CAS for Sets/Core(Sets)/Cardinals. Reuse the existing
+Sage leaf adapters and `sage.all.Set`, membership, extensional equality and
+`cardinality()`. Successive versions use Sage's existing products, tagged disjoint
+unions, subsets, maps and named domains. Prefer direct Sage/Python API wiring for
+the Sage leaf; use PyO3 only when there is a concrete native-adapter need.
+Use existing Sage/GAP/SymPy/FLINT/PARI/Singular/Julia/Catlab/Oscar and other
+computational implementations for later categories. Do not construct a new
+computational hierarchy, rewrite available algorithms or wrap an engine merely to
+enforce a leaf language. Ordinary typed containers support adapter mechanics;
+mathematical computations come from suitable existing software. Implement only
+genuinely missing computations using established algorithms and existing primitives.
+See [computational library selection](research.md#computational-library-selection).
 
 **Notebook**: lean-jupyter-kernel consumes the same session; no separate
 mathematical interpreter. Build/test in the existing shared research environment;
@@ -51,7 +52,7 @@ no archived checkout or separate Lean/Mathlib installation.
    request/reply/error/handle/capture/lifetime semantics, exact input form and
    selected realization. Retain published cas-computation/2 if it suffices; do not
    invent a competing protocol. Fix the shared dependency tuple. Verify the real
-   Lean client ↔ Rust leaf handshake and complete request/reply/error/handle path
+   Lean client ↔ actual Sage-backed leaf handshake and complete request/reply/error/handle path
    using the actual first category. Pin the tested contract commit/version. This is
    the first implementation task, not a claimed existing freeze. The freeze is
    ordinary versioned API compatibility, not credential isolation or a seal.

@@ -31,8 +31,8 @@ not evidence of a complete v2 interface.
 This choice removes the need for a separate host interpreter, a Lean-to-host
 serialization layer, a second VM and a second copy of the session state.
 It does not require Python, PyO3 or a native CAS dependency in the kernel.
-Use Rust and Serde for new typed leaf adapters against that same public
-contract. The concrete protocol is fixed with the first real category version,
+Use the engine's natural language binding against that same public contract;
+Rust/Serde is an option for native adapters, not a leaf language requirement. The concrete protocol is fixed with the first real category version,
 not with a host-language choice.
 
 ### Alternative: Rust host with embedded Lean
@@ -147,9 +147,11 @@ already has `sage_backend.py`, `sage_set_limits.py`, `sage_power_set.py`,
 `sage_fin_rev.py` and `sage_symbolic.py`. Reuse their real engine calls and
 compatible ports. Correct their boundary decoding and mathematical defects at
 the leaf owner; do not replace them with a bespoke finite-set library.
-A Sage-backed Rust adapter can call the same routines via PyO3, without a
-Python orchestration layer in the kernel. Keep existing conforming external
-providers available through the same public contract.
+Use the direct Sage API and existing Sage adapters first. PyO3 is only needed
+if a particular native adapter has an actual interoperability requirement.
+There is no Python orchestration layer in the kernel. Keep existing conforming
+providers available through the same public contract. Do not add a mandatory
+Rust wrapper to a Python engine or rewrite its calculations in Rust.
 
 | Declared operation | Existing Sage computational API |
 |---|---|

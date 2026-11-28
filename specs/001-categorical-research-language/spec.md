@@ -12,7 +12,9 @@ kernel-first ordering and administrative machinery are not inherited.
 
 Mathematical growth and computational growth are independent: formal categorical
 relationships supply applicable interfaces and compositions; computational leaves
-implement the selected obligations. The mathematical kernel is entirely Lean over
+realize the selected obligations primarily by wiring to existing CAS implementations
+and mathematical libraries, in any implementation language. Minimizing new
+computational code and adapter glue is fundamental to the product. The mathematical kernel is entirely Lean over
 lean-categories. The leaf contract is language-neutral; any host outside Lean is
 only a mechanical bridge. This repository owns the generic kernel, public session
 and independent acceptance, not concrete mathematical declarations or computational
