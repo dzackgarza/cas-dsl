@@ -185,6 +185,12 @@ on it in subsequent category versions. Use ordinary API versioning for
 necessary interface corrections and the same contract for newly accepted
 categories.
 
+Each leaf has its own specification and research document at its computational
+owner. The specification fixes the supported category versions and their
+formal prerequisites; the research records the existing engine APIs and
+implementation choices. The common kernel retains independent mathematical
+acceptance and links to those category specifications.
+
 For each category version:
 
 1. Specify its exact supported objects, morphisms, constructors, operations,
@@ -257,4 +263,4 @@ work order within these invariants. Owner directions prevail. Amend durable
 principles through an explicit owner decision and an ordinary versioned source
 change, using semantic versioning and reconciling affected requirements.
 
-**Version**: 3.2.0 | **Ratified**: 2026-11-28 | **Last Amended**: 2026-11-29
+**Version**: 3.3.0 | **Ratified**: 2026-11-28 | **Last Amended**: 2026-11-29
