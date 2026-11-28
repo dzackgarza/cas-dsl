@@ -91,30 +91,28 @@ Construction and inspection must not force expensive computation without a deman
 
 ### VIII. Mathematical delivery versus supporting work
 
-Distinguish direct mathematical work (including implementation and behavioral tests)
-from support work (including governance, infrastructure, instrumentation and planning).
-Necessary support is still support. Plan milestones around working mathematical
-capabilities, adding support at the point of use.
+Classify planned work and repository LOC by their actual purpose: mathematical
+implementation, definitions and behavioral tests are product; governance, build
+infrastructure, instrumentation and their tests are support. Necessary support
+remains support. Plan milestones around working mathematical capabilities.
 
-At meaningful milestones, apply [Frontier Simplify](https://github.com/MongLong0214/frontier-simplify)
-and its audit skill. Compare standing product and support LOC, their historical trend,
-recent support-only churn and actual mathematical results. Count by purpose and behavior,
-not by the author's rationale; distinguish imported tooling and inherited specimens.
-Reasonable estimates suffice. If machinery rivals product code, support work dominates
-recent development, or repeated repairs produce no mathematical progress, reconsider the
-design adversarially. Delete or replace unnecessary machinery and failed abstractions,
-including restarting the affected implementation when warranted. Repair obstructive
-processes immediately. Keep mathematical requirements and genuine behavioral tests.
+Apply Frontier Simplify when planning. At each mathematical milestone, and during
+prolonged implementation at least once per active day without a milestone review,
+use its audit to compare product and support LOC, recent support-only churn and
+actual mathematical results. Review sooner if a design repeatedly fails or a
+process obstructs the work. The [delivery review](../../.claude/skills/speckit-delivery-review/SKILL.md)
+gives the measurement method. When machinery rivals the product or growth fails
+to deliver mathematics, challenge the design, delete unnecessary work and replace
+failed abstractions. Restart an implementation when that is simpler than patching.
+Keep the mathematical requirements and genuine behavioral tests.
 
 ## Development Workflow
 
-Use Spec Kit to specify mathematical outcomes, plan small functional milestones,
-implement and converge. Apply the installed Frontier Simplify skills when planning
-and at substantive milestone reviews. The existing CLI hooks surface the review
-instructions. See [delivery review](../../.claude/skills/speckit-delivery-review/SKILL.md)
-for the repository-specific measurement method. Reviews should lead to better
-mathematical work, not another deliverable, approval gate or recurring report.
-Record useful findings with the existing work. Do not repeat unchanged reviews.
+Use Spec Kit to specify, plan, implement and converge on real mathematical
+capabilities. Its CLI surfaces the Frontier Simplify planning and review hooks.
+Apply them at their named stages, using an existing review if it already covers
+the work. Reviews guide the next implementation decision; they are not new tasks,
+acceptance gates or required reports.
 
 ## Governance
 
@@ -127,4 +125,4 @@ Constitutional amendments require an explicit owner decision and an ordinary
 versioned source change; use semantic versioning and reconcile affected requirements.
 No additional approval or enforcement machinery is implied.
 
-**Version**: 2.6.0 | **Ratified**: 2026-11-28 | **Last Amended**: 2026-11-28
+**Version**: 2.6.1 | **Ratified**: 2026-11-28 | **Last Amended**: 2026-11-28

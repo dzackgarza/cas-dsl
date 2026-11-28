@@ -6,7 +6,7 @@
 before fixing them. Keep the fixed corpus unchanged.
 **Organization**: Each story delivers a usable vertical capability. Setup and
 provisioning are support; actual mathematical source and behavioral tests are
-product. Apply the constitution's delivery review at substantive milestones.
+product. Follow the constitution's delivery-review cadence.
 All tasks remain open until their actual behavior holds.
 
 ## Format: `[ID] [P?] [Story] Description`

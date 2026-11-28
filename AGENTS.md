@@ -12,9 +12,8 @@ Follow [CONTRIBUTING.md](CONTRIBUTING.md).
 Use the installed [Frontier Simplify](.claude/skills/frontier-simplify/SKILL.md),
 [audit](.claude/skills/frontier-simplify-audit/SKILL.md) and
 [review](.claude/skills/frontier-simplify-review/SKILL.md) skills as directed by
-the constitution. At substantive mathematical milestones or visible drift,
-apply [delivery review](.claude/skills/speckit-delivery-review/SKILL.md) and act on
-the findings instead of creating another review task.
+the constitution. Follow its [delivery review](.claude/skills/speckit-delivery-review/SKILL.md)
+cadence, including during prolonged implementation.
 
 Use the installed Spec Kit workflow and its shared CLI from the repository root:
 `~/ai/scripts/speckit-prerequisites --step <plan|tasks|implement|converge|analyze> --json`.

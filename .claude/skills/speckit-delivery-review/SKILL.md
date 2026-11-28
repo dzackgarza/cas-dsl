@@ -7,8 +7,10 @@ description: Apply the upstream Frontier Simplify audit at mathematical mileston
 
 Use the installed frontier-simplify and frontier-simplify-audit skills and the
 constitution. Inspect actual mathematical results and Git history, preferably
-with a fresh reviewer when the design is suspect. If a review has already
-covered the current work, use its findings rather than running another review.
+with a fresh reviewer when the design is suspect. At implementation entry, use
+the previous review if it covers the work and is recent; otherwise inspect drift.
+Review at each mathematical milestone and during prolonged work as required
+by the constitution. Reuse unchanged findings.
 
 ## Classify by purpose
 
@@ -27,17 +29,26 @@ Historical anchors from lean-cas-dsl:
   of selected data called for replacing that abstraction, not adding patches.
 
 In cas-dsl, start with `CasElaborator/`, `src/cas_runtime/` and behavioral
-tests as product candidates; build files, governance and planning are support.
+tests as product candidates; build files, governance, planning and the duplicate
+`src/cas_port.py` SDK are support.
 Split mixed files approximately where significant. Report imported tools and
 the inherited acceptance corpus separately so neither distorts the comparison.
 
 ## Measure and act
 
 Run the upstream read-only `.claude/skills/frontier-simplify-audit/scripts/measure.sh`
-with suitable path expressions for the current tree. Use Git's LOC and numstat
-history to compare the standing machinery-to-product ratio and support-only churn
-with earlier milestones. Inspect the actual diffs, especially if the categories
-are disputed. Subject-line matches are leads, not confirmed classifications.
+with path expressions appropriate to the tree. Start from:
+
+```sh
+sh .claude/skills/frontier-simplify-audit/scripts/measure.sh \
+  '^(\.specify/|\.claude/|specs/|scripts/|[^/]+\.(md|json|toml)$|lakefile\.lean$|justfile$|lean-toolchain$|src/cas_port\.py$)' \
+  '^(CasElaborator(/|\.lean$)|src/cas_runtime/|tests/python/)'
+git log --first-parent --numstat --since='24 hours ago'
+```
+
+Separate imported tooling and inherited specimens, inspect new paths and adjust
+significant mixed files. Compare standing LOC at earlier commits and inspect
+support-only churn in recent diffs. Subject-line matches are leads, not proof.
 
 Look for the pattern in Frontier Simplify's upstream case study: accumulated
 machinery rivaling the product, continuing support-only commits, and repeated
