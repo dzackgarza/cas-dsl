@@ -22,7 +22,7 @@ closed ANF; Python executes it through the released leaf contract. Keep the fixe
 17+15 .cas acceptance files unchanged. Use the current shared sage-research
 Lean/Mathlib closure; no archived-worktree dependency or separate toolchain.
 Keep feedback focused and exercise the actual public mathematical result before
-marking a story complete. The constitution defines the simplicity limits.
+marking a story complete. The feature plan records the current engineering limits.
 
 > Source: `PR_GUIDANCE.md` in `ai`.
 

@@ -26,25 +26,29 @@ execution, original independent/frozen trials and live notebook.
 **Project Type**: Mathematical language elaborator, session runtime and notebook integration.
 **Performance Goals**: SC-001/006; explicit initialization, lazy construction, focused
 feedback, final full-input performance budgets.
-**Constraints**: Constitution I–VII; no semantic inference in the runtime or leaves;
-immutable original corpus; ≤6000 Lean and ≤2000 Python production lines; ≤400 spec+plan
-lines. Use released public contract, not the archived package directory.
+**Constraints**: Current engineering choices are a Lean elaborator (≤6000 production
+lines), a Python executor (≤2000 production lines), no Expr.mdata occurrence side
+channel, and an active spec+plan of ≤400 lines. Keep raw runtime logs and timing
+JSONL out of Git; retain compact durable timing records with the repository and
+associated results. Use the shared research container and released public contract,
+not the archived package directory. These are plan constraints, not mathematical
+axioms or constitutional completion conditions. The original acceptance remains fixed.
 **Scale/Scope**: Five baseline stories and their complete original acceptance; later
 research consumers and broader parity remain separate obligations.
 
 ## Constitution Check
 
-- I–III: Lean consumes accepted typed declarations and retains complete selected
-  occurrence data; exact operation/input addresses and explicit transports follow
-  semantic selection. No printed-metadata parser, guessed family or carrier dispatch.
-- IV: Persistent worker owns mathematical context; Python holds opaque context tokens
+- I–III: Deliver real mathematical computations; use independently accepted typed
+  declarations and retain complete selected occurrence data. No printed-metadata
+  parser, guessed family or carrier dispatch.
+- IV–V: The Lean worker owns mathematical context; Python holds opaque context tokens
   and live handles, executes the one closed ANF contract, and commits only on success.
-  The contract repository owns cas-computation/2 and the SDK.
-- V: The smallest real vertical path starts at sets/cardinals/rings. Repair formal and
-  computational gaps at their owners within the story. No all-kernel-first gate.
-- VI–VII: Real acceptance and negative controls; small focused test loop, no custom
-  audit or timing infrastructure; defer independent full trials/final performance
-  until the relevant capabilities exist. Reuse existing engines and standard tools.
+  Use the contract-owned SDK. Formal discharge, generic preservation and real
+  computation each establish their own claim; no proxy acceptance.
+- VI–VII: Start with sets/cardinals/rings, fix actual source-owner dependencies,
+  and extend through the real vertical stories. Maintain focused public regression
+  feedback, lightweight timing and actual independent trials/final workload checks
+  when the applicable capabilities exist. Reuse existing engines and standard tools.
 
 ## Project Structure
 
