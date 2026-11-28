@@ -1,5 +1,7 @@
 # Mathematical Execution Model & Wire Specification
 
+This document specifies required behavior, not the capabilities of the recovered prototype. The historical mathematical model is in [lean-cas-dsl/specs/architecture.md](https://github.com/dzackgarza/lean-cas-dsl/blob/main/specs/architecture.md). See [the roadmap](https://github.com/dzackgarza/cas-dsl/issues/1) for the implementation status.
+
 ## 1. Authority and the One-Way Evidence Firewall
 
 1. **Single semantic authority (`lean-categories`).** Every category, category family, functor, fibration, classifier, constructor, method, element operation, limit/colimit, `MonoLift`, natural cell, presentation comparison, inclusion, binder, and literal form comes from `LeanCategories.Catalogue`. Neither `CasElaborator` nor `cas_runtime` defines mathematical objects, synonyms, or fallback routes.

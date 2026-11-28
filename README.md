@@ -2,7 +2,7 @@
 
 Categorically typed mathematical CAS language whose sole semantic authority is [`dzackgarza/lean-categories`](https://github.com/dzackgarza/lean-categories) and whose computations delegate across a one-way firewall to untrusted computational leaves ([`dzackgarza/lean-cas-dsl-leaves`](https://github.com/dzackgarza/lean-cas-dsl-leaves)).
 
-> Supersedes the archived prototype [`dzackgarza/lean-cas-dsl`](https://github.com/dzackgarza/lean-cas-dsl).
+> Supersedes the archived prototype [`dzackgarza/lean-cas-dsl`](https://github.com/dzackgarza/lean-cas-dsl). The [roadmap and active work](https://github.com/dzackgarza/cas-dsl/issues/1) supersede its milestone plan.
 
 ## Architecture
 

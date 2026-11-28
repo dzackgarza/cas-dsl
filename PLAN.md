@@ -1,6 +1,10 @@
 # Vertical Slice Plan & Acceptance Gates
 
-Authoritative roadmap & pre-implementation type-system model live in `agent-memory` (`cas-dsl` project) and the GitHub root roadmap issue on `dzackgarza/cas-dsl`.
+The roadmap is [#1](https://github.com/dzackgarza/cas-dsl/issues/1); the type-system model is `PLAN-cas-dsl-type-system-prepass` in the project agent-memory vault. The owner approved a clean replacement on 2026-11-28 after the audit in AGY session `6e712ac1-6d4f-4076-b3e8-d12b6bf13fc3`. The archived [lean-cas-dsl](https://github.com/dzackgarza/lean-cas-dsl) is a reference, not an active implementation plan. Retain its [worked mathematical model](https://github.com/dzackgarza/lean-cas-dsl/blob/main/specs/architecture.md) and immutable acceptance corpus; reuse established categorical engine implementations from sage-categories.
+
+The reset changes the implementation and delivery model, not the mathematics: the Lean elaborator preserves typed occurrences and emits closed ANF; the Python VM performs only execution and leaf I/O. Do not restore the old reconstruction kernel, Custodian, per-task Spec Kit bureaucracy or tracked telemetry. Resolve missing formal declarations or computational leaves at their respective owners during the same vertical slice, rather than blocking on role handoffs.
+
+Resume the first open slice from its issue (currently [#2](https://github.com/dzackgarza/cas-dsl/issues/2)). The recovered Slice 1 prototype is not an acceptance claim. The issue records the implementation gaps and environment constraints; do not relax SPEC.md or the slice gates to fit the prototype.
 
 ## Hard Engineering Caps (Enforced by `just test`)
 
