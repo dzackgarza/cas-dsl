@@ -1,0 +1,3 @@
+let v := (1, 2) in ℚ²
+let w := (3, 4) in ℚ²
+let p := ∏_{a ∈ {v, w}} a

@@ -6,8 +6,11 @@ using the shared research environment and native Spec Kit workflow.
 
 ## Implement a mathematical capability
 
-Start from the category version and the exact mathematical questions it must
-execute. Establish the formal interface at lean-categories and the public
+Start from a concrete mathematical workload and its exact category-version
+interfaces. Read the source declarations and determine the actual typed
+inputs, outputs, selected maps, parameters and hypotheses of each demanded
+port. Develop the required interfaces together: a structural functor is not
+a requirement to complete its entire target category before its source. Establish the formal interface at lean-categories and the public
 category interface at lean-cas-dsl-leaf-contracts. Reuse existing CAS routines
 through the appropriate native language binding at lean-cas-dsl-leaves.
 Connect that real implementation to the common checked Lean runtime. Add

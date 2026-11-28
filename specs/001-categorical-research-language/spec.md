@@ -33,10 +33,11 @@ executing the same mathematical questions through a typed Lean runtime.
 Recover the mathematically valid computations and required language features of
 the original [spike specification](https://github.com/dzackgarza/lean-cas-dsl/blob/73bfb11/SPEC.md)
 and [archived spike inventory](https://github.com/dzackgarza/lean-cas-dsl/blob/db211fb/specs/001-categorical-research-language/research/spike-inventory.md),
-in addition to the entire fixed acceptance corpus. Admit missing true literal
-cases independently of the implementation, correcting invalid historical
-expectations by the actual mathematical definitions (e.g. root multiplicities
-and selected enumerations). The initial exact algebraic workloads should work
+in addition to the entire fixed acceptance corpus. The [supplemental source questions](../../tests/spike/README.md) fix the
+missing literal computations and protected negatives independently of the
+implementation, with the selected mathematical corrections to historical
+root and enumeration expectations. Establish their actual formal admission
+at the affected declarations. The initial exact algebraic workloads should work
 before general symbolic set or calculus support; the entire recovery scope
 remains required, together with the original full-B0 and later parity scope.
 
@@ -190,7 +191,9 @@ requests. An absent or changed leaf does not redefine any mathematical question.
   unchanged expectation, preserving actual selected data and full continuations.
 - **SC-003**: All 153 permanent questions and 134 positive extension questions in 14
   files, plus prescribed negative/control outcomes across all 15 extension files,
-  are accounted for exactly once, with complete selected judgements and actual results.
+  are accounted for exactly once, with complete selected judgements and actual results. Execute all positive
+  and negative spike-recovery source questions as well, with their actual
+  selected interfaces and continuations.
 - **SC-004**: US5 live notebook, all original connected workflows and frozen trials,
   with zero accommodating changes and all lifecycle/inspection controls, succeed.
 - **SC-005**: Original source/meaning invariance, independent primitive assessment,

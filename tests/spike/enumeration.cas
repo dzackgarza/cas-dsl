@@ -1,0 +1,24 @@
+let I := RankedIntegers()
+let Q := RankedRationals()
+test spike.N25.integer_three "The selected Mathlib denumeration of integers at index three":
+  assert I[3] = -2 in ℤ
+test spike.N25.integer_four "The same selected denumeration at index four":
+  assert I[4] = 2 in ℤ
+test spike.N25.integer_inverse "Use the actual index map of the selected ranking":
+  assert I.indexOf(-2) = 3
+test spike.N25.rational_two "The selected Mathlib denumeration of rationals at index two":
+  assert Q[2] = -1/2 in ℚ
+test spike.N25.rational_three "The same selected denumeration at index three":
+  assert Q[3] = 1 in ℚ
+test spike.N25.rational_inverse "The actual inverse index map sends negative one half to two":
+  assert Q.indexOf(-1/2) = 2
+test spike.N26.residues "Six residue classes":
+  assert |ℤ/6| = 6
+test spike.N26.pairs "Three choices independently in two positions":
+  assert |(ℤ/3)^2| = 9
+test spike.N26.matrices "Four entries with three choices each":
+  assert |Mat₂(ℤ/3)| = 81
+test spike.N26.polynomials "Finite sequences of rationals are countable; constants give an injection of the rationals":
+  assert |ℚ[x]| = ℵ₀
+test spike.N26.vectors "A finite positive power of a countably infinite set is countably infinite":
+  assert |ℚ³| = ℵ₀

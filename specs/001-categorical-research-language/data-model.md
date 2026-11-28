@@ -2,6 +2,7 @@
 
 | Entity | Fields and relationship |
 |---|---|
+| Category version | One accepted formal category/family expression and specified supported object, map and port domains; exact versioned input/result interfaces at the actual declaration owners. A version describes implementation availability, never mathematical meaning. |
 | Checked context | Session-generation identity, ordered typed bindings, explicit hypotheses and retained selections. A candidate context derives from the actual committed typed Lean state. |
 | Binding | Occurrence ID (unique within the session generation), optional source name, formal category and type, declaration parameters, selected structures and active refinements. Equality of Lean expressions never identifies distinct occurrences. |
 | Selected structure | Declaration, actual parameters and dependent bindings, selected data/choice and formal evidence; includes morphism endpoints, cone/legs, lift stages, cells and presentations as applicable. Each dependent reference names its actual occurrence. |

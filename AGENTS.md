@@ -25,15 +25,18 @@ Read the active feature's [specification](specs/001-categorical-research-languag
 and [tasks](specs/001-categorical-research-language/tasks.md).
 Follow [CONTRIBUTING.md](CONTRIBUTING.md).
 
-Follow the selected category's own specification and research at the leaf
-owner, linked from the integration milestones. Begin with its independent
-mathematical acceptance.
-Complete its actual formal prerequisites and typed public interface. Connect
-the appropriate existing CAS routines through their native API and contract
-binding. Develop the common kernel with the real category implementation,
-using the checked Lean runtime directly before surface elaboration. Establish
-the released contract with the first real category, and execute the literal
-DSL acceptance through that same runtime.
+Choose a concrete mathematical workload from the [integration milestones](specs/001-categorical-research-language/category-versions.md)
+and use the category-local specs and engine research. Establish the exact
+selected formal inputs, outputs, maps, dependent hypotheses and actual
+required computations. The structural category graph explains mathematical
+inheritance; it is not a serial schedule. Co-develop the finite set and
+subobject interfaces, then grow the broad graph of elementary algebra,
+modules and their maps. Extend each concrete domain as the required spike
+and successor workloads demand. Use existing CAS calls, retaining their
+actual native results and selected maps. Work on the common Lean runtime
+with real category implementations and establish the public contract with
+the first one. Execute the same independent literal mathematics through
+surface elaboration once the checked path works.
 
 Use the current shared Lean/Mathlib closure and work directly on main. Follow
 the native Spec Kit implement/converge workflow and

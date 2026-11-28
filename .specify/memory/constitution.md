@@ -21,10 +21,25 @@ Extend either side through the same generic mechanisms, without editing
 existing mathematics, leaves or kernel to accommodate each new category.
 
 A **leaf is an implementation of a category**, possibly a parameterized
-category family. A port is one operation of that interface. An engine can
-realize several categories. Develop versions of each category with explicitly
-stated supported mathematical domains and complete interfaces for those
-domains. There is one common Lean kernel for all categories.
+category family. A port is a declared part of that interface. The same
+engine and its native operations may serve several category implementations.
+The mathematical category is independent of its implementation. A version
+of a leaf specifies the supported objects and presentations, morphisms,
+and domains of its computational ports, with their actual input and output
+interfaces. The declared generality of an operation remains unchanged when
+its current computational domain is smaller.
+
+**Grow a usable graph of category implementations.** Develop modest but
+complete interfaces on concrete domains across the mathematical graph
+before investing in more general algorithms for individual categories.
+Choose those domains so their objects, operations and returned maps compose
+into real mathematics. Start with finite sets and maps, then their selected
+algebraic structures, scalar domains and modules. Extend these interfaces
+to the required exact algebraic, symbolic and formed mathematics. The
+original spike is the minimum recovery target; its valid mathematics and
+required language behavior, not its old representation, guide the choice of
+interfaces. Subsequent versions extend the computational domains to the full
+specified mathematical workloads and wider CAS coverage.
 
 ### II. Mathematical meaning has one independent authority
 
@@ -171,50 +186,66 @@ Use real source ambiguities and actual full workloads for their respective
 acceptance requirements. Each test establishes the property and path that it
 actually exercises. Assess delivery by completed mathematical behavior.
 
-### VI. Development is driven by actual category versions
+### VI. Develop mathematically composable category versions
 
-Begin with the literal mathematical DSL and independently justified
-acceptance statements, including the required failure outcomes and subsequent
-uses. The source questions are the specification, even while executing the
-same checked questions through a direct Lean runtime.
+Begin with literal mathematical DSL questions and independently justified
+expectations, including required negative outcomes and later uses of returned
+objects and maps. Preserve the complete intended mathematical scope; recover
+the actual valid computations and language features of the original spike
+as well as the independently fixed successor workloads.
 
-Establish the public typed kernel–leaf contract at the beginning of
-development by exercising it with the first real category implementation.
-Publish and pin the compatible interface and protocol version before relying
-on it in subsequent category versions. Use ordinary API versioning for
-necessary interface corrections and the same contract for newly accepted
-categories.
+Use the actual typed mathematical interface to determine the work needed
+for a question. Distinguish three relationships:
 
-Each leaf has its own specification and research document at its computational
-owner. The specification fixes the supported category versions and their
-formal prerequisites; the research records the existing engine APIs and
-implementation choices. The common kernel retains independent mathematical
-acceptance and links to those category specifications.
+- Structural functors, classifier projections and their induced actions
+  determine mathematical interpretation and inheritance.
+- Typed input/output interfaces, parameters, hypotheses, selected maps,
+  comparisons and dependent result fields determine which category versions
+  are needed to execute the question.
+- Declared computation derivations determine which actual leaf calls can
+  realize its selected mathematical operation.
 
-For each category version:
+A structural route is not a build order. For example, Sets and
+Subobjects(Sets) have structural actions in both directions; develop the
+required finite interfaces together. An annihilator of a module uses the
+selected scalar ring and an ideal-valued output; it does not inherit ideal
+operations from the module's carrier. Recovering elementary ring arithmetic
+does not require a complete symbolic Sets implementation. Develop each
+closed family of required interfaces as soon as its actual inputs can be
+supplied. Grow the common kernel with these real consumers.
 
-1. Specify its exact supported objects, morphisms, constructors, operations,
-   structural actions, dependent data and hypotheses, together with literal
-   mathematical acceptance.
-2. Establish its actual required definitions and categorical dependencies in
-   lean-categories.
-3. Connect the published category interface to suitable existing CAS/library
-   code at the leaf owner.
-4. Develop the necessary common Lean kernel mechanisms with that real leaf.
-   Exercise the direct checked runtime, then execute the literal DSL
-   statements through the same runtime and verify all required results.
+Each category has its own specification and research at the computational
+owner. Specify concrete supported domains, actual declaration identities
+and dependent signatures, required object and morphism actions, complete
+results and subsequent uses. Extend earlier supported domains without
+changing the mathematical semantics. The research identifies the existing
+engine APIs, representations and conversions that realize those interfaces.
+Use the actual selected owner of a declaration; a parameter category or an
+engine library is not a substitute owner.
 
-Work on the common kernel and real category versions together, proceeding
-according to their actual categorical dependencies. Start with the smallest
-real mathematical interface. Develop surface elaboration over the working
-checked runtime; milestones are working category versions. Complete missing
-definitions, contract capabilities and computations at their actual owners
-and integrate them. Supply leaf authors with the accepted mathematical interfaces, released
-contract and engine resources. Derive independent acceptance separately at
-the kernel owner. Independence concerns those mathematical sources, rather
-than credential isolation or which contributor performs the work.
-Use ordinary versioned changes and publish actual working mathematical
-capabilities.
+Establish the typed, language-neutral public contract with the first real
+category implementations and the checked Lean runtime. Publish and pin its
+compatible interface and protocol version before dependent implementations
+rely on it. Extend the category interfaces through that same contract;
+correct necessary incompatible changes with ordinary versioning. The
+initial checked runtime may be called directly. Specify the literal DSL first
+and build surface elaboration over that working runtime, so every prescribed
+source question executes through the same mathematical path.
+
+Develop breadth and depth together, choosing the next concrete mathematical
+workload from the actual prerequisite interfaces. A category version may be
+implemented concurrently with the other versions it needs; unrelated
+categories do not wait for an exhaustive earlier version or a globally
+completed layer. A formal-only construction uses its actual checked
+declarations and requires no manufactured computational implementation.
+At each mathematical version, execute the entire specified domain of
+acceptance, including the full continuations, with real implementations.
+The original spike recovery, full baseline, full B0 and later parity
+requirements are coverage obligations, not serial kernel work packages.
+Keep the independent mathematical oracle at the kernel owner. Complete the
+missing formal definitions, contract capabilities and engine calls at their
+actual owners; reuse the same native mathematical implementations wherever
+they already supply the computation.
 
 ## Engineering Principles
 
@@ -263,4 +294,4 @@ work order within these invariants. Owner directions prevail. Amend durable
 principles through an explicit owner decision and an ordinary versioned source
 change, using semantic versioning and reconciling affected requirements.
 
-**Version**: 3.3.0 | **Ratified**: 2026-11-28 | **Last Amended**: 2026-11-29
+**Version**: 3.4.0 | **Ratified**: 2026-11-28 | **Last Amended**: 2026-11-29

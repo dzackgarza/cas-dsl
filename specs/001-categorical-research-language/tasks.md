@@ -19,9 +19,9 @@ the contract. All original mathematical acceptance remains due.
   and negative strata. Establish one shared compatible Lean/Mathlib tuple.
   Complete the exact initial formal prerequisites of the finite interface in
   frontier A at lean-categories (including the selected subobject/predicate
-  routes and actual finite graph maps). Use the archived spike inventory and
-  original SPEC/notebook/tests to admit the missing mathematical source cases
-  before implementing their affected ports, retaining correct existing tests.
+  routes and actual finite graph maps). Use tests/spike and its independent mathematical requirements; complete their
+  formal declarations and actual admissions before implementing the affected
+  ports. Preserve all original questions and the actual selected continuations.
   Correct false or ambiguous historical expectations mathematically, not by
   adapting the oracle to the implementation.
 - [ ] T002 Complete, test and release the actual typed kernel–leaf contract at
@@ -64,79 +64,103 @@ Each task consumes the category-owned specification and research and the corresp
 
 ### A. Finite mathematical interface
 
-- [ ] T004 Deliver [`cat.sets@0`](https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/main/specs/001-sets/spec.md#version-0) at the mathematical and leaf owners; run its declared mathematical acceptance.
-- [ ] T057 Deliver `cat.arrows_sets@0` at the mathematical and leaf owners as demanded by its selected interface; run its declared mathematical acceptance.
-- [ ] T013 Deliver `cat.subobjects_sets@0` at the mathematical and leaf owners; run its declared mathematical acceptance.
-- [ ] T058 Deliver `cat.core_subobjects_sets@0` at the mathematical and leaf owners as demanded by its selected interface; run its declared mathematical acceptance.
-- [ ] T059 Deliver `cat.subsets.point_predicates@0` at the mathematical and leaf owners as demanded by its selected interface; run its declared mathematical acceptance.
-- [ ] T060 Deliver `cat.subsets.subset_predicates@0` at the mathematical and leaf owners as demanded by its selected interface; run its declared mathematical acceptance.
-- [ ] T005 Deliver `cat.core_sets@0` at the mathematical and leaf owners; run its declared mathematical acceptance.
-- [ ] T006 Deliver `cat.cardinals@0` at the mathematical and leaf owners; run its declared mathematical acceptance.
-- [ ] T007 Deliver `cat.sets@1` at the mathematical and leaf owners; run its declared mathematical acceptance.
-- [ ] T011 Deliver `cat.finite_sets@0` at the mathematical and leaf owners; run its declared mathematical acceptance.
-- [ ] T014 Deliver `cat.boolean_algebras@0` at the mathematical and leaf owners; run its declared mathematical acceptance.
+- [ ] T004 Deliver `cat.sets@0` at its mathematical and computational owners; execute its specified independent acceptance.
+- [ ] T057 Deliver `cat.arrows_sets@0` at its mathematical and computational owners; execute its specified independent acceptance.
+- [ ] T013 Deliver `cat.subobjects_sets@0` at its mathematical and computational owners; execute its specified independent acceptance.
+- [ ] T058 Deliver `cat.core_subobjects_sets@0` at its mathematical and computational owners; execute its specified independent acceptance.
+- [ ] T059 Deliver `cat.subsets.point_predicates@0` at its mathematical and computational owners; execute its specified independent acceptance.
+- [ ] T060 Deliver `cat.subsets.subset_predicates@0` at its mathematical and computational owners; execute its specified independent acceptance.
+- [ ] T005 Deliver `cat.core_sets@0` at its mathematical and computational owners; execute its specified independent acceptance.
+- [ ] T006 Deliver `cat.cardinals@0` at its mathematical and computational owners; execute its specified independent acceptance.
+- [ ] T007 Deliver `cat.sets@1` at its mathematical and computational owners; execute its specified independent acceptance.
+- [ ] T011 Deliver `cat.finite_sets@0` at its mathematical and computational owners; execute its specified independent acceptance.
+- [ ] T014 Deliver `cat.boolean_algebras@0` at its mathematical and computational owners; execute its specified independent acceptance.
 
 ### B. Broad elementary algebra and named carriers
 
-- [ ] T010 Deliver `cat.sets@2` at the mathematical and leaf owners; run its declared mathematical acceptance.
-- [ ] T008 Deliver `cat.cardinals@1` at the mathematical and leaf owners; run its declared mathematical acceptance.
-- [ ] T009 Deliver `cat.cardinalities@0` at the mathematical and leaf owners; run its declared mathematical acceptance.
-- [ ] T061 Deliver `cat.countable_sets@0` at the mathematical and leaf owners as demanded by its selected interface; run its declared mathematical acceptance.
-- [ ] T062 Deliver `cat.enumerated_sets@0` at the mathematical and leaf owners as demanded by its selected interface; run its declared mathematical acceptance.
-- [ ] T015 Deliver `cat.partial_orders@0` at the mathematical and leaf owners; run its declared mathematical acceptance.
-- [ ] T016 Deliver `cat.linear_orders@0` at the mathematical and leaf owners; run its declared mathematical acceptance.
-- [ ] T070 Deliver `cat.finite_sets@1` at the mathematical and leaf owners; execute the original named finite-domain/pullback and RX04 cases.
-- [ ] T012 Deliver `cat.core_sets@1` at the mathematical and leaf owners; run its declared mathematical acceptance.
-- [ ] T069 Deliver `cat.subobjects_sets@1` at the mathematical and leaf owners as demanded by its selected interface; run its declared mathematical acceptance.
-- [ ] T017 Deliver `cat.magmas@0` at the mathematical and leaf owners; run its declared mathematical acceptance.
-- [ ] T018 Deliver `cat.semigroups@0` at the mathematical and leaf owners; run its declared mathematical acceptance.
-- [ ] T019 Deliver `cat.monoids@0` at the mathematical and leaf owners; run its declared mathematical acceptance.
-- [ ] T020 Deliver `cat.groups@0` at the mathematical and leaf owners; run its declared mathematical acceptance.
-- [ ] T021 Deliver `cat.additive_magmas@0` at the mathematical and leaf owners; run its declared mathematical acceptance.
-- [ ] T022 Deliver `cat.additive_semigroups@0` at the mathematical and leaf owners; run its declared mathematical acceptance.
-- [ ] T023 Deliver `cat.additive_monoids@0` at the mathematical and leaf owners; run its declared mathematical acceptance.
-- [ ] T024 Deliver `cat.additive_groups@0` at the mathematical and leaf owners; run its declared mathematical acceptance.
-- [ ] T025 Deliver `cat.additive_commutative_monoids@0` at the mathematical and leaf owners; run its declared mathematical acceptance.
-- [ ] T026 Deliver `cat.semirings@0` at the mathematical and leaf owners; run its declared mathematical acceptance.
-- [ ] T027 Deliver `cat.rings@0` at the mathematical and leaf owners; run its declared mathematical acceptance.
-- [ ] T028 Deliver `cat.commutative_monoids@0` at the mathematical and leaf owners; run its declared mathematical acceptance.
-- [ ] T029 Deliver `cat.commutative_rings@0` at the mathematical and leaf owners; run its declared mathematical acceptance.
-- [ ] T030 Deliver `cat.fields@0` at the mathematical and leaf owners; run its declared mathematical acceptance.
-- [ ] T033 Deliver `cat.modules_r@0` at the mathematical and leaf owners; run its declared mathematical acceptance.
-- [ ] T034 Deliver `cat.modules_total@0` at the mathematical and leaf owners; run its declared mathematical acceptance.
-- [ ] T065 Deliver `cat.module_points@0` at the mathematical and leaf owners as demanded by its selected interface; run its declared mathematical acceptance.
-- [ ] T038 Deliver `cat.core_modules_r@0` at the mathematical and leaf owners; run its declared mathematical acceptance.
-- [ ] T063 Deliver `cat.ideals_r@0` at the mathematical and leaf owners as demanded by its selected interface; run its declared mathematical acceptance.
-- [ ] T035 Deliver `cat.arrows_modules_r@0` at the mathematical and leaf owners; run its declared mathematical acceptance.
-- [ ] T036 Deliver `cat.subobjects_modules_r@0` at the mathematical and leaf owners; run its declared mathematical acceptance.
-- [ ] T037 Deliver `cat.core_subobjects_modules_r@0` at the mathematical and leaf owners; run its declared mathematical acceptance.
-- [ ] T064 Deliver `cat.quotients_modules_r@0` at the mathematical and leaf owners as demanded by its selected interface; run its declared mathematical acceptance.
-- [ ] T031 Deliver `cat.core_groups@0` at the mathematical and leaf owners; run its declared mathematical acceptance.
-- [ ] T067 Deliver `cat.arrows_groups@0` at the mathematical and leaf owners as demanded by its selected interface; run its declared mathematical acceptance.
-- [ ] T068 Deliver `cat.subobjects_groups@0` at the mathematical and leaf owners as demanded by its selected interface; run its declared mathematical acceptance.
+- [ ] T010 Deliver `cat.sets@2` at its mathematical and computational owners; execute its specified independent acceptance.
+- [ ] T008 Deliver `cat.cardinals@1` at its mathematical and computational owners; execute its specified independent acceptance.
+- [ ] T009 Deliver `cat.cardinalities@0` at its mathematical and computational owners; execute its specified independent acceptance.
+- [ ] T061 Deliver `cat.countable_sets@0` at its mathematical and computational owners; execute its specified independent acceptance.
+- [ ] T062 Deliver `cat.enumerated_sets@0` at its mathematical and computational owners; execute its specified independent acceptance.
+- [ ] T015 Deliver `cat.partial_orders@0` at its mathematical and computational owners; execute its specified independent acceptance.
+- [ ] T016 Deliver `cat.linear_orders@0` at its mathematical and computational owners; execute its specified independent acceptance.
+- [ ] T070 Deliver `cat.finite_sets@1` at its mathematical and computational owners; execute its specified independent acceptance.
+- [ ] T012 Deliver `cat.core_sets@1` at its mathematical and computational owners; execute its specified independent acceptance.
+- [ ] T069 Deliver `cat.subobjects_sets@1` at its mathematical and computational owners; execute its specified independent acceptance.
+- [ ] T017 Deliver `cat.magmas@0` at its mathematical and computational owners; execute its specified independent acceptance.
+- [ ] T018 Deliver `cat.semigroups@0` at its mathematical and computational owners; execute its specified independent acceptance.
+- [ ] T019 Deliver `cat.monoids@0` at its mathematical and computational owners; execute its specified independent acceptance.
+- [ ] T020 Deliver `cat.groups@0` at its mathematical and computational owners; execute its specified independent acceptance.
+- [ ] T021 Deliver `cat.additive_magmas@0` at its mathematical and computational owners; execute its specified independent acceptance.
+- [ ] T022 Deliver `cat.additive_semigroups@0` at its mathematical and computational owners; execute its specified independent acceptance.
+- [ ] T023 Deliver `cat.additive_monoids@0` at its mathematical and computational owners; execute its specified independent acceptance.
+- [ ] T024 Deliver `cat.additive_groups@0` at its mathematical and computational owners; execute its specified independent acceptance.
+- [ ] T025 Deliver `cat.additive_commutative_monoids@0` at its mathematical and computational owners; execute its specified independent acceptance.
+- [ ] T026 Deliver `cat.semirings@0` at its mathematical and computational owners; execute its specified independent acceptance.
+- [ ] T027 Deliver `cat.rings@0` at its mathematical and computational owners; execute its specified independent acceptance.
+- [ ] T028 Deliver `cat.commutative_monoids@0` at its mathematical and computational owners; execute its specified independent acceptance.
+- [ ] T029 Deliver `cat.commutative_rings@0` at its mathematical and computational owners; execute its specified independent acceptance.
+- [ ] T030 Deliver `cat.fields@0` at its mathematical and computational owners; execute its specified independent acceptance.
+- [ ] T033 Deliver `cat.modules_r@0` at its mathematical and computational owners; execute its specified independent acceptance.
+- [ ] T034 Deliver `cat.modules_total@0` at its mathematical and computational owners; execute its specified independent acceptance.
+- [ ] T065 Deliver `cat.module_points@0` at its mathematical and computational owners; execute its specified independent acceptance.
+- [ ] T038 Deliver `cat.core_modules_r@0` at its mathematical and computational owners; execute its specified independent acceptance.
+- [ ] T063 Deliver `cat.ideals_r@0` at its mathematical and computational owners; execute its specified independent acceptance.
+- [ ] T035 Deliver `cat.arrows_modules_r@0` at its mathematical and computational owners; execute its specified independent acceptance.
+- [ ] T036 Deliver `cat.subobjects_modules_r@0` at its mathematical and computational owners; execute its specified independent acceptance.
+- [ ] T037 Deliver `cat.core_subobjects_modules_r@0` at its mathematical and computational owners; execute its specified independent acceptance.
+- [ ] T064 Deliver `cat.quotients_modules_r@0` at its mathematical and computational owners; execute its specified independent acceptance.
+- [ ] T031 Deliver `cat.core_groups@0` at its mathematical and computational owners; execute its specified independent acceptance.
+- [ ] T067 Deliver `cat.arrows_groups@0` at its mathematical and computational owners; execute its specified independent acceptance.
+- [ ] T068 Deliver `cat.subobjects_groups@0` at its mathematical and computational owners; execute its specified independent acceptance.
+- [ ] T079 Deliver `cat.core_sets@2` at its mathematical and computational owners; execute its specified independent acceptance.
+- [ ] T088 Deliver `cat.partial_orders@1` at its mathematical and computational owners; execute its specified independent acceptance.
+- [ ] T085 Deliver `cat.linear_orders@1` at its mathematical and computational owners; execute its specified independent acceptance.
 
 ### C. Algebraic and symbolic spike recovery
 
-- [ ] T043 Deliver `cat.rings@1` at the mathematical and leaf owners; run its declared mathematical acceptance.
-- [ ] T044 Deliver `cat.commutative_rings@1` at the mathematical and leaf owners; run its declared mathematical acceptance.
-- [ ] T032 Deliver `cat.sets@3` at the mathematical and leaf owners; run its declared mathematical acceptance.
-- [ ] T045 Deliver `cat.algebras@0` at the mathematical and leaf owners; run its declared mathematical acceptance.
-- [ ] T046 Deliver `cat.schemes@0` at the mathematical and leaf owners; run its declared mathematical acceptance.
-- [ ] T047 Deliver `cat.schemes_over_ring@0` at the mathematical and leaf owners; run its declared mathematical acceptance.
-- [ ] T071 Deliver `cat.fields@1` at the mathematical and leaf owners; execute the complete RX07 nonidentity presentation and transport cases.
-- [ ] T048 Deliver `cat.sets@4` at the mathematical and leaf owners; run its declared mathematical acceptance.
-- [ ] T049 Deliver `cat.hausdorff_topological_commutative_monoids@0` at the mathematical and leaf owners; run its declared mathematical acceptance.
-- [ ] T050 Deliver `cat.rings@2` at the mathematical and leaf owners; run its declared mathematical acceptance.
-- [ ] T051 Deliver `cat.sets@5` at the mathematical and leaf owners; run its declared mathematical acceptance.
+- [ ] T043 Deliver `cat.rings@1` at its mathematical and computational owners; execute its specified independent acceptance.
+- [ ] T044 Deliver `cat.commutative_rings@1` at its mathematical and computational owners; execute its specified independent acceptance.
+- [ ] T032 Deliver `cat.sets@3` at its mathematical and computational owners; execute its specified independent acceptance.
+- [ ] T045 Deliver `cat.algebras@0` at its mathematical and computational owners; execute its specified independent acceptance.
+- [ ] T046 Deliver `cat.schemes@0` at its mathematical and computational owners; execute its specified independent acceptance.
+- [ ] T047 Deliver `cat.schemes_over_ring@0` at its mathematical and computational owners; execute its specified independent acceptance.
+- [ ] T071 Deliver `cat.fields@1` at its mathematical and computational owners; execute its specified independent acceptance.
+- [ ] T048 Deliver `cat.sets@4` at its mathematical and computational owners; execute its specified independent acceptance.
+- [ ] T049 Deliver `cat.hausdorff_topological_commutative_monoids@0` at its mathematical and computational owners; execute its specified independent acceptance.
+- [ ] T090 Deliver `cat.rings@2` at its mathematical and computational owners; execute its specified independent acceptance.
+- [ ] T091 Deliver `cat.sets@5` at its mathematical and computational owners; execute its specified independent acceptance.
+- [ ] T073 Deliver `cat.arrows_modules_r@1` at its mathematical and computational owners; execute its specified independent acceptance.
+- [ ] T076 Deliver `cat.boolean_algebras@1` at its mathematical and computational owners; execute its specified independent acceptance.
+- [ ] T077 Deliver `cat.commutative_rings@2` at its mathematical and computational owners; execute its specified independent acceptance.
+- [ ] T078 Deliver `cat.core_modules_r@1` at its mathematical and computational owners; execute its specified independent acceptance.
+- [ ] T080 Deliver `cat.core_subobjects_modules_r@1` at its mathematical and computational owners; execute its specified independent acceptance.
+- [ ] T081 Deliver `cat.core_subobjects_sets@1` at its mathematical and computational owners; execute its specified independent acceptance.
+- [ ] T082 Deliver `cat.enumerated_sets@1` at its mathematical and computational owners; execute its specified independent acceptance.
+- [ ] T083 Deliver `cat.fields@2` at its mathematical and computational owners; execute its specified independent acceptance.
+- [ ] T086 Deliver `cat.module_points@1` at its mathematical and computational owners; execute its specified independent acceptance.
+- [ ] T087 Deliver `cat.modules_r@1` at its mathematical and computational owners; execute its specified independent acceptance.
+- [ ] T089 Deliver `cat.quotients_modules_r@1` at its mathematical and computational owners; execute its specified independent acceptance.
+- [ ] T050 Deliver `cat.rings@3` at its mathematical and computational owners; execute its specified independent acceptance.
+- [ ] T051 Deliver `cat.sets@6` at its mathematical and computational owners; execute its specified independent acceptance.
+- [ ] T093 Deliver `cat.subobjects_modules_r@1` at its mathematical and computational owners; execute its specified independent acceptance.
+- [ ] T094 Deliver `cat.subobjects_sets@2` at its mathematical and computational owners; execute its specified independent acceptance.
+- [ ] T095 Deliver `cat.subsets.point_predicates@1` at its mathematical and computational owners; execute its specified independent acceptance.
+- [ ] T096 Deliver `cat.subsets.subset_predicates@1` at its mathematical and computational owners; execute its specified independent acceptance.
 
 ### D. Formed and lattice mathematics
 
-- [ ] T039 Deliver `cat.bil_wform@0` at the mathematical and leaf owners; run its declared mathematical acceptance.
-- [ ] T040 Deliver `cat.bilin_module@0` at the mathematical and leaf owners; run its declared mathematical acceptance.
-- [ ] T041 Deliver `cat.arrows_bilin_module@0` at the mathematical and leaf owners; run its declared mathematical acceptance.
-- [ ] T066 Deliver `cat.subobjects_bilin_module@0` at the mathematical and leaf owners as demanded by its selected interface; run its declared mathematical acceptance.
-- [ ] T042 Deliver `cat.integral_lattice@0` at the mathematical and leaf owners; run its declared mathematical acceptance.
-
+- [ ] T039 Deliver `cat.bil_wform@0` at its mathematical and computational owners; execute its specified independent acceptance.
+- [ ] T040 Deliver `cat.bilin_module@0` at its mathematical and computational owners; execute its specified independent acceptance.
+- [ ] T041 Deliver `cat.arrows_bilin_module@0` at its mathematical and computational owners; execute its specified independent acceptance.
+- [ ] T066 Deliver `cat.subobjects_bilin_module@0` at its mathematical and computational owners; execute its specified independent acceptance.
+- [ ] T042 Deliver `cat.integral_lattice@0` at its mathematical and computational owners; execute its specified independent acceptance.
+- [ ] T074 Deliver `cat.bil_wform@1` at its mathematical and computational owners; execute its specified independent acceptance.
+- [ ] T075 Deliver `cat.bilin_module@1` at its mathematical and computational owners; execute its specified independent acceptance.
+- [ ] T072 Deliver `cat.arrows_bilin_module@1` at its mathematical and computational owners; execute its specified independent acceptance.
+- [ ] T092 Deliver `cat.subobjects_bilin_module@1` at its mathematical and computational owners; execute its specified independent acceptance.
+- [ ] T084 Deliver `cat.integral_lattice@1` at its mathematical and computational owners; execute its specified independent acceptance.
 
 ## Integrated mathematical acceptance
 
@@ -152,7 +176,7 @@ Each task consumes the category-owned specification and research and the corresp
 - [ ] T054 Run all 153 permanent assertions and 134 positive extension assertions
   in 14 files, with all prescribed negative/control outcomes across all 15 RX
   files. Recover the full mathematically valid spike inventory and required language
-  features using the independently admitted additional cases. Keep every original
+  features using the supplemental tests/spike source files and their prescribed outcomes. Keep every original
   statement, expected relation and same-question condition (SC-003).
 - [ ] T055 Integrate the actual Lean session with lean-jupyter-kernel at its owner.
   Run the live multi-cell notebook, at least four connected real-engine workflows

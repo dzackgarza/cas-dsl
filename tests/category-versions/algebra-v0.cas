@@ -1,0 +1,48 @@
+-- All three operation tables use the same actual two-element carrier.
+let X := {"a", "b"}
+let flip := {("a","a") ↦ "b", ("a","b") ↦ "b", ("b","a") ↦ "a", ("b","b") ↦ "a"} : X × X → X
+let M := Magma(X, flip)
+test algebra_v0.magma.product "The selected table flips the first operand":
+  assert "a" · "b" = "b" in M
+test algebra_v0.magma.nonassociativity "Flipping twice differs from flipping once":
+  assert (("a" · "a") · "a" = "a" · ("a" · "a") in M) = false
+
+let left := {("a","a") ↦ "a", ("a","b") ↦ "a", ("b","a") ↦ "b", ("b","b") ↦ "b"} : X × X → X
+let S := Semigroup(X, left)
+test algebra_v0.semigroup.product "The left-zero semigroup returns the first operand":
+  assert "b" · "a" = "b" in S
+test algebra_v0.semigroup.associativity "Both products equal the first operand":
+  assert ("a" · "b") · "b" = "a" · ("b" · "b") in S
+
+let xor := {("a","a") ↦ "a", ("a","b") ↦ "b", ("b","a") ↦ "b", ("b","b") ↦ "a"} : X × X → X
+let N := Monoid(X, xor, "a")
+let G := Group(X, xor, "a", id(X))
+test algebra_v0.monoid.unit "The selected identity is a":
+  assert "a" · "b" = "b" in N
+test algebra_v0.monoid.product "The nonidentity element squared is the identity":
+  assert "b" · "b" = "a" in N
+test algebra_v0.group.inverse "Both points are self-inverse":
+  assert "b"⁻¹ = "b" in G
+let SG := view N along «fun.monoids.semigroup»()
+let MG := view SG along «clf.magmas.associative»()
+test algebra_v0.monoid.forget "Forgetting structure preserves the selected multiplication":
+  assert "b" · "b" = "a" in MG
+
+let A := AdditiveMagma(X, flip)
+let B := AdditiveSemigroup(X, left)
+let C := AdditiveMonoid(X, xor, "a")
+let D := AdditiveGroup(X, xor, "a", id(X))
+test algebra_v0.additive_magma.sum "Use the selected additive table":
+  assert "a" + "b" = "b" in A
+test algebra_v0.additive_semigroup.sum "The additive left-zero semigroup returns the first operand":
+  assert "b" + "a" = "b" in B
+test algebra_v0.additive_monoid.zero "The selected additive identity is a":
+  assert "a" + "b" = "b" in C
+test algebra_v0.additive_group.negation "Both points are their own negatives":
+  assert -"b" = "b" in D
+let h := id(X)
+let H := GroupMap(G, G, h)
+test algebra_v0.group_map.application "The actual identity map on this selected group":
+  assert H("b") = "b" in G
+test algebra_v0.group_map.composition "Compose the actual homomorphism, not a new graph":
+  assert H ∘ H = H

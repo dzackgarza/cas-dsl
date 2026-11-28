@@ -1,0 +1,133 @@
+# Independent recovery of the original mathematical spike
+
+These source questions supplement, rather than edit, the 32 permanent and
+extension files. Their sources are the [original mathematical specification](https://github.com/dzackgarza/lean-cas-dsl/blob/73bfb11/SPEC.md),
+the [early executable spike](https://github.com/dzackgarza/lean-cas-dsl/blob/a69aeb8/tests/test_e2e.py),
+and the [archived spike inventory](https://github.com/dzackgarza/lean-cas-dsl/blob/db211fb/specs/001-categorical-research-language/research/spike-inventory.md).
+The test IDs identify the corresponding inventory questions. The inventory
+is not a source of mathematical authority; the expected relations below
+are independent mathematics. The category-version specifications identify
+the required interfaces; the [DSL contract](../../specs/001-categorical-research-language/contracts/dsl.md#recovered-spike-notation-and-declared-interfaces)
+fixes additional required forms. These files are normative source acceptance
+to execute through the eventual common checked runtime, not a report of
+already executed behavior.
+
+## Mathematical justification of the supplemental questions
+
+- Arithmetic and factorizations: the Euclidean gcd of 0 and -7 is 7.
+  The identities -12 = -1 times 2 squared times 3 and
+  360 = 2 cubed times 3 squared times 5 give the normalized integer
+  factorizations; 2, 3 and 5 are prime. Negative seven is prime as an integer
+  element because it is a unit multiple of 7. Zero and units are not prime
+  elements. For the large Mersenne prime, use the independent Lucas–Lehmer
+  theorem (Mathlib.NumberTheory.LucasLehmer): for odd prime p, let
+  M = 2^p - 1, s_0 = 4 and s_(j+1) = s_j^2 - 2 mod M. M is prime iff
+  s_(p-2) = 0. Trial division by 2, 3, 5, 7, 11 proves 127 prime.
+  The recurrence for p=127 gives residue 0 (checked by integer modular
+  arithmetic independently of the CAS under test). The other arithmetic
+  assertions follow by direct integer/rational calculation and reduction
+  modulo the selected modulus.
+- Finite sets and rankings: extensional equality and subset relations
+  follow from their displayed extents; the bounded progression has exactly
+  (last-first)/step + 1 elements. For a finite set of n distinct elements
+  a subset is uniquely its n Boolean membership choices. Empty finite
+  sums/products use the identities of the *selected* additive/multiplicative
+  structures. Countable polynomial sets are countable unions of finite
+  powers of the countable coefficient set, with a countably infinite subset
+  of constants. Matrix cardinality over Z/3 is 3^4. The selected integer
+  and rational rankings use Mathlib Denumerable.ofNat, not arbitrary
+  countability or an engine's default ordering. The pinned shared image's
+  Mathlib.Data.Rat.Denumerable evaluation returned
+  [0,-1,1,-2,2] and [0,-1,-1/2,1,1/2] respectively for indices 0 through 4.
+  Their inverses are Mathlib's corresponding rank maps.
+- Exact real and complex values: the stated real radicals are characterized
+  by their squares and nonnegativity; the negative radicand uses the
+  selected principal complex square root. Irrationality of sqrt(2) follows
+  from parity in a reduced rational fraction; a nonzero imaginary part
+  excludes membership in the included reals. An approximation is a choice
+  of rational q with actual error below the selected positive tolerance,
+  not a predetermined decimal. Its exact source and rational error bound
+  are retained. Density of rationals in reals gives existence; compare
+  the actual returned q against the independent inequality.
+- Functions, subsets, polynomial arithmetic: the image of doubling is
+  the even naturals. The displayed finite bounds and constant images follow
+  by arithmetic and extensionality. Polynomial identities follow by
+  coefficient multiplication. The cubic factors as (x-1)(x^2+x-1),
+  the degree-five polynomial as (x-1)(x^2-2)(x^2+1).
+  The quadratics have nonsquare discriminants over the rationals; the
+  displayed complex roots follow from the quadratic formula. The factor
+  and root results retain their respective normalization and multiplicity
+  data. In particular the root set of (x-1)^2 has cardinal one, not two;
+  its multiset has total multiplicity two. A polynomial unit is a constant
+  unit *in the polynomial ring*. With the selected normalization (positive
+  integer primes, monic factors over fields and positive leading coefficient
+  over the integers), the factorization units of 2x^2-2 over Q and -2x-2
+  over Z are 2 and -1.
+- Modules: for the actual quotient homomorphism q: Z -> Z/n, the restricted
+  regular module is killed by r iff q(r)=0, since applying r to the class
+  of one detects q(r). Its annihilator is the principal ideal (n), not
+  the scalar n; its carrier has n residue classes. Set equality compares
+  this carrier via the selected underlying-set action. A module and an
+  arbitrary set do not have bare equality in one category simply because
+  they have equal extents.
+- Linear algebra: the plane W is exactly c=a+b, since its displayed
+  generators are independent and span those triples. This proves the
+  kernel equality, changed-basis equality, the strict non-equality and
+  containment tests. The selected map fh has matrix rows (2,3,1),
+  (1,-1,0),(-1,0,3) and determinant -16; its kernel is zero and its
+  image is all Q^3. Direct substitution gives its two applications to
+  the first basis vector and phi after fh. The other matrix assertions
+  follow by multiplication, the determinant formula and the trace and
+  characteristic polynomial definitions. These are exact finite-dimensional
+  computations, not requirements to enumerate infinite vector spaces.
+- Differentiation and series: characteristic zero implies a polynomial has
+  zero derivative exactly when every positive-degree coefficient is zero.
+  Thus the derivative's kernel is the actual constant submodule. The
+  displayed primitive differentiates to f; all primitives differ by
+  rational constants. Translation identifies that affine coset with Q;
+  prescribing its value at zero picks a unique primitive. Sine has
+  subsequences with values 1 and -1 at arguments tending to positive
+  infinity, so it has no such limit. The Taylor coefficients follow from
+  the derivatives of exp and sin at zero divided by factorials; equality
+  after truncation means equality of coefficients below the selected degree,
+  not equality of entire infinite series. The generating series has
+  coefficients n^2 by its definition. The coefficientwise rational-to-real
+  map is injective; the constant series sqrt(2) witnesses failure of reverse
+  containment.
+
+Containments of number systems and their polynomial or series extensions use
+the actual selected inclusions into a common ambient. The image of the
+integers in a residue ring is a quotient, not an embedding. Membership of a
+subset in a smaller power object uses its direct image under the selected
+ambient inclusion. Do not interpret the absence of a preferred map as a
+proof of nonmembership.
+
+## Protected negative cells
+
+Run each file in negative/ separately with the real applicable catalogue
+and providers. These prescribe admission or selection rejection, not a
+mathematical value such as zero or an execution gap in a valid operation.
+
+| File | Expected outcome |
+| --- | --- |
+| singular-inverse.cas | Rejection of the demanded inverse: the matrix does not admit the required units refinement. |
+| vector-product.cas | Rejection of multiplicative fold on the selected ordinary vector-space structure, which has only the relevant additive operation. |
+| nonconvergent-limit.cas | The required convergence domain is not admitted; no limit computation returns a real value. |
+| noncomposable.cas | The selected intermediate objects do not agree; no composite map is formed. |
+| outside-domain.cas | The argument is outside the selected finite domain. |
+| nonpositive-tolerance.cas | The required positive rational tolerance is not admitted. |
+| reserved-i.cas, reserved-e.cas | Rebinding the reserved mathematical notation is rejected. |
+| nonassociative-semigroup.cas | The supplied flip table fails associativity, as proved in the finite algebraic structure section of the DSL contract. |
+| unselected-enumeration.cas | Indexing requires a selected ranking; an unordered set literal supplies none. |
+
+The existing session controls and extension negative tests remain required.
+For well-posed computations use the original actual leaf calls, including
+continuations; for negative admission do not dispatch an inadmissible call.
+Formal admission must be proved or decided by the accepted declarations,
+not by treating an untrusted computational answer as a Lean proof.
+
+The full historical notebooks and tests also specify user-facing display,
+canonical-map discovery, diagnostics, session behavior, additional spellings
+and extension behavior. Their requirements are retained in the source
+language contract and the independent live notebook/extension acceptance.
+Do not reintroduce the archived implementation or its local category model.

@@ -1,0 +1,36 @@
+let A := {1, 2, 3} in 𝒫(ℤ)
+let B := {3, 4, 5} in 𝒫(ℤ)
+test spike.F01.placement "The listed integers form a subset of the integers":
+  assert A in 𝒫(ℤ)
+test spike.F01.subset "Use the actual selected ambient set":
+  assert A ⊆ ℤ
+test spike.F08.cardinal_power "Each element independently belongs or does not belong":
+  assert |𝒫(A)| = 2^|A|
+test spike.F08.residue_power "Ten residue classes give 1024 subsets":
+  assert |𝒫(ℤ/10)| = 1024
+test spike.F13.not_subset "Four belongs to the union but not A":
+  assert A ∪ B ∉ 𝒫(A)
+test spike.F14.duplicates "Repetition is irrelevant to a finite subset":
+  assert {1, 2, 2, 3} = {1, 2, 3} in 𝒫(ℤ)
+test spike.F14.card "There are three distinct entries":
+  assert |{1, 2, 2, 3}| = 3
+test spike.F15.progression "The bounded progression has step two":
+  assert {1, 3, ..., 9} = {1, 3, 5, 7, 9} in 𝒫(ℤ)
+test spike.F15.large "The integers from one to 9999 are distinct":
+  assert |{1, 2, ..., 9999}| = 9999
+test spike.F16.sum "One plus two plus three":
+  assert ∑_{a ∈ A} a = 6 in ℤ
+test spike.F16.product "One times two times three":
+  assert ∏_{a ∈ A} a = 6 in ℤ
+let E := {} in 𝒫(ℤ)
+test spike.F16.empty_sum "Empty sum uses the additive identity of the selected integers":
+  assert ∑_{a ∈ E} a = 0 in ℤ
+test spike.F16.empty_product "Empty product uses the multiplicative identity of the selected integers":
+  assert ∏_{a ∈ E} a = 1 in ℤ
+test spike.F16.sum_squares "One plus four plus nine":
+  assert ∑_{a ∈ A} a^2 = 14 in ℤ
+test spike.F16.double_product "Two times four times six":
+  assert ∏_{a ∈ A} 2a = 48 in ℤ
+let Q := {1/2, 1/3} in 𝒫(ℚ)
+test spike.F16.rational_sum "Common denominator six":
+  assert ∑_{a ∈ Q} a = 5/6 in ℚ

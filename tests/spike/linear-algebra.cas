@@ -1,0 +1,66 @@
+let Q := ℚ in CommutativeRings
+let Qring := view Q along «fun.commutative_rings.ring»()
+let V := Vec(Qring, 3) in Modules(Qring)
+let U := RegularModule(Qring)
+let M := [1, 2; 3, 4] in Mat₂(ℚ)
+let v := (1, 2) in ℚ²
+let b := (5, 11) in ℚ²
+test spike.M01.first_column "Matrix applied to the first standard basis vector":
+  assert M((1, 0)) = (1, 3) in ℚ²
+test spike.M02.swap_det "A transposition changes determinant sign":
+  assert ([0, 1; 1, 0] in Mat₂(ℚ)).det() = -1
+test spike.M02.zero_det "All entries vanish":
+  assert ([0, 0, 0; 0, 0, 0; 0, 0, 0] in Mat₃(ℚ)).det() = 0
+test spike.M10.charpoly "Determinant of xI minus the matrix":
+  assert ([0, -2; 1, 3] in Mat₂(ℚ)).charpoly() = x² - 3x + 2 in ℚ[x]
+test spike.M11.nonunit "The second row is twice the first":
+  assert ([1, 2; 2, 4] in Mat₂(ℚ)) ∉ Mat₂(ℚ)ˣ
+test spike.M12.add "Coordinatewise addition":
+  assert v + b = (6, 13) in ℚ²
+test spike.M12.difference "Coordinatewise subtraction":
+  assert b - v = (4, 9) in ℚ²
+test spike.M12.sum "The two vectors are distinct":
+  assert ∑_{u ∈ {v, b}} u = (6, 13) in ℚ²
+test spike.M13.residue_trace "One plus four is zero modulo five":
+  assert ([1, 2; 3, 4] in Mat₂(ℤ/5)).trace() = 0 in ℤ/5
+
+let u₁ := (1, 0, 1) in V
+let u₂ := (0, 1, 1) in V
+let W := span({u₁, u₂})
+let phi((a, b, c)) := a + b - c in V → U
+test spike.W04.kernel "The kernel is the plane with c equal to a plus b":
+  assert W = phi.ker()
+test spike.W05.redundant "The third generator is the sum of the first two":
+  assert span({u₁, u₂, ((1, 1, 2) in V)}) = W
+test spike.W05.changed_basis "The two proposed generators span the same plane":
+  assert span({((1, 1, 2) in V), u₂}) = W
+test spike.W05.different_plane "The vector (1,0,0) violates c=a+b":
+  assert (span({((1, 0, 0) in V), u₂}) = W) = false
+test spike.W06.containment "A subset of the generators spans a subspace":
+  assert span({u₁}) ⊆ W
+test spike.W06.countable "The plane is linearly isomorphic to two-dimensional rational space":
+  assert |W| = ℵ₀
+let zeroVector := (0, 0) in ℚ²
+let Wzero := span({zeroVector})
+test spike.W07.dimension "The zero subspace has empty basis":
+  assert Wzero.dim() = 0
+test spike.W07.cardinality "Its sole point is zero":
+  assert |Wzero| = 1
+test spike.W07.zero "The actual subobject has exactly the zero vector as its extent":
+  assert Wzero.set_eq({zeroVector})
+test spike.W08.kernel_element "One plus one minus two":
+  assert phi((1, 1, 2)) = 0
+test spike.W08.outside_kernel "One plus one minus zero":
+  assert phi((1, 1, 0)) = 2
+let fh((x, y, z)) := (2x + 3y + z, x - y, 3z - x) in V → V
+test spike.W09.first_image "Apply the actual linear map to the first basis vector":
+  assert fh((1, 0, 0)) = (2, 1, -1) in V
+test spike.W09.composite "Apply the same map again to its actual result":
+  assert (fh ∘ fh)((1, 0, 0)) = (6, 1, -5) in V
+test spike.W09.kernel "Its matrix determinant is -16, hence it is an isomorphism over the rationals":
+  assert fh.ker().set_eq({(0, 0, 0) in V})
+test spike.W09.image "Its three columns are a basis":
+  assert fh.im() = span({((1, 0, 0) in V), ((0, 1, 0) in V), ((0, 0, 1) in V)})
+let expected((x, y, z)) := 4x + 2y - 2z in V → U
+test spike.W09.whole_composite "Substitution gives the displayed linear expression":
+  assert phi ∘ fh = expected

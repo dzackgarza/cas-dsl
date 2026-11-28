@@ -47,6 +47,43 @@ Lean/Mathlib tuple. Freeze the public data/protocol interface, not a permanently
 fixed list of categories. New declarations and leaf versions use that interface.
 No seals, separate approval service or bookkeeping gate.
 
+## Category versions and mathematical interface composition
+
+The category-version interface identifies the actual accepted category/family,
+the selected parameters and the supported input presentations and port
+domains. For a port, the declaration identifies the actual source/owner,
+dependent argument types, hypotheses and result types; an object or map
+action of a functor uses its declared source and target. A surface method's
+receiver can differ from the computational functor's source. In particular,
+the cardinality method of Sets uses Core(Sets) -> Cardinals, and the
+annihilator method of Modules uses Core(Modules_R) -> Ideals(R).
+Register the computed action at its declared interface; include the
+target's representation and actual subsequently demanded operations in the
+compatible workload. Do not move a Sets-owned parameterized morphism to
+Rings merely because its input involves a ring.
+
+A category version is not a new ontology or provider-specific type system.
+Admission/selection uses the full accepted mathematical interface whether
+or not a provider implements the particular input. The selected concrete
+registration states which admitted forms it realizes. A purely formal
+construction or comparison has no computational registration requirement.
+One native engine value can support several category interfaces via the
+actual declared structural maps; the binding preserves its selected
+occurrence, representation and owner. If two engines are involved, transfer
+only the exact data required by their common declared interface, or invoke
+the explicit selected mapping, without inventing a mathematical conversion.
+
+The first contract release exercises the finite extent, actual inclusion,
+finite graph map, membership/equality predicate and finite cardinal
+interfaces, including composition on retained results. It establishes
+the same reusable data and lifetime machinery for the early ring/module
+ports. Add subsequent typed result forms (factorization with multiplicity,
+chosen rankings, ideals/quotients, exact algebraic and lazy series data)
+at the public owner as required by their declared interfaces. A new
+category interface or supported domain can extend a compatible protocol;
+a necessary incompatible correction is a deliberate contract version
+change. There is no per-category wire dialect.
+
 ## Implementing a category through the public interface
 
 The contract owner publishes an implementor-facing view of each category

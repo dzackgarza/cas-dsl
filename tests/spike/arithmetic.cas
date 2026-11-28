@@ -1,0 +1,57 @@
+test spike.N04.zero_gcd "gcd of zero and negative seven is the nonnegative generator seven":
+  assert gcd(0, -7) = 7
+
+let fac := (-12 in ℤ ∖ 0).factorization()
+test spike.N06.unit "Normalize integer prime factors to positive primes":
+  assert fac.unit() = -1 in ℤ
+test spike.N06.support "Twelve has precisely the prime divisors two and three":
+  assert fac.support() = {2, 3}
+test spike.N06.two "Twelve is divisible by four but not eight":
+  assert fac.multiplicity(2) = 2
+test spike.N06.three "Twelve is divisible by three but not nine":
+  assert fac.multiplicity(3) = 1
+test spike.N06.product "The unit and repeated factors reconstruct the negative integer":
+  assert fac.product() = -12 in ℤ
+
+let f360 := (360 in ℤ ∖ 0).factorization()
+test spike.N05.unit "The positive integer has unit one":
+  assert f360.unit() = 1 in ℤ
+test spike.N05.five "360 = 8 * 9 * 5":
+  assert f360.multiplicity(5) = 1
+test spike.N05.support "Three prime divisors of 360":
+  assert f360.support() = {2, 3, 5}
+test spike.N05.two "360 = 2^3 * 45":
+  assert f360.multiplicity(2) = 3
+test spike.N05.three "360 = 3^2 * 40":
+  assert f360.multiplicity(3) = 2
+test spike.N05.absent "Seven does not divide 360":
+  assert f360.multiplicity(7) = 0
+test spike.N05.product "Return the full factorization, not just prime support":
+  assert f360.product() = 360 in ℤ
+
+test spike.N22.rational_join "Selected integer-to-rational inclusion sends one to one":
+  assert 1 + 1/2 = 3/2 in ℚ
+test spike.N23.power "Repeated multiplication":
+  assert 2^10 = 1024 in ℤ
+test spike.N23.zero_power "Every monoid element has zeroth power its unit":
+  assert (1/2)^0 = 1 in ℚ
+test spike.N23.thousand "Three factors of ten":
+  assert 10^3 = 1000 in ℤ
+test spike.N23.reciprocal "Square ten then invert in the rationals":
+  assert 1/10^2 = 1/100 in ℚ
+test spike.N24.quotient "360 = 7 * 51 + 3":
+  assert (map (360 in ℤ) to ℤ/7) = 3 in ℤ/7
+
+test spike.N28.seven "Seven has no prime divisor at most its square root":
+  assert (7 in ℕ).is_prime()
+test spike.N28.eight "Eight is two cubed":
+  assert (8 in ℕ).is_prime() = false
+test spike.N28.mersenne "Lucas-Lehmer recurrence for exponent 127 has terminal residue zero":
+  assert (2^127 - 1 in ℕ).is_prime()
+
+test spike.N29.associate "Negative seven is a prime element of the integers":
+  assert (-7 in ℤ).is_prime()
+test spike.N29.zero "Zero is not a prime element":
+  assert (0 in ℤ).is_prime() = false
+test spike.N29.unit "A unit is not a prime element":
+  assert (1 in ℤ).is_prime() = false

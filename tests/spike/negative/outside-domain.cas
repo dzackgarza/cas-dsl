@@ -1,0 +1,4 @@
+let A := {"a", "b"}
+let B := {"c", "d"}
+let f := {"a" ↦ "c", "b" ↦ "d"} : A → B
+let bad := f("e")
