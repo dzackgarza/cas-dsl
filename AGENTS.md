@@ -9,6 +9,17 @@ Read the [constitution](.specify/memory/constitution.md) and the selected featur
 and [tasks](specs/001-categorical-research-language/tasks.md) before changing code.
 Follow [CONTRIBUTING.md](CONTRIBUTING.md).
 
+Load and apply the upstream review skills when planning, reviewing milestones or
+reviewing substantial changes:
+[frontier-simplify](.claude/skills/frontier-simplify/SKILL.md),
+[frontier-simplify-audit](.claude/skills/frontier-simplify-audit/SKILL.md),
+[frontier-simplify-review](.claude/skills/frontier-simplify-review/SKILL.md).
+These are the unmodified upstream skills from
+[1dcc72e](https://github.com/MongLong0214/frontier-simplify/tree/1dcc72ed7d16d24d1f338f169f585094f32a6c56).
+Use their actual measurement and review guidance; for the optional PR review runner
+use the upstream installation outside this repository, never a new local gate.
+
+
 Use the installed Spec Kit workflows. Run
 `~/ai/scripts/speckit-prerequisites --json --require-tasks` from the repo root.
 The selected feature is `001-categorical-research-language`; work on main.

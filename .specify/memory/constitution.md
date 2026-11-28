@@ -108,24 +108,34 @@ classify its tasks accordingly. Estimate the supporting work as well as the
 mathematical work; put support at its first real use, not in an open-ended
 preliminary infrastructure milestone. Prefer reuse to new code.
 
-At every milestone and once per active day, review the actual results and both
-classes of LOC in the repository and recent Git diffs. Count added lines, not
-just net growth, so repeatedly rewriting machinery remains visible. The following
-are hard triggers for a fresh adversarial review:
-- Support accounts for more than 25% of additions in the preceding 24 hours
-  of work, once at least 200 lines have been added.
-- 500 supporting LOC have been added since the last review, even if the ratio
-  above has not been reached.
-- Two attempts to repair the same fundamental abstraction have failed, or a
-  process prevents mathematical work from proceeding.
+At every milestone and once per active development day, measure the two standing LOC
+totals and their trajectory from Git, following the upstream [ceremony ratio
+case study](https://github.com/MongLong0214/frontier-simplify/blob/main/assets/hero.svg).
+Also measure recent additions by class and the share of commits devoted solely to
+maintaining support machinery. Read the diffs: commit subjects, explanations and
+claims of rigor are leads, not classifications. Include standard imported tooling
+in the inventory but report it separately from project-authored support; do not
+mistake an unchanged upstream Spec Kit installation for agent-built ceremony.
 
-Count standard imported tools as support in the repository inventory; distinguish
-their unmodified upstream code from agent-authored additions in the growth ratios.
-These thresholds trigger judgment, not a code quota or an acceptance condition.
+A fresh adversarial review is mandatory when any of these holds:
+- Project-authored support approaches or exceeds mathematical delivery in total LOC
+  (1:1 is a hard trigger, not a target); a widening gap is an early warning.
+- Support accounts for more than 25% of additions in the preceding 24 hours of
+  work, once at least 200 lines have been added, or 500 support LOC have been added
+  since the last review. Count gross additions so rewrites cannot hide churn.
+- Support-only maintenance dominates recent commits; two attempts to repair the
+  same fundamental abstraction have failed; or a process prevents mathematical work.
+
+These are review triggers, not quotas or proxies for correctness. Use the standing
+ratio to expose the burden already accumulated, the rolling additions and maintenance
+commits to expose continuing displacement, and actual mathematical outcomes to judge
+whether the design works. Do not inflate product code to improve a ratio.
 
 Do not continue enlarging the suspect design before the review. A fresh reviewer
 must challenge the abstraction and ask whether the work should exist at all,
-using [frontier-simplify and its audit skill](https://github.com/MongLong0214/frontier-simplify).
+using the installed `frontier-simplify-audit` skill. Apply `frontier-simplify`
+when planning or remediating process; use `frontier-simplify-review` for substantial
+change reviews and repeated repair rounds.
 Inspect the code, mathematical outcomes and the actual history, including repeated
 failed repairs and lengthy commit explanations defending work without new mathematical
 behavior. Such explanations cannot justify classifying support as delivery.
@@ -142,8 +152,8 @@ Use standard Spec Kit to state the product requirements, choose a design, execut
 the dependency-ordered work and converge against those same requirements.
 Keep the specification, design and task list distinct. Plan small functional
 milestones with concrete mathematical outcomes and regular design reviews.
-Review the plan itself for the displacement described in VIII before implementing
-it. Convergence must reconsider failed abstractions, not just append patches and
+Apply `frontier-simplify` to each plan before implementation. Apply
+`frontier-simplify-audit` at the reviews required in VIII. Convergence must reconsider failed abstractions, not just append patches and
 administrative tasks. Only actual prerequisites
 of a capability may block that capability; no checklist, review report, timing
 record or optional workflow output creates a new completion condition by itself.
@@ -161,4 +171,4 @@ Constitutional amendments require an explicit owner decision and an ordinary
 versioned source change; use semantic versioning and reconcile affected requirements.
 No additional approval or enforcement machinery is implied.
 
-**Version**: 2.3.0 | **Ratified**: 2026-11-28 | **Last Amended**: 2026-11-28
+**Version**: 2.4.0 | **Ratified**: 2026-11-28 | **Last Amended**: 2026-11-28
