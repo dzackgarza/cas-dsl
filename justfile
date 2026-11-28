@@ -32,9 +32,10 @@ test-push: test-ci
 _check-caps:
     #!/usr/bin/env bash
     set -euo pipefail
-    doc_lines=$(( $(wc -l < SPEC.md) + $(wc -l < PLAN.md) ))
+    feature=$(jq -er '.feature_directory' .specify/feature.json)
+    doc_lines=$(( $(wc -l < "$feature/spec.md") + $(wc -l < "$feature/plan.md") ))
     if [ "$doc_lines" -gt 400 ]; then
-        echo "CAP BREACH: SPEC.md + PLAN.md = ${doc_lines} lines (limit 400)" >&2
+        echo "CAP BREACH: active spec.md + plan.md = ${doc_lines} lines (limit 400)" >&2
         exit 1
     fi
     if [ -d CasElaborator ] && find CasElaborator -name '*.lean' | grep -q .; then
