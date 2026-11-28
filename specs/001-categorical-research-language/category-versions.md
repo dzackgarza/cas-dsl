@@ -1,41 +1,26 @@
-# Category versions
+# Category-version integration milestones
 
-A leaf is an implementation of **one category**, possibly a parameterized
-category family. The mathematical interface belongs to lean-categories; the
-computational implementation belongs to lean-cas-dsl-leaves. Each version
-extends the preceding version's admitted input domain and required ports.
-Every version reuses existing suitable CAS/library implementations first.
-The leaf is minimal glue to existing mathematical code, not a new engine;
-its implementation language is unconstrained by the public contract.
-Different leaves can use the same engine, connection or executable. A category
-whose present use is entirely formal does not need a fabricated computational
-implementation.
+The [individual category specifications and research](https://github.com/dzackgarza/lean-cas-dsl-leaves/tree/main/specs) live at the computational owner. Each specifies its formal prerequisites, supported interface and native implementation decisions. This file owns the independent integration order and mathematical acceptance.
 
-The common kernel is developed concurrently with the leaves. There is one
-kernel implementation, not a different implementation for each row.
-Complete the first row group directly through the typed runtime as soon as
-the public contract is usable. Independent category versions can proceed
-in parallel with the kernel once their actual formal interfaces exist.
-The first group is Sets, Core(Sets) where needed by the registered cardinality
-functor, and finite Cardinals; do not wait for the other rows.
+Use the [scaffolding decision](research.md#mathematical-scaffolding): recover the spike by broad, thin, composable category interfaces, beginning with finite mathematics. The groups below are useful mathematical frontiers, not globally sequential phases. Within and across groups, start each closed workload once its actual selected input, output and map interfaces are available. A later version in one category may proceed before an unrelated earlier version in another. Mutually dependent selected interfaces are developed together; their joint acceptance must pass. No obligation is transferred to a different category because its parameters involve that category. A purely formally discharged interface requires no fabricated leaf registration.
 
-## Version 0: the first actual computation
+## A. Finite mathematical interface
 
-Use the tested Sage-family set and finite-map APIs, with installed SageMath
-and the existing adapters as the first deployment. The equivalent modular
-passagemath APIs have been exercised; use direct module imports so the
-same adapter can use either distribution. The adapter decodes the declared
-input, calls the CAS, and encodes its actual result and required retained maps.
-For unordered extents use `sage.all.Set`, not `FiniteEnumeratedSet` on arbitrary
-lists: the latter is order-sensitive and admits repetitions. Use enumerated
-sets only where their selected enumeration is part of the formal data.
-See [engine selection and actual API checks](research.md#sets-engine).
+Start with finite labeled extents, actual maps and their graphs, composition, chosen inclusions, membership, equality and cardinality. Co-develop the closed finite part of Sets and its subobject/predicate routes with the first common contract. Extend it to products, coproducts, power objects and finite algebra of subsets, keeping the defining maps.
 
-| Category version | Formal prerequisite in lean-categories | Computational implementation |
-|---|---|---|
-| `cat.sets@0` | The existing `LeanCategories.Foundation.Mathlib.Sets` declaration; add/verify the registered object Symbols with carrier Lean `String`, its quoted-atom literal and decidable equality, `pow.sets` and `lit.sets.finite_subsets` on that domain, the extent of the selected finite subset as an actual set object with inclusion, membership, equality and `meth.cardinality`. The literal's denotation is a finite subset, not an ordered list. | SageMath `Set` on decoded exact symbol atoms; use its membership, extensional equality and `cardinality()`. Marshal the selected extent/inclusion and actual element data; no separate Rust set engine. |
-| `cat.core_sets@0` | `Core(Sets)`, its inclusion, actual isomorphism maps and the source of `fun.sets.cardinality` in `Foundation/Cardinality.lean`. | Use native Sage `FiniteSetMaps` on the actual labeled domains; retain the selected bijection and inverse. |
-| `cat.cardinals@0` | `Cardinals`, `lit.cardinals`, finite cardinal values and their declared equality; the actual `fun.sets.cardinality : Core(Sets) ⥤ Cardinals` and `meth.cardinality` interpretation. | Sage exact integer cardinalities encoded in the declared finite-cardinal representation; reuse exact comparison/equality, not machine-width truncation. |
+| Category version | Owner specification | Independent mathematical acceptance |
+| --- | --- | --- |
+| `cat.sets@0` | [specification](https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/main/specs/001-sets/spec.md#version-0) | Joint initial Sets/Core(Sets)/Cardinals acceptance below. |
+| `cat.arrows_sets@0` | [specification](https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/main/specs/041-arrows-sets/spec.md#version-0) | Finite selected map objects and squares, where demanded by the finite-map and subobject interface. |
+| `cat.subobjects_sets@0` | [specification](https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/main/specs/006-subobjects-sets/spec.md#version-0) | Initial finite membership and extensional equality in sets-v0.cas; original named extent/image cases remain due at version 1. |
+| `cat.core_subobjects_sets@0` | [specification](https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/main/specs/042-core-subobjects-sets/spec.md#version-0) | Selected subobject membership/equality routes; actual inclusion and inverse comparison data. |
+| `cat.subsets.point_predicates@0` | [specification](https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/main/specs/043-subsets-point-predicates/spec.md#version-0) | Finite point membership and nonmembership in sets-v0.cas. |
+| `cat.subsets.subset_predicates@0` | [specification](https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/main/specs/044-subsets-subset-predicates/spec.md#version-0) | Finite extensional equality in sets-v0.cas; actual fixed ambient and inclusions. |
+| `cat.core_sets@0` | [specification](https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/main/specs/002-core-sets/spec.md#version-0) | Joint initial Sets/Core(Sets)/Cardinals acceptance below. |
+| `cat.cardinals@0` | [specification](https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/main/specs/003-cardinals/spec.md#version-0) | Joint initial Sets/Core(Sets)/Cardinals acceptance below. |
+| `cat.sets@1` | [specification](https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/main/specs/001-sets/spec.md#version-1) | all of `sets-v1.cas`: in particular `assert \|X × Y\| = 6`, `assert \|X ⊔ Y\| = 5`, `assert \|𝒫(X)\| = 4`. |
+| `cat.finite_sets@0` | [specification](https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/main/specs/005-finite-sets/spec.md#version-0) | Initial actual finite classification, forgetting and selected finite products/coproducts with maps. |
+| `cat.boolean_algebras@0` | [specification](https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/main/specs/007-boolean-algebras/spec.md#version-0) | finite_sets.cas union, intersection, difference and symmetric difference. |
 
 **Acceptance:** every assertion in [sets-v0.cas](../../tests/category-versions/sets-v0.cas)
 succeeds. In particular:
@@ -57,68 +42,90 @@ missing-implementation, ambiguity, failure and retained-value controls.
 An implementation of only finite symbolic sets is not an implementation of
 all Sets.
 
-## Remaining baseline category versions
+Also execute [sets-maps-v0.cas](../../tests/category-versions/sets-maps-v0.cas), with the actual selected finite maps, including application, identity and composition, and the unchanged sets-v1.cas. The membership and equality obligations must use their declared subobject/predicate paths; counts alone are not a finite-sets implementation.
 
-Entry names and module suffixes below refer to the actual catalogue under
-`LeanCategories/Catalogue/Semantics/`. Existing entries must be checked in the
-selected Lean environment; the named new domains/ports are mathematical
-requirements to implement upstream where absent, not proposed core shortcuts.
-Use the actual typed structural functors/classifiers, their dependent
-parameters, map actions and declared comparisons, including the prerequisites
-of the selected routes. When a prerequisite requires more than an earlier
-version's domain, extend that same category version at its owner. Each row
-names an independent category version, not a new kernel phase. The listed
-literal source cases are acceptance consumers; each must run through its
-complete selected categorical route, including its required component leaves.
-A row is not complete merely because another leaf bypasses its port.
+## B. Broad elementary algebra and named carriers
 
-| Category version | Required mathematical interface before implementing the leaf | Realization and mathematical acceptance |
-|---|---|---|
-| `cat.sets@1` | Sets@0; actual products/coproducts with defining maps, power objects, finite-subset union/intersection/difference, membership, finite cardinality. `lim.sets.product`, `colim.sets.coproduct`, `pow.sets`, `Foundation/PowerSets`, `Foundation/FiniteSubsetLiterals` and the registered finite extents. | Sage `cartesian_product`, `DisjointUnionEnumeratedSets(..., keepkey=True)`, `Subsets` and `Set` operations, retaining the actual pair/tagged values and defining maps; all of `sets-v1.cas`: in particular `assert |X × Y| = 6`, `assert |X ⊔ Y| = 5`, `assert |𝒫(X)| = 4`. |
-| `cat.cardinals@1` | Cardinals@0; actual countable and infinite cardinal values, `lit.cardinals`, required comparison/equality. | Exact finite/aleph-zero representation; `assert |ℤ| = ℵ₀` and `assert |ℕ| = ℵ₀` in sets.cas, without enumerating an infinite carrier. |
-| `cat.cardinalities@0` | Cardinals@1, `fun.cardinals.to_cardinalities` and declared comparison morphisms (Foundation/Cardinality). | Exact comparisons on the required cardinal domain; consume actual cardinal results in the original cardinal/rank/comparison cases whenever that route is selected. |
-| `cat.sets@2` | Sets@1, Cardinals@1; `obj.sets.fin`, naturals, integers, rationals, residues and residue powers with actual named constructors and presentations; `prop.is_finite`, `graph.sets`, `num.sets.fin`, `mor.sets.fin_rev`, equality/application/composition, terminal, product and pullback cone data. | Reuse Sage set/limit/map backends, `FiniteSetMaps`, product/filter pullbacks with both native projection maps, exact named parents, and existing GAP residue-domain computations; sets.cas: `assert |(ℤ/4)^3| = 64`, `assert |(ℤ/5)^0| = 1`, `assert |pullback(f, g)| = 3`, all original session controls. |
-| `cat.finite_sets@0` | Sets@2; `clf.sets.finite`, finite witnesses and actual forgetful functor, `obj.finite_sets.fin`, `graph.finite_sets`, created limits with maps. Foundation/FiniteObjects, Finiteness and limits registrations. | Reuse Sage finite sets/maps and their actual declared witnesses; sets.cas finite-set placement and pullback assertions; RX04 finite square bound, extent and actual forgetting. |
-| `cat.core_sets@1` | CoreSets@0, Sets@2; actual isomorphism arrows, inverses, core functor actions and direct image on selected finite subsets. Foundation/CoreIsomorphisms and TwoSubsets. | Reuse Sage map and permutation implementations and retain actual inverse maps; both RX02 files, whole direct image and composition, not just cardinal samples. |
-| `cat.subobjects_sets@0` | Sets@2; registered subobjects, actual inclusion, extent, map action and equality with fixed ambient object. Foundation/Subsets, FiniteSubsets, TwoSubsets. | Sage subsets with actual ambient identity and inclusion; finite_sets.cas and RX02 complete extent cases. |
-| `cat.boolean_algebras@0` | Sets@1; registered Boolean algebra of a power object and its meet/join/complement and structural action. Foundation/PowerSets. | Sage set operations on the actual power object; finite_sets.cas union, intersection, difference and symmetric difference. |
-| `cat.partial_orders@0` | Sets@2; registered ordered carriers, relation and morphisms preserving it; actual forgetful action. Foundation/PowerSets, FiniteOrders. | Sage finite posets with selected relation and ordering; RX01 relation and reversed-order cases. |
-| `cat.linear_orders@0` | PartialOrders@0; linear-order hypotheses and registered forgetful action, actual ordinary and reverse finite orders. Foundation/FiniteOrders. | Sage finite ordered domains with their actual selected order; all RX01 assertions, including the two distinct selected presentations. |
-| `cat.magmas@0` | Sets@2; `clf.sets.binary_operation`, actual binary operation and morphism preservation, carrier-forgetting action. Algebra/Catalogue/Magmas and CatalogueRegistration. | Reuse existing Sage/GAP integer and residue multiplication; RX05 complete multiplicative and additive carrier paths and map actions. |
-| `cat.semigroups@0` | Magmas@0; `clf.magmas.associative`, associativity and actual forgetful map/object action. | Same selected associative operation; RX05 semigroup-to-magma paths and maps. |
-| `cat.monoids@0` | Semigroups@0; unit, multiplication, `fun.monoids.semigroup`, `op.monoids.mul`, `op.monoids.one`, actual morphism actions. | Existing Sage/GAP multiplication and unit; ring arithmetic session and RX05 monoid path, with complete selected operands. |
-| `cat.groups@0` | Monoids@0; inverse and group law, `fun.groups.monoid`, `op.groups.inverse`, named cyclic/residue group constructors and actual quotient maps. Algebra/GroupMaps, CyclicQuotients, MonoidOperations. | Native residues and existing GAP group operations via typed leaf adapters; RX03 both files including actual inverse and quotient maps. |
-| `cat.additive_magmas@0` | Sets@2; additive operation as a separately selected structure, additive carrier and morphism action. Algebra/Catalogue/Magmas and CatalogueRegistration. | Exact integer/residue addition; complete ring arithmetic session and RX05 additive path. |
-| `cat.additive_semigroups@0` | AdditiveMagmas@0; associative addition and its actual forgetful action. | Existing engine addition, not multiplication; RX05 and ring arithmetic session. |
-| `cat.additive_monoids@0` | AdditiveSemigroups@0; zero, `op.additive_monoids.add`, `fun.additive_monoids.underlying`, selected additive operation and maps. | Existing Sage exact addition and zero; numbers.cas and RX05 actual additive operations. |
-| `cat.additive_groups@0` | AdditiveMonoids@0, Groups@0; inverse, `fun.additive_groups.additive_monoid`, `fun.additive_groups.to_groups` with actual action. | Existing Sage exact additive inverses; numbers.cas negation/difference and RX05 complete additive path. |
-| `cat.additive_commutative_monoids@0` | AdditiveMonoids@0; commutativity and `fun.additive_commutative_monoids.additive_monoid`; actual selected addition. | Reuse addition and zero; numbers.cas and finite sums in composed.cas through their selected routes. |
-| `cat.semirings@0` | Actual multiplicative monoid and additive commutative monoid with distributivity, `fun.semirings.forget`, `fun.semirings.monoid`, `num.semirings` and declared add/mul/pow operations. Algebra/Semirings. | Native exact arithmetic, not machine-width overflow; numeric and series assertions at the actual selected semiring route. |
-| `cat.rings@0` | Actual named integer/residue/rational ring constructors, their numeral maps (`num.rings`), additive group, multiplicative monoid, semiring and additive commutative monoid functors, declared arithmetic and `cmp.rings.carrier`. Algebra/NamedRings, NumberSystems, CatalogueRegistration, MonoidOperationAgreement. | Existing Sage exact integer, residue and rational ring APIs; ring-arithmetic.cas and numbers.cas exact arithmetic; RX05 all selected carrier and comparison maps. In particular `assert 2 · 3 = 6 in ℤ`, `assert 2 · 3 = 1 in ℤ/5`. |
-| `cat.commutative_monoids@0` | Monoids@0; commutative structure and `fun.commutative_monoids.monoid`. Algebra/CommutativeMonoids. | Existing exact multiplication and selected commutative structure; finite products and commutative-ring structural paths. |
-| `cat.commutative_rings@0` | Rings@0, CommutativeMonoids@0; named commutative rings, `fun.commutative_rings.ring`, multiplicative commutative monoid, coefficient morphisms and action. Algebra/NamedCommutativeRings, NumberSystems. | Exact integer/residue/rational arithmetic, selected coefficient maps; numbers.cas, RX05 and RX06 actual maps. |
-| `cat.fields@0` | CommutativeRings@0; `clf.commutative_rings.field`, actual prime-residue proof and division/inversion domains; Fields, PrimeResidueFields and nonidentity F9 presentations. | Exact rational/finite field engines; fractions.cas, RX05 and RX07 complete nonidentity transports (not merely equal cardinalities). |
-| `cat.core_groups@0` | Groups@0; actual group isomorphisms, inverse, automorphism object, conjugation and whole map action. Algebra/Automorphisms and AutomorphismArrows. | Existing GAP automorphism algorithms and exact residue maps; all RX03 actual inverse, conjugation and later-use cases. |
-| `cat.sets@3` | Sets@2; actual function domains and graph/lambda maps; powers, comprehensions, named infinite extents, finite subset predicates and registered arithmetic/progression/literal maps. Formalized maps and binder entries, including application and extensionality. | Use SymPy native `ImageSet`, `ConditionSet`, `Interval` and symbolic set algebra for the declared symbolic domains, alongside existing Sage map/limit/symbolic implementations; retain the actual maps and lazy exact descriptions; complete finite_sets.cas, functions.cas, ellipses.cas; no eager infinite enumeration. |
-| `cat.modules_r@0` | Rings@0, AdditiveGroups@0; `fam.modules`, actual fixed-ring module objects, vector/matrix maps, scalar action, zero, products and map domains. Algebra/LinearAlgebra, Modules/CatalogueRegistration. | Existing Sage/FLINT exact module and matrix routines via typed adapters; linear_algebra.cas, inverses.cas, and RX06 action (not an independently guessed carrier). |
-| `cat.modules_total@0` | Modules@0, actual base-ring morphisms, `fun.modules.fibre_inclusion`, `fun.modules.reindex`, `fun.modules.underlying`, projection, cartesian map and its base. | Preserve actual selected base and reindexed maps; complete RX06 and RX10. `assert restrictedMap(3) = 1 in M` uses the actual restricted map. |
-| `cat.arrows_modules_r@0` | Modules@0; arrow construction, actual endpoints, commutative squares and the registered kernel construction. | Exact matrix maps/commutative squares; RX08 ordinary kernel and defining map. |
-| `cat.subobjects_modules_r@0` | Modules@0, Arrows(Modules) where selected; actual kernel/image subobjects and inclusions, factorization with its defining maps, rank. | Existing exact kernel/image operations, retaining inclusions and mediators; RX08, linear_algebra.cas. |
-| `cat.core_subobjects_modules_r@0` | Subobjects(Modules)@0; actual isomorphism and invariant rank map, not equality of ranks as identity. | Reuse exact module isomorphisms and rank; RX08 selected kernel and rank cases. |
-| `cat.core_modules_r@0` | Modules@0; actual core maps and `fun.modules.rank`. | Existing exact rank and isomorphism routines; linear_algebra.cas and lattices.cas ranks through the required selected routes. |
-| `cat.bil_wform@0` | Modules@0; `fam.bil_wform`, actual pairing/value module, metric dual, discriminant, maps, `colim.bil_w_form.cokernel` and projections/mediators. Modules/Bilinear/Valued and Algebra/Ports. | Existing Sage integral/rational formed-module and lattice routines, including actual maps; lattices.cas cokernels, ranks and cardinalities, both RX-LIFT files where selected. |
-| `cat.bilin_module@0` | Modules@0, BilWForm@0 where selected; `fam.bilin_module`, actual carrier/value module, change-value/base-change/forget actions, `lift.bilin_module.restrict` with its four declared output ports and factorization. | Existing formed-module routines and actual dependent maps; both complete RX-LIFT files, all 22 bindings and nonzero factors. |
-| `cat.arrows_bilin_module@0` | BilinModule@0; actual formed-module arrow endpoints, pairing compatibility and induced squares. | Reuse actual formed-module maps, not just ambient matrix data; full prescribed RX-LIFT continuations. |
-| `cat.integral_lattice@0` | BilWForm@0, Core(Modules)@0; registered integral lattice object, actual form and forgetful structure, root/dual/discriminant constructions and actual comparisons. Lattices/Valued. | Existing Sage/GAP lattice algorithms; lattices.cas and original lattice consumers. |
-| `cat.rings@1` | Rings@0; actual polynomial, multivariate polynomial and matrix ring constructors, variable/constant maps, coefficient embeddings and operations at their actual domains. Algebra/Polynomials, MvPolynomials, LinearAlgebra, PolynomialPresentations. | Existing polynomial/matrix engine via typed adapters; polynomials.cas, several_variables.cas, linear_algebra.cas, factorization.cas, composed.cas. |
-| `cat.commutative_rings@1` | CommutativeRings@0, Rings@1; actual commutative polynomial constructors, coefficient maps, admitted nonzero/monic domains and the registered factorization interfaces. | Reuse existing Sage/Singular/FLINT routines and exact domains; complete polynomial and factorization assertions, including selected coefficient changes. |
-| `cat.algebras@0` | CommutativeRings@1; actual parameterized algebra over a base ring, constants morphism and forgetful action. Algebra/Algebras. | When the required placement is formally settled, no leaf call; for declared computations reuse actual algebra structures. algebras_schemes.cas algebra placements and later computations. |
-| `cat.schemes@0` | CommutativeRings@1; Spec functor, actual contravariant map/domain, scheme object and relative construction. Algebra/Schemes. | Formal admission when supplied; real declared affine computations use existing algebraic-geometry engines. algebras_schemes.cas exact Spec placements. |
-| `cat.schemes_over_ring@0` | Schemes@0, Algebras@0; `family.schemes_over_ring`, actual base map over Spec of the base ring. | Preserve the selected base map; algebras_schemes.cas relative placements, not equality of ambient varieties. |
-| `cat.sets@4` | Sets@3, Rings@1 and actual selected domains for polynomial degree/evaluation/roots/factorization, prime factors, Kähler coordinates, differentiation/primitives and analytic maps/binders; use registered `mor.sets.*` declarations, actual coefficients and dependent hypotheses. Algebra/Polynomials, Differentials, Calculus, RealLimits. | Existing exact/symbolic engines, with no approximation of exact assertions; factorization.cas, differentials.cas, calculus.cas, composed.cas and all remaining numeric/functional assertions. |
-| `cat.hausdorff_topological_commutative_monoids@0` | CommutativeMonoids@0; actual topology, summability evidence, registered series/binder/coefficient maps and structural transport. Algebra/Series, SuccessorSeries. | Existing symbolic/formal series machinery; series.cas, RX09 positive successor-series and prescribed rejection before execution. |
-| `cat.rings@2` | Rings@1 and the registered power-series ring, actual variable, coefficient/series construction and operation interfaces. Algebra/Series and SuccessorSeries. | Lazy coefficient operations from existing engine; series.cas and RX09, with no construction-time enumeration. |
-| `cat.sets@5` | Sets@4 and all previously required typed domains; registered callable/indexed families, full deferred/series/analytic input and output forms, exact/approximate relations and applicable comparison maps. | Existing engines and lazy exact values; all remaining fixed statements in the 32-file corpus, no weakened assertion or hidden unimplemented route. |
+As soon as the selected carrier and scalar interfaces exist, build the additive and multiplicative branches, exact rings and fields, and the ordinary module graph. In parallel extend Sets to named finite/countable domains, selected enumerations, orders and subobject maps. Reuse native operations across category implementations. Do not complete every possible set comprehension before implementing integer arithmetic or modules.
+
+| Category version | Owner specification | Independent mathematical acceptance |
+| --- | --- | --- |
+| `cat.sets@2` | [specification](https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/main/specs/001-sets/spec.md#version-2) | sets.cas: `assert \|(ℤ/4)^3\| = 64`, `assert \|(ℤ/5)^0\| = 1`, `assert \|pullback(f, g)\| = 3`, all original session controls. |
+| `cat.cardinals@1` | [specification](https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/main/specs/003-cardinals/spec.md#version-1) | `assert \|ℤ\| = ℵ₀` and `assert \|ℕ\| = ℵ₀` in sets.cas, without enumerating an infinite carrier. |
+| `cat.cardinalities@0` | [specification](https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/main/specs/004-cardinalities/spec.md#version-0) | consume actual cardinal results in the original cardinal/rank/comparison cases whenever that route is selected. |
+| `cat.countable_sets@0` | [specification](https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/main/specs/045-countable-sets/spec.md#version-0) | Named countable carriers and declared countability; sets.cas and spike named-domain cardinality. |
+| `cat.enumerated_sets@0` | [specification](https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/main/specs/046-enumerated-sets/spec.md#version-0) | Recover spike N25 and selected finite enumeration; actual ranked/index maps and realized positions. No implicit indexing of merely countable sets. |
+| `cat.partial_orders@0` | [specification](https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/main/specs/008-partial-orders/spec.md#version-0) | RX01 relation and reversed-order cases. |
+| `cat.linear_orders@0` | [specification](https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/main/specs/009-linear-orders/spec.md#version-0) | all RX01 assertions, including the two distinct selected presentations. |
+| `cat.finite_sets@1` | [specification](https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/main/specs/005-finite-sets/spec.md#version-1) | Original sets.cas finite-set placement and pullback; RX04 finite square bound, extent and actual forgetting. |
+| `cat.core_sets@1` | [specification](https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/main/specs/002-core-sets/spec.md#version-1) | both RX02 files, whole direct image and composition, not just cardinal samples. |
+| `cat.subobjects_sets@1` | [specification](https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/main/specs/006-subobjects-sets/spec.md#version-1) | Original finite_sets.cas and RX02 complete extent and image cases, on actual named and admitted symbolic carriers. |
+| `cat.magmas@0` | [specification](https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/main/specs/010-magmas/spec.md#version-0) | RX05 complete multiplicative and additive carrier paths and map actions. |
+| `cat.semigroups@0` | [specification](https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/main/specs/011-semigroups/spec.md#version-0) | RX05 semigroup-to-magma paths and maps. |
+| `cat.monoids@0` | [specification](https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/main/specs/012-monoids/spec.md#version-0) | ring arithmetic session and RX05 monoid path, with complete selected operands. |
+| `cat.groups@0` | [specification](https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/main/specs/013-groups/spec.md#version-0) | RX03 both files including actual inverse and quotient maps. |
+| `cat.additive_magmas@0` | [specification](https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/main/specs/014-additive-magmas/spec.md#version-0) | complete ring arithmetic session and RX05 additive path. |
+| `cat.additive_semigroups@0` | [specification](https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/main/specs/015-additive-semigroups/spec.md#version-0) | RX05 and ring arithmetic session. |
+| `cat.additive_monoids@0` | [specification](https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/main/specs/016-additive-monoids/spec.md#version-0) | numbers.cas and RX05 actual additive operations. |
+| `cat.additive_groups@0` | [specification](https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/main/specs/017-additive-groups/spec.md#version-0) | numbers.cas negation/difference and RX05 complete additive path. |
+| `cat.additive_commutative_monoids@0` | [specification](https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/main/specs/018-additive-commutative-monoids/spec.md#version-0) | numbers.cas and finite sums in composed.cas through their selected routes. |
+| `cat.semirings@0` | [specification](https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/main/specs/019-semirings/spec.md#version-0) | numeric and series assertions at the actual selected semiring route. |
+| `cat.rings@0` | [specification](https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/main/specs/020-rings/spec.md#version-0) | ring-arithmetic.cas and numbers.cas exact arithmetic; RX05 all selected carrier and comparison maps. In particular `assert 2 · 3 = 6 in ℤ`, `assert 2 · 3 = 1 in ℤ/5`. |
+| `cat.commutative_monoids@0` | [specification](https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/main/specs/021-commutative-monoids/spec.md#version-0) | finite products and commutative-ring structural paths. |
+| `cat.commutative_rings@0` | [specification](https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/main/specs/022-commutative-rings/spec.md#version-0) | numbers.cas, RX05 and RX06 actual maps. |
+| `cat.fields@0` | [specification](https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/main/specs/023-fields/spec.md#version-0) | Rational and prime-residue field computations, exact fractions and the field-to-ring part of full RX05. |
+| `cat.modules_r@0` | [specification](https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/main/specs/025-modules-r/spec.md#version-0) | linear_algebra.cas, inverses.cas, and RX06 action (not an independently guessed carrier). |
+| `cat.modules_total@0` | [specification](https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/main/specs/026-modules-total/spec.md#version-0) | complete RX06 and RX10. `assert restrictedMap(3) = 1 in M` uses the actual restricted map. |
+| `cat.module_points@0` | [specification](https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/main/specs/049-module-points/spec.md#version-0) | Actual module, point and projection where demanded by selected module applications, not a new scalar-operation owner. |
+| `cat.core_modules_r@0` | [specification](https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/main/specs/030-core-modules-r/spec.md#version-0) | linear_algebra.cas and lattices.cas ranks through the required selected routes. |
+| `cat.ideals_r@0` | [specification](https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/main/specs/047-ideals-r/spec.md#version-0) | Recover spike R01: the actual restricted integer module has annihilator the principal ideal (4); use an admitted ideal constructor and equality at its actual base. |
+| `cat.arrows_modules_r@0` | [specification](https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/main/specs/027-arrows-modules-r/spec.md#version-0) | RX08 ordinary kernel and defining map. |
+| `cat.subobjects_modules_r@0` | [specification](https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/main/specs/028-subobjects-modules-r/spec.md#version-0) | RX08, linear_algebra.cas. |
+| `cat.core_subobjects_modules_r@0` | [specification](https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/main/specs/029-core-subobjects-modules-r/spec.md#version-0) | RX08 selected kernel and rank cases. |
+| `cat.quotients_modules_r@0` | [specification](https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/main/specs/048-quotients-modules-r/spec.md#version-0) | Actual ordinary module quotient, projection and induced maps used by the selected kernel/image/coimage/cokernel interfaces. |
+| `cat.core_groups@0` | [specification](https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/main/specs/024-core-groups/spec.md#version-0) | all RX03 actual inverse, conjugation and later-use cases. |
+| `cat.arrows_groups@0` | [specification](https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/main/specs/039-arrows-groups/spec.md#version-0) | Actual group arrow kernel and defining map; preserve original group/subgroup acceptance. |
+| `cat.subobjects_groups@0` | [specification](https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/main/specs/040-subobjects-groups/spec.md#version-0) | Actual subgroup and inclusion on the selected group-kernel routes. |
+
+**Early algebra integration.** The first scalar domain is integers, rationals and finite residue parents. The multiplicative branch provides selected binary operations, semigroup and monoid actions, inverses and the necessary commutative restrictions; the additive branch provides the corresponding additive structures. Co-develop the two branches at these concrete parents with semirings, rings and commutative rings. The field refinement uses the actual prime-residue evidence, not an assumed field structure on every residue ring. Implement the actual coefficient maps as soon as the base parents exist.
+
+The early module workload needs only the selected scalar interfaces, regular/free modules and the actual reindexing along a residue quotient. Work on rank, annihilator, ordinary kernels and images with their targets (Cardinals, Ideals, Subobjects and Quotients). Extend the rational matrix and integer/rational polynomial interfaces in C concurrently; they do not depend on the later symbolic, F9 or formed-module cases.
+
+Execute ring-arithmetic.cas and the full carrier-diamond RX05. The actual prime field, both selected ring carrier paths, their agreement cell and the coefficient map must survive composition. Execute RX06/RX10 with the actual restricted module and base morphism. For the early spike recovery also execute the independently admitted principal-ideal equality for the integer residue module, and the ordinary rational matrix inverse/determinant and map-kernel cases. These require their declared output categories, not general symbolic Sets or bilinear-form machinery.
+
+## C. Algebraic and symbolic spike recovery
+
+Extend the selected parents to polynomials and matrices over actual coefficient rings. Wire their elementary exact operations early, together with ordinary module maps, kernels, images and spans; do not wait for all symbolic/analytic cases in Sets@3/4. Continue through the admitted algebraic real/complex values, nonidentity coefficient maps, symbolic sets and functions, differential and primitive data, exact calculus and formal series. The fixed source workloads and the archived spike inventory determine the required supported domains and additional acceptance.
+
+| Category version | Owner specification | Independent mathematical acceptance |
+| --- | --- | --- |
+| `cat.rings@1` | [specification](https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/main/specs/020-rings/spec.md#version-1) | polynomials.cas, several_variables.cas, linear_algebra.cas, factorization.cas, composed.cas. |
+| `cat.commutative_rings@1` | [specification](https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/main/specs/022-commutative-rings/spec.md#version-1) | complete polynomial and factorization assertions, including selected coefficient changes. |
+| `cat.sets@3` | [specification](https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/main/specs/001-sets/spec.md#version-3) | Exact elementary algebraic maps and the actual polynomial/matrix, ordinary module and arithmetic workloads in numbers.cas, linear_algebra.cas, inverses.cas, polynomials.cas and factorization.cas, including missing spike cases in the supported domains. |
+| `cat.algebras@0` | [specification](https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/main/specs/035-algebras/spec.md#version-0) | algebras_schemes.cas algebra placements and later computations. |
+| `cat.schemes@0` | [specification](https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/main/specs/036-schemes/spec.md#version-0) | algebras_schemes.cas exact Spec placements. |
+| `cat.schemes_over_ring@0` | [specification](https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/main/specs/037-schemes-over-ring/spec.md#version-0) | algebras_schemes.cas relative placements, not equality of ambient varieties. |
+| `cat.fields@1` | [specification](https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/main/specs/023-fields/spec.md#version-1) | Full RX07 nonidentity F9 presentations, comparison maps and their inverse compositions. |
+| `cat.sets@4` | [specification](https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/main/specs/001-sets/spec.md#version-4) | Complete finite_sets.cas, functions.cas and ellipses.cas; factorization.cas, differentials.cas, calculus.cas, composed.cas and all remaining numeric/functional assertions in the admitted exact/symbolic domains. No eager infinite enumeration. |
+| `cat.hausdorff_topological_commutative_monoids@0` | [specification](https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/main/specs/038-hausdorff-topological-commutative-monoids/spec.md#version-0) | series.cas, RX09 positive successor-series and prescribed rejection before execution. |
+| `cat.rings@2` | [specification](https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/main/specs/020-rings/spec.md#version-2) | series.cas and RX09, with no construction-time enumeration. |
+| `cat.sets@5` | [specification](https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/main/specs/001-sets/spec.md#version-5) | all remaining fixed statements in the 32-file corpus, no weakened assertion or hidden unimplemented route. |
+
+## D. Formed and lattice mathematics
+
+After the particular ordinary module, map and subobject interfaces needed by each question exist, extend the corresponding category implementations to actual scalar/value modules, pairings, restrictions, lattice invariants and defining maps. Ordinary linear algebra is not blocked on this work. RX08 is a joint ordinary/formed-module workload; complete both full RX-LIFT chains with their selected maps and compositions.
+
+| Category version | Owner specification | Independent mathematical acceptance |
+| --- | --- | --- |
+| `cat.bil_wform@0` | [specification](https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/main/specs/031-bil-wform/spec.md#version-0) | lattices.cas cokernels, ranks and cardinalities, both RX-LIFT files where selected. |
+| `cat.bilin_module@0` | [specification](https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/main/specs/032-bilin-module/spec.md#version-0) | both complete RX-LIFT files, all 22 bindings and nonzero factors. |
+| `cat.arrows_bilin_module@0` | [specification](https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/main/specs/033-arrows-bilin-module/spec.md#version-0) | full prescribed RX-LIFT continuations. |
+| `cat.subobjects_bilin_module@0` | [specification](https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/main/specs/050-subobjects-bilin-module/spec.md#version-0) | Actual restricted formed-module subobjects and inclusions in RX08 and the full RX-LIFT continuations. |
+| `cat.integral_lattice@0` | [specification](https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/main/specs/034-integral-lattice/spec.md#version-0) | lattices.cas and original lattice consumers. |
+
+## Recovery and completion target
+
+The [archived spike inventory](https://github.com/dzackgarza/lean-cas-dsl/blob/db211fb/specs/001-categorical-research-language/research/spike-inventory.md) and [original specification](https://github.com/dzackgarza/lean-cas-dsl/blob/73bfb11/SPEC.md) are independent acceptance inputs. Recover all mathematically valid computations and required language features, not just the assertions already in the 32 fixed files. Admit any missing literal cases before implementing their selected ports. Correct mathematically false or ambiguous historical expectations against the actual declarations; e.g. root support versus multiplicity and a chosen enumeration versus bare countability. Keep the original extended workloads, full B0, later parity and consumer requirements.
 
 For each category, its formal prerequisite includes the precise declarations,
 the admitted data types and dependent hypotheses for **every port demanded by

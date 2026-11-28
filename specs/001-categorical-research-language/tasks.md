@@ -17,14 +17,19 @@ the contract. All original mathematical acceptance remains due.
   retained session cases and the category-version source cases. Check the syntax
   and mathematical meaning against all originals; preserve the expected relations
   and negative strata. Establish one shared compatible Lean/Mathlib tuple.
-  Complete the exact initial formal prerequisites of Sets@0, Core(Sets)@0 as
-  needed, and Cardinals@0 at lean-categories.
+  Complete the exact initial formal prerequisites of the finite interface in
+  frontier A at lean-categories (including the selected subobject/predicate
+  routes and actual finite graph maps). Use the archived spike inventory and
+  original SPEC/notebook/tests to admit the missing mathematical source cases
+  before implementing their affected ports, retaining correct existing tests.
+  Correct false or ambiguous historical expectations mathematically, not by
+  adapting the oracle to the implementation.
 - [ ] T002 Complete, test and release the actual typed kernel–leaf contract at
   lean-cas-dsl-leaf-contracts, including the binding used by the first real engine, then
   pin the released compatible revision. Use the existing Lean connection and framed
-  stdio, no second host runtime. Establish the real Lean client ↔ Sage-backed first
+  stdio, no second host runtime. Establish the real Lean client ↔ first real
   category call, including cardinality and later use, exact input/output shapes,
-  failure strata, malformed reply and lifecycle. Use the initial category implementations from T004–T006
+  failure strata, malformed reply and lifecycle. Use the selected initial finite category interfaces in frontier A
   and the initial kernel from T003; these are concurrent work, not dependencies
   on their full later completion. No protocol freeze is claimed until those
   executable checks pass.
@@ -55,25 +60,34 @@ the contract. All original mathematical acceptance remains due.
 
 ## Category versions (independent milestones at their owners)
 
-Each task below requires the actual formal interface, complete real ports and
-the mathematical acceptance specified in [category-versions.md](category-versions.md).
-The numbers identify tasks; they are not a serial schedule. The first three
-are the initial concurrent realization needed by T002. All later versions
-follow their actual categorical prerequisites, in parallel with T003.
+Each task consumes the category-owned specification and research and the corresponding independent [mathematical acceptance](category-versions.md). Task numbers are stable identifiers, not a serial order. A frontier identifies compatible workloads; work on the actual selected dependencies, including mutual dependencies, concurrently with T003. Formal-only paths require their real declarations, not synthetic computational leaves.
 
-- [ ] T004 Deliver `cat.sets@0` at the mathematical and leaf owners by wiring the declared extent, inclusion, membership, equality and cardinality interface to existing Sage `Set` operations; reuse the Sage leaf adapters and run its declared mathematical acceptance.
+### A. Finite mathematical interface
+
+- [ ] T004 Deliver [`cat.sets@0`](https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/main/specs/001-sets/spec.md#version-0) at the mathematical and leaf owners; run its declared mathematical acceptance.
+- [ ] T057 Deliver `cat.arrows_sets@0` at the mathematical and leaf owners as demanded by its selected interface; run its declared mathematical acceptance.
+- [ ] T013 Deliver `cat.subobjects_sets@0` at the mathematical and leaf owners; run its declared mathematical acceptance.
+- [ ] T058 Deliver `cat.core_subobjects_sets@0` at the mathematical and leaf owners as demanded by its selected interface; run its declared mathematical acceptance.
+- [ ] T059 Deliver `cat.subsets.point_predicates@0` at the mathematical and leaf owners as demanded by its selected interface; run its declared mathematical acceptance.
+- [ ] T060 Deliver `cat.subsets.subset_predicates@0` at the mathematical and leaf owners as demanded by its selected interface; run its declared mathematical acceptance.
 - [ ] T005 Deliver `cat.core_sets@0` at the mathematical and leaf owners; run its declared mathematical acceptance.
 - [ ] T006 Deliver `cat.cardinals@0` at the mathematical and leaf owners; run its declared mathematical acceptance.
 - [ ] T007 Deliver `cat.sets@1` at the mathematical and leaf owners; run its declared mathematical acceptance.
+- [ ] T011 Deliver `cat.finite_sets@0` at the mathematical and leaf owners; run its declared mathematical acceptance.
+- [ ] T014 Deliver `cat.boolean_algebras@0` at the mathematical and leaf owners; run its declared mathematical acceptance.
+
+### B. Broad elementary algebra and named carriers
+
+- [ ] T010 Deliver `cat.sets@2` at the mathematical and leaf owners; run its declared mathematical acceptance.
 - [ ] T008 Deliver `cat.cardinals@1` at the mathematical and leaf owners; run its declared mathematical acceptance.
 - [ ] T009 Deliver `cat.cardinalities@0` at the mathematical and leaf owners; run its declared mathematical acceptance.
-- [ ] T010 Deliver `cat.sets@2` at the mathematical and leaf owners; run its declared mathematical acceptance.
-- [ ] T011 Deliver `cat.finite_sets@0` at the mathematical and leaf owners; run its declared mathematical acceptance.
-- [ ] T012 Deliver `cat.core_sets@1` at the mathematical and leaf owners; run its declared mathematical acceptance.
-- [ ] T013 Deliver `cat.subobjects_sets@0` at the mathematical and leaf owners; run its declared mathematical acceptance.
-- [ ] T014 Deliver `cat.boolean_algebras@0` at the mathematical and leaf owners; run its declared mathematical acceptance.
+- [ ] T061 Deliver `cat.countable_sets@0` at the mathematical and leaf owners as demanded by its selected interface; run its declared mathematical acceptance.
+- [ ] T062 Deliver `cat.enumerated_sets@0` at the mathematical and leaf owners as demanded by its selected interface; run its declared mathematical acceptance.
 - [ ] T015 Deliver `cat.partial_orders@0` at the mathematical and leaf owners; run its declared mathematical acceptance.
 - [ ] T016 Deliver `cat.linear_orders@0` at the mathematical and leaf owners; run its declared mathematical acceptance.
+- [ ] T070 Deliver `cat.finite_sets@1` at the mathematical and leaf owners; execute the original named finite-domain/pullback and RX04 cases.
+- [ ] T012 Deliver `cat.core_sets@1` at the mathematical and leaf owners; run its declared mathematical acceptance.
+- [ ] T069 Deliver `cat.subobjects_sets@1` at the mathematical and leaf owners as demanded by its selected interface; run its declared mathematical acceptance.
 - [ ] T017 Deliver `cat.magmas@0` at the mathematical and leaf owners; run its declared mathematical acceptance.
 - [ ] T018 Deliver `cat.semigroups@0` at the mathematical and leaf owners; run its declared mathematical acceptance.
 - [ ] T019 Deliver `cat.monoids@0` at the mathematical and leaf owners; run its declared mathematical acceptance.
@@ -88,31 +102,41 @@ follow their actual categorical prerequisites, in parallel with T003.
 - [ ] T028 Deliver `cat.commutative_monoids@0` at the mathematical and leaf owners; run its declared mathematical acceptance.
 - [ ] T029 Deliver `cat.commutative_rings@0` at the mathematical and leaf owners; run its declared mathematical acceptance.
 - [ ] T030 Deliver `cat.fields@0` at the mathematical and leaf owners; run its declared mathematical acceptance.
-- [ ] T031 Deliver `cat.core_groups@0` at the mathematical and leaf owners; run its declared mathematical acceptance.
-- [ ] T032 Deliver `cat.sets@3` at the mathematical and leaf owners; run its declared mathematical acceptance.
 - [ ] T033 Deliver `cat.modules_r@0` at the mathematical and leaf owners; run its declared mathematical acceptance.
 - [ ] T034 Deliver `cat.modules_total@0` at the mathematical and leaf owners; run its declared mathematical acceptance.
+- [ ] T065 Deliver `cat.module_points@0` at the mathematical and leaf owners as demanded by its selected interface; run its declared mathematical acceptance.
+- [ ] T038 Deliver `cat.core_modules_r@0` at the mathematical and leaf owners; run its declared mathematical acceptance.
+- [ ] T063 Deliver `cat.ideals_r@0` at the mathematical and leaf owners as demanded by its selected interface; run its declared mathematical acceptance.
 - [ ] T035 Deliver `cat.arrows_modules_r@0` at the mathematical and leaf owners; run its declared mathematical acceptance.
 - [ ] T036 Deliver `cat.subobjects_modules_r@0` at the mathematical and leaf owners; run its declared mathematical acceptance.
 - [ ] T037 Deliver `cat.core_subobjects_modules_r@0` at the mathematical and leaf owners; run its declared mathematical acceptance.
-- [ ] T038 Deliver `cat.core_modules_r@0` at the mathematical and leaf owners; run its declared mathematical acceptance.
-- [ ] T039 Deliver `cat.bil_wform@0` at the mathematical and leaf owners; run its declared mathematical acceptance.
-- [ ] T040 Deliver `cat.bilin_module@0` at the mathematical and leaf owners; run its declared mathematical acceptance.
-- [ ] T041 Deliver `cat.arrows_bilin_module@0` at the mathematical and leaf owners; run its declared mathematical acceptance.
-- [ ] T042 Deliver `cat.integral_lattice@0` at the mathematical and leaf owners; run its declared mathematical acceptance.
+- [ ] T064 Deliver `cat.quotients_modules_r@0` at the mathematical and leaf owners as demanded by its selected interface; run its declared mathematical acceptance.
+- [ ] T031 Deliver `cat.core_groups@0` at the mathematical and leaf owners; run its declared mathematical acceptance.
+- [ ] T067 Deliver `cat.arrows_groups@0` at the mathematical and leaf owners as demanded by its selected interface; run its declared mathematical acceptance.
+- [ ] T068 Deliver `cat.subobjects_groups@0` at the mathematical and leaf owners as demanded by its selected interface; run its declared mathematical acceptance.
+
+### C. Algebraic and symbolic spike recovery
+
 - [ ] T043 Deliver `cat.rings@1` at the mathematical and leaf owners; run its declared mathematical acceptance.
 - [ ] T044 Deliver `cat.commutative_rings@1` at the mathematical and leaf owners; run its declared mathematical acceptance.
+- [ ] T032 Deliver `cat.sets@3` at the mathematical and leaf owners; run its declared mathematical acceptance.
 - [ ] T045 Deliver `cat.algebras@0` at the mathematical and leaf owners; run its declared mathematical acceptance.
 - [ ] T046 Deliver `cat.schemes@0` at the mathematical and leaf owners; run its declared mathematical acceptance.
 - [ ] T047 Deliver `cat.schemes_over_ring@0` at the mathematical and leaf owners; run its declared mathematical acceptance.
+- [ ] T071 Deliver `cat.fields@1` at the mathematical and leaf owners; execute the complete RX07 nonidentity presentation and transport cases.
 - [ ] T048 Deliver `cat.sets@4` at the mathematical and leaf owners; run its declared mathematical acceptance.
 - [ ] T049 Deliver `cat.hausdorff_topological_commutative_monoids@0` at the mathematical and leaf owners; run its declared mathematical acceptance.
 - [ ] T050 Deliver `cat.rings@2` at the mathematical and leaf owners; run its declared mathematical acceptance.
 - [ ] T051 Deliver `cat.sets@5` at the mathematical and leaf owners; run its declared mathematical acceptance.
 
-No version requires a computational leaf for a purely formally settled question.
-Reuse existing implementations and the actual selected structural actions.
-Do not introduce a category-specific kernel subsystem.
+### D. Formed and lattice mathematics
+
+- [ ] T039 Deliver `cat.bil_wform@0` at the mathematical and leaf owners; run its declared mathematical acceptance.
+- [ ] T040 Deliver `cat.bilin_module@0` at the mathematical and leaf owners; run its declared mathematical acceptance.
+- [ ] T041 Deliver `cat.arrows_bilin_module@0` at the mathematical and leaf owners; run its declared mathematical acceptance.
+- [ ] T066 Deliver `cat.subobjects_bilin_module@0` at the mathematical and leaf owners as demanded by its selected interface; run its declared mathematical acceptance.
+- [ ] T042 Deliver `cat.integral_lattice@0` at the mathematical and leaf owners; run its declared mathematical acceptance.
+
 
 ## Integrated mathematical acceptance
 
@@ -122,13 +146,14 @@ Do not introduce a category-specific kernel subsystem.
   computations and the original warm <2s feedback hold (SC-001).
 - [ ] T053 Run the seven unchanged files sets.cas, finite_sets.cas, numbers.cas,
   fractions.cas, functions.cas, inverses.cas and linear_algebra.cas in full,
-  then lattices.cas, RX01–08 and both full RX-LIFT files. Preserve every selected
+  and lattices.cas, RX01–08 and both full RX-LIFT files when their actual selected interfaces exist; run closed algebraic workloads early, not in this textual order. Preserve every selected
   occurrence, full dependent data, actual comparison, positive/negative control
   and complete continuation (SC-002).
 - [ ] T054 Run all 153 permanent assertions and 134 positive extension assertions
   in 14 files, with all prescribed negative/control outcomes across all 15 RX
-  files. Keep every original statement, expected relation and same-question
-  condition (SC-003).
+  files. Recover the full mathematically valid spike inventory and required language
+  features using the independently admitted additional cases. Keep every original
+  statement, expected relation and same-question condition (SC-003).
 - [ ] T055 Integrate the actual Lean session with lean-jupyter-kernel at its owner.
   Run the live multi-cell notebook, at least four connected real-engine workflows
   across three areas with all 17 original connected assertions, complete actual

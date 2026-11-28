@@ -58,6 +58,7 @@ container (`ghcr.io/dzackgarza/sage:develop`) and the
 [Tasks](specs/001-categorical-research-language/tasks.md) ·
 [Validation guide](specs/001-categorical-research-language/quickstart.md)
 
+Each category has its own [specification and engine research](https://github.com/dzackgarza/lean-cas-dsl-leaves/tree/main/specs).
 The current [category milestones](specs/001-categorical-research-language/category-versions.md)
 start with finite symbolic Sets and Cardinals. The original mathematical
 acceptance corpus remains unchanged.

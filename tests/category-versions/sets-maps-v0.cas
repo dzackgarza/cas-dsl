@@ -1,0 +1,17 @@
+-- Finite symbolic maps: the displayed graphs are mutually inverse bijections.
+let A := {"a", "b"}
+let B := {"c", "d"}
+let f := {"a" ↦ "c", "b" ↦ "d"} : A → B
+let g := {"c" ↦ "a", "d" ↦ "b"} : B → A
+
+test sets_maps_v0.application "The graph sends a to c":
+  assert f("a") = "c" in B
+
+test sets_maps_v0.reverse_application "The inverse graph sends d to b":
+  assert g("d") = "b" in A
+
+test sets_maps_v0.left_inverse "Both points of A are fixed by g after f":
+  assert g ∘ f = id(A)
+
+test sets_maps_v0.right_inverse "Both points of B are fixed by f after g":
+  assert f ∘ g = id(B)
