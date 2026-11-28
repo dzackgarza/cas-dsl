@@ -22,15 +22,18 @@ statically typed Lean and Rust, not Python or dynamically typed glue. The public
 protocol is still language-agnostic; existing external providers remain valid.
 Author the Rust binding to the *same* frozen contract at its owner, using Rust
 enums/structs and Serde codecs, not another semantic model. Use Rust stable/Cargo
-and pin the compatible resolved dependencies in Cargo.lock. First finite-set
-leaf uses `std::collections::BTreeSet<String>` for formal symbols; use its
-`len`, membership and set operations. Use `num-bigint`/ `num-rational` for exact
-integer/rational data and established libraries or existing Sage/GAP/FLINT/PARI/
-Singular/Catlab realizations for higher categories. Reuse engine bindings through
-typed Rust adapters (PyO3 only inside a leaf for a Python engine). Do not rewrite
-mature algorithms or create a general engine abstraction. Existing working leaf
-ports are reusable external computations, not a reason to introduce Python in the
-core. See the [computational library comparison](research.md#computational-library-selection),
+and pin the compatible resolved dependencies in Cargo.lock. Use the installed
+SageMath CAS as the initial Sets/Core(Sets)/Cardinals engine, reusing the existing
+Sage set, limit and symbolic leaf adapters. The finite-symbol interface is wiring
+to `sage.all.Set`, membership, extensional equality and `cardinality()`; successive
+versions reuse Sage's Cartesian products, tagged disjoint unions, subsets,
+maps and named domains. Use typed Rust adapters and PyO3 only on the leaf side
+for new Sage bindings, retaining compatible existing external adapters.
+Reuse existing Sage/SymPy/GAP/FLINT/PARI/Singular/Catlab computations across
+later categories. Use the CAS's own exact number and mathematical object
+representations; ordinary typed containers are internal storage, not a new CAS.
+Choose engines by supported mathematical interfaces and reuse, not by avoiding
+CAS dependencies. No private engine library or algorithm belongs in the core. See the [computational library comparison](research.md#computational-library-selection),
 including Sagebrush, Symox and Symplex.
 
 **Notebook**: lean-jupyter-kernel consumes the same session; no separate

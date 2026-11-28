@@ -61,7 +61,7 @@ The numbers identify tasks; they are not a serial schedule. The first three
 are the initial concurrent realization needed by T002. All later versions
 follow their actual categorical prerequisites, in parallel with T003.
 
-- [ ] T004 Deliver `cat.sets@0` at the mathematical and leaf owners; run its declared mathematical acceptance.
+- [ ] T004 Deliver `cat.sets@0` at the mathematical and leaf owners by wiring the declared extent, inclusion, membership, equality and cardinality interface to existing Sage `Set` operations; reuse the Sage leaf adapters and run its declared mathematical acceptance.
 - [ ] T005 Deliver `cat.core_sets@0` at the mathematical and leaf owners; run its declared mathematical acceptance.
 - [ ] T006 Deliver `cat.cardinals@0` at the mathematical and leaf owners; run its declared mathematical acceptance.
 - [ ] T007 Deliver `cat.sets@1` at the mathematical and leaf owners; run its declared mathematical acceptance.
