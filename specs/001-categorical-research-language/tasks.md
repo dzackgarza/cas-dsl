@@ -23,7 +23,11 @@ the contract. All original mathematical acceptance remains due.
   formal declarations and actual admissions before implementing the affected
   ports. Preserve all original questions and the actual selected continuations.
   Correct false or ambiguous historical expectations mathematically, not by
-  adapting the oracle to the implementation.
+  adapting the oracle to the implementation. Establish the actual higher
+  interface and scoped ordinary realization of FR-012 at the formal owner;
+  retain the original higher-mathematics adequacy obligations. Establish
+  FR-013's ideal/presentation, finite-family arity and rank comparisons
+  before the corresponding algebraic workloads use them.
 - [ ] T002 Complete, test and release the actual typed kernel–leaf contract at
   lean-cas-dsl-leaf-contracts, including the binding used by the first real engine, then
   pin the released compatible revision. Use the existing Lean connection and framed
@@ -106,7 +110,9 @@ Each task consumes the category-owned specification and research and the corresp
 - [ ] T034 Deliver `cat.modules_total@0` at its mathematical and computational owners; execute its specified independent acceptance.
 - [ ] T065 Deliver `cat.module_points@0` at its mathematical and computational owners; execute its specified independent acceptance.
 - [ ] T038 Deliver `cat.core_modules_r@0` at its mathematical and computational owners; execute its specified independent acceptance.
-- [ ] T063 Deliver `cat.ideals_r@0` at its mathematical and computational owners; execute its specified independent acceptance.
+- [ ] T063 Deliver `cat.ideals_r@0` at its mathematical and computational owners, including the actual ideal poset/core comparison, finite-family free-cover image construction, generator fibre and normalized section; execute ideal-generators-v0.cas and the residue-module annihilator acceptance.
+- [ ] T097 Deliver `cat.free_cover_indexed@0` with its actual finite index and selected image/cover maps; execute the ideal generation and selected-cover continuations.
+- [ ] T098 Deliver `cat.free_cover@0` by the actual comparison with indexed FreeCover(R,Fin(n)); exercise the same finite-coordinate generation and actual covers.
 - [ ] T035 Deliver `cat.arrows_modules_r@0` at its mathematical and computational owners; execute its specified independent acceptance.
 - [ ] T036 Deliver `cat.subobjects_modules_r@0` at its mathematical and computational owners; execute its specified independent acceptance.
 - [ ] T037 Deliver `cat.core_subobjects_modules_r@0` at its mathematical and computational owners; execute its specified independent acceptance.
@@ -185,7 +191,7 @@ Each task consumes the category-owned specification and research and the corresp
   applicable implementation tuple and run all original independent extension
   and replacement trials with zero accommodating edits. Fix the general mechanism
   when a trial exposes a gap; no weakening of the trial (SC-004).
-- [ ] T056 Establish the original independent complete-reading/meaning invariance,
+- [ ] T056 Establish the original independent complete-reading/meaning invariance, the FR-012 higher-universe realization/adequacy requirements,
   primitive correctness assessment, generic composition/continuation preservation
   and actual whole-product delivery obligations separately (SC-005). Run the
   complete original 99-root 3×3 kernel workload within 60s and the full RX-LIFT

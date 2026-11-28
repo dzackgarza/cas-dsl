@@ -354,3 +354,224 @@ evaluation were exercised. These verify individual native APIs, not the
 complete leaf, shared contract or checked runtime. The independent
 recovery source and its mathematical justification live in
 [tests/spike](../../tests/spike/README.md).
+
+## Higher-categorical semantics and intrinsic invariants
+
+### Adopt the existing foundations
+
+The mathematical authority already states the intended universe in
+[FOUNDATIONS.md](https://github.com/dzackgarza/lean-categories/blob/main/FOUNDATIONS.md),
+Definitions 1.2–1.4, 2.1, 3.1–3.4, 8.1, 9.1, 10.2, 13.10–13.11,
+44.1–44.5, 46.1–46.4, 49.1–49.2 and Conventions 64.1–64.6,
+64.14–64.16. Its source is the research programme's
+[mathematical foundations](https://github.com/dzackgarza/research/blob/main/references/mathematical-theory-foundations.md).
+The original lean-cas-dsl C7 and FR-021 explicitly required this
+higher universe and the adequacy of truncated execution. The replacement's
+ordinary-category wording omitted that requirement. Restore it, including
+the existing foundation programme in lean-categories issue #30 and feature
+005. Do not define a different category ontology at the kernel or leaf.
+
+An object X is the point h_X:*→C. A morphism f:X→Y is the point
+h_f:*→Map_C(X,Y); the mapping object in the ambient (∞,2)-category is
+Fun(C,D), retaining its noninvertible natural transformations. An element
+of a decoded object is a point of that object. For a representable
+underlying-element functor, the actual corepresenting object gives the
+equivalent generalized element. For example Hom_R(R,M) ≅ U(M) by
+evaluation at 1, with inverse m↦(r↦rm). The set-valued realization is
+the 0-truncated case. See Kerodon
+[Corollary 4.7.4.23](https://kerodon.net/tag/06RE) and
+[§4.7.6](https://kerodon.net/tag/0583).
+Ordinary nerve realizations preserve their actual functors, mapping sets
+and ordinary natural transformations. Higher data and homological
+constructions require the appropriate model and comparisons, not a
+claim that every derived construction is an ordinary one. For example
+derived tensor of Z/2 with Z/2 over Z has H_1=Z/2 (compute using the
+two-term free resolution with differential 2); the ordinary tensor
+alone is not adequate for that observation.
+
+### Arity and coherent operations
+
+For a cartesian ambient E, the operation classifier is the
+homotopy pullback of Ar(E)→E×E along X↦(X^n,X), with the actual
+universal operation. In the fixed ordinary domain, an associative
+operation has a unique n-fold operation for n≥1 obtained from the
+binary operation: induction using associativity gives equality of
+all bracketings (split into the first k inputs and the remaining
+inputs, then induct on the second block). A nullary operation
+requires the selected unit. Independence of permutations requires
+commutativity as well (adjacent transpositions generate the
+permutation group). The higher analogue is the specified algebra over
+the associative operad, modeled by a coherent A-infinity structure,
+and, for unordered finite families, the specified commutative/symmetric
+operadic structure. These are the actual boundary and matching-object
+constructions of FOUNDATIONS §§8–11; the appropriate operadic model
+and fillers are mathematical data. A binary map alone supplies none
+of this coherence. A morphism X×Y→Z with unrelated types is not a
+variadic operation by default.
+
+Use a finite index object S and a family a:S→U(R), rather than
+host variadic overloads. An ordered n-tuple is the specialization
+S=Fin(n). A selected finite enumeration or permutation transports
+the input along the actual bijection. A fold or finite-family
+operation may be implemented by a single native CAS call, with
+the same admitted mathematical meaning.
+
+### Ideals, generators and gcd
+
+For commutative R, let I_R be the actual poset category Ideal R
+of ideals by inclusion. It already exists as
+LeanCategories.Algebra.Ideals in Algebra/Ideals.lean. Its principal
+and finitely generated refinements PrincipalIdealCat and
+FinitelyGeneratedIdealCat are full subcategories. The catalogue's
+current cat.ideals_r is Disc(Ideal R); that is the core of the
+ideal poset up to the canonical equivalence, not the entire
+ideal category. In particular the annihilator functor on the
+core of modules is unchanged mathematically: compose its discrete
+target with the actual inclusion/equivalence to Core(I_R).
+Expose the full poset and the actual submodule functor in the
+formal owner (the existing #203 and #225 work). Do not conflate
+the discrete invariant view with the inclusion-order view.
+
+For a ring homomorphism f:R→S, ideal extension Ideal.map f and
+contraction Ideal.comap f are the existing functors I_R⇄I_S
+and their adjunction (Ideal.map_le_iff_le_comap). The corresponding
+ring–ideal pair category uses morphisms f with f(I)⊆J and quotient
+R/I→S/J. To fix R as a PID, pull back the ideal family along the
+point h_R:*→PIDs, where PIDs is the full replete property subcategory
+of commutative rings on principal ideal domains. The result is the
+fixed-ring fibre, not the full subcategory of PIDs on R (which
+retains all ring endomorphisms). A scalar of R is a point of the
+decoded U(R), not a ring endomorphism.
+
+Given a:S→U(R), the free-module adjunction extends it uniquely to
+ã:R^(S)→R, e_s↦a(s). Its image is the ideal generated by a:
+the image consists precisely of finite sums of r_s a(s).
+Thus Ideal.span(range a) is the ordinary image, with actual mono
+i:I↪R and epi q:R^(S)↠I satisfying ã=i∘q.
+Mathlib supplies Finsupp.linearCombination and
+Finsupp.range_linearCombination, Ideal.span and the existing
+module image/coimage constructions. For finite S, R^(S) is
+canonically equivalent to R^S by the finite-support comparison.
+The selected free cover is the actual FreeCover(R,S) object
+(LeanCategories/Modules/TruncatedResolutions.lean), not a list
+reconstructed from the ideal. Its ordinary epi need not be a
+derived equivalence. The ideal/submodule and quotient/image
+observations here are classical, with the appropriate truncated
+realization explicitly stated.
+
+For fixed S, the category of ideal generating presentations is
+the pullback of FreeCover(R,S)→Mod_R along I↦the underlying module
+of the actual ideal inclusion. An object retains I↪R and its
+cover q:R^(S)↠I; an arrow uses an ideal inclusion and a
+cover-preserving square. For varying finite S use the actual
+index family (transport along index bijections), or select S in
+the fibre. The existence of some finite cover is finite generation,
+not a chosen cover. Evaluation of q on the canonical basis followed
+by i recovers a. Conversely starting from a recovers its actual
+image factorization; the comparison is the uniqueness of that
+factorization with its defining maps. Selecting generators from I
+is a point in this presentation fibre, and the two directions do
+not supply an equivalence between all generating families and ideals.
+The forgetful map has generally many choices over one ideal.
+
+For principal ideals, the generator relation is
+G_R={(I,d): I principal, span{d}=I}. Its projection to principal
+ideals is a family of choices on the core; its other projection
+is the actual point of U(R). It is the singleton-index case of
+the generating presentation above (the corresponding cover is
+R↠I). A generator selection is a section on the admitted domain,
+or a particular selected point of the fibre. Do not make it a
+nonconstant functor from the inclusion poset to discrete U(R):
+0→I for every I would force all images equal. In an integral
+domain, two generators of a nonzero principal ideal differ by
+a unit: if a=rb, b=sa then (1−rs)a=0, hence rs=1. Conversely a
+unit multiple has the same ideal. The zero ideal has generator zero.
+The actual principal ideal poset is thus the poset of associate
+classes with reverse divisibility order, including zero.
+The normalized generator on Z is its nonnegative generator;
+on K[x] for a field K the monic generator, with zero for zero,
+is another admitted normalization. There is no section natural
+under all PID isomorphisms: on Q[x] the automorphism x↦−x fixes
+(x) but fixes none of its generators cx, c≠0. A normalized
+selection must retain its convention and applicable comparisons.
+
+For a finite family a in a PID, define ideal-valued gcd as the
+ideal I=span(range a), followed by the principal-generator lift
+only if requested. Equivalently I is the finite join of the
+principal ideals span{a_s} in the ideal poset, where join is sum.
+This follows because an ideal contains all a_s iff it contains
+their generated ideal. Hence it is independent of bracketing,
+permutation and repetition; the empty join is zero. The ideal
+sum is the commutative idempotent monoid structure under inclusion.
+The normalized gcd of the family is its selected generator. For
+Z, span{gcd(a,b)}=span{a,b} by Mathlib's span_gcd (see
+RingTheory/PrincipalIdealDomain.lean, also IsBezout.span_gcd);
+the binary NumberSystems.gcd agrees with the normalized integer
+specialization. By uniqueness of the nonnegative generator and
+the join law, every binary bracketing computes the same n-ary
+answer. The same ideal generator interpretation holds for a
+finitely generated principal ideal in a Bézout domain. A general
+GCD domain has a divisibility gcd on associate classes instead:
+in the UFD Q[x,y], gcd(x,y)=1 while (x,y) is proper, since
+evaluation at (0,0) annihilates its generators but not 1.
+These two admitted interpretations must remain distinct.
+
+### Cardinal-valued rank and its finite realization
+
+The formal Rank_R:Core(Mod_R)→Disc(Cardinal) is the actual
+Module.rank invariant (Modules/RankFunctor.lean). On a free
+module it is cardinality of a basis index set, independent of
+the chosen basis by the rank/basis theorem with its admitted
+rank hypotheses. On general modules use the declared Module.rank
+definition and its hypotheses; a basis is not presumed to exist.
+Finite locally free rank at varying primes is a different
+rank function; derived virtual/Euler rank is a different invariant.
+
+For a selected linear map A:M→N the rank of A is
+Rank_R(dom(Im(A))) with the actual image mono in Subobjects(Mod_R).
+This extends to matrix presentations: A∈Mat_{m,n}(R) determines
+a linear map R^n→R^m via the selected coordinates; its rank
+is the same invariant of its image. For a field and finite
+m,n this image is finite-dimensional, hence the cardinal is
+finite. For the selected square-matrix domain over nontrivial
+commutative rings, the existing formal owner already proves
+LinearAlgebra.rank_matrixLinearMap, rank_le_size and
+rank_cardinal_image: (Matrix.rank A : Cardinal) =
+Module.rank R (LinearMap.range A.mulVecLin), under the stated
+Nontrivial hypothesis. Preserve those exact hypotheses rather
+than generalize field rank to arbitrary rings by fiat.
+
+The comparison n↦#Fin(n) identifies discrete ℕ with the full
+subcategory of Disc(Cardinal) on finite cardinals. Injectivity
+is Mathlib Cardinal.natCast_injective, and every finite cardinal
+has this form by the definition of finiteness. Its inverse is
+the finite-cardinal observation, not unrestricted Cardinal.toNat
+(which sends infinite cardinals to zero). If ordered observations
+are wanted use the corresponding ordered comparison with
+Cardinalities. The public rank and span-dimension operations
+therefore return cardinal objects through the actual image/domain
+and core-rank functors. The existing natural-valued
+mor.sets.matrix_rank and mor.sets.span_dim declarations are
+finite observations (finrank) with explicit comparison; register
+the public rank reading at the actual cardinal-valued construction.
+Do not silently reinterpret the natural result as a cardinal or
+keep two meanings of rank selected by engine. A leaf can use
+Matrix.rank(), rank(), or finrank() privately and return the
+actual finite cardinal representation through the common contract.
+This avoids an unnecessary materialized basis while retaining
+every demanded image, basis or presentation when that data is
+part of the question.
+
+
+The independent source `tests/category-versions/ideal-generators-v0.cas`
+tests the finite specializations of these constructions. The integer
+families (6,10,14), (2,4,6), (-6,10,14) all generate (2): all
+entries are even and 2 is either an entry or an integer combination
+(e.g. 2=2·6−10 and 2=2·(-6)+14). The zero and empty families generate
+zero. A selected cover recovers I since its image is I by
+surjectivity, not because it reuses the original generating tuple.
+The rational matrix with rows (1,2) and (2,4) has image the line
+spanned by (1,2), by direct multiplication, with nonzero first
+column. A one-element basis gives cardinal one; its finite natural
+observation is one by the stated comparison. These requirements
+do not prescribe a generating basis or depend on a CAS's result.

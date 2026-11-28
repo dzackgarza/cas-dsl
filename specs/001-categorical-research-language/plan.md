@@ -58,6 +58,27 @@ no archived checkout or separate Lean/Mathlib installation.
    syntax. Run the same literal .cas cases through the public session; never change
    the questions to fit the implementation.
 
+## Mathematical interpretation
+
+Use the formal owner's higher-categorical foundations, not a new
+ontology of the current Lean or CAS types. The first finite, scalar and
+module interfaces use the actual ordinary categorical model and its
+proved comparisons; the independent higher interface and adequacy
+requirements are the existing lean-categories
+[foundation work](https://github.com/dzackgarza/lean-categories/issues/30)
+and original FR-021, restored as FR-012. Work on the relevant selected
+interfaces with the category versions, without making a general
+higher-category evaluator a prerequisite for finite arithmetic.
+
+In the early algebra frontier, interpret finite-family gcd through
+the regular-module image and principal-generator selection. Reuse
+the existing free-cover, ideal/submodule, quotient, and cardinality
+interfaces and their exact comparisons. Interpret the finite matrix
+and span rank observations by the cardinal rank of the actual image
+or span; the natural-number computation is a finite realization.
+The [mathematical analysis](research.md#higher-categorical-semantics-and-intrinsic-invariants)
+specifies the required comparisons and the common arity rule.
+
 ## Milestones: category versions, not kernel subsystems
 
 Select the broad, thin, mathematically closed interfaces strategy in
