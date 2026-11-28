@@ -11,8 +11,7 @@ require lean_categories from git
 lean_lib CasElaborator where
   globs := #[.andSubmodules `CasElaborator]
   leanOptions := #[
-    ⟨`relaxedAutoImplicit, false⟩,
-    ⟨`maxSynthPendingDepth, (3 : Nat)⟩]
+    ⟨`relaxedAutoImplicit, false⟩]
 
 lean_exe «cas-elaborator» where
   root := `CasElaborator.Main

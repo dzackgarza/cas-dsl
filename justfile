@@ -65,7 +65,7 @@ _ensure-lake-packages:
     #!/usr/bin/env bash
     set -euo pipefail
     mkdir -p .lake
-    if [ ! -e .lake/packages ] && [ -d /home/dzack/.local/share/docker/volumes/sage-repos/_data/v1-integration-20261106/lean-cas-dsl/.lake/packages ]; then
+    if [ ! -L .lake/packages ] && [ ! -e .lake/packages ] && [ -d /home/dzack/.local/share/docker/volumes/sage-repos/_data/v1-integration-20261106/lean-cas-dsl/.lake/packages ]; then
         ln -s /repos/v1-integration-20261106/lean-cas-dsl/.lake/packages .lake/packages
     fi
 
@@ -74,18 +74,18 @@ _build-lean: _ensure-lake-packages
     #!/usr/bin/env bash
     set -euo pipefail
     export DOCKER_HOST="unix:///run/user/$(id -u)/docker.sock"
-    "$HOME/bin/docker" exec sage-research bash -c 'cd /repos/cas-dsl && LEAN_NUM_THREADS=1 lake build -j 1 cas-elaborator'
+    "$HOME/bin/docker" exec sage-research bash -c 'cd /repos/cas-dsl && LEAN_NUM_THREADS=1 lake build cas-elaborator'
 
 [private]
 _test-python:
     #!/usr/bin/env bash
     set -euo pipefail
     if [ -d src/cas_runtime ] && find src/cas_runtime -name '*.py' | grep -q .; then
-        uvx --from mypy mypy --strict src/cas_runtime
+        uvx --from mypy --with pydantic mypy --strict src/cas_runtime
         uvx --from ruff ruff check src/cas_runtime tests/python
     fi
     if [ -d tests/python ] && find tests/python -name 'test_*.py' | grep -q .; then
-        PYTHONPATH=src uvx --from pytest pytest -q tests/python
+        PYTHONPATH=src uvx --from pytest --with pydantic pytest -q tests/python
     fi
 
 [private]
@@ -93,4 +93,4 @@ _acceptance *args:
     #!/usr/bin/env bash
     set -euo pipefail
     export DOCKER_HOST="unix:///run/user/$(id -u)/docker.sock"
-    "$HOME/bin/docker" exec sage-research bash -c "cd /repos/cas-dsl && PYTHONPATH=/repos/cas-dsl/src:/repos/lean-cas-dsl-leaf-contracts/python /sage/.venv/bin/python3 -m pytest -q tests/python {{args}}"
+    "$HOME/bin/docker" exec sage-research bash -c "cd /repos/cas-dsl && PYTHONPATH=/repos/cas-dsl/src /sage/.venv/bin/python3 -m pytest -q tests/python {{args}}"
