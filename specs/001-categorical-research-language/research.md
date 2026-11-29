@@ -1,5 +1,51 @@
 # Design decisions
 
+## Why the replacement and workflow exist
+
+The owner-approved reset replaces the archived lean-cas-dsl, not the
+mathematical scope of that project. The recovered successor prototype at
+[55ca799](https://github.com/dzackgarza/cas-dsl/commit/55ca799) immediately
+recreated the rejected design: printed-metadata parsing, named mathematical
+special cases, discarded selected routes, candidate input selection by a
+Python runtime, raw JSON equality, a duplicate SDK and synthetic ambiguity
+probes. The [purge at 86e1690](https://github.com/dzackgarza/cas-dsl/commit/86e1690)
+removed that implementation rather than making it a foundation for incremental
+repair. Recover the valid independent questions and domain requirements, not
+the old runtime, its private representations or its test-only mechanisms.
+
+The owner retained upstream Spec Kit after comparison with the archived
+history. Kernel-first delivery, Custodian sealing and security-style process
+gates preceded Spec Kit; dependency cycles and support-heavy plans
+subsequently proliferated within it. The framework organizes work but
+cannot repair a mistaken mathematical objective. Reuse its normal spec,
+plan, tasks, implementation and convergence workflow; improve the contents
+instead of replacing it with a parallel planning system. The documented
+review integration is the native Frontier Simplify extension, installed
+from the shared agent environment. The [native extension adoption](https://github.com/dzackgarza/cas-dsl/commit/13d7e85)
+superseded the bespoke prerequisite-script workflow router. The common CLI
+and skills are the normal route for remote and local agents; this is not a
+security boundary requiring protection against deliberate evasion.
+
+The [upstream Frontier Simplify case study](https://github.com/MongLong0214/frontier-simplify)
+uses standing verification-machinery/product LOC and maintenance churn to
+expose permanent support burden. Those signals, combined with actual
+mathematical outcomes, are the reason for periodic and milestone reviews.
+The old timing-record hashes, Custodian seals and corruption-replay machinery
+are support regardless of their authors' claimed benefits; selected cone
+retention and genuine mathematical behavioral tests are product-directed.
+Neither product LOC nor passing meta-tests establishes delivered mathematics.
+Use the existing measurement helper and approximate source classification.
+The earlier invented percentage/line-count cutoffs, compulsory independent
+reviewers, duplicated audit reports and custom workflow routing were rejected.
+The response to drift is an adversarial examination of the abstraction,
+including deletion or replacement if warranted, not a new compliance system.
+Current engineering size and latency budgets are plan choices, not the
+definition of the product or a substitute for correctness.
+
+This records the decisions from the owner's 2026-11-28/29 recovery discussion.
+The active constitution governs; archived design records remain evidence,
+not competing instructions.
+
 ## Runtime placement
 
 The invariant is mathematical authority versus computational realization, not
@@ -115,8 +161,18 @@ make an optional bridge work.
 ## Computational implementations
 
 The [category specifications and engine research](https://github.com/dzackgarza/lean-cas-dsl-leaves/tree/main/specs)
-are maintained per category at the leaf owner. They choose and compare
-existing mathematical engines at the actual supported domains. The kernel
+are maintained per category at the leaf owner. They derive the required
+interfaces from the actual source questions and concrete ordinary CAS
+functionality before comparing the existing mathematical engines at those
+domains. The initial proposal to use Rust's BTreeSet rather than a CAS
+merely to avoid dependencies was rejected: the purpose is to reuse complete
+native CAS operations and dependent constructions, including maps and
+presentations, with minimal wiring. Likewise the mandatory Rust-adapter
+proposal was superseded by completely language-agnostic providers and
+adapters. The current Sets comparison and any subsequent revisions belong
+in its own research, not here. A Python SDK is compatible with this
+architecture; a Python mathematical kernel or a host chosen to import
+Sage/SymPy is not. The kernel
 uses the one released typed interface, independent of those choices. A
 language-specific binding or PyO3 may be useful to a provider, but does not
 become a kernel dependency.

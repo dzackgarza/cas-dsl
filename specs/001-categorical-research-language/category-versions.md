@@ -3,7 +3,10 @@
 The [individual category specifications and research](https://github.com/dzackgarza/lean-cas-dsl-leaves/tree/main/specs) live at the computational owner. Each specifies its formal prerequisites, supported interface and native implementation decisions. This file owns the independent integration order and mathematical acceptance.
 Each linked specification's version-tagged mathematical API is a delivery
 requirement in full at its stated domain; the original literal cases below
-remain the independent recovery targets. The domains and selected parameter
+remain the independent recovery targets. Establish each version from actual
+source demands and their dependent results or source-backed ordinary CAS
+construction interfaces, not from a category name or a wishlist.
+A roadmap row is not evidence that its API or backend research is complete. The domains and selected parameter
 categories determine dependencies (including later supported coefficient
 domains), not the ordering of rows. Verify the mathematical comparison,
 actual mediating maps, and choice fibre of every demanded result, not only
@@ -29,9 +32,11 @@ module frontier, not a research-consumer phase. The elementary polynomial
 and matrix domains supply these interfaces; the exact symbolic and analytic
 extensions do not gate them. A version with additional
 polynomial coefficient cases still owes those cases when that coefficient
-domain arrives. Do not begin the specialized consumer/backend research
-in E before the corresponding ordinary categorical machinery is specified
-and delivered. Preserve every original later requirement. Family names in
+domain arrives. Prioritize specification and implementation of the ordinary categorical
+machinery over specialized consumer/backend research in E. This is a
+development priority, not a new global gate: a closed spike or ordinary
+workload may proceed as soon as its own interfaces are available.
+Preserve every original later requirement. Family names in
 the table without a registered category ID denote actual mathematical
 category expressions to establish at lean-categories, not proposed IDs.
 Purely formal constructions require no fabricated provider registration.

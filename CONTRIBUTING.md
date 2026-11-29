@@ -4,6 +4,19 @@ Read the [constitution](.specify/memory/constitution.md), the active feature's
 mathematical acceptance and its current implementation plan. Work on main
 using the shared research environment and native Spec Kit workflow.
 
+## Specify and plan a mathematical capability
+
+Start from the literal mathematical questions, their required results and
+continuations, or a concrete ordinary CAS construction with a mathematical
+use. Derive the typed interface and the earliest dependency-closed version
+at its mathematical owner. Compare existing implementations against those
+same requirements before selecting the actual native APIs and architecture;
+use the category-local research rather than a general engine preference.
+Keep the decision, alternatives and reasons in that research, including
+superseded decisions. Reconcile the specification, plan, tasks and affected
+owners. This is specification work: running example computations does not
+establish a mathematical definition or complete an API comparison.
+
 ## Implement a mathematical capability
 
 Start from a concrete mathematical workload and its exact category-version

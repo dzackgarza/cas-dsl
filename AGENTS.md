@@ -25,7 +25,16 @@ Read the active feature's [specification](specs/001-categorical-research-languag
 and [tasks](specs/001-categorical-research-language/tasks.md).
 Follow [CONTRIBUTING.md](CONTRIBUTING.md).
 
-Choose the next closed ordinary construction domain in the [integration milestones](specs/001-categorical-research-language/category-versions.md)
+For specification and planning, derive the next category version backwards
+from the actual independent source questions and common-CAS construction
+interfaces, including subsequent uses and mathematical dependencies. Use
+the [existing workload research](specs/001-categorical-research-language/research.md#what-recovery-means)
+and actual formal and native sources. Compare all credible implementations
+before selecting one; preserve the decision and alternatives in the local
+research and reconcile the affected owner specifications and tasks.
+
+For implementation, choose the next closed ordinary construction domain in
+the [integration milestones](specs/001-categorical-research-language/category-versions.md)
 and use its category-local specification and comparative native research.
 Establish the actual mapping objects, operations, universal maps, functor
 actions, selected parameters and mathematical comparisons. Build the finite
