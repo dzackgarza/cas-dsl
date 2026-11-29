@@ -1,0 +1,33 @@
+let X := Fin(2) in Sets
+let m := {(0,0) ↦ 0, (0,1) ↦ 0, (1,0) ↦ 0, (1,1) ↦ 1} : X × X → X
+let a := {(0,0) ↦ 0, (0,1) ↦ 1, (1,0) ↦ 1, (1,1) ↦ 0} : X × X → X
+let B := TwoOperationMagma(X, m, a)
+test two_operations.multiplicative_role "The selected AND table":
+  assert 1*1 = 1 in B
+test two_operations.additive_role "The selected XOR table":
+  assert 1+1 = 0 in B
+test two_operations.distributivity "Multiplication distributes over the actual addition":
+  assert (1*(1+1) = 1*1+1*1) in B
+let H := QuaternionAlgebra(ℚ, -1, -1) in DivisionRings
+let ii := QuaternionGenerator(H, 0)
+let jj := QuaternionGenerator(H, 1)
+let kk := ii*jj in H
+test division_ring.noncommutative "The defining quaternion anticommutation":
+  assert jj*ii = -kk in H
+test division_ring.right_quotient "i*j inverse = -k":
+  assert RightQuotient(ii, jj) = -kk in H
+test division_ring.left_quotient "j inverse*i = k":
+  assert LeftQuotient(jj, ii) = kk in H
+let A := Mat₂(ℚ) in Rings
+let M := RegularBimodule(A)
+let a1 := [0,1;0,0] in A
+let b1 := [0,0;1,0] in A
+let x := [1,0;0,1] in M
+test bimodule.left_right_commute "Associativity gives the same two-sided action":
+  assert LeftAction(a1, RightAction(x,b1)) = RightAction(LeftAction(a1,x),b1)
+test bimodule.order "The two ordered products are distinct":
+  assert LeftAction(a1, RightAction(x,b1)) ≠ LeftAction(b1, RightAction(x,a1))
+let E := RelativeTensor(M, M)
+let mu := RegularTensorComparison(E)
+test bimodule.balanced "The actual regular-module comparison multiplies the tensors":
+  assert presentation(mu)(PureTensor(E, a1 in M, b1 in M)) = (a1*b1) in M

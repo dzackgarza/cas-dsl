@@ -1,0 +1,24 @@
+let R := ℤ in CommutativeRings
+let G := ZMod(2) in Groups
+let L := FreeModule(R, Fin(1))
+let neg := t ↦ -t in Hom(L, L)
+let X := GroupModule(G, L, {0 ↦ id(L), 1 ↦ neg})
+let I := Invariants(X)
+let C := Coinvariants(X)
+test group_modules.integral_invariants "Doubling has zero kernel on the integral line":
+  assert |I.obj()| = 1
+test group_modules.integral_coinvariants "The relation g-1 is minus two":
+  assert |C.obj()| = 2
+let q := C.projection()
+test group_modules.actual_quotient "The quotient identifies one and minus one":
+  assert q(1 in L) = q(-1 in L)
+test group_modules.actual_nonzero_class "The quotient class of one is nonzero":
+  assert q(1 in L) ≠ 0 in C.obj()
+let S := ℚ in CommutativeRings
+let M := FreeModule(S, Fin(1))
+let n := t ↦ -t in Hom(M, M)
+let Y := GroupModule(G, M, {0 ↦ id(M), 1 ↦ n})
+test group_modules.rational_invariants "Multiplication by two is invertible over Q":
+  assert |Invariants(Y).obj()| = 1
+test group_modules.rational_coinvariants "The quotient by the entire line is zero":
+  assert |Coinvariants(Y).obj()| = 1

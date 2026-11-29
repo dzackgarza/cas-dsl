@@ -1,0 +1,40 @@
+let R := ℤ in CommutativeRings
+let M := FreeModule(R, Fin(2))
+let T := TensorPower(M, 2)
+let S := SymmetricPower(M, 2)
+let A := ExteriorPower(M, 2)
+let D := DividedPower(M, 2)
+test module_powers.tensor "Four ordered pairs of two generators":
+  assert T.rank() = 4
+test module_powers.symmetric "Three weakly increasing pairs":
+  assert S.rank() = 3
+test module_powers.exterior "One strictly increasing pair":
+  assert A.rank() = 1
+test module_powers.exterior_zero "There are no increasing triples":
+  assert ExteriorPower(M, 3).rank() = 0
+test module_powers.divided "Four divided-power monomials of degree three":
+  assert DividedPower(M, 3).rank() = 4
+let p := Polarization(M, 2)
+let inc := DividedInvariantInclusion(M, 2)
+let swap := TensorPermutation(M, 2, rev(2))
+test module_powers.factorial "Actual composite on the divided module":
+  assert p ∘ inc = 2 • id(D)
+test module_powers.norm "Actual permutation sum on tensor square":
+  assert inc ∘ p = id(T) + swap
+let Z2 := ℤ/2 in Modules(R)
+test module_powers.torsion_tensor "The tensor square of the cyclic order-two module has order two":
+  assert |TensorPower(Z2, 2)| = 2
+test module_powers.torsion_symmetric "The symmetric square is also order two":
+  assert |SymmetricPower(Z2, 2)| = 2
+test module_powers.torsion_divided2 "Gcd of the degree-two relations is four":
+  assert |DividedPower(Z2, 2)| = 4
+test module_powers.torsion_divided3 "Gcd of the degree-three relations is two":
+  assert |DividedPower(Z2, 3)| = 2
+test module_powers.torsion_divided4 "Gcd of the degree-four relations is eight":
+  assert |DividedPower(Z2, 4)| = 8
+let f := (x, y) ↦ (x, x+y) in Hom(M, M)
+let g := (x, y) ↦ (2*x, 3*y) in Hom(M, M)
+test module_powers.functoriality "The actual degree-two divided-power map preserves composition":
+  assert DividedPowerMap(g ∘ f, 2) = DividedPowerMap(g, 2) ∘ DividedPowerMap(f, 2)
+test module_powers.identity "The actual power-map identity":
+  assert DividedPowerMap(id(M), 2) = id(D)

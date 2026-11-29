@@ -1,0 +1,31 @@
+let G := ZMod(3) in Groups
+let X := RegularAction(G)
+let Y := TrivialAction(G, Fin(3))
+test action_regular.hom_count "Right translations are exactly the equivariant endomorphisms":
+  assert |Hom(X, X)| = 3
+test action_trivial.hom_count "All three-by-three functions are equivariant":
+  assert |Hom(Y, Y)| = 27
+test action_trivial.no_map "The regular action has no fixed point":
+  assert |Hom(Y, X)| = 0
+let T := X in Torsors(G)
+let x := 0 in X
+let a := 1 in G
+let y := act(X, a, x)
+test torsor.actual_transporter "The regular action has unique transporter from x to a*x":
+  assert T.transporter(x, y) = a
+test torsor.identity "The stabilizer of x is trivial":
+  assert T.transporter(x, x) = 0 in G
+let o := OrbitObject(X)
+let p := o.projection()
+test action_regular.orbit "Regular action is transitive":
+  assert |o.obj()| = 1
+test action_regular.orbit_projection "The actual orbit projection identifies x and its translate":
+  assert p(x) = p(y)
+let F := FixedObject(X)
+test action_regular.fixed "There are no regular fixed points":
+  assert |F.obj()| = 0
+let torsorIso := TorsorComparison(T, x)
+test torsor.forward "The comparison acts by the given action":
+  assert presentation(torsorIso)(a) = y
+test torsor.backward "The inverse is the actual transporter":
+  assert inverse_presentation(torsorIso)(y) = a

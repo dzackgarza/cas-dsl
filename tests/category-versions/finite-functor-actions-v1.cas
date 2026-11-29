@@ -1,0 +1,32 @@
+let X := Fin(3) in Sets
+let A := Fin(2) in Sets
+let Y := Fin(2) in Sets
+let B := Fin(3) in Sets
+let u := {0 ↦ 0, 1 ↦ 1} : A → X
+let v := {0 ↦ 1, 1 ↦ 2} : Y → B
+let f := {0 ↦ 0, 1 ↦ 1, 2 ↦ 0} : X → Y
+let H := ExponentialAction(u, v)
+let hf := H(f)
+test finite_functor.exponential.whole "Contravariance in the source and covariance in the target":
+  assert hf = v ∘ f ∘ u
+test finite_functor.exponential.first "Actual map action at the first point":
+  assert hf(0) = 1 in B
+test finite_functor.exponential.second "Actual map action at the second point":
+  assert hf(1) = 2 in B
+let D := Fin(4) in Sets
+let q := {0 ↦ 0, 1 ↦ 1, 2 ↦ 0, 3 ↦ 1} : D → Y
+let p := InverseImage(q)
+let d := DirectImage(q)
+test finite_functor.inverse_image "Preimage of the singleton odd residue":
+  assert p({1} in 𝒫(Y)) = {1, 3} in 𝒫(D)
+test finite_functor.direct_image "Direct image of three points under parity":
+  assert d({0, 1, 2} in 𝒫(D)) = {0, 1} in 𝒫(Y)
+test finite_functor.singleton_naturality "The actual naturality square":
+  assert d ∘ SingletonMap(D) = SingletonMap(Y) ∘ q
+let L := Fin(5) in Sets
+let inc := {0 ↦ 1, 1 ↦ 2, 2 ↦ 3} : X → L
+let a := FixedSubsetsMap(2, inc)
+test finite_functor.fixed_subsets "Direct image along the actual injection":
+  assert a({0, 2} in FixedSubsets(X, 2)) = {1, 3} in FixedSubsets(L, 2)
+test finite_functor.power_composition "Two successive powers of a two-point set":
+  assert |𝒫(𝒫(Y))| = 16

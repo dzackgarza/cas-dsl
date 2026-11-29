@@ -1,0 +1,25 @@
+let R := ℤ in Rings
+let L := FreeModule(R, Fin(1))
+let d := t ↦ 2*t in Hom(L, L)
+let C := CochainComplex(R, {0 ↦ L, 1 ↦ L}, {0 ↦ d})
+let H0 := Cohomology(C, 0)
+let H1 := Cohomology(C, 1)
+test complex.zero_kernel "Doubling on Z is injective":
+  assert |H0.obj()| = 1
+test complex.cokernel "The cokernel of doubling is Z/2":
+  assert |H1.obj()| = 2
+test complex.class_nonzero "The actual class map sends one to the nonzero class":
+  assert H1.classOfCycle(Cycle(C, 1, 1 in L)) ≠ 0 in H1.obj()
+test complex.class_zero "Two is a boundary":
+  assert H1.classOfCycle(Cycle(C, 1, 2 in L)) = 0 in H1.obj()
+let A := ℤ/4 in Modules(R)
+let B := ℤ/2 in Modules(R)
+let r := LinearMapByGenerator(A, B, 1 in A, 1 in B)
+let C2 := CochainComplex(R, {0 ↦ A, 1 ↦ B}, {0 ↦ r})
+let K := Cohomology(C2, 0)
+test complex.residue_kernel "The kernel of reduction modulo two consists of zero and two":
+  assert |K.obj()| = 2
+test complex.residue_class "The actual kernel cycle two has a nonzero class":
+  assert K.classOfCycle(Cycle(C2, 0, 2 in A)) ≠ 0 in K.obj()
+test complex.residue_cokernel "The reduction map is surjective":
+  assert |Cohomology(C2, 1).obj()| = 1

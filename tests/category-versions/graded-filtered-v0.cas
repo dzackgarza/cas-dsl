@@ -1,0 +1,32 @@
+let R := ℚ in CommutativeRings
+let M := FreeModule(R, Fin(2))
+let T := TensorAlgebra(M)
+let x := AlgebraGenerator(T, 0)
+let y := AlgebraGenerator(T, 1)
+let z := x+y*y in T
+test graded.components.first "The actual degree-one component":
+  assert HomogeneousComponent(T, z, 1) = x
+test graded.components.second "The actual degree-two component":
+  assert HomogeneousComponent(T, z, 2) = y*y
+test graded.word_order "The two words xy and yx are different basis points":
+  assert x*y ≠ y*x in T
+let Rz := ℤ in CommutativeRings
+let L := FreeModule(Rz, Fin(1))
+let F := FilteredModule(L, {0 ↦ span({2 in L}), 1 ↦ WholeSubmodule(L)})
+let Q := AssociatedGradedPiece(F, 1)
+test filtered.integral_quotient "Z/2Z is the degree-one quotient, not a free splitting":
+  assert |Q.obj()| = 2
+let q := Q.projection()
+test filtered.actual_projection "The relation two maps to zero":
+  assert q(2 in L) = 0 in Q.obj()
+test filtered.nonzero_class "The class of one is nonzero":
+  assert q(1 in L) ≠ 0 in Q.obj()
+let E := ExteriorAlgebra(L)
+let x1 := AlgebraGenerator(E, 0)
+let U := SignedTensor(E, E)
+let u := PureTensor(U, x1, 1 in E)
+let v := PureTensor(U, 1 in E, x1)
+test super.sign "Odd generators from the two factors anticommute":
+  assert v*u = -(u*v) in U
+test super.nonzero "The product is a nonzero basis point":
+  assert u*v ≠ 0 in U
