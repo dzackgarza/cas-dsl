@@ -1,0 +1,26 @@
+let X := Fin(2) in Sets
+let S := TopologicalSpace(X, {({} in 𝒫(X)), ({1} in 𝒫(X)), ({0,1} in 𝒫(X))})
+let I := IndiscreteSpace(X)
+let D := DiscreteSpace(X)
+test finite_topology.three_opens "The selected Sierpinski topology":
+  assert |OpenSubsets(S)| = 3
+test finite_topology.indiscrete_opens "Only empty and whole are open":
+  assert |OpenSubsets(I)| = 2
+test finite_topology.discrete_opens "Every subset is open":
+  assert |OpenSubsets(D)| = 4
+let f := ContinuousMap(S, I, id(X))
+test finite_topology.actual_map "The selected continuous map has underlying identity":
+  assert f.underlying() = id(X)
+test finite_topology.reverse_not_continuous "The preimage of the open singleton is not open in I":
+  assert IsContinuous(I, S, id(X)) = false
+test finite_topology.interior "The singleton zero contains no nonempty open":
+  assert Interior(S, {0}) = ({} in 𝒫(X))
+test finite_topology.closure "Every nonempty open meets singleton one":
+  assert Closure(S, {1}) = {0,1} in 𝒫(X)
+let m := { (0,0) ↦ 0, (0,1) ↦ 1, (1,0) ↦ 1, (1,1) ↦ 0} : X × X → NonnegativeReals
+let M := MetricSpace(X, m)
+let P := Product(M, M)
+test metric.max "The max distance between the two indicated pairs is one":
+  assert distance(P.obj(), (0,0), (1,1)) = 1 in ℝ
+test metric.ball "Radius one is strict":
+  assert OpenBall(M, 0, 1) = {0}

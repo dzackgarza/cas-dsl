@@ -1,0 +1,27 @@
+let R := ℤ in CommutativeRings
+let G := ZMod(4) in Groups
+let H := ZMod(2) in Groups
+let A := GroupAlgebra(R, G)
+let B := GroupAlgebra(R, H)
+let a := GroupBasis(A, 1 in G)
+let unitBasis := GroupBasis(A, 0 in G)
+let N := unitBasis + a + a^2 + a^3 in A
+let eps := Augmentation(A)
+test group_algebra.augmentation "Every group basis element has augmentation one":
+  assert eps(a) = 1 in R
+test group_algebra.norm_invariant "Multiplication permutes the four basis terms":
+  assert a*N = N in A
+test group_algebra.norm_square "Each of four translates of the norm is itself":
+  assert N*N = 4 • N in A
+test group_algebra.rank "Four group-basis elements":
+  assert A.rank() = 4
+let h0 := {0 ↦ 0, 1 ↦ 2} : (ZMod(2) in Sets) → (ZMod(4) in Sets)
+let h := GroupMap(H, G, h0)
+let j := GroupAlgebraMap(R, h)
+test group_algebra.induced "The actual extension of the group inclusion":
+  assert j(GroupBasis(B, 0 in H) + GroupBasis(B, 1 in H)) = unitBasis + a^2 in A
+let delta := Comultiplication(A)
+test group_algebra.diagonal "The comultiplication of a group-like generator":
+  assert delta(a) = PureTensor(target(delta), a, a)
+test group_algebra.antipode "The inverse group basis label":
+  assert Antipode(A)(a) = a^3 in A

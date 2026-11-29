@@ -483,3 +483,145 @@ No parser implementation, engine choice or implementation experiment can
 change these questions. T001 fixes this source contract and checks coverage
 against every original file; T003 implements the surface reader over the
 already working typed runtime and runs those literal inputs.
+
+## Ordinary categorical construction continuations
+
+The additional literal files in tests/category-versions/ exercise the
+source-backed native construction families in the category-local
+specifications. The names below are requested notation for mathematical
+declarations at the formal owner, not asserted existing registry IDs or
+private backend operations. Each call keeps its selected objects and maps.
+A finite indexed family written {i ↦ x_i} in an argument with an expected
+family type supplies every value of its selected finite index object; it is
+not an untyped dictionary. All actual family members are checked against
+the dependent types. A family indexed by a displayed finite interval of
+integers uses that finite interval. For a bounded complex, omitted terms
+are the zero object and omitted maps involving them are zero maps.
+
+- For u:X′→X and v:Y→Y′, ExponentialAction(u,v) is the map
+  Y^X→Y′^X′ taking f to v∘f∘u. DirectImage(f) and InverseImage(f) are
+  the actual direct/preimage maps on power objects; SingletonMap(X) sends
+  x to {x}. FixedSubsets(X,n) is the subset of 𝒫(X) of cardinal n.
+  FixedSubsetsMap(n,f) is the direct-image action on that family in the
+  wide subcategory of injective maps; it requires f to be admitted as
+  a mono. A noninjective map does not admit that operation.
+- OrderArrow(a,b) is the unique arrow in the selected thin category
+  when a≤b has been established. CardinalSumMap, CardinalProductMap
+  and CardinalPowerMap take two actual such arrows and apply the
+  corresponding monotone operations; exponentiation here requires a
+  positive source base. Hom(A,B) is the actual mapping object in the
+  selected common category, including the empty hom. Ordinal(n) is the
+  finite ordinal; FirstInfiniteOrdinal() is ω. OrdinalProduct,
+  NaturalOrdinalProduct and OrdinalPower are the ordinary product,
+  Hessenberg product and ordinary exponentiation, not cardinal operations.
+  OrdinalCardinal uses the actual ordinal-to-cardinal order functor.
+  OrderType and OrderComparison on an admitted finite well-order retain
+  its ordinal and its order isomorphism to the increasing Fin(n);
+  RankedFin(n) selects that increasing ranking and inverse.
+- RegularAction(G) and TrivialAction(G,X) are the left regular action
+  and constant action, as actual functors BG→Sets. act(X,a,x) uses
+  the action of X at a, then evaluates it at x. Torsors(G) is the
+  nonempty free transitive property subcategory; transporter(x,y)
+  returns the unique element taking x to y. TorsorComparison(T,x)
+  is the equivariant isomorphism from the regular action to T
+  selected by x, with its actual inverse. OrbitObject and FixedObject
+  retain the colimit quotient and limit inclusion of the action.
+- FreeModule(R,I) is the free left module on I with its canonical
+  generators. RegularModule(R) is R with its multiplication action.
+  LinearMapByGenerator(M,N,x,y) uses the selected cyclic presentation
+  of M, requires the relations of x to vanish on y, and returns the
+  unique linear map sending x to y. In the quotient cases the relation
+  is the defining ideal times x; this does not assert every vector
+  is a cyclic generator. The tuple and single-variable lambda forms
+  with expected Hom(M,N) are actual linear maps admitted by their
+  checked linearity, using the selected coordinates.
+- Extend(q,M)=S⊗_R M and Restrict(q,N) along q:R→S are the selected
+  extension and restriction functors, ExtendMap and RestrictMap their
+  map actions. ExtensionUnit and ExtensionCounit are the adjunction
+  components (m↦1⊗m and s⊗n↦sn). Coextend(q,M)=Hom_R(S,M)
+  with left S-action (s·h)(t)=h(ts) is the right adjoint to restriction.
+  CoextensionCounit evaluates at 1, CoextensionTranspose sends
+  h:Restrict(q,N)→M to n↦(t↦h(tn)). Both adjunctions preserve the
+  selected comparison maps. The displayed tensor in the extension
+  unit is read in the restriction of the selected extension, using
+  its underlying comparison; PureTensor(E,s,m) uses E's actual
+  pure-tensor map, not a new tensor object.
+- TensorPower, SymmetricPower, ExteriorPower and DividedPower
+  return the degree-d modules of the indicated constructions, with
+  their defining maps. DividedPowerMap is the functor's action on
+  the supplied linear map. TensorPermutation acts on the factors
+  by the supplied permutation; Polarization and DividedInvariantInclusion
+  are the specified canonical maps between tensors and divided
+  powers on the finite free domain. The integral scalar action
+  on endomorphisms is the actual additive Hom-module action.
+- GroupAlgebra(R,G) retains the basis indexed by G. GroupBasis
+  is the inclusion of a group element as its basis unit; GroupAlgebraMap
+  is linear extension of the supplied group morphism. Augmentation,
+  Comultiplication and Antipode are the maps sending [g] to 1,
+  [g]⊗[g] and [g⁻¹], respectively. target(delta) retains the actual
+  tensor codomain. TensorAlgebra and ExteriorAlgebra retain their
+  generator maps; AlgebraGenerator(A,j) is the image of the chosen
+  free generator j. HomogeneousComponent(A,z,d) is the actual
+  degree-d projection followed by its inclusion into A.
+- FilteredModule(M,F) retains the specified increasing family of
+  submodules and inclusions (zero below the displayed finite
+  filtration, M above it when its last term is M). AssociatedGradedPiece
+  returns the quotient F_d/F_(d−1) and its actual projection.
+  WholeSubmodule(M) uses the identity inclusion. SignedTensor(A,B)
+  is the graded tensor algebra with product
+  (a⊗b)(a′⊗b′)=(−1)^(deg b·deg a′)(aa′⊗bb′) for homogeneous terms;
+  exterior generators have odd degree. PureTensor uses the named
+  construction's selected bilinear map.
+- CochainComplex(R,C,d) retains the bounded indexed terms and
+  differentials d:C^n→C^(n+1), admitted by d∘d=0. Cohomology(C,n)
+  is the actual quotient of the degree-n cycles by boundaries,
+  retaining both subobject data and its projection. Cycle(C,n,x)
+  admits x into the selected kernel. classOfCycle applies the
+  selected quotient map to that cycle, not to a guessed representative.
+- GroupModule(G,M,rho) requires the actual action homomorphism
+  G→Aut_R(M); each family member is the selected invertible map
+  with its inverse. The sign actions have identity and negation,
+  both self-inverse. Invariants and Coinvariants retain the common
+  equalizer of the action maps with the identity and the corresponding
+  coequalizer, with their inclusions/projections. For these sign
+  examples the relation map is multiplication by −2.
+- TopologicalSpace(X,O) retains the specified family of open subsets
+  closed under arbitrary unions and finite intersections.
+  DiscreteSpace, IndiscreteSpace, OpenSubsets, Interior and Closure
+  use the actual topology. IsContinuous decides inverse-image
+  preservation of opens; ContinuousMap requires that property and
+  returns the supplied map as a continuous arrow. underlying()
+  is its forgetful action. MetricSpace(X,d) requires a nonnegative,
+  symmetric, separating distance satisfying the triangle inequality;
+  NonnegativeReals is the actual ordered subtype of ℝ. Product(M,N)
+  retains the max-metric product and projections. distance is the
+  selected distance evaluated at the two points, with its real
+  inclusion when compared in ℝ; OpenBall uses strict inequality.
+- TwoOperationMagma(X,m,a) retains the two given binary operations
+  with independent multiplicative/additive notation; neither
+  operation implies any law for the other. QuaternionAlgebra(K,a,b)
+  is the four-dimensional algebra with i²=a, j²=b, ji=−ij and
+  QuaternionGenerator selects i or j. The rational Hamilton algebra
+  is admitted in DivisionRings by positivity of the norm of a
+  nonzero quaternion. RightQuotient(x,y)=xy⁻¹; LeftQuotient(y,x)=y⁻¹x,
+  both with the nonzero denominator hypothesis. RegularBimodule(R)
+  retains both regular actions; LeftAction and RightAction apply
+  them in the indicated order, including the actual ring-to-regular
+  carrier comparison. RelativeTensor is the selected balanced
+  tensor product and RegularTensorComparison is the isomorphism
+  R⊗_R R→R taking r⊗s to rs, inverse r↦1⊗r. Its two inverse laws
+  follow from the unit and balancing relation.
+
+The displayed finite examples follow from these formulas. In particular
+finite order arithmetic uses 2+4=6, 3+5=8, 2·4=8, 3·5=15, 2⁴=16
+and 3⁵=243. Regular C₃ equivariant maps are right translations,
+whereas the trivial three-point action admits all 27 maps; no map
+from a nonempty trivial action can land in the regular action.
+The Sierpiński topology has opens ∅,{1},X, so the identity into the
+indiscrete topology is continuous but the reverse is not. On ℤ
+the kernel of doubling is zero and its cokernel has two points;
+the quotient ℤ/4→ℤ/2 has kernel {0,2} and zero cokernel. These
+expectations and the divided-power identities in the associated
+category research are independent of any implementation. The two
+new protected negative files reject the inadmissible mono-action
+and noncontinuous map at mathematical admission, not at dispatch.

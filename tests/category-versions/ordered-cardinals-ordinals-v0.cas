@@ -1,0 +1,39 @@
+let a := OrderArrow(2 in Cardinalities, 3 in Cardinalities)
+let b := OrderArrow(3 in Cardinalities, 5 in Cardinalities)
+let c := OrderArrow(4 in Cardinalities, 5 in Cardinalities)
+test ordered_cardinals.composition "Actual transitivity arrow":
+  assert b ∘ a = OrderArrow(2 in Cardinalities, 5 in Cardinalities)
+test ordered_cardinals.sum "Monotonicity of sum on the actual arrows":
+  assert CardinalSumMap(a, c) = OrderArrow(6 in Cardinalities, 8 in Cardinalities)
+test ordered_cardinals.product "Monotonicity of product on the actual arrows":
+  assert CardinalProductMap(a, c) = OrderArrow(8 in Cardinalities, 15 in Cardinalities)
+test ordered_cardinals.power "Monotonicity at positive finite bases":
+  assert CardinalPowerMap(a, c) = OrderArrow(16 in Cardinalities, 243 in Cardinalities)
+test ordered_cardinals.reverse_absent "There is no decreasing arrow":
+  assert |Hom(3 in Cardinalities, 2 in Cardinalities)| = 0
+let O := FinOrder(5)
+let E := RankedFin(5)
+test ordered_cardinals.finite_order_type "The five-element order has ordinal five":
+  assert OrderType(O in WellOrderedSets) = Ordinal(5)
+test ordered_cardinals.rank "Selected natural ordering and inverse":
+  assert E.indexOf(E[3]) = 3
+let rev := ReverseFinOrder(5)
+test ordered_cardinals.reverse_order_type "Reversal of the finite order preserves its order type, not its labeled relation":
+  assert OrderType(rev in WellOrderedSets) = Ordinal(5)
+let ordIso := OrderComparison(rev in WellOrderedSets)
+test ordered_cardinals.actual_reverse_comparison "The increasing ordinal rank of label zero in the reversed order is four":
+  assert presentation(ordIso)(0) = 4 in FinOrder(5)
+let two := Ordinal(2)
+let w := FirstInfiniteOrdinal()
+test ordinals.ordinary_left "Two copies per block repeated omega times":
+  assert OrdinalProduct(two, w) = w
+test ordinals.ordinary_right "Two successive omega blocks":
+  assert w < OrdinalProduct(w, two)
+test ordinals.natural_product "Hessenberg product is commutative":
+  assert NaturalOrdinalProduct(two, w) = NaturalOrdinalProduct(w, two)
+test ordinals.natural_distinction "The natural product is omega*2, not ordinary 2*omega":
+  assert NaturalOrdinalProduct(two, w) = OrdinalProduct(w, two)
+test ordinals.power "The lexicographic omega-by-omega order is larger than omega":
+  assert w < OrdinalPower(w, two)
+test ordinals.cardinal_power "A positive finite power of a countably infinite set is countable":
+  assert OrdinalCardinal(OrdinalPower(w, two)) = ℵ₀ in Cardinalities

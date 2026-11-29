@@ -1,0 +1,4 @@
+let X := Fin(2) in Sets
+let S := TopologicalSpace(X, {({} in 𝒫(X)), ({1} in 𝒫(X)), ({0,1} in 𝒫(X))})
+let I := IndiscreteSpace(X)
+let f := ContinuousMap(I, S, id(X))
