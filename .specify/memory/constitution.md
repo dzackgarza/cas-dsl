@@ -250,15 +250,28 @@ actions, their mathematical parameters and hypotheses, and their complete
 dependent result signatures. Identify the accepted declarations or the
 precise mathematical interfaces to establish upstream.
 
-Select the computational API by closing the actual planned mathematical
-workloads under their typed operations, input/output categories, required
-mediators, choices and subsequent uses of returned maps and objects.
-Use the original literal acceptance, recovered spike, fixed B0, full parity
-and later research sources as the demand, with the existing operation-level
-analysis as evidence to check against the actual sources. Establish the
-intrinsic mathematical definitions and comparisons at their generating
-owner; do not infer an introduction version from an abstract list of
-possible operations or from a CAS method inventory.
+Build the basic categorical construction calculus as a product
+requirement in its own right. The first broad ordinary domains provide
+actual mapping objects, structural functor actions and classifier lifts,
+finite diagram limits and colimits with mediators, subobjects and
+quotients, free and chosen presentations, tensor/dual and scalar change,
+actions, and elementary graded, filtered and complex objects.
+Use the existing mathematical foundations and actual basic CAS
+construction interfaces (including Sage's source evidence) to determine
+the initial mathematical API at its generating owner. Close it under
+actual parameter, output and map dependencies. The first versions admit
+concrete ordinary domains; they do not require general algorithms on
+arbitrary higher or infinite objects.
+
+Use the original literal acceptance, recovered spike and fixed B0 as
+independent requirements and to extend the basic domains. Later
+research consumers and full parity retain their entire obligations,
+but their specialized algorithms and full source accounting follow
+the foundational interfaces they consume. Do not make a deep
+research example the prerequisite for an ordinary construction or
+let its current absence remove elementary category machinery.
+Determine later computational domains from their actual mathematical
+use and the source-backed native capabilities.
 
 For each selected version, the local research identifies concrete
 documented or source-inspected native computations, supported coefficient
@@ -270,8 +283,7 @@ A formal construction or an operation realized by an existing composite
 does not introduce a redundant native port. Native API availability is
 not a mathematical definition or evidence of execution correctness.
 
-A thin first version closes the actual initial workload; later versions
-deepen that domain without narrowing the original delivery requirements.
+A thin first version is the complete admitted ordinary construction interface on its concrete domain; later versions deepen it without narrowing the original delivery requirements.
 
 **Every computational input and result has its actual mathematical type.**
 Categories, their objects, maps, higher cells and generalized points are
@@ -385,4 +397,4 @@ work order within these invariants. Owner directions prevail. Amend durable
 principles through an explicit owner decision and an ordinary versioned source
 change, using semantic versioning and reconciling affected requirements.
 
-**Version**: 3.8.0 | **Ratified**: 2026-11-28 | **Last Amended**: 2026-11-29
+**Version**: 3.9.0 | **Ratified**: 2026-11-28 | **Last Amended**: 2026-11-29

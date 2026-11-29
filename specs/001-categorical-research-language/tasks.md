@@ -86,6 +86,16 @@ Each task consumes the category-owned specification and research and the corresp
 - [ ] T007 Deliver `cat.sets@1` at its mathematical and computational owners; execute its specified independent acceptance.
 - [ ] T011 Deliver `cat.finite_sets@0` at its mathematical and computational owners; execute its specified independent acceptance.
 - [ ] T014 Deliver `cat.boolean_algebras@0` at its mathematical and computational owners; execute its specified independent acceptance.
+- [ ] T127 Deliver `cat.slice_sets@0` through its actual formal construction and specified native interface; Slice object, actual commuting triangle, pullback base change and its postcomposition adjoint; finite slice limits and colimits.
+- [ ] T128 Deliver `cat.coslice_sets@0` through its actual formal construction and specified native interface; Coslice object, actual commuting triangle, pushout and precomposition adjunction; finite coslice limits and colimits.
+- [ ] T129 Deliver `cat.pointed_sets@0` through its actual formal construction and specified native interface; Actual marked point and maps, pointed product, wedge, kernel and quotient maps.
+- [ ] T130 Deliver `cat.endofunctors_sets@0` through its actual formal construction and specified native interface; Actual functor object and map action, natural transformation components and composition; pointwise universal constructions.
+- [ ] T131 Deliver `cat.well_ordered_sets@0` through its actual formal construction and specified native interface; Actual finite well-order and ℕ order, monotone maps and forgetful comparisons.
+- [ ] T132 Deliver `cat.core_well_ordered_sets@0` through its actual formal construction and specified native interface; Actual order isomorphism and ordinal-valued order-type action.
+- [ ] T133 Deliver `cat.enumerated_monotone_sets@0` through its actual formal construction and specified native interface; Selected enumeration and monotone-map refinement, order and carrier comparison.
+- [ ] T134 Deliver `cat.ordinals@0` through its actual formal construction and specified native interface; Finite ordinal/ω comparisons and actual cardinal observation; ordinary versus natural arithmetic.
+- [ ] T135 Deliver `Quotients(Sets)@0` through its actual formal construction and specified native interface; Effective relation quotients and actual epi-arrow maps; subquotient presentations and defining maps.
+- [ ] T136 Deliver `Top@0` through its actual formal construction and specified native interface; Finite topology, continuous maps, subspace/product/quotient and discrete/indiscrete adjunctions.
 
 ### B. Broad elementary algebra and named carriers
 
@@ -130,6 +140,35 @@ Each task consumes the category-owned specification and research and the corresp
 - [ ] T079 Deliver `cat.core_sets@2` at its mathematical and computational owners; execute its specified independent acceptance.
 - [ ] T088 Deliver `cat.partial_orders@1` at its mathematical and computational owners; execute its specified independent acceptance.
 - [ ] T085 Deliver `cat.linear_orders@1` at its mathematical and computational owners; execute its specified independent acceptance.
+- [ ] T073 Deliver `cat.arrows_modules_r@1` at its mathematical and computational owners; execute its specified independent acceptance.
+- [ ] T100 Deliver `cat.based_module@0` at its mathematical and computational owners against its complete versioned API and independent mathematical acceptance.
+- [ ] T099 Deliver `cat.based_module_indexed@0` at its mathematical and computational owners against its complete versioned API and independent mathematical acceptance.
+- [ ] T102 Deliver `cat.coord@0` at its mathematical and computational owners against its complete versioned API and independent mathematical acceptance.
+- [ ] T101 Deliver `cat.coord_indexed@0` at its mathematical and computational owners against its complete versioned API and independent mathematical acceptance.
+- [ ] T078 Deliver `cat.core_modules_r@1` at its mathematical and computational owners; execute its specified independent acceptance.
+- [ ] T104 Deliver `cat.finitelygeneratedmodules@0` at its mathematical and computational owners against its complete versioned API and independent mathematical acceptance.
+- [ ] T105 Deliver `cat.finiterankmodules@0` at its mathematical and computational owners against its complete versioned API and independent mathematical acceptance.
+- [ ] T111 Deliver `cat.free_cover@1` at its mathematical and computational owners against its complete versioned API and independent mathematical acceptance.
+- [ ] T110 Deliver `cat.free_cover_indexed@1` at its mathematical and computational owners against its complete versioned API and independent mathematical acceptance.
+- [ ] T103 Deliver `cat.freemodules@0` at its mathematical and computational owners against its complete versioned API and independent mathematical acceptance.
+- [ ] T087 Deliver `cat.modules_r@1` at its mathematical and computational owners; execute its specified independent acceptance.
+- [ ] T118 Deliver `cat.modules_total@1` at its owners against the linked selected research workload and actual dependent maps.
+- [ ] T089 Deliver `cat.quotients_modules_r@1` at its mathematical and computational owners; execute its specified independent acceptance.
+- [ ] T093 Deliver `cat.subobjects_modules_r@1` at its mathematical and computational owners; execute its specified independent acceptance.
+- [ ] T137 Deliver `cat.core_pointed_sets@0` through its actual formal construction and specified native interface; Actual pointed-set isomorphism and stabilizer inclusion, with conjugation on actual maps.
+- [ ] T138 Deliver `cat.magmaswithtwooperations@0` through its actual formal construction and specified native interface; Two actual binary operations, operation-specific laws, maps and generated/quotient structures.
+- [ ] T139 Deliver `cat.division_rings@0` through its actual formal construction and specified native interface; Actual division-ring refinement and unit maps, distinct ordered left/right divisions.
+- [ ] T140 Deliver `cat.modules_over_rings_ext@0` through its actual formal construction and specified native interface; Cocartesian scalar extension and its actual comparison with restriction, adjunction maps and regular section.
+- [ ] T141 Deliver `cat.torsion_free_modules@0` through its actual formal construction and specified native interface; Actual torsion-free property, torsion quotient projection and unique descent.
+- [ ] T142 Deliver `Fun(BG,Sets)@0` through its actual formal construction and specified native interface; Actual finite group actions, equivariant maps, orbit/fixed and free/cofree adjunctions, stabilizers.
+- [ ] T143 Deliver `AlgAss(R)@0` through its actual formal construction and specified native interface; Actual free associative algebra, tensor algebra and symmetric/exterior quotient constructions; degree maps.
+- [ ] T144 Deliver `Bialg(R)@0` through its actual formal construction and specified native interface; Actual monoid/group algebra bialgebra/Hopf operations, augmentation and group-like adjunction.
+- [ ] T145 Deliver `Bimod(R,S)@0` through its actual formal construction and specified native interface; Handed modules, independent commuting scalar actions, relative tensor and regular/companion/conjoint comparisons.
+- [ ] T146 Deliver `Graded(Mod_R)@0` through its actual formal construction and specified native interface; Actual graded modules and degree maps, tensor convolution and graded multiplication.
+- [ ] T147 Deliver `Filtered(Mod_R)@0` through its actual formal construction and specified native interface; Selected filtration, associated graded quotient and induced maps; split-frame comparison.
+- [ ] T148 Deliver `Super(Mod_R)@0` through its actual formal construction and specified native interface; Actual parity grading and signed tensor and symmetry.
+- [ ] T149 Deliver `Ch(Mod_R)@0` through its actual formal construction and specified native interface; Bounded complexes, chain maps/homotopies, actual homology quotients, tensor/cofiber model and selected resolutions.
+- [ ] T150 Deliver `Fun(BG,Mod_R)@0` through its actual formal construction and specified native interface; Actual finite group-module actions, invariants/coinvariants with defining maps and adjunctions.
 
 ### C. Algebraic and symbolic spike recovery
 
@@ -144,23 +183,19 @@ Each task consumes the category-owned specification and research and the corresp
 - [ ] T049 Deliver `cat.hausdorff_topological_commutative_monoids@0` at its mathematical and computational owners; execute its specified independent acceptance.
 - [ ] T090 Deliver `cat.rings@2` at its mathematical and computational owners; execute its specified independent acceptance.
 - [ ] T091 Deliver `cat.sets@5` at its mathematical and computational owners; execute its specified independent acceptance.
-- [ ] T073 Deliver `cat.arrows_modules_r@1` at its mathematical and computational owners; execute its specified independent acceptance.
 - [ ] T076 Deliver `cat.boolean_algebras@1` at its mathematical and computational owners; execute its specified independent acceptance.
 - [ ] T077 Deliver `cat.commutative_rings@2` at its mathematical and computational owners; execute its specified independent acceptance.
-- [ ] T078 Deliver `cat.core_modules_r@1` at its mathematical and computational owners; execute its specified independent acceptance.
 - [ ] T080 Deliver `cat.core_subobjects_modules_r@1` at its mathematical and computational owners; execute its specified independent acceptance.
 - [ ] T081 Deliver `cat.core_subobjects_sets@1` at its mathematical and computational owners; execute its specified independent acceptance.
 - [ ] T082 Deliver `cat.enumerated_sets@1` at its mathematical and computational owners; execute its specified independent acceptance.
 - [ ] T083 Deliver `cat.fields@2` at its mathematical and computational owners; execute its specified independent acceptance.
 - [ ] T086 Deliver `cat.module_points@1` at its mathematical and computational owners; execute its specified independent acceptance.
-- [ ] T087 Deliver `cat.modules_r@1` at its mathematical and computational owners; execute its specified independent acceptance.
-- [ ] T089 Deliver `cat.quotients_modules_r@1` at its mathematical and computational owners; execute its specified independent acceptance.
 - [ ] T050 Deliver `cat.rings@3` at its mathematical and computational owners; execute its specified independent acceptance.
 - [ ] T051 Deliver `cat.sets@6` at its mathematical and computational owners; execute its specified independent acceptance.
-- [ ] T093 Deliver `cat.subobjects_modules_r@1` at its mathematical and computational owners; execute its specified independent acceptance.
 - [ ] T094 Deliver `cat.subobjects_sets@2` at its mathematical and computational owners; execute its specified independent acceptance.
 - [ ] T095 Deliver `cat.subsets.point_predicates@1` at its mathematical and computational owners; execute its specified independent acceptance.
 - [ ] T096 Deliver `cat.subsets.subset_predicates@1` at its mathematical and computational owners; execute its specified independent acceptance.
+- [ ] T151 Deliver `MetricSpaces@0` through its actual formal construction and specified native interface; Exact finite metric and nonexpansive maps, max-product and induced topology; uses the admitted exact scalar domain.
 
 ### D. Formed and lattice mathematics
 
@@ -183,22 +218,12 @@ Use the exact source workloads linked in category-versions.md; selected domain c
 - [ ] T107 Deliver `cat.core_groups@1` at its mathematical and computational owners against its complete versioned API and independent mathematical acceptance.
 - [ ] T108 Deliver `cat.subobjects_groups@1` at its mathematical and computational owners against its complete versioned API and independent mathematical acceptance.
 - [ ] T109 Deliver `cat.ideals_r@1` at its mathematical and computational owners against its complete versioned API and independent mathematical acceptance.
-- [ ] T110 Deliver `cat.free_cover_indexed@1` at its mathematical and computational owners against its complete versioned API and independent mathematical acceptance.
-- [ ] T111 Deliver `cat.free_cover@1` at its mathematical and computational owners against its complete versioned API and independent mathematical acceptance.
 - [ ] T112 Deliver `cat.algebras@1` at its mathematical and computational owners against its complete versioned API and independent mathematical acceptance.
 - [ ] T113 Deliver `cat.schemes@1` at its mathematical and computational owners against its complete versioned API and independent mathematical acceptance.
 - [ ] T114 Deliver `cat.schemes_over_ring@1` at its mathematical and computational owners against its complete versioned API and independent mathematical acceptance.
 - [ ] T115 Deliver `cat.integral_lattice@2` at its mathematical and computational owners against its complete versioned API and independent mathematical acceptance.
-- [ ] T099 Deliver `cat.based_module_indexed@0` at its mathematical and computational owners against its complete versioned API and independent mathematical acceptance.
-- [ ] T100 Deliver `cat.based_module@0` at its mathematical and computational owners against its complete versioned API and independent mathematical acceptance.
-- [ ] T101 Deliver `cat.coord_indexed@0` at its mathematical and computational owners against its complete versioned API and independent mathematical acceptance.
-- [ ] T102 Deliver `cat.coord@0` at its mathematical and computational owners against its complete versioned API and independent mathematical acceptance.
-- [ ] T103 Deliver `cat.freemodules@0` at its mathematical and computational owners against its complete versioned API and independent mathematical acceptance.
-- [ ] T104 Deliver `cat.finitelygeneratedmodules@0` at its mathematical and computational owners against its complete versioned API and independent mathematical acceptance.
-- [ ] T105 Deliver `cat.finiterankmodules@0` at its mathematical and computational owners against its complete versioned API and independent mathematical acceptance.
 - [ ] T116 Deliver `cat.commutative_rings@3` at its owners against the linked selected research workload and actual dependent maps.
 - [ ] T117 Deliver `cat.modules_r@2` at its owners against the linked selected research workload and actual dependent maps.
-- [ ] T118 Deliver `cat.modules_total@1` at its owners against the linked selected research workload and actual dependent maps.
 - [ ] T119 Deliver `cat.arrows_modules_r@2` at its owners against the linked selected research workload and actual dependent maps.
 - [ ] T120 Deliver `cat.subobjects_modules_r@2` at its owners against the linked selected research workload and actual dependent maps.
 - [ ] T121 Deliver `cat.core_modules_r@2` at its owners against the linked selected research workload and actual dependent maps.

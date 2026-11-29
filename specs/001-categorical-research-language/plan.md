@@ -4,7 +4,7 @@
 
 ## Version selection
 
-The local category specifications close actual source workloads under mathematical dependencies; local research selects concrete native routines and their map data. Reuse the archived operation-level demand and engine research, the fixed B0 sources and research issues #7–#9. Later research clusters in [frontier E](category-versions.md#e-research-consumer-dependencies-beyond-the-recovery-versions) do not gate baseline recovery. Assign remaining parity and research domains from actual source-level requirements, not an exhaustive invented API.
+The initial product is the ordinary categorical construction calculus across a broad graph of concrete domains. Use the actual basic Sage construction surface and the mathematical foundations to specify the generic constructions, mapping objects, functors, mediators, classifiers, presentations, tensors, actions and scalar changes. Close these under their mathematical dependencies at the category-local owners. Native research compares the existing implementations of these concrete interfaces; no general new CAS is needed. Fixed acceptance and spike recovery are independent requirements. Advanced geometry, indefinite lattice and other specialized research algorithms and full parity accounting follow the basic interfaces they consume, with the original scope unchanged.
 
 ## Architecture and stack
 
@@ -85,18 +85,7 @@ specifies the required comparisons and the common arity rule.
 
 ## Milestones: category versions, not kernel subsystems
 
-Select the broad, thin, mathematically closed interfaces strategy in
-[research.md](research.md#mathematical-scaffolding). The spike supplies the
-recovery target; the current formal interfaces determine the implementation
-dependencies. Use the [category-version integration table](category-versions.md):
-finite extents/maps/predicates/cardinals first; then broad concrete scalar,
-algebra and ordinary module interfaces; extend exact algebraic and symbolic
-computations, including the full spike; deepen the specialized formed-module
-and lattice interfaces when their selected ordinary inputs exist. These
-frontiers may overlap. There is no global all-v0-before-v1 rule or complete-Sets
-gate. Develop the mutually dependent finite set/subobject interfaces together.
-Use the actual registered owner of each operation; parameters in another
-category are dependencies, not an ownership transfer.
+Use the broad ordinary construction strategy in [category-versions.md](category-versions.md): finite sets, maps, diagram constructions, actual quotients, slices, points, functor and order structures first; then elementary algebra, ordinary module and presentation calculus, actions, scalar change, free algebras, tensor/dual, graded/filtered/super structures and complexes. Co-develop their closed domains with the common kernel. Extend coefficient and symbolic domains to recover the spike, then deepen the formed/lattice and later research interfaces. The frontiers may overlap by actual dependency; no global all-v0-before-v1 gate and no serial structural category traversal. Basic finite PID maps and presentations belong with ordinary modules, not with advanced research. Reuse actual formal constructors and native computation choices at their generating owners.
 
 Every category has its own version-tagged categorical mathematical API specification and research. Each version specifies its intrinsic mapping objects, operations, universal constructions, property and invariant functors, and chosen presentation fibres on its supported mathematical domains. The basis, coordinate, free-cover and module-property categories are distinct selected interfaces. Co-develop the actual parameter and result categories; use their comparison maps for derived operations, not duplicate ports. Implement the actual object, morphism, point and functor signatures; generate the released typed contract from the accepted mathematical declarations. A native value is only the representation of the actual mathematical result. Each leaf can use
 the same native CAS routines as other leaves. The common kernel develops
