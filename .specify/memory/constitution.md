@@ -243,12 +243,16 @@ closed family of required interfaces as soon as its actual inputs can be
 supplied. Grow the common kernel with these real consumers.
 
 Each category has its own specification and research at the computational
-owner. Enumerate its mathematical API with the first required
-category-version tag for each operation and each extension of its supported
-domain. Specify the actual objects, morphisms, predicates, and functor
-actions, their mathematical parameters and hypotheses, and their complete
-dependent result signatures. Identify the accepted declarations or the
-precise mathematical interfaces to establish upstream.
+owner. Work backwards from the actual questions, constructions, and
+continuations required by the source workloads and ordinary native CAS
+interfaces. For each operation and extension of its supported domain,
+identify the concrete use or native construction that requires it, its
+mathematical dependencies, and the first version that needs it. Specify
+the actual objects, morphisms, predicates, and functor actions, parameters,
+hypotheses, complete dependent results, and independent expected behavior.
+Identify the accepted declarations or the precise mathematical interfaces
+to establish upstream. The version plan is a consequence of this work,
+not an independently invented list of desirable mathematics.
 
 Build the basic categorical construction calculus as a product
 requirement in its own right. The first broad ordinary domains provide
@@ -278,15 +282,29 @@ let its current absence remove elementary category machinery.
 Determine later computational domains from their actual mathematical
 use and the source-backed native capabilities.
 
-For each selected version, the local research identifies concrete
-documented or source-inspected native computations, supported coefficient
-and presentation domains, the actual returned map/choice data, and why
-these routines are selected over the relevant available alternatives.
-Reuse the existing mathematical software and map-returning implementations,
-including the research programme's maintained computational libraries.
-A formal construction or an operation realized by an existing composite
-does not introduce a redundant native port. Native API availability is
-not a mathematical definition or evidence of execution correctness.
+Research precedes architectural, mathematical-API and backend decisions.
+Read the actual source requirements, authoritative mathematics, existing
+implementations and maintained project research before designing anything
+new. For a decision, investigate every credible alternative against the
+same required concrete domain, not just the preferred option. Compare
+actual documented or source-inspected APIs, supported coefficient and
+presentation domains, returned maps/choices, cross-engine conversions,
+existing adapters and the amount of missing mathematics or wiring. An
+engine name, category label, successful scalar example or dependency count
+is not such a comparison. Reuse the existing mathematical software and
+map-returning implementations, including the research programme's
+maintained libraries. Do not exclude a suitable CAS to avoid a dependency,
+impose a language, or preserve a previous selection.
+
+Select the realization only after that comparison establishes the choice;
+resolve material unanswered alternatives instead of retrospectively
+justifying a default. A decision concerns the workload and supported
+domain, not a universal CAS ranking. A formal construction or an
+operation realized by an existing composite needs no redundant native
+port. Native API availability is not a mathematical definition or evidence
+of execution correctness. During specification, establish the mathematics
+and the actual available APIs; implementation tests are not a substitute
+for that work.
 
 A thin first version is the complete admitted ordinary construction interface on its concrete domain; later versions deepen it without narrowing the original delivery requirements.
 
@@ -375,31 +393,55 @@ independent whole-product trials proceed alongside other required functionality.
 
 ### VIII. Mathematical delivery versus supporting work
 
-Use the native Spec Kit workflow and Frontier Simplify extension. At planning,
-at each mathematical milestone and at least once per active day during
-prolonged implementation, assess actual mathematical results, product versus
-support LOC and recent supporting churn using the
+Use the native Spec Kit workflow and Frontier Simplify extension. At
+planning, mathematical milestones and periodically during ongoing or
+stalled implementation, assess actual mathematical results, the standing
+ratio of supporting machinery to product LOC, its trajectory, and recent
+support-only churn using the
 [delivery review](../extensions/frontier-simplify/commands/speckit.frontier-simplify.audit.md).
-Review sooner when the architecture repeatedly fails or supporting machinery
-obstructs delivery. Simplify or replace the problematic implementation while
-preserving the mathematical requirements and genuine behavioral tests.
-The reviews inform the implementation decisions in the ordinary workflow.
+Classify by what the work actually does, not its author's stated purpose;
+necessary support remains support. Product-directed but broken code is
+not delivered mathematics. Challenge the design when support rivals the
+product, work stalls or the architecture repeatedly fails; delete or replace
+the offending abstractions and machinery where warranted, preserving the
+actual mathematical requirements and behavioral tests. Use ordinary Git
+inspection and the existing upstream skills, not new enforcement machinery,
+arbitrary numerical thresholds or independent approval roles.
 
 ## Development Workflow
 
-Use Spec Kit to specify, plan, implement and converge on working mathematical
-category versions. Apply the configured Frontier Simplify hooks at their
-named stages, reusing existing reviews that cover the work. Resolve substantive
-dependencies and defects in the owning artifacts through ordinary source
-changes.
+Use the upstream Spec Kit workflow to specify, plan, implement and converge
+on working mathematical category versions. Use its native extension and
+artifact mechanisms for Frontier Simplify, including remote or autonomous
+agents; use the normal CLI/skill workflow, not a second workflow router.
+Resolve substantive dependencies and defects in the owning artifacts.
+
+Planning produces an implementable mathematical specification and concrete
+architecture/stack, not an implementation attempt or a speculative roadmap.
+Write the literal mathematical acceptance independently, derive the
+interfaces and prerequisites, complete comparative research, then specify
+the selected implementation and work order. Keep the category's spec and
+research together at the leaf owner; keep shared contract/stack decisions
+at their respective owners. Preserve the alternatives, source evidence,
+reason for selection and superseding decisions in the relevant research
+document, not merely in chat or Git messages. Reconcile the affected
+specifications, plans, tasks, owner issues and agent entry points before
+handing off. Implementation uses these artifacts and the independent
+acceptance rather than inventing the missing specification.
 
 ## Governance
 
 The constitution governs every feature and replacement implementation.
 Specifications fix user-visible mathematical behavior and acceptance; plans
 select compatible representations, libraries, versions, transport, budgets and
-work order within these invariants. Owner directions prevail. Amend durable
-principles through an explicit owner decision and an ordinary versioned source
-change, using semantic versioning and reconciling affected requirements.
+work order within these invariants. Owner directions prevail. An agent's
+proposal, historical workaround, engineering budget or observed implementation
+limit is not an owner decision or a permanent restriction. Do not introduce
+new gates, priorities, prohibitions or mandatory technologies without a
+demonstrated need in the actual objective. Amend durable principles through
+an explicit owner decision and an ordinary versioned source change, using
+semantic versioning and reconciling affected requirements. When the owner
+corrects an assumption, change the operative source documents and affected
+decisions; do not leave the correction in conversation.
 
-**Version**: 3.10.0 | **Ratified**: 2026-11-28 | **Last Amended**: 2026-11-29
+**Version**: 3.11.0 | **Ratified**: 2026-11-28 | **Last Amended**: 2026-11-29

@@ -71,7 +71,14 @@ mathematical basis in the local research document. Register only the
 intrinsic operations and actual derived comparisons; compose them
 generically when the desired operation is their mathematical composite.
 
-Each task consumes the category-owned specification and research and the corresponding independent [mathematical acceptance](category-versions.md). Task numbers are stable identifiers, not a serial order. A frontier identifies compatible workloads; work on the actual selected dependencies, including mutual dependencies, concurrently with T003. Formal-only paths require their real declarations, not synthetic computational leaves.
+Each task consumes the category-owned specification and research and the
+corresponding independent [mathematical acceptance](category-versions.md).
+Complete the derivation of the demanded mathematical interface and the
+comparative native decision at those owners before implementing that
+version. An unsupported roadmap row or chosen engine name is not an
+implementation specification. Specify missing acceptance and dependent
+result behavior independently at the kernel owner. Do not replace
+specification work with engine smoke tests or an implementation spike. Task numbers are stable identifiers, not a serial order. A frontier identifies compatible workloads; work on the actual selected dependencies, including mutual dependencies, concurrently with T003. Formal-only paths require their real declarations, not synthetic computational leaves.
 
 ### A. Finite mathematical interface
 
@@ -265,6 +272,17 @@ Use the exact source workloads linked in category-versions.md; selected domain c
   normal tests at the owners; maintain the original focused-feedback budget
   (SC-006). All original later full-B0/parity/client/deployment and recovered
   research-consumer obligations remain due as stated in spec.md and #7–#10.
+
+- [ ] T153 Recover object-directed mathematical obligation and construction
+  discovery (FR-014, [#10](https://github.com/dzackgarza/cas-dsl/issues/10)).
+  Specify the independent public inspection source cases at the kernel owner.
+  Derive available constructions, hypotheses, inherited routes, selected
+  comparisons and realization status from the actual checked object and
+  catalogue; inspection is inert. Execute the selected-basis GF(5)^3 and
+  ℤ^2 cases, the admitted uncountable-field and rank-zero controls, and
+  missing-realization versus missing-applicability evidence through the
+  actual comparison with the carrier power. Preserve the original
+  post-baseline scope; do not introduce a separate report ontology.
 
 Use native Spec Kit implement/converge and the existing Frontier Simplify
 extension. Continue actual category and kernel work; do not build administrative

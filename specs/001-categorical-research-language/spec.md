@@ -199,6 +199,7 @@ requests. An absent or changed leaf does not redefine any mathematical question.
   image, with an explicit finite-cardinal/natural comparison. Preserve
   the chosen scalar ring, index object, presentation and comparison through
   later calls. See [the mathematical analysis](research.md#higher-categorical-semantics-and-intrinsic-invariants).
+- **FR-014 — Object-directed mathematical discovery ([#10](https://github.com/dzackgarza/cas-dsl/issues/10))**: Inspect an actual selected object or category expression, its inherited constructors and operations, domains, hypotheses, discharged and missing obligations, selected structural composites, actual comparisons, and eligible realizations. Inspect without computing or changing mathematical context. A missing realization is not a missing proof or an invalid reading. The selected basis of a free module gives its actual carrier comparison with a Cartesian power, hence cardinality and (when admitted) selected enumeration; do not invent module-local set operations. This post-baseline requirement includes the GF(5), ℤ, uncountable-field and rank-zero specimens in #10.
 
 ### Key Entities
 
