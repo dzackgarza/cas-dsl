@@ -1,12 +1,27 @@
 # Category-version integration milestones
 
 The [individual category specifications and research](https://github.com/dzackgarza/lean-cas-dsl-leaves/tree/main/specs) live at the computational owner. Each specifies its formal prerequisites, supported interface and native implementation decisions. This file owns the independent integration order and mathematical acceptance.
+Each linked specification's version-tagged mathematical API is a delivery
+requirement in full at its stated domain; the original literal cases below
+remain the independent recovery targets. The domains and selected parameter
+categories determine dependencies (including later supported coefficient
+domains), not the ordering of rows. Verify the mathematical comparison,
+actual mediating maps, and choice fibre of every demanded result, not only
+an invariant or one representative. The category specifications and their
+mathematical research establish the defining properties of those results.
 
 Use the [scaffolding decision](research.md#mathematical-scaffolding): recover the spike by broad, thin, composable category interfaces, beginning with finite mathematics. The groups below are useful mathematical frontiers, not globally sequential phases. Within and across groups, start each closed workload once its actual selected input, output and map interfaces are available. A later version in one category may proceed before an unrelated earlier version in another. Mutually dependent selected interfaces are developed together; their joint acceptance must pass. No obligation is transferred to a different category because its parameters involve that category. A purely formally discharged interface requires no fabricated leaf registration.
 
 ## A. Finite mathematical interface
 
 Start with finite labeled extents, actual maps and their graphs, composition, chosen inclusions, membership, equality and cardinality. Co-develop the closed finite part of Sets and its subobject/predicate routes with the first common contract. Extend it to products, coproducts, power objects and finite algebra of subsets, keeping the defining maps.
+
+The finite API also includes mapping-object evaluation/currying, image
+factorization and fibres, all finite diagram limits and colimits of finite
+sets, quotient descent, finite Boolean algebra structure and fixed-ambient
+subobject operations. A choice of bijection or ranking must supply both
+maps. Direct and inverse images satisfy the actual subset adjunction;
+the kernel and coequalizer comparison retains the quotient map.
 
 | Category version | Owner specification | Independent mathematical acceptance |
 | --- | --- | --- |
@@ -47,6 +62,18 @@ Also execute [sets-maps-v0.cas](../../tests/category-versions/sets-maps-v0.cas),
 ## B. Broad elementary algebra and named carriers
 
 The [labeled operation tables](../../tests/category-versions/algebra-v0.cas) distinguish magmas, semigroups, monoids and groups and their additive analogues without requiring a ring first. As soon as the selected carrier and scalar interfaces exist, build the additive and multiplicative branches, exact rings and fields, and the ordinary module graph. In parallel extend Sets to named finite/countable domains, selected enumerations, orders and subobject maps. Reuse native operations across category implementations. Do not complete every possible set comprehension before implementing integer arithmetic or modules.
+
+The elementary algebra interfaces include the actual operation classifiers,
+finite folds and their laws, free-word/tree evaluations, generated
+subobjects, homomorphism objects, congruence quotients, unit lifts, scalar
+maps and field refinements. Ordinary modules require free extensions,
+linear-map images/kernels and quotient maps, solution fibres, finite
+biproducts, tensor and dual comparisons, and intrinsic rank, determinant
+and trace. In particular solve a linear equation through its actual
+solution fibre, not a single coordinate vector; compare two different
+generating covers and two basis frames by the actual descent/equivalence.
+The selected coordinate and property categories above use the same
+abstract module operations, not a separate matrix semantics.
 
 | Category version | Owner specification | Independent mathematical acceptance |
 | --- | --- | --- |
@@ -91,6 +118,13 @@ The [labeled operation tables](../../tests/category-versions/algebra-v0.cas) dis
 | `cat.core_sets@2` | [specification](https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/main/specs/002-core-sets/spec.md#version-2) | sets.cas named-domain cardinalities and spike/enumeration.cas N26, including countable polynomial and vector domains. |
 | `cat.partial_orders@1` | [specification](https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/main/specs/008-partial-orders/spec.md#version-1) | numbers.cas and spike/exact-algebraic.cas actual exact comparison and ordered-scalar views. |
 | `cat.linear_orders@1` | [specification](https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/main/specs/009-linear-orders/spec.md#version-1) | numbers.cas, spike/exact-algebraic.cas and factorization.cas exact inequalities including achieved approximation bounds. |
+| `cat.based_module_indexed@0` | [specification](https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/main/specs/053-based-module-indexed/spec.md#version-0) | Selected free source, framing and inverse; all basis-preserving maps retain the framing comparison. |
+| `cat.based_module@0` | [specification](https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/main/specs/054-based-module/spec.md#version-0) | Finite-index comparison including rank zero, actual finite-cardinal observation and underlying free cover. |
+| `cat.coord_indexed@0` | [specification](https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/main/specs/055-coord-indexed/spec.md#version-0) | Actual abstract linear maps and their two-frame comparisons, with composition and coordinate change. |
+| `cat.coord@0` | [specification](https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/main/specs/056-coord/spec.md#version-0) | Rectangular and zero-size coordinate maps; equality of the actual descended maps. |
+| `cat.freemodules@0` | [specification](https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/main/specs/057-free-modules/spec.md#version-0) | Freeness versus a selected frame; actual free functor and admitted basis-selection fibre. |
+| `cat.finitelygeneratedmodules@0` | [specification](https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/main/specs/058-finitely-generated-modules/spec.md#version-0) | Finite generation with actual epi free covers, projected generators of images and quotients. |
+| `cat.finiterankmodules@0` | [specification](https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/main/specs/059-finite-rank-modules/spec.md#version-0) | Finite-free property distinct from finite generation or merely finite rank; chosen framing and its comparison. |
 
 **Early algebra integration.** The first scalar domain is integers, rationals and finite residue parents. The multiplicative branch provides selected binary operations, semigroup and monoid actions, inverses and the necessary commutative restrictions; the additive branch provides the corresponding additive structures. Co-develop the two branches at these concrete parents with semirings, rings and commutative rings. The field refinement uses the actual prime-residue evidence, not an assumed field structure on every residue ring. Implement the actual coefficient maps as soon as the base parents exist.
 
@@ -101,6 +135,16 @@ Execute ring-arithmetic.cas and the full carrier-diamond RX05. The actual prime 
 ## C. Algebraic and symbolic spike recovery
 
 Extend the selected parents to polynomials and matrices over actual coefficient rings. Wire their elementary exact operations early, together with ordinary module maps, kernels, images and spans; do not wait for all symbolic/analytic cases in Sets@3/4. Continue through the admitted algebraic real/complex values, nonidentity coefficient maps, symbolic sets and functions, differential and primitive data, exact calculus and formal series. The fixed source workloads and the archived spike inventory determine the required supported domains and additional acceptance.
+
+The deeper algebraic versions include actual polynomial and field extension
+presentations, normalized ideal and relation choices, maps between
+presented modules, Smith comparisons on PID domains and polynomial
+syzygies on their exact coefficient domains. Distinguish the ideal from
+its Gröbner presentation, the quotient class from a chosen representative,
+and a module isomorphism from equality of invariant factors. The
+algebra/affine scheme computations retain their coefficient homomorphisms,
+quotient and localization maps, and actual pullback/pushout comparisons.
+Formal constructions and computational choices use the same signatures.
 
 | Category version | Owner specification | Independent mathematical acceptance |
 | --- | --- | --- |
@@ -132,10 +176,29 @@ Extend the selected parents to polynomials and matrices over actual coefficient 
 | `cat.subobjects_sets@2` | [specification](https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/main/specs/006-subobjects-sets/spec.md#version-2) | spike/functions.cas and calculus-series.cas selected images, bounded predicates, root supports and primitive-coset membership/equality; actual ambient inclusions. |
 | `cat.subsets.point_predicates@1` | [specification](https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/main/specs/043-subsets-point-predicates/spec.md#version-1) | finite_sets.cas, ellipses.cas, spike/functions.cas, spike/exact-algebraic.cas and spike/calculus-series.cas actual point membership/nonmembership at admitted domains. |
 | `cat.subsets.subset_predicates@1` | [specification](https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/main/specs/044-subsets-subset-predicates/spec.md#version-1) | finite_sets.cas, spike/functions.cas and spike/calculus-series.cas actual extensional comparisons with selected ambient/inclusion. |
+| `cat.groups@1` | [specification](https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/main/specs/013-groups/spec.md#version-1) | Group presentations, actual homomorphisms into finite targets, action and orbit objects, induced maps, and normal quotient constructions on the specified domains. |
+| `cat.core_groups@1` | [specification](https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/main/specs/024-core-groups/spec.md#version-1) | Actual finite group automorphism/inner/outer constructions, their kernel and quotient maps, and chosen isomorphisms. |
+| `cat.subobjects_groups@1` | [specification](https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/main/specs/040-subobjects-groups/spec.md#version-1) | Finite subgroup lattices, conjugation/normalizer/transporter and coset objects; actual Sylow and series choices. |
+| `cat.ideals_r@1` | [specification](https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/main/specs/047-ideals-r/spec.md#version-1) | Polynomial-ideal arithmetic, selected Gröbner generating presentations, coefficient lifts and quotient/normal-form/elimination comparisons on the specified coefficient domains. |
+| `cat.free_cover_indexed@1` | [specification](https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/main/specs/051-free-cover-indexed/spec.md#version-1) | Finite integral/polynomial free covers with actual relation kernels, lift fibres and descent comparisons. |
+| `cat.free_cover@1` | [specification](https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/main/specs/052-free-cover/spec.md#version-1) | Finite-coordinate specialization of those covers, actual relation matrices, descended maps and comparison with the abstract linear maps. |
+| `cat.algebras@1` | [specification](https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/main/specs/035-algebras/spec.md#version-1) | Finitely presented algebra quotient and evaluation maps, tensor and scalar-extension comparisons, universal derivation and relation cokernel. |
+| `cat.schemes@1` | [specification](https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/main/specs/036-schemes/spec.md#version-1) | Affine coordinate-ring quotient/localization and fibre-product comparisons, actual residue maps at supplied points. |
+| `cat.schemes_over_ring@1` | [specification](https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/main/specs/037-schemes-over-ring/spec.md#version-1) | Relative affine base-change square, fibre, sections via supplied algebra maps, and relative product/immersion comparisons. |
 
 ## D. Formed and lattice mathematics
 
 After the particular ordinary module, map and subobject interfaces needed by each question exist, extend the corresponding category implementations to actual scalar/value modules, pairings, restrictions, lattice invariants and defining maps. Ordinary linear algebra is not blocked on this work. RX08 is a joint ordinary/formed-module workload; complete both full RX-LIFT chains with their selected maps and compositions.
+
+The formed-module interfaces include actual tensor-valued pairings, curried
+adjoints, left/right radical and defect maps, restriction and image
+comparisons, and the specified base/value-change lifts. The integral
+lattice refinement retains its nondegenerate rational form and actual
+basis comparison. Discriminant modules and forms, primitive embeddings,
+orthogonal complements, and the later even-lattice gluing operations
+use actual inclusions and quotient maps; an invariant alone does not
+supply an embedding or isometry. The finite definite isometry domain
+and the supplied-map indefinite domain are distinct.
 
 | Category version | Owner specification | Independent mathematical acceptance |
 | --- | --- | --- |
@@ -149,6 +212,7 @@ After the particular ordinary module, map and subobject interfaces needed by eac
 | `cat.arrows_bilin_module@1` | [specification](https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/main/specs/033-arrows-bilin-module/spec.md#version-1) | Both complete RX-LIFT files, prescribed staged/composed formed maps and their source comparison. |
 | `cat.subobjects_bilin_module@1` | [specification](https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/main/specs/050-subobjects-bilin-module/spec.md#version-1) | Both complete RX-LIFT files, actual successive inclusions and pairing maps, full continuations. |
 | `cat.integral_lattice@1` | [specification](https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/main/specs/034-integral-lattice/spec.md#version-1) | lattices.cas actual integral dual/discriminant/cokernel and defining maps, and original lattice consumers. |
+| `cat.integral_lattice@2` | [specification](https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/main/specs/034-integral-lattice/spec.md#version-2) | Specified definite isometry and finite discriminant operations, actual isotropic pullback and overlattice/gluing comparisons, and induced quotient forms. |
 
 ## Recovery and completion target
 

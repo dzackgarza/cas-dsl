@@ -250,6 +250,16 @@ actions, their mathematical parameters and hypotheses, and their complete
 dependent result signatures. Identify the accepted declarations or the
 precise mathematical interfaces to establish upstream.
 
+Specify the category's intrinsic mapping objects and evaluations,
+algebraic operation families, universal constructions and mediators,
+property classifiers, core invariants and choice-bearing presentation
+fibres at each supported mathematical domain. Include the dependencies
+and actual comparisons that allow their results to be used in other
+categories. Determine these interfaces from the mathematical foundations,
+not the archive's list of method names or an engine's available routines.
+A thin first version is a concrete domain of this mathematics; later
+versions deepen that domain while retaining the original semantics.
+
 **Every computational input and result has its actual mathematical type.**
 Categories, their objects, maps, higher cells and generalized points are
 interpreted in the common universe of II. For a concrete structured object
@@ -362,4 +372,4 @@ work order within these invariants. Owner directions prevail. Amend durable
 principles through an explicit owner decision and an ordinary versioned source
 change, using semantic versioning and reconciling affected requirements.
 
-**Version**: 3.6.0 | **Ratified**: 2026-11-28 | **Last Amended**: 2026-11-29
+**Version**: 3.7.0 | **Ratified**: 2026-11-28 | **Last Amended**: 2026-11-29

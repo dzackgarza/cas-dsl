@@ -94,7 +94,7 @@ gate. Develop the mutually dependent finite set/subobject interfaces together.
 Use the actual registered owner of each operation; parameters in another
 category are dependencies, not an ownership transfer.
 
-Every category has its own version-tagged categorical mathematical API specification and research. Implement the actual object, morphism, point and functor signatures; generate the released typed contract from the accepted mathematical declarations. A native value is only the representation of the actual mathematical result. Each leaf can use
+Every category has its own version-tagged categorical mathematical API specification and research. Each version specifies its intrinsic mapping objects, operations, universal constructions, property and invariant functors, and chosen presentation fibres on its supported mathematical domains. The basis, coordinate, free-cover and module-property categories are distinct selected interfaces. Co-develop the actual parameter and result categories; use their comparison maps for derived operations, not duplicate ports. Implement the actual object, morphism, point and functor signatures; generate the released typed contract from the accepted mathematical declarations. A native value is only the representation of the actual mathematical result. Each leaf can use
 the same native CAS routines as other leaves. The common kernel develops
 with these real consumers, not as successive subject-specific components.
 
