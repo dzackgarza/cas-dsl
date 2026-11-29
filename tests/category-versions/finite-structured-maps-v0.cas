@@ -1,0 +1,47 @@
+-- From Sage Extensions tests/categories/test_arrow_slice_and_core_categories_of_sets.sage.
+let X := Fin(3) in Sets
+let Y := Fin(2) in Sets
+let P := Fin(1) in Sets
+let f := {0 ↦ 0, 1 ↦ 1, 2 ↦ 1} : X → Y
+let g := {0 ↦ 0, 1 ↦ 0} : Y → P
+let k := {0 ↦ 0, 1 ↦ 2, 2 ↦ 1} : X → X
+let s := {0 ↦ 1, 1 ↦ 0} : Y → Y
+let A := ArrowMap(f, g, f, g)
+let B := ArrowMap(g, id(P), g, id(P))
+let C := B ∘ A
+test finite_structures.arrow.left "The source-side maps compose":
+  assert C.left() = g ∘ f
+test finite_structures.arrow.right "The target-side maps compose":
+  assert C.right() = g
+test finite_structures.arrow.square "The composite retains its commuting square":
+  assert C.right() ∘ f = id(P) ∘ C.left()
+
+let F := SliceObject(Y, f)
+let h := SliceMap(F, F, k)
+test finite_structures.slice.triangle "The transposition within one fibre is over Y":
+  assert f ∘ h.underlying() = f
+test finite_structures.slice.composition "The fibre transposition is involutive":
+  assert (h ∘ h).underlying() = id(X)
+
+let ix := {0 ↦ 0} : P → X
+let iy := {0 ↦ 0} : P → Y
+let CX := CosliceObject(P, ix)
+let CY := CosliceObject(P, iy)
+let c := CosliceMap(CX, CY, f)
+test finite_structures.coslice.triangle "The map preserves the chosen base point":
+  assert c.underlying() ∘ ix = iy
+let Xp := PointedSet(X, ix)
+let Yp := PointedSet(Y, iy)
+let fp := PointedMap(Xp, Yp, f)
+test finite_structures.pointed.map "The pointed map has the actual underlying f":
+  assert fp.underlying() = f
+let W := Coproduct(Xp, Yp)
+let wx := W.leg(0)
+let wy := W.leg(1)
+test finite_structures.pointed.wedge "The two base points are identified, not the other points":
+  assert |W.obj()| = 4
+test finite_structures.pointed.mark "The two injections give the same marked point":
+  assert wx.underlying() ∘ ix = wy.underlying() ∘ iy
+let u := CoreMap(Y, Y, s, s)
+test finite_structures.core.involution "The selected two maps are inverse":
+  assert u ∘ u = id(Y in Core(Sets))

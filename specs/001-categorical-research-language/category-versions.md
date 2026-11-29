@@ -106,6 +106,8 @@ all Sets.
 
 Also execute [sets-maps-v0.cas](../../tests/category-versions/sets-maps-v0.cas), with the actual selected finite maps, including application, identity and composition, and the unchanged sets-v1.cas. The membership and equality obligations must use their declared subobject/predicate paths; counts alone are not a finite-sets implementation.
 
+Execute [finite-structured-maps-v0.cas](../../tests/category-versions/finite-structured-maps-v0.cas), derived from the actual maintained arrow/slice/core/coslice tests, and [finite-diagrams-v1.cas](../../tests/category-versions/finite-diagrams-v1.cas) for actual (co)equalizing legs and factors. The category-local specifications give the full domains and adjunctions, including unit/counit and actual transposes; these cases require the same native construction/mediator APIs rather than separate host wrappers.
+
 ## B. Broad elementary algebra and named carriers
 
 The [labeled operation tables](../../tests/category-versions/algebra-v0.cas) distinguish magmas, semigroups, monoids and groups and their additive analogues without requiring a ring first. As soon as the selected carrier and scalar interfaces exist, build the additive and multiplicative branches, exact rings and fields, and the ordinary module graph. In parallel extend Sets to named finite/countable domains, selected enumerations, orders and subobject maps. Reuse native operations across category implementations. Do not complete every possible set comprehension before implementing integer arithmetic or modules.
@@ -201,6 +203,7 @@ comparison arrows in all versions.
 | `cat.magmaswithtwooperations@0` | [specification](https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/main/specs/069-magmas-with-two-operations/spec.md#version-0) | Two actual binary operations, operation-specific laws, maps and generated/quotient structures. |
 | `cat.division_rings@0` | [specification](https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/main/specs/070-division-rings/spec.md#version-0) | Actual division-ring refinement and unit maps, distinct ordered left/right divisions. |
 | `cat.modules_over_rings_ext@0` | [specification](https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/main/specs/071-modules-over-rings-ext/spec.md#version-0) | Cocartesian scalar extension and its actual comparison with restriction, adjunction maps and regular section. |
+| `CyclicModules(R)@0` | [specification](https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/main/specs/085-cyclic-modules/spec.md#version-0) | Original cyclic residue module in modules.cas; actual rank-one cover, full module inclusion, annihilator and carrier comparison. |
 | `cat.torsion_free_modules@0` | [specification](https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/main/specs/072-torsion-free-modules/spec.md#version-0) | Actual torsion-free property, torsion quotient projection and unique descent. |
 | `Fun(BG,Sets)@0` | [specification](https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/main/specs/074-group-actions-sets/spec.md#version-0) | Actual finite group actions, equivariant maps, orbit/fixed and free/cofree adjunctions, stabilizers. |
 | `AlgAss(R)@0` | [specification](https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/main/specs/075-associative-unital-algebras/spec.md#version-0) | Actual free associative algebra, tensor algebra and symmetric/exterior quotient constructions; degree maps. |
@@ -213,6 +216,8 @@ comparison arrows in all versions.
 | `Fun(BG,Mod_R)@0` | [specification](https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/main/specs/084-group-modules/spec.md#version-0) | Actual finite group-module actions, invariants/coinvariants with defining maps and adjunctions. |
 
 **Early algebra integration.** The first scalar domain is integers, rationals and finite residue parents. The multiplicative branch provides selected binary operations, semigroup and monoid actions, inverses and the necessary commutative restrictions; the additive branch provides the corresponding additive structures. Co-develop the two branches at these concrete parents with semirings, rings and commutative rings. The field refinement uses the actual prime-residue evidence, not an assumed field structure on every residue ring. Implement the actual coefficient maps as soon as the base parents exist.
+
+Execute [module-universal-v1.cas](../../tests/category-versions/module-universal-v1.cas) from the actual ordinary module universal-construction tests, with the actual equalizer, quotient, relation, inclusion/projection and universal factors.
 
 The early module workload needs only the selected scalar interfaces, regular/free modules and the actual reindexing along a residue quotient. Work on rank, annihilator, ordinary kernels and images with their targets (Cardinals, Ideals, Subobjects and Quotients). Develop the rational matrix and integer/rational polynomial interfaces within the same elementary frontier; they do not depend on the later symbolic, F9 or formed-module cases.
 

@@ -21,3 +21,12 @@ test spike.R01.generator_action "Four kills every class in the first module":
   assert 4 • 1 = 0 in F
 test spike.R01.nonannihilator "Two does not kill the class of one":
   assert (2 • 1 = 0 in F) = false
+
+-- Recover the original property refinement, retaining the same scalar map.
+let FC := ℤ/4 in CyclicModules(ℤ)
+test spike.R01.cyclic_annihilator "The selected cyclic module is the restricted regular residue module":
+  assert FC.annihilator() = PrincipalIdeal(R, 4)
+test spike.R02.cyclic_cardinality "The cyclic property inclusion retains all four residue classes":
+  assert |FC| = 4
+test spike.R03.cyclic_set_eq "The actual underlying-set comparison retains the residue carrier":
+  assert FC.set_eq({0, 1, 2, 3} in 𝒫(ZMod(4) in Sets))
