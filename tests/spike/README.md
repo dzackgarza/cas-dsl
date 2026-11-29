@@ -131,3 +131,25 @@ canonical-map discovery, diagnostics, session behavior, additional spellings
 and extension behavior. Their requirements are retained in the source
 language contract and the independent live notebook/extension acceptance.
 Do not reintroduce the archived implementation or its local category model.
+
+
+## Original ceiling recovery
+
+[ceiling-recovery.cas](ceiling-recovery.cas) recovers the mathematical questions
+X01–X18 of the original inventory, with the complete result projections where
+a former one-line request hid dependent data. The historical refusal itself
+does not waive the valid admitted workload. The matrix characteristic
+polynomial uses trace 0 and determinant 3 modulo five; x⁵−1 has five distinct
+complex roots because its derivative 5x⁴ has no common root with it. The
+large square bound counts the closed integer interval [-100000,100000].
+A subset of the 5000-element residue set is determined by its 5000 binary
+membership choices, so the cardinality is 2^5000 without enumerating subsets.
+For the finite series observation the coefficient is (-1)^19/39!, and the
+quotient by (t^40) preserves the degree-39 coefficient because every series in
+that ideal has zero coefficient below degree 40. The complex approximation is
+a selected rational-coordinate point of the fibre, not an exact replacement
+of the source; its reported positive rational error bound must satisfy the
+independently specified relation. The original mixed-type union example
+does not force a union in unrelated ambients: the integer-union reading is
+well-typed, whereas a union of a powerset and the original set needs an
+actual common ambient and its inclusions.

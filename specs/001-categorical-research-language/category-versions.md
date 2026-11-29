@@ -223,7 +223,7 @@ mathematical acceptance requirements in A/B, not advanced research
 consumers or new engine-specific APIs. They use the same category-local
 interfaces and selected native maps:
 
-- A finite-set diagram with two parallel maps from {0,1} to {a,b,c},
+- Execute [finite-diagrams-v1.cas](../../tests/category-versions/finite-diagrams-v1.cas). A finite-set diagram with two parallel maps from {0,1} to {a,b,c},
   one sending 0→a,1→b and the other 0→b,1→b, has equalizer {1}
   with its inclusion and coequalizer whose two classes are {a,b} and
   {c}. Compute both mediators for supplied compatible maps. With
@@ -390,9 +390,13 @@ missing port at the leaf owner. It does not become a new kernel subsystem.
 Run the full original corpus, not only the representative statements in this
 table. Preserve all original independent extension/replacement controls, the
 connected notebook workflows, same-question trials, and performance budgets.
-The fixed [13 B0 positives](https://github.com/dzackgarza/lean-cas-dsl/blob/db211fb/tests/acceptance/b0-required-positives.cas.proposed)
-and [5 formed B0 positives](https://github.com/dzackgarza/lean-cas-dsl/blob/db211fb/tests/acceptance/b0-formed-positives.cas.proposed)
-remain required, with the actual full objects and maps. The broader Sage
+The fixed [13 B0 positives](../../tests/category-versions/b0-required-positives.cas)
+and [5 formed B0 positives](../../tests/category-versions/b0-formed-positives.cas)
+are recovered verbatim as literal acceptance, with the actual full objects and maps.
+The [X01–X18 recovery questions](../../tests/spike/ceiling-recovery.cas) fix the
+mathematically valid former spike ceiling computations at their admitted domains,
+including complex approximation and the large finite power/cardinality and series
+observations. They are not a promise of arbitrary computation outside those domains. The broader Sage
 functionality/parity scope of the original V3 plan still requires the
 source-based classification; the archived analysis does not establish
 that inventory. The later research consumer requirements remain

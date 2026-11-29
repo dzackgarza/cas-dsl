@@ -1,0 +1,38 @@
+-- The two parallel maps and their selected universal constructions.
+let X := {0, 1} in 𝒫(ℕ)
+let Y := {"a", "b", "c"}
+let f := {0 ↦ "a", 1 ↦ "b"} : X → Y
+let g := {0 ↦ "b", 1 ↦ "b"} : X → Y
+let E := Equalizer(f, g)
+let A := E.obj()
+let j := E.leg(0)
+test finite_diagrams.equalizer.card "The equalizer consists of precisely one point":
+  assert |A| = 1
+test finite_diagrams.equalizer.equation "The selected inclusion equalizes the whole pair":
+  assert f ∘ j = g ∘ j
+let P := {"p"}
+let h := {"p" ↦ 1} : P → X
+let u := E.factor(h)
+test finite_diagrams.equalizer.factorization "The actual universal factor composes to the given map":
+  assert j ∘ u = h
+test finite_diagrams.equalizer.factor_unique "The factor of the defining inclusion is identity":
+  assert E.factor(j) = id(A)
+
+let Q := Coequalizer(f, g)
+let B := Q.obj()
+let q := Q.leg(1)
+test finite_diagrams.coequalizer.card "Exactly two classes, with a and b identified":
+  assert |B| = 2
+test finite_diagrams.coequalizer.equation "The quotient coequalizes the whole pair":
+  assert q ∘ f = q ∘ g
+test finite_diagrams.coequalizer.class "The actual projection identifies a and b":
+  assert q("a") = q("b")
+test finite_diagrams.coequalizer.distinct "The other class remains distinct":
+  assert q("a") ≠ q("c")
+let Z := {"left", "right"}
+let k := {"a" ↦ "left", "b" ↦ "left", "c" ↦ "right"} : Y → Z
+let v := Q.factor(k)
+test finite_diagrams.coequalizer.descent "The actual descended map recovers k":
+  assert v ∘ q = k
+test finite_diagrams.coequalizer.factor_unique "The factor of the defining projection is identity":
+  assert Q.factor(q) = id(B)
