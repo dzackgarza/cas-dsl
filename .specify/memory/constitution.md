@@ -250,15 +250,28 @@ actions, their mathematical parameters and hypotheses, and their complete
 dependent result signatures. Identify the accepted declarations or the
 precise mathematical interfaces to establish upstream.
 
-Specify the category's intrinsic mapping objects and evaluations,
-algebraic operation families, universal constructions and mediators,
-property classifiers, core invariants and choice-bearing presentation
-fibres at each supported mathematical domain. Include the dependencies
-and actual comparisons that allow their results to be used in other
-categories. Determine these interfaces from the mathematical foundations,
-not the archive's list of method names or an engine's available routines.
-A thin first version is a concrete domain of this mathematics; later
-versions deepen that domain while retaining the original semantics.
+Select the computational API by closing the actual planned mathematical
+workloads under their typed operations, input/output categories, required
+mediators, choices and subsequent uses of returned maps and objects.
+Use the original literal acceptance, recovered spike, fixed B0, full parity
+and later research sources as the demand, with the existing operation-level
+analysis as evidence to check against the actual sources. Establish the
+intrinsic mathematical definitions and comparisons at their generating
+owner; do not infer an introduction version from an abstract list of
+possible operations or from a CAS method inventory.
+
+For each selected version, the local research identifies concrete
+documented or source-inspected native computations, supported coefficient
+and presentation domains, the actual returned map/choice data, and why
+these routines are selected over the relevant available alternatives.
+Reuse the existing mathematical software and map-returning implementations,
+including the research programme's maintained computational libraries.
+A formal construction or an operation realized by an existing composite
+does not introduce a redundant native port. Native API availability is
+not a mathematical definition or evidence of execution correctness.
+
+A thin first version closes the actual initial workload; later versions
+deepen that domain without narrowing the original delivery requirements.
 
 **Every computational input and result has its actual mathematical type.**
 Categories, their objects, maps, higher cells and generalized points are
@@ -372,4 +385,4 @@ work order within these invariants. Owner directions prevail. Amend durable
 principles through an explicit owner decision and an ordinary versioned source
 change, using semantic versioning and reconciling affected requirements.
 
-**Version**: 3.7.0 | **Ratified**: 2026-11-28 | **Last Amended**: 2026-11-29
+**Version**: 3.8.0 | **Ratified**: 2026-11-28 | **Last Amended**: 2026-11-29

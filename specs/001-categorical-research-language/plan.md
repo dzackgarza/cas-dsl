@@ -2,6 +2,10 @@
 
 **Branch**: main | **Spec**: [spec.md](spec.md) | **Roadmap**: [#1](https://github.com/dzackgarza/cas-dsl/issues/1)
 
+## Version selection
+
+The local category specifications close actual source workloads under mathematical dependencies; local research selects concrete native routines and their map data. Reuse the archived operation-level demand and engine research, the fixed B0 sources and research issues #7–#9. Later research clusters in [frontier E](category-versions.md#e-research-consumer-dependencies-beyond-the-recovery-versions) do not gate baseline recovery. Assign remaining parity and research domains from actual source-level requirements, not an exhaustive invented API.
+
 ## Architecture and stack
 
 **Kernel**: Lean, using the current shared Lean/Mathlib tuple and actual typed
