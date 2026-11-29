@@ -166,7 +166,43 @@ their actual dependent data through the ordinary leaf contract.
 The fixture uses the full factorization equations, not a particular
 choice of native labels for a quotient.
 
+The selected finite structured-map cases in
+[finite-structured-maps-v0.cas](../../tests/category-versions/finite-structured-maps-v0.cas)
+use the ordinary arrow, slice, coslice, pointed and core constructions,
+as demanded by the maintained [native construction tests](https://github.com/dzackgarza/sage-extensions/blob/576a2f3fc6f7328c7246135609f0a5ecef02cd1a/tests/categories/test_arrow_slice_and_core_categories_of_sets.sage).
+ArrowMap(f,g,a,b) denotes the square b f = g a with its actual two components,
+and composition is componentwise. SliceObject(Y,f) is the arrow f with fixed
+target Y; SliceMap(F,G,h) is the map satisfying G.structure ∘ h = F.structure.
+CosliceObject and CosliceMap are their dual constructions with fixed source.
+PointedSet(X,ix) has ix:1→X; PointedMap is its actual triangle under the
+terminal object. A core map retains its forward and inverse maps and both
+inverse equations. These are the mathematical constructors and projections
+of the actual category and its morphisms, not new engine types. The selected
+wedge is the coproduct in pointed sets, with the given two base points
+identified; it has 3+2−1 points. Its actual injections are pointed maps.
+A triangle or square that fails its defining equation is not a morphism of
+that category. The independent module cases
+[module-universal-v1.cas](../../tests/category-versions/module-universal-v1.cas)
+recover the maintained [ordinary module constructions](https://github.com/dzackgarza/sage-extensions/blob/576a2f3fc6f7328c7246135609f0a5ecef02cd1a/tests/categories/test_module_universal_constructions.sage):
+the selected free module on Fin(n), abstract linear maps, equalizer and
+coequalizer in the fixed module category, their actual legs and factors.
+At rank one t denotes the coordinate of the actual chosen one-index
+basis; at rank two the tuple denotes its two coordinates. The coequalizer
+of the inclusions is the quotient by the image of their difference,
+with its descended sum isomorphism, not a new rank-one module substituted
+without comparison. These definitions require the existing selected module
+presentations and their actual universal arrows.
+
 ## Recovered spike notation and declared interfaces
+
+CyclicModules(R) denotes the full property subcategory of left R-modules
+admitting an epi from the regular left module R. The named residue module
+ℤ/n in CyclicModules(ℤ) is the actual restriction of scalars of the regular
+ℤ/n module along the quotient ℤ→ℤ/n, using its rank-one cover to establish
+cyclicity; the full inclusion into Modules(R) preserves the actual scalar
+action, annihilator ideal and underlying set. A cyclicity witness is not a
+choice of generator unless the actual cover is selected.
+
 
 Use the historical [language requirements](https://github.com/dzackgarza/lean-cas-dsl/blob/db211fb/specs/001-categorical-research-language/research/spike-inventory.md#features)
 and the independent [recovery source questions](../../../tests/spike/README.md).

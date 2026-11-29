@@ -11,7 +11,7 @@ lean-categories catalogue gives every operation, input form, dependent
 argument/result signature, functor action and formal admission rule.
 
 The initial architecture is entirely Lean on the kernel side. Import
-`CasContract.Registration`, `CasContract.Port` and `CasContract.Failure` as a
+`CasContract.Registration`, `CasContract.Interface`, `CasContract.Port` and `CasContract.Failure` as a
 direct Lake dependency. Use the existing length-framed stdio transport and
 Lean process handles. The contract owner publishes the checked Lean binding and canonical schema,
 with usable language bindings for actual engines. Rust/Serde is an optional
@@ -87,6 +87,27 @@ Register the computed action at its declared interface; include the
 target's representation and actual subsequently demanded operations in the
 compatible workload. Do not move a Sets-owned parameterized morphism to
 Rings merely because its input involves a ring.
+
+The common Lean boundary is the implemented CasContract.Interface module:
+wrap each actual resolved callable, its checked input restriction and dependent
+result/codec layout in InterfacePort, retaining its category expression,
+version, operation and input. Manifest.admit checks the exact quadruple and
+returns those same checked payloads, using the existing route resolver for
+preferred routes. The publication command at tools/export_interfaces.lean
+projects the same resolved ports through InterfacePort.publication and writes
+the actual signature/layout data; use it with the contract owner's exporter.
+Never infer a pair from independent lists of operation and input names, or
+read exported JSON into the semantic kernel. The cardinality operation is
+fun.sets.cardinality at its actual Core(Sets) source, not a duplicate
+registration of the Sets receiver's meth.cardinality spelling. A finite
+extent port must accept the actual finite presentation or checked finite
+restriction, not all points of the full Sets category. For example the
+finite-subset data is a point of Finset Symbols, whose actual subtype
+extent and inclusion are retained; Symbols itself is infinite. A version
+label is not a proof of finiteness and cannot narrow a broader input type.
+Publish an entire version only with its specified domain and continuations.
+Actual overlapping providers are ambiguous without a designation permitted
+by the mathematical reading; a larger version is not preferred.
 
 A category version is not a new ontology or provider-specific type system.
 Admission/selection uses the full accepted mathematical interface whether

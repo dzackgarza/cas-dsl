@@ -58,6 +58,13 @@ the contract. All original mathematical acceptance remains due.
   works, implement generic elaboration of the fixed DSL over that API and the
   selective public .cas acceptance driver and normal test recipes. Test the actual
   reading/dispatch/continuation mechanism separately from numerical correctness.
+  Consume the contract's InterfacePort and Manifest.admit over the actual
+  resolved typed port data; write tools/export_interfaces.lean to export that
+  very relation through InterfacePort.publication. The declaration exporter
+  attaches actual structural owners and complete signatures. Check exact
+  category/version/pair mismatch, two competing registrations, domain
+  restriction, preferred-route validation and atomic rejection before
+  freezing the first real interface (T002). No imported archived kernel.
   No mathematical category, port implementation, engine dependency, name table
   or duplicate contract belongs in the kernel. Complete these mechanisms in the
   context of real category-version workloads below, not as a kernel-first gate.
@@ -180,6 +187,7 @@ specification work with engine smoke tests or an implementation spike. Task numb
 - [ ] T147 Deliver `Filtered(Mod_R)@0` through its actual formal construction and specified native interface; Selected filtration, associated graded quotient and induced maps; split-frame comparison.
 - [ ] T148 Deliver `Super(Mod_R)@0` through its actual formal construction and specified native interface; Actual parity grading and signed tensor and symmetry.
 - [ ] T149 Deliver `Ch(Mod_R)@0` through its actual formal construction and specified native interface; Bounded complexes, chain maps/homotopies, actual homology quotients, tensor/cofiber model and selected resolutions.
+- [ ] T154 Deliver `CyclicModules(R)@0` using the actual rank-one-cover property and the full inclusion into Modules(R); the original residue reading and its annihilator/cardinality/carrier continuations in tests/spike/modules.cas are required. Use the existing module, coefficient-map, ideal and free-cover operations.
 - [ ] T150 Deliver `Fun(BG,Mod_R)@0` through its actual formal construction and specified native interface; Actual finite group-module actions, invariants/coinvariants with defining maps and adjunctions.
 
 ### C. Algebraic and symbolic spike recovery

@@ -1,0 +1,45 @@
+-- From Sage Extensions tests/categories/test_module_universal_constructions.sage.
+let R := ℤ in Rings
+let M := FreeModule(R, Fin(2))
+let N := FreeModule(R, Fin(1))
+let p := (x, y) ↦ x in Hom(M, N)
+let q := (x, y) ↦ y in Hom(M, N)
+let diag := t ↦ (t, t) in Hom(N, M)
+let E := Equalizer(p, q)
+let j := E.leg(0)
+let l := E.factor(diag)
+test module_universal.equalizer.rank "The diagonal is a free module of rank one":
+  assert E.obj().rank() = 1
+test module_universal.equalizer.equation "The two actual projections agree on the equalizer":
+  assert p ∘ j = q ∘ j
+test module_universal.equalizer.factor "The actual diagonal factors through its defining mono":
+  assert j ∘ l = diag
+test module_universal.equalizer.unique "The factor of the equalizing inclusion is identity":
+  assert E.factor(j) = id(E.obj())
+
+let a := t ↦ (t, 0) in Hom(N, M)
+let b := t ↦ (0, t) in Hom(N, M)
+let sum := (x, y) ↦ x+y in Hom(M, N)
+let Q := Coequalizer(a, b)
+let pi := Q.leg(1)
+let d := Q.factor(sum)
+test module_universal.coequalizer.rank "The quotient by the antidiagonal is isomorphic to Z":
+  assert Q.obj().rank() = 1
+test module_universal.coequalizer.equation "The actual projection identifies the two basis inclusions":
+  assert pi ∘ a = pi ∘ b
+test module_universal.coequalizer.factor "The sum descends through that same projection":
+  assert d ∘ pi = sum
+test module_universal.coequalizer.iso "The descended sum is bijective since its kernel is the relation submodule":
+  assert d.is_isomorphism()
+test module_universal.coequalizer.unique "The factor of the universal projection is identity":
+  assert Q.factor(pi) = id(Q.obj())
+
+let zero := t ↦ 0 in Hom(N, N)
+let twice := t ↦ 2*t in Hom(N, N)
+test module_universal.zero_equalizer "The integer kernel of doubling is the zero module":
+  assert |Equalizer(zero, twice).obj()| = 1
+let Q2 := Coequalizer(zero, twice)
+test module_universal.residue_coequalizer "The quotient by 2Z has two points":
+  assert |Q2.obj()| = 2
+test module_universal.residue_projection "The actual quotient map kills precisely the relation on the two arrows":
+  assert Q2.leg(1) ∘ zero = Q2.leg(1) ∘ twice
