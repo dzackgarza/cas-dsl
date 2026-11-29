@@ -1,0 +1,18 @@
+-- FR-014 / #10: checked formal objects and their actual selected data.
+-- Run with the normal and the empty manifest; no leaf call or engine launch.
+let R5 := ZMod(5) in CommutativeRings
+let RZ := ℤ in CommutativeRings
+let RR := ℝ in CommutativeRings
+let B5 := BasedVec(R5, 3)
+let BZ := BasedVec(RZ, 2)
+let BR := BasedVec(RR, 1)
+let B0 := BasedVec(RR, 0)
+inspect B5
+inspect BZ
+inspect BR
+inspect B0
+inspect R5
+#explain_route |B5|
+#explain_route |BZ|
+#explain_route |BR|
+#explain_route |B0|
