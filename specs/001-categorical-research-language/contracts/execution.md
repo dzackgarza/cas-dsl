@@ -93,9 +93,14 @@ wrap each actual resolved callable, its checked input restriction and dependent
 result/codec layout in InterfacePort, retaining its category expression,
 version, operation and input. Manifest.admit checks the exact quadruple and
 returns those same checked payloads, using the existing route resolver for
-preferred routes. The publication command at tools/export_interfaces.lean
-projects the same resolved ports through InterfacePort.publication and writes
-the actual signature/layout data; use it with the contract owner's exporter.
+preferred routes. The contract owner exports the accepted typed mathematical declarations
+directly, before a kernel exists. Establish the first concrete typed port
+descriptions at the contract boundary, shared by the direct Lean client.
+The checked publication probe then projects these same resolved ports
+through InterfacePort.publication; it supplies the actual signature/layout
+data to the contract owner's exporter. A source-only declaration snapshot
+contains no asserted executable versions. Neither the formal snapshot nor
+the checked publication is an independent mathematical registry.
 Never infer a pair from independent lists of operation and input names, or
 read exported JSON into the semantic kernel. The cardinality operation is
 fun.sets.cardinality at its actual Core(Sets) source, not a duplicate

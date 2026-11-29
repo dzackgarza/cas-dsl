@@ -41,6 +41,7 @@ atom        = identifier | numeral | string | "(" expression ")"
             | "{" expression "|" identifier "∈" expression ["," expression] "}"
             | "{" expression {"," expression} "," "..." ["," expression] "}"
             | "{" [graphEntries] "}" ":" expression
+            | "{" graphEntries "}" (* expected finite indexed family type required *)
             | "(" expression "," expression {"," expression} ")"
             | "[" arguments {";" arguments} "]"
             | "|" expression "|"
