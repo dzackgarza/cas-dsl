@@ -40,6 +40,7 @@ root and enumeration expectations. Establish their actual formal admission
 at the affected declarations. The initial exact algebraic workloads should work
 before general symbolic set or calculus support; the entire recovery scope
 remains required, together with the original full-B0 and later parity scope.
+The first product supplies the ordinary categorical construction and morphism calculus on concrete domains, including the actual basic CAS construction families in the category-local specifications. That is a requirement independent of the spike. Specialized research workloads and full parity follow their foundational interfaces; the complete original scope remains due.
 
 ## User Scenarios & Testing *(mandatory)*
 
