@@ -187,6 +187,25 @@ The latter covers the original notebooks, specification, roundtrip and
 end-to-end tests and Lean tests, including the expanded spike at 32e6872.
 Reuse that inventory rather than invent a second list.
 
+Its companion [statement-to-operation derivation](https://github.com/dzackgarza/lean-cas-dsl/blob/db211fb/specs/001-categorical-research-language/research/category-scope.md)
+and [source routes](https://github.com/dzackgarza/lean-cas-dsl/blob/db211fb/specs/001-categorical-research-language/research/workload-routes.json)
+are the requirements evidence for the original workload. Derive the
+category API backwards from the actual source definitions, assertions
+and later uses of their maps and results. For example, the R01
+annihilator requires the selected quotient scalar map, restricted
+module, core invariant to discrete ideal objects and actual principal
+ideal comparison. It does not require a general ideal decomposition
+or lattice algorithm. P13 requires the actual root multiset and its
+multiplicity/size/support maps, rather than a new factorization result
+ontology. RX-LIFT requires the actual typed carrier/value morphisms,
+restriction object, forward/inverse comparisons and induced factors
+with the selected cone; a numerical kernel alone cannot realize it.
+The early category versions are the closure of these requirements and
+the concrete basic CAS construction questions, not a list of all
+mathematically possible methods. The latter source of requirements
+does not make unrelated categories prerequisites for spike recovery.
+
+
 Its 157 computational rows include 92 carried by the then fixed workloads,
 9 partly carried and 56 not carried; the inventory also identifies 38
 non-category features and 18 spike ceilings. These are archival counts,

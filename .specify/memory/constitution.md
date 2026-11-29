@@ -256,10 +256,15 @@ actual mapping objects, structural functor actions and classifier lifts,
 finite diagram limits and colimits with mediators, subobjects and
 quotients, free and chosen presentations, tensor/dual and scalar change,
 actions, and elementary graded, filtered and complex objects.
-Use the existing mathematical foundations and actual basic CAS
-construction interfaces (including Sage's source evidence) to determine
-the initial mathematical API at its generating owner. Close it under
-actual parameter, output and map dependencies. The first versions admit
+Work backwards from the actual mathematical computations in the fixed
+acceptance and spike sources and from concrete basic CAS construction
+interfaces, including their subsequent categorical uses. Derive the
+mathematical API at its generating owner by closing those requirements
+under actual parameter, output, selected comparison and map dependencies.
+An introduction version is the earliest concrete domain needed by that
+closure. An additional common-CAS construction must have its own native
+source and mathematical-use basis; its existence does not make it a
+dependency of an unrelated spike question. The first versions admit
 concrete ordinary domains; they do not require general algorithms on
 arbitrary higher or infinite objects.
 
@@ -397,4 +402,4 @@ work order within these invariants. Owner directions prevail. Amend durable
 principles through an explicit owner decision and an ordinary versioned source
 change, using semantic versioning and reconciling affected requirements.
 
-**Version**: 3.9.0 | **Ratified**: 2026-11-28 | **Last Amended**: 2026-11-29
+**Version**: 3.10.0 | **Ratified**: 2026-11-28 | **Last Amended**: 2026-11-29
