@@ -167,7 +167,7 @@ The fixture uses the full factorization equations, not a particular
 choice of native labels for a quotient.
 
 The selected finite structured-map cases in
-[finite-structured-maps-v0.cas](../../tests/category-versions/finite-structured-maps-v0.cas)
+[finite-structured-maps-v0.cas](../../../tests/category-versions/finite-structured-maps-v0.cas)
 use the ordinary arrow, slice, coslice, pointed and core constructions,
 as demanded by the maintained [native construction tests](https://github.com/dzackgarza/sage-extensions/blob/576a2f3fc6f7328c7246135609f0a5ecef02cd1a/tests/categories/test_arrow_slice_and_core_categories_of_sets.sage).
 ArrowMap(f,g,a,b) denotes the square b f = g a with its actual two components,
@@ -182,7 +182,7 @@ wedge is the coproduct in pointed sets, with the given two base points
 identified; it has 3+2−1 points. Its actual injections are pointed maps.
 A triangle or square that fails its defining equation is not a morphism of
 that category. The independent module cases
-[module-universal-v1.cas](../../tests/category-versions/module-universal-v1.cas)
+[module-universal-v1.cas](../../../tests/category-versions/module-universal-v1.cas)
 recover the maintained [ordinary module constructions](https://github.com/dzackgarza/sage-extensions/blob/576a2f3fc6f7328c7246135609f0a5ecef02cd1a/tests/categories/test_module_universal_constructions.sage):
 the selected free module on Fin(n), abstract linear maps, equalizer and
 coequalizer in the fixed module category, their actual legs and factors.
