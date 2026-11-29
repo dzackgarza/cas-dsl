@@ -40,11 +40,11 @@ the contract. All original mathematical acceptance remains due.
 
 ## Common kernel (develop with the category versions)
 
-- [ ] T003 Implement the common Lean kernel in CasElaborator/ against the frozen
-  contract and actual typed upstream declarations. First provide the persistent
-  checked Lean invocation/session API, using actual selected constructions and
-  registrations, and run the first real category computation. Use the same API
-  for all subsequent leaves. Implement complete generic reading, typed catalogue
+- [ ] T003 Implement the common Lean kernel in CasElaborator/ using the actual
+  typed upstream declarations. Co-develop the first persistent checked Lean
+  invocation/session API with T002 and the first finite category leaf, run their
+  real computations, and freeze and pin the jointly tested contract before
+  extending this same API to subsequent category versions. Implement complete generic reading, typed catalogue
   loading and source-dependent admission/registered proof discharge, exact
   first-binding inheritance and whole-family comparison or permitted designation,
   constructor-functor object/map actions, numeral/literal maps, selected
@@ -58,10 +58,13 @@ the contract. All original mathematical acceptance remains due.
   works, implement generic elaboration of the fixed DSL over that API and the
   selective public .cas acceptance driver and normal test recipes. Test the actual
   reading/dispatch/continuation mechanism separately from numerical correctness.
-  Consume the contract's InterfacePort and Manifest.admit over the actual
-  resolved typed port data; write tools/export_interfaces.lean to export that
-  very relation through InterfacePort.publication. The declaration exporter
-  attaches actual structural owners and complete signatures. Check exact
+  Consume the contract's shared InterfacePort and Manifest.admit over the actual
+  resolved typed port data. The contract's declaration-only reference already
+  exports accepted formal signatures and structural owners without a kernel.
+  Co-develop the concrete typed port descriptions and their publication probe
+  with T002; export that very admission relation through InterfacePort.publication.
+  The probe may live in the contract workspace or the direct Lean client;
+  it does not depend on the surface kernel. Check exact
   category/version/pair mismatch, two competing registrations, domain
   restriction, preferred-route validation and atomic rejection before
   freezing the first real interface (T002). No imported archived kernel.
