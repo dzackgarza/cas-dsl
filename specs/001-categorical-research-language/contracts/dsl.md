@@ -145,6 +145,27 @@ Z/2 under a↔0, b↔1, hence associative with identity a and both elements
 self-inverse. These prove the fixture's actual structure admissions and
 the negative semigroup case independently of any engine response.
 
+## Selected finite diagram constructions
+
+The independent source file tests/category-versions/finite-diagrams-v1.cas
+uses Equalizer(f,g) and Coequalizer(f,g) for the selected limit and colimit
+constructions of the actual diagram of parallel maps X→Y. Both retain
+the diagram, universal (co)cone and universal property. Their obj()
+projection is the actual apex. For this diagram, leg(0) and leg(1)
+denote the actual legs at X and Y respectively. For a limit they point
+from the apex; for a colimit they point to it. The indices are positions
+in the declared parallel-pair shape, not engine-specific return offsets.
+E.factor(h) for h:P→X requires f∘h=g∘h and denotes the unique map
+P→E.obj() inducing the cone with legs h and f∘h. Q.factor(k) for k:Y→Z
+requires k∘f=k∘g and denotes the unique descent Q.obj()→Z inducing
+the cocone with legs k∘f and k. On the admitted finite graphs these
+equations are decidable through the accepted formal domain. The actual
+formal diagram constructors, structure and factor projections must be
+declared at lean-categories; the selected native computation returns
+their actual dependent data through the ordinary leaf contract.
+The fixture uses the full factorization equations, not a particular
+choice of native labels for a quotient.
+
 ## Recovered spike notation and declared interfaces
 
 Use the historical [language requirements](https://github.com/dzackgarza/lean-cas-dsl/blob/db211fb/specs/001-categorical-research-language/research/spike-inventory.md#features)
@@ -265,7 +286,9 @@ before implementing their corresponding leaf ports.
   homomorphism. R[[t]]/O(t^n) denotes truncation to that precision for
   display, with the actual quotient value, not a new field. Compare
   truncated series in that quotient; [t^k]f for the untruncated f reads
-  its actual coefficient map. The coefficientwise map of formal series
+  its actual coefficient map. For the quotient by (t^n), [t^k] reads
+  the descended coefficient map only for k<n, since the ideal has
+  zero coefficients in those degrees. The coefficientwise map of formal series
   along an admitted ring inclusion retains that map. The Taylor and
   series constructors keep the actual callable coefficient descriptions
   and summability evidence rather than eager finite approximations.

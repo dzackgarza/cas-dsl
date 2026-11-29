@@ -1,0 +1,81 @@
+-- Original mathematically valid X01-X18 workloads (archive spike-inventory.json).
+-- The historical refusals are not the required outcomes on admitted domains.
+test ceiling.X01.mixed_radicals "Positive square roots multiply to sqrt(10)":
+  assert (sqrt(2) + sqrt(5))^2 = 7 + 2 · sqrt(10) in ℝ
+test ceiling.X02.nested_radical "The radicand is positive":
+  assert sqrt(1 + sqrt(2))^2 = 1 + sqrt(2) in ℝ
+
+let z := 2 + 2i in ℂ
+let ap := approximate(z, 1/1000)
+test ceiling.X03.source "Retain the exact complex source":
+  assert ap.source() = z
+test ceiling.X03.tolerance "Retain the actual positive rational request":
+  assert ap.tolerance() = 1/1000 in ℚ
+test ceiling.X03.error "The selected rational-coordinate complex value satisfies its reported bound":
+  assert 0 < ap.error_bound() and ap.error_bound() ≤ ap.tolerance() and |ap.value() - z| < ap.error_bound()
+
+let N := [1, 2; 3, 4] in Mat₂(ℤ/5)
+test ceiling.X04.determinant "1*4-2*3=-2=3 modulo five":
+  assert N.det() = 3 in ℤ/5
+test ceiling.X04.charpoly "Trace is zero and determinant three modulo five":
+  assert N.charpoly() = x² + 3 in (ℤ/5)[x]
+
+let A := {1, 2, 3} in 𝒫(ℤ)
+test ceiling.X05.union "A is an actual subset of the integer ambient":
+  assert ℤ ∪ A = ℤ
+test ceiling.X06.real_cardinal "The continuum theorem":
+  assert |ℝ| = 2^ℵ₀
+test ceiling.X06.complex_cardinal "The complex plane has continuum cardinality":
+  assert |ℂ - ℚ| = 2^ℵ₀
+test ceiling.X06.power_cardinal "Characteristic functions identify the powerset with binary sequences":
+  assert |𝒫(ℕ)| = 2^ℵ₀
+let primes := {n ∈ ℕ | n.is_prime()}
+test ceiling.X07.primes "Euclid's theorem and the natural-number inclusion":
+  assert |primes| = ℵ₀
+
+let sine := t ↦ sin(t) in ℝ → ℝ
+let recip := t ↦ 1/t in ℝ ∖ {0} → ℝ
+test ceiling.X08.sine "Evaluate the actual symbolic function":
+  assert sine(0) = 0
+test ceiling.X08.reciprocal "Evaluate in the nonzero domain":
+  assert recip(2) = 1/2
+
+let pf := x ↦ x^5 - 1 in ℚ[x]
+test ceiling.X09.factor_count "Five distinct roots over the complex field":
+  assert |((map pf to ℂ[x]) in ℂ[x] ∖ 0).factors()| = 5
+
+let p(x) := x³ - 2x + 1 in ℤ[x]
+test ceiling.X10.reducible "p=(x-1)(x²+x-1)":
+  assert (p in ℤ[x] ∖ 0).is_irreducible() = false
+test ceiling.X11.polynomial_gcd "The normalized divisibility gcd of a monic polynomial with itself":
+  assert gcd(x² + 1, x² + 1) = x² + 1 in ℤ[x]
+test ceiling.X12.squares "9 is the square of 3":
+  assert 9 ∈ {n² | n ∈ ℕ}
+test ceiling.X12.prime_squares "3 is prime":
+  assert 9 ∈ {n² | n ∈ ℕ, n.is_prime()}
+test ceiling.X12.nonprime_square "4 is not prime; its nonnegative square root is unique":
+  assert 16 ∉ {n² | n ∈ ℕ, n.is_prime()}
+test ceiling.X13.outside_bound "25≥20":
+  assert 5 ∈ {n ∈ ℤ | n² ≥ 20}
+test ceiling.X13.large_bound "The integers range from -100000 through 100000 inclusive":
+  assert |{n ∈ ℤ | n² ≤ 10000000000}| = 200001
+test ceiling.X13.large_power "Binary membership choices on 5000 distinct residues":
+  assert |𝒫(ℤ/5000)| = 2^5000
+
+let φn : ℚ³ → ℚ := (a, b, c) ↦ a·b + c
+test ceiling.X14.nonlinear_map "1*2+3=5":
+  assert φn((1, 2, 3)) = 5
+test ceiling.X15.affine_scheme "The spectrum of the polynomial algebra has its actual structure map over ℚ":
+  assert Spec ℚ[x, y] in Schemes/ℚ
+test ceiling.X16.scaling "Multiplication by two has inverse multiplication by one half":
+  assert 2ℝ = ℝ
+test ceiling.X17.arctan "Arctangent is continuous at zero and vanishes there":
+  assert lim_{t → 0} arctan(t) = 0
+
+let g := t ↦ sin(t) in ℝ → ℝ
+let Tg := (g in C^∞).taylor_expansion(0)
+test ceiling.X18.coefficient "(-1)^19/39!":
+  assert [t^39]Tg = -1/20397882081197443358640281739902897356800000000
+let truncated := map Tg to ℝ[[t]]/(t^40)
+test ceiling.X18.quotient "The actual quotient retains the coefficient in degree 39":
+  assert [t^39]truncated = [t^39]Tg
