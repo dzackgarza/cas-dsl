@@ -1,8 +1,8 @@
 -- FR-014 / #10: execute only after the inert inspection of these objects.
 let R5 := ZMod(5) in CommutativeRings
 let B5 := BasedVec(R5, 3)
-let P5 := (ℤ/5)^3 in Sets
 let c5 := based_carrier(B5)
+let P5 := target(c5)
 let e5 := presentation(c5)
 let d5 := inverse_presentation(c5)
 test discovery.finite.carrier "Three independent choices of five residues":
@@ -27,8 +27,8 @@ test discovery.finite.round_trip "Return through both actual ranking maps":
 
 let RZ := ℤ in CommutativeRings
 let BZ := BasedVec(RZ, 2)
-let PZ := Vec(ℤ, 2) in Sets
 let cZ := based_carrier(BZ)
+let PZ := target(cZ)
 let eZ := presentation(cZ)
 let dZ := inverse_presentation(cZ)
 let EZ := RankedProduct(RankedIntegers(), 2)
@@ -51,27 +51,27 @@ test discovery.countable.rank "The inverse of the selected diagonal ranking":
 test discovery.countable.round_trip "Transport both maps, not only the decoder":
   assert EBZ[EBZ.indexOf(EBZ[4])] = EBZ[4]
 
-let RR := ℝ in CommutativeRings
-let BR := BasedVec(RR, 1)
-let PR := Vec(ℝ, 1) in Sets
+let Rreal := ℝ in CommutativeRings
+let BR := BasedVec(Rreal, 1)
 let cR := based_carrier(BR)
+let PR := target(cR)
 let eR := presentation(cR)
 let dR := inverse_presentation(cR)
 test discovery.uncountable.carrier "The one-coordinate real carrier has continuum cardinality":
   assert |BR| = 2^ℵ₀
 test discovery.uncountable.inverse "The selected one-coordinate comparison is an isomorphism":
   assert eR ∘ dR = id(PR)
-let TR := view RR along «fun.commutative_rings.ring»()
-let DR := view BR along «fun.coord.from_based_module»(RR, 1)
-let MR := view DR along «fun.coord.forget»(RR, 1)
+let TR := view Rreal along «fun.commutative_rings.ring»()
+let DR := view BR along «fun.coord.from_based_module»(Rreal, 1)
+let MR := view DR along «fun.coord.forget»(Rreal, 1)
 let MTR := view MR along «fun.modules.fibre_inclusion»(TR)
 let UR := view MTR along «fun.modules.underlying»()
 test discovery.uncountable.other_inverse "The same two maps also compose to the identity on the actual module carrier":
   assert dR ∘ eR = id(UR)
 
-let B0 := BasedVec(RR, 0)
-let P0 := Vec(ℝ, 0) in Sets
+let B0 := BasedVec(Rreal, 0)
 let c0 := based_carrier(B0)
+let P0 := target(c0)
 let e0 := presentation(c0)
 let d0 := inverse_presentation(c0)
 let E0 := RankedSingleton(P0)
@@ -80,9 +80,9 @@ test discovery.zero.carrier "The empty power has one point independently of its 
   assert |B0| = 1
 test discovery.zero.inverse "The selected inverse comparison is defined at the singleton":
   assert e0 ∘ d0 = id(P0)
-let T0 := view RR along «fun.commutative_rings.ring»()
-let D0 := view B0 along «fun.coord.from_based_module»(RR, 0)
-let M0 := view D0 along «fun.coord.forget»(RR, 0)
+let T0 := view Rreal along «fun.commutative_rings.ring»()
+let D0 := view B0 along «fun.coord.from_based_module»(Rreal, 0)
+let M0 := view D0 along «fun.coord.forget»(Rreal, 0)
 let MT0 := view M0 along «fun.modules.fibre_inclusion»(T0)
 let U0 := view MT0 along «fun.modules.underlying»()
 test discovery.zero.other_inverse "The same two maps also compose to the identity on the actual module carrier":

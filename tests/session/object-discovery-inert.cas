@@ -2,11 +2,11 @@
 -- Run with the normal and the empty manifest; no leaf call or engine launch.
 let R5 := ZMod(5) in CommutativeRings
 let RZ := ℤ in CommutativeRings
-let RR := ℝ in CommutativeRings
+let Rreal := ℝ in CommutativeRings
 let B5 := BasedVec(R5, 3)
 let BZ := BasedVec(RZ, 2)
-let BR := BasedVec(RR, 1)
-let B0 := BasedVec(RR, 0)
+let BR := BasedVec(Rreal, 1)
+let B0 := BasedVec(Rreal, 0)
 inspect B5
 inspect BZ
 inspect BR

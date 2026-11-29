@@ -354,7 +354,13 @@ comparison, and its inverse is the inverse comparison followed by the
 underlying e. `presentation` and `inverse_presentation` are the already
 specified selections of those two maps. This is a required generic
 mathematical comparison at the formal owner, not an engine name or a
-specialized cardinality method. Both composites are identities by the inverse
+specialized cardinality method. The target is the actual registered set vector
+object `Vec(U(R),n)` (the function type Fin n → U(R)), where U(R) is the
+selected coefficient carrier. `target(c)` projects the retained target of the
+selected comparison, not an independent construction with an equal-looking
+carrier. The source of this comparison is the carrier obtained through the
+selected BasedModule → Coord → Mod_R → total modules → Sets route.
+Both composites are identities by the inverse
 laws of e and the finite-support comparison. The source cases use the standard
 frame, including the empty one; changing to a different chosen frame changes
 the actual comparison maps even if the cardinality is unchanged.
@@ -362,7 +368,11 @@ the actual comparison maps even if the cardinality is unchanged.
 `RankedResidues(p)` selects the usual Fin(p) ranking of the nonzero-modulus
 residue set by the canonical representative 0,…,p−1.
 `RankedProduct(E,n)` is the chosen ranking of a Cartesian power of the
-already ranked carrier of E, with the ordered index Fin(n).
+already ranked carrier of E, with the ordered index Fin(n), using the same
+registered set vector construction and actual factor carrier. In the residue
+case the factor is the carrier of the selected ZMod(p) ring; in the integer
+case it is the selected integer carrier. Transport requires the actual
+comparison target to be that carrier, not merely a set of equal size.
 For a finite carrier, use the mixed-radix ranking, with the last coordinate
 least significant. For a denumerable carrier and positive n, rank tuples of
 factor ranks in order of increasing total rank, then lexicographically among
