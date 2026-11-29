@@ -25,18 +25,21 @@ Read the active feature's [specification](specs/001-categorical-research-languag
 and [tasks](specs/001-categorical-research-language/tasks.md).
 Follow [CONTRIBUTING.md](CONTRIBUTING.md).
 
-Choose a concrete mathematical workload from the [integration milestones](specs/001-categorical-research-language/category-versions.md)
-and use the category-local specs and engine research. Establish the exact
-selected formal inputs, outputs, maps, dependent hypotheses and actual
-required computations. The structural category graph explains mathematical
-inheritance; it is not a serial schedule. Co-develop the finite set and
-subobject interfaces, then grow the broad graph of elementary algebra,
-modules and their maps. Extend each concrete domain as the required spike
-and successor workloads demand. Use existing CAS calls, retaining their
-actual native results and selected maps. Work on the common Lean runtime
-with real category implementations and establish the public contract with
-the first one. Execute the same independent literal mathematics through
-surface elaboration once the checked path works.
+Choose the next closed ordinary construction domain in the [integration milestones](specs/001-categorical-research-language/category-versions.md)
+and use its category-local specification and comparative native research.
+Establish the actual mapping objects, operations, universal maps, functor
+actions, selected parameters and mathematical comparisons. Build the finite
+set, diagram, subquotient and pointed/slice interfaces first, then the broad
+elementary algebra, module, free-presentation, tensor, scalar-change, action,
+grading, filtration and complex interfaces. The structural category graph is
+not a serial schedule: co-develop the actual dependencies. Fixed source
+acceptance checks these interfaces and extends their domains. Specialized
+research algorithms follow the ordinary mathematical machinery they consume.
+
+Use existing CAS calls and retain the actual native results and maps. Grow
+the common Lean runtime and public contract with these real category
+implementations. Execute the same independent mathematics through the public
+session once the checked path works.
 
 Use the current shared Lean/Mathlib closure and work directly on main. Follow
 the native Spec Kit implement/converge workflow and
