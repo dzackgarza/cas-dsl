@@ -275,7 +275,10 @@ Use the exact source workloads linked in category-versions.md; selected domain c
 
 - [ ] T153 Recover object-directed mathematical obligation and construction
   discovery (FR-014, [#10](https://github.com/dzackgarza/cas-dsl/issues/10)).
-  Specify the independent public inspection source cases at the kernel owner.
+  Use the independent [public source cases](../../tests/category-versions/object-discovery.cas),
+  [inert normal/empty-manifest inspection](../../tests/session/object-discovery-inert.cas)
+  and [missing-evidence control](../../tests/session/object-discovery-missing-evidence.cas),
+  with their exact [source contract](contracts/dsl.md#object-directed-discovery-and-selected-carrier-comparisons).
   Derive available constructions, hypotheses, inherited routes, selected
   comparisons and realization status from the actual checked object and
   catalogue; inspection is inert. Execute the selected-basis GF(5)^3 and

@@ -28,7 +28,7 @@ statement   = "let" identifier [":" expression] ":=" expression
             | "let" identifier "(" patterns ")" (":=" | "=") expression
             | "assume" identifier ":" expression
             | "context" "do" {item} "end"
-            | "inspect" "assumptions"
+            | "inspect" "assumptions" | "inspect" expression
             | "assert" ["implemented"] expression ["using" "(" expression ")"]
             | "#capabilities" | "#capability_gaps" | "#canonical_maps"
             | "#explain_route" expression | expression ;
@@ -314,6 +314,95 @@ the supported Lean client; document-order rerun uses the same live
 session. Preserve the full independent display, diagnostic, failure
 and extension behavior of the original spike; the archived private
 runtime, installers and provider-specific routes are not the architecture.
+
+## Object-directed discovery and selected carrier comparisons
+
+FR-014 and [issue #10](https://github.com/dzackgarza/cas-dsl/issues/10)
+recover the object-directed query of the original
+[Spec Core workflow](https://github.com/dzackgarza/lattice-research/blob/67c244a011c24c8870a9d84c7f1210add1457e92/category_specs/spec_core/README.md).
+The independent [source cases](../../../tests/category-versions/object-discovery.cas)
+and [inert inspection control](../../../tests/session/object-discovery-inert.cas)
+fix the selected objects, operations, comparisons and continuation questions.
+
+`inspect X` reads the checked occurrence or category expression X. It exposes
+its actual category/family parameters, selected structure and declaration
+references, and its mathematical constructors and available operations, including
+inherited ones. For each operation it presents the complete domain, codomain,
+dependent parameters and hypotheses, what the checked data actually discharge,
+what hypotheses still need evidence, the surviving structural routes and their
+actual comparison or designation, and the available computational realizations.
+A mathematical operation with no eligible realization remains discoverable.
+A construction that needs a missing hypothesis is distinguished from an
+available construction with no realization. `#explain_route expression`
+uses the same checked reading and route information without running the
+expression. Neither query creates a second context, introduces a proof,
+constructs a backend value, or launches an engine. A backend self-description
+cannot supply the mathematical fields.
+
+For commutative R and n a natural number, `BasedVec(R,n)` selects the actual
+object of BasedModule R (Fin n) whose underlying module is the vector module
+`Vec(R,n)` and whose augmentation is the standard linear isomorphism
+from Fin n →₀ R to Fin n → R. Use the existing
+[BasedModule construction](https://github.com/dzackgarza/lean-categories/blob/main/LeanCategories/Modules/TruncatedResolutions.lean),
+the actual `Finsupp.linearEquivFunOnFinite R R (Fin n)` (also used by
+[the based-lattice construction](https://github.com/dzackgarza/lean-categories/blob/main/LeanCategories/Lattices/Valued/Based.lean)),
+and the registered module vector object. For any selected finite based module
+B with frame e, `based_carrier(B)` denotes the selected underlying-set
+isomorphism from its actual module carrier to the finite Cartesian power of R.
+Its forward map is the underlying e⁻¹ followed by the finite-support
+comparison, and its inverse is the inverse comparison followed by the
+underlying e. `presentation` and `inverse_presentation` are the already
+specified selections of those two maps. This is a required generic
+mathematical comparison at the formal owner, not an engine name or a
+specialized cardinality method. Both composites are identities by the inverse
+laws of e and the finite-support comparison. The source cases use the standard
+frame, including the empty one; changing to a different chosen frame changes
+the actual comparison maps even if the cardinality is unchanged.
+
+`RankedResidues(p)` selects the usual Fin(p) ranking of the nonzero-modulus
+residue set by the canonical representative 0,…,p−1.
+`RankedProduct(E,n)` is the chosen ranking of a Cartesian power of the
+already ranked carrier of E, with the ordered index Fin(n).
+For a finite carrier, use the mixed-radix ranking, with the last coordinate
+least significant. For a denumerable carrier and positive n, rank tuples of
+factor ranks in order of increasing total rank, then lexicographically among
+tuples of that total. Each total has finitely many tuples; every tuple occurs
+exactly once, and hence this is a bijection with ℕ. For n=0 the carrier is a
+singleton regardless of the original factor. These are selected instances
+of the actual RankingData and realized-position interface, not a requirement
+to enumerate an arbitrary countable type. `RankedTransport(E,c)`, for E a
+ranking on the codomain of a selected isomorphism c, transports its ranking
+to the domain using rank_E ∘ c.forward and c.inverse ∘ unrank_E.
+The inverse equations follow from the two original pairs of inverse equations.
+The mathematical owner must expose these existing constructions at their
+actual signatures; the provider uses the selected maps, not an unrelated
+native iteration order.
+
+**Independent inspection expectations.** For the four checked objects in
+object-discovery-inert.cas, run inspection with the normal manifest and with
+tests/session/empty-leaves.json. Check the actual typed category, selected
+frame, carrier comparison and cardinality applicability in both runs. Check
+the same actual declaration and surviving routes in both: the frame and
+finite-support comparison lead to the existing set cardinality functor
+from Core(Sets) to Cardinals. For the finite and denumerable coefficients
+the selected product ranking followed by transport supplies both maps;
+for the positive-rank real carrier no ranking into ℕ is possible (projection
+onto its first coordinate has the section putting that coordinate in the
+first position and zero in the others, so its cardinal is at least that of
+ℝ). For the rank-zero real module the empty power is a singleton and its
+unique Fin(1) ranking is available without any ranking of ℝ. Countability
+or freeness alone does not select a ranking. Under the empty manifest
+the valid cardinality and ranking computations have no installed
+realization; their mathematical signatures and applicability are unchanged.
+No inspection call may invoke the leaf. With the normal manifest, execute
+the literal continuations of object-discovery.cas. The positive finite
+rank and rank-zero cases must preserve both directions of the selected
+comparison and consume its actual maps. The [missing-evidence control](../../../tests/session/object-discovery-missing-evidence.cas)
+asks for an inverse at an arbitrary rational point without nonzero
+evidence: it must report the unsupplied unit/nonzero hypothesis rather
+than missing realization, and must not dispatch an inverse. All of these
+are the recovered post-baseline #10 obligation, not a new prerequisite to
+the first ordinary category computation.
 
 ## Reading and execution
 

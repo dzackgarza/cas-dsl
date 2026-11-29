@@ -1,0 +1,91 @@
+-- FR-014 / #10: execute only after the inert inspection of these objects.
+let R5 := ZMod(5) in CommutativeRings
+let B5 := BasedVec(R5, 3)
+let P5 := (ℤ/5)^3 in Sets
+let c5 := based_carrier(B5)
+let e5 := presentation(c5)
+let d5 := inverse_presentation(c5)
+test discovery.finite.carrier "Three independent choices of five residues":
+  assert |B5| = 125
+test discovery.finite.inverse "The two selected carrier maps are inverse":
+  assert e5 ∘ d5 = id(P5)
+let T5 := view R5 along «fun.commutative_rings.ring»()
+let D5 := view B5 along «fun.coord.from_based_module»(R5, 3)
+let M5 := view D5 along «fun.coord.forget»(R5, 3)
+let MT5 := view M5 along «fun.modules.fibre_inclusion»(T5)
+let U5 := view MT5 along «fun.modules.underlying»()
+test discovery.finite.other_inverse "The same two maps also compose to the identity on the actual module carrier":
+  assert d5 ∘ e5 = id(U5)
+let E5 := RankedProduct(RankedResidues(5), 3)
+let EB5 := RankedTransport(E5, c5)
+test discovery.finite.unrank "42=1*25+3*5+2, using the actual carrier map":
+  assert e5(EB5[42]) = (1, 3, 2) in P5
+test discovery.finite.rank "The same inverse carrier map and mixed-radix ranking":
+  assert EB5.indexOf(d5((1, 3, 2))) = 42
+test discovery.finite.round_trip "Return through both actual ranking maps":
+  assert EB5[EB5.indexOf(EB5[42])] = EB5[42]
+
+let RZ := ℤ in CommutativeRings
+let BZ := BasedVec(RZ, 2)
+let PZ := Vec(ℤ, 2) in Sets
+let cZ := based_carrier(BZ)
+let eZ := presentation(cZ)
+let dZ := inverse_presentation(cZ)
+let EZ := RankedProduct(RankedIntegers(), 2)
+let EBZ := RankedTransport(EZ, cZ)
+test discovery.countable.carrier "A positive finite power of the integers is denumerable":
+  assert |BZ| = ℵ₀
+test discovery.countable.inverse "The actual frame and finite-support comparison are inverse":
+  assert eZ ∘ dZ = id(PZ)
+let TZ := view RZ along «fun.commutative_rings.ring»()
+let DZ := view BZ along «fun.coord.from_based_module»(RZ, 2)
+let MZ := view DZ along «fun.coord.forget»(RZ, 2)
+let MTZ := view MZ along «fun.modules.fibre_inclusion»(TZ)
+let UZ := view MTZ along «fun.modules.underlying»()
+test discovery.countable.other_inverse "The same two maps also compose to the identity on the actual module carrier":
+  assert dZ ∘ eZ = id(UZ)
+test discovery.countable.unrank "The fifth rank tuple is (1,1); each factor rank 1 denotes -1":
+  assert eZ(EBZ[4]) = (-1, -1) in PZ
+test discovery.countable.rank "The inverse of the selected diagonal ranking":
+  assert EBZ.indexOf(dZ((-1, -1))) = 4
+test discovery.countable.round_trip "Transport both maps, not only the decoder":
+  assert EBZ[EBZ.indexOf(EBZ[4])] = EBZ[4]
+
+let RR := ℝ in CommutativeRings
+let BR := BasedVec(RR, 1)
+let PR := Vec(ℝ, 1) in Sets
+let cR := based_carrier(BR)
+let eR := presentation(cR)
+let dR := inverse_presentation(cR)
+test discovery.uncountable.carrier "The one-coordinate real carrier has continuum cardinality":
+  assert |BR| = 2^ℵ₀
+test discovery.uncountable.inverse "The selected one-coordinate comparison is an isomorphism":
+  assert eR ∘ dR = id(PR)
+let TR := view RR along «fun.commutative_rings.ring»()
+let DR := view BR along «fun.coord.from_based_module»(RR, 1)
+let MR := view DR along «fun.coord.forget»(RR, 1)
+let MTR := view MR along «fun.modules.fibre_inclusion»(TR)
+let UR := view MTR along «fun.modules.underlying»()
+test discovery.uncountable.other_inverse "The same two maps also compose to the identity on the actual module carrier":
+  assert dR ∘ eR = id(UR)
+
+let B0 := BasedVec(RR, 0)
+let P0 := Vec(ℝ, 0) in Sets
+let c0 := based_carrier(B0)
+let e0 := presentation(c0)
+let d0 := inverse_presentation(c0)
+let E0 := RankedSingleton(P0)
+let EB0 := RankedTransport(E0, c0)
+test discovery.zero.carrier "The empty power has one point independently of its coefficient carrier":
+  assert |B0| = 1
+test discovery.zero.inverse "The selected inverse comparison is defined at the singleton":
+  assert e0 ∘ d0 = id(P0)
+let T0 := view RR along «fun.commutative_rings.ring»()
+let D0 := view B0 along «fun.coord.from_based_module»(RR, 0)
+let M0 := view D0 along «fun.coord.forget»(RR, 0)
+let MT0 := view M0 along «fun.modules.fibre_inclusion»(T0)
+let U0 := view MT0 along «fun.modules.underlying»()
+test discovery.zero.other_inverse "The same two maps also compose to the identity on the actual module carrier":
+  assert d0 ∘ e0 = id(U0)
+test discovery.zero.ranking "The sole ranked point has index zero":
+  assert EB0.indexOf(EB0[0]) = 0
