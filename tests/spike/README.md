@@ -110,6 +110,8 @@ mathematical value such as zero or an execution gap in a valid operation.
 
 | File | Expected outcome |
 | --- | --- |
+| noncontinuous-identity.cas | Reject the proposed continuous arrow: the inverse image of the Sierpiński open singleton is not open in the indiscrete source. |
+| noninjective-fixed-subset-action.cas | Reject the proposed fixed-cardinality subset action: its map identifies distinct source elements and is not a mono. |
 | singular-inverse.cas | Rejection of the demanded inverse: the matrix does not admit the required units refinement. |
 | vector-product.cas | Rejection of multiplicative fold on the selected ordinary vector-space structure, which has only the relevant additive operation. |
 | nonconvergent-limit.cas | The required convergence domain is not admitted; no limit computation returns a real value. |
