@@ -188,13 +188,19 @@ before implementing their corresponding leaf ports.
   real reading; on the complex domain the principal branch is selected,
   with the positive imaginary root on the negative real axis. Exact
   algebraic points carry the selected inclusion into the real or complex
-  field. For approximate(x, ε), admit ε as a positive rational and
-  return the selected exact source x, rational value q, requested ε
-  and a rational positive error bound δ ≤ ε with |q-x| < δ. The named
-  projections source(), value(), tolerance() and error_bound() read
-  those actual fields. The approximation result is not itself a
-  scalar or proof. The historical map x to ℝ/O(ε) notation is an alias
-  for this choice-bearing request, not formation of a quotient ring.
+  field. For approximate(x, ε), admit ε as a positive rational.
+  On the real reading the result retains the exact source x,
+  rational value q, requested ε and a positive rational error
+  bound δ ≤ ε with abs(q−x)<δ. On the complex reading
+  (original FR-078), its value is a+ib in ℂ with a,b∈ℚ,
+  selected from the actual rational-coordinate approximation
+  fibre over (x,ε), with abs((a+ib)−x)<δ. Retain both rational
+  coordinates and the original exact complex source. The named
+  projections source(), value(), tolerance() and error_bound()
+  read the actual fields/value projection in the selected domain.
+  The approximation fibre point is not itself a scalar or a proof.
+  The historical map x to ℝ/O(ε) notation is an alias for the
+  real choice-bearing request, not formation of a quotient ring.
 - For a selected commutative R, PrincipalIdeal(R,a) denotes
   Ideal.span {a} as a point of the ideal inclusion category.
   When the selected R is supplied in Rings, use its actual admitted
@@ -220,7 +226,12 @@ before implementing their corresponding leaf ports.
   the empty family for the selected zero ideal) use that same
   mathematical operation. An explicit R parameter or selected
   family determines a general ring reading; a general GCD-domain
-  divisibility operation is a different declared interpretation.
+  divisibility operation uses the meet of associate classes with
+  the selected normalization. On ℤ[x] the polynomial gcd uses
+  this interpretation, not a presumption that every generated
+  ideal is principal; for field polynomials the two agree.
+  The irreducibility predicate uses the actual polynomial
+  ring, not its coefficient field after an implicit conversion.
   No arbitrary binary morphism admits extra positional arguments.
   Associative/unital folds require the selected coherent structure,
   and unordered finite-family operations also require the declared
