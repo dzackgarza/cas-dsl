@@ -107,3 +107,29 @@ test spike.P17.one_factors "A unit has no irreducible factors":
   assert factorOne.factors_with_multiplicity().size() = 0
 test spike.P17.negative_content "The nonunit constant factor two is retained over integers":
   assert factorNeg.factors_with_multiplicity().support() = {2, x + 1} in 𝒫(ℤ[x])
+
+let p5Q := map p5 to ℚ[x]
+let p5C := map p5Q to ℂ[x]
+let factZ := (p5 in ℤ[x] ∖ 0).factorization()
+let factQ := (p5Q in ℚ[x] ∖ 0).factorization()
+let factC := (p5C in ℂ[x] ∖ 0).factorization()
+test spike.P15.integer_roots "The quadratic factors have no rational roots":
+  assert (p5 in ℤ[x] ∖ 0).roots() = {1}
+test spike.P15.rational_factors "The quadratic factors are irreducible over Q by their nonsquare discriminants":
+  assert factQ.factors_with_multiplicity().support() = {x-1, x²-2, x²+1} in 𝒫(ℚ[x])
+test spike.P15.complex_factors "The five monic linear factors have the prescribed distinct roots":
+  assert factC.factors_with_multiplicity().support() = {x-1, x-√2, x+√2, x-i, x+i} in 𝒫(ℂ[x])
+test spike.P15.full_integer_factorization "Multiply the actual unit and all factors with multiplicities":
+  assert factZ.product() = p5
+test spike.P15.full_rational_factorization "Multiply the actual factors over the selected rational field":
+  assert factQ.product() = p5Q
+test spike.P15.full_complex_factorization "Multiply the actual factors over the selected complex field":
+  assert factC.product() = p5C
+test spike.P15.complex_multiplicity "All five linear factors occur with multiplicity one":
+  assert factC.factors_with_multiplicity().size() = 5
+let pin(x) := x² in ℚ[x]
+let pcomp(x) := pin(x) + 1 in ℚ[x]
+test spike.P18.substitution "Substitution into pin and addition of one":
+  assert pcomp(2) = 5 in ℚ
+test spike.P18.substitution_zero "The constant term is one":
+  assert pcomp(0) = 1 in ℚ

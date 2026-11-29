@@ -55,3 +55,14 @@ test spike.N29.zero "Zero is not a prime element":
   assert (0 in ℤ).is_prime() = false
 test spike.N29.unit "A unit is not a prime element":
   assert (1 in ℤ).is_prime() = false
+
+test spike.N23.braced_power "The braced exponent denotes the natural exponent":
+  assert 2^{3} = 8 in ℤ
+test spike.N23.braced_thousand "The original braced-exponent spelling":
+  assert 10^{3} = 1000 in ℤ
+test spike.N23.braced_reciprocal "Division after the power":
+  assert 1/10^{2} = 1/100 in ℚ
+test spike.N29.positive_prime "Seven is prime in the integer ring":
+  assert (7 in ℤ).is_prime()
+test spike.N29.positive_composite "Eight equals two times four":
+  assert (8 in ℤ).is_prime() = false

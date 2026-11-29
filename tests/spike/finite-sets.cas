@@ -34,3 +34,8 @@ test spike.F16.double_product "Two times four times six":
 let Q := {1/2, 1/3} in 𝒫(ℚ)
 test spike.F16.rational_sum "Common denominator six":
   assert ∑_{a ∈ Q} a = 5/6 in ℚ
+
+test spike.F08.power_literal "Three independent binary choices in the explicit powerset spelling":
+  assert |2^{1, 2, 3}| = 8
+test spike.F01.not_subset "One belongs to A and does not belong to B":
+  assert (A ⊆ B) = false

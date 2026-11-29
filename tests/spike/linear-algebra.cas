@@ -64,3 +64,8 @@ test spike.W09.image "Its three columns are a basis":
 let expected((x, y, z)) := 4x + 2y - 2z in V → U
 test spike.W09.whole_composite "Substitution gives the displayed linear expression":
   assert phi ∘ fh = expected
+
+let vq := (1, 0, 1) in QQ^3
+let φq: QQ^3 -> QQ := (a, b, c) |-> a + b - c
+test spike.W08.original_ascii "The original ASCII binder and vector spelling, and the vector lies in the kernel":
+  assert φq(vq) = 0

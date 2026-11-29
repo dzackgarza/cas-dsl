@@ -1,0 +1,6 @@
+let R := ℤ in Rings
+let C := ZMod(4) in CommutativeRings
+let S := view C along «fun.commutative_rings.ring»()
+let q := map integerCoefficients(C) along «fun.commutative_rings.ring»()
+let F := RestrictedRegularModule(R, S, q)
+assert F = {0, 1, 2, 3}

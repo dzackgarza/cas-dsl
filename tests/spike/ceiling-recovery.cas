@@ -79,3 +79,31 @@ test ceiling.X18.coefficient "(-1)^19/39!":
 let truncated := map Tg to ℝ[[t]]/(t^40)
 test ceiling.X18.quotient "The actual quotient retains the coefficient in degree 39":
   assert [t^39]truncated = [t^39]Tg
+
+test ceiling.X06.method "The same actual cardinality functor is read through the method spelling":
+  assert ℝ.cardinality() = 2^ℵ₀
+test ceiling.X06.binary_power "Binary-valued functions on N classify its subsets":
+  assert |2^ℕ| = 2^ℵ₀
+test ceiling.X12.nonsquare "Ten lies strictly between the squares of three and four":
+  assert 10 ∉ {n² | n ∈ ℕ}
+test ceiling.X12.two_sided "The image of doubling the integers contains negative even integers":
+  assert -6 ∈ {2n | n ∈ ℤ}
+test ceiling.X12.two_sided_odd "No integer doubled is odd":
+  assert -5 ∉ {2n | n ∈ ℤ}
+test ceiling.X13.unbounded "The exterior of a finite interval in Z is countably infinite":
+  assert |{n ∈ ℤ | n² ≥ 20}| = ℵ₀
+test ceiling.X13.constant_integer_guard "Zero times every integer is zero":
+  assert {n ∈ ℤ | 0*n ≤ 0} = ℤ
+test ceiling.X13.constant_natural_guard "Zero times every natural is zero":
+  assert {n ∈ ℕ | 0*n ≤ 0} = ℕ
+let φa : ℚ³ → ℚ := (a, b, c) ↦ a + b - c + 1
+test ceiling.X14.affine "The affine constant is not discarded":
+  assert φa((0, 0, 0)) = 1 in ℚ
+test ceiling.X14.affine_image "For every rational y, (y-1,0,0) maps to y":
+  assert φa.image() = ℚ
+test ceiling.X14.nonlinear_image "For every rational y, (0,0,y) maps to y":
+  assert φn.image() = ℚ
+test ceiling.X15.affine_notation "Affine space over Q is the relative spectrum of its polynomial algebra":
+  assert AA^2(QQ) in Schemes/ℚ
+test ceiling.X15.two_variables "The polynomial algebra over C in two variables has Krull dimension two":
+  assert CC[x_0, x_1].dimension() = 2

@@ -119,6 +119,10 @@ mathematical value such as zero or an execution gap in a valid operation.
 | reserved-i.cas, reserved-e.cas | Rebinding the reserved mathematical notation is rejected. |
 | nonassociative-semigroup.cas | The supplied flip table fails associativity, as proved in the finite algebraic structure section of the DSL contract. |
 | unselected-enumeration.cas | Indexing requires a selected ranking; an unordered set literal supplies none. |
+| mixed-ambient-union.cas | No selected common ambient with the required inclusions for the integers and their subsets. Reject the untyped union; do not infer a disjoint union or a new ambient. |
+| mixed-category-equality.cas | A module object and a point of a power object of Sets are not two arguments of one equality predicate. The old spike returned false from its private sum type; the actual typed reading rejects the comparison. The valid underlying-set comparison in modules.cas remains required. |
+| scalar-krull-dimension.cas | The point 3 of ℤ is not a commutative-ring object. No Krull-dimension operation at that receiver; do not fabricate a ring structure. |
+| complex-to-real-approximation.cas | The specified nonreal point does not lie in the selected included real line; no real approximation request is admitted. The complex approximation in ceiling-recovery.cas is a separate valid question. |
 
 The existing session controls and extension negative tests remain required.
 For well-posed computations use the original actual leaf calls, including

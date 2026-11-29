@@ -1,0 +1,2 @@
+let A := {1, 2, 3} in 𝒫(ℤ)
+let invalid := 𝒫(A) ∪ A
