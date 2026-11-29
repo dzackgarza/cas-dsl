@@ -64,6 +64,13 @@ the contract. All original mathematical acceptance remains due.
 
 ## Category versions (independent milestones at their owners)
 
+Each category task delivers the whole selected mathematical API for that
+version, including the actual construction, mapping-object, property,
+invariant, choice and continuation interfaces. Use the corresponding
+mathematical basis in the local research document. Register only the
+intrinsic operations and actual derived comparisons; compose them
+generically when the desired operation is their mathematical composite.
+
 Each task consumes the category-owned specification and research and the corresponding independent [mathematical acceptance](category-versions.md). Task numbers are stable identifiers, not a serial order. A frontier identifies compatible workloads; work on the actual selected dependencies, including mutual dependencies, concurrently with T003. Formal-only paths require their real declarations, not synthetic computational leaves.
 
 ### A. Finite mathematical interface
@@ -123,6 +130,13 @@ Each task consumes the category-owned specification and research and the corresp
 - [ ] T079 Deliver `cat.core_sets@2` at its mathematical and computational owners; execute its specified independent acceptance.
 - [ ] T088 Deliver `cat.partial_orders@1` at its mathematical and computational owners; execute its specified independent acceptance.
 - [ ] T085 Deliver `cat.linear_orders@1` at its mathematical and computational owners; execute its specified independent acceptance.
+- [ ] T099 Deliver `cat.based_module_indexed@0` at its mathematical and computational owners against its complete versioned API and independent mathematical acceptance.
+- [ ] T100 Deliver `cat.based_module@0` at its mathematical and computational owners against its complete versioned API and independent mathematical acceptance.
+- [ ] T101 Deliver `cat.coord_indexed@0` at its mathematical and computational owners against its complete versioned API and independent mathematical acceptance.
+- [ ] T102 Deliver `cat.coord@0` at its mathematical and computational owners against its complete versioned API and independent mathematical acceptance.
+- [ ] T103 Deliver `cat.freemodules@0` at its mathematical and computational owners against its complete versioned API and independent mathematical acceptance.
+- [ ] T104 Deliver `cat.finitelygeneratedmodules@0` at its mathematical and computational owners against its complete versioned API and independent mathematical acceptance.
+- [ ] T105 Deliver `cat.finiterankmodules@0` at its mathematical and computational owners against its complete versioned API and independent mathematical acceptance.
 
 ### C. Algebraic and symbolic spike recovery
 
@@ -154,6 +168,15 @@ Each task consumes the category-owned specification and research and the corresp
 - [ ] T094 Deliver `cat.subobjects_sets@2` at its mathematical and computational owners; execute its specified independent acceptance.
 - [ ] T095 Deliver `cat.subsets.point_predicates@1` at its mathematical and computational owners; execute its specified independent acceptance.
 - [ ] T096 Deliver `cat.subsets.subset_predicates@1` at its mathematical and computational owners; execute its specified independent acceptance.
+- [ ] T106 Deliver `cat.groups@1` at its mathematical and computational owners against its complete versioned API and independent mathematical acceptance.
+- [ ] T107 Deliver `cat.core_groups@1` at its mathematical and computational owners against its complete versioned API and independent mathematical acceptance.
+- [ ] T108 Deliver `cat.subobjects_groups@1` at its mathematical and computational owners against its complete versioned API and independent mathematical acceptance.
+- [ ] T109 Deliver `cat.ideals_r@1` at its mathematical and computational owners against its complete versioned API and independent mathematical acceptance.
+- [ ] T110 Deliver `cat.free_cover_indexed@1` at its mathematical and computational owners against its complete versioned API and independent mathematical acceptance.
+- [ ] T111 Deliver `cat.free_cover@1` at its mathematical and computational owners against its complete versioned API and independent mathematical acceptance.
+- [ ] T112 Deliver `cat.algebras@1` at its mathematical and computational owners against its complete versioned API and independent mathematical acceptance.
+- [ ] T113 Deliver `cat.schemes@1` at its mathematical and computational owners against its complete versioned API and independent mathematical acceptance.
+- [ ] T114 Deliver `cat.schemes_over_ring@1` at its mathematical and computational owners against its complete versioned API and independent mathematical acceptance.
 
 ### D. Formed and lattice mathematics
 
@@ -167,6 +190,7 @@ Each task consumes the category-owned specification and research and the corresp
 - [ ] T072 Deliver `cat.arrows_bilin_module@1` at its mathematical and computational owners; execute its specified independent acceptance.
 - [ ] T092 Deliver `cat.subobjects_bilin_module@1` at its mathematical and computational owners; execute its specified independent acceptance.
 - [ ] T084 Deliver `cat.integral_lattice@1` at its mathematical and computational owners; execute its specified independent acceptance.
+- [ ] T115 Deliver `cat.integral_lattice@2` at its mathematical and computational owners against its complete versioned API and independent mathematical acceptance.
 
 ## Integrated mathematical acceptance
 
