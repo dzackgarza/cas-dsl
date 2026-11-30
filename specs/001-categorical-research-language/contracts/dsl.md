@@ -177,7 +177,14 @@ target Y; SliceMap(F,G,h) is the map satisfying G.structure ∘ h = F.structure.
 CosliceObject and CosliceMap are their dual constructions with fixed source.
 PointedSet(X,ix) has ix:1→X; PointedMap is its actual triangle under the
 terminal object. A core map retains its forward and inverse maps and both
-inverse equations. These are the mathematical constructors and projections
+inverse equations. In the finite core composition regression, on Fin(3)
+let r=(0 1 2) and s=(0 1). The composite s∘r=(1 2), whereas r∘s=(0 2).
+The inverse of s∘r is r⁻¹∘s⁻¹, with the same graph (1 2).
+CoreMap(X,Y,f,g) requires g:Y→X at the exact selected endpoints and
+both inverse equations; equal cardinalities of a different carrier do
+not supply that typing. Distinct core maps at the same endpoints remain
+distinct selections; aliasing one binding does not select another map.
+These are the mathematical constructors and projections
 of the actual category and its morphisms, not new engine types. The selected
 wedge is the coproduct in pointed sets, with the given two base points
 identified; it has 3+2−1 points. Its actual injections are pointed maps.

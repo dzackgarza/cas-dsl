@@ -67,7 +67,14 @@ the contract. All original mathematical acceptance remains due.
   it does not depend on the surface kernel. Check exact
   category/version/pair mismatch, two competing registrations, domain
   restriction, preferred-route validation and atomic rejection before
-  freezing the first real interface (T002). No imported archived kernel.
+  freezing the first real interface (T002).
+  At the first finite core/diagram workload, exercise independent selections
+  of the same checked construction, an alias and repeated projections with a
+  controlled peer returning distinct handles; assert exact subsequent selected
+  inputs and reuse for aliases/projections (FR-004, FR-007). Do not use
+  expression equality or endpoints as occurrence keys. Use the real finite
+  core regression in T005 for the mathematical composition and admission.
+  No imported archived kernel.
   No mathematical category, port implementation, engine dependency, name table
   or duplicate contract belongs in the kernel. Complete these mechanisms in the
   context of real category-version workloads below, not as a kernel-first gate.
@@ -104,7 +111,7 @@ specification work with engine smoke tests or an implementation spike. Task numb
 - [ ] T058 Deliver `cat.core_subobjects_sets@0` at its mathematical and computational owners; execute its specified independent acceptance.
 - [ ] T059 Deliver `cat.subsets.point_predicates@0` at its mathematical and computational owners; execute its specified independent acceptance.
 - [ ] T060 Deliver `cat.subsets.subset_predicates@0` at its mathematical and computational owners; execute its specified independent acceptance.
-- [ ] T005 Deliver `cat.core_sets@0` at its mathematical and computational owners; execute its specified independent acceptance.
+- [ ] T005 Deliver `cat.core_sets@0` at its mathematical and computational owners; execute its specified independent acceptance, including the noncommuting finite core maps in finite-structured-maps-v0.cas and the wrong-endpoint inverse in spike/negative/core-inverse-endpoints.cas. Use actual maps and inverse laws, not a cardinal-only or endpoint-keyed selection.
 - [ ] T006 Deliver `cat.cardinals@0` at its mathematical and computational owners; execute its specified independent acceptance.
 - [ ] T007 Deliver `cat.sets@1` at its mathematical and computational owners; execute its specified independent acceptance.
 - [ ] T011 Deliver `cat.finite_sets@0` at its mathematical and computational owners; execute its specified independent acceptance.

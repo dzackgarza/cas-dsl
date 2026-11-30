@@ -73,7 +73,10 @@ sets.cas, finite_sets.cas, numbers.cas, fractions.cas, functions.cas, inverses.c
 linear_algebra.cas.
 **Acceptance Scenarios**:
 1. Given a selected cone/cocone, applying its leg and universal factor uses that
-   occurrence and the defining maps, not another equal apex.
+   occurrence and the defining maps, not another equal apex. Independent
+   equal-expression construction occurrences remain distinct; aliases and
+   repeated projections retain their original selected result. The same
+   requirement applies to core maps sharing endpoints and to later lifts.
 2. Given a map or matrix, composition, application, kernel/image and later operations
    preserve the actual source and target; inclusions and admissions require their
    independent evidence, including the declared domain of inversion.

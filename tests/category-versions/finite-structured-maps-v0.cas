@@ -45,3 +45,22 @@ test finite_structures.pointed.mark "The two injections give the same marked poi
 let u := CoreMap(Y, Y, s, s)
 test finite_structures.core.involution "The selected two maps are inverse":
   assert u ∘ u = id(Y in Core(Sets))
+
+-- Distinct selected core maps with identical endpoints; their composition
+-- cannot be recovered from the carrier, cardinality, or a previous choice.
+let T := Fin(3) in Sets
+let r := {0 ↦ 1, 1 ↦ 2, 2 ↦ 0} : T → T
+let ri := {0 ↦ 2, 1 ↦ 0, 2 ↦ 1} : T → T
+let t := {0 ↦ 1, 1 ↦ 0, 2 ↦ 2} : T → T
+let w := {0 ↦ 0, 1 ↦ 2, 2 ↦ 1} : T → T
+let R := CoreMap(T, T, r, ri)
+let S := CoreMap(T, T, t, t)
+let Ri := CoreMap(T, T, ri, r)
+let Wc := CoreMap(T, T, w, w)
+let Ralias := R
+test finite_structures.core.ordered_composition "The two chosen maps compose to the transposition of 1 and 2":
+  assert S ∘ Ralias = Wc
+test finite_structures.core.reverse_order "The opposite composition is a different transposition":
+  assert R ∘ S ≠ Wc
+test finite_structures.core.inverse_composition "The inverses compose in reverse order":
+  assert Ri ∘ S ∘ (S ∘ R) = id(T in Core(Sets))

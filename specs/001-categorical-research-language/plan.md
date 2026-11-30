@@ -115,6 +115,15 @@ B0/parity and research-consumer requirements in spec.md.
 
 During development run the changed mechanism and exact public statements affected by the change, not every assertion in the containing workload. At a category-version milestone run its complete acceptance; retain whole-product acceptance at the original integration milestones. If a prerequisite is missing, establish it at its actual owner, or co-develop the mutually dependent interfaces; do not wait behind a publication cycle. Inspect the implementation diff for the prohibited substitutes below; remove a fundamentally invalid path and reconstruct from the typed declaration rather than add an adapter or exception. The [historical failures](research.md#earlier-ownership-and-feedback-failures) explain these choices.
 
+At the first finite core/diagram interface, exercise the retained-selection
+mechanism with two independent occurrences of the same construction,
+an alias and a repeated projection. Use a controlled protocol peer to
+distinguish returned handles and check exact selected inputs to subsequent
+calls. Separately execute the real finite core composition and mismatched
+inverse-endpoint cases. This recovers the archived occurrence and inverse
+regressions without building a lift-specific evaluator or waiting for the
+formed-mathematics frontier.
+
 Separate typed kernel reading/dispatch evidence, correctness of the independently
 specified category computation and whole-product delivery. A peer proves the
 first only; real registered leaves prove actual execution, and independent
