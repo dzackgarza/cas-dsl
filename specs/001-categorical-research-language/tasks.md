@@ -125,7 +125,7 @@ specification work with engine smoke tests or an implementation spike. Task numb
 - [ ] T132 Deliver `cat.core_well_ordered_sets@0` through its actual formal construction and specified native interface; Actual order isomorphism and ordinal-valued order-type action.
 - [ ] T133 Deliver `cat.enumerated_monotone_sets@0` through its actual formal construction and specified native interface; Selected enumeration and monotone-map refinement, order and carrier comparison.
 - [ ] T134 Deliver `cat.ordinals@0` through its actual formal construction and specified native interface; Finite ordinal/ω comparisons and actual cardinal observation; ordinary versus natural arithmetic.
-- [ ] T135 Deliver `Quotients(Sets)@0` through its actual formal construction and specified native interface; Effective relation quotients and actual epi-arrow maps; subquotient presentations and defining maps.
+- [ ] T135 Deliver `Quotients(Sets)@0` through its actual formal construction and specified native interface; Effective relation quotients and actual epi-arrow maps; subquotient presentations and defining maps. Co-develop with T007/T057/T003; execute finite-quotient-actions-v0.cas and nonconstant-quotient-descent.cas. Use the actual selected pullback and coequalizer and the full epi-arrow subcategory, not a quotient-representative identity, a reverse projection registry or a second descent engine (FR-003, FR-004, FR-007).
 - [ ] T136 Deliver `Top@0` through its actual formal construction and specified native interface; Finite topology, continuous maps, subspace/product/quotient and discrete/indiscrete adjunctions.
 
 ### B. Broad elementary algebra and named carriers

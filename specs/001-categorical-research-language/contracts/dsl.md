@@ -166,7 +166,16 @@ formal diagram constructors, structure and factor projections must be
 declared at lean-categories; the selected native computation returns
 their actual dependent data through the ordinary leaf contract.
 The fixture uses the full factorization equations, not a particular
-choice of native labels for a quotient. Pullback(f,g) selects the universal
+choice of native labels for a quotient. In finite-quotient-actions-v0.cas,
+Coequalizer generates the equivalence relation of the supplied pairs; its
+projection is an actual epi arrow. Pullback(q,q) is the kernel pair of q.
+The two comparison maps between the original quotient and the quotient of
+that pair are actual factors. A square of epi arrows is a map in the full
+quotient-arrow subcategory; use the same ArrowMap components and generic
+composition, with the right component supplied by descent if not already
+selected. The nonconstant-quotient-descent.cas request is invalid because
+the proposed map does not equalize the pair. A representative is a point
+of a selected fibre, not an inverse or a quotient equality oracle. Pullback(f,g) selects the universal
 cone of X→Z←Y with shape positions 0, 1, 2 denoting the declared WalkingCospan.left, .one, .right respectively.
 Its factor(a,b) requires f∘a=g∘b and gives the unique map into the apex
 with the stated leg composites. The original lowercase pullback(f,g)

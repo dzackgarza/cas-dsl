@@ -115,6 +115,12 @@ covers CAP and Catlab alternatives. The formal slice/coslice and
 adjunction declarations, not separate category-specific native
 algorithms, supply their induced actions.
 
+### Effective relations and retained quotient maps
+
+The September [sage-categories quotient representative change](https://github.com/dzackgarza/sage-categories/commit/c91c1b1f844c2b827a7cff74d6e331090564f7f0) explicitly distinguished a retained representative from a section: the same even class can retain 2 or 6. Its [finite diagram correction](https://github.com/dzackgarza/sage-categories/commit/a6d4f4800441ac9a05e06662d5989afe1353550d) required a decided mathematical equality, not a host assertion on a proposition. The [relative coequalizer registry deletion](https://github.com/dzackgarza/sage-categories/commit/5985f1651a13e88a8d08f35d46949545281d6abb) also removed fake identity provenance. Recover these distinctions at the finite quotient frontier: a retained representative is not the class, and a projection alone does not identify a selected universal construction. Use the retained actual pair and factor rather than a reverse registry. The native Sage Extensions selected coequalizer and finite pullback already provide the required constructions.
+
+For the independent finite-quotient-actions-v0.cas control the pairs (0,1) and (1,2) generate exactly the classes {0,1,2} and {3}. The kernel pair therefore has 3²+1²=10 ordered pairs. Both coequalizers identify exactly those classes; their unique factors are inverse because each composite agrees with the identity after the respective surjective projection. The second quotient has classes {0,1} and {2}; both supplied maps preserve the first relation but take its first class to different target classes. Their descended maps differ without comparing representatives. The identity of X is not constant on the first class and cannot descend. These facts prove the expected outputs independently of native class labels.
+
 ## Runtime placement
 
 The invariant is mathematical authority versus computational realization, not

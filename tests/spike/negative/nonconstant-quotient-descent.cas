@@ -1,0 +1,6 @@
+let I := Fin(2) in Sets
+let X := Fin(4) in Sets
+let a := {0 ↦ 0, 1 ↦ 1} : I → X
+let b := {0 ↦ 1, 1 ↦ 2} : I → X
+let C := Coequalizer(a, b)
+let invalidDescent := C.factor(id(X))

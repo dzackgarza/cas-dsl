@@ -1,0 +1,48 @@
+-- Generated equivalence relations, actual quotient projections and descent.
+let I := Fin(2) in Sets
+let X := Fin(4) in Sets
+let a := {0 ↦ 0, 1 ↦ 1} : I → X
+let b := {0 ↦ 1, 1 ↦ 2} : I → X
+let C := Coequalizer(a, b)
+let Q := C.obj()
+let q := C.leg(1)
+test finite_quotients.transitive "The generated relation closes transitively but does not merge the isolated point":
+  assert |Q| = 2
+  assert q(0) = q(2)
+  assert q(0) ≠ q(3)
+let K := Pullback(q, q)
+let p := K.leg(0)
+let r := K.leg(2)
+test finite_quotients.kernel_pair "The actual kernel pair includes all ordered pairs in each class":
+  assert |K.obj()| = 10
+  assert q ∘ p = q ∘ r
+let D := Coequalizer(p, r)
+let d := D.leg(1)
+let j := D.factor(q)
+let k := C.factor(d)
+test finite_quotients.effective "The quotient of the kernel pair compares by inverse maps to the selected quotient":
+  assert j ∘ d = q
+  assert k ∘ q = d
+  assert j ∘ k = id(Q)
+  assert k ∘ j = id(D.obj())
+
+-- The induced map on quotient arrows is not determined by the carriers.
+let Y := Fin(3) in Sets
+let P := Fin(1) in Sets
+let c := {0 ↦ 0} : P → Y
+let e := {0 ↦ 1} : P → Y
+let T := Coequalizer(c, e)
+let t := T.leg(1)
+let f := {0 ↦ 0, 1 ↦ 1, 2 ↦ 0, 3 ↦ 2} : X → Y
+let g := {0 ↦ 2, 1 ↦ 2, 2 ↦ 2, 3 ↦ 0} : X → Y
+let u := C.factor(t ∘ f)
+let v := C.factor(t ∘ g)
+let A := ArrowMap(q, t, f, u)
+let B := ArrowMap(q, t, g, v)
+test finite_quotients.induced "Two maps between the same quotient arrows retain different actual descents":
+  assert A.left() = f
+  assert A.right() ∘ q = t ∘ f
+  assert B.right() ∘ q = t ∘ g
+  assert A.right()(q(0)) = t(0)
+  assert B.right()(q(0)) = t(2)
+  assert A.right() ≠ B.right()
