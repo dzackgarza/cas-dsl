@@ -18,5 +18,8 @@ test scalar_change.free.reduction "Coefficient reduction sends doubling to the z
 test scalar_change.free.identity "Extension of the identity on the same line remains nonzero":
   assert ExtendMap(q, id(M)) = id(E)
   assert id(E) ≠ z
+test scalar_change.free.unit "The selected unit sends the generator to the nonzero pure tensor":
+  assert eta(1 in M) = PureTensor(E, 1 in S, 1 in M) in U
+  assert eta(1 in M) ≠ eta(0 in M)
 test scalar_change.free.naturality "The actual unit intertwines the two selected map actions":
   assert RestrictMap(q, D) ∘ eta = eta ∘ d
