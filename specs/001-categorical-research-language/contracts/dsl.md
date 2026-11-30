@@ -156,6 +156,7 @@ projection is the actual apex. For this diagram, leg(0) and leg(1)
 denote the actual legs at X and Y respectively. For a limit they point
 from the apex; for a colimit they point to it. The indices are positions
 in the declared parallel-pair shape, not engine-specific return offsets.
+For a selected binary product P=Product(X,Y) in Sets, obj() is its actual apex and leg(0), leg(1) are its projections onto X and Y. P.factor(f,g) for a common source denotes the unique map with those two projection composites equal to f and g. This same reading applies to admitted named finite/countable factors at Sets@2; a product or its cardinality does not select an enumeration.
 E.factor(h) for h:P→X requires f∘h=g∘h and denotes the unique map
 P→E.obj() inducing the cone with legs h and f∘h. Q.factor(k) for k:Y→Z
 requires k∘f=k∘g and denotes the unique descent Q.obj()→Z inducing

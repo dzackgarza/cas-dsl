@@ -130,7 +130,7 @@ specification work with engine smoke tests or an implementation spike. Task numb
 
 ### B. Broad elementary algebra and named carriers
 
-- [ ] T010 Deliver `cat.sets@2` at its mathematical and computational owners; execute its specified independent acceptance.
+- [ ] T010 Deliver `cat.sets@2` at its mathematical and computational owners; execute its specified independent acceptance, including mixed-products-v2.cas with both actual projection/mediator equations. Develop its named cardinal action together with T008/T079. Replace the legacy `backends/sage_set_limits.py` descriptor-only infinite `carrier`/`op_product` and `PROJECTIONS` token-index table at the leaf owner with the actual native product and its projections/mediator through the released handles; remove any implicit enumeration fallback. Preserve the legitimate finite graph restriction.
 - [ ] T008 Deliver `cat.cardinals@1` at its mathematical and computational owners; execute its specified independent acceptance.
 - [ ] T009 Deliver `cat.cardinalities@0` at its mathematical and computational owners; execute its specified independent acceptance.
 - [ ] T061 Deliver `cat.countable_sets@0` at its mathematical and computational owners; execute its specified independent acceptance.
@@ -174,7 +174,7 @@ specification work with engine smoke tests or an implementation spike. Task numb
 - [ ] T031 Deliver `cat.core_groups@0` at its mathematical and computational owners; execute its specified independent acceptance.
 - [ ] T067 Deliver `cat.arrows_groups@0` at its mathematical and computational owners; execute its specified independent acceptance.
 - [ ] T068 Deliver `cat.subobjects_groups@0` at its mathematical and computational owners; execute its specified independent acceptance.
-- [ ] T079 Deliver `cat.core_sets@2` at its mathematical and computational owners; execute its specified independent acceptance.
+- [ ] T079 Deliver `cat.core_sets@2` at its mathematical and computational owners; establish the named carrier/cardinal action with T010/T008 before the End/Aut and polynomial continuations, and execute its entire specified independent acceptance. No ranking selection or full End/Aut implementation is a prerequisite for the mixed-product cardinal regression.
 - [ ] T088 Deliver `cat.partial_orders@1` at its mathematical and computational owners; execute its specified independent acceptance.
 - [ ] T085 Deliver `cat.linear_orders@1` at its mathematical and computational owners; execute its specified independent acceptance.
 - [ ] T073 Deliver `cat.arrows_modules_r@1` at its mathematical and computational owners against its specified interface. Actual ordinary finite integral kernel/image/cokernel/coimage, compatible lift and short-complex maps; actual ℚ-linear derivative kernel on its admitted domain.

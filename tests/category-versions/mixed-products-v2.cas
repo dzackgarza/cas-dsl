@@ -1,0 +1,13 @@
+-- Ordinary mixed finite/countable products with actual legs, without a selected ranking.
+let X := Fin(2)
+let P := Product(X, ℤ)
+let h := {0 ↦ -3, 1 ↦ 7} : X → ℤ
+let m := P.factor(id(X), h)
+test mixed_products.countable "A nonempty finite factor times the integers is countably infinite":
+  assert |P.obj()| = ℵ₀
+test mixed_products.first_leg "The actual pairing projects to the identity on the finite factor":
+  assert P.leg(0) ∘ m = id(X)
+test mixed_products.second_leg "The actual pairing projects to the given integer-valued map":
+  assert P.leg(1) ∘ m = h
+test mixed_products.empty_factor "A product with an empty factor is empty even with an infinite factor":
+  assert |Fin(0) × ℤ| = 0
