@@ -166,7 +166,16 @@ formal diagram constructors, structure and factor projections must be
 declared at lean-categories; the selected native computation returns
 their actual dependent data through the ordinary leaf contract.
 The fixture uses the full factorization equations, not a particular
-choice of native labels for a quotient.
+choice of native labels for a quotient. Pullback(f,g) selects the universal
+cone of X→Z←Y with shape positions 0, 1, 2 denoting the declared WalkingCospan.left, .one, .right respectively.
+Its factor(a,b) requires f∘a=g∘b and gives the unique map into the apex
+with the stated leg composites. The original lowercase pullback(f,g)
+denotes the apex of that construction. For maps in FiniteSets, the accepted
+creation lift transports the complete cone, including its mediator, from
+the image diagram in Sets to the source diagram. The legs have the actual
+source-diagram endpoints. A cardinal observation consumes the actual apex
+through the selected structural action, not a new cardinality operation
+specific to the construction form.
 
 The selected finite structured-map cases in
 [finite-structured-maps-v0.cas](../../../tests/category-versions/finite-structured-maps-v0.cas)

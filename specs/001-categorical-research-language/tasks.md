@@ -49,7 +49,7 @@ the contract. All original mathematical acceptance remains due.
   first-binding inheritance and whole-family comparison or permitted designation,
   constructor-functor object/map actions, numeral/literal maps, selected
   occurrence/refinement/choice context, dependent endpoints, limits/colimits with
-  actual legs and mediators, natural cells and fibration maps, prescribed lift
+  actual legs and mediators, including the source/image diagram and apex/leg transport of a created limit in T007/T011, natural cells and fibration maps, prescribed lift
   sequences with all earlier outputs, parameterized constructors and binders,
   lazy/callable/indexed values, exact realization selection and typed reply
   admission. Keep contexts and live handles atomic, handle failure, cancellation,
@@ -113,8 +113,8 @@ specification work with engine smoke tests or an implementation spike. Task numb
 - [ ] T060 Deliver `cat.subsets.subset_predicates@0` at its mathematical and computational owners; execute its specified independent acceptance.
 - [ ] T005 Deliver `cat.core_sets@0` at its mathematical and computational owners; execute its specified independent acceptance, including the noncommuting finite core maps in finite-structured-maps-v0.cas and the wrong-endpoint inverse in spike/negative/core-inverse-endpoints.cas. Use actual maps and inverse laws, not a cardinal-only or endpoint-keyed selection.
 - [ ] T006 Deliver `cat.cardinals@0` at its mathematical and computational owners; execute its specified independent acceptance.
-- [ ] T007 Deliver `cat.sets@1` at its mathematical and computational owners; execute its specified independent acceptance.
-- [ ] T011 Deliver `cat.finite_sets@0` at its mathematical and computational owners; execute its specified independent acceptance.
+- [ ] T007 Deliver `cat.sets@1` at its mathematical and computational owners; execute its specified independent acceptance, including the original sets.limit.pullback.card and finite-diagrams-v1.cas. Reuse the selected native pullback and factorizer; replace the legacy serialized/indexed cone path rather than adding a form-specific cardinality port.
+- [ ] T011 Deliver `cat.finite_sets@0` at its mathematical and computational owners; execute its specified independent acceptance, including the original finite_sets.limit.pullback.card and the created cone continuation in finite-diagrams-v1.cas together with T007 and T003. Preserve actual image and source diagrams and leg endpoints; reuse the ordinary cardinal action on the retained apex, not a new computational port.
 - [ ] T014 Deliver `cat.boolean_algebras@0` at its mathematical and computational owners; execute its specified independent acceptance.
 - [ ] T127 Deliver `cat.slice_sets@0` through its actual formal construction and specified native interface; Slice object, actual commuting triangle, pullback base change and its postcomposition adjoint; finite slice limits and colimits.
 - [ ] T128 Deliver `cat.coslice_sets@0` through its actual formal construction and specified native interface; Coslice object, actual commuting triangle, pushout and precomposition adjunction; finite coslice limits and colimits.
