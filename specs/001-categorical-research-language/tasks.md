@@ -80,6 +80,12 @@ invariant, choice and continuation interfaces. Use the corresponding
 mathematical basis in the local research document. Register only the
 intrinsic operations and actual derived comparisons; compose them
 generically when the desired operation is their mathematical composite.
+Inspect each changed path for duplicated generic Hom/composition operations,
+forwarding or reflective ownership, reconstructed selections, host equality,
+and category-specific kernel computations. Remove a violating path and rebuild
+from the actual declaration; do not preserve it behind a compatibility shim.
+Run only the affected mechanism and exact public statements in the short
+feedback loop, then the entire version acceptance at milestone close.
 
 Each task consumes the category-owned specification and research and the
 corresponding independent [mathematical acceptance](category-versions.md).
@@ -131,7 +137,7 @@ specification work with engine smoke tests or an implementation spike. Task numb
 - [ ] T018 Deliver `cat.semigroups@0` at its mathematical and computational owners; execute its specified independent acceptance.
 - [ ] T019 Deliver `cat.monoids@0` at its mathematical and computational owners; execute its specified independent acceptance.
 - [ ] T020 Deliver `cat.groups@0` at its mathematical and computational owners; execute its specified independent acceptance.
-- [ ] T157 Deliver `AbelianGroups@0` and its inclusion/abelianization, free and biproduct maps at the actual owners; execute free-algebraic-constructions-v0.cas.
+- [ ] T157 Deliver `AbelianGroups@0` and its inclusion/abelianization, free and biproduct maps at the actual owners; execute free-algebraic-constructions-v0.cas, including the finite coequalizer equality/descent regression. Establish the finite quotient and mediator at its formal and native owners using the selected GAP quotient or actual integral-module comparison; do not turn Unknown into False.
 - [ ] T021 Deliver `cat.additive_magmas@0` at its mathematical and computational owners; execute its specified independent acceptance.
 - [ ] T022 Deliver `cat.additive_semigroups@0` at its mathematical and computational owners; execute its specified independent acceptance.
 - [ ] T023 Deliver `cat.additive_monoids@0` at its mathematical and computational owners; execute its specified independent acceptance.

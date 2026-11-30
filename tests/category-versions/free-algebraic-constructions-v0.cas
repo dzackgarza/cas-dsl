@@ -60,3 +60,24 @@ test abelianization.order "S3/A3 has two elements":
   assert |Q.obj()| = 2
 test abelianization.actual_descent "The actual sign homomorphism descends along the quotient":
   assert s ∘ q = sign(3)
+
+-- Historical sage-categories 93c8ff4: equal projected maps were decided false.
+let C2 := ZMod(2) in AbelianGroups
+let C4 := ZMod(4) in AbelianGroups
+let zero := t ↦ 0 in Hom(C2, C4)
+let twice := t ↦ 2*t in Hom(C2, C4)
+let reduction := {0 ↦ 0, 1 ↦ 1, 2 ↦ 0, 3 ↦ 1} : (ZMod(4) in Sets) → (ZMod(2) in Sets)
+let r := GroupMap(C4, C2, reduction)
+let K := Coequalizer(zero, twice)
+let pi := K.leg(1)
+let d := K.factor(r)
+test abelian_coequalizer.distinct_inputs "Doubling is not the zero homomorphism":
+  assert zero ≠ twice
+test abelian_coequalizer.equal_composites "The quotient identifies both images":
+  assert pi ∘ zero = pi ∘ twice
+test abelian_coequalizer.cardinality "The quotient by the even classes has two elements":
+  assert |K.obj()| = 2
+test abelian_coequalizer.descent "The actual quotient projection factors reduction":
+  assert d ∘ pi = r
+test abelian_coequalizer.iso "Reduction induces an isomorphism of the quotient with C2":
+  assert d.is_isomorphism()

@@ -113,6 +113,8 @@ B0/parity and research-consumer requirements in spec.md.
 
 ## Verification and limits
 
+During development run the changed mechanism and exact public statements affected by the change, not every assertion in the containing workload. At a category-version milestone run its complete acceptance; retain whole-product acceptance at the original integration milestones. If a prerequisite is missing, establish it at its actual owner, or co-develop the mutually dependent interfaces; do not wait behind a publication cycle. Inspect the implementation diff for the prohibited substitutes below; remove a fundamentally invalid path and reconstruct from the typed declaration rather than add an adapter or exception. The [historical failures](research.md#earlier-ownership-and-feedback-failures) explain these choices.
+
 Separate typed kernel reading/dispatch evidence, correctness of the independently
 specified category computation and whole-product delivery. A peer proves the
 first only; real registered leaves prove actual execution, and independent

@@ -153,7 +153,7 @@ requests. An absent or changed leaf does not redefine any mathematical question.
   refinements, maps, cones, lifts, cells, dependent parameters, comparisons and choices.
 - **FR-005**: Execute the independently specified computational obligations using the
   selected operation and input form; separate formal discharge from computation and
-  distinguish all declared error and unknown strata. No backend fallback decides meaning.
+  distinguish all declared error and unknown strata. An undecided comparison is not a negative mathematical answer. No backend fallback decides meaning.
 - **FR-006**: The generic kernel must consume the upstream declarations and registered
   realizations needed for all set, cardinal, ring, morphism, universal, linear-algebra,
   classifier, lattice, polynomial, scheme, differential, calculus, series and indexed
