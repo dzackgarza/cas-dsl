@@ -22,10 +22,18 @@ test spike.P12.half_root "The unique root of two x minus one":
   assert (p1 in ℚ[x] ∖ 0).roots() = {1/2}
 let dbl(x) := x² - 2x + 1 in ℚ[x]
 test spike.P13.support "The polynomial is (x-1)^2; its support of roots has one element":
-  assert (dbl in ℚ[x] ∖ 0).roots() = {1}
-let mult := (dbl in ℚ[x] ∖ 0).roots_with_multiplicity()
+  assert (dbl in ℚ[x] ∖ 0).root_support() = {1}
+let mult := (dbl in ℚ[x] ∖ 0).roots()
 test spike.P13.total_multiplicity "The actual multiset has total multiplicity two":
   assert mult.size() = 2
+test spike.P13.original_cardinality "The original roots method counts occurrences":
+  assert |(dbl in ℚ[x] ∖ 0).roots()| = 2
+test spike.P13.original_equality "The root multiset is not the simple singleton multiset":
+  assert (mult = {1}) = false
+test spike.P13.original_membership "The label of an actual occurrence is one":
+  assert 1 ∈ mult
+test spike.P13.occurrence_fold "Two occurrences of one contribute to the sum":
+  assert ∑_{a ∈ mult} a = 2 in ℚ
 test spike.P13.multiplicity "The root one occurs twice":
   assert mult.multiplicity(1) = 2
 test spike.P13.multiset_support "Its underlying root support has one element":
