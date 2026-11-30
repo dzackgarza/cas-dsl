@@ -201,7 +201,9 @@ adjunction interface (including the selected comparisons), not separate
 slice-specific computation ports. Subsequent applications use the exact
 selected pullback/pushout and its maps, or their admitted comparison.
 A choice of an object or map in a slice is not recoverable from its
-underlying carrier, even when the base is unchanged.
+underlying carrier, even when the base is unchanged. The protected
+noncommuting-slice-triangle.cas refuses the carrier identity between
+the two distinct arrows: their values at 0 differ.
 PointedSet(X,ix) has ix:1→X; PointedMap is its actual triangle under the
 terminal object. A core map retains its forward and inverse maps and both
 inverse equations. In the finite core composition regression, on Fin(3)

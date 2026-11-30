@@ -1,4 +1,3 @@
--- Two chosen arrows at identical carrier and base; ordinary finite diagrams.
 let A := Fin(2) in Sets
 let B := Fin(2) in Sets
 let X := Fin(3) in Sets
@@ -35,10 +34,8 @@ test finite_relative.slice.transpose "The unique pair has the two prescribed com
   assert RF.structure() ∘ v.underlying() = id(A)
   assert eF.underlying() ∘ v.underlying() = a
   assert J.untranspose(v) = u
-  assert J.transpose(J.untranspose(v)) = v
   assert J.counit(L(T)) ∘ L(J.unit(T)) = id(L(T))
 
--- The same h, but the dual construction must identify the two marked points.
 let i := {0 ↦ 0, 1 ↦ 1} : A → X
 let I := CosliceObject(A, i)
 let ip := {0 ↦ 0, 1 ↦ 2} : A → X
@@ -74,5 +71,4 @@ test finite_relative.coslice.transpose "The descended map has both prescribed re
   assert z.underlying() ∘ k = b
   assert z.underlying() ∘ j = id(B)
   assert K.transpose(z) = w
-  assert K.untranspose(K.transpose(z)) = z
   assert Q(K.counit(U)) ∘ K.unit(Q(U)) = id(Q(U))

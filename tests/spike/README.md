@@ -118,6 +118,7 @@ mathematical value such as zero or an execution gap in a valid operation.
 | vector-product.cas | Rejection of multiplicative fold on the selected ordinary vector-space structure, which has only the relevant additive operation. |
 | nonconvergent-limit.cas | The required convergence domain is not admitted; no limit computation returns a real value. |
 | core-inverse-endpoints.cas | Reject the inverse with source C rather than B, even though both have two elements. No core map is admitted. |
+| noncommuting-slice-triangle.cas | Reject the identity of the common carrier as a map between the selected different arrows over B: q ∘ id ≠ p, already at point 0. No slice map is admitted. |
 | noncomposable.cas | The selected intermediate objects do not agree; no composite map is formed. |
 | outside-domain.cas | The argument is outside the selected finite domain. |
 | nonpositive-tolerance.cas | The required positive rational tolerance is not admitted. |
