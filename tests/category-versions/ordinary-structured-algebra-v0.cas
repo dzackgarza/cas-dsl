@@ -31,3 +31,47 @@ let E := RelativeTensor(M, M)
 let mu := RegularTensorComparison(E)
 test bimodule.balanced "The actual regular-module comparison multiplies the tensors":
   assert presentation(mu)(PureTensor(E, a1 in M, b1 in M)) = (a1*b1) in M
+
+let e11 := [1,0;0,0] in M
+let one := [1,0;0,1] in M
+let p := PureTensor(E, a1 in M, b1 in M)
+test bimodule.balancing "The selected pure tensors descend through the middle action":
+  assert p = PureTensor(E, e11, one)
+test bimodule.balancing_other "The same tensor also equals the left-unit presentation":
+  assert p = PureTensor(E, one, e11)
+test bimodule.unit_inverse "The selected regular-unit inverse recovers the same tensor":
+  assert inverse_presentation(mu)(e11) = p
+test bimodule.unit_forward_inverse "The unit comparison and its inverse compose to identity":
+  assert presentation(mu) ∘ inverse_presentation(mu) = id(M)
+test bimodule.unit_inverse_forward "The inverse comparison and its forward map compose to identity":
+  assert inverse_presentation(mu) ∘ presentation(mu) = id(target(inverse_presentation(mu)))
+let f := z ↦ 2 • z in Hom(M,M)
+let g := z ↦ 3 • z in Hom(M,M)
+let h := z ↦ 5 • z in Hom(M,M)
+let k := z ↦ 7 • z in Hom(M,M)
+let u := RelativeTensorMap(E,E,f,g)
+let v := RelativeTensorMap(E,E,h,k)
+test bimodule.tensor_map "Both nonidentity factor maps act on the retained tensor":
+  assert presentation(mu)(u(p)) = 6 • e11
+test bimodule.tensor_composition "The actual tensor map preserves composition":
+  assert v ∘ u = RelativeTensorMap(E,E,h ∘ f,k ∘ g)
+test bimodule.tensor_composition_value "The composite is not an identity or zero map":
+  assert presentation(mu)((v ∘ u)(p)) = 210 • e11
+
+let K := QuadraticField(-1) in Fields
+let j := QuadraticGenerator(K)
+let sigma := Conjugation(K)
+test bimodule.quadratic_generator "The selected generator squares to minus one":
+  assert j*j = -1 in K
+test bimodule.conjugation "The actual field map acts on the selected generator":
+  assert sigma(j) = -j in K
+let Btw := TwistedRightBimodule(K,sigma)
+let t := 1 in Btw
+test bimodule.twisted_left "Left action uses the original field element":
+  assert LeftAction(j,t) = j in Btw
+test bimodule.twisted_right "Right action uses the selected conjugation":
+  assert RightAction(t,j) = -j in Btw
+test bimodule.twisted_distinct "A commutative field need not act centrally on a bimodule":
+  assert LeftAction(j,t) ≠ RightAction(t,j)
+test bimodule.twisted_commutes "The two distinct actions still commute":
+  assert LeftAction(j,RightAction(t,j)) = RightAction(LeftAction(j,t),j)

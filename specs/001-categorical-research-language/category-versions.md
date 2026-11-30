@@ -168,7 +168,7 @@ comparison arrows in all versions.
 | `cat.commutative_rings@1` | [specification](https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/main/specs/022-commutative-rings/spec.md#version-1) | polynomials.cas and spike/polynomials.cas integer/rational factorization and actual coefficient maps. |
 | `cat.sets@3` | [specification](https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/main/specs/001-sets/spec.md#version-3) | numbers.cas, polynomials.cas, linear_algebra.cas, inverses.cas and spike/arithmetic.cas, spike/polynomials.cas, spike/linear-algebra.cas, spike/finite-sets.cas: exact integer/rational polynomial, matrix, arithmetic, map and finite-fold cases in this version’s domains; retain factorization unit and multiplicities; ideal-generators-v0.cas rank comparison and finite-cardinal observation. The original X10/X11 polynomial irreducibility and divisibility-gcd readings at their selected coefficient domains. |
 | `cat.algebras@0` | [specification](https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/main/specs/035-algebras/spec.md#version-0) | algebras_schemes.cas algebra placements and later computations. |
-| `cat.fields@1` | [specification](https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/main/specs/023-fields/spec.md#version-1) | Full RX07 nonidentity F9 presentations, comparison maps and their inverse compositions. |
+| `cat.fields@1` | [specification](https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/main/specs/023-fields/spec.md#version-1) | Full RX07 nonidentity F9 presentations, comparison maps and their inverse compositions; the selected quadratic rational field ℚ(i) and conjugation for Bimod(R,S)@0, independent of the later real/complex embedding domain. |
 | `cat.modules_r@0` | [specification](https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/main/specs/025-modules-r/spec.md#version-0) | linear_algebra.cas, inverses.cas, RX06/RX10 and spike/modules.cas, spike/linear-algebra.cas: ordinary scalar actions, linear maps, spans and finite residue module; no formed-module prerequisite. |
 | `cat.modules_total@0` | [specification](https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/main/specs/026-modules-total/spec.md#version-0) | complete RX06 and RX10. `assert restrictedMap(3) = 1 in M` uses the actual restricted map. [scalar-change-v0.cas](../../tests/category-versions/scalar-change-v0.cas): finite-free extension sends integral doubling to zero modulo two, preserves the identity and intertwines the actual unit. No presented-module or coextension prerequisite for this regression. |
 | `cat.module_points@0` | [specification](https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/main/specs/049-module-points/spec.md#version-0) | Actual module, point and projection where demanded by selected module applications, not a new scalar-operation owner. |
@@ -265,8 +265,11 @@ interfaces and selected native maps:
 - For the regular Mat₂(ℚ) bimodule, evaluate both actions on the
   matrix units; their products are noncommutative but the actions
   commute by associativity. Retain the balanced tensor map and the
-  actual regular-unit comparison. For the conjugate-twisted
-  ℚ(i) bimodule, left multiplication by i sends 1 to i while right
+  actual regular-unit comparison in both directions, a balancing
+  equation and the action on two composable pairs of nonidentity
+  central endomorphisms, using the same selected tensor occurrence.
+  Execute ordinary-structured-algebra-v0.cas. For the conjugate-twisted
+  ℚ(i) bimodule (Fields@1), left multiplication by i sends 1 to i while right
   multiplication by i sends 1 to −i. These are different selected
   actions on the same additive carrier.
 

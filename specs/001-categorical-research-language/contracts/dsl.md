@@ -646,7 +646,19 @@ are the zero object and omitted maps involving them are zero maps.
   carrier comparison. RelativeTensor is the selected balanced
   tensor product and RegularTensorComparison is the isomorphism
   R⊗_R R→R taking r⊗s to rs, inverse r↦1⊗r. Its two inverse laws
-  follow from the unit and balancing relation.
+  follow from the unit and balancing relation. RelativeTensorMap(E,F,f,g)
+  is the declared bifunctor's map on compatible actual factor morphisms
+  between the selected tensors E and F, not a new tensor construction.
+  It is characterized by f⊗g on their selected pure tensors. The integer
+  multiples of the identity in the regular bimodule example are admitted
+  maps of both actions by additivity; the integer action is repeated addition.
+  QuadraticField(-1) is the exact field ℚ[t]/(t²+1) with its selected
+  generator (QuadraticGenerator); Conjugation(K) is the actual field
+  automorphism taking that generator to its negative. TwistedRightBimodule(K,q)
+  retains ordinary left multiplication and right multiplication through
+  the selected endomorphism q:K→K. These names read the typed ring,
+  action and relative tensor declarations; no kernel matrix or field
+  special cases are licensed.
 
 The displayed finite examples follow from these formulas. In particular
 finite order arithmetic uses 2+4=6, 3+5=8, 2·4=8, 3·5=15, 2⁴=16
