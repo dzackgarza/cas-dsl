@@ -165,3 +165,5 @@ independently specified relation. The original mixed-type union example
 does not force a union in unrelated ambients: the integer-union reading is
 well-typed, whereas a union of a powerset and the original set needs an
 actual common ambient and its inclusions.
+
+The ordinary finite order controls `negative/invalid-partial-order-table.cas` and `negative/nonmonotone-order-map.cas` must fail mathematical admission, not backend execution: the supplied table is not transitive and the supplied map is not monotone, respectively. Their positive continuation is `../category-versions/finite-partial-orders-v0.cas`.

@@ -1,0 +1,30 @@
+-- Independent ordinary finite partial-order construction.
+let X := Fin(3) in Sets
+let P := PartialOrder(X, {(0,0),(1,1),(2,2),(0,1),(0,2)})
+let Q := FinOrder(2) in PartialOrders
+let Y := Fin(2) in Sets
+let f := {0 ↦ 0, 1 ↦ 1, 2 ↦ 1} : X → Y
+let m := MonotoneMap(P, Q, f)
+test finite_posets.relation "The selected relation is not a total order":
+  assert 0 ≤ 1 in P
+  assert (1 ≤ 2 in P) = false
+  assert (2 ≤ 1 in P) = false
+test finite_posets.bounds "The two incomparable maxima have no common upper bound":
+  assert |UpperBounds(P,{1,2})| = 0
+  assert LeastUpperBoundExists(P,{1,2}) = false
+  assert GreatestLowerBound(P,{1,2}) = 0 in P
+  assert LeastUpperBound(P,{}) = 0 in P
+let D := OppositeOrder(P)
+let dm := OppositeOrderMap(m)
+test finite_posets.dual "Dual acts on the selected order and the noninjective map":
+  assert 1 ≤ 0 in D
+  assert (0 ≤ 1 in D) = false
+  assert dm.underlying() = f
+  assert m.underlying() = f
+let C := Product(P,Q)
+let pair := C.factor(id(P),m)
+test finite_posets.product "The actual monotone mediator has both components":
+  assert |C.obj()| = 6
+  assert C.leg(0) ∘ pair = id(P)
+  assert C.leg(1) ∘ pair = m
+  assert C.factor(C.leg(0),C.leg(1)) = id(C.obj())

@@ -151,6 +151,14 @@ preserve both products and inverses. The same argument proves the
 identity action. These are mathematical expectations, not evidence
 that the replacement runtime executes them.
 
+### Exact finite order admission and operation restriction
+
+The archived [whole-family operation restriction control](https://github.com/dzackgarza/lean-cas-dsl/commit/9e414c20bf3e74d1512efcd3a7d026cbd834dd2e) checked the actual independently declared `PowerSets.le_restriction`, preserving the original first binding, full route and generic object scope before applying operands. Its strict-order negative control rejected an unregistered refinement. Recover this at the ordinary order frontier using current checked declarations, not the old resolver or proof representation. The [selected-order control](https://github.com/dzackgarza/lean-cas-dsl/commit/94f3a4ca032d5c93e386ea627c17f866c168b008) distinguished two orders on one carrier; RX01 observes the relations but alone does not establish the whole-family comparison.
+
+For finite-partial-orders-v0.cas, the order on {0,1,2} consists of the diagonal and (0,1),(0,2). It is reflexive, antisymmetric and transitive (every nonidentity arrow has source 0 and target 1 or 2). Points 1 and 2 are incomparable, have no common upper bound, and have greatest lower bound 0. The empty family has all points as upper bounds and least upper bound 0. The map 0↦0,1↦1,2↦1 to FinOrder(2) is monotone since both nonidentity arrows become 0≤1; it is not injective. Reversing both orders preserves monotonicity on exactly the same graph. The componentwise product with the two-point chain has six points; the pairing of id and this map is monotone and its two projections are id and the given map. Any map with those projections has those same ordered pairs at every point, proving uniqueness. The nontransitive table adds (1,2) after deleting (0,2), so 0≤1≤2 but not 0≤2. The identity from increasing to decreasing Fin(2) fails on 0≤1. Neither invalid input may be repaired by backend normalization.
+
+The [Sage finite poset constructor](https://doc.sagemath.org/html/en/reference/combinat/sage/combinat/posets/posets.html#sage.combinat.posets.posets.Poset) accepts strict generating pairs and supplies their induced order; it is not an exact relation-table validator. After admission use native `is_lequal`, `relations_iterator`, `dual` and `subposet` with the actual labels, and reuse the finite-set product and relation predicates. The category-local [native comparison](https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/main/specs/008-partial-orders/research.md) establishes the implementation selection. No new order runtime or totalization is needed.
+
 ## Runtime placement
 
 The invariant is mathematical authority versus computational realization, not
