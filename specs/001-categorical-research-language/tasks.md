@@ -126,7 +126,7 @@ specification work with engine smoke tests or an implementation spike. Task numb
 - [ ] T133 Deliver `cat.enumerated_monotone_sets@0` through its actual formal construction and specified native interface; Selected enumeration and monotone-map refinement, order and carrier comparison.
 - [ ] T134 Deliver `cat.ordinals@0` through its actual formal construction and specified native interface; Finite ordinal/ω comparisons and actual cardinal observation; ordinary versus natural arithmetic.
 - [ ] T135 Deliver `Quotients(Sets)@0` through its actual formal construction and specified native interface; Effective relation quotients and actual epi-arrow maps; subquotient presentations and defining maps. Co-develop with T007/T057/T003; execute finite-quotient-actions-v0.cas and nonconstant-quotient-descent.cas. Use the actual selected pullback and coequalizer and the full epi-arrow subcategory, not a quotient-representative identity, a reverse projection registry or a second descent engine (FR-003, FR-004, FR-007).
-- [ ] T136 Deliver `Top@0` through its actual formal construction and specified native interface; Finite topology, continuous maps, subspace/product/quotient and discrete/indiscrete adjunctions.
+- [ ] T136 Deliver `Top@0` through its actual formal construction and specified native interface: exact finite topology, continuous maps, subspace/product/coproduct/coequalizer and discrete/indiscrete adjunctions. Co-develop with T007/T135/T003 and the finite subset interfaces; execute finite-topology-maps-v0.cas, invalid-finite-topology.cas and noncontinuous-identity.cas. On the checked path exercise both declared adjunctions' actual components and transpose of a nonidentity finite set map, with inverse transpose and naturality. Use the selected finite set cones/cocones and label comparisons; arbitrary caller arrows need a proved continuity condition, not unchecked native `_from_continuous_set_map` or default `check=False`. No second Mor owner or topology-specific dispatcher (FR-003, FR-004, FR-007).
 
 ### B. Broad elementary algebra and named carriers
 
@@ -229,7 +229,7 @@ specification work with engine smoke tests or an implementation spike. Task numb
 - [ ] T094 Deliver `cat.subobjects_sets@2` at its mathematical and computational owners; execute its specified independent acceptance.
 - [ ] T095 Deliver `cat.subsets.point_predicates@1` at its mathematical and computational owners; execute its specified independent acceptance.
 - [ ] T096 Deliver `cat.subsets.subset_predicates@1` at its mathematical and computational owners; execute its specified independent acceptance.
-- [ ] T151 Deliver `MetricSpaces@0` through its actual formal construction and specified native interface; Exact finite metric and nonexpansive maps, max-product and induced topology; uses the admitted exact scalar domain.
+- [ ] T151 Deliver `MetricSpaces@0` through its actual formal construction and specified native interface; exact finite metric and nonexpansive maps, max-product and induced topology. Requires the admitted exact scalar domain and T136; execute the unchanged combined finite-topology-v0.cas here as well as the complete metric leaf contract.
 
 ### D. Formed and lattice mathematics
 

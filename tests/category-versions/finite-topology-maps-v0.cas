@@ -1,0 +1,55 @@
+-- Ordinary finite topology without a metric or scalar domain.
+let X := Fin(2) in Sets
+let S := TopologicalSpace(X, {({} in 𝒫(X)), ({1} in 𝒫(X)), ({0,1} in 𝒫(X))})
+let I := IndiscreteSpace(X)
+let D := DiscreteSpace(X)
+test finite_topology_maps.three_opens "The selected Sierpinski topology":
+  assert |OpenSubsets(S)| = 3
+test finite_topology_maps.indiscrete_opens "Only empty and whole are open":
+  assert |OpenSubsets(I)| = 2
+test finite_topology_maps.discrete_opens "Every subset is open":
+  assert |OpenSubsets(D)| = 4
+let f := ContinuousMap(S, I, id(X))
+test finite_topology_maps.actual_map "The selected continuous map has underlying identity":
+  assert f.underlying() = id(X)
+test finite_topology_maps.reverse_not_continuous "The preimage of the open singleton is not open in I":
+  assert IsContinuous(I, S, id(X)) = false
+test finite_topology_maps.interior "The singleton zero contains no nonempty open":
+  assert Interior(S, {0}) = ({} in 𝒫(X))
+test finite_topology_maps.closure "Every nonempty open meets singleton one":
+  assert Closure(S, {1}) = {0,1} in 𝒫(X)
+
+let ds := ContinuousMap(D,S,id(X))
+let c := {0 ↦ 1, 1 ↦ 1} : X → X
+let cs := ContinuousMap(S,S,c)
+test finite_topology_maps.carrier_identities "The actual continuous carrier identities compose":
+  assert (f ∘ ds).underlying() = id(X)
+let P := Product(S,S)
+let p := P.factor(id(S),cs)
+test finite_topology_maps.product "Product opens and the two actual continuous components":
+  assert |OpenSubsets(P.obj())| = 6
+  assert P.leg(0) ∘ p = id(S)
+  assert P.leg(1) ∘ p = cs
+  assert P.factor(P.leg(0),P.leg(1)) = id(P.obj())
+
+let Y := Fin(3) in Sets
+let T := TopologicalSpace(Y, {({} in 𝒫(Y)), ({0} in 𝒫(Y)), ({0,1} in 𝒫(Y)), ({0,1,2} in 𝒫(Y))})
+let U := Fin(1) in Sets
+let O := DiscreteSpace(U)
+let a := {0 ↦ 0} : U → Y
+let b := {0 ↦ 1} : U → Y
+let aa := ContinuousMap(O,T,a)
+let bb := ContinuousMap(O,T,b)
+let Q := Coequalizer(aa,bb)
+let q := Q.leg(1)
+let h0 := {0 ↦ 1, 1 ↦ 1, 2 ↦ 0} : Y → X
+let h := ContinuousMap(T,S,h0)
+let v := Q.factor(h)
+test finite_topology_maps.quotient "The actual quotient has the final topology and a continuous nontrivial factor":
+  assert |Q.obj()| = 2
+  assert |OpenSubsets(Q.obj())| = 3
+  assert q ∘ aa = q ∘ bb
+  assert q.underlying()(0) = q.underlying()(1)
+  assert q.underlying()(0) ≠ q.underlying()(2)
+  assert v ∘ q = h
+  assert Q.factor(q) = id(Q.obj())

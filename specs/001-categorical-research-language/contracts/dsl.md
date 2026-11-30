@@ -670,8 +670,13 @@ are the zero object and omitted maps involving them are zero maps.
   equalizer of the action maps with the identity and the corresponding
   coequalizer, with their inclusions/projections. For these sign
   examples the relation map is multiplication by −2.
-- TopologicalSpace(X,O) retains the specified family of open subsets
-  closed under arbitrary unions and finite intersections.
+- TopologicalSpace(X,O) retains the exact specified family of open subsets
+  closed under arbitrary unions and finite intersections; on a finite carrier,
+  require ∅, X and closure under binary unions/intersections. This is not
+  generation from a basis. Reject invalid exact families. Product and
+  Coequalizer of actual Top objects/maps use the chosen underlying set
+  constructions with initial/final topology and retain continuous legs and
+  mediators (finite-topology-maps-v0.cas).
   DiscreteSpace, IndiscreteSpace, OpenSubsets, Interior and Closure
   use the actual topology. IsContinuous decides inverse-image
   preservation of opens; ContinuousMap requires that property and

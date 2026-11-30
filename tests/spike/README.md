@@ -112,6 +112,7 @@ mathematical value such as zero or an execution gap in a valid operation.
 | File | Expected outcome |
 | --- | --- |
 | scalar-as-algebra.cas | Reject the scalar point as an object of the selected category of complex algebras; no chosen algebra structure is specified by that scalar. |
+| invalid-finite-topology.cas | Reject the exact family at mathematical admission: the union {0,1} of two declared opens is absent. Do not generate a topology from it. |
 | noncontinuous-identity.cas | Reject the proposed continuous arrow: the inverse image of the Sierpiński open singleton is not open in the indiscrete source. |
 | noninjective-fixed-subset-action.cas | Reject the proposed fixed-cardinality subset action: its map identifies distinct source elements and is not a mono. |
 | singular-inverse.cas | Rejection of the demanded inverse: the matrix does not admit the required units refinement. |
