@@ -565,8 +565,21 @@ are the zero object and omitted maps involving them are zero maps.
   with left S-action (s·h)(t)=h(ts) is the right adjoint to restriction.
   CoextensionCounit evaluates at 1, CoextensionTranspose sends
   h:Restrict(q,N)→M to n↦(t↦h(tn)). Both adjunctions preserve the
-  selected comparison maps. The displayed tensor in the extension
-  unit is read in the restriction of the selected extension, using
+  selected comparison maps. For g:M→Restrict(q,N), the extension
+  transpose is ExtensionCounit(q,N) ∘ ExtendMap(q,g), and its inverse
+  on k:Extend(q,M)→N is RestrictMap(q,k) ∘ ExtensionUnit(q,M).
+  The coextension inverse transpose is CoextensionCounit(q,M) ∘
+  RestrictMap(q,k). The coextension unit is the forward transpose of
+  the identity of Restrict(q,N). These are the generic adjunction
+  constructions, not extra native ports. The component and map actions
+  in each equation use the one adjunction selected by q and its object
+  actions on the given occurrences. The scalar-change fixtures use these
+  same selected actions throughout; they do not request fresh presentations.
+  Where independent constructions give distinct selected
+  occurrences, use their admitted comparison maps to type the equation,
+  never identify occurrences by equal expressions, ranks or endpoints.
+  The displayed tensor in the extension unit is read in the restriction
+  of the selected extension, using
   its underlying comparison; PureTensor(E,s,m) uses E's actual
   pure-tensor map, not a new tensor object.
 - TensorPower, SymmetricPower, ExteriorPower and DividedPower

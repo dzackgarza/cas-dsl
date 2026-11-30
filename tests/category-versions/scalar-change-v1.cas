@@ -29,3 +29,22 @@ let h := LinearMapByGenerator(P0, A, 1 in P0, 2 in A)
 let hh := CoextensionTranspose(q2, h)
 test scalar_change.coextension_transpose "Evaluate the actual hom at one":
   assert ev ∘ RestrictMap(q2, hh) = h
+
+-- A non-flat finite presented domain supplies both transpose directions.
+let B := Extend(q2, A)
+let unit := ExtensionUnit(q2, A)
+let counit := ExtensionCounit(q2, P)
+let g := LinearMapByGenerator(A, P0, 1 in A, 1 in P0)
+let ghat := counit ∘ ExtendMap(q2, g)
+test scalar_change.extension_presented "Tensoring Z/4 with Z/2 gives a two-point module":
+  assert |B| = 2
+test scalar_change.extension_transpose "The transpose retains the nonzero map of cyclic generators":
+  assert ghat(PureTensor(B, 1 in S2, 1 in A)) = 1 in P
+  assert RestrictMap(q2, ghat) ∘ unit = g
+test scalar_change.extension_reverse_triangle "The other triangle retains the actual restricted module":
+  assert RestrictMap(q2, counit) ∘ ExtensionUnit(q2, P0) = id(P0)
+test scalar_change.coextension_reverse_transpose "Transposing the recovered map returns the original S-linear map":
+  assert CoextensionTranspose(q2, ev ∘ RestrictMap(q2, hh)) = hh
+let nu := CoextensionTranspose(q2, id(P0))
+test scalar_change.coextension_unit "The coextension unit is the transpose of the restricted identity":
+  assert CoextensionCounit(q2, P0) ∘ RestrictMap(q2, nu) = id(P0)

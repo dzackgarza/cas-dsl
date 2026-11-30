@@ -124,6 +124,13 @@ inverse-endpoint cases. This recovers the archived occurrence and inverse
 regressions without building a lift-specific evaluator or waiting for the
 formed-mathematics frontier.
 
+At ordinary finite-free scalar change, run the actual map reduction and unit
+naturality in scalar-change-v0.cas before adding presented/coextension
+algorithms. Non-flat extension need not preserve monomorphisms; the coefficient
+map, not a carrier conversion, determines the induced linear map. The later
+presented scalar-change workload uses the same typed functor and adjunction
+mechanism to execute the transpose equations, not a second implementation.
+
 Separate typed kernel reading/dispatch evidence, correctness of the independently
 specified category computation and whole-product delivery. A peer proves the
 first only; real registered leaves prove actual execution, and independent

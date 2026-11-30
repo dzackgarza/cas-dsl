@@ -1,0 +1,22 @@
+-- Finite-free map action, before general presented scalar change.
+let R := ℤ in Rings
+let Scomm := ZMod(2) in CommutativeRings
+let S := view Scomm along «fun.commutative_rings.ring»()
+let q := map integerCoefficients(Scomm) along «fun.commutative_rings.ring»()
+let M := FreeModule(R, Fin(1))
+let E := Extend(q, M)
+let U := Restrict(q, E)
+let eta := ExtensionUnit(q, M)
+let d := t ↦ 2*t in Hom(M, M)
+let z0 := t ↦ 0 in Hom(M, M)
+let z := t ↦ 0 in Hom(E, E)
+let D := ExtendMap(q, d)
+test scalar_change.free.nonzero_source "Doubling is nonzero on the integral free line":
+  assert d ≠ z0
+test scalar_change.free.reduction "Coefficient reduction sends doubling to the zero linear map":
+  assert D = z
+test scalar_change.free.identity "Extension of the identity on the same line remains nonzero":
+  assert ExtendMap(q, id(M)) = id(E)
+  assert id(E) ≠ z
+test scalar_change.free.naturality "The actual unit intertwines the two selected map actions":
+  assert RestrictMap(q, D) ∘ eta = eta ∘ d
