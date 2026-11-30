@@ -44,9 +44,25 @@ let pf := x ↦ x^5 - 1 in ℚ[x]
 test ceiling.X09.factor_count "Five distinct roots over the complex field":
   assert |((map pf to ℂ[x]) in ℂ[x] ∖ 0).factors()| = 5
 
+let pfC := map pf to ℂ[x]
+let fac5 := (pfC in ℂ[x] ∖ 0).factorization()
+let roots5 := (pfC in ℂ[x] ∖ 0).roots()
+test ceiling.X09.factorization_product "The actual unit and multiset of five factors reconstruct x^5-1":
+  assert fac5.product() = pfC
+test ceiling.X09.total_roots "The polynomial and its derivative are coprime in characteristic zero":
+  assert |roots5| = 5
+test ceiling.X09.distinct_roots "The derivative 5x^4 is nonzero at each fifth root of unity":
+  assert |roots5.support()| = 5
+test ceiling.X09.root_sum "The fourth-degree coefficient is zero":
+  assert ∑_{a ∈ roots5} a = 0 in ℂ
+test ceiling.X09.root_product "The constant coefficient is minus one and degree is odd":
+  assert ∏_{a ∈ roots5} a = 1 in ℂ
+
 let p(x) := x³ - 2x + 1 in ℤ[x]
 test ceiling.X10.reducible "p=(x-1)(x²+x-1)":
   assert (p in ℤ[x] ∖ 0).is_irreducible() = false
+test ceiling.X10.original_prime_method "In the UFD Z[x] this reducible element is not prime":
+  assert p.is_prime() = false
 test ceiling.X11.polynomial_gcd "The normalized divisibility gcd of a monic polynomial with itself":
   assert gcd(x² + 1, x² + 1) = x² + 1 in ℤ[x]
 test ceiling.X12.squares "9 is the square of 3":

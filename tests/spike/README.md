@@ -57,8 +57,9 @@ already executed behavior.
   The quadratics have nonsquare discriminants over the rationals; the
   displayed complex roots follow from the quadratic formula. The factor
   and root results retain their respective normalization and multiplicity
-  data. In particular the root set of (x-1)^2 has cardinal one, not two;
-  its multiset has total multiplicity two. A polynomial unit is a constant
+  data. In particular the original roots() of (x-1)^2 has two occurrences;
+  its distinct support has cardinal one. Equality of the multiset to the
+  simple singleton is false. A polynomial unit is a constant
   unit *in the polynomial ring*. With the selected normalization (positive
   integer primes, monic factors over fields and positive leading coefficient
   over the integers), the factorization units of 2x^2-2 over Q and -2x-2
@@ -110,6 +111,7 @@ mathematical value such as zero or an execution gap in a valid operation.
 
 | File | Expected outcome |
 | --- | --- |
+| scalar-as-algebra.cas | Reject the scalar point as an object of the selected category of complex algebras; no chosen algebra structure is specified by that scalar. |
 | noncontinuous-identity.cas | Reject the proposed continuous arrow: the inverse image of the Sierpiński open singleton is not open in the indiscrete source. |
 | noninjective-fixed-subset-action.cas | Reject the proposed fixed-cardinality subset action: its map identifies distinct source elements and is not a mono. |
 | singular-inverse.cas | Rejection of the demanded inverse: the matrix does not admit the required units refinement. |

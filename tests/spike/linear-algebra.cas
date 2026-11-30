@@ -30,6 +30,8 @@ let W := span({u₁, u₂})
 let phi((a, b, c)) := a + b - c in V → U
 test spike.W04.kernel "The kernel is the plane with c equal to a plus b":
   assert W = phi.ker()
+test ceiling.X14.linear_image "The chosen linear form is surjective: (a,0,0) maps to a":
+  assert phi.im() = span({1 in U})
 test spike.W05.redundant "The third generator is the sum of the first two":
   assert span({u₁, u₂, ((1, 1, 2) in V)}) = W
 test spike.W05.changed_basis "The two proposed generators span the same plane":
