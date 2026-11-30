@@ -64,10 +64,14 @@ test abelianization.actual_descent "The actual sign homomorphism descends along 
 -- Historical sage-categories 93c8ff4: equal projected maps were decided false.
 let C2 := ZMod(2) in AbelianGroups
 let C4 := ZMod(4) in AbelianGroups
-let zero := t ↦ 0 in Hom(C2, C4)
-let twice := t ↦ 2*t in Hom(C2, C4)
-let reduction := {0 ↦ 0, 1 ↦ 1, 2 ↦ 0, 3 ↦ 1} : (ZMod(4) in Sets) → (ZMod(2) in Sets)
-let r := GroupMap(C4, C2, reduction)
+let U2 := UnderlyingSet(C2)
+let U4 := UnderlyingSet(C4)
+let z0 := {0 ↦ 0, 1 ↦ 0} : U2 → U4
+let t0 := {0 ↦ 0, 1 ↦ 2} : U2 → U4
+let r0 := {0 ↦ 0, 1 ↦ 1, 2 ↦ 0, 3 ↦ 1} : U4 → U2
+let zero := GroupMap(C2, C4, z0) in Hom(C2, C4)
+let twice := GroupMap(C2, C4, t0) in Hom(C2, C4)
+let r := GroupMap(C4, C2, r0) in Hom(C4, C2)
 let K := Coequalizer(zero, twice)
 let pi := K.leg(1)
 let d := K.factor(r)
@@ -75,6 +79,10 @@ test abelian_coequalizer.distinct_inputs "Doubling is not the zero homomorphism"
   assert zero ≠ twice
 test abelian_coequalizer.equal_composites "The quotient identifies both images":
   assert pi ∘ zero = pi ∘ twice
+test abelian_coequalizer.same_class "The actual projection identifies zero and two":
+  assert pi(0) = pi(2)
+test abelian_coequalizer.distinct_class "The actual projection does not identify zero and one":
+  assert pi(0) ≠ pi(1)
 test abelian_coequalizer.cardinality "The quotient by the even classes has two elements":
   assert |K.obj()| = 2
 test abelian_coequalizer.descent "The actual quotient projection factors reduction":

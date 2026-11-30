@@ -674,7 +674,10 @@ whose composite with that projection is f. The abelianization map
 on arrows is the actual functorial descent. For parallel arrows in AbelianGroups, Coequalizer(f,g) selects the quotient
 by the image of f−g (additive notation), with its actual projection and
 factor as in the selected finite diagram interface. For C₂→C₄ given by zero
-and doubling, the image of the difference is ⟨2⟩. The projection identifies
+and doubling, specify their graphs on the actual UnderlyingSet carriers;
+GroupMap followed by the Hom ascription selects the map in the full abelian
+subcategory, not a coercion inferred from matching cardinalities. The image
+of the difference is ⟨2⟩. The projection identifies
 0 with 2 but not with 1. Reduction C₄→C₂ has this kernel and descends to an
 isomorphism. The two projected maps agree, while the original maps differ;
 Unknown is neither a proof of equality nor a decision of inequality.
