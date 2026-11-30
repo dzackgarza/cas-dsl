@@ -641,3 +641,38 @@ expectations and the divided-power identities in the associated
 category research are independent of any implementation. The two
 new protected negative files reject the inadmissible mono-action
 and noncontinuous map at mathematical admission, not at dispatch.
+
+### Free objects and group-diagram continuations
+
+The ordinary native free-object and group-diagram workloads are specified
+by [free-algebraic-constructions-v0.cas](../../../tests/category-versions/free-algebraic-constructions-v0.cas).
+FreeMagma(S), FreeSemigroup(S), FreeMonoid(S) and FreeGroup(S) select
+the actual free construction on the supplied finite index S in the
+indicated category, not a provider word type. FreeUnit(F) returns the
+unit S→U(F) of that selected construction; UnderlyingSet(M) selects the
+declared underlying-set object via its structural functors. FreeTranspose(F,M,h)
+for h:S→U(M) denotes the unique morphism F→M with U(FreeTranspose(F,M,h))
+∘ FreeUnit(F)=h. The selected index and unit remain part of F's construction
+context. The underlying map of a supplied free extension is its actual
+structural map action. FreeMap(F,T,h) for free objects F,T on S,I is
+the extension of FreeUnit(T)∘h for h:S→I. These operations refer to
+the declared free/forgetful adjunction, including its counit and triangle
+equations. In the ordinary empty-index case a free monoid/group has only
+its unit; a free magma/semigroup has no elements.
+
+Coproduct(X,Y) in Groups selects the free product and its two actual
+injections; in AbelianGroups it selects the abelian biproduct. Its
+factor(f,g) accepts actual morphisms from X,Y to a common target in the
+selected category and denotes the unique copair satisfying both leg
+equations. Product(X,Y) selects the product with its projections;
+factor(f,g) for a common source denotes its pairing. Abelianization(G)
+selects the quotient construction of G by its derived subgroup;
+obj() and projection() return the actual abelian group and quotient
+map (the latter has target the included abelian group in Groups).
+Its factor(f) is the unique map to the included abelian target of f
+whose composite with that projection is f. The abelianization map
+on arrows is the actual functorial descent. Free generators, coproduct
+legs and quotient projections must not be reconstructed from cardinalities,
+native display names or an abstract isomorphic object. These forms select
+formal constructors and dependent projection maps to expose at
+lean-categories, not privately defined kernel methods.

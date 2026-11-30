@@ -1,0 +1,62 @@
+-- Native sources: GAP reference chs. 36, 37, 49, 51;
+-- Sage Extensions tests/groups/test_group_products_and_coproducts_of_presentations.sage,
+-- tests/groups/test_functors_out_of_groups.sage, tests/objects/test_free_group_of_rank_two.sage.
+let S := {"a", "b"}
+let F := FreeMagma(S)
+let a := FreeUnit(F)("a")
+let b := FreeUnit(F)("b")
+test free_magma.tree_shape "Distinct binary trees remain distinct":
+  assert ((a · b) · a = a · (b · a) in F) = false
+let T := FreeSemigroup(S)
+let c := FreeUnit(T)("a")
+let d := FreeUnit(T)("b")
+test free_semigroup.associative_word "Both expressions represent the same nonempty word":
+  assert (c · d) · c = c · (d · c) in T
+let M := FreeMonoid(S)
+let u := FreeUnit(M)("a")
+let v := FreeUnit(M)("b")
+test free_monoid.word_order "Concatenation distinguishes the two words":
+  assert (u · v = v · u in M) = false
+test free_monoid.empty_index "The empty index produces exactly the empty word":
+  assert |FreeMonoid(Fin(0))| = 1
+let G := FreeGroup(S)
+let x := FreeUnit(G)("a")
+let y := FreeUnit(G)("b")
+test free_group.cancellation "Reduced words cancel adjacent inverse letters":
+  assert (x · y) · y⁻¹ = x in G
+let C := ZMod(2) in Groups
+let H := Sym(3) in Groups
+test free_group.hom_cyclic "Every function from two generators to C2 extends uniquely":
+  assert |Hom(G,C)| = 4
+test free_group.hom_symmetric "Every function from two generators to S3 extends uniquely":
+  assert |Hom(G,H)| = 36
+let P := Coproduct(C,C)
+let L := P.leg(0)
+let R := P.leg(1)
+let f := P.factor(id(C),id(C))
+test group_coproduct.left_factor "The actual fold restricts to the first identity":
+  assert f ∘ L = id(C)
+test group_coproduct.right_factor "The actual fold restricts to the second identity":
+  assert f ∘ R = id(C)
+test group_coproduct.noncommutativity "The two nonidentity generators do not commute in C2*C2":
+  assert (L(1) · R(1) = R(1) · L(1) in P.obj()) = false
+let A := C in AbelianGroups
+let B := Coproduct(A,A)
+let j := B.leg(0)
+let k := B.leg(1)
+let g := B.factor(id(A),id(A))
+test abelian_coproduct.cardinality "The abelian coproduct is C2 x C2":
+  assert |B.obj()| = 4
+test abelian_coproduct.commutativity "The two injections now commute":
+  assert j(1) · k(1) = k(1) · j(1) in B.obj()
+test abelian_coproduct.left_factor "The actual abelian fold restricts to the first identity":
+  assert g ∘ j = id(A)
+test abelian_coproduct.right_factor "The actual abelian fold restricts to the second identity":
+  assert g ∘ k = id(A)
+let Q := Abelianization(H)
+let q := Q.projection()
+let s := Q.factor(sign(3))
+test abelianization.order "S3/A3 has two elements":
+  assert |Q.obj()| = 2
+test abelianization.actual_descent "The actual sign homomorphism descends along the quotient":
+  assert s ∘ q = sign(3)
