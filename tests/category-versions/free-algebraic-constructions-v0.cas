@@ -30,6 +30,33 @@ test free_group.hom_cyclic "Every function from two generators to C2 extends uni
   assert |Hom(G,C)| = 4
 test free_group.hom_symmetric "Every function from two generators to S3 extends uniquely":
   assert |Hom(G,H)| = 36
+-- The basis labels are not native generator points or native display names.
+let I := {"b", "c"}
+let J := FreeGroup(I)
+let h := {"a" ↦ "c", "b" ↦ "b"} : S → I
+let h2 := {"a" ↦ "b", "b" ↦ "c"} : S → I
+let p := FreeMap(G,J,h)
+let p2 := FreeMap(G,J,h2)
+let D := ZMod(3) in Groups
+let UD := UnderlyingSet(D)
+let k := {"b" ↦ 1, "c" ↦ 2} : I → UD
+let t := FreeTranspose(J,D,k)
+let d := FreeTranspose(G,D,k ∘ h)
+test free_group.actual_relabel "The unit is natural for the supplied label map":
+  assert p(x) = FreeUnit(J)("c")
+  assert p(y) = FreeUnit(J)("b")
+test free_group.distinct_relabel "Two maps with the same endpoints retain distinct generator images":
+  assert p2(x) = FreeUnit(J)("b")
+  assert p(x) ≠ p2(x)
+test free_group.transpose "The actual extension evaluates the selected generator images and inverse":
+  assert t(FreeUnit(J)("b")) = 1 in D
+  assert t(FreeUnit(J)("c")) = 2 in D
+  assert t(p(x · y⁻¹)) = 1 in D
+test free_group.transpose_naturality "Extension after the actual free map equals extension of the composite index map":
+  assert t ∘ p = d
+test free_group.identity_action "The identity index map induces the identity homomorphism":
+  assert FreeMap(G,G,id(S)) = id(G)
+
 let P := Coproduct(C,C)
 let L := P.leg(0)
 let R := P.leg(1)

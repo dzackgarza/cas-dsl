@@ -121,6 +121,36 @@ The September [sage-categories quotient representative change](https://github.co
 
 For the independent finite-quotient-actions-v0.cas control the pairs (0,1) and (1,2) generate exactly the classes {0,1,2} and {3}. The kernel pair therefore has 3²+1²=10 ordered pairs. Both coequalizers identify exactly those classes; their unique factors are inverse because each composite agrees with the identity after the respective surjective projection. The second quotient has classes {0,1} and {2}; both supplied maps preserve the first relation but take its first class to different target classes. Their descended maps differ without comparing representatives. The identity of X is not constant on the first class and cannot descend. These facts prove the expected outputs independently of native class labels.
 
+### Free constructions retain their actual generator unit
+
+The [November Sage Extensions issue #407](https://github.com/dzackgarza/sage-extensions/issues/407)
+and its [source-local reproduction](https://github.com/dzackgarza/sage-extensions/blob/3be7728b5a5469d62cfcd1008f9dc50429bde0cc/.tmp/qc-evidence/triage/407-free-group-images-are-keyed-by-generators-not-letters.md)
+show a mismatch between the free basis labels and actual group generator
+points: the constructor rejected a map keyed by the latter. This does not
+make the two domains interchangeable. The actual
+[free-group functor and adjunction](https://github.com/dzackgarza/sage-extensions/blob/6c2f8f9e394f6a777594d525731d27e7414f7302/src/sage_extensions/categories/functors/free_groups.py)
+already express the correct index-map action via the selected target unit.
+Reuse this mathematical interface and the selected
+[GAP free groups and native homomorphisms](https://docs.gap-system.org/doc/ref/chap40.html)
+from the group owner's comparative research: retain the correspondence
+between each index point and the native generator, then supply those
+generators and their images to GroupHomomorphismByImages. Native generator
+ordering is private representation data; no public ranking is required.
+Do not preserve a rejected implicit conversion or introduce a second
+word evaluator.
+
+In the independent free-algebraic-constructions-v0.cas fixture, the
+index map h sends a to c and b to b; the other map reverses those
+images. Distinct free generators imply different induced homomorphisms.
+The transpose k sends b to 1 and c to 2 in the additive residue model
+of C₃, so the image of ab⁻¹ under the composite is 2−1=1.
+Both the composite and the direct transpose of k∘h have these same
+generator images. They agree everywhere because every element is a
+word in the selected generators and inverses, and homomorphisms
+preserve both products and inverses. The same argument proves the
+identity action. These are mathematical expectations, not evidence
+that the replacement runtime executes them.
+
 ## Runtime placement
 
 The invariant is mathematical authority versus computational realization, not

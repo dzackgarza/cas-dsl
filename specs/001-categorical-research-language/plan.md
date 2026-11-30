@@ -124,12 +124,7 @@ inverse-endpoint cases. This recovers the archived occurrence and inverse
 regressions without building a lift-specific evaluator or waiting for the
 formed-mathematics frontier.
 
-At ordinary finite-free scalar change, run the actual map reduction and unit
-naturality in scalar-change-v0.cas before adding presented/coextension
-algorithms. Non-flat extension need not preserve monomorphisms; the coefficient
-map, not a carrier conversion, determines the induced linear map. The later
-presented scalar-change workload uses the same typed functor and adjunction
-mechanism to execute the transpose equations, not a second implementation.
+At ordinary finite-free scalar change, run the map reduction and unit naturality in scalar-change-v0.cas before presented/coextension algorithms. Non-flat extension need not preserve monomorphisms; the coefficient map determines the induced map. Reuse the same typed functor and adjunction mechanism for the later presented transpose equations. At Groups@0, use the existing finite Sets graph interface and native generator-image homomorphisms for the relabeling and transpose checks in T020, before general presentations.
 
 At Sets@1/FiniteSets@0, exercise both original pullback cardinal assertions and the selected cone continuation in finite-diagrams-v1.cas before named infinite carriers; transport the actual image cone and its maps through the declared creation lift and cardinal action, with no form-specific cardinality port. At the same frontier run finite-slice-base-change-v0.cas: preserve distinct structure arrows at equal carrier/base, their induced map actions and actual adjunction components through T007/T003, not a relative-object registry or a separate adjunction evaluator. At the same frontier, T129 exercises finite-structured-maps-v0.cas through the selected terminal coslice, including pointed kernel/cokernel factors and rejection of the carrier identity between distinct marks. Reuse the generic diagrams, not a separate pointed arithmetic implementation. T135 uses the same finite pullback/coequalizer and actual arrow squares for effective quotient comparisons and induced maps; finite-quotient-actions-v0.cas distinguishes a generated relation from a mere list of identifications and distinct induced maps on the same selected quotient objects.
 

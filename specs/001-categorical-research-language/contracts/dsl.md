@@ -737,7 +737,16 @@ context. The underlying map of a supplied free extension is its actual
 structural map action. FreeMap(F,T,h) for free objects F,T on S,I is
 the extension of FreeUnit(T)∘h for h:S→I. These operations refer to
 the declared free/forgetful adjunction, including its counit and triangle
-equations. In the ordinary empty-index case a free monoid/group has only
+equations. The generator index S and the points of U(F) are different
+mathematical objects: use the selected unit to translate the index into
+the actual native generators. Neither a displayed generator name nor a
+native positional convention defines that translation. The two FreeMap
+calls with the same endpoints in the fixture must retain their respective
+label maps; composition with FreeTranspose obeys
+FreeTranspose(T,M,k) ∘ FreeMap(F,T,h) = FreeTranspose(F,M,k ∘ h)
+in Hom(F,M). Equality of homomorphisms from these finite-rank free
+groups is determined by agreement on the complete selected generator
+family, not enumeration of the infinite carrier. In the ordinary empty-index case a free monoid/group has only
 its unit; a free magma/semigroup has no elements.
 
 Coproduct(X,Y) in Groups selects the free product and its two actual
