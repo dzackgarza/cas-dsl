@@ -57,3 +57,14 @@ _build-lean:
     set -euo pipefail
     export DOCKER_HOST="unix:///run/user/$(id -u)/docker.sock"
     "$HOME/bin/docker" exec sage-research bash -c 'cd /repos/cas-dsl && LEAN_NUM_THREADS=1 lake build cas-elaborator'
+
+[doc("Install or refresh the OpenMath OS worker tools.")]
+setup-openmath-os:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    if [[ ! -e "$HOME/ai/.git" ]]; then
+        git clone --depth 1 --single-branch --branch main https://github.com/dzackgarza/ai.git "$HOME/ai"
+    else
+        git -C "$HOME/ai" pull --ff-only
+    fi
+    REPO="$HOME/ai" just -f "$HOME/ai/justfile" setup-openmath-os
