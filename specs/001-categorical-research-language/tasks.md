@@ -131,6 +131,7 @@ specification work with engine smoke tests or an implementation spike. Task numb
 - [ ] T018 Deliver `cat.semigroups@0` at its mathematical and computational owners; execute its specified independent acceptance.
 - [ ] T019 Deliver `cat.monoids@0` at its mathematical and computational owners; execute its specified independent acceptance.
 - [ ] T020 Deliver `cat.groups@0` at its mathematical and computational owners; execute its specified independent acceptance.
+- [ ] T157 Deliver `AbelianGroups@0` and its inclusion/abelianization, free and biproduct maps at the actual owners; execute free-algebraic-constructions-v0.cas.
 - [ ] T021 Deliver `cat.additive_magmas@0` at its mathematical and computational owners; execute its specified independent acceptance.
 - [ ] T022 Deliver `cat.additive_semigroups@0` at its mathematical and computational owners; execute its specified independent acceptance.
 - [ ] T023 Deliver `cat.additive_monoids@0` at its mathematical and computational owners; execute its specified independent acceptance.
