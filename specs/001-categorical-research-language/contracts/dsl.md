@@ -205,7 +205,15 @@ underlying carrier, even when the base is unchanged. The protected
 noncommuting-slice-triangle.cas refuses the carrier identity between
 the two distinct arrows: their values at 0 differ.
 PointedSet(X,ix) has ix:1→X; PointedMap is its actual triangle under the
-terminal object. A core map retains its forward and inverse maps and both
+terminal object. structure() retains ix, and underlying() forgets only the
+pointed structure on the actual object or map. Product, Coproduct,
+Equalizer and Coequalizer on pointed objects/maps are the same generic
+diagram constructors at the pointed category, with the actual pointed
+legs and factors. For a parallel pair consisting of a pointed map and the
+constant map at its target point, the equalizer and coequalizer are its
+kernel and cokernel. Use the selected finite diagrams, not additive
+subtraction or a second pointed-set evaluator. The nonpointed-identity.cas
+control rejects the identity between different marks on one carrier. A core map retains its forward and inverse maps and both
 inverse equations. In the finite core composition regression, on Fin(3)
 let r=(0 1 2) and s=(0 1). The composite s∘r=(1 2), whereas r∘s=(0 2).
 The inverse of s∘r is r⁻¹∘s⁻¹, with the same graph (1 2).

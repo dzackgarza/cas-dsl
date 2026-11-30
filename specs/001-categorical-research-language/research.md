@@ -264,6 +264,26 @@ continues to govern complete reading, whole-family agreement, admitted
 designation, choices and dependent selected data. No old implementation or
 generated metadata parser is inherited.
 
+The November [selected pointed-construction control](https://github.com/dzackgarza/lean-cas-dsl/commit/0bc20ef58dd0805821f1bbf849d3cfb439253cf8)
+checked the actual supplied identity functor and pointed object in Stab(U, point)
+and rejected the missing parameter. It explicitly supplied no computation
+answers. The current formal owner already defines pointed sets as
+[Elements(id_Sets)](https://github.com/dzackgarza/lean-categories/blob/583c73c73f2e9b585c50d2b65944aa9a031133cc/LeanCategories/Catalogue/Semantics/Algebra/Automorphisms.lean#L326-L331),
+with its projection and stabilizer functors. The selected terminal coslice
+is its ordinary realization. Recover the selected-point requirement at
+the earlier pointed-set frontier, independently of the group stabilizer:
+on Fin(3), marks 0 and 1 are distinct; their swap is a pointed map but
+the carrier identity is not. For h=(0,0,1) with mark 0, the pointed
+kernel is {0,1} and the cokernel identifies exactly 0 and 1, leaving
+2 distinct. The inclusion of {0,1} factors through the kernel, and
+the map (0,0,1) to Fin(2) factors through the cokernel. Existence and
+uniqueness follow respectively from inclusion of the fibre and descent
+along the quotient equivalence relation. The product has 3·2=6 points
+and the wedge 3+2−1=4; their defining maps and universal factors follow
+from the ordinary product and terminal-point pushout. These are the
+independent continuations in finite-structured-maps-v0.cas. Reuse the
+already compared native finite diagram constructions, not a new algorithm.
+
 ## Mathematical scaffolding
 
 ### Decision

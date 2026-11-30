@@ -42,6 +42,65 @@ test finite_structures.pointed.wedge "The two base points are identified, not th
   assert |W.obj()| = 4
 test finite_structures.pointed.mark "The two injections give the same marked point":
   assert wx.underlying() ∘ ix = wy.underlying() ∘ iy
+-- A second marked point on the same carrier is a different selected object.
+let ix1 := {0 ↦ 1} : P → X
+let Xp1 := PointedSet(X, ix1)
+let swap01 := {0 ↦ 1, 1 ↦ 0, 2 ↦ 2} : X → X
+let change := PointedMap(Xp, Xp1, swap01)
+test finite_structures.pointed.selection "Retain the selected point, not just its carrier":
+  assert Xp.structure() = ix
+  assert Xp1.structure() = ix1
+  assert Xp.structure() ≠ Xp1.structure()
+  assert change.underlying() ∘ ix = ix1
+
+let D := Product(Xp, Yp)
+let d0 := D.leg(0)
+let d1 := D.leg(1)
+let d := D.factor(id(Xp), fp)
+test finite_structures.pointed.product "The actual pointed product has both projections and the induced point":
+  assert |D.obj()| = 6
+  assert d0.underlying() ∘ D.obj().structure() = ix
+  assert d1.underlying() ∘ D.obj().structure() = iy
+  assert d0 ∘ d = id(Xp)
+  assert d1 ∘ d = fp
+  assert D.factor(d0, d1) = id(D.obj())
+let w := W.factor(fp, id(Yp))
+test finite_structures.pointed.wedge_factor "The actual pointed wedge has the unique descended map":
+  assert w ∘ wx = fp
+  assert w ∘ wy = id(Yp)
+  assert W.factor(wx, wy) = id(W.obj())
+
+-- The kernel and cokernel are the pointed equalizer/coequalizer of f and zero.
+let h0 := {0 ↦ 0, 1 ↦ 0, 2 ↦ 1} : X → X
+let z0 := {0 ↦ 0, 1 ↦ 0, 2 ↦ 0} : X → X
+let hp := PointedMap(Xp, Xp, h0)
+let zp := PointedMap(Xp, Xp, z0)
+let E := Equalizer(hp, zp)
+let j := E.leg(0)
+let Q := Coequalizer(hp, zp)
+let q := Q.leg(1)
+test finite_structures.pointed.kernel "The kernel contains precisely the two preimages of the mark":
+  assert |E.obj()| = 2
+  assert hp ∘ j = zp ∘ j
+  assert j.underlying() ∘ E.obj().structure() = ix
+  assert E.factor(j) = id(E.obj())
+test finite_structures.pointed.cokernel "The quotient collapses the image and retains the other class":
+  assert |Q.obj()| = 2
+  assert q ∘ hp = q ∘ zp
+  assert q.underlying()(0) = q.underlying()(1)
+  assert q.underlying()(0) ≠ q.underlying()(2)
+  assert q.underlying() ∘ ix = Q.obj().structure()
+  assert Q.factor(q) = id(Q.obj())
+let k0 := {0 ↦ 0, 1 ↦ 1} : Y → X
+let kp := PointedMap(Yp, Xp, k0)
+let e := E.factor(kp)
+let t0 := {0 ↦ 0, 1 ↦ 0, 2 ↦ 1} : X → Y
+let tp := PointedMap(Xp, Yp, t0)
+let v := Q.factor(tp)
+test finite_structures.pointed.subquotient_factors "Nonidentity factors retain the actual maps":
+  assert j ∘ e = kp
+  assert v ∘ q = tp
+
 let u := CoreMap(Y, Y, s, s)
 test finite_structures.core.involution "The selected two maps are inverse":
   assert u ∘ u = id(Y in Core(Sets))
