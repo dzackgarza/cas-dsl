@@ -65,6 +65,8 @@ test bimodule.quadratic_generator "The selected generator squares to minus one":
   assert j*j = -1 in K
 test bimodule.conjugation "The actual field map acts on the selected generator":
   assert sigma(j) = -j in K
+test bimodule.conjugation_involution "The selected field endomorphism is its own inverse":
+  assert sigma ∘ sigma = id(K)
 let Btw := TwistedRightBimodule(K,sigma)
 let t := 1 in Btw
 test bimodule.twisted_left "Left action uses the original field element":

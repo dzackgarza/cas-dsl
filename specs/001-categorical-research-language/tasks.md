@@ -159,7 +159,7 @@ specification work with engine smoke tests or an implementation spike. Task numb
 - [ ] T044 Deliver `cat.commutative_rings@1` at its mathematical and computational owners; execute its specified independent acceptance.
 - [ ] T032 Deliver `cat.sets@3` at its mathematical and computational owners; execute its specified independent acceptance.
 - [ ] T045 Deliver `cat.algebras@0` at its mathematical and computational owners; execute its specified independent acceptance.
-- [ ] T071 Deliver `cat.fields@1` at its mathematical and computational owners; execute its specified independent acceptance.
+- [ ] T071 Deliver `cat.fields@1` at its mathematical and computational owners; execute its specified independent acceptance. Execute the quadratic generator and involutive conjugation controls in ordinary-structured-algebra-v0.cas independently of the later bimodule cells; supply the actual map to T145.
 - [ ] T033 Deliver `cat.modules_r@0` at its mathematical and computational owners; execute its specified independent acceptance.
 - [ ] T034 Deliver `cat.modules_total@0` at its mathematical and computational owners; execute its specified independent acceptance, including scalar-change-v0.cas as soon as finite-free map extension is available. Use the actual selected coefficient map and typed map actions; do not infer extension from carrier equality, preserve injectivity by default, or wait for general presented-module/coextension support.
 - [ ] T065 Deliver `cat.module_points@0` at its mathematical and computational owners; execute its specified independent acceptance.
