@@ -76,7 +76,7 @@ linear_algebra.cas.
    occurrence and the defining maps, not another equal apex. Independent
    equal-expression construction occurrences remain distinct; aliases and
    repeated projections retain their original selected result. The same
-   requirement applies to core maps sharing endpoints and to later lifts.
+   requirement applies to core maps sharing endpoints, slice/coslice structure arrows and their adjunctions, and later lifts.
 2. Given a map or matrix, composition, application, kernel/image and later operations
    preserve the actual source and target; inclusions and admissions require their
    independent evidence, including the declared domain of inversion.
@@ -134,7 +134,7 @@ notebook, prescribed independent frozen-extension trials and lifecycle controls.
 
 ### Edge Cases
 
-Same carrier or definitionally equal expression with different chosen structures; competing
+Same carrier or definitionally equal expression with different chosen structures (including two distinct arrows over the same base, whose base-change map actions and adjunction components retain their actual endpoints); competing
 first-binding routes; multiple valid choices; missing upstream evidence; zero powers,
 infinite and empty sets; wrong but well-formed replies; malformed or missing mandatory data;
 failure/unknown/timeout/cancellation; stale generations and repeated deferred use;

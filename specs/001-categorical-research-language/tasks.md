@@ -48,7 +48,7 @@ the contract. All original mathematical acceptance remains due.
   loading and source-dependent admission/registered proof discharge, exact
   first-binding inheritance and whole-family comparison or permitted designation,
   constructor-functor object/map actions, numeral/literal maps, selected
-  occurrence/refinement/choice context, dependent endpoints, limits/colimits with
+  occurrence/refinement/choice context (data-model.md: Binding.Occurrence ID is unique within the session generation; Selected structure retains references to the actual occurrences), dependent endpoints, limits/colimits with
   actual legs and mediators, including the source/image diagram and apex/leg transport of a created limit in T007/T011, natural cells and fibration maps, prescribed lift
   sequences with all earlier outputs, parameterized constructors and binders,
   lazy/callable/indexed values, exact realization selection and typed reply
@@ -116,8 +116,8 @@ specification work with engine smoke tests or an implementation spike. Task numb
 - [ ] T007 Deliver `cat.sets@1` at its mathematical and computational owners; execute its specified independent acceptance, including the original sets.limit.pullback.card and finite-diagrams-v1.cas. Reuse the selected native pullback and factorizer; replace the legacy serialized/indexed cone path rather than adding a form-specific cardinality port.
 - [ ] T011 Deliver `cat.finite_sets@0` at its mathematical and computational owners; execute its specified independent acceptance, including the original finite_sets.limit.pullback.card and the created cone continuation in finite-diagrams-v1.cas together with T007 and T003. Preserve actual image and source diagrams and leg endpoints; reuse the ordinary cardinal action on the retained apex, not a new computational port.
 - [ ] T014 Deliver `cat.boolean_algebras@0` at its mathematical and computational owners; execute its specified independent acceptance.
-- [ ] T127 Deliver `cat.slice_sets@0` through its actual formal construction and specified native interface; Slice object, actual commuting triangle, pullback base change and its postcomposition adjoint; finite slice limits and colimits.
-- [ ] T128 Deliver `cat.coslice_sets@0` through its actual formal construction and specified native interface; Coslice object, actual commuting triangle, pushout and precomposition adjunction; finite coslice limits and colimits.
+- [ ] T127 Deliver `cat.slice_sets@0` through its actual formal construction and specified native interface; slice triangles, pullback base change and its postcomposition adjoint, finite limits and colimits. Co-develop with T007 and T003; execute the slice part of finite-slice-base-change-v0.cas. Keep the defining arrow on each selected occurrence, not in a carrier/base keyed table; reuse the selected cone and the generic functor and adjunction actions (FR-003/004/007).
+- [ ] T128 Deliver `cat.coslice_sets@0` through its actual formal construction and specified native interface; coslice triangles, pushout and precomposition adjunction, finite limits and colimits. Co-develop with T007 and T003; execute the coslice part of finite-slice-base-change-v0.cas through the actual selected pushout and generic adjunction, not a second quotient engine (FR-003/004/007).
 - [ ] T129 Deliver `cat.pointed_sets@0` through its actual formal construction and specified native interface; Actual marked point and maps, pointed product, wedge, kernel and quotient maps.
 - [ ] T130 Deliver `cat.endofunctors_sets@0` through its actual formal construction and specified native interface; Actual functor object and map action, natural transformation components and composition; pointwise universal constructions.
 - [ ] T156 Deliver `MonoSets@0` with fixed-cardinality subset functor and actual injection action, using finite-functor-actions-v1.cas and noninjective-fixed-subset-action.cas.

@@ -131,7 +131,7 @@ map, not a carrier conversion, determines the induced linear map. The later
 presented scalar-change workload uses the same typed functor and adjunction
 mechanism to execute the transpose equations, not a second implementation.
 
-At Sets@1/FiniteSets@0, exercise both original pullback cardinal assertions and the selected cone continuation in finite-diagrams-v1.cas before named infinite carriers; transport the actual image cone and its maps through the declared creation lift and cardinal action, with no form-specific cardinality port.
+At Sets@1/FiniteSets@0, exercise both original pullback cardinal assertions and the selected cone continuation in finite-diagrams-v1.cas before named infinite carriers; transport the actual image cone and its maps through the declared creation lift and cardinal action, with no form-specific cardinality port. At the same frontier run finite-slice-base-change-v0.cas: preserve distinct structure arrows at equal carrier/base, their induced map actions and actual adjunction components through T007/T003, not a relative-object registry or a separate adjunction evaluator.
 
 Separate typed kernel reading/dispatch evidence, correctness of the independently
 specified category computation and whole-product delivery. A peer proves the

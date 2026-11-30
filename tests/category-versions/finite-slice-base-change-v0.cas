@@ -1,0 +1,78 @@
+-- Two chosen arrows at identical carrier and base; ordinary finite diagrams.
+let A := Fin(2) in Sets
+let B := Fin(2) in Sets
+let X := Fin(3) in Sets
+let h := {0 ↦ 0, 1 ↦ 0} : A → B
+let p := {0 ↦ 0, 1 ↦ 1, 2 ↦ 1} : X → B
+let q := {0 ↦ 1, 1 ↦ 0, 2 ↦ 1} : X → B
+let s := {0 ↦ 1, 1 ↦ 0, 2 ↦ 2} : X → X
+let F := SliceObject(B, p)
+let G := SliceObject(B, q)
+let t := SliceMap(F, G, s)
+test finite_relative.slice.selection "The two arrows over the same base survive":
+  assert F.structure() = p
+  assert G.structure() = q
+  assert F.structure() ≠ G.structure()
+let J := SliceAdjunction(h)
+let L := J.left()
+let R := J.right()
+let RF := R(F)
+let RG := R(G)
+let eF := J.counit(F)
+let eG := J.counit(G)
+test finite_relative.slice.action "Base change transports the actual map, not the cardinal":
+  assert |RF.underlying()| = 2
+  assert |RG.underlying()| = 2
+  assert p ∘ eF.underlying() = h ∘ RF.structure()
+  assert q ∘ eG.underlying() = h ∘ RG.structure()
+  assert RG.structure() ∘ R(t).underlying() = RF.structure()
+  assert eG.underlying() ∘ R(t).underlying() = s ∘ eF.underlying()
+let T := SliceObject(A, id(A))
+let a := {0 ↦ 0, 1 ↦ 0} : A → X
+let u := SliceMap(L(T), F, a)
+let v := J.transpose(u)
+test finite_relative.slice.transpose "The unique pair has the two prescribed components":
+  assert RF.structure() ∘ v.underlying() = id(A)
+  assert eF.underlying() ∘ v.underlying() = a
+  assert J.untranspose(v) = u
+  assert J.transpose(J.untranspose(v)) = v
+  assert J.counit(L(T)) ∘ L(J.unit(T)) = id(L(T))
+
+-- The same h, but the dual construction must identify the two marked points.
+let i := {0 ↦ 0, 1 ↦ 1} : A → X
+let I := CosliceObject(A, i)
+let ip := {0 ↦ 0, 1 ↦ 2} : A → X
+let Ip := CosliceObject(A, ip)
+let r := {0 ↦ 0, 1 ↦ 2, 2 ↦ 1} : X → X
+let m := CosliceMap(I, Ip, r)
+let K := CosliceAdjunction(h)
+let P := K.left()
+let Q := K.right()
+let PI := P(I)
+let eta := K.unit(I)
+let j := PI.structure()
+let k := eta.underlying()
+test finite_relative.coslice.pushout "The actual injections identify only the imposed classes":
+  assert |PI.underlying()| = 3
+  assert k ∘ i = j ∘ h
+  assert k(0) = k(1)
+  assert k(0) ≠ k(2)
+  assert j(0) ≠ j(1)
+  assert j(1) ≠ k(2)
+let PIp := P(Ip)
+test finite_relative.coslice.action "The selected pushout map transports the defining injections":
+  assert I.structure() = i
+  assert Ip.structure() = ip
+  assert I.structure() ≠ Ip.structure()
+  assert P(m).underlying() ∘ j = PIp.structure()
+  assert P(m).underlying() ∘ k = K.unit(Ip).underlying() ∘ r
+let U := CosliceObject(B, id(B))
+let b := {0 ↦ 0, 1 ↦ 0, 2 ↦ 1} : X → B
+let w := CosliceMap(I, Q(U), b)
+let z := K.untranspose(w)
+test finite_relative.coslice.transpose "The descended map has both prescribed restrictions":
+  assert z.underlying() ∘ k = b
+  assert z.underlying() ∘ j = id(B)
+  assert K.transpose(z) = w
+  assert K.untranspose(K.transpose(z)) = z
+  assert Q(K.counit(U)) ∘ K.unit(Q(U)) = id(Q(U))

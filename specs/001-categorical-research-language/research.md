@@ -76,6 +76,45 @@ The September [sage-categories pullback functoriality regression](https://github
 
 The two original cospans in sets.cas are finite, and the already specified Sets@1 finite-diagram interface and FiniteSets@0 creation lift cover their mathematical domain. Move their independent acceptance to that frontier. For f=(0↦0,1↦1,2↦1) and g=(0↦1,1↦0), the pullback consists exactly of (0,1),(1,0),(2,0); g is a bijection and the first projection has inverse x↦(x,g⁻¹f(x)). For any compatible pair of maps from T the unique mediator sends t to (a(t),b(t)), since its coordinates are fixed. The supplementary finite-diagrams fixture checks both projection equations and that factoring the defining legs returns the identity, without requiring a native label convention. The [existing comparative native research](https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/main/specs/001-sets/research.md#foundational-finite-construction-calculus) selects Sage Extensions pullback_construction and its retained factorizer; GAP CAP and Catlab alternatives require explicit label transport. No separate pullback-cardinality port or second finite diagram implementation is needed. The genuine created cone must retain both source and image diagrams and the admitted comparison, not reconstruct a Fin(n) solely from a cardinal.
 
+### Relative objects retain the selected arrow, not a carrier property
+
+The August [research slice refactor](https://github.com/dzackgarza/research/commit/158429e687110e1fd957e012ae025d59837c72a5)
+deleted 262 lines of separate slice machinery in favor of arrows;
+[f028aac13c](https://github.com/dzackgarza/research/commit/f028aac13c50ddf8ef50699a8ea51f18fa965d55)
+then restored their actual categorical arrow types. The October
+[several-slices correction](https://github.com/dzackgarza/research/commit/c61988a1f45aece8cc41daca6e1657db32aa2d1f)
+records an assertion failure when adding a second selected arrow to one
+carrier. Its Python family/cache solution is not the new architecture:
+even a fixed carrier and fixed base can support several distinct arrows.
+The September [sage-categories base-change owner refactor](https://github.com/dzackgarza/sage-categories/commit/299f1185ca3621c5d272b01f96d1fc5b02f6ffb7)
+kept base change on the functor, while the November
+[lean-cas-dsl slice reader](https://github.com/dzackgarza/lean-cas-dsl/commit/cbfc5552a23ea771458955f5b072e3efe2ff0e18)
+introduced family-at-base qualification for algebras and schemes. A
+successful qualification alone is not evidence that the actual structure
+arrow or its induced morphisms survived. Establish the finite analogue
+first in [finite-slice-base-change-v0.cas](../../tests/category-versions/finite-slice-base-change-v0.cas).
+
+For h:Fin(2)→Fin(2) constant 0 and p=(0,1,1), p'=(1,0,1)
+on Fin(3), their pullbacks have respectively the pairs (a,0) and
+(a,1) for a∈Fin(2). The swap of 0 and 1 intertwines p,p' and
+induces (a,0)↦(a,1); the identical cardinalities cannot establish
+this action. Postcomposition of r:X→A by h and the pullback along h
+are adjoint: a map u with p u=h r determines the unique pair
+(r,u), and composing that pair with the second projection recovers u.
+The unit and counit are the same mediators/projections at identity
+maps. Dually, push out i:Fin(2)→Fin(3), i=(0,1), along h.
+The tagged disjoint union has five points; the relations identify
+B0, X0 and X1, leaving B1 and X2 as distinct classes. The map from
+X sending 0,1 to B0 and 2 to B1 descends uniquely together with
+id_B; this follows directly from the generated equivalence relation.
+The tests check these actual maps, not native labels or arbitrary
+representatives. Reuse the already selected
+[Sage Extensions pullback and pushout constructors](https://github.com/dzackgarza/sage-extensions/blob/576a2f3fc6f7328c7246135609f0a5ecef02cd1a/src/sage_extensions/categories/abstract_categories/cat.py#L893-L982)
+and their retained factors; the existing Sets comparative research
+covers CAP and Catlab alternatives. The formal slice/coslice and
+adjunction declarations, not separate category-specific native
+algorithms, supply their induced actions.
+
 ## Runtime placement
 
 The invariant is mathematical authority versus computational realization, not

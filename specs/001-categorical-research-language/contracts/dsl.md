@@ -185,6 +185,23 @@ ArrowMap(f,g,a,b) denotes the square b f = g a with its actual two components,
 and composition is componentwise. SliceObject(Y,f) is the arrow f with fixed
 target Y; SliceMap(F,G,h) is the map satisfying G.structure ∘ h = F.structure.
 CosliceObject and CosliceMap are their dual constructions with fixed source.
+For a selected slice or coslice object, structure() returns its actual
+defining arrow and underlying() its carrier; on a morphism underlying()
+is the actual map of carriers. In the finite base-change regression
+[finite-slice-base-change-v0.cas](../../../tests/category-versions/finite-slice-base-change-v0.cas),
+SliceAdjunction(h) for h:A→B denotes the declared postcomposition/pullback
+adjunction Sets/A ⇄ Sets/B, and CosliceAdjunction(h) denotes the declared
+pushout/precomposition adjunction A/Sets ⇄ B/Sets. For either selected
+adjunction J, L=J.left(), R=J.right(), application of L or R to an object
+or morphism is its actual declared action; J.unit(X):X→R(L(X)) and
+J.counit(Y):L(R(Y))→Y are its selected natural components.
+J.transpose(u) for u:L(X)→Y is R(u)∘J.unit(X), and J.untranspose(v)
+for v:X→R(Y) is J.counit(Y)∘L(v). These are readings of the same generic
+adjunction interface (including the selected comparisons), not separate
+slice-specific computation ports. Subsequent applications use the exact
+selected pullback/pushout and its maps, or their admitted comparison.
+A choice of an object or map in a slice is not recoverable from its
+underlying carrier, even when the base is unchanged.
 PointedSet(X,ix) has ix:1→X; PointedMap is its actual triangle under the
 terminal object. A core map retains its forward and inverse maps and both
 inverse equations. In the finite core composition regression, on Fin(3)
