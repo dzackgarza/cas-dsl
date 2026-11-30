@@ -30,15 +30,17 @@ test finite_quotients.effective "The quotient of the kernel pair compares by inv
 let Y := Fin(3) in Sets
 let P := Fin(1) in Sets
 let c := {0 ↦ 0} : P → Y
-let e := {0 ↦ 1} : P → Y
-let T := Coequalizer(c, e)
+let c1 := {0 ↦ 1} : P → Y
+let T := Coequalizer(c, c1)
 let t := T.leg(1)
 let f := {0 ↦ 0, 1 ↦ 1, 2 ↦ 0, 3 ↦ 2} : X → Y
 let g := {0 ↦ 2, 1 ↦ 2, 2 ↦ 2, 3 ↦ 0} : X → Y
 let u := C.factor(t ∘ f)
 let v := C.factor(t ∘ g)
-let A := ArrowMap(q, t, f, u)
-let B := ArrowMap(q, t, g, v)
+let Q0 := q in Quotients(Sets)
+let T0 := t in Quotients(Sets)
+let A := ArrowMap(q, t, f, u) in Hom(Q0, T0)
+let B := ArrowMap(q, t, g, v) in Hom(Q0, T0)
 test finite_quotients.induced "Two maps between the same quotient arrows retain different actual descents":
   assert A.left() = f
   assert A.right() ∘ q = t ∘ f

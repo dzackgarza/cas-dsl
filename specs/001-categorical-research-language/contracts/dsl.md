@@ -171,9 +171,11 @@ Coequalizer generates the equivalence relation of the supplied pairs; its
 projection is an actual epi arrow. Pullback(q,q) is the kernel pair of q.
 The two comparison maps between the original quotient and the quotient of
 that pair are actual factors. A square of epi arrows is a map in the full
-quotient-arrow subcategory; use the same ArrowMap components and generic
-composition, with the right component supplied by descent if not already
-selected. The nonconstant-quotient-descent.cas request is invalid because
+quotient-arrow subcategory. The ascription q in Quotients(Sets) admits the
+actual surjective arrow as an object of that full subcategory; ArrowMap
+followed by the Hom ascription selects the corresponding square there.
+Use the same components and generic composition, with the right component
+supplied by descent if not already selected. The nonconstant-quotient-descent.cas request is invalid because
 the proposed map does not equalize the pair. A representative is a point
 of a selected fibre, not an inverse or a quotient equality oracle. Pullback(f,g) selects the universal
 cone of X→Z←Y with shape positions 0, 1, 2 denoting the declared WalkingCospan.left, .one, .right respectively.
