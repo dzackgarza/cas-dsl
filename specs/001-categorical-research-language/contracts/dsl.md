@@ -749,8 +749,9 @@ For the affine fibre controls, PolynomialMap(R,A,{"t" ↦ a}) denotes the actual
   relation is independent of the sign rule. Neither a native unsigned
   tensor fallback nor equality of dimensions supplies these maps.
 - CochainComplex(R,C,d) retains the bounded indexed terms and
-  differentials d:C^n→C^(n+1), admitted by d∘d=0. Cohomology(C,n)
-  is the actual quotient of the degree-n cycles by boundaries,
+  differentials d:C^n→C^(n+1), admitted by d∘d=0. Omitted terms are zero
+  objects; omitted differential or cochain-map components are typed zero
+  maps at the selected endpoints. Cohomology(C,n) is the actual quotient of the degree-n cycles by boundaries,
   retaining both subobject data and its projection. Cycle(C,n,x)
   admits x into the selected kernel. classOfCycle applies the
   selected quotient map to that cycle, not to a guessed representative.
@@ -766,8 +767,29 @@ For the affine fibre controls, PolynomialMap(R,A,{"t" ↦ a}) denotes the actual
   functor to the components of f using its selected extended source E
   and target F, retaining their actual term and differential data.
   ComplexTerm(C,n) and ComplexDifferential(C,n) return the actual retained
-  degree-n term and differential. Any derived reading additionally
-  requires the chosen model and its comparison.
+  degree-n term and differential. DegreeMap applies to the actual
+  underlying graded map of a cochain arrow.
+  MappingCone(f) selects the ordinary cochain model of the cofiber of
+  the selected arrow f:C→D. Its obj() has term D^n ⊕ C^(n+1) and
+  differential (y,x) ↦ (d_D y + f^(n+1)x, −d_C x). Its inclusion()
+  is the cochain map D→obj(), and projection() is the cochain map
+  obj()→shiftedSource(), the selected C[1] with differential −d_C.
+  sourceInclusion(n) is the degreewise inclusion of C^(n+1), not a
+  cochain map; retain it with the other biproduct maps. These are
+  accessors to the same selected construction and its generic maps,
+  not independent native computation ports. The cone triangle is in
+  the homotopy category; passage to the derived category is a separate
+  comparison. Acyclicity does not in general supply a contraction.
+  FreeResolution(M,P,a) admits a bounded nonpositive cochain complex P
+  with selected finite free terms and a cochain augmentation a to its
+  actual selected target complex supported at M in degree zero, provided
+  the induced cohomology maps are isomorphisms in every degree. Its obj() and
+  augmentation() retain P and a. Neither exactness alone nor a free
+  term list supplies this selected resolution. Any derived reading
+  additionally requires the chosen adequate model and its comparison:
+  extend the retained free model, not its augmentation target or its
+  cohomology. Ordinary extension of a quasi-isomorphism of arbitrary
+  presented terms need not be a quasi-isomorphism.
 - GroupModule(G,M,rho) requires the actual action homomorphism
   G→Aut_R(M); each family member is the selected invertible map
   with its inverse. The sign actions have identity and negation,

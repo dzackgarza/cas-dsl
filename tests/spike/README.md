@@ -138,6 +138,9 @@ mathematical value such as zero or an execution gap in a valid operation.
 | invalid-cochain-differential.cas | Reject consecutive identities with nonzero composite. |
 | noncommuting-cochain-map.cas | Reject the identity component family between differentials 2 and 4. |
 | noncycle-class.cas | Reject 1 as a cycle of integral doubling in degree zero; no quotient-class call. |
+| nonfree-resolution.cas | Reject the identity augmentation on the nonfree degree-zero module ℤ/2 as a free resolution. |
+| non-quasi-isomorphic-resolution.cas | Reject the zero augmentation of the finite free doubling complex despite its free terms. |
+| noncontractible-acyclic-complex.cas | Reject a proposed contraction of the selected acyclic presented augmentation cone: its degree-zero equation would split reduction ℤ→ℤ/2. |
 | noncomposable.cas | The selected intermediate objects do not agree; no composite map is formed. |
 | outside-domain.cas | The argument is outside the selected finite domain. |
 | nonpositive-tolerance.cas | The required positive rational tolerance is not admitted. |
