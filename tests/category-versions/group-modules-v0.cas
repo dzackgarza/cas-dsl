@@ -22,3 +22,66 @@ test group_modules.rational_invariants "Multiplication by two is invertible over
   assert |Invariants(Y).obj()| = 1
 test group_modules.rational_coinvariants "The quotient by the entire line is zero":
   assert |Coinvariants(Y).obj()| = 1
+
+-- Integral permutation action: retain both universal factors.
+let P := FreeModule(R,Fin(2))
+let swap := (a,b) ↦ (b,a) in Hom(P,P)
+let W := GroupModule(G,P,{0 ↦ id(P),1 ↦ swap})
+let WI := Invariants(W)
+let WC := Coinvariants(W)
+let wi := WI.inclusion()
+let wq := WC.projection()
+let diag := t ↦ (t,t) in Hom(L,P)
+let sum := (a,b) ↦ a+b in Hom(P,L)
+let d := WI.factor(diag)
+let s := WC.factor(sum)
+test group_modules.permutation_universal "The integral fixed inclusion and quotient have their actual factors":
+  assert wi ∘ d = diag
+  assert s ∘ wq = sum
+  assert WI.factor(wi) = id(WI.obj())
+  assert WC.factor(wq) = id(WC.obj())
+  assert (s ∘ wq ∘ wi ∘ d)(1 in L) = 2 in L
+
+-- Presented coefficient modules: the two functors have opposite map actions.
+let A := ℤ/4 in Modules(R)
+let B := ℤ/2 in Modules(R)
+let minus := t ↦ -t in Hom(A,A)
+let U := GroupModule(G,A,{0 ↦ id(A),1 ↦ minus})
+let V := TrivialModuleAction(G,B)
+let AI := Invariants(U)
+let BI := Invariants(V)
+let AC := Coinvariants(U)
+let BC := Coinvariants(V)
+let red := LinearMapByGenerator(A,B,1 in A,1 in B)
+let lift2 := LinearMapByGenerator(B,A,1 in B,2 in A)
+let f := GroupModuleMap(U,V,red)
+let g := GroupModuleMap(V,U,lift2)
+let fi := InvariantsMap(f,AI,BI)
+let gi := InvariantsMap(g,BI,AI)
+let fc := CoinvariantsMap(f,AC,BC)
+let gc := CoinvariantsMap(g,BC,AC)
+let a := AI.factor(lift2)(1 in B)
+let b := BI.factor(id(B))(1 in B)
+let x := AC.projection()(1 in A)
+let y := BC.projection()(1 in B)
+test group_modules.presented_map_actions "Invariant restriction and quotient descent differ even on two-point modules":
+  assert |AI.obj()| = 2
+  assert |AC.obj()| = 2
+  assert AI.inclusion()(a) = 2 in A
+  assert BI.inclusion()(b) = 1 in B
+  assert fi(a) = 0 in BI.obj()
+  assert gi(b) = a
+  assert fc(x) = y
+  assert y ≠ 0 in BC.obj()
+  assert gc(y) = 0 in AC.obj()
+  assert BI.inclusion() ∘ fi = red ∘ AI.inclusion()
+  assert BC.projection() ∘ red = fc ∘ AC.projection()
+  assert InvariantsMap(g ∘ f,AI,AI) = gi ∘ fi
+  assert CoinvariantsMap(f ∘ g,BC,BC) = fc ∘ gc
+let J := TrivialInvariantsAdjunction(G,R)
+let K := CoinvariantsTrivialAdjunction(G,R)
+test group_modules.adjunction "The invariant and coinvariant adjunctions recover the original equivariant arrows":
+  assert J.transpose(g) = AI.factor(lift2)
+  assert J.untranspose(J.transpose(g)) = g
+  assert K.untranspose(f) = AC.factor(red)
+  assert K.transpose(K.untranspose(f)) = f

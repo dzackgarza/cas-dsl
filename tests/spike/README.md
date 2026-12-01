@@ -128,6 +128,8 @@ mathematical value such as zero or an execution gap in a valid operation.
 | nonfree-transitive-action.cas | Reject the regular C₂ action restricted along C₄→C₂ as a C₄-torsor: 0 and 2 both fix 0. |
 | empty-action-torsor.cas | Reject the empty action as a torsor despite the invertible empty action comparison. |
 | non-degree-preserving-map.cas | Reject the linear map sending degree zero into the nonzero degree-one summand. |
+| invalid-module-action.cas | Reject the proposed C₂ action whose generator acts by multiplication by two on the integral line. |
+| non-equivariant-module-map.cas | Reject the coefficient identity between the trivial and negation actions on the same integral line. |
 | non-even-map.cas | Reject the same parity-changing map in the actual ℤ/2-graded category, not the underlying module category. |
 | nonfiltered-identity.cas | Reject the underlying identity from the 2ℤ flag to the 4ℤ flag: it does not preserve the selected degree-zero term. |
 | invalid-cochain-differential.cas | Reject consecutive identities with nonzero composite. |

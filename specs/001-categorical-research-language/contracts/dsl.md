@@ -735,6 +735,22 @@ are the zero object and omitted maps involving them are zero maps.
   equalizer of the action maps with the identity and the corresponding
   coequalizer, with their inclusions/projections. For these sign
   examples the relation map is multiplication by −2.
+  GroupModuleMap(X,Y,f) admits the supplied coefficient-linear map
+  precisely when f ρ_X(g)=ρ_Y(g) f on the selected action generators;
+  the same carrier with a different action need not admit its identity.
+  InvariantsMap(f,I,J) and CoinvariantsMap(f,C,D) use the actual
+  selected invariant inclusions and coinvariant projections at its
+  endpoints: j f^G=f i and f_G q=p f. They are the ordinary universal
+  factors, not separately chosen invariant modules or a reconstruction
+  from their invariant factors. TrivialModuleAction(G,M) is the
+  actual constant action, and TrivialInvariantsAdjunction(G,R) and
+  CoinvariantsTrivialAdjunction(G,R) use the generic adjunction
+  interface and selected inclusion/projection comparisons above.
+  In particular, the counit of the former and unit of the latter
+  forget to the selected inclusion and projection, respectively.
+  In the adjunction fixture use the previously selected invariant and
+  coinvariant results for the transpose endpoints (or transport by
+  their unique defining-map comparisons before comparing arrows).
 - TopologicalSpace(X,O) retains the exact specified family of open subsets
   closed under arbitrary unions and finite intersections; on a finite carrier,
   require ∅, X and closure under binary unions/intersections. This is not
