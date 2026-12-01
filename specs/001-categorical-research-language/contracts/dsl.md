@@ -650,6 +650,21 @@ For the affine fibre controls, PolynomialMap(R,A,{"t" ↦ a}) denotes the actual
   of the selected extension, using
   its underlying comparison; PureTensor(E,s,m) uses E's actual
   pure-tensor map, not a new tensor object.
+- InternalHom(M,N) selects the R-module of R-linear maps for the
+  admitted commutative coefficient ring, with its actual evaluation
+  and comparison between points and arrows. A supplied linear arrow
+  f:M→N may be read as a point of that selected internal Hom; evaluating
+  such a point uses the comparison, not an untyped function. For
+  u:M′→M and v:N→N′, InternalHomMap(H,K,u,v) maps the selected
+  H=Hom_R(M,N) to K=Hom_R(M′,N′) by φ↦v∘φ∘u; endpoints must agree
+  through admitted comparisons. The ordinary algebraic dual is
+  InternalHom(M,RegularModule(R)); its map action is the special case
+  v=id(R), and DoubleDualMap(M,D,DD) reads the canonical M→DD for the selected
+  D=Hom_R(M,R), DD=Hom_R(D,R), sending m to evaluation at m.
+  Neither an algebraic dual nor a double-dual arrow supplies a rigid
+  coevaluation or inverse without the required finite projective structure.
+  These are readings of the declared internal Hom and its actual functor
+  and evaluation, not extra native algorithms.
 - TensorPower, SymmetricPower, ExteriorPower and DividedPower
   return the degree-d modules of the indicated constructions, with
   their defining maps. DividedPowerMap is the functor's action on

@@ -188,3 +188,5 @@ The ordinary finite order controls `negative/invalid-partial-order-table.cas` an
 The selected ring localization control `negative/nonunit-localization-factor.cas` must reject the universal factor at mathematical admission: the map ℤ→ℤ/5 sends the inverted 5 to zero in a nonzero ring. Its positive control is `../category-versions/localization-maps-v0.cas`.
 
 The selected local-trivialization control `negative/nonfree-local-trivialization.cas` must reject the proposed free comparison at mathematical admission: over the dual numbers the residue module has one-dimensional fibre but nonzero annihilator. Its positive and predicate controls are `../category-versions/fitting-ideal-transport-v2.cas`.
+
+The internal Hom control `negative/wrong-internal-hom-endpoint.cas` rejects a precomposition arrow whose target is not the selected Hom source, before dispatch; the positive continuation is `../category-versions/internal-hom-v1.cas`.
