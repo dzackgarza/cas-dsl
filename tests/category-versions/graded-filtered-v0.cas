@@ -59,6 +59,33 @@ test filtered.functoriality "The two composites have different actions on their 
   assert DegreeMap(AssociatedGradedMap(g ∘ f,A,A),1)(u1) = 0 in QA.obj()
   assert DegreeMap(AssociatedGradedMap(f ∘ g,B,B),1)(v1) = v2
 
+let C := ℤ/2 in Modules(Rz)
+let H := FilteredModule(C,{0 ↦ WholeSubmodule(C)})
+let Bgr := AssociatedGraded(H)
+let Ufil := FilteredTensor(F,H)
+let Ugr := AssociatedGraded(Ufil)
+let Pgr := GradedTensor(A,Bgr)
+let cmp := FilteredTensorComparison(Pgr,Ugr)
+let a0q := AssociatedGradedPiece(A,0).projection()
+let b0q := AssociatedGradedPiece(Bgr,0).projection()
+let a0 := DegreeInclusion(A,0)(a0q(2 in source(a0q)))
+let b0 := DegreeInclusion(Bgr,0)(b0q(1 in C))
+let a1 := DegreeInclusion(A,1)(u1)
+let t0 := DegreeProjection(Pgr,0)(PureTensor(Pgr,a0,b0))
+let t1 := DegreeProjection(Pgr,1)(PureTensor(Pgr,a1,b0))
+let c0 := DegreeMap(cmp,0)
+let c1 := DegreeMap(cmp,1)
+test filtered.tensor_nonflat "The term tensor can lose its entire image":
+  assert |source(FiltrationTerm(Ufil,0))| = 1
+  assert |source(FiltrationTerm(Ufil,1))| = 2
+  assert t0 ≠ 0 in source(c0)
+  assert c0(t0) = 0 in target(c0)
+  assert |source(c0)| = 2
+  assert |source(c1)| = 2
+  assert t1 ≠ 0 in source(c1)
+  assert c1(t1) ≠ 0 in target(c1)
+  assert |target(c1)| = 2
+
 let E := ExteriorAlgebra(L)
 let x1 := AlgebraGenerator(E, 0)
 let U := SignedTensor(E, E)

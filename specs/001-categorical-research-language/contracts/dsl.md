@@ -728,6 +728,24 @@ For the affine fibre controls, PolynomialMap(R,A,{"t" ↦ a}) denotes the actual
   A,B of the endpoints of f. DegreeMap(g,d) returns its actual
   component, uniquely characterized by q'_d f_d = g_d q_d.
   WholeSubmodule(M) uses the identity inclusion.
+  FilteredTensor(F,G) retains the tensor of the selected underlying
+  modules and its pure tensor map. Its term in degree k is the sum of
+  the images of the maps F_i⊗G_j→M⊗N for i+j≤k, not a direct sum
+  of tensor products of submodules. For finite flags use their finitely
+  many jump degrees. FilteredUnderlying(U) reads the retained ambient;
+  FiltrationTerm(U,k) is the actual inclusion of that image sum.
+  FilteredTensorMap(U,V,f,g) restricts the actual underlying tensor map
+  to these terms. For P=GradedTensor(AssociatedGraded(F),AssociatedGraded(G))
+  and A=AssociatedGraded(U), FilteredTensorComparison(P,A) is the
+  canonical graded arrow P→A, induced in degree i+j by the term
+  inclusion followed by the successive quotient projection. On classes
+  it sends [x]⊗[y] to [x⊗y], using the selected restrictions and quotient
+  maps. Require the actual endpoint constructions and naturality with
+  respect to filtered tensor maps. It is surjective in each degree on
+  the admitted finite flags; it need not be injective over ℤ. Only an
+  admitted isomorphism supplies its inverse (e.g. selected split flags with complementary summands in the ambient modules).
+  PureTensor(U,x,y) uses the retained underlying tensor map, not a
+  separately computed graded tensor.
 - SignedTensor(A,B) retains the selected parity-graded algebra tensor,
   with product (a⊗b)(a′⊗b′)=(−1)^(|b|·|a′|)(aa′⊗bb′) on homogeneous
   terms, where |−| is the selected parity in ℤ/2. An I-graded input
