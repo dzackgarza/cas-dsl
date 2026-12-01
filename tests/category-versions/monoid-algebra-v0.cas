@@ -26,8 +26,10 @@ test monoid_algebra.linear_coalgebra "Comultiplication is linear, not a nonlinea
   assert delta(e + 2 • one) = PureTensor(target(delta),e,e) + 2 • PureTensor(target(delta),one,one)
 test monoid_algebra.group_like_basis "The absorbing idempotent is group-like":
   assert IsGroupLike(A,e) = true
-test monoid_algebra.not_group_like_sum "The displayed sum has augmentation three, not one":
-  assert IsGroupLike(A,e + 2 • one) = false
+test monoid_algebra.counit_required "Zero satisfies the diagonal equation but not the counit equation":
+  assert IsGroupLike(A,0 in A) = false
+test monoid_algebra.diagonal_required "This element has augmentation one but fails the diagonal equation":
+  assert IsGroupLike(A,2 • e - one) = false
 let c := {"z" ↦ "u", "u" ↦ "u"} : X → X
 let f := MonoidMap(M,M,c)
 let k := J.left()(f)
@@ -47,8 +49,12 @@ let eta := J.unit(M)
 let E := J.right()(A)
 let counit := J.counit(A)
 let h := eta ∘ f
-test monoid_algebra.actual_adjunction "The actual unit identifies distinct basis labels and both transposes retain the selected maps":
+test monoid_algebra.actual_adjunction "The actual unit identifies distinct basis labels":
   assert eta("z" in M) ≠ eta("u" in M)
+test monoid_algebra.recognition "The two group-like points exhaust the selected group-like monoid":
+  assert |E| = 2
+test monoid_algebra.right_action "The actual right functor sends the absorbing group-like basis point to the unit":
+  assert J.right()(k)(eta("z" in M)) = eta("u" in M)
 test monoid_algebra.transpose "The right transpose restricts the actual map on the basis":
   assert J.transpose(k) = h
 test monoid_algebra.untranspose "The left transpose extends the actual monoid arrow":
