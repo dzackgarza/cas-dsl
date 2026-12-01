@@ -82,13 +82,12 @@ RX01–RX08 and both RX-LIFT files in full.
 3. Given the prescribed MonoLift, each of its four stages consumes the actual preceding
    data; the universal factor uses the complete selected lift and remains reusable.
    The full 22-binding continuation, negative and nonzero factor cases are unchanged.
-4. Given the selected negative A₂ lattice, use its actual integral-to-dual map,
-   formed cokernel, carrier and value projections, and distinct universal factors.
-   The [formed cokernel control](../../tests/category-versions/formed-cokernel-v1.cas)
-   also checks a nonzero mixed relation killed by the value projection of a
-   general variable-value formed cokernel. The lattice gluing continuation of
-   #8 distinguishes bilinear and quadratic isotropy and preserves actual
-   subgroup inclusions and quotient comparisons, as specified at IntegralLattice@2.
+4. At the fixed-value frontier execute [handed radicals and distinct quotient factors](../../tests/category-versions/fixed-formed-quotients-v0.cas),
+   rejecting the [one-sided relation](../../tests/spike/negative/one-sided-formed-quotient.cas) without changing the fixed value module.
+   For negative A₂ execute the [actual dual, formed quotient and distinct factors](../../tests/category-versions/formed-cokernel-v1.cas),
+   including the nonzero mixed relation killed by the variable-value projection.
+   In #8 gluing distinguish bilinear and quadratic isotropy and retain actual subgroup
+   inclusions and quotient comparisons (IntegralLattice@2).
 
 ### User Story 4 - Execute the full mathematical language (Priority: P4)
 

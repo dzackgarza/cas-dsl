@@ -918,6 +918,32 @@ category research are independent of any implementation. The two
 new protected negative files reject the inadmissible mono-action
 and noncontinuous map at mathematical admission, not at dispatch.
 
+### Fixed-value forms: handed radicals and quotient admission
+
+[fixed-formed-quotients-v0.cas](../../../tests/category-versions/fixed-formed-quotients-v0.cas)
+uses the fixed-value fibre BilinModule(ℚ,ℚ), not the variable-value category.
+A lambda in Hom(B,C) for fixed-value forms is an actual carrier-linear
+map preserving the pairing in the common selected value module. FixedValue(B)
+and FixedValueMap(f) are the object and morphism actions of the declared
+fixed-value inclusion; the latter has value component id_W. The existing
+FormedCarrier, CarrierMap and formed_pairing readings then apply to those
+actual images. LeftRadical(B) and RightRadical(B) denote the selected
+ordinary module kernels of x↦b(x,-) and y↦b(-,y), respectively, with their
+actual inclusions and compatible-map factors, not the ranks of these kernels.
+
+For parallel fixed-value maps f,g:S→B, Coequalizer exists precisely when
+K=im(f-g) lies in both radicals of B. Then its carrier is M/K, its value
+remains W, and its pairing is uniquely defined by
+b̄(qx,qy)=b(x,y). For any compatible formed map h the unique ordinary quotient
+factor preserves the pairing by surjectivity. Conversely any equalizing
+formed arrow kills K, so pairing preservation forces both b(K,M)=0 and
+b(M,K)=0. If either fails there is no cocone in this fibre; reject the
+requested coequalizer on mathematical grounds, not by changing the value
+module. The same formula gives fixed-value quotient descent along a supplied
+relation. The subtraction here is of underlying module maps, not a claim
+that fixed-value formed Hom is an additive group. The variable-value
+coequalizer below instead has a separate value quotient.
+
 ### Formed cokernels and discriminant maps
 
 [formed-cokernel-v1.cas](../../../tests/category-versions/formed-cokernel-v1.cas)
