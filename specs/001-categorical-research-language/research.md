@@ -999,3 +999,50 @@ The [sage-categories finite-free selection refactor](https://github.com/dzackgar
 The October [research radical ingress correction](https://github.com/dzackgarza/research/commit/24dc7a6146de06b5c2a1ee56de0c4bbadf4150c5) records that the existing presented quotient already carried its descended form; the actual missing behavior was the typed projection and lattice specialization. The November [isotropic-reduction proof correction](https://github.com/dzackgarza/research/commit/fc20b5900b) explicitly distinguishes vanishing on an isotropic subspace from vanishing in both arguments of the restricted orthogonal form. Recover the selected quotient and maps, not another quotient representation or an assertion that isotropy in the ambient suffices.
 
 The independent ordinary-field control uses b(x,y)=x₁y₂ on ℚ³. Its left radical is span(e₂,e₃), its right radical span(e₁,e₃), by testing y=e₂ and x=e₁ respectively. The common radical is span(e₃). Both supplied inclusions from ℚ² are isomorphisms onto their indicated kernels; the quotient by e₃ retains ℚ as value and the nonsymmetric pairing on the first two coordinates. Projection onto these coordinates and its negative both preserve b, kill e₃ and induce distinct invertible factors. By contrast e₁ in ℚ² is isotropic and right-radical but b(e₁,e₂)=1, so no fixed-value coequalizing arrow can kill it. The positive and negative controls do not assume the backend's basis or quotient representative. The variable-value quotient can kill 1 in the value module instead; that is a different category and cannot be substituted. The proof of the general criterion is in the DSL contract. The [native research](https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/main/specs/032-bilin-module/research.md) reuses existing curried map and quotient operations.
+
+
+### Literal isotropic quotient versus primitive lattice reduction
+
+The October [frame-independence repair](https://github.com/dzackgarza/research/commit/6c806990c32a4939ed89b54f882e32e176c0c60a)
+made equality independent of the chosen quotient lift while retaining its
+projection. The [integral splitting change](https://github.com/dzackgarza/research/commit/642cab124c69408d90a197034a9270d679f7400a)
+explicitly requires divisibility one for an integral hyperbolic partner,
+not for the reduction itself; its docstring specimens were then unexecuted.
+The formal owner's [IsotropicReductionData](https://github.com/dzackgarza/lean-categories/blob/583c73c73f2e9b585c50d2b65944aa9a031133cc/LeanCategories/Lattices/Valued/IsotropicReduction.lean)
+requires primitive totally isotropic submodule and nondegenerate ambient,
+and [EvenReduction](https://github.com/dzackgarza/lean-categories/blob/583c73c73f2e9b585c50d2b65944aa9a031133cc/LeanCategories/Lattices/Valued/EvenReduction.lean)
+proves torsion-freeness and projectivity. For an arbitrary isotropic relation
+the ordinary fixed-value quotient still exists; do not apply that
+primitive-only interface or silently replace the chosen submodule.
+
+Let L=U(2)⊥⟨2⟩ on e,f,g. For P=ℤe or N=2ℤe the orthogonal W is
+ℤe⊕ℤg since b(ae+bf+cg,e)=2b and b(ae+bf+cg,2e)=4b.
+P is primitive (the ambient quotient is free); e has divisibility two.
+The primitive quotient W/P is ℤg with pairing 2, and projection to
+the g-coordinate is its isomorphism. No integral partner pairs with e
+to 1. In contrast W/N≅ℤ/2⊕ℤ with pairing
+((a,c),(a',c'))↦2cc'; the class of e is nonzero of order two, lies in
+the radical, and g has norm 2. Thus the same perpendicular does not
+imply the same quotient. More generally for a symmetric nondegenerate
+rational extension and totally isotropic integral P, the radical of
+P^⊥ is its saturation P_sat: over ℚ the double orthogonal is P_ℚ,
+and intersecting with L gives P_sat. Consequently the radical of
+the literal quotient is P_sat/P, exactly its torsion subgroup:
+a class x+P is torsion iff nx∈P for some nonzero integer n. Only
+primitive P gives the nondegenerate free reduction. The quotient map
+is surjective, so its factor to the g-line is unique; in the nonsaturated
+case its kernel contains the nonzero class of e and it is not an
+isomorphism. This proves the fixture without assuming any backend basis.
+
+The [maintained Sage Extensions source](https://github.com/dzackgarza/sage-extensions/blob/dbd1b7af9486211d45f6a5170c2fb7a796b20067/src/sage_extensions/categories/lattices.py)
+distinguishes vector isotropic_reduction (primitive only) from
+isotropic_quotient (literal formed quotient) and supplies the selected
+primitive quotient's projection. A native Sage matrix-kernel and
+integer-module quotient probe on these inputs gives W basis e,g and
+invariant factors (0) and (2,0), respectively, with the actual projection
+killing 2e but not e in the second case. Bind the existing generic
+restriction and quotient maps, including the factor of the supplied
+embedding through W. Do not use the primitive-span constructor as
+the formed quotient; it would erase the torsion. The native vector
+isotropic_quotient returns a formed object; obtain the projection
+through the existing presentation quotient map, not inferred coordinates.

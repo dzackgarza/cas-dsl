@@ -1079,3 +1079,36 @@ In the polynomial controls the quotient generator is obtained by
 application of the selected projection, not by reusing the old variable.
 These readings expose the formal universal interfaces; no new kernel
 fraction or quotient evaluator is licensed.
+
+
+### Selected isotropic quotients and lattice reductions
+
+[isotropic-quotient-v2.cas](../../../tests/category-versions/isotropic-quotient-v2.cas)
+uses a symmetric fixed-value integral form B and a supplied monic formed map
+i:S→B with zero source form. IsotropicQuotient(B,i) selects the perpendicular
+W=im(i)^⊥ by the actual adjoint kernel, the restricted form on W, the
+factor j:S→W of i, and the fixed-value quotient W/im(j). Its perpendicular()
+is the selected formed subobject (obj(), inclusion(), factor(f)); relation()
+returns j, projection() the formed quotient map q, obj() the quotient
+formed module, and factor(f) the unique descent of any compatible
+fixed-value formed map on W. These are readings of the existing restriction,
+kernel and quotient interfaces, not a new native computation. No saturation
+is performed. The two arguments of the restricted pairing vanish against
+im(j), by the definition of W and symmetry, so the fixed-value quotient is
+admitted even when its carrier has torsion.
+
+IsotropicReduction(B,i) additionally selects the integral lattice
+refinement of the given ambient and the quotient, on the finite free
+nondegenerate symmetric integral domain and with primitive im(i).
+It retains the same selected perpendicular, relation, projection and
+universal factor data; obj() is the resulting lattice, and the projection's
+target is its actual fixed-value form ForgetForm(obj()), the object action
+of fun.integral_lattice.forget_form. Its factor(f) is the unique formed
+map from that selected form, characterized by composition with q. Use the formal
+IsotropicReductionData and its projective/nondegenerate conclusions;
+normalization of a native quotient must transport the actual projection.
+Primitivity is torsion-freeness of the ambient quotient, not divisibility
+one of a primitive vector. The latter is a separate hypothesis for the
+even integral hyperbolic-plane splitting. A nonprimitive relation does not
+admit this lattice reduction. The independent proof and native evidence
+are in [research.md](../research.md#literal-isotropic-quotient-versus-primitive-lattice-reduction).
