@@ -122,6 +122,7 @@ mathematical value such as zero or an execution gap in a valid operation.
 | nonconvergent-limit.cas | The required convergence domain is not admitted; no limit computation returns a real value. |
 | core-inverse-endpoints.cas | Reject the inverse with source C rather than B, even though both have two elements. No core map is admitted. |
 | noncommuting-slice-triangle.cas | Reject the identity of the common carrier as a map between the selected different arrows over B: q ∘ id ≠ p, already at point 0. No slice map is admitted. |
+| noncommuting-affine-triangle.cas | Reject the carrier identity over Spec ℚ[t]: the two structure arrows have pullbacks t↦x² and t↦x, which disagree in ℚ[x]. No relative scheme map is admitted. |
 | nonconstant-quotient-descent.cas | Reject the identity on Fin(4) as a descent through the quotient identifying 0, 1 and 2: id ∘ a ≠ id ∘ b. No factor is admitted. |
 | nonpointed-identity.cas | Reject the identity between distinct marked points of the same carrier: id(X) ∘ x ≠ y. No pointed map is admitted. |
 | invalid-metric-triangle.cas | Reject the supplied exact distance: 3>1+1. Do not admit a repaired shortest-path metric. |

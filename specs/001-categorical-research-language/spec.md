@@ -161,7 +161,7 @@ requests. An absent or changed leaf does not redefine any mathematical question.
   realizations needed for all set, cardinal, ring, morphism, universal, linear-algebra,
   classifier, lattice, polynomial, scheme, differential, calculus, series and indexed
   operations in the complete unchanged public corpus. No category-specific mathematical
-  interpretation or computational implementation is supplied by the kernel.
+  interpretation or computational implementation is supplied by the kernel. For the affine domain, the ordinary pullback of schemes uses the actual algebra pushout, including nonreduced fibres and the contravariant coordinate maps. The distinct structure-arrow and pullback-factor questions in [affine-fibre-maps-v1.cas](../../tests/category-versions/affine-fibre-maps-v1.cas) must use the generic selected constructions; an incompatible relative triangle is invalid.
 - **FR-007**: Retain named bindings and actual result occurrences across successful
   cells; rollback failure/cancellation; maintain precise lifetime of owners, captures,
   lazy/deferred values, selected fields and subsequent uses.
