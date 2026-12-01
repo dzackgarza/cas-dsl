@@ -1112,3 +1112,38 @@ one of a primitive vector. The latter is a separate hypothesis for the
 even integral hyperbolic-plane splitting. A nonprimitive relation does not
 admit this lattice reduction. The independent proof and native evidence
 are in [research.md](../research.md#literal-isotropic-quotient-versus-primitive-lattice-reduction).
+
+
+### Selected overlattice discriminant comparison
+
+For the existing even-overlattice construction of IntegralLattice@2, let
+π:L#→A be the selected discriminant projection, H↪A the supplied quadratic-isotropic
+subgroup, M=π⁻¹(H) the actual pullback, and K=H^⊥↪A. Let j:M#↪L# be the
+actual inclusion in the common rational span, k:K↪A the orthogonal inclusion,
+r:K→K/H the selected quotient, and p:M#→A_M the discriminant projection.
+The retained comparison c:A_M→K/H is the unique factor of r d through p,
+where d:M#→K is the factor of π j through k. Require k d=π j and c p=r d;
+return the actual inverse and preserve both bilinear and quadratic values
+in the selected value quotients. The image of d is K, and ker(r d)=M,
+so the ordinary quotient universal property proves the isomorphism. For a
+supplied integral isometry s:L→L with induced discriminant action a, an
+endomorphism of this selected M is admitted precisely when a(H)=H.
+Restrict the rational extension to M, transport it to M#, and descend to
+A_M; its comparison with the induced map on K/H must commute with c.
+A map moving H has a possible target over a(H), not this same selected M.
+
+Independent control (exact coordinates in the original rational span):
+let L=U(2)⊥U(2) on e,f,u,v, and H=⟨π(e/2)⟩. Construct M, the selected
+K and K/H, and c as above. Assert that π(f/2) is not in K; π(e/2),
+π(u/2), π(v/2) are in K; r(d(e/2))=0, while r(d(u/2)) and r(d(v/2))
+are distinct nonzero classes of order two. Evaluate c on p(u/2),p(v/2)
+and verify these exact class equations and the two inverse composites.
+The pairing on these two classes is 1/2 mod ℤ (not zero), and their
+quadratic values are zero mod 2ℤ, whereas their sum has value 1 mod 2ℤ.
+The isometry fixing e,f and swapping u,v stabilizes H; exercise its actual
+induced arrows on A_M and K/H, checking the commuting comparison and the
+exchange of these two classes. The isometry swapping e,f and fixing u,v
+moves H: reject its requested restriction as an automorphism of M, not as
+an isometry of L. The U(2) self-dual and odd-glue controls remain required.
+These are equations on the selected constructions and maps, not a new
+kernel operation or a demand for an arithmetic stabilizer enumeration.

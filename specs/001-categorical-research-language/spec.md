@@ -87,7 +87,7 @@ RX01–RX08 and both RX-LIFT files in full.
    For negative A₂ execute the [actual dual, formed quotient and distinct factors](../../tests/category-versions/formed-cokernel-v1.cas),
    including the nonzero mixed relation killed by the variable-value projection.
    In #8 gluing distinguish bilinear and quadratic isotropy and retain actual subgroup
-   inclusions and quotient comparisons (IntegralLattice@2).
+   inclusions and quotient comparisons (IntegralLattice@2). Execute the nonmaximal-glue control in the [DSL contract](contracts/dsl.md#selected-overlattice-discriminant-comparison): the comparison has nonzero source and target, preserves the selected pairing, kills the actual gluing subgroup and commutes with the supplied stabilizing isometry. Reject a nonstabilizing isometry as a map of that same overlattice.
 
 ### User Story 4 - Execute the full mathematical language (Priority: P4)
 

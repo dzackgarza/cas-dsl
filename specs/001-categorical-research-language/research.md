@@ -1046,3 +1046,45 @@ embedding through W. Do not use the primitive-span constructor as
 the formed quotient; it would erase the torsion. The native vector
 isotropic_quotient returns a formed object; obtain the projection
 through the existing presentation quotient map, not inferred coordinates.
+
+
+### Nonmaximal glue and selected discriminant action
+
+The August [orthogonal-subquotient repair](https://github.com/dzackgarza/research/commit/27ce8a45e7f2a55e0c55b161abf94367999b6e55)
+found that forming a cokernel on only the new relation matrix discarded
+existing codomain relations. It also repaired the A₄⊕A₄ example to use
+actual summand discriminant inclusions rather than unpack a presentation's
+generators. Recover those mathematical obligations, not the old module
+framing. The [October inverse-transport repair](https://github.com/dzackgarza/research/commit/beebf8da05dc4c20c66f126788e6673ae3a03b1e)
+likewise retains the actual inverse across glue. The existing formal
+[OverlatticeDiscriminant](https://github.com/dzackgarza/lean-categories/blob/583c73c73f2e9b585c50d2b65944aa9a031133cc/LeanCategories/Lattices/Valued/OverlatticeDiscriminant.lean)
+proves the kernel and image of the class map but explicitly records the
+missing quotient isomorphism due to an instance-path mismatch. Complete
+that interface at its owner using the ordinary quotient theorem; do not
+claim that the existing two lemmas already expose an executable comparison.
+
+In the nonmaximal control, L# has basis e/2,f/2,u/2,v/2; the integrality
+condition against e/2 excludes odd f/2 coefficient. Thus M has basis
+e/2,f,u,v and M# has basis e/2,f,u/2,v/2. In A=(ℤ/2)^4, K is the span
+of the first, third and fourth classes and K/H has the third and fourth
+classes as a basis. Their mixed pairing is 2(1/2)(1/2)=1/2 and their sum
+has norm 1. The map of the dual inclusion followed by π descends to these
+same classes, with kernel M after quotienting H. This proves the
+comparison and both inverse equations without assuming a native Smith
+basis. Swapping u,v preserves M and M#, exchanges the two classes and
+commutes with the quotient comparison; swapping e,f sends e/2 outside
+M. More generally a stabilizing isometry preserves the pullback by its
+commuting discriminant square, and the two quotient maps prove naturality
+by surjectivity. This is the selected-map version of Nikulin's
+*Integral symmetric bilinear forms and some of their applications*,
+Math. USSR Izv. 14 (1980), Prop. 1.4.1.
+
+A native Sage probe of `IntegralLatticeGluing([L],[[A(e/2)]],return_embeddings=True)`
+returned Gram U⊥U(2), embedding diag(2,1,1,1), the above basis and dual
+basis, with discriminant orders 16 and 4 and H order 2; the mixed native
+pairing on the two surviving classes was 1/2. This supports the already
+selected Sage native construction, not public delivery. Reuse the actual
+ambient dual embeddings and finite subgroup/quotient APIs. The
+[maintained overlattice implementation](https://github.com/dzackgarza/sage-extensions/blob/dbd1b7af9486211d45f6a5170c2fb7a796b20067/src/sage_extensions/categories/lattices.py#L8892-L9036)
+returns an integral embedding, not the full discriminant comparison;
+compose existing native maps rather than recreate the HNF calculation.
