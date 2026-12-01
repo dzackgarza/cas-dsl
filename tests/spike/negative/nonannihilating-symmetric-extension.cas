@@ -2,5 +2,6 @@ let R := ℤ in CommutativeRings
 let C := ℤ/2 in Modules(R)
 let A := SymmetricAlgebra(C)
 let F := SymmetricAlgebra(FreeModule(R,Fin(1)))
-let h := LinearMapByGenerator(C,UnderlyingModule(F),1 in C,1 in UnderlyingModule(F))
+let one := (1 in F) in UnderlyingModule(F)
+let h := LinearMapByGenerator(C,UnderlyingModule(F),1 in C,one)
 let bad := SymmetricAlgebraTranspose(A,F,h)
