@@ -111,6 +111,8 @@ mathematical value such as zero or an execution gap in a valid operation.
 
 | File | Expected outcome |
 | --- | --- |
+| non-generating-cyclic-point.cas | Reject the supplied point as a cyclic generator: multiplication by one and three agree at 2 mod 4 but not at 1. |
+| non-descending-cyclic-map.cas | Reject the generator-image map: the relation 2 of the source does not kill the target point 1 mod 4. |
 | scalar-as-algebra.cas | Reject the scalar point as an object of the selected category of complex algebras; no chosen algebra structure is specified by that scalar. |
 | invalid-finite-topology.cas | Reject the exact family at mathematical admission: the union {0,1} of two declared opens is absent. Do not generate a topology from it. |
 | noncontinuous-identity.cas | Reject the proposed continuous arrow: the inverse image of the Sierpiński open singleton is not open in the indiscrete source. |

@@ -617,10 +617,15 @@ For the affine fibre controls, PolynomialMap(R,A,{"t" ↦ a}) denotes the actual
 - FreeModule(R,I) is the free left module on I with its canonical
   generators. RegularModule(R) is R with its multiplication action.
   LinearMapByGenerator(M,N,x,y) uses the selected cyclic presentation
-  of M, requires the relations of x to vanish on y, and returns the
-  unique linear map sending x to y. In the quotient cases the relation
-  is the defining ideal times x; this does not assert every vector
-  is a cyclic generator. The tuple and single-variable lambda forms
+  of M: the map q_x:R→M, r↦r·x, must be surjective, and
+  ker(q_x)⊆ker(q_y) for q_y:R→N, r↦r·y. It returns the unique
+  linear map f with f∘q_x=q_y. A cyclicity property alone does not
+  establish that the supplied x generates. For named integer residue
+  modules these admissions are required at Modules@0: x mod n generates
+  iff gcd(x,n)=1 (including the zero module n=1); the relation is nℤ,
+  so n·y=0. Transport the selected generator through the actual quotient
+  and its map; neither a different generator nor an unchecked carrier
+  function is a valid replacement. The tuple and single-variable lambda forms
   with expected Hom(M,N) are actual linear maps admitted by their
   checked linearity, using the selected coordinates.
 - FittingIdeal(M,i) denotes the actual ideal of (n−i)-minors of a selected finite presentation with n generators, independent of that presentation. ExtendIdeal(q,I) denotes the ideal image of S⊗_R I→S along the selected commutative ring map q:R→S, retaining the inclusion into S; this is not in general an injective tensor of the original inclusion. PrimePoint(R,I) selects the point of Spec R determined by the admitted prime ideal I. FibreDimension(M,p) is the finite natural dimension of the actual residue fibre. IsLocallyFreeAt(M,p) decides whether the actual localization is free, not whether the fibre has a basis. FibreDimensionStratum(M,d) and LocalFreenessLocus(M) are the subobjects of the selected spectrum defined by the corresponding predicates; reuse the existing subobject constructor. LocalFreeTrivialization(M,p) selects the actual isomorphism from a finite free module over the selected local ring to the localized module, with its inverse; it is admitted only on the locally free locus. These readings use the declared presentation, scalar-change, ideal and local module interfaces, not a kernel implementation of minors or prime predicates.
