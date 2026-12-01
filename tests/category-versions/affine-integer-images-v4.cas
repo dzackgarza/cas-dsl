@@ -1,0 +1,47 @@
+-- #7: exact infinite images in the selected integer ambient, not finite samples.
+let f : ℤ → ℤ := n ↦ 2n
+let g : ℤ → ℤ := n ↦ -2n
+let h : ℤ → ℤ := n ↦ 2n + 1
+let neg : ℤ → ℤ := n ↦ -n
+let k : ℤ → ℤ := n ↦ 4n
+let z : ℤ → ℤ := n ↦ 7
+let E := {f(n) | n ∈ ℤ}
+let F := {g(n) | n ∈ ℤ}
+let O := {h(n) | n ∈ ℤ}
+let Q := {k(n) | n ∈ ℤ}
+test affine_image.same_extent "Negation is surjective, so the two images coincide":
+  assert E = F
+test affine_image.different_maps "The actual maps differ at one":
+  assert (f = g) = false
+  assert f(1) = 2
+  assert g(1) = -2
+  assert g = f ∘ neg
+test affine_image.distinct_extent "Zero separates even and odd integers":
+  assert (E = O) = false
+  assert 0 ∈ E
+  assert 0 ∉ O
+  assert 10^12 ∈ E
+  assert -10^12 - 1 ∈ O
+test affine_image.proper_inclusion "Four divides every multiple of four, but not two":
+  assert Q ⊆ E
+  assert (E ⊆ Q) = false
+  assert 2 ∉ Q
+let d := DirectImage(f)
+let p := InverseImage(f)
+test affine_image.direct "The actual direct-image action doubles the even integers":
+  assert d(E) = Q
+test affine_image.inverse "The actual inverse-image action divides the congruence by two":
+  assert p(Q) = E
+  assert p(O) = ({} in 𝒫(ℤ))
+test affine_image.adjunction "Both sides of the selected direct-image/preimage adjunction":
+  assert d(E) ⊆ Q
+  assert E ⊆ p(Q)
+  assert (d(E) ⊆ O) = false
+  assert (E ⊆ p(O)) = false
+let dz := DirectImage(z)
+let pz := InverseImage(z)
+test affine_image.constant "Constant map on a nonempty carrier versus on the empty extent":
+  assert dz(E) = ({7} in 𝒫(ℤ))
+  assert dz({} in 𝒫(ℤ)) = ({} in 𝒫(ℤ))
+  assert pz(O) = {n | n ∈ ℤ}
+  assert pz(E) = ({} in 𝒫(ℤ))

@@ -246,4 +246,4 @@ or moved into the first slices. The successor's later consumer recovery is separ
 owned by [#7](https://github.com/dzackgarza/cas-dsl/issues/7),
 [#8](https://github.com/dzackgarza/cas-dsl/issues/8) and
 [#9](https://github.com/dzackgarza/cas-dsl/issues/9); every original valid assertion
-must be recovered with independent evidence after the initial baseline.
+must be recovered with independent evidence after the initial baseline; the ordinary affine integer image interface of #7 is specified at Sets@4 with its actual power-object actions, independently of the later research workloads.

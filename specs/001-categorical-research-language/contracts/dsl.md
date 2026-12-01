@@ -573,7 +573,7 @@ For the affine fibre controls, PolynomialMap(R,A,{"t" ↦ a}) denotes the actual
 
 - For u:X′→X and v:Y→Y′, ExponentialAction(u,v) is the map
   Y^X→Y′^X′ taking f to v∘f∘u. DirectImage(f) and InverseImage(f) are
-  the actual direct/preimage maps on power objects; SingletonMap(X) sends
+  the actual direct/preimage maps on power objects; on selected affine maps ℤ→ℤ they act on exact integer cosets, singletons and empty extents without enumeration. A comprehension of the image retains its source map and inclusion; comparing its extent does not compare the source map. SingletonMap(X) sends
   x to {x}. FixedSubsets(X,n) is the subset of 𝒫(X) of cardinal n.
   FixedSubsetsMap(n,f) is the direct-image action on that family in the
   wide subcategory of injective maps; it requires f to be admitted as

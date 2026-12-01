@@ -213,22 +213,22 @@ specification work with engine smoke tests or an implementation spike. Task numb
 
 - [ ] T046 Deliver `cat.schemes@0` at its mathematical and computational owners; execute its specified independent acceptance.
 - [ ] T047 Deliver `cat.schemes_over_ring@0` at its mathematical and computational owners; execute its specified independent acceptance.
-- [ ] T048 Deliver `cat.sets@4` at its mathematical and computational owners; execute its specified independent acceptance.
+- [ ] T048 Deliver `cat.sets@4` at its mathematical and computational owners; execute its specified independent acceptance, including affine-integer-images-v4.cas jointly with T081/T094–T096: exact affine integer map equality, extent predicates and selected power-object actions, using native integer congruence decisions. Never enumerate an infinite image, compare printed forms, or turn unknown into false (FR-003–005, FR-007, FR-010).
 - [ ] T049 Deliver `cat.hausdorff_topological_commutative_monoids@0` at its mathematical and computational owners; execute its specified independent acceptance.
 - [ ] T090 Deliver `cat.rings@2` at its mathematical and computational owners; execute its specified independent acceptance.
 - [ ] T091 Deliver `cat.sets@5` at its mathematical and computational owners; execute its specified independent acceptance.
 - [ ] T076 Deliver `cat.boolean_algebras@1` at its mathematical and computational owners; execute its specified independent acceptance.
 - [ ] T077 Deliver `cat.commutative_rings@2` at its mathematical and computational owners; execute its specified independent acceptance.
 - [ ] T080 Deliver `cat.core_subobjects_modules_r@1` at its mathematical and computational owners; execute its specified independent acceptance.
-- [ ] T081 Deliver `cat.core_subobjects_sets@1` at its mathematical and computational owners; execute its specified independent acceptance.
+- [ ] T081 Deliver `cat.core_subobjects_sets@1` at its mathematical and computational owners; execute its specified independent acceptance and the actual fixed-ambient comparison in affine-integer-images-v4.cas with T048.
 - [ ] T082 Deliver `cat.enumerated_sets@1` at its mathematical and computational owners; execute its specified independent acceptance.
 - [ ] T083 Deliver `cat.fields@2` at its mathematical and computational owners; execute its specified independent acceptance.
 - [ ] T086 Deliver `cat.module_points@1` at its mathematical and computational owners; execute its specified independent acceptance.
 - [ ] T050 Deliver `cat.rings@3` at its mathematical and computational owners; execute its specified independent acceptance.
 - [ ] T051 Deliver `cat.sets@6` at its mathematical and computational owners; execute its specified independent acceptance.
-- [ ] T094 Deliver `cat.subobjects_sets@2` at its mathematical and computational owners; execute its specified independent acceptance.
-- [ ] T095 Deliver `cat.subsets.point_predicates@1` at its mathematical and computational owners; execute its specified independent acceptance.
-- [ ] T096 Deliver `cat.subsets.subset_predicates@1` at its mathematical and computational owners; execute its specified independent acceptance.
+- [ ] T094 Deliver `cat.subobjects_sets@2` at its mathematical and computational owners; execute its specified independent acceptance, including the exact integer extent/predicate control and selected power-object actions with T048.
+- [ ] T095 Deliver `cat.subsets.point_predicates@1` at its mathematical and computational owners; execute its specified independent acceptance, including the exact integer extent/predicate control and selected power-object actions with T048.
+- [ ] T096 Deliver `cat.subsets.subset_predicates@1` at its mathematical and computational owners; execute its specified independent acceptance, including the exact integer extent/predicate control and selected power-object actions with T048.
 - [ ] T151 Deliver `MetricSpaces@0` through its actual formal construction and specified native interface. Co-develop the needed exact real points of T083/T085 with T136 and the finite map/subset interfaces, without waiting for unrelated complex or symbolic cases. Bind the supplied exact distance, native max and finite predicates; admit all metric axioms and nonexpansive arrows on actual selected endpoints. Use the existing selected product and Top@0 action; no separate metric engine, topology-derived distance or unchecked map admission. Execute finite-topology-v0.cas and finite-metric-maps-v0.cas, then the full metric leaf contract; reject invalid-metric-triangle.cas and expansive-metric-map.cas through the checked admission path (FR-003, FR-004, FR-005, FR-007).
 
 ### D. Formed and lattice mathematics

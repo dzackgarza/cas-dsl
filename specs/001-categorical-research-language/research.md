@@ -886,3 +886,28 @@ localization composite, not a new evaluator.
 The original integral Fitting tests at research [bf51620f85](https://github.com/dzackgarza/research/commit/bf51620f856ba1da71db9145874b926a16d291c6) precede geometric consumers; the reported rank/cardinality typing failures are distinct from the ideal calculation. Research [65fe44e6a4](https://github.com/dzackgarza/research/commit/65fe44e6a4ca3b3b4f59a6e6f1dbf955dbda1972), [7c2c68f1ec](https://github.com/dzackgarza/research/commit/7c2c68f1ec0ac929f980beddace5d1a5047da1de) and [d9fac9ed28](https://github.com/dzackgarza/research/commit/d9fac9ed28a725281679454a2740ec1423a2141c) preserve actual localization, rank-stratum and trivialization demands. The later sage-categories consolidation 2c0c97e and archived lean-cas-dsl a42bc59 concern the ownership and functor-action boundary; neither proves the current numerical API. Retain the actual native presentation in the [category-local research](https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/main/specs/030-core-modules-r/research.md), not the earlier Python owner wrappers.
 
 For ℤ⊕ℤ/6 the diagonal relation (0,6) has Fitt_0=0, Fitt_1=(6), Fitt_2=ℤ by minors. Over R=ℚ[x,y], the row (x,y) presents R/(x,y). Adding a generator and its unit relation gives the matrix with rows (x,y,0),(0,0,1); its two-row minors are x,y,0, its one-row minors include 1. The projection and first-coordinate inclusion descend to inverse module maps. Both Fitt_0 ideals are (x,y), both Fitt_1 ideals are R. Under the quotient q:R→B=R/(x²,y), extension of the ideal is (n) where n=q(x) is nonzero with n²=0. The extended module is B/(n); Fitt_0=(n), Fitt_1=B. Its only prime is (n), its residue fibre has dimension one, yet the module is not free there: B is local and n is a nonzero annihilator of B/(n). Over the complementary ordinary open D(x) of R the original module localizes to zero, hence is free of rank zero. These independent computations and [Stacks 07Z6](https://stacks.math.columbia.edu/tag/07Z6) justify the controls. The comparison uses image/ideal extension, since tensoring an ideal inclusion along an arbitrary scalar map is not necessarily injective. The fibre-dimension criterion and local freeness criterion are different even for finite presentations ([Stacks 07ZD](https://stacks.math.columbia.edu/tag/07ZD)).
+
+
+### Infinite integer images: exact extensional decisions and retained maps
+
+[#7](https://github.com/dzackgarza/cas-dsl/issues/7) explicitly requires the
+images of 2x, −2x and 2x+1, not equality of their source maps.
+Research [0c9618e16c](https://github.com/dzackgarza/research/commit/0c9618e16c8a1a1bdd9223975cf90f53caf2aed1)
+corrected the earlier infinite image membership assertion: absent an inverse
+or finite enumeration, existence of a preimage remains a proposition.
+Sage-categories [aebc935](https://github.com/dzackgarza/sage-categories/commit/aebc9358bb080ac8333b5781a5d6fcdfd84ce8e2)
+separates undecided membership from false; archived lean-cas-dsl
+[2ac11c2](https://github.com/dzackgarza/lean-cas-dsl/commit/2ac11c293d3ccbb87cb7e743836559e706fdf1cc)
+records the regression from retaining closures to comparing provider answers.
+The old wrapper is not required. See the [native comparison](https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/main/specs/001-sets/research.md#comparative-selection-symbolic-sets-calculus-and-series).
+
+The new independent control uses f(n)=2n, g(n)=−2n, h(n)=2n+1,
+k(n)=4n and the constant map z(n)=7. Negation is its own inverse, hence
+im(g)=im(f), but f(1)≠g(1). Zero distinguishes im(h), and 2 distinguishes
+4ℤ⊂2ℤ. The direct image f[2ℤ]=4ℤ and preimage f⁻¹[4ℤ]=2ℤ follow
+from cancellation in ℤ; f⁻¹[2ℤ+1]=∅ by parity. These give both positive
+and negative instances of f[A]⊆B iff A⊆f⁻¹[B]. The constant map sends a
+nonempty subset to {7}, empty to empty; its preimage is all ℤ iff 7
+belongs to the target and empty otherwise. The proof uses no CAS answer.
+The selected source maps, ambient, inclusions and actual power-object
+actions are retained even if the private extent representation is normalized.
