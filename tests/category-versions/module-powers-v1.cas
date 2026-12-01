@@ -38,3 +38,60 @@ test module_powers.functoriality "The actual degree-two divided-power map preser
   assert DividedPowerMap(g ∘ f, 2) = DividedPowerMap(g, 2) ∘ DividedPowerMap(f, 2)
 test module_powers.identity "The actual power-map identity":
   assert DividedPowerMap(id(M), 2) = id(D)
+
+-- Native symmetric algebra of a cyclic presentation: actual algebra and degree maps.
+let C4 := ℤ/4 in Modules(R)
+let C2 := ℤ/2 in Modules(R)
+let red := LinearMapByGenerator(C4,C2,1 in C4,1 in C2)
+let ins := LinearMapByGenerator(C2,C4,1 in C2,2 in C4)
+let A4 := SymmetricAlgebra(C4)
+let A2 := SymmetricAlgebra(C2)
+let u4 := AlgebraGeneratorUnit(A4)
+let u2 := AlgebraGeneratorUnit(A2)
+let a := u4(1 in C4)
+let b := u2(1 in C2)
+let F := SymmetricAlgebraMap(A4,A2,red)
+let G := SymmetricAlgebraMap(A2,A4,ins)
+test symmetric_quotient.relations "Degree one and degree two preserve the actual torsion relation":
+  assert 4*a = 0 in A4
+  assert 2*a ≠ 0 in A4
+  assert 2*b = 0 in A2
+  assert b*b ≠ 0 in A2
+  assert 2*a*a ≠ 0 in A4
+test symmetric_quotient.induced "The actual generator extension respects both units":
+  assert F(a) = b
+  assert G(b) = 2*a in A4
+  assert F(a*a) = b*b
+  assert G(b*b) = 0 in A4
+  assert (G ∘ F)(a) = 2*a in A4
+  assert (F ∘ G)(b) = 0 in A2
+  assert G ∘ F = SymmetricAlgebraMap(A4,A4,ins ∘ red)
+let q4 := SymmetricModuleCover(A4)
+let pi4 := SymmetricCoverProjection(A4)
+let d1 := DegreeProjection(A4,1) ∘ u4
+test symmetric_quotient.selected_cover "The same selected cover induces the algebra projection, and degree one is the original module":
+  assert pi4 = SymmetricAlgebraMap(source(pi4),A4,q4)
+  assert UnderlyingModule(pi4) ∘ AlgebraGeneratorUnit(source(pi4)) = u4 ∘ q4
+  assert d1.is_isomorphism()
+  assert DegreeInclusion(A4,1) ∘ d1 = u4
+let j2 := DegreeInclusion(A2,2)
+let j4 := DegreeInclusion(A4,2)
+let S2 := source(j2)
+let S4 := source(j4)
+let r2 := SymmetricPowerMap(S4,S2,red,2)
+let i2 := SymmetricPowerMap(S2,S4,ins,2)
+test symmetric_quotient.degree_action "The inclusion becomes zero in degree two, unlike the reduction":
+  assert i2 = (t ↦ 0 in Hom(S2,S4))
+  assert r2 ≠ (t ↦ 0 in Hom(S4,S2))
+  assert r2 ∘ i2 = (t ↦ 0 in Hom(S2,S2))
+  assert UnderlyingModule(F) ∘ j4 = j2 ∘ r2
+  assert UnderlyingModule(G) ∘ j2 = j4 ∘ i2
+  assert SymmetricPowerMap(S4,S4,id(C4),2) = id(S4)
+let zero := (t ↦ 0 in Hom(C4,UnderlyingModule(A2)))
+let z := SymmetricAlgebraTranspose(A4,A2,zero)
+test symmetric_quotient.universal "The zero linear map has a unital, distinct extension":
+  assert z(a) = 0 in A2
+  assert z(1 in A4) = 1 in A2
+  assert z ≠ F
+  assert SymmetricAlgebraTranspose(A4,A2,u2 ∘ red) = F
+  assert UnderlyingModule(z) ∘ u4 = zero

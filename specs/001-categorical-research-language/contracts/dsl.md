@@ -672,7 +672,28 @@ For the affine fibre controls, PolynomialMap(R,A,{"t" ↦ a}) denotes the actual
   and evaluation, not extra native algorithms.
 - TensorPower, SymmetricPower, ExteriorPower and DividedPower
   return the degree-d modules of the indicated constructions, with
-  their defining maps. DividedPowerMap is the functor's action on
+  their defining maps. For a selected SymmetricAlgebra(M), AlgebraGeneratorUnit(A)
+  is the linear generator map M→U(A), not the coefficient unit R→A.
+  UnderlyingModule acts on the selected R-algebra and its arrows.
+  For a presented generating module, SymmetricModuleCover(A) reads its
+  selected free cover q:F→M and SymmetricCoverProjection(A) reads the
+  selected Sym(F)→A; the latter is the induced algebra map of q.
+  Their sources and targets retain their actual occurrences. These are
+  projections of the retained construction, not new computations.
+  SymmetricAlgebraMap(A,B,f) reads the unique commutative algebra extension
+  of AlgebraGeneratorUnit(B) ∘ f, for the selected generating modules of A and B.
+  SymmetricPowerMap(S,T,f,d) is the induced map between the selected
+  degree-d pieces, with the actual degree inclusions and comparisons.
+  DegreeInclusion(A,d) and DegreeProjection(A,d) read the actual
+  inclusion and projection of that degree piece in the underlying module
+  (using its admitted comparison with an independently selected power).
+  Their source/target supply the selected degree module; on degree one
+  the projection composed with the generator unit is an isomorphism.
+  SymmetricAlgebraTranspose(A,B,h) is the same free commutative-algebra
+  adjunction extension of an admitted linear h:M→U(B); reject h if the
+  source relations do not vanish. These are the existing free/graded
+  functor actions, not additional computation engines or independent
+  definitions of the symmetric power. DividedPowerMap is the functor's action on
   the supplied linear map. TensorPermutation acts on the factors
   by the supplied permutation; Polarization and DividedInvariantInclusion
   are the specified canonical maps between tensors and divided
