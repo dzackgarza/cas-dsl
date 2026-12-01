@@ -847,3 +847,36 @@ spanned by (1,2), by direct multiplication, with nonzero first
 column. A one-element basis gives cardinal one; its finite natural
 observation is one by the stated comparison. These requirements
 do not prescribe a generating basis or depend on a CAS's result.
+
+### Localization: selected coefficients and noninjective factors
+
+The original misc.sage at research 889f214f requires ZZ.localize(5),
+ZZ.fraction_field() and the distinction from completion. The Oct 25–26
+history [567b152352](https://github.com/dzackgarza/research/commit/567b152352),
+[d534a988f9](https://github.com/dzackgarza/research/commit/d534a988f9)
+and [f262151731](https://github.com/dzackgarza/research/commit/f262151731)
+documents a lost scalar map, an auxiliary-cover ownership defect and
+the zero-localization requirement. The sage-categories
+[8e23118](https://github.com/dzackgarza/sage-categories/commit/8e23118)
+construction and [4c7408f](https://github.com/dzackgarza/sage-categories/commit/4c7408f)
+test preserve actual stalk map endpoints; the latter did not have a
+runtime verification. The archived lean-cas-dsl history contained no
+localization-named commit in the inspected refs; this does not imply
+that the mathematical requirement was abandoned. At the current
+CommutativeRings owner use the [native research](https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/main/specs/022-commutative-rings/research.md)
+rather than reviving old ownership wrappers.
+
+The @0 oracle is independent: 5 is a unit in ℚ and in ℤ/2, but not
+in ℤ/5; a ring map out of ℤ[1/5] must send 1/5 to the inverse of 5.
+The residue factor kills 2, which is nonzero in the subring
+ℤ[1/5] of ℚ, so this map is noninjective. The factor to ℚ sends 1/5 to the rational 1/5.
+Inverting zero forces 1=0 by the defining relation. For the @3
+oracle, in A=ℚ[x]/(x²−x), the class e of x is neither zero nor one
+as evaluations x=1 and x=0 show. In A[1/e], e²=e and e is
+invertible, so e=1; the map to ℚ given by x=1 factors, proving
+that the localization is nonzero. In B=ℚ[x]/(x²), the class of x
+is nonzero by degree and square-zero, so its localization is
+zero. These calculations justify the literal independent controls
+without consulting the native answer. The required induced local
+map at a prime is the same factor applied to the selected
+localization composite, not a new evaluator.

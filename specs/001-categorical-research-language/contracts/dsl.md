@@ -923,3 +923,25 @@ legs and quotient projections must not be reconstructed from cardinalities,
 native display names or an abstract isomorphic object. These forms select
 formal constructors and dependent projection maps to expose at
 lean-categories, not privately defined kernel methods.
+
+### Selected localization constructions
+
+`Localization(R,a)` selects the principal localization of the actual
+commutative ring R at the powers of the point a. Its `obj()` is the
+localized ring, `projection()` the actual ring arrow R→R[1/a], and
+`factor(f)` the unique arrow to the target of the supplied ring map
+f:R→B when f(a) is a unit. This is a universal construction, not
+a set of fractions in an implicitly selected field. Use
+`integerCoefficients(B)` for the actual initial ring map; a denominator
+with image zero in a nonzero residue ring is not invertible. The inverse
+image point in a localization is a unit via the declared unit lift;
+the control uses the existing unit-group inverse reading Lˣ, followed
+by its actual inclusion into L. This is not a field-division reading. The zero localization is an actual zero ring.
+`RingQuotient(R,I)` denotes the selected quotient by the ideal I of R;
+`obj()`, `projection()` and `factor(f)` are its ring object, quotient
+arrow and unique descent (I in the kernel of f). Retain the actual
+structure maps when using a quotient as the source of a localization.
+In the polynomial controls the quotient generator is obtained by
+application of the selected projection, not by reusing the old variable.
+These readings expose the formal universal interfaces; no new kernel
+fraction or quotient evaluator is licensed.

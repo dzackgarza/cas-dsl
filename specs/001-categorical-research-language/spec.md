@@ -10,16 +10,10 @@ kernel-first ordering and administrative machinery are not inherited.
 
 ## Purpose and responsibility boundary
 
-The responsibility boundary is constitution I–V: lean-categories owns the mathematical
-declarations, the language-neutral contract owns typed invocation, leaves bind existing CAS
-computations, and this repository owns the checked Lean kernel, public session and independent
-acceptance. Develop the kernel concurrently with real category implementations; a protocol peer
-tests kernel mechanisms, not mathematics. The stories fix product behavior;
-[category versions](category-versions.md) fix the implementation milestones.
-
-The [literal DSL](contracts/dsl.md) and the original source cases fix the acceptance
-statements before implementation. Surface elaboration is not needed to begin
-executing the same mathematical questions through a typed Lean runtime.
+Constitution I–V defines ownership: lean-categories supplies mathematics, the contract typed invocation, leaves native CAS computations, and this repository the checked Lean kernel, public session and independent acceptance.
+Develop with real category implementations; protocol peers test mechanisms, not mathematics.
+[Category versions](category-versions.md) fix milestones; the [literal DSL](contracts/dsl.md)
+and original sources fix acceptance before implementation. Execute the same questions through the typed Lean runtime before surface elaboration.
 
 Recover the entire fixed acceptance and valid original [spike specification](https://github.com/dzackgarza/lean-cas-dsl/blob/73bfb11/SPEC.md)
 and [inventory](https://github.com/dzackgarza/lean-cas-dsl/blob/db211fb/specs/001-categorical-research-language/research/spike-inventory.md).
@@ -66,7 +60,12 @@ linear_algebra.cas.
    requirement applies to core maps sharing endpoints, slice/coslice structure arrows and their adjunctions, and later lifts.
 2. Given a map or matrix, composition, application, kernel/image and later operations
    preserve the actual source and target; inclusions and admissions require their
-   independent evidence, including the declared domain of inversion.
+   independent evidence, including the declared domain of inversion. A selected
+   localization retains its arrow and admits a universal factor exactly when
+   the supplied map inverts the denominators. The independent
+   [integer control](../../tests/category-versions/localization-maps-v0.cas)
+   includes a residue target; the later [presented-ring control](../../tests/category-versions/localization-maps-v3.cas)
+   distinguishes zero-divisor localization from a fraction field.
 
 ### User Story 3 - Refine and transport structures; compute lattices (Priority: P3)
 

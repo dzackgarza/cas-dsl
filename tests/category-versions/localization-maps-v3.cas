@@ -1,0 +1,28 @@
+let R := ℚ[x]
+let Q := RingQuotient(R,PrincipalIdeal(R,x^2-x in R))
+let A := Q.obj()
+let q := Q.projection()
+let e := q(x in R)
+let C := Localization(A,e)
+let L := C.obj()
+let i := C.projection()
+test localization.idempotent.zero_divisor "The localization kills a nonzero complementary idempotent":
+  assert e ≠ 0 in A
+  assert e ≠ 1 in A
+  assert e*e = e in A
+  assert i(e) = 1 in L
+  assert i(1-e in A) = 0 in L
+let f := Q.factor(PolynomialMap(R,ℚ,{"x" ↦ 1 in ℚ}))
+let u := C.factor(f)
+test localization.idempotent.factor "The actual factor exhibits a nonzero localization":
+  assert u ∘ i = f
+  assert 1 ≠ 0 in L
+  assert u(i(e)) = 1 in ℚ
+let D := RingQuotient(R,PrincipalIdeal(R,x^2 in R))
+let B := D.obj()
+let n := D.projection()(x in R)
+let N := Localization(B,n)
+test localization.nilpotent.zero "Inverting a nonzero nilpotent gives the zero ring":
+  assert n ≠ 0 in B
+  assert n*n = 0 in B
+  assert 1 = 0 in N.obj()
