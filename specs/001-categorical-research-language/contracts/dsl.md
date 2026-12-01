@@ -685,7 +685,9 @@ are the zero object and omitted maps involving them are zero maps.
   CochainHomotopy(f,g,h) admits the supplied degree-minus-one components
   satisfying f−g=d_D h+h d_C; it is not a declaration that equal homology
   implies homotopy. ExtendComplex(q,C) is degreewise application of the
-  selected scalar extension, not extension of the homology of C.
+  selected scalar extension, not extension of the homology of C. ExtendComplexMap(q,f,E,F) applies the same
+  functor to the components of f using its selected extended source E
+  and target F, retaining their actual term and differential data.
   ComplexTerm(C,n) and ComplexDifferential(C,n) return the actual retained
   degree-n term and differential. Any derived reading additionally
   requires the chosen model and its comparison.

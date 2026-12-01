@@ -24,7 +24,6 @@ test complex.residue_class "The actual kernel cycle two has a nonzero class":
 test complex.residue_cokernel "The reduction map is surjective":
   assert |Cohomology(C2, 1).obj()| = 1
 
--- A nonfree term is not its chosen free cover.
 let a2 := LinearMapByGenerator(A, A, 1 in A, 2 in A)
 let b0 := t ↦ 0 in Hom(B, B)
 let u := CochainMap(C2, C2, {0 ↦ a2, 1 ↦ b0})
@@ -37,7 +36,6 @@ test complex.presented_map "Doubling the presented source is nonzero but kills i
   assert kid(k) = k
   assert k ≠ 0 in K.obj()
 
--- Actual induced arrows, not merely equal homology invariants.
 let d4 := t ↦ 4*t in Hom(L, L)
 let D := CochainComplex(R, {0 ↦ L, 1 ↦ L}, {0 ↦ d4})
 let HD := Cohomology(D, 1)
@@ -64,7 +62,6 @@ test complex.homotopy "The supplied homotopy equates the induced quotient maps":
   assert CohomologyMap(g ∘ f, H1, H1) = CohomologyMap(zC, H1, H1)
   assert CohomologyMap(id(C), H1, H1) = id(H1.obj())
 
--- Non-flat base change must act on the complex, not on its homology.
 let Scomm := ZMod(2) in CommutativeRings
 let q := map integerCoefficients(Scomm) along «fun.commutative_rings.ring»()
 let E := ExtendComplex(q, C)
@@ -76,6 +73,23 @@ test complex.scalar_change "The actual extended differential is zero":
   assert ED = zeroE
   assert |E0| = 2
   assert |E1| = 2
+let E_H0 := Cohomology(E, 0)
+let E_H1 := Cohomology(E, 1)
 test complex.nonflat "Extension creates new cycles in degree zero":
-  assert |Cohomology(E, 0).obj()| = 2
-  assert |Cohomology(E, 1).obj()| = 2
+  assert |E_H0.obj()| = 2
+  assert |E_H1.obj()| = 2
+let F := ExtendComplex(q, D)
+let F0 := ComplexTerm(F, 0)
+let F_H0 := Cohomology(F, 0)
+let F_H1 := Cohomology(F, 1)
+let ef := ExtendComplexMap(q, f, E, F)
+let ef0 := CohomologyMap(ef, E_H0, F_H0)
+let ef1 := CohomologyMap(ef, E_H1, F_H1)
+let x0 := E_H0.classOfCycle(Cycle(E, 0, 1 in E0))
+let x1 := E_H1.classOfCycle(Cycle(E, 1, 1 in E1))
+let y0 := F_H0.classOfCycle(Cycle(F, 0, 1 in F0))
+test complex.extended_map "The two degree components reduce to distinct quotient actions":
+  assert ef0(x0) = y0
+  assert y0 ≠ 0 in F_H0.obj()
+  assert ef1(x1) = 0 in F_H1.obj()
+  assert x1 ≠ 0 in E_H1.obj()
