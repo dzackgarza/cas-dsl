@@ -1,0 +1,6 @@
+let R := ℤ in Rings
+let L := FreeModule(R, Fin(1))
+let d := t ↦ 2*t in Hom(L, L)
+let C := CochainComplex(R, {0 ↦ L, 1 ↦ L}, {0 ↦ d})
+let H := Cohomology(C, 0)
+let bad := H.classOfCycle(Cycle(C, 0, 1 in L))

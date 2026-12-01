@@ -23,3 +23,59 @@ test complex.residue_class "The actual kernel cycle two has a nonzero class":
   assert K.classOfCycle(Cycle(C2, 0, 2 in A)) ≠ 0 in K.obj()
 test complex.residue_cokernel "The reduction map is surjective":
   assert |Cohomology(C2, 1).obj()| = 1
+
+-- A nonfree term is not its chosen free cover.
+let a2 := LinearMapByGenerator(A, A, 1 in A, 2 in A)
+let b0 := t ↦ 0 in Hom(B, B)
+let u := CochainMap(C2, C2, {0 ↦ a2, 1 ↦ b0})
+let ku := CohomologyMap(u, K, K)
+let k := K.classOfCycle(Cycle(C2, 0, 2 in A))
+let kid := CohomologyMap(id(C2), K, K)
+test complex.presented_map "Doubling the presented source is nonzero but kills its kernel cycle":
+  assert a2(1 in A) ≠ 0 in A
+  assert ku(k) = 0 in K.obj()
+  assert kid(k) = k
+  assert k ≠ 0 in K.obj()
+
+-- Actual induced arrows, not merely equal homology invariants.
+let d4 := t ↦ 4*t in Hom(L, L)
+let D := CochainComplex(R, {0 ↦ L, 1 ↦ L}, {0 ↦ d4})
+let HD := Cohomology(D, 1)
+let f := CochainMap(C, D, {0 ↦ id(L), 1 ↦ d})
+let g := CochainMap(D, C, {0 ↦ d, 1 ↦ id(L)})
+let hf := CohomologyMap(f, H1, HD)
+let hg := CohomologyMap(g, HD, H1)
+let c := H1.classOfCycle(Cycle(C, 1, 1 in L))
+let e := HD.classOfCycle(Cycle(D, 1, 1 in L))
+let e2 := HD.classOfCycle(Cycle(D, 1, 2 in L))
+test complex.induced_classes "The selected quotient factors act on actual classes":
+  assert hf(c) = e2
+  assert e2 ≠ 0 in HD.obj()
+  assert hg(e) = c
+test complex.composition "Opposite composites have different quotient actions":
+  assert CohomologyMap(g ∘ f, H1, H1) = hg ∘ hf
+  assert CohomologyMap(f ∘ g, HD, HD) = hf ∘ hg
+  assert (hg ∘ hf)(c) = 0 in H1.obj()
+  assert (hf ∘ hg)(e) = e2
+let z := t ↦ 0 in Hom(L, L)
+let zC := CochainMap(C, C, {0 ↦ z, 1 ↦ z})
+let h := CochainHomotopy(g ∘ f, zC, {1 ↦ id(L)})
+test complex.homotopy "The supplied homotopy equates the induced quotient maps":
+  assert CohomologyMap(g ∘ f, H1, H1) = CohomologyMap(zC, H1, H1)
+  assert CohomologyMap(id(C), H1, H1) = id(H1.obj())
+
+-- Non-flat base change must act on the complex, not on its homology.
+let Scomm := ZMod(2) in CommutativeRings
+let q := map integerCoefficients(Scomm) along «fun.commutative_rings.ring»()
+let E := ExtendComplex(q, C)
+let E0 := ComplexTerm(E, 0)
+let E1 := ComplexTerm(E, 1)
+let ED := ComplexDifferential(E, 0)
+let zeroE := t ↦ 0 in Hom(E0, E1)
+test complex.scalar_change "The actual extended differential is zero":
+  assert ED = zeroE
+  assert |E0| = 2
+  assert |E1| = 2
+test complex.nonflat "Extension creates new cycles in degree zero":
+  assert |Cohomology(E, 0).obj()| = 2
+  assert |Cohomology(E, 1).obj()| = 2

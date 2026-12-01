@@ -215,7 +215,7 @@ comparison arrows in all versions.
 | `Graded(Mod_R)@0` | [specification](https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/main/specs/078-graded-modules/spec.md#version-0) | Actual graded modules and degree maps, tensor convolution and graded multiplication.; [graded-filtered-v0.cas](../../tests/category-versions/graded-filtered-v0.cas) with its actual defining-map equations. |
 | `Filtered(Mod_R)@0` | [specification](https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/main/specs/079-filtered-modules/spec.md#version-0) | Selected filtration, associated graded quotient and induced maps; split-frame comparison.; [graded-filtered-v0.cas](../../tests/category-versions/graded-filtered-v0.cas) with its actual defining-map equations. |
 | `Super(Mod_R)@0` | [specification](https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/main/specs/080-super-modules/spec.md#version-0) | Actual parity grading and signed tensor and symmetry.; [graded-filtered-v0.cas](../../tests/category-versions/graded-filtered-v0.cas) with its actual defining-map equations. |
-| `Ch(Mod_R)@0` | [specification](https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/main/specs/081-complexes-modules/spec.md#version-0) | Bounded complexes, chain maps/homotopies, actual homology quotients, tensor/cofiber model and selected resolutions.; [complexes-v0.cas](../../tests/category-versions/complexes-v0.cas) with its actual defining-map equations. |
+| `Ch(Mod_R)@0` | [specification](https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/main/specs/081-complexes-modules/spec.md#version-0) | Bounded finite-free and finitely presented integral complexes, chain maps/homotopies, actual homology quotients, tensor/cofiber model and selected resolutions. [complexes-v0.cas](../../tests/category-versions/complexes-v0.cas) exercises distinct induced maps between actual selected integral quotients and a non-flat degreewise extension; reject the three invalid complex/map/cycle controls. |
 | `Fun(BG,Mod_R)@0` | [specification](https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/main/specs/084-group-modules/spec.md#version-0) | Actual finite group-module actions, invariants/coinvariants with defining maps and adjunctions.; [group-modules-v0.cas](../../tests/category-versions/group-modules-v0.cas) with its actual defining-map equations. |
 
 **Early algebra integration.** The first scalar domain is integers, rationals and finite residue parents. The multiplicative branch provides selected binary operations, semigroup and monoid actions, inverses and the necessary commutative restrictions; the additive branch provides the corresponding additive structures. Co-develop the two branches at these concrete parents with semirings, rings and commutative rings. The field refinement uses the actual prime-residue evidence, not an assumed field structure on every residue ring. Implement the actual coefficient maps as soon as the base parents exist.
@@ -260,8 +260,11 @@ interfaces and selected native maps:
   and quotient projection. Its degree-zero homology is ℤ/2 and
   degree-one homology is zero. Tensor along ℤ→ℤ/2 yields a zero
   differential; both homology objects are ℤ/2. This is the chosen
-  free-complex model of derived tensor, not an identification of
-  ordinary tensor with derived tensor on all modules.
+  free-complex model of derived tensor after retaining its augmentation
+  to ℤ/2 in degree zero, not an identification of ordinary tensor with
+  derived tensor on all modules. The cochain fixture uses degrees 0,1
+  (the corresponding shifted model) and explicitly checks its selected
+  extended differential and both resulting cohomology objects.
 - For the regular Mat₂(ℚ) bimodule, evaluate both actions on the
   matrix units; their products are noncommutative but the actions
   commute by associativity. Retain the balanced tensor map and the

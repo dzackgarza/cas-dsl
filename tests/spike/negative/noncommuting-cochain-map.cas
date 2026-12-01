@@ -1,0 +1,7 @@
+let R := ℤ in Rings
+let L := FreeModule(R, Fin(1))
+let d := t ↦ 2*t in Hom(L, L)
+let d4 := t ↦ 4*t in Hom(L, L)
+let C := CochainComplex(R, {0 ↦ L, 1 ↦ L}, {0 ↦ d})
+let D := CochainComplex(R, {0 ↦ L, 1 ↦ L}, {0 ↦ d4})
+let f := CochainMap(C, D, {0 ↦ id(L), 1 ↦ id(L)})

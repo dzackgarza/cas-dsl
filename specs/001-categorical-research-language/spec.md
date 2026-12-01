@@ -186,7 +186,11 @@ requests. An absent or changed leaf does not redefine any mathematical question.
   compatibilities. Use the actual ordinary categorical model for its admitted
   truncated domains; establish independently the adequacy of every reduction
   for each promised observation, action, substitution, composition and
-  continuation. The appropriate stable/derived ∞-category is the semantic
+  continuation. For bounded ordinary complexes retain the actual cycle and
+  boundary inclusions, quotient maps and induced maps; apply degreewise
+  scalar change before taking homology of the extended complex. An ordinary
+  complex is not a derived resolution merely because its terms have
+  presentations. The appropriate stable/derived ∞-category is the semantic
   object for homological constructions, not an ordinary-category substitute.
   This restores the full [original higher-mathematics requirement](https://github.com/dzackgarza/lean-cas-dsl/blob/main/specs/001-categorical-research-language/spec.md)
   and constitutional C7; it does not require general higher-cell execution

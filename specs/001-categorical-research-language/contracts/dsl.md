@@ -677,6 +677,18 @@ are the zero object and omitted maps involving them are zero maps.
   retaining both subobject data and its projection. Cycle(C,n,x)
   admits x into the selected kernel. classOfCycle applies the
   selected quotient map to that cycle, not to a guessed representative.
+  CochainMap(C,D,f) retains the given degreewise linear maps, admitting
+  every square d_Dⁿ fⁿ=fⁿ⁺¹ d_Cⁿ on the selected terms. CohomologyMap(f,H,K)
+  applies the actual cohomology action using the selected degree-n
+  constructions H of C and K of D. Its defining equation is
+  H(f)([z])=[fⁿ(z)], using the actual cycle maps and quotient projections.
+  CochainHomotopy(f,g,h) admits the supplied degree-minus-one components
+  satisfying f−g=d_D h+h d_C; it is not a declaration that equal homology
+  implies homotopy. ExtendComplex(q,C) is degreewise application of the
+  selected scalar extension, not extension of the homology of C.
+  ComplexTerm(C,n) and ComplexDifferential(C,n) return the actual retained
+  degree-n term and differential. Any derived reading additionally
+  requires the chosen model and its comparison.
 - GroupModule(G,M,rho) requires the actual action homomorphism
   G→Aut_R(M); each family member is the selected invertible map
   with its inverse. The sign actions have identity and negation,
