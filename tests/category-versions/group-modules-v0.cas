@@ -85,3 +85,53 @@ test group_modules.adjunction "The invariant and coinvariant adjunctions recover
   assert J.untranspose(J.transpose(g)) = g
   assert K.untranspose(f) = AC.factor(red)
   assert K.transpose(K.untranspose(f)) = f
+
+-- Diagonal tensor and actual coefficient transport, not character equality.
+let T0 := TrivialModuleAction(G,L)
+let TT := GroupModuleTensor(X,X)
+let TS := GroupModuleTensor(X,T0)
+let tt := PureTensor(TT,1 in L,1 in L)
+let ts := PureTensor(TS,1 in L,1 in L)
+let nx := GroupModuleMap(X,X,neg)
+let tn := GroupModuleTensorMap(TT,TT,nx,id(X))
+test group_modules.diagonal_tensor "Two sign factors cancel; a single sign does not":
+  assert tt ≠ 0 in TT.underlying()
+  assert act(TT,1 in G,tt) = tt
+  assert ts ≠ -ts in TS.underlying()
+  assert act(TS,1 in G,ts) = -ts in TS.underlying()
+  assert tn(tt) = -tt in TT.underlying()
+  assert tn ∘ tn = id(TT)
+
+let F2 := ZMod(2) in CommutativeRings
+let q2 := integerCoefficients(F2)
+let BCJ := GroupModuleBaseChangeAdjunction(q2,G)
+let EX := BCJ.left()(X)
+let ET := BCJ.left()(T0)
+let ex := PureTensor(EX,1 in F2,1 in L)
+let et := PureTensor(ET,1 in F2,1 in L)
+let dbl := t ↦ 2*t in Hom(L,L)
+let ed := GroupModuleMap(X,X,dbl)
+let zeroL := t ↦ 0 in Hom(L,L)
+let zeroX := GroupModuleMap(X,X,zeroL)
+let ed2 := BCJ.left()(ed)
+let uX := BCJ.unit(X)
+let EI := Invariants(EX)
+let qr2 := map q2 along «fun.commutative_rings.ring»()
+let extI := Extend(qr2,I.obj())
+let exti := ExtendMap(qr2,I.inclusion())
+let comp := EI.factor(exti)
+test group_modules.coefficient_transport "Reduction modulo two transports the actual action and equivariant arrow":
+  assert ex ≠ 0 in EX.underlying()
+  assert act(EX,1 in G,ex) = ex
+  assert et ≠ 0 in ET.underlying()
+  assert act(ET,1 in G,et) = et
+  assert ed ≠ zeroX
+  assert ed2(ex) = 0 in EX.underlying()
+  assert BCJ.left()(id(X)) = id(EX)
+  assert uX(1 in L) ≠ uX(0 in L)
+  assert BCJ.right()(ed2) ∘ uX = uX ∘ ed
+test group_modules.fixed_comparison "Nonflat coefficient extension need not preserve the fixed module":
+  assert |extI| = 1
+  assert |EI.obj()| = 2
+  assert EI.inclusion() ∘ comp = exti
+  assert comp(0 in extI) = 0 in EI.obj()

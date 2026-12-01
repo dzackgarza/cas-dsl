@@ -836,6 +836,36 @@ For the affine fibre controls, PolynomialMap(R,A,{"t" ↦ a}) denotes the actual
   In the adjunction fixture use the previously selected invariant and
   coinvariant results for the transpose endpoints (or transport by
   their unique defining-map comparisons before comparing arrows).
+  GroupModuleTensor(X,Y) selects the ordinary tensor of the underlying
+  modules over their common commutative coefficient ring, with the
+  action of each g given by ρ_X(g)⊗ρ_Y(g), not the action of only one
+  factor or the tensor over R[G]. It retains that tensor and its pure
+  tensor map; PureTensor(T,x,y) reads that map. GroupModuleTensorMap(T,U,f,h)
+  is the equivariant lift of the actual tensor map between the selected
+  tensors. The generic underlying reading T.underlying() returns the
+  retained coefficient module, and act(X,g,x) evaluates the retained
+  action there. These readings use the existing module tensor and
+  group-action interfaces, not another tensor or representation engine.
+  GroupModuleBaseChangeAdjunction(q,G) selects the pointwise lift of
+  ordinary extension⊣restriction along the supplied commutative
+  coefficient map q, with G fixed. Its left action on X retains the
+  selected ordinary extension E of X.underlying() along the actual
+  ring-map image of q under the structural functor and transports
+  each ρ_X(g) by ExtendMap; its arrow action transports the actual
+  coefficient arrow. Its right action restricts coefficients without
+  changing G. Its unit/counit and transposes are the ordinary
+  adjunction components with their equivariant lifts. Use those actual
+  selected endpoints and underlying comparisons; no reconstruction
+  from dimension or character. PureTensor on the extended action
+  reads the retained ordinary scalar-extension tensor. Invariants
+  need not commute with this extension: the induced comparison
+  from the extension of the fixed inclusion factors through the
+  new invariant inclusion, but is not necessarily invertible. For the
+  comparison in group-modules-v0.cas use the same selected ordinary
+  extension as the underlying module of the extended action, or
+  transport the extended inclusion through its admitted comparison
+  before taking the invariant factor. The original zero fixed module
+  admits the finite-free zero presentation for this control.
 - TopologicalSpace(X,O) retains the exact specified family of open subsets
   closed under arbitrary unions and finite intersections; on a finite carrier,
   require ∅, X and closure under binary unions/intersections. This is not

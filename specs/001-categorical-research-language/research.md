@@ -1088,3 +1088,41 @@ ambient dual embeddings and finite subgroup/quotient APIs. The
 [maintained overlattice implementation](https://github.com/dzackgarza/sage-extensions/blob/dbd1b7af9486211d45f6a5170c2fb7a796b20067/src/sage_extensions/categories/lattices.py#L8892-L9036)
 returns an integral embedding, not the full discriminant comparison;
 compose existing native maps rather than recreate the HNF calculation.
+
+
+### Diagonal tensor and coefficient transport of group modules
+
+Research [c445aa0386](https://github.com/dzackgarza/research/commit/c445aa0386602a9c16f4609838009e7319825722)
+replaced the separate group-module scalar-change algorithm by transport of
+the admitted BG-action through ordinary module scalar change, including
+the sign/trivial characteristic-two regression; that commit explicitly
+did not execute the tests. [2837540c43](https://github.com/dzackgarza/research/commit/2837540c43016ee40749216e5fd5ef84f8de1e0f)
+later corrected equivariant arrow evaluation to read module data rather than
+an absent set-function datum. Sage-categories
+[898fe5b](https://github.com/dzackgarza/sage-categories/commit/898fe5b)
+established the selected monoid action and its actual restriction
+functor, rather than an identification of objects sharing a carrier.
+Archived lean-cas-dsl [6d91463](https://github.com/dzackgarza/lean-cas-dsl/commit/6d91463c880dc932bcb7bbceb6cd2aeef3af8fed)
+retained source occurrences through extensive feedback machinery; none
+of that machinery establishes equivariant tensor or base-change laws.
+Retain the selected mathematical actions instead, with the
+[actual native interface](https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/main/specs/084-group-modules/research.md).
+
+Let the nonidentity element of C₂ act by −1 on the integral line L,
+and by +1 on the trivial line. On pure tensors the diagonal action of
+the nonidentity element is (+1) on sign⊗sign and (−1) on sign⊗trivial.
+The generator 1⊗1 is nonzero since multiplication induces an inverse
+to ℤ→ℤ⊗ℤ, 1↦1⊗1. The tensor map negation⊗identity sends it to its
+negative and squares to identity. These formulas follow from the
+ordinary tensor universal property and apply to the selected tensors,
+not a chosen character value. The transported action along ℤ→𝔽₂ is
+identity since −1=1 in 𝔽₂. The original doubling arrow is nonzero
+and transports to zero; the extension unit sends 1 to the nonzero
+tensor generator and is natural. Before extension the fixed module
+is zero, since 2x=0 implies x=0 over ℤ; after extension it is the
+entire nonzero line. Thus extension of the original fixed inclusion
+factors through the new fixed inclusion (equivariance), but that
+factor has singleton source and two-element target, so is not
+surjective. This independent control needs finite-free scalar change
+and the existing invariant factor, not a new invariant solver or an
+exactness assumption.
