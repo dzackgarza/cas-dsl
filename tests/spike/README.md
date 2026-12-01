@@ -115,6 +115,8 @@ mathematical value such as zero or an execution gap in a valid operation.
 | invalid-finite-topology.cas | Reject the exact family at mathematical admission: the union {0,1} of two declared opens is absent. Do not generate a topology from it. |
 | noncontinuous-identity.cas | Reject the proposed continuous arrow: the inverse image of the Sierpiński open singleton is not open in the indiscrete source. |
 | noninjective-fixed-subset-action.cas | Reject the proposed fixed-cardinality subset action: its map identifies distinct source elements and is not a mono. |
+| nonunital-monoid-map.cas | Reject the supplied multiplication-preserving constant map: it sends the selected unit to the absorbing nonunit. |
+| monoid-algebra-antipode.cas | Reject the antipode request: the selected absorbing idempotent is group-like but not invertible, so this bialgebra cannot be Hopf. |
 | singular-inverse.cas | Rejection of the demanded inverse: the matrix does not admit the required units refinement. |
 | vector-product.cas | Rejection of multiplicative fold on the selected ordinary vector-space structure, which has only the relevant additive operation. |
 | nonconvergent-limit.cas | The required convergence domain is not admitted; no limit computation returns a real value. |

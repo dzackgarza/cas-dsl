@@ -1,0 +1,61 @@
+-- A finite monoid with absorbing idempotent z and identity u, not a group.
+let R := ℤ in CommutativeRings
+let X := {"z","u"}
+let m := {("z","z") ↦ "z", ("z","u") ↦ "z", ("u","z") ↦ "z", ("u","u") ↦ "u"} : X × X → X
+let M := Monoid(X,m,"u")
+let J := MonoidAlgebraAdjunction(R)
+let A := J.left()(M)
+let e := MonoidBasis(A,"z" in M)
+let one := MonoidBasis(A,"u" in M)
+let i := CoefficientInclusion(A)
+let eps := Augmentation(A)
+let delta := Comultiplication(A)
+test monoid_algebra.non_group_basis "The nonunit monoid label gives a nonzero idempotent distinct from the unit":
+  assert e*e = e in A
+test monoid_algebra.distinct_basis "Distinct basis labels are distinct algebra elements":
+  assert e ≠ one
+test monoid_algebra.nonzero_basis "The absorbing monoid label is not the algebra zero":
+  assert e ≠ 0 in A
+test monoid_algebra.augmentation "Even the absorbing basis label has augmentation one":
+  assert eps(e) = 1 in R
+test monoid_algebra.coefficient_inclusion "Use the actual coefficient inclusion on the selected unit":
+  assert i(2 in R) = 2 • one in A
+test monoid_algebra.augmentation_section "Augmentation retracts the coefficient inclusion":
+  assert eps(i(2 in R)) = 2 in R
+test monoid_algebra.linear_coalgebra "Comultiplication is linear, not a nonlinear diagonal on all elements":
+  assert delta(e + 2 • one) = PureTensor(target(delta),e,e) + 2 • PureTensor(target(delta),one,one)
+test monoid_algebra.group_like_basis "The absorbing idempotent is group-like":
+  assert IsGroupLike(A,e) = true
+test monoid_algebra.not_group_like_sum "The displayed sum has augmentation three, not one":
+  assert IsGroupLike(A,e + 2 • one) = false
+let c := {"z" ↦ "u", "u" ↦ "u"} : X → X
+let f := MonoidMap(M,M,c)
+let k := J.left()(f)
+test monoid_algebra.colliding_images "Coefficients add when the actual monoid map identifies basis labels":
+  assert k(e + 2 • one) = 3 • one in A
+test monoid_algebra.augmentation_naturality "The linear extension preserves the counit":
+  assert eps ∘ k = eps
+test monoid_algebra.coalgebra_naturality "The linear extension preserves the actual comultiplication":
+  assert delta ∘ k = TensorMap(target(delta),target(delta),k,k) ∘ delta
+test monoid_algebra.composition "The collapse is idempotent under composition":
+  assert k ∘ k = k
+test monoid_algebra.identity "The identity monoid map extends to identity":
+  assert J.left()(id(M)) = id(A)
+test monoid_algebra.distinct_maps "The collapse and identity have distinct basis images":
+  assert k ≠ id(A)
+let eta := J.unit(M)
+let E := J.right()(A)
+let counit := J.counit(A)
+let h := eta ∘ f
+test monoid_algebra.actual_adjunction "The actual unit identifies distinct basis labels and both transposes retain the selected maps":
+  assert eta("z" in M) ≠ eta("u" in M)
+test monoid_algebra.transpose "The right transpose restricts the actual map on the basis":
+  assert J.transpose(k) = h
+test monoid_algebra.untranspose "The left transpose extends the actual monoid arrow":
+  assert J.untranspose(h) = k
+test monoid_algebra.right_triangle "The right triangle on the selected group-like monoid":
+  assert J.right()(counit) ∘ J.unit(E) = id(E)
+test monoid_algebra.left_triangle "The left triangle on the selected monoid algebra":
+  assert counit ∘ J.left()(eta) = id(A)
+test monoid_algebra.counit_basis "The actual counit evaluates the selected group-like basis point":
+  assert counit(MonoidBasis(source(counit),eta("z" in M))) = e

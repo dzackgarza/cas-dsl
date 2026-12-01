@@ -653,6 +653,26 @@ are the zero object and omitted maps involving them are zero maps.
   are the specified canonical maps between tensors and divided
   powers on the finite free domain. The integral scalar action
   on endomorphisms is the actual additive Hom-module action.
+- MonoidAlgebraAdjunction(R) selects the monoid-algebra/group-like
+  adjunction at R. MonoidAlgebra(R,M) and GroupLike(B) read its left
+  and right object actions, respectively; the latter retains its actual
+  multiplicative submonoid inclusion. MonoidMap(M,N,h) admits a supplied
+  carrier map by the unit and product equations. MonoidBasis(A,m) is
+  the monoid-algebra basis inclusion (not a unit-group inclusion).
+  CoefficientInclusion(A) is the actual algebra unit as a ring map.
+  TensorMap(T,U,f,g) reads the ordinary module tensor functor's action
+  on the selected tensor constructions, using the declared forgetful
+  linear actions of algebra maps when necessary.
+  IsGroupLike(B,b) tests both coalgebra equations on the selected element.
+  Use the generic adjunction notation above: for J=MonoidAlgebraAdjunction(R),
+  J.left()(f) is the actual linear extension, J.right()(g) the actual
+  restriction, J.unit(M) the basis map into group-likes, and J.counit(B)
+  the linear extension of their inclusion. Both transposes use these
+  same selected components and endpoint comparisons. On a noninjective
+  f, linear extension adds coefficients with the same target basis label.
+  Augmentation and Comultiplication also apply to monoid algebras;
+  Antipode requires the selected Hopf structure. The monoid algebra
+  of a non-group monoid need not admit that refinement.
 - GroupAlgebra(R,G) retains the basis indexed by G. GroupBasis
   is the inclusion of a group element as its basis unit; GroupAlgebraMap
   is linear extension of the supplied group morphism. Augmentation,
