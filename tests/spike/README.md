@@ -195,3 +195,5 @@ The selected local-trivialization control `negative/nonfree-local-trivialization
 The internal Hom control `negative/wrong-internal-hom-endpoint.cas` rejects a precomposition arrow whose target is not the selected Hom source, before dispatch; the positive continuation is `../category-versions/internal-hom-v1.cas`.
 
 The handed-module controls `negative/unbalanced-twisted-tensor.cas` and `negative/non-bimodule-identity.cas` reject, before dispatch, ordinary multiplication as a balanced rule on two conjugate-twisted modules and the carrier identity as an arrow from the twisted to the regular bimodule. The positive continuation in `../category-versions/ordinary-structured-algebra-v0.cas` checks the actual balanced factor and both inverse equations.
+
+The finite coset controls `negative/nonnormal-group-quotient.cas` and `negative/noninvariant-coset-factor.cas` reject at mathematical admission the group quotient by a nonnormal subgroup and the set-map factor that separates two elements of the same right coset. Execute the positive `../category-versions/finite-cosets-v0.cas` with both coset sides, double-coset projections and actual factors.
