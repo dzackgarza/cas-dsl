@@ -672,8 +672,8 @@ are the zero object and omitted maps involving them are zero maps.
   the actual component of a graded arrow.
 - FilteredModule(M,F) retains the specified increasing family of
   submodules and inclusions (zero below the displayed finite
-  filtration, M above its exhaustive last term, and the preceding
-  term at omitted internal degrees). FiltrationTerm(F,d) returns the
+  filtration, the last selected term above it (M for an exhaustive
+  flag), and the preceding term at omitted internal degrees). FiltrationTerm(F,d) returns the
   selected submodule arrow. FilteredMap(F,G,f) admits the actual
   underlying module map only if it factors on every selected term.
   AssociatedGraded(F) retains the family of actual successive quotient
