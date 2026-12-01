@@ -1,0 +1,10 @@
+let R := ℚ[x] in CommutativeRings
+let Q := RingQuotient(R,PrincipalIdeal(R,x^2 in R))
+let B := Q.obj()
+let n := Q.projection()(x in R)
+let F := FreeModule(B,Fin(1))
+let z := a ↦ 0 in Hom(F,F)
+let f := a ↦ n*a in Hom(F,F)
+let M := Coequalizer(z,f).obj()
+let p := PrimePoint(B,PrincipalIdeal(B,n))
+let invalid := LocalFreeTrivialization(M,p)

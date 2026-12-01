@@ -1,0 +1,56 @@
+let R := ℚ[x,y] in CommutativeRings
+let U := FreeModule(R,Fin(2))
+let V := FreeModule(R,Fin(1))
+let z := (a,b) ↦ 0 in Hom(U,V)
+let f := (a,b) ↦ x*a+y*b in Hom(U,V)
+let C := Coequalizer(z,f)
+let M := C.obj()
+let W := FreeModule(R,Fin(3))
+let zz := (a,b,c) ↦ (0,0) in Hom(W,U)
+let g := (a,b,c) ↦ (x*a+y*b,c) in Hom(W,U)
+let D := Coequalizer(zz,g)
+let N := D.obj()
+let proj := (a,b) ↦ a in Hom(U,V)
+let inc := a ↦ (a,0) in Hom(V,U)
+let u := D.factor(C.leg(1) ∘ proj)
+let v := C.factor(D.leg(1) ∘ inc)
+let I := GeneratedIdeal(R,(x,y) in R^2)
+test fitting.presentation "The two actual presentations have inverse comparisons and the same ideals":
+  assert u ∘ D.leg(1) = C.leg(1) ∘ proj
+  assert v ∘ C.leg(1) = D.leg(1) ∘ inc
+  assert u ∘ v = id(M)
+  assert v ∘ u = id(N)
+  assert FittingIdeal(M,0) = I
+  assert FittingIdeal(N,0) = I
+  assert FittingIdeal(M,1) = PrincipalIdeal(R,1)
+  assert FittingIdeal(N,1) = PrincipalIdeal(R,1)
+let BQ := RingQuotient(R,GeneratedIdeal(R,(x^2,y) in R^2))
+let B := BQ.obj()
+let q := BQ.projection()
+let n := q(x in R)
+let E := Extend(q,M)
+let p := PrimePoint(B,PrincipalIdeal(B,n))
+test fitting.nonflat "The quotient retains the nilpotent ideal and its actual base-change comparison":
+  assert n ≠ 0 in B
+  assert n*n = 0 in B
+  assert ExtendIdeal(q,I) = PrincipalIdeal(B,n)
+  assert FittingIdeal(E,0) = ExtendIdeal(q,I)
+  assert FittingIdeal(E,1) = PrincipalIdeal(B,1)
+test fitting.nonreduced "One-dimensional residue fibre does not imply freeness":
+  assert FibreDimension(E,p) = 1
+  assert IsLocallyFreeAt(E,p) = false
+  assert p in FibreDimensionStratum(E,1)
+  assert p ∉ LocalFreenessLocus(E)
+let p0 := PrimePoint(R,PrincipalIdeal(R,0))
+test fitting.free_zero "The generic localization kills the module":
+  assert FibreDimension(M,p0) = 0
+  assert IsLocallyFreeAt(M,p0)
+let H := Coequalizer(inc ∘ z,inc ∘ f)
+let L := H.obj()
+let t := LocalFreeTrivialization(L,p0)
+test fitting.trivialization "The surviving second generator gives free rank one at the generic point":
+  assert FibreDimension(L,p0) = 1
+  assert p0 in LocalFreenessLocus(L)
+  assert source(t).rank() = 1
+  assert t ∘ t⁻¹ = id(target(t))
+  assert t⁻¹ ∘ t = id(source(t))

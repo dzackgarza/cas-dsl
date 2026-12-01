@@ -1,0 +1,11 @@
+let R := ℤ in CommutativeRings
+let M := FreeModule(R, Fin(2))
+let zero := (a,b) ↦ (0,0) in Hom(M,M)
+let relation := (a,b) ↦ (0,6*b) in Hom(M,M)
+let Q := Coequalizer(zero,relation)
+let A := Q.obj()
+test fitting.integral "The diagonal relation has zero determinant and entry ideal (6)":
+  assert FittingIdeal(A,0) = PrincipalIdeal(R,0)
+  assert FittingIdeal(A,1) = PrincipalIdeal(R,6)
+  assert FittingIdeal(A,2) = PrincipalIdeal(R,1)
+  assert Q.leg(1) ∘ relation = Q.leg(1) ∘ zero
