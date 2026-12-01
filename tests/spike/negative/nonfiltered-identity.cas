@@ -1,0 +1,5 @@
+let R := ℤ in CommutativeRings
+let L := FreeModule(R, Fin(1))
+let F := FilteredModule(L, {0 ↦ span({2 in L}), 1 ↦ WholeSubmodule(L)})
+let G := FilteredModule(L, {0 ↦ span({4 in L}), 1 ↦ WholeSubmodule(L)})
+let bad := FilteredMap(F,G,id(L))

@@ -662,10 +662,27 @@ are the zero object and omitted maps involving them are zero maps.
   generator maps; AlgebraGenerator(A,j) is the image of the chosen
   free generator j. HomogeneousComponent(A,z,d) is the actual
   degree-d projection followed by its inclusion into A.
+- GradedModule(R,I,P) uses the selected discrete degree index I (with its
+  additive monoid structure for convolution) and module
+  family P (zero pieces outside a displayed finite support).
+  GradedUnderlying(A) is the selected direct sum; DegreeInclusion(A,d)
+  and DegreeProjection(A,d) are its actual inclusion and projection.
+  GradedMap(A,B,f) is the lift of the supplied linear arrow on those
+  direct sums if each degree is preserved. DegreeMap(g,d) evaluates
+  the actual component of a graded arrow.
 - FilteredModule(M,F) retains the specified increasing family of
   submodules and inclusions (zero below the displayed finite
-  filtration, M above it when its last term is M). AssociatedGradedPiece
-  returns the quotient F_d/F_(d−1) and its actual projection.
+  filtration, M above its exhaustive last term, and the preceding
+  term at omitted internal degrees). FiltrationTerm(F,d) returns the
+  selected submodule arrow. FilteredMap(F,G,f) admits the actual
+  underlying module map only if it factors on every selected term.
+  AssociatedGraded(F) retains the family of actual successive quotient
+  constructions. AssociatedGradedPiece(F,d) returns F_d/F_(d−1)
+  and its actual projection. For A=AssociatedGraded(F),
+  AssociatedGradedPiece(A,d) projects that selected quotient construction.
+  AssociatedGradedMap(f,A,B) acts on the selected graded constructions
+  A,B of the endpoints of f. DegreeMap(g,d) returns its actual
+  component, uniquely characterized by q'_d f_d = g_d q_d.
   WholeSubmodule(M) uses the identity inclusion. SignedTensor(A,B)
   is the graded tensor algebra with product
   (a⊗b)(a′⊗b′)=(−1)^(deg b·deg a′)(aa′⊗bb′) for homogeneous terms;

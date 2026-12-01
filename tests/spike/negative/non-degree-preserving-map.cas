@@ -1,0 +1,6 @@
+let R := ℚ in CommutativeRings
+let V := FreeModule(R, Fin(1))
+let P := GradedModule(R, ℤ, {0 ↦ V, 1 ↦ V})
+let i1 := DegreeInclusion(P,1)
+let p0 := DegreeProjection(P,0)
+let bad := GradedMap(P,P,i1 ∘ p0)

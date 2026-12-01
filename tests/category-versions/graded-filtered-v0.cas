@@ -10,6 +10,19 @@ test graded.components.second "The actual degree-two component":
   assert HomogeneousComponent(T, z, 2) = y*y
 test graded.word_order "The two words xy and yx are different basis points":
   assert x*y ≠ y*x in T
+let V := FreeModule(R, Fin(1))
+let P := GradedModule(R, ℤ, {0 ↦ V, 1 ↦ V})
+let i0 := DegreeInclusion(P,0)
+let i1 := DegreeInclusion(P,1)
+let p0 := DegreeProjection(P,0)
+let p1 := DegreeProjection(P,1)
+let two := t ↦ 2*t in Hom(V,V)
+let h := GradedMap(P,P,i1 ∘ two ∘ p1)
+test graded.selected_map "A degree-one map has its selected component and no degree-zero part":
+  assert DegreeMap(h,1)(1 in V) = 2 in V
+  assert DegreeMap(h,0)(1 in V) = 0 in V
+  assert p0(i1(1 in V)) = 0 in V
+  assert p1(i1(1 in V)) = 1 in V
 let Rz := ℤ in CommutativeRings
 let L := FreeModule(Rz, Fin(1))
 let F := FilteredModule(L, {0 ↦ span({2 in L}), 1 ↦ WholeSubmodule(L)})
@@ -21,6 +34,31 @@ test filtered.actual_projection "The relation two maps to zero":
   assert q(2 in L) = 0 in Q.obj()
 test filtered.nonzero_class "The class of one is nonzero":
   assert q(1 in L) ≠ 0 in Q.obj()
+let G := FilteredModule(L, {0 ↦ span({4 in L}), 1 ↦ WholeSubmodule(L)})
+let A := AssociatedGraded(F)
+let B := AssociatedGraded(G)
+let QA := AssociatedGradedPiece(A, 1)
+let QB := AssociatedGradedPiece(B, 1)
+let d := t ↦ 2*t in Hom(L,L)
+let f := FilteredMap(F,G,d)
+let g := FilteredMap(G,F,id(L))
+let af := AssociatedGradedMap(f,A,B)
+let ag := AssociatedGradedMap(g,B,A)
+let u1 := QA.projection()(1 in L)
+let v1 := QB.projection()(1 in L)
+let v2 := QB.projection()(2 in L)
+test filtered.selected_quotients "Actual graded degree pieces and maps, not a free splitting":
+  assert |QA.obj()| = 2
+  assert |QB.obj()| = 4
+  assert v2 ≠ 0 in QB.obj()
+  assert DegreeMap(af,1)(u1) = v2
+  assert DegreeMap(ag,1)(v1) = u1
+test filtered.functoriality "The two composites have different actions on their selected quotients":
+  assert DegreeMap(AssociatedGradedMap(g ∘ f,A,A),1) = DegreeMap(ag,1) ∘ DegreeMap(af,1)
+  assert DegreeMap(AssociatedGradedMap(f ∘ g,B,B),1) = DegreeMap(af,1) ∘ DegreeMap(ag,1)
+  assert DegreeMap(AssociatedGradedMap(g ∘ f,A,A),1)(u1) = 0 in QA.obj()
+  assert DegreeMap(AssociatedGradedMap(f ∘ g,B,B),1)(v1) = v2
+
 let E := ExteriorAlgebra(L)
 let x1 := AlgebraGenerator(E, 0)
 let U := SignedTensor(E, E)

@@ -127,6 +127,8 @@ mathematical value such as zero or an execution gap in a valid operation.
 | non-equivariant-restricted-map.cas | Reject the carrier identity from the restricted trivial to the restricted regular action: 1 acts differently at 0. |
 | nonfree-transitive-action.cas | Reject the regular C₂ action restricted along C₄→C₂ as a C₄-torsor: 0 and 2 both fix 0. |
 | empty-action-torsor.cas | Reject the empty action as a torsor despite the invertible empty action comparison. |
+| non-degree-preserving-map.cas | Reject the linear map sending degree zero into the nonzero degree-one summand. |
+| nonfiltered-identity.cas | Reject the underlying identity from the 2ℤ flag to the 4ℤ flag: it does not preserve the selected degree-zero term. |
 | invalid-cochain-differential.cas | Reject consecutive identities with nonzero composite. |
 | noncommuting-cochain-map.cas | Reject the identity component family between differentials 2 and 4. |
 | noncycle-class.cas | Reject 1 as a cycle of integral doubling in degree zero; no quotient-class call. |
