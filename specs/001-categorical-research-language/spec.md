@@ -10,37 +10,24 @@ kernel-first ordering and administrative machinery are not inherited.
 
 ## Purpose and responsibility boundary
 
-Mathematical growth and computational growth are independent: formal categorical
-relationships supply applicable interfaces and compositions; computational leaves
-realize the selected obligations primarily by wiring to existing CAS implementations
-and mathematical libraries, in any implementation language. Minimizing new
-computational code and adapter glue is fundamental to the product. The mathematical kernel is entirely Lean over
-lean-categories. The leaf contract is language-neutral; any host outside Lean is
-only a mechanical bridge. This repository owns the generic kernel, public session
-and independent acceptance, not concrete mathematical declarations or computational
-implementations. Each leaf implements a version of a category's interface. The stories below preserve
-the complete product behavior; [category versions](category-versions.md) are the
-implementation milestones. The kernel is developed concurrently with real leaves,
-not as a separate serial project. Formal declarations and realization code are
-developed in their respective owner repositories. Kernel behavior is independently
-testable with absent registrations or protocol peers; real mathematical acceptance
-additionally requires actual leaves. See constitution I–V.
+The responsibility boundary is constitution I–V: lean-categories owns the mathematical
+declarations, the language-neutral contract owns typed invocation, leaves bind existing CAS
+computations, and this repository owns the checked Lean kernel, public session and independent
+acceptance. Develop the kernel concurrently with real category implementations; a protocol peer
+tests kernel mechanisms, not mathematics. The stories fix product behavior;
+[category versions](category-versions.md) fix the implementation milestones.
 
 The [literal DSL](contracts/dsl.md) and the original source cases fix the acceptance
 statements before implementation. Surface elaboration is not needed to begin
 executing the same mathematical questions through a typed Lean runtime.
 
-Recover the mathematically valid computations and required language features of
-the original [spike specification](https://github.com/dzackgarza/lean-cas-dsl/blob/73bfb11/SPEC.md)
-and [archived spike inventory](https://github.com/dzackgarza/lean-cas-dsl/blob/db211fb/specs/001-categorical-research-language/research/spike-inventory.md),
-in addition to the entire fixed acceptance corpus. The [supplemental source questions](../../tests/spike/README.md) fix the
-missing literal computations and protected negatives independently of the
-implementation, with the selected mathematical corrections to historical
-root and enumeration expectations. Establish their actual formal admission
-at the affected declarations. The initial exact algebraic workloads should work
-before general symbolic set or calculus support; the entire recovery scope
-remains required, together with the original full-B0 and later parity scope.
-The first product supplies the ordinary categorical construction and morphism calculus on concrete domains, including the actual basic CAS construction families in the category-local specifications. That is a requirement independent of the spike. Specialized research workloads and full parity follow their foundational interfaces; the complete original scope remains due.
+Recover the entire fixed acceptance and valid original [spike specification](https://github.com/dzackgarza/lean-cas-dsl/blob/73bfb11/SPEC.md)
+and [inventory](https://github.com/dzackgarza/lean-cas-dsl/blob/db211fb/specs/001-categorical-research-language/research/spike-inventory.md).
+The [supplemental sources](../../tests/spike/README.md) fix missing questions, protected negatives
+and corrected root/enumeration expectations; establish their formal admission. The ordinary
+categorical construction calculus is also required independently of the spike. Initial exact
+algebra precedes general symbolic/calculus support; full recovery, B0, later research and parity
+remain due in their dependency-closed domains.
 
 ## User Scenarios & Testing *(mandatory)*
 
@@ -96,6 +83,13 @@ RX01–RX08 and both RX-LIFT files in full.
 3. Given the prescribed MonoLift, each of its four stages consumes the actual preceding
    data; the universal factor uses the complete selected lift and remains reusable.
    The full 22-binding continuation, negative and nonzero factor cases are unchanged.
+4. Given the selected negative A₂ lattice, use its actual integral-to-dual map,
+   formed cokernel, carrier and value projections, and distinct universal factors.
+   The [formed cokernel control](../../tests/category-versions/formed-cokernel-v1.cas)
+   also checks a nonzero mixed relation killed by the value projection of a
+   general variable-value formed cokernel. The lattice gluing continuation of
+   #8 distinguishes bilinear and quadratic isotropy and preserves actual
+   subgroup inclusions and quotient comparisons, as specified at IntegralLattice@2.
 
 ### User Story 4 - Execute the full mathematical language (Priority: P4)
 

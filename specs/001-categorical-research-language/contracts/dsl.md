@@ -841,6 +841,34 @@ category research are independent of any implementation. The two
 new protected negative files reject the inadmissible mono-action
 and noncontinuous map at mathematical admission, not at dispatch.
 
+### Formed cokernels and discriminant maps
+
+[formed-cokernel-v1.cas](../../../tests/category-versions/formed-cokernel-v1.cas)
+uses the actual variable-value formed category over ℤ. FormedCarrier(X)
+and FormedValue(X) select the two declared module projections; CarrierMap(f)
+and ValueMap(f) select their actual morphism actions. FormedMap(X,Y,f,a)
+admits the supplied linear components only when the selected pairing
+square commutes. These readings bind the actual declared functors and
+constructor (including the checked map condition), not duplicate kernel
+operations. Coequalizer uses the ordinary selected diagram and factors as
+above; the historical cokernel spelling denotes its apex.
+
+For the declared negative A₂, G=[[-2,1],[1,-2]], take
+x=G⁻¹e₁=(-2/3,-1/3) in the dual submodule of the original rational
+carrier. Gx=e₁; 3x is integral, x is not. Thus its image generates the
+order-three quotient (det G=3), and xᵀGx=-2/3. Its negative class is
+different because 2x is not integral. The value relations are precisely ℤ:
+the inclusion on values already has image ℤ, and both mixed pairings
+of L with its dual are integral. Therefore the value projections of
+-2/3 and +2/3 differ, and the first is nonzero. The formed endomorphism
+(-id,id) preserves the bilinear pairing; its composite with the quotient
+kills the same input arrow and has a different descent. In the second
+control the zero form on ℤ maps by t↦(t,0) and the zero value map into
+the hyperbolic plane. The mixed pairing with (0,1) is 1, forcing the
+whole value module to vanish although the image of the original value
+map is zero; the carrier quotient is the second coordinate. These are
+independent exact mathematical expectations, not backend-derived labels.
+
 ### Free objects and group-diagram continuations
 
 The ordinary native free-object and group-diagram workloads are specified

@@ -205,6 +205,24 @@ For the two copies of ℚ in degrees zero and one, p_i i_j is identity when i=j 
 
 The tensor algebra on ℚ² has a word of each nonnegative length (e.g. xⁿ), so its grading is not bounded even though each element is a finite sum of words. Use the native degree-family and finite-support point interface. These corrections reuse the [actual formal graded-object category](https://github.com/dzackgarza/lean-categories/blob/main/LeanCategories/Modules/Graded.lean), native module maps and [filtered research](https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/main/specs/079-filtered-modules/research.md), with no additional runtime or workflow machinery.
 
+### Actual discriminant maps and quadratic gluing
+
+The historical [formed cokernel implementation and probes](https://github.com/dzackgarza/lean-cas-dsl/commit/f6a60b03544fe92c695ebc761be99a99557141ca)
+proved carrier generation, value relations and actual coprojection for a
+positive A₂ presentation. The current formal owner's
+`LeanCategories/Lattices/Integral.lean` declares rootAGram **negative**
+definite, so the same order is not the same selected pairing.
+The preamble [owned form/cokernel layers](https://github.com/dzackgarza/research/commit/c38e007f2f5240df5e78ffdf671b6841710ea073)
+and [gluing correction](https://github.com/dzackgarza/research/commit/d2aa1a9c47fc7a2f59b962c6fe8680650d8ea0a6)
+place glue inputs in the discriminant quotient, not in unnamed coordinates.
+Recover the actual maps through the current typed interface, not the
+historical handle realization or root-specific backend. The independent
+formed-cokernel-v1.cas control uses the negative formal sign and a mixed
+value relation; the exact oracle and notation are in contracts/dsl.md.
+The IntegralLattice@2 specification fixes the distinct even-glue admission
+and quotient comparison; the historical computation is not evidence that
+the present implementation executes it.
+
 ## Runtime placement
 
 The invariant is mathematical authority versus computational realization, not
