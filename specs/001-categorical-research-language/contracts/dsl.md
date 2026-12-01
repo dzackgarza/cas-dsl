@@ -669,7 +669,11 @@ are the zero object and omitted maps involving them are zero maps.
   and DegreeProjection(A,d) are its actual inclusion and projection.
   GradedMap(A,B,f) is the lift of the supplied linear arrow on those
   direct sums if each degree is preserved. DegreeMap(g,d) evaluates
-  the actual component of a graded arrow.
+  the actual component of a graded arrow. GradedTensor(P,Q) uses the
+  selected degree-index addition and module tensor convolution, retaining
+  its underlying tensor's comparison, pure tensor map, and degree maps.
+  For parity, select the additive group of ZMod(2); its discrete index
+  has addition modulo two, not integer addition.
 - FilteredModule(M,F) retains the specified increasing family of
   submodules and inclusions (zero below the displayed finite
   filtration, the last selected term above it (M for an exhaustive
@@ -683,11 +687,25 @@ are the zero object and omitted maps involving them are zero maps.
   AssociatedGradedMap(f,A,B) acts on the selected graded constructions
   A,B of the endpoints of f. DegreeMap(g,d) returns its actual
   component, uniquely characterized by q'_d f_d = g_d q_d.
-  WholeSubmodule(M) uses the identity inclusion. SignedTensor(A,B)
-  is the graded tensor algebra with product
-  (a⊗b)(a′⊗b′)=(−1)^(deg b·deg a′)(aa′⊗bb′) for homogeneous terms;
-  exterior generators have odd degree. PureTensor uses the named
-  construction's selected bilinear map.
+  WholeSubmodule(M) uses the identity inclusion.
+- SignedTensor(A,B) retains the selected parity-graded algebra tensor,
+  with product (a⊗b)(a′⊗b′)=(−1)^(|b|·|a′|)(aa′⊗bb′) on homogeneous
+  terms, where |−| is the selected parity in ℤ/2. Exterior generators
+  have odd parity and exterior degree reduces modulo two.
+  PureTensor uses the named construction's selected bilinear map.
+  SuperSymmetry(U,W), for the selected tensors U of A,B and W of B,A,
+  is the actual even arrow U→W sending a⊗b to (−1)^(|a|·|b|) b⊗a,
+  extended linearly across the actual parity summands. The same
+  symmetry applies to selected parity-graded module tensors.
+  ExteriorAlgebraMap(A,B,f) is the actual exterior extension of the
+  supplied underlying linear map on the generator modules of the
+  selected A,B. SignedTensorMap(U,V,f,g) is the tensor action of
+  supplied even factor maps on the selected source and target tensors;
+  it sends a⊗b to f(a)⊗g(b). A parity-changing underlying map does
+  not admit an even lift. The signs are taken in the selected scalar
+  ring, including characteristic two; the exterior square-zero
+  relation is independent of the sign rule. Neither a native unsigned
+  tensor fallback nor equality of dimensions supplies these maps.
 - CochainComplex(R,C,d) retains the bounded indexed terms and
   differentials d:C^n→C^(n+1), admitted by d∘d=0. Cohomology(C,n)
   is the actual quotient of the degree-n cycles by boundaries,
