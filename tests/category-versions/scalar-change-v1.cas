@@ -48,3 +48,23 @@ test scalar_change.coextension_reverse_transpose "Transposing the recovered map 
 let nu := CoextensionTranspose(q2, id(P0))
 test scalar_change.coextension_unit "The coextension unit is the transpose of the restricted identity":
   assert CoextensionCounit(q2, P0) ∘ RestrictMap(q2, nu) = id(P0)
+
+let eh := ExtendMap(q2, h)
+let eg := ExtendMap(q2, g)
+let ch := CoextendMap(q2, h)
+let cg := CoextendMap(q2, g)
+let H0 := Coextend(q2, P0)
+let E0 := Extend(q2, P0)
+test scalar_change.adjoints.extension_maps "Extension kills the inclusion but not the quotient":
+  assert eh = (t ↦ 0 in Hom(E0, B))
+  assert eg ≠ (t ↦ 0 in Hom(B, E0))
+  assert eg(PureTensor(B, 1 in S2, 1 in A)) = PureTensor(E0, 1 in S2, 1 in P0)
+test scalar_change.adjoints.coextension_maps "Coextension kills the quotient but not the inclusion":
+  assert cg = (t ↦ 0 in Hom(H, H0))
+  assert ch ≠ (t ↦ 0 in Hom(H0, H))
+  assert ev ∘ RestrictMap(q2, ch) = h ∘ CoextensionCounit(q2, P0)
+  assert CoextensionCounit(q2, P0) ∘ RestrictMap(q2, cg) = g ∘ ev
+test scalar_change.adjoints.composition "Both actual map actions preserve composition and identity":
+  assert CoextendMap(q2, h ∘ g) = ch ∘ cg
+  assert ExtendMap(q2, h ∘ g) = eh ∘ eg
+  assert CoextendMap(q2, id(A)) = id(H)

@@ -629,7 +629,9 @@ For the affine fibre controls, PolynomialMap(R,A,{"t" ↦ a}) denotes the actual
   map actions. ExtensionUnit and ExtensionCounit are the adjunction
   components (m↦1⊗m and s⊗n↦sn). Coextend(q,M)=Hom_R(S,M)
   with left S-action (s·h)(t)=h(ts) is the right adjoint to restriction.
-  CoextensionCounit evaluates at 1, CoextensionTranspose sends
+  CoextendMap(q,f) is the covariant postcomposition action h↦f∘h on
+  the actual Hom module (not the tensor action); CoextensionCounit evaluates
+  at 1, and CoextensionTranspose sends
   h:Restrict(q,N)→M to n↦(t↦h(tn)). Both adjunctions preserve the
   selected comparison maps. For g:M→Restrict(q,N), the extension
   transpose is ExtensionCounit(q,N) ∘ ExtendMap(q,g), and its inverse
