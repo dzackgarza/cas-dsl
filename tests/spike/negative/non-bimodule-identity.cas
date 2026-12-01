@@ -1,0 +1,5 @@
+let K := QuadraticField(-1) in Fields
+let sigma := Conjugation(K)
+let B := TwistedRightBimodule(K,sigma)
+let C := RegularBimodule(K)
+let bad := z ↦ (z in C) in Hom(B,C)

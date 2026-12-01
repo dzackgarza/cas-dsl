@@ -190,3 +190,5 @@ The selected ring localization control `negative/nonunit-localization-factor.cas
 The selected local-trivialization control `negative/nonfree-local-trivialization.cas` must reject the proposed free comparison at mathematical admission: over the dual numbers the residue module has one-dimensional fibre but nonzero annihilator. Its positive and predicate controls are `../category-versions/fitting-ideal-transport-v2.cas`.
 
 The internal Hom control `negative/wrong-internal-hom-endpoint.cas` rejects a precomposition arrow whose target is not the selected Hom source, before dispatch; the positive continuation is `../category-versions/internal-hom-v1.cas`.
+
+The handed-module controls `negative/unbalanced-twisted-tensor.cas` and `negative/non-bimodule-identity.cas` reject, before dispatch, ordinary multiplication as a balanced rule on two conjugate-twisted modules and the carrier identity as an arrow from the twisted to the regular bimodule. The positive continuation in `../category-versions/ordinary-structured-algebra-v0.cas` checks the actual balanced factor and both inverse equations.

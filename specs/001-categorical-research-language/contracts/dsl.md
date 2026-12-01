@@ -841,8 +841,22 @@ For the affine fibre controls, PolynomialMap(R,A,{"t" ↦ a}) denotes the actual
   generator (QuadraticGenerator); Conjugation(K) is the actual field
   automorphism taking that generator to its negative. TwistedRightBimodule(K,q)
   retains ordinary left multiplication and right multiplication through
-  the selected endomorphism q:K→K. These names read the typed ring,
-  action and relative tensor declarations; no kernel matrix or field
+  the selected endomorphism q:K→K. RelativeTensorFactor(E,L,b) reads
+  the existing selected balanced quotient mediator: for
+  E=M⊗_S N and L∈Bimod(R,T), b is a biadditive rule on the actual
+  carriers of M,N with values in L, balanced for the selected middle
+  actions and equivariant for the outer actions. It returns the
+  bimodule map E→L, uniquely characterized by its values on pure
+  tensors. The rule is checked against these typed hypotheses before
+  descent; it is not a new leaf evaluator or a formed-module dependency.
+  For B=TwistedRightBimodule(K,σ) with σ²=id, the factor
+  B⊗_K B→RegularBimodule(K) of (x,y)↦xσ(y) has inverse
+  z↦z⊗1; ordinary multiplication on those same carriers is not
+  balanced, even with twisted codomain B where it preserves the outer
+  actions. The annotations in K and in B use the actual selected
+  carrier comparisons, not an identification of the scalar actions.
+  These names read the typed ring, action and relative tensor
+  declarations; no kernel matrix or field
   special cases are licensed.
 
 The displayed finite examples follow from these formulas. In particular

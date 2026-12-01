@@ -77,3 +77,24 @@ test bimodule.twisted_distinct "A commutative field need not act centrally on a 
   assert LeftAction(j,t) ≠ RightAction(t,j)
 test bimodule.twisted_commutes "The two distinct actions still commute":
   assert LeftAction(j,RightAction(t,j)) = RightAction(LeftAction(j,t),j)
+
+let C := RegularBimodule(K)
+let Ttw := RelativeTensor(Btw,Btw)
+let w := PureTensor(Ttw,t,t)
+let jw := PureTensor(Ttw,j in Btw,t)
+let wj := PureTensor(Ttw,t,j in Btw)
+test bimodule.twisted_balancing "The middle action is conjugated, not central":
+  assert jw = -wj in Ttw
+  assert jw ≠ wj in Ttw
+test bimodule.twisted_outer_actions "Both outer actions descend, using the selected factor actions":
+  assert LeftAction(j,w) = jw
+  assert RightAction(w,j) = jw
+let mt := RelativeTensorFactor(Ttw,C,(x,y) ↦ ((x in K)*sigma(y in K)) in C)
+let it := z ↦ PureTensor(Ttw,z in Btw,t) in Hom(C,Ttw)
+test bimodule.twisted_factor "The balanced map has the actual stated values":
+  assert mt(w) = 1 in C
+  assert mt(jw) = j in C
+  assert mt(wj) = -j in C
+test bimodule.twisted_factor_inverse "The selected regular comparison is two-sided":
+  assert mt ∘ it = id(C)
+  assert it ∘ mt = id(Ttw)
