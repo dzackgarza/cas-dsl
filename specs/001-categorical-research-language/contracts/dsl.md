@@ -690,7 +690,9 @@ are the zero object and omitted maps involving them are zero maps.
   WholeSubmodule(M) uses the identity inclusion.
 - SignedTensor(A,B) retains the selected parity-graded algebra tensor,
   with product (a⊗b)(a′⊗b′)=(−1)^(|b|·|a′|)(aa′⊗bb′) on homogeneous
-  terms, where |−| is the selected parity in ℤ/2. Exterior generators
+  terms, where |−| is the selected parity in ℤ/2. An I-graded input
+  needs its selected monoid homomorphism I→ℤ/2 for parity coarsening;
+  an arbitrary degree label supplies no sign. Exterior generators
   have odd parity and exterior degree reduces modulo two.
   PureTensor uses the named construction's selected bilinear map.
   SuperSymmetry(U,W), for the selected tensors U of A,B and W of B,A,
