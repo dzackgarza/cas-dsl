@@ -597,7 +597,21 @@ are the zero object and omitted maps involving them are zero maps.
   returns the unique element taking x to y. TorsorComparison(T,x)
   is the equivariant isomorphism from the regular action to T
   selected by x, with its actual inverse. OrbitObject and FixedObject
-  retain the colimit quotient and limit inclusion of the action.
+  retain the colimit quotient and limit inclusion of the action. ActionRestriction(q) is
+  the actual precomposition functor along q:H→G on BG→Sets; it retains q,
+  the chosen action, carrier and underlying arrow on both restricted endpoints.
+  EquivariantMap(A,B,f) admits f only when f(gx)=g f(x) for every g,x;
+  its underlying() returns that selected set map. ActionAt(A,x):U(G)→U(A)
+  sends g to gx, using the selected action. Stabilizer(A,x) selects the
+  subgroup with inclusion into G. TransporterFibre(A,x,y) is the selected
+  finite set pullback of ActionAt(A,x) and y:Fin(1)→U(A), with its actual
+  legs and factor; it may be empty. The legs use the ordinary finite
+  diagram convention; UnderlyingSet acts on the actual group or action
+  object and its morphisms. The regular action uses the selected group's
+  underlying carrier. These constructions use existing declared operations,
+  not a separate evaluator. The restricted regular C₂ action along C₄→C₂
+  has a two-element stabilizer; reject its torsor refinement and reject
+  the empty action even though the empty action comparison is invertible.
 - FreeModule(R,I) is the free left module on I with its canonical
   generators. RegularModule(R) is R with its multiplication action.
   LinearMapByGenerator(M,N,x,y) uses the selected cyclic presentation

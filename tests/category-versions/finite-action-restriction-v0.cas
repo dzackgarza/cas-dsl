@@ -1,0 +1,56 @@
+let G := ZMod(4) in Groups
+let H := ZMod(2) in Groups
+let UG := UnderlyingSet(G)
+let UH := UnderlyingSet(H)
+let r := {0 ↦ 0, 1 ↦ 1, 2 ↦ 0, 3 ↦ 1} : UG → UH
+let q := GroupMap(G,H,r)
+let X := RegularAction(H)
+let Y := TrivialAction(H,UnderlyingSet(X))
+let R := ActionRestriction(q)
+let RX := R(X)
+let RY := R(Y)
+let UX := UnderlyingSet(X)
+let sw := {0 ↦ 1, 1 ↦ 0} : UX → UX
+let f := EquivariantMap(X,X,sw)
+test finite_action.restriction_objects "The same functor restricts both distinct action objects":
+  assert act(RX,1,0) = 1 in RX
+  assert act(RX,2,0) = 0 in RX
+  assert act(RY,1,0) = 0 in RY
+  assert |OrbitObject(RX).obj()| = 1
+  assert |OrbitObject(RY).obj()| = 2
+  assert |FixedObject(RX).obj()| = 0
+  assert |FixedObject(RY).obj()| = 2
+test finite_action.restriction_maps "Restriction preserves the actual nonidentity arrow and its composition":
+  assert R(f).underlying() = sw
+  assert R(f)(0) = 1 in RX
+  assert R(f ∘ f) = R(f) ∘ R(f)
+  assert R(f) ∘ R(f) = id(RX)
+let K := Stabilizer(RX,0)
+test finite_action.stabilizer "The stabilizer is the kernel in the source group, not the image stabilizer":
+  assert |K| = 2
+  assert K = q.ker()
+  assert q ∘ K.inclusion() = trivial(K.inclusion().domain(),H)
+
+let P := Fin(1) in Sets
+let p0 := {0 ↦ 0} : P → UX
+let p1 := {0 ↦ 1} : P → UX
+let a := ActionAt(RX,0)
+let E := TransporterFibre(RX,0,0)
+let F := TransporterFibre(RX,0,1)
+let N := TransporterFibre(RY,0,1)
+let I := Fin(2) in Sets
+let evens := {0 ↦ 0, 1 ↦ 2} : I → UG
+let odds := {0 ↦ 1, 1 ↦ 3} : I → UG
+let c := {0 ↦ 0, 1 ↦ 0} : I → P
+let u := E.factor(evens,c)
+let v := F.factor(odds,c)
+test finite_action.fibres "Both transporter fibres retain all the source-group elements":
+  assert |E.obj()| = 2
+  assert |F.obj()| = 2
+  assert |N.obj()| = 0
+  assert a ∘ E.leg(0) = p0 ∘ E.leg(2)
+  assert a ∘ F.leg(0) = p1 ∘ F.leg(2)
+  assert E.leg(0) ∘ u = evens
+  assert F.leg(0) ∘ v = odds
+  assert F.leg(2) ∘ v = c
+  assert F.factor(F.leg(0),F.leg(2)) = id(F.obj())

@@ -1,0 +1,3 @@
+let G := ZMod(2) in Groups
+let X := TrivialAction(G,Fin(0))
+let invalidTorsor := X in Torsors(G)
