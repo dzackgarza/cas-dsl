@@ -122,6 +122,8 @@ mathematical value such as zero or an execution gap in a valid operation.
 | noncommuting-slice-triangle.cas | Reject the identity of the common carrier as a map between the selected different arrows over B: q ∘ id ≠ p, already at point 0. No slice map is admitted. |
 | nonconstant-quotient-descent.cas | Reject the identity on Fin(4) as a descent through the quotient identifying 0, 1 and 2: id ∘ a ≠ id ∘ b. No factor is admitted. |
 | nonpointed-identity.cas | Reject the identity between distinct marked points of the same carrier: id(X) ∘ x ≠ y. No pointed map is admitted. |
+| invalid-metric-triangle.cas | Reject the supplied exact distance: 3>1+1. Do not admit a repaired shortest-path metric. |
+| expansive-metric-map.cas | Reject the carrier identity from distance 1 to distance √2; its continuous underlying map is not a nonexpansive arrow. |
 | noncomposable.cas | The selected intermediate objects do not agree; no composite map is formed. |
 | outside-domain.cas | The argument is outside the selected finite domain. |
 | nonpositive-tolerance.cas | The required positive rational tolerance is not admitted. |

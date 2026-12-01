@@ -1,0 +1,31 @@
+let X := Fin(2) in Sets
+let d := {(0,0) ↦ 0, (0,1) ↦ 1, (1,0) ↦ 1, (1,1) ↦ 0} : X × X → NonnegativeReals
+let e := {(0,0) ↦ 0, (0,1) ↦ sqrt(2), (1,0) ↦ sqrt(2), (1,1) ↦ 0} : X × X → NonnegativeReals
+let M := MetricSpace(X,d)
+let N := MetricSpace(X,e)
+let f := NonexpansiveMap(N,M,id(X))
+test metric_maps.direction "Distinct metrics on the same carrier admit only the contracting identity":
+  assert IsNonexpansive(N,M,id(X)) = true
+  assert IsNonexpansive(M,N,id(X)) = false
+  assert f.underlying() = id(X)
+  assert distance(M,0,1) = 1 in ℝ
+  assert distance(N,0,1) = sqrt(2) in ℝ
+let P := Product(N,M)
+let p := P.factor(id(N),f)
+test metric_maps.product "Max distance and the actual nonexpansive pairing":
+  assert distance(P.obj(),(0,0),(1,1)) = sqrt(2) in ℝ
+  assert P.leg(0) ∘ p = id(N)
+  assert P.leg(1) ∘ p = f
+  assert P.factor(P.leg(0),P.leg(1)) = id(P.obj())
+test metric_maps.strict_ball "The same exact radius distinguishes the selected distances":
+  assert OpenBall(N,0,sqrt(2)) = {0}
+  assert OpenBall(M,0,sqrt(2)) = {0,1}
+let T := InducedTopology(N)
+let S := InducedTopology(M)
+let g := InducedTopologyMap(f)
+test metric_maps.topology "Induced topology preserves the actual map but not distance data":
+  assert |OpenSubsets(T)| = 4
+  assert |OpenSubsets(S)| = 4
+  assert g.underlying() = id(X)
+  assert g = ContinuousMap(T,S,id(X))
+  assert IsContinuous(S,T,id(X)) = true

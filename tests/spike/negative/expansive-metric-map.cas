@@ -1,0 +1,6 @@
+let X := Fin(2) in Sets
+let d := {(0,0) ↦ 0, (0,1) ↦ 1, (1,0) ↦ 1, (1,1) ↦ 0} : X × X → NonnegativeReals
+let e := {(0,0) ↦ 0, (0,1) ↦ sqrt(2), (1,0) ↦ sqrt(2), (1,1) ↦ 0} : X × X → NonnegativeReals
+let M := MetricSpace(X,d)
+let N := MetricSpace(X,e)
+let f := NonexpansiveMap(M,N,id(X))

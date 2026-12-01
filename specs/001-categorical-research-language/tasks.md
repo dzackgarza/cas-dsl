@@ -229,7 +229,7 @@ specification work with engine smoke tests or an implementation spike. Task numb
 - [ ] T094 Deliver `cat.subobjects_sets@2` at its mathematical and computational owners; execute its specified independent acceptance.
 - [ ] T095 Deliver `cat.subsets.point_predicates@1` at its mathematical and computational owners; execute its specified independent acceptance.
 - [ ] T096 Deliver `cat.subsets.subset_predicates@1` at its mathematical and computational owners; execute its specified independent acceptance.
-- [ ] T151 Deliver `MetricSpaces@0` through its actual formal construction and specified native interface; exact finite metric and nonexpansive maps, max-product and induced topology. Requires the admitted exact scalar domain and T136; execute the unchanged combined finite-topology-v0.cas here as well as the complete metric leaf contract.
+- [ ] T151 Deliver `MetricSpaces@0` through its actual formal construction and specified native interface. Co-develop the needed exact real points of T083/T085 with T136 and the finite map/subset interfaces, without waiting for unrelated complex or symbolic cases. Bind the supplied exact distance, native max and finite predicates; admit all metric axioms and nonexpansive arrows on actual selected endpoints. Use the existing selected product and Top@0 action; no separate metric engine, topology-derived distance or unchecked map admission. Execute finite-topology-v0.cas and finite-metric-maps-v0.cas, then the full metric leaf contract; reject invalid-metric-triangle.cas and expansive-metric-map.cas through the checked admission path (FR-003, FR-004, FR-005, FR-007).
 
 ### D. Formed and lattice mathematics
 

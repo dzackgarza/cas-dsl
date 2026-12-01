@@ -687,6 +687,16 @@ are the zero object and omitted maps involving them are zero maps.
   retains the max-metric product and projections. distance is the
   selected distance evaluated at the two points, with its real
   inclusion when compared in ℝ; OpenBall uses strict inequality.
+  IsNonexpansive(M,N,f) decides the distance inequality on all pairs of
+  the selected domain; NonexpansiveMap(M,N,f) admits precisely those maps
+  and retains their actual endpoints. InducedTopology(M) gives the
+  selected metric topology, and InducedTopologyMap(f) the actual continuous
+  arrow on those induced spaces. For the admitted finite separating
+  metrics the topology is discrete; the metric is not recovered from it.
+  The max-product factor is nonexpansive and its two projections recover
+  the supplied maps. Neither equal topologies nor an unchecked native
+  metric label admits an expansive map. Reject invalid exact tables,
+  including a triangle violation; do not generate shortest-path distances.
 - TwoOperationMagma(X,m,a) retains the two given binary operations
   with independent multiplicative/additive notation; neither
   operation implies any law for the other. QuaternionAlgebra(K,a,b)
