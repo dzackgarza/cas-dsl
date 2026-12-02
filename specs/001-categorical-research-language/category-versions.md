@@ -102,6 +102,18 @@ list. The same checked construction and cardinality requests must succeed
 through the direct Lean runtime before the surface reader is written, and
 then through the literal source above. Independently check the genuine
 missing-implementation, ambiguity, failure and retained-value controls.
+For the initial joint release, use the actual mutually inverse graphs f and g
+in [sets-maps-v0.cas](../../tests/category-versions/sets-maps-v0.cas) on the
+two distinct labeled extents A and B. Through the checked Lean API, admit
+the selected isomorphism e with those two arrows, compute card(A) and
+card(B) through the retained extent objects, and apply the declared
+cardinality functor Core(Sets) → Disc(Cardinal) to e. Check the actual
+source and target and the equality arrow between the two cardinal objects
+of value 2. The arrow is formal, obtained from e, not an additional CAS
+port or a route chosen from matching counts. Execute the same literal transport continuation in that file through the public session: check the selected forward and inverse arrows and the cardinal image endpoints and identity. Verify the actual typed functor application to that selected occurrence, since the discrete target cannot distinguish maps by their image alone. Reject [core-inverse-endpoints.cas](../../tests/spike/negative/core-inverse-endpoints.cas) at the same core admission boundary. Reuse the selected arrows for the two application and two inverse-composition checks. This needs only the initial finite domains of
+T004/T005/T006 and their subobject/predicate interfaces; the @1 diagram
+and named-carrier work is not a release prerequisite. Full version
+acceptance remains due, including later continuations in the table.
 An implementation of only finite symbolic sets is not an implementation of
 all Sets.
 

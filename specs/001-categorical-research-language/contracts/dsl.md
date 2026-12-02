@@ -289,7 +289,18 @@ let r=(0 1 2) and s=(0 1). The composite s∘r=(1 2), whereas r∘s=(0 2).
 The inverse of s∘r is r⁻¹∘s⁻¹, with the same graph (1 2).
 CoreMap(X,Y,f,g) requires g:Y→X at the exact selected endpoints and
 both inverse equations; equal cardinalities of a different carrier do
-not supply that typing. Distinct core maps at the same endpoints remain
+not supply that typing.
+In sets-maps-v0.cas, map e along «fun.sets.cardinality»() applies the
+registered functor Core(Sets)→Cardinals to the selected core arrow e.
+The result is the equality arrow of the two cardinal objects; source()
+and target() are its actual categorical endpoints. The displayed identity
+uses the equality of those objects. The first checked-API and public
+session cases retain e.forward() and e.backward(); inspect the actual
+typed application to verify that e is the supplied argument to the
+formal functor action. Equality in a discrete category alone cannot
+distinguish different isomorphisms with equal cardinal image.
+Reject core-inverse-endpoints.cas at the same admission boundary before
+a cardinality action can use its purported core arrow. Distinct core maps at the same endpoints remain
 distinct selections; aliasing one binding does not select another map.
 These are the mathematical constructors and projections
 of the actual category and its morphisms, not new engine types. The selected
