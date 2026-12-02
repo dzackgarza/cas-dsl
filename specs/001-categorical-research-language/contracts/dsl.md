@@ -905,6 +905,25 @@ For the affine fibre controls, PolynomialMap(R,A,{"t" ↦ a}) denotes the actual
   Coequalizer of actual Top objects/maps use the chosen underlying set
   constructions with initial/final topology and retain continuous legs and
   mediators (finite-topology-maps-v0.cas).
+  Coproduct uses the selected set disjoint union with the final topology
+  and its actual continuous injections and factor. Subspace(T,j) takes a
+  selected injective set map j:J→U(T), not a preselected continuous arrow
+  with an assumed source topology. Its obj() has precisely the distinct
+  inverse images j⁻¹(V) of all open V in T; inclusion() retains j with
+  the actual carrier comparison, and factor(h) lifts a continuous arrow
+  h into T whose underlying map factors through j, uniquely through that
+  inclusion. Neither the openness of j(W) nor of its largest extension
+  outside im(j) characterizes openness of W. For finite T use inverse
+  images of the actual opens, not a search over ambient subsets.
+  DiscreteAdjunction() selects Discrete⊣Forget and IndiscreteAdjunction()
+  selects Forget⊣Indiscrete. Their left(), right(), unit(), counit(),
+  transpose() and untranspose() are the existing generic adjunction
+  readings on actual selected endpoints. A transpose retains the same
+  underlying set arrow with the indicated carrier comparisons. Where a
+  bare set arrow forgets a topology endpoint, supply the selected pair
+  explicitly: A.untranspose(X,T,f) for Discrete⊣Forget, and
+  H.transpose(T,X,f) for Forget⊣Indiscrete. These are the same generic
+  adjunction operations with explicit object arguments, not new ports.
   DiscreteSpace, IndiscreteSpace, OpenSubsets, Interior and Closure
   use the actual topology. IsContinuous decides inverse-image
   preservation of opens; ContinuousMap requires that property and

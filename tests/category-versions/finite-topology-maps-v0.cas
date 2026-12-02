@@ -53,3 +53,56 @@ test finite_topology_maps.quotient "The actual quotient has the final topology a
   assert q.underlying()(0) ≠ q.underlying()(2)
   assert v ∘ q = h
   assert Q.factor(q) = id(Q.obj())
+
+
+-- The selected set mono reverses labels: the ambient third point is omitted.
+let j0 := {0 ↦ 1, 1 ↦ 0} : X → Y
+let B := Subspace(T,j0)
+let j := B.inclusion()
+let k := B.factor(ContinuousMap(S,T,j0))
+test finite_topology_maps.subspace "Actual traces, not openness of the largest ambient extension":
+  assert OpenSubsets(B.obj()) = {({} in 𝒫(X)), ({1} in 𝒫(X)), ({0,1} in 𝒫(X))}
+  assert j.underlying() = j0
+  assert k.underlying() = id(X)
+  assert j ∘ k = ContinuousMap(S,T,j0)
+  assert B.factor(j) = id(B.obj())
+let l := B.factor(ContinuousMap(D,T,j0 ∘ c))
+test finite_topology_maps.subspace_factor "The initial topology admits the nonidentity factor":
+  assert l.underlying() = c
+  assert j ∘ l = ContinuousMap(D,T,j0 ∘ c)
+
+let C := Coproduct(S,I)
+let u0 := C.leg(0)
+let u1 := C.leg(1)
+let w := C.factor(f,id(I))
+test finite_topology_maps.coproduct "The actual disjoint union has six opens and both summand restrictions":
+  assert |C.obj()| = 4
+  assert |OpenSubsets(C.obj())| = 6
+  assert u0.underlying()(0) ≠ u1.underlying()(0)
+  assert w ∘ u0 = f
+  assert w ∘ u1 = id(I)
+  assert C.factor(u0,u1) = id(C.obj())
+
+let A := DiscreteAdjunction()
+let DL := A.left()
+let UF := A.right()
+let a1 := A.untranspose(X,S,c)
+test finite_topology_maps.discrete_adjunction "Discrete left transpose and actual counit":
+  assert a1 = ContinuousMap(D,S,c)
+  assert A.transpose(a1) = c
+  assert A.unit(X) = id(X)
+  assert A.counit(S) = ds
+  assert A.counit(I) ∘ DL(UF(f)) = f ∘ A.counit(S)
+  assert A.counit(DL(X)) ∘ DL(A.unit(X)) = id(DL(X))
+
+let H := IndiscreteAdjunction()
+let UL := H.left()
+let IR := H.right()
+let a2 := H.transpose(S,X,c)
+test finite_topology_maps.indiscrete_adjunction "Indiscrete right transpose and actual unit":
+  assert a2 = ContinuousMap(S,I,c)
+  assert H.untranspose(a2) = c
+  assert H.unit(S) = f
+  assert H.counit(X) = id(X)
+  assert IR(UL(f)) ∘ H.unit(S) = H.unit(I) ∘ f
+  assert IR(H.counit(X)) ∘ H.unit(IR(X)) = id(IR(X))
