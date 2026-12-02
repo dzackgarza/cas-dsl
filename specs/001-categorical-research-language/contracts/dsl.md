@@ -1060,7 +1060,9 @@ For the affine fibre controls, PolynomialMap(R,A,{"t" ↦ a}) denotes the actual
   returns the supplied map as a continuous arrow. underlying()
   is its forgetful action. MetricSpace(X,d) requires a nonnegative,
   symmetric, separating distance satisfying the triangle inequality;
-  NonnegativeReals is the actual ordered subtype of ℝ. Product(M,N)
+  NonnegativeReals is the actual ordered subtype of ℝ. On metric objects,
+  underlying() selects the actual carrier via the same forgetful functor.
+  Product(M,N)
   retains the max-metric product and projections (the empty product `Product() in MetricSpaces` is
   the selected singleton with zero distance, with `factor(H)` selecting
   the unique arrow from H (its source is explicit because there are no legs)). Subspace(M,j) takes a
