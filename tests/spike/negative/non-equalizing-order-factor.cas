@@ -1,0 +1,7 @@
+-- Both arrows are monotone, but the proposed cone does not equalize them.
+let X := Fin(2) in Sets
+let Q := FinOrder(2) in PartialOrders
+let f0 := {0 ↦ 1, 1 ↦ 1} : X → X
+let f := MonotoneMap(Q,Q,f0)
+let E := Equalizer(id(Q),f)
+let k := E.factor(id(Q))
