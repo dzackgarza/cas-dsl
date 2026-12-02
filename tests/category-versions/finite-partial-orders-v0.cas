@@ -28,3 +28,24 @@ test finite_posets.product "The actual monotone mediator has both components":
   assert C.leg(0) ∘ pair = id(P)
   assert C.leg(1) ∘ pair = m
   assert C.factor(C.leg(0),C.leg(1)) = id(C.obj())
+
+let j0 := {0 ↦ 2, 1 ↦ 0} : Y → X
+let B := InducedSubposet(P,j0)
+let j := B.inclusion()
+let c := {0 ↦ 2, 1 ↦ 2} : Y → X
+let h := MonotoneMap(Q,P,c)
+let k := B.factor(h)
+test finite_posets.induced "The chosen labels pull back the ambient order and factor a constant map":
+  assert 1 ≤ 0 in B.obj()
+  assert (0 ≤ 1 in B.obj()) = false
+  assert j.underlying() = j0
+  assert k.underlying()(0) = 0
+  assert k.underlying()(1) = 0
+  assert j ∘ k = h
+  assert B.factor(j) = id(B.obj())
+let A := PartialOrder(Y,{(0,0),(1,1)})
+let a := MonotoneMap(A,Q,id(Y))
+test finite_posets.mono_not_embedding "A bijective monotone map need not reflect order":
+  assert IsOrderEmbedding(A,Q,a.underlying()) = false
+  assert IsOrderIsomorphism(A,Q,a.underlying()) = false
+  assert IsOrderEmbedding(B.obj(),P,j.underlying()) = true

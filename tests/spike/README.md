@@ -188,7 +188,7 @@ does not force a union in unrelated ambients: the integer-union reading is
 well-typed, whereas a union of a powerset and the original set needs an
 actual common ambient and its inclusions.
 
-The ordinary finite order controls `negative/invalid-partial-order-table.cas` and `negative/nonmonotone-order-map.cas` must fail mathematical admission, not backend execution: the supplied table is not transitive and the supplied map is not monotone, respectively. Their positive continuation is `../category-versions/finite-partial-orders-v0.cas`.
+The ordinary finite order controls `negative/invalid-partial-order-table.cas` and `negative/nonmonotone-order-map.cas` must fail mathematical admission, not backend execution: the supplied table is not transitive and the supplied map is not monotone, respectively. Their positive continuation is `../category-versions/finite-partial-orders-v0.cas`. The same continuation exercises the selected induced subposet and distinguishes a bijective monotone map from an order isomorphism; `negative/order-isomorphism-not-reflecting.cas` rejects its inverse as a monotone arrow and `negative/order-factor-outside-image.cas` rejects a factor outside the selected image.
 
 The selected ring localization control `negative/nonunit-localization-factor.cas` must reject the universal factor at mathematical admission: the map ℤ→ℤ/5 sends the inverted 5 to zero in a nonzero ring. Its positive control is `../category-versions/localization-maps-v0.cas`.
 
