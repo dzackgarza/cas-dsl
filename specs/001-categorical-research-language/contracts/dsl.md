@@ -1448,8 +1448,8 @@ native coefficient ring. For an admitted R-derivation δ:A→U(M) into an
 actual A-module M, factor(δ) is the unique A-linear map Ω→M with
 factor(δ)∘d=δ. Here the composition equation uses the underlying maps.
 `Derivation(f,M,{x ↦ m})` in the admitted finite k-presentations
-requires f to be a checked k-algebra map. Keys are the actual selected generating points (in the fibre the point
-is i(x), not a guessed native variable name). The specified images define
+requires f to be a checked k-algebra map. Keys are the actual selected generating
+points (in the fibre i(x), not a guessed native variable name). The specified images define
 a k-derivation, admitted exactly when the differentiated relations of A
 and the images of the selected k-algebra generators of R vanish. The
 finite presentation determines the extension by the Leibniz rule.
@@ -1461,8 +1461,10 @@ For a supplied commuting square of ring maps (f:R→A, j:S→B, q:R→S, i:A→B
 `DifferentialComparison(D,E,q,i)` denotes the B-linear map
 B⊗_A D.obj()→E.obj() induced by a↦E.derivation()(i(a)), with D and E the
 selected relative differential constructions for f and j. Admit the
-square by i∘f=j∘q. Its source is the actual scalar extension, and its composition
-with the extension unit takes d(a) to d(i(a)). It is invertible for a
+square by i∘f=j∘q. Its source is the actual scalar extension P=B⊗_A D.obj(). Its
+restricted map composed with the extension unit is the A-linear map
+RestrictMap(i,comp)∘ExtensionUnit(i,D.obj()):D.obj()→Restrict(i,E.obj()),
+taking d(a) to d(i(a)) in the restricted target. It is invertible for a
 pushout square, not for arbitrary commuting squares. Use the generic
 extension and universal factor; do not introduce a special differential
 transport engine.
@@ -1483,8 +1485,9 @@ session in affine-fibre-maps-v1.cas and nonrelative-derivation.cas:
   admission; the polynomial derivative alone would wrongly admit it.
 - For the actual pushout square with f and q(t)=0, compare
   Extend(i,RelativeDifferentials(f).obj()) to RelativeDifferentials(j).obj()
-  via DifferentialComparison with the actual q and i. On the actual extended generator the map
+  via DifferentialComparison with the actual q and i. On the actual
+extended generator the map
   gives d(i(x))≠0 and i(x)·d(i(x))=0. Require both inverse composites to
   equal the identities of the selected modules; the inverse is the
   universal factor obtained from the derivation of D into the extension
-  taking i(x) to the extension unit applied to d(x).
+  taking i(x) to 1⊗d(x) in P.
