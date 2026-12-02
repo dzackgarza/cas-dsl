@@ -87,15 +87,18 @@ test finite_quotients.image_presentation "The actual factors respect a different
   assert k2 ∘ k1 = id(M)
 
 -- Selected subquotient spans X0 ← X → Q and Y0 ← Y → T.obj().
--- Their map consists of both squares with the same actual middle map.
+-- Select the actual diagrams and natural transformation.
 let X0 := Fin(5) in Sets
 let Y0 := Fin(4) in Sets
 let sx := {0 ↦ 1, 1 ↦ 2, 2 ↦ 3, 3 ↦ 4} : X → X0
 let sy := {0 ↦ 3, 1 ↦ 1, 2 ↦ 0} : Y → Y0
 let amb := {0 ↦ 2, 1 ↦ 3, 2 ↦ 1, 3 ↦ 3, 4 ↦ 0} : X0 → Y0
-let sf := ArrowMap(sx,sy,f,amb)
-test finite_quotients.subquotient_span "The two selected squares share the actual central map":
-  assert sf.left() = A.left()
-  assert sf.right() ∘ sx = sy ∘ sf.left()
-  assert A.right() ∘ q = t ∘ sf.left()
-  assert sf.right()(sx(3)) = sy(f(3))
+let SX := Span(sx,q)
+let SY := Span(sy,t)
+let N := SpanMap(SX,SY,amb,f,u)
+test finite_quotients.subquotient_span "The actual span transformation retains its three components":
+  assert component(N,0) = amb
+  assert component(N,1) = A.left()
+  assert component(N,2) = A.right()
+  assert component(N,0) ∘ sx = sy ∘ component(N,1)
+  assert component(N,2) ∘ q = t ∘ component(N,1)

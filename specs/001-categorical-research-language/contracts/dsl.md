@@ -189,8 +189,10 @@ surjective. Its inverse is FactorThroughMono(c,id(I)), after mono
 admission. Neither the image extent, quotient cardinal nor a chosen
 representative determines these maps. The supplied mono in the fixture reverses the two ambient image labels. Reject the
 nonimage-mono-factor.cas control by the same image-containment
-admission. These spellings read the existing image and mono-factor
-interfaces at their formal owner, not new subject-specific ports.
+admission. Establish the typed image factorization and mono-factor constructor at the
+formal owner lean-categories if not yet registered: data (I,e,i) with
+Epi(e), Mono(i), i∘e=f, and a map (j,h, containment proof)↦k with
+j∘k=h. Register the actual categorical declarations, not special kernel ports.
 
 A selected subquotient presentation is the span X←S→Q with the first
 leg mono and second epi, not a chain of composable arrows. A map to
@@ -198,9 +200,15 @@ Y←T→P is a map of these diagrams with components a:X→Y, b:S→T,
 c:Q→P satisfying a i=j b and c q=r b. The selected span and both
 squares are retained; for a specified a and admitted b the epi
 determines c uniquely when the quotient relation is preserved. Use
-the generic finite diagram and arrow-map interfaces, not an additional
-subquotient representation. The two squares of the fixture share
-their actual middle component, not merely a middle carrier.
+the generic finite diagram interface, not an additional subquotient
+representation. Span(i,q) selects the actual walking-span functor with
+vertices 0,1,2 (left, common source, right); SpanMap(D,E,a,b,c) selects
+its natural transformation with those components after both naturality
+equations are admitted. These are registered readings of the generic
+span and natural transformation at the formal owner, not new evaluators.
+component(N,v) projects the actual map at the declared vertex v. Reject
+noncommuting-subquotient-span.cas because the left square fails even
+though the quotient square commutes.
 The nonconstant-quotient-descent.cas request is invalid because
 the proposed map does not equalize the pair. A representative is a point
 of a selected fibre, not an inverse or a quotient equality oracle. Pullback(f,g) selects the universal

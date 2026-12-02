@@ -213,3 +213,5 @@ at mathematical admission: the supplied injection omits the value 2 of
 the map, although its domain has the cardinality of the image. The positive
 [finite quotient continuation](../category-versions/finite-quotient-actions-v0.cas)
 uses the actual image and both factors of a differently labeled mono.
+
+The [noncommuting subquotient span](negative/noncommuting-subquotient-span.cas) must reject: its quotient square commutes, but its ambient component sends an included point outside the selected image.
