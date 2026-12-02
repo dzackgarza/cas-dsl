@@ -693,8 +693,19 @@ For the affine fibre controls, PolynomialMap(R,A,{"t" ↦ a}) denotes the actual
   adjunction extension of an admitted linear h:M→U(B); reject h if the
   source relations do not vanish. These are the existing free/graded
   functor actions, not additional computation engines or independent
-  definitions of the symmetric power. DividedPowerMap is the functor's action on
-  the supplied linear map. TensorPermutation acts on the factors
+  definitions of the symmetric power. DividedPowerElement(M,d,x) is the
+  degree-d universal homogeneous polynomial-law point γ_d(x) in the
+  selected DividedPower(M,d), not a linear map M→Γ^d(M).
+  DividedPowerMap(f,d) acts on actual selected degree modules of the
+  endpoints of f, carrying γ_d(x) to γ_d(f(x)); when compared to
+  independently selected degree modules use the declared comparisons.
+  DividedPowerProduct(M,i,a,j,b) reads the actual homogeneous
+  multiplication Γ^i(M)⊗Γ^j(M)→Γ^{i+j}(M) on the supplied points.
+  These are readings of the declared divided-power structure, not
+  independent ports per cyclic order. On the cyclic integral domain,
+  retain its divided relation quotient: the free-domain invariant
+  inclusion is not an isomorphism there. A supplied linear map taking
+  an order-two generator to an order-four divided-square point is invalid. TensorPermutation acts on the factors
   by the supplied permutation; Polarization and DividedInvariantInclusion
   are the specified canonical maps between tensors and divided
   powers on the finite free domain. The integral scalar action

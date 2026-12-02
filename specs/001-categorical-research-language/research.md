@@ -229,6 +229,8 @@ The IntegralLattice@2 specification fixes the distinct even-glue admission
 and quotient comparison; the historical computation is not evidence that
 the present implementation executes it.
 
+The August [divided-ideal correction](https://github.com/dzackgarza/research/commit/d085c42515702ac2676bcb35a0f8534aac7edb47) replaced the earlier divided-power presentation with the actual divided relation ideal. The November [native generator-map repair](https://github.com/dzackgarza/sage-extensions/commit/324feeb5472583a513871b098297b73c0129d4ec) distinguished linear maps out of a divided square from quadratic-lift data; its integral generated-subalgebra regression also demonstrates why γ₂(x) must not be reconstructed as x²/2. The cyclic degree-two continuation of [module-powers-v1.cas](../../tests/category-versions/module-powers-v1.cas) now separates the universal homogeneous point, the linear induced map and homogeneous multiplication. The [category-local research](https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/main/specs/075-associative-unital-algebras/research.md) gives the independent derivation and native interface; no new kernel arithmetic or division by factorial is needed.
+
 ## Runtime placement
 
 The invariant is mathematical authority versus computational realization, not

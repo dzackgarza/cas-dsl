@@ -205,3 +205,5 @@ The ordinary fixed-value formed quotient must reject [one-sided-formed-quotient.
 The [nonprimitive lattice reduction](negative/nonprimitive-isotropic-reduction.cas) rejects a nonsaturated isotropic embedding at mathematical admission; the literal formed quotient in [isotropic-quotient-v2.cas](../category-versions/isotropic-quotient-v2.cas) retains its order-two radical class. A primitive line of divisibility two still admits lattice reduction.
 
 The [nonannihilating symmetric extension](negative/nonannihilating-symmetric-extension.cas) rejects the proposed linear map from the order-two module to the underlying integral polynomial algebra taking the generator to 1, before extending it to an algebra map. Its positive controls are in [module-powers-v1.cas](../category-versions/module-powers-v1.cas).
+
+The [nonlinear divided-square admission](negative/nonlinear-divided-square.cas) rejects a linear map taking an order-two generator to its order-four universal divided-square point. The positive [module powers control](../category-versions/module-powers-v1.cas) admits the homogeneous point and the actual induced linear degree map instead.

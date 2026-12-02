@@ -1,0 +1,5 @@
+let R := ℤ in CommutativeRings
+let C := ℤ/2 in Modules(R)
+let D := DividedPower(C,2)
+let a := DividedPowerElement(C,2,1 in C)
+let bad := LinearMapByGenerator(C,D,1 in C,a)

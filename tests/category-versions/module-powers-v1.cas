@@ -95,3 +95,31 @@ test symmetric_quotient.universal "The zero linear map has a unital, distinct ex
   assert z ≠ F
   assert SymmetricAlgebraTranspose(A4,A2,u2 ∘ red) = F
   assert UnderlyingModule(z) ∘ u4 = zero
+
+-- Divided powers of the same cyclic presentations: the map is not the symmetric map.
+let D4 := DividedPower(C4,2)
+let D2 := DividedPower(C2,2)
+let a4 := DividedPowerElement(C4,2,1 in C4)
+let a2 := DividedPowerElement(C2,2,1 in C2)
+let dr := DividedPowerMap(red,2)
+let di := DividedPowerMap(ins,2)
+test divided_quotient.orders "The cyclic divided-square generators have orders eight and four":
+  assert |D4| = 8
+  assert |D2| = 4
+  assert 8*a4 = 0 in D4
+  assert 4*a4 ≠ 0 in D4
+  assert 4*a2 = 0 in D2
+  assert 2*a2 ≠ 0 in D2
+test divided_quotient.maps "The inclusion has nonzero divided-square action, unlike its symmetric-square action":
+  assert source(di) = D2
+  assert target(di) = D4
+  assert di(a2) = 4*a4
+  assert dr(a4) = a2
+  assert (dr ∘ di)(a2) = 0 in D2
+  assert (di ∘ dr)(a4) = 4*a4
+  assert di ∘ dr = DividedPowerMap(ins ∘ red,2)
+  assert DividedPowerMap(id(C4),2) = id(D4)
+test divided_quotient.law "The universal point is quadratic and its degree-one product has the binomial factor":
+  assert DividedPowerElement(C2,2,0 in C2) = 0 in D2
+  assert DividedPowerElement(C4,2,2 in C4) = 4*a4
+  assert DividedPowerProduct(C2,1,DividedPowerElement(C2,1,1 in C2),1,DividedPowerElement(C2,1,1 in C2)) = 2*a2
