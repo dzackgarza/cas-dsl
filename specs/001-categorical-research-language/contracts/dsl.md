@@ -658,7 +658,32 @@ For the affine fibre controls, PolynomialMap(R,A,{"t" ↦ a}) denotes the actual
   returns the unique element taking x to y. TorsorComparison(T,x)
   is the equivariant isomorphism from the regular action to T
   selected by x, with its actual inverse. OrbitObject and FixedObject
-  retain the colimit quotient and limit inclusion of the action. ActionRestriction(q) is
+  retain the colimit quotient and limit inclusion of the action.
+  FreeActionAdjunction(G), CofreeActionAdjunction(G),
+  OrbitTrivialAdjunction(G) and TrivialFixedAdjunction(G) select respectively
+  F⊣U, U⊣C, O⊣Triv and Triv⊣Fix using the generic adjunction interface above.
+  For the selected left action, F(S)=G×S with g·(h,s)=(gh,s), C(S)=Map(U(G),S)
+  with (g·φ)(h)=φ(hg). Their map actions are id_G×k and φ↦k∘φ.
+  The free unit sends s to (e,s), its counit sends (g,x) to gx;
+  the cofree unit sends x to (h↦hx), its counit evaluates at e.
+  Thus a free extension sends (g,s) to g·k(s), and a cofree transpose sends
+  x to (h↦k(hx)). The orbit unit is the orbit projection read as an equivariant
+  map to the trivial action; the fixed counit is the fixed inclusion read from
+  the trivial action. Their other components identify the orbits and fixed
+  points of a trivial action with the original set, using actual maps.
+  U and Triv act on maps by the selected underlying arrow; in this ordinary
+  realization U(Triv(S)) is the selected set S, with the native carrier
+  comparison retained if its representation differs. O and Fix act by
+  descent and restriction respectively. Neither F nor C requires a selected
+  public enumeration of G: an internal finite coordinate layout for the
+  existing product/mapping-object implementation is compared with U(G)
+  by both maps and does not refine G to an enumerated object. Do not infer an action object from its
+  underlying set or construct a new adjunction evaluator. Retain the selected
+  values of all functor applications in the component and transpose equations.
+  The S₃ control in group-actions-v0.cas distinguishes ab from ba through
+  the cofree evaluation at the unit and checks actual free/cofree arrow
+  actions; the same finite test exercises orbit and fixed induced maps.
+  ActionRestriction(q) is
   the actual precomposition functor along q:H→G on BG→Sets; it retains q,
   the chosen action, carrier and underlying arrow on both restricted endpoints.
   EquivariantMap(A,B,f) admits f only when f(gx)=g f(x) for every g,x;
