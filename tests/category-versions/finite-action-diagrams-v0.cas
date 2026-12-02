@@ -23,6 +23,17 @@ test action_diagram.product "The diagonal action on two copies of X has two orbi
   assert act(P.obj(),1,anti(0)) = anti(1)
   assert P.factor(P.leg(0),P.leg(1)) = id(P.obj())
 
+-- The image cone is the actual set product used for this creation.
+let SP := P.imageCone()
+let forgotten := SP.factor(P.leg(0).underlying(),P.leg(1).underlying())
+let unforget := FactorThroughMono(forgotten,id(SP.obj()))
+test action_diagram.created_product "The selected set cone and factor survive the lift":
+  assert SP.leg(0) ∘ forgotten = P.leg(0).underlying()
+  assert SP.leg(1) ∘ forgotten = P.leg(1).underlying()
+  assert forgotten ∘ anti.underlying() = SP.factor(id(UH),swap)
+  assert forgotten ∘ unforget = id(SP.obj())
+  assert unforget ∘ forgotten = id(UnderlyingSet(P.obj()))
+
 let C := Coproduct(X,Y)
 let i := C.leg(0)
 let j := C.leg(1)
@@ -57,6 +68,23 @@ test action_diagram.coequalizer "The coequalizer is reduction, not the one-point
   assert back ∘ d = id(Q.obj())
   assert Q.factor(p) = id(Q.obj())
 
+-- Unlike a 2-cycle or 3-cycle, the 4-cycle of even labels has
+-- opposite vertices that are neither adjacent nor reverse-adjacent.
+let G8 := ZMod(8) in Groups
+let W8 := RegularAction(G8)
+let U8 := UnderlyingSet(G8)
+let step8 := {0 ↦ 2, 1 ↦ 3, 2 ↦ 4, 3 ↦ 5, 4 ↦ 6, 5 ↦ 7, 6 ↦ 0, 7 ↦ 1} : U8 → U8
+let t8 := EquivariantMap(W8,W8,step8)
+let Q8 := Coequalizer(id(W8),t8)
+let p8 := Q8.leg(1)
+test action_diagram.transitive_closure "Opposite points in the four-cycle require generated equivalence closure":
+  assert |UnderlyingSet(Q8.obj())| = 2
+  assert p8 ∘ t8 = p8
+  assert p8(0) = p8(4)
+  assert p8(1) = p8(5)
+  assert p8(0) ≠ p8(1)
+  assert act(Q8.obj(),1,p8(0)) = p8(1)
+
 let B := Pullback(red,red)
 let b0 := B.factor(id(W),id(W))
 let b1 := B.factor(id(W),t)
@@ -83,6 +111,22 @@ test action_diagram.pushout "The two reduction maps give the same selected nontr
   assert pm ∘ pushRight = s
   assert act(pp.obj(),1,pushLeft(0)) = pushLeft(1)
 
+let PO := Pushout(red,red)
+let toComposite := PO.factor(pushLeft,pushRight)
+let fromComposite := pp.factor(CC.factor(PO.leg(0),PO.leg(2)))
+let pushFactor := PO.factor(s,s)
+test action_diagram.public_pushout "The selected pushout agrees with the explicit coproduct quotient by its actual maps":
+  assert PO.leg(0) ∘ red = PO.leg(2) ∘ red
+  assert toComposite ∘ PO.leg(0) = pushLeft
+  assert toComposite ∘ PO.leg(2) = pushRight
+  assert fromComposite ∘ pushLeft = PO.leg(0)
+  assert fromComposite ∘ pushRight = PO.leg(2)
+  assert fromComposite ∘ toComposite = id(PO.obj())
+  assert toComposite ∘ fromComposite = id(pp.obj())
+  assert pushFactor = pm ∘ toComposite
+  assert pushFactor ∘ PO.leg(0) = s
+  assert pushFactor ∘ PO.leg(2) = s
+
 let z := GroupMap(G,G,{0 ↦ 0, 1 ↦ 0, 2 ↦ 0, 3 ↦ 0} : UG → UG)
 let R := ActionRestriction(z)
 let V := Coequalizer(id(R(W)),R(t))
@@ -94,6 +138,18 @@ test action_diagram.restriction "Restriction preserves the actual quotient and c
   assert c ∘ e = id(R(Q.obj()))
   assert e ∘ c = id(V.obj())
   assert |FixedObject(V.obj()).obj()| = 2
+
+let RP := Product(R(X),R(X))
+let compareRP := RP.factor(R(P.leg(0)),R(P.leg(1)))
+let invRP0 := FactorThroughMono(compareRP.underlying(),id(UnderlyingSet(RP.obj())))
+let invRP := EquivariantMap(RP.obj(),R(P.obj()),invRP0)
+test action_diagram.restriction_limit "Restriction preserves both projections and the inverse product comparison":
+  assert RP.leg(0) ∘ compareRP = R(P.leg(0))
+  assert RP.leg(1) ∘ compareRP = R(P.leg(1))
+  assert compareRP ∘ R(anti) = RP.factor(id(R(X)),R(s))
+  assert invRP ∘ compareRP = id(R(P.obj()))
+  assert compareRP ∘ invRP = id(RP.obj())
+  assert |FixedObject(RP.obj()).obj()| = 4
 
 let TT := Product() in Fun(B(G),Sets)
 let II := Coproduct() in Fun(B(G),Sets)

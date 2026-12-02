@@ -214,11 +214,11 @@ the proposed map does not equalize the pair. A representative is a point
 of a selected fibre, not an inverse or a quotient equality oracle. Pullback(f,g) selects the universal
 cone of X→Z←Y with shape positions 0, 1, 2 denoting the declared WalkingCospan.left, .one, .right respectively.
 Its factor(a,b) requires f∘a=g∘b and gives the unique map into the apex
-with the stated leg composites. The original lowercase pullback(f,g)
+with the stated leg composites. Dually Pushout(f,g) selects the universal cocone of X←Z→Y with positions 0,1,2 in the declared walking span. Its factor(a,b) for a:X→T and b:Y→T requires a∘f=b∘g and gives the unique map out of the apex with those composites. The original lowercase pullback(f,g)
 denotes the apex of that construction. For maps in FiniteSets, the accepted
 creation lift transports the complete cone, including its mediator, from
 the image diagram in Sets to the source diagram. The legs have the actual
-source-diagram endpoints. A cardinal observation consumes the actual apex
+source-diagram endpoints. For a selected created limit P, imageCone() projects the actual image cone used by the creation (including its selected apex, legs and factor operation); it is a generic dependent result projection, not a request to recompute another limit. The comparison to the forgotten lifted cone is the factor of its forgotten legs through that image cone. The G-set product control uses this same retained field, not an action-specific projection. A cardinal observation consumes the actual apex
 through the selected structural action, not a new cardinality operation
 specific to the construction form.
 
