@@ -1464,13 +1464,15 @@ selected relative differential constructions for f and j. Admit the
 square by i∘f=j∘q. Its source is the actual scalar extension P=B⊗_A D.obj(). Its
 restricted map composed with the extension unit is the A-linear map
 RestrictMap(i,comp)∘ExtensionUnit(i,D.obj()):D.obj()→Restrict(i,E.obj()),
-taking d(a) to d(i(a)) in the restricted target. It is invertible for a
-pushout square, not for arbitrary commuting squares. Use the generic
+taking d(a) to d(i(a)) in the restricted target. The B-linear comparison
+comp itself is invertible for a pushout square, not for arbitrary commuting
+squares. Use the generic
 extension and universal factor; do not introduce a special differential
 transport engine.
 
 Use the selected f(t)=x² and g(t)=x of the existing rational affine
-control, and its squaring fibre D=ℚ[x]/(x²), with i:A→D and j:ℚ→D.
+control, and its squaring fibre B=ℚ[x]/(x²), with i:A→B and j:ℚ→B
+(the ring B is named D in the literal fixture).
 The following independent observations are required through the public
 session in affine-fibre-maps-v1.cas and nonrelative-derivation.cas:
 
@@ -1489,5 +1491,5 @@ session in affine-fibre-maps-v1.cas and nonrelative-derivation.cas:
 extended generator the map
   gives d(i(x))≠0 and i(x)·d(i(x))=0. Require both inverse composites to
   equal the identities of the selected modules; the inverse is the
-  universal factor obtained from the derivation of D into the extension
+  universal factor through Ω_{B/S} of the S-derivation B→U(P)
   taking i(x) to 1⊗d(x) in P.
