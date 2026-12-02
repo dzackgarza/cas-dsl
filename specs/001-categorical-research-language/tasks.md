@@ -105,7 +105,7 @@ specification work with engine smoke tests or an implementation spike. Task numb
 
 ### A. Finite mathematical interface
 
-- [ ] T004 Deliver `cat.sets@0` at its mathematical and computational owners; execute its specified independent acceptance.
+- [ ] T004 Deliver `cat.sets@0` at its mathematical and computational owners; execute its specified independent acceptance. At the leaf owner replace the serialized-member keys and the local arithmetic decoder in `backends/sage_set_limits.py` (`literal_set`, `member_key`, `integer_point`) with native finite extents of decoded typed points and existing arithmetic ports; do not create another graph algebra. Delete the generic `carrier(functorAction(...)) → carrier(source)` shortcut: use the actual selected result or its declared comparison through the common binding, not an edge descriptor treated as carrier equality. Exercise the existing initial extensionality, inverse-pair and retained-selection controls, followed by the selected diagram continuation in T007.
 - [ ] T057 Deliver `cat.arrows_sets@0` at its mathematical and computational owners; execute its specified independent acceptance.
 - [ ] T013 Deliver `cat.subobjects_sets@0` at its mathematical and computational owners; execute its specified independent acceptance.
 - [ ] T058 Deliver `cat.core_subobjects_sets@0` at its mathematical and computational owners; execute its specified independent acceptance.
