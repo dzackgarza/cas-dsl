@@ -243,12 +243,37 @@ J.counit(Y):L(R(Y))→Y are its selected natural components.
 J.transpose(u) for u:L(X)→Y is R(u)∘J.unit(X), and J.untranspose(v)
 for v:X→R(Y) is J.counit(Y)∘L(v). These are readings of the same generic
 adjunction interface (including the selected comparisons), not separate
-slice-specific computation ports. Subsequent applications use the exact
-selected pullback/pushout and its maps, or their admitted comparison.
+slice-specific computation ports. The relative fixture uses the one
+selected adjunction J (or K) with its coherent object and arrow actions:
+R(F) and the source of its counit use the same selected pullback value;
+P(I) and the target of its unit use the same selected pushout value.
+All applications in unit, counit, functor action and transpose equations
+use these selected functor values on the given object occurrences,
+including iterated actions. No fresh construction is requested by a
+repeated application within this selected adjunction. An independently
+constructed pullback/pushout remains a distinct occurrence and requires
+its actual comparison preserving both legs; no carrier-, expression-
+or endpoint-keyed registry identifies those constructions.
 A choice of an object or map in a slice is not recoverable from its
 underlying carrier, even when the base is unchanged. The protected
 noncommuting-slice-triangle.cas refuses the carrier identity between
-the two distinct arrows: their values at 0 differ.
+the two distinct arrows: their values at 0 differ. CosliceMap(I,J,f)
+requires f ∘ I.structure() = J.structure(); the dual protected
+noncommuting-coslice-triangle.cas rejects the carrier identity when the
+two markings differ at 1. The same generic Product(F,G) in Sets/B
+uses the pullback of the two defining arrows, with both legs lifted
+over B; Coproduct(I,Ip) in A/Sets uses the pushout of the two defining
+arrows, with both injections lifted under A. Their obj(), leg() and
+factor() are the ordinary selected diagram interface, not distinct
+relative computation ports. The induced structure map is either
+composite of a defining leg with the corresponding base arrow.
+Exercise the unit and counit on both sides of each adjunction:
+the triangle equations and naturality compare actual selected arrows
+at those coherent endpoints. The product factor from the five explicitly
+listed compatible pairs covers its entire apex; the four distinct
+coproduct injection values exhaust its apex, with the two required
+identifications. These checks use the existing finite point maps and
+finite-set literals, not a new comprehension or enumeration port.
 PointedSet(X,ix) has ix:1→X; PointedMap is its actual triangle under the
 terminal object. structure() retains ix, and underlying() forgets only the
 pointed structure on the actual object or map. Product, Coproduct,

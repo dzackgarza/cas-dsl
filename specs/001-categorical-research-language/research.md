@@ -118,7 +118,45 @@ B0, X0 and X1, leaving B1 and X2 as distinct classes. The map from
 X sending 0,1 to B0 and 2 to B1 descends uniquely together with
 id_B; this follows directly from the generated equivalence relation.
 The tests check these actual maps, not native labels or arbitrary
-representatives. Reuse the already selected
+representatives. The full adjunction also requires both triangular
+identities and naturality of both components. For the slice adjunction
+a unit is the pair (r,id) and a counit the second projection, so
+their triangle composites have the defining components of the identity;
+the two naturality equations follow by the same projection uniqueness.
+Dually the coslice unit is the original-carrier injection and counit
+the induced pushout map. The first triangle is identity on both
+pushout injections by the counit's defining restrictions, and the
+second is identity on the original carrier by the same restriction.
+Uniqueness of the pushout map proves naturality.
+
+The earlier family repair explicitly replaced a repeated slice's arrow
+(c61988a1f, commit message and arrow_categories.py), so checking only
+different bases would miss the loss of simultaneous selections. The
+relative product of p and p' in the control has five pairs: one over
+0 and four over 1, rather than nine pairs in the carrier product.
+The explicit five-point source lists (0,1), (1,0), (1,2),
+(2,0), (2,2); its two projections form a cone over B. Its factor
+has those projection composites, so the five distinct pairs have
+distinct images. Cardinality five forces coverage and rules out
+missing or duplicate pairs. The relative coproduct of i and ip identifies
+exactly two disjoint pairs in the six tagged points (X0 with X'0
+and X1 with X'2), leaving four classes. The images of X0, X1,
+X2 and X'1 must be pairwise distinct and exhaust the four-point
+apex; together with the two identifications this rules out both
+extra identifications and extra points. Its factor to Ip is the
+unique descent of (r,id); each injection restriction recovers the
+given map. The carrier identity does not define the coslice map
+I→Ip because the markings differ at 1. These computations use the
+same native pullback/pushout and selected mediators, not a relative
+diagram implementation with independent arithmetic. A native probe
+(Sage 11.0.beta5, sage-extensions dbd1b7af; unrelated working-tree
+changes outside the set/diagram sources) returned cardinalities 5
+and 4 and verified both leg agreements and the two restrictions of
+the factors (id,s) and (r,id), using pullback_construction and pushout_construction.
+The strengthened probe also verified the five-point cone's two factor
+equations and five distinct images, and the four distinct injection
+values with both identifications. This verifies the underlying native operations, not the relative
+DSL admission or the adjunction implementation. Reuse the already selected
 [Sage Extensions pullback and pushout constructors](https://github.com/dzackgarza/sage-extensions/blob/576a2f3fc6f7328c7246135609f0a5ecef02cd1a/src/sage_extensions/categories/abstract_categories/cat.py#L893-L982)
 and their retained factors; the existing Sets comparative research
 covers CAP and Catlab alternatives. The formal slice/coslice and

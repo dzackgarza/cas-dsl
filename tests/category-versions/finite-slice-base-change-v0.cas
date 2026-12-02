@@ -35,6 +35,28 @@ test finite_relative.slice.transpose "The unique pair has the two prescribed com
   assert eF.underlying() ∘ v.underlying() = a
   assert J.untranspose(v) = u
   assert J.counit(L(T)) ∘ L(J.unit(T)) = id(L(T))
+  assert R(eF) ∘ J.unit(RF) = id(RF)
+  assert J.unit(RG) ∘ R(t) = R(L(R(t))) ∘ J.unit(RF)
+
+let D := Product(F, G)
+let d0 := D.leg(0)
+let d1 := D.leg(1)
+let V := Fin(5) in Sets
+let a0 := {0 ↦ 0, 1 ↦ 1, 2 ↦ 1, 3 ↦ 2, 4 ↦ 2} : V → X
+let a1 := {0 ↦ 1, 1 ↦ 0, 2 ↦ 2, 3 ↦ 0, 4 ↦ 2} : V → X
+let H := SliceObject(B, p ∘ a0)
+let b0 := SliceMap(H, F, a0)
+let b1 := SliceMap(H, G, a1)
+let d := D.factor(b0, b1)
+let du := d.underlying()
+test finite_relative.slice.product "Exactly the five compatible pairs and their actual slice factors":
+  assert |D.obj().underlying()| = 5
+  assert p ∘ d0.underlying() = D.obj().structure()
+  assert q ∘ d1.underlying() = D.obj().structure()
+  assert d0 ∘ d = b0
+  assert d1 ∘ d = b1
+  assert |{du(0), du(1), du(2), du(3), du(4)}| = 5
+  assert D.factor(d0, d1) = id(D.obj())
 
 let i := {0 ↦ 0, 1 ↦ 1} : A → X
 let I := CosliceObject(A, i)
@@ -72,3 +94,20 @@ test finite_relative.coslice.transpose "The descended map has both prescribed re
   assert z.underlying() ∘ j = id(B)
   assert K.transpose(z) = w
   assert Q(K.counit(U)) ∘ K.unit(Q(U)) = id(Q(U))
+  assert K.counit(PI) ∘ P(eta) = id(PI)
+  assert P(m) ∘ K.counit(PI) = K.counit(PIp) ∘ P(Q(P(m)))
+
+let C := Coproduct(I, Ip)
+let c0 := C.leg(0)
+let c1 := C.leg(1)
+let c := C.factor(m, id(Ip))
+let c0u := c0.underlying()
+let c1u := c1.underlying()
+test finite_relative.coslice.coproduct "Exactly four classes and their actual coslice factors":
+  assert |C.obj().underlying()| = 4
+  assert c0u ∘ i = C.obj().structure()
+  assert c1u ∘ ip = C.obj().structure()
+  assert |{c0u(0), c0u(1), c0u(2), c1u(1)}| = 4
+  assert c ∘ c0 = m
+  assert c ∘ c1 = id(Ip)
+  assert C.factor(c0, c1) = id(C.obj())

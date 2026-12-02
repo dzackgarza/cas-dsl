@@ -57,7 +57,7 @@ linear_algebra.cas.
    occurrence and the defining maps, not another equal apex. Independent
    equal-expression construction occurrences remain distinct; aliases and
    repeated projections retain their original selected result. The same
-   requirement applies to core maps sharing endpoints, slice/coslice structure arrows and their adjunctions, and later lifts.
+   requirement applies to core maps sharing endpoints, slice/coslice structure arrows and their adjunctions, and later lifts. The [finite relative control](../../tests/category-versions/finite-slice-base-change-v0.cas) distinguishes the relative product and coproduct from the carrier constructions, checks actual factors and both triangle equations, and rejects the carrier identities between unequal selected arrows in both orientations.
 2. Given a map or matrix, composition, application, kernel/image and later operations
    preserve the actual source and target, including both maps of the finite image factorization and inverse coimage comparison in [finite-quotient-actions-v0.cas](../../tests/category-versions/finite-quotient-actions-v0.cas); inclusions and admissions require their
    independent evidence, including the declared domain of inversion. A selected
