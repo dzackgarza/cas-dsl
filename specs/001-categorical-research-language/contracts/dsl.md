@@ -175,7 +175,33 @@ quotient-arrow subcategory. The ascription q in Quotients(Sets) admits the
 actual surjective arrow as an object of that full subcategory; ArrowMap
 followed by the Hom ascription selects the corresponding square there.
 Use the same components and generic composition, with the right component
-supplied by descent if not already selected. The nonconstant-quotient-descent.cas request is invalid because
+supplied by descent if not already selected. The following continuation of finite-quotient-actions-v0.cas uses the
+already required Sets@1 image factorization. ImageFactorization(f:X→Y)
+retains the actual image object I, the epi e:X→I and mono i:I→Y;
+obj(), projection() and inclusion() project those selected fields.
+FactorThroughMono(j,h) for j:J↪Y and h:W→Y is the unique map W→J
+with j∘k=h, admitted exactly when the image of h lies in that of j.
+For a supplied mono with the same image, the two comparison maps are
+these factors in opposite directions. For K=Pullback(f,f) and
+C=Coequalizer(K.leg(0),K.leg(2)), q=C.leg(1), the comparison c=C.factor(e) is an
+isomorphism: q(x)=q(x′) iff f(x)=f(x′) iff e(x)=e(x′), and e is
+surjective. Its inverse is FactorThroughMono(c,id(I)), after mono
+admission. Neither the image extent, quotient cardinal nor a chosen
+representative determines these maps. The supplied mono in the fixture reverses the two ambient image labels. Reject the
+nonimage-mono-factor.cas control by the same image-containment
+admission. These spellings read the existing image and mono-factor
+interfaces at their formal owner, not new subject-specific ports.
+
+A selected subquotient presentation is the span X←S→Q with the first
+leg mono and second epi, not a chain of composable arrows. A map to
+Y←T→P is a map of these diagrams with components a:X→Y, b:S→T,
+c:Q→P satisfying a i=j b and c q=r b. The selected span and both
+squares are retained; for a specified a and admitted b the epi
+determines c uniquely when the quotient relation is preserved. Use
+the generic finite diagram and arrow-map interfaces, not an additional
+subquotient representation. The two squares of the fixture share
+their actual middle component, not merely a middle carrier.
+The nonconstant-quotient-descent.cas request is invalid because
 the proposed map does not equalize the pair. A representative is a point
 of a selected fibre, not an inverse or a quotient equality oracle. Pullback(f,g) selects the universal
 cone of X→Z←Y with shape positions 0, 1, 2 denoting the declared WalkingCospan.left, .one, .right respectively.

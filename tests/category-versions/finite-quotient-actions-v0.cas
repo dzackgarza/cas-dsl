@@ -48,3 +48,54 @@ test finite_quotients.induced "Two maps between the same quotient arrows retain 
   assert A.right()(q(0)) = t(0)
   assert B.right()(q(0)) = t(2)
   assert A.right() ≠ B.right()
+
+-- Compare the coimage of a map that is neither injective nor surjective
+-- with its selected image, including a differently labeled mono.
+let z := {0 ↦ 1, 1 ↦ 1, 2 ↦ 2, 3 ↦ 1} : X → Y
+let F := ImageFactorization(z)
+let M := F.obj()
+let e := F.projection()
+let i := F.inclusion()
+let L := Pullback(z,z)
+let p0 := L.leg(0)
+let p1 := L.leg(2)
+let V := Coequalizer(p0,p1)
+let w := V.leg(1)
+let h := V.factor(e)
+let hi := FactorThroughMono(h,id(M))
+test finite_quotients.image_coimage "The selected image and coimage agree by actual inverse factors":
+  assert |M| = 2
+  assert i ∘ e = z
+  assert |L.obj()| = 10
+  assert |V.obj()| = 2
+  assert h ∘ w = e
+  assert hi ∘ h = id(V.obj())
+  assert h ∘ hi = id(M)
+  assert i(e(2)) = 2 in Y
+  assert w(2) ≠ w(0)
+let J := Fin(2) in Sets
+let jM := {0 ↦ 2, 1 ↦ 1} : J → Y
+let k0 := FactorThroughMono(jM,z)
+let k1 := FactorThroughMono(jM,i)
+let k2 := FactorThroughMono(i,jM)
+test finite_quotients.image_presentation "The actual factors respect a different labeling of the same image":
+  assert jM ∘ k0 = z
+  assert k0(0) = 1 in J
+  assert k0(2) = 0 in J
+  assert k1 ∘ e = k0
+  assert k1 ∘ k2 = id(J)
+  assert k2 ∘ k1 = id(M)
+
+-- Selected subquotient spans X0 ← X → Q and Y0 ← Y → T.obj().
+-- Their map consists of both squares with the same actual middle map.
+let X0 := Fin(5) in Sets
+let Y0 := Fin(4) in Sets
+let sx := {0 ↦ 1, 1 ↦ 2, 2 ↦ 3, 3 ↦ 4} : X → X0
+let sy := {0 ↦ 3, 1 ↦ 1, 2 ↦ 0} : Y → Y0
+let amb := {0 ↦ 2, 1 ↦ 3, 2 ↦ 1, 3 ↦ 3, 4 ↦ 0} : X0 → Y0
+let sf := ArrowMap(sx,sy,f,amb)
+test finite_quotients.subquotient_span "The two selected squares share the actual central map":
+  assert sf.left() = A.left()
+  assert sf.right() ∘ sx = sy ∘ sf.left()
+  assert A.right() ∘ q = t ∘ sf.left()
+  assert sf.right()(sx(3)) = sy(f(3))

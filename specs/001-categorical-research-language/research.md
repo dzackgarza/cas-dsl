@@ -127,6 +127,34 @@ algorithms, supply their induced actions.
 
 ### Effective relations and retained quotient maps
 
+The August [research separation of subobjects from subquotients](https://github.com/dzackgarza/research/commit/7929e0de8d9ae2ebacc306087e89beb9284bdb2f)
+removed the automatic subquotient supercategory edge. The September
+[represented-quotient regression](https://github.com/dzackgarza/sage-categories/commit/c91c1b1f844c2b827a7cff74d6e331090564f7f0)
+exhibited two distinct representatives (2 and 6) of the same parity
+class; extracting either did not give an inverse of the projection.
+The November [old selected-limit repair](https://github.com/dzackgarza/lean-cas-dsl/commit/b785450)
+restored actual diagram endpoints after reading a selected limit.
+Together these give the concrete early quotient requirement: retain
+the mono and epi of a selected span independently, and compare the
+coimage and image via the actual factor, not a class representative
+or a host-category edge.
+
+For f:Fin(4)→Fin(3) with values (1,1,2,1), its image is {1,2},
+its kernel pair has 3²+1²=10 elements, and the coequalizer has
+two classes {0,1,3}, {2}. The actual corestriction e has exactly
+these fibres, so the unique factor [x]↦e(x) is bijective; its
+inverse sends e(x) to [x], independent of x. The supplied mono
+j:Fin(2)→Fin(3), j=(2,1), has the same image but the factor
+through it is (1,1,0,1), not f's original labels. The mono
+(0,1) has the same cardinality but does not admit the factor
+since f(2)=2. In a span X←S→Q the two arrows have common
+source S; the compatible map of spans is precisely a natural
+transformation, determined by the two commuting squares sharing
+the actual S→T component. A bijection of quotient carriers
+does not imply such a transformation. These facts use only
+ordinary finite sets (Mathlib's [TypeCat mono/epi facts](https://leanprover-community.github.io/mathlib4_docs/Mathlib/CategoryTheory/Types/Basic.html));
+the existing leaf research specifies the native realization.
+
 The September [sage-categories quotient representative change](https://github.com/dzackgarza/sage-categories/commit/c91c1b1f844c2b827a7cff74d6e331090564f7f0) explicitly distinguished a retained representative from a section: the same even class can retain 2 or 6. Its [finite diagram correction](https://github.com/dzackgarza/sage-categories/commit/a6d4f4800441ac9a05e06662d5989afe1353550d) required a decided mathematical equality, not a host assertion on a proposition. The [relative coequalizer registry deletion](https://github.com/dzackgarza/sage-categories/commit/5985f1651a13e88a8d08f35d46949545281d6abb) also removed fake identity provenance. Recover these distinctions at the finite quotient frontier: a retained representative is not the class, and a projection alone does not identify a selected universal construction. Use the retained actual pair and factor rather than a reverse registry. The native Sage Extensions selected coequalizer and finite pullback already provide the required constructions.
 
 For the independent finite-quotient-actions-v0.cas control the pairs (0,1) and (1,2) generate exactly the classes {0,1,2} and {3}. The kernel pair therefore has 3²+1²=10 ordered pairs. Both coequalizers identify exactly those classes; their unique factors are inverse because each composite agrees with the identity after the respective surjective projection. The second quotient has classes {0,1} and {2}; both supplied maps preserve the first relation but take its first class to different target classes. Their descended maps differ without comparing representatives. The identity of X is not constant on the first class and cannot descend. These facts prove the expected outputs independently of native class labels.

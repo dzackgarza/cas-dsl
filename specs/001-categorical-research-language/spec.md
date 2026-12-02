@@ -59,7 +59,7 @@ linear_algebra.cas.
    repeated projections retain their original selected result. The same
    requirement applies to core maps sharing endpoints, slice/coslice structure arrows and their adjunctions, and later lifts.
 2. Given a map or matrix, composition, application, kernel/image and later operations
-   preserve the actual source and target; inclusions and admissions require their
+   preserve the actual source and target, including both maps of the finite image factorization and inverse coimage comparison in [finite-quotient-actions-v0.cas](../../tests/category-versions/finite-quotient-actions-v0.cas); inclusions and admissions require their
    independent evidence, including the declared domain of inversion. A selected
    localization retains its arrow and admits a universal factor exactly when
    the supplied map inverts the denominators. The independent
