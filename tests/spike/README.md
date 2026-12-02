@@ -134,6 +134,7 @@ mathematical value such as zero or an execution gap in a valid operation.
 | expansive-metric-map.cas | Reject the carrier identity from distance 1 to distance √2; its continuous underlying map is not a nonexpansive arrow. |
 | noninjective-metric-subspace.cas | Reject the selected map collapsing two distinct points; the pulled-back distance would not separate them. |
 | metric-factor-outside-subspace.cas | Reject the factor of a valid constant nonexpansive map whose image is outside the selected subspace. |
+| non-equalizing-metric-factor.cas | Reject the identity factor of a metric equalizer: the source arrows are valid but the cone equation fails at 1. |
 | non-equivariant-restricted-map.cas | Reject the carrier identity from the restricted trivial to the restricted regular action: 1 acts differently at 0. |
 | nonfree-transitive-action.cas | Reject the regular C₂ action restricted along C₄→C₂ as a C₄-torsor: 0 and 2 both fix 0. |
 | empty-action-torsor.cas | Reject the empty action as a torsor despite the invertible empty action comparison. |

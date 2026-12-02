@@ -1072,6 +1072,14 @@ For the affine fibre controls, PolynomialMap(R,A,{"t" ↦ a}) denotes the actual
   For a nonexpansive h:H→M whose underlying map lands in im(j),
   factor(h) retains the unique nonexpansive lift through that inclusion;
   reject a noninjective j or a factor whose image is not contained.
+  Equalizer(f,g) for parallel nonexpansive arrows uses the selected set
+  equalizer inclusion with this restricted metric. Pullback(f,g) uses the
+  selected set pullback into the product with its restricted max distance.
+  The same generic leg and factor readings apply: each factor must satisfy
+  the actual equalizing equation, not merely be nonexpansive. Retain the
+  entire metric cone and the carrier comparison with the set cone, including
+  empty equalizers and pullbacks. These are lifts of existing diagram
+  constructions, not independent metric solvers.
   The induced topology of this subspace agrees with the topological
   subspace along the same selected j via the isomorphism with underlying
   identity on J; retain both maps and the inclusion equation. distance is the

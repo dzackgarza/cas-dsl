@@ -351,6 +351,48 @@ The metric subspace port requires the same selected-mono discipline as Top@0, bu
 
 Native Sage AA and matrix restriction reproduce the selected submatrix [[0,3],[3,0]]; use the existing map precomposition on the selected carrier rather than require a matrix representation. The installed Sage `MetricSpaces.CartesianProducts.ParentMethods.dist` returns `max(x.dist(y) for x,y in zip(...))` without an empty default. The specified finite-product operation includes the nullary case, whose terminal singleton has distance zero and unique nonexpansive maps into it. Bind the existing singleton and zero-distance map at that case rather than invoking the partial native maximum. A bijective distance-preserving map has a distance-preserving inverse by substitution; conversely a nonexpansive inverse supplies the reverse distance inequality. Thus the swap is an isomorphism, the subspace inclusion is a proper embedding, and the bijective contraction from distance √2 to 1 is neither. The empty cone requires an explicit source for its unique factor; its selected carrier is a singleton, so all distances are zero and every map into it is unique and nonexpansive. The earlier [prototype removal](https://github.com/dzackgarza/cas-dsl/commit/86e1690) eliminated category-specific computation from the shared runtime; neither a private metric table evaluator nor a kernel max special case is a valid recovery. The archived [selected endpoint repair](https://github.com/dzackgarza/lean-cas-dsl/commit/948c66017933d82144c47a99cb3b9b03a28a0063) likewise retained actual callable endpoints at the producing boundary; its remaining endpoint-frame failure after 29 dispatches is evidence against reconstructing the subspace inclusion or its factor from the carrier alone, not against the mathematical construction.
 
+The ordinary finite-diagram closure uses no additional metric algorithm. In the
+category of finite separating metric spaces and nonexpansive arrows, let
+f,g:M→N be parallel. For the selected set equalizer e:E→U(M), give E
+distance d_M(e x,e y). The restriction is a metric since e is injective.
+If h:H→M equalizes f,g, the unique set lift k satisfies
+d_E(k x,k y)=d_M(h x,h y)≤d_H(x,y). Thus the selected set mediator
+already satisfies the required metric law. For a cospan f:M→Z, g:N→Z,
+the set pullback inherits the max metric from the product; for any cone
+(h,k) both coordinate inequalities hold, so their maximum is ≤d_H.
+This also proves the empty equalizer and empty pullback cases, with
+vacuous distance laws. Together with the existing finite products this
+supplies finite limits; no additional native finite-limit solver or
+separate category-specific dispatch is needed. Do not infer a metric
+factor merely from a set arrow: first require its cone equations and
+the admitted source arrows.
+
+The continuation of finite-metric-maps-v0.cas uses L with coordinates
+0,1,3 and M with off-diagonal distance 1. The map a=(0,1,0) and constant
+map b=0 are nonexpansive because distinct points of L have distance ≥1.
+Their equalizer has exactly ambient labels 0,2, and its off-diagonal
+distance is 3. The previously selected relabeling j0=(2,0) induces an
+isometric comparison with its selected equalizer; both factors are
+inverse by injectivity of their inclusions. The pair of
+constant-zero/constant-one maps has empty equalizer. In the negative
+fixture, the identity of M fails to equalize id(M) and the constant-zero
+map at label 1. The pullback of a along the
+constant-zero map N→M consists of {0,2}×U(N), hence four points. The
+cone from B has first component j and second the contraction to N
+with underlying identity. The distance of its two image points is
+max(3,√2)=3, and its two projection equations determine its factor.
+These checks distinguish the actual selected metric from a discrete
+metric or a reconstructed set cone.
+
+This recovers the reusable construction principle in the August
+[sage-categories selected subset source](https://github.com/dzackgarza/sage-categories/blob/6903cc30855a18692d27ab99f1f0ef540dca74f2/src/sage_categories/sets/subobjects.py)
+and September [research constructor alignment](https://github.com/dzackgarza/research/commit/2de43e20f8):
+supply the structure on the retained cone, not another constructor
+hierarchy. The November [archived operand-association repair](https://github.com/dzackgarza/lean-cas-dsl/commit/0abdcf8d1bc7093c959824a859a43d76c4a87c81)
+demonstrates why a node with a shortened association chain was not the
+selected operand. Reuse the actual typed occurrence and selected cone;
+do not restore that archived runtime or rely on carrier equality.
+
 ### Ordinary group-module action and (co)invariant maps
 
 The September [construction correction](https://github.com/dzackgarza/research/commit/358070603096713226b108b21cbd9745f620034e) removed private action-attachment routes in favour of the actual codomain constructor; the [permutation-module regression](https://github.com/dzackgarza/research/commit/bc76d278786545e319b212936ceee79d3767a7e5) documented that the purported integral automorphism group instead returned rational maps and the augmentation was missing. The old regression failed before any invariant calculation. Do not transport the action to a free rational presentation or infer equivariance from coefficient linearity. The [native group-module research](https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/main/specs/084-group-modules/research.md) identifies the actual admission and map-returning routes and the native coinvariant map's representative-label assumption.

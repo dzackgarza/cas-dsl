@@ -1,8 +1,8 @@
 let X := Fin(2) in Sets
 let d := {(0,0) ↦ 0, (0,1) ↦ 1, (1,0) ↦ 1, (1,1) ↦ 0} : X × X → NonnegativeReals
-let e := {(0,0) ↦ 0, (0,1) ↦ sqrt(2), (1,0) ↦ sqrt(2), (1,1) ↦ 0} : X × X → NonnegativeReals
+let dN := {(0,0) ↦ 0, (0,1) ↦ sqrt(2), (1,0) ↦ sqrt(2), (1,1) ↦ 0} : X × X → NonnegativeReals
 let M := MetricSpace(X,d)
-let N := MetricSpace(X,e)
+let N := MetricSpace(X,dN)
 let f := NonexpansiveMap(N,M,id(X))
 test metric_maps.direction "Distinct metrics on the same carrier admit only the contracting identity":
   assert IsNonexpansive(N,M,id(X)) = true
@@ -72,3 +72,38 @@ test metric_maps.isometry "Embedding, isomorphism and contraction are distinct p
   assert IsIsometricEmbedding(N,M,id(X)) = false
   assert IsIsometry(N,M,id(X)) = false
   assert s ∘ s = id(B.obj())
+
+-- The same restriction and max-product realize selected finite limits.
+let a0 := {0 ↦ 0, 1 ↦ 1, 2 ↦ 0} : Y → X
+let b0 := {0 ↦ 0, 1 ↦ 0, 2 ↦ 0} : Y → X
+let c0 := {0 ↦ 1, 1 ↦ 1, 2 ↦ 1} : Y → X
+let a := NonexpansiveMap(L,M,a0)
+let b := NonexpansiveMap(L,M,b0)
+let c := NonexpansiveMap(L,M,c0)
+let E := Equalizer(a,b)
+let eleg := E.leg(0)
+let u := E.factor(j)
+let vE := B.factor(eleg)
+test metric_maps.equalizer "Actual restricted distance and comparison of two selected inclusions":
+  assert |E.obj().underlying()| = 2
+  assert a ∘ eleg = b ∘ eleg
+  assert eleg ∘ u = j
+  assert j ∘ vE = eleg
+  assert distance(E.obj(),u.underlying()(0),u.underlying()(1)) = 3 in ℝ
+  assert vE ∘ u = id(B.obj())
+  assert u ∘ vE = id(E.obj())
+  assert E.factor(eleg) = id(E.obj())
+  assert |Equalizer(b,c).obj().underlying()| = 0
+
+let t0 := {0 ↦ 0, 1 ↦ 0} : X → X
+let t := NonexpansiveMap(N,M,t0)
+let kN := NonexpansiveMap(B.obj(),N,id(X))
+let C := Pullback(a,t)
+let pC := C.factor(j,kN)
+test metric_maps.pullback "Retain the actual two projections and restricted max metric":
+  assert |C.obj().underlying()| = 4
+  assert a ∘ C.leg(0) = t ∘ C.leg(2)
+  assert C.leg(0) ∘ pC = j
+  assert C.leg(2) ∘ pC = kN
+  assert distance(C.obj(),pC.underlying()(0),pC.underlying()(1)) = 3 in ℝ
+  assert C.factor(C.leg(0),C.leg(2)) = id(C.obj())
