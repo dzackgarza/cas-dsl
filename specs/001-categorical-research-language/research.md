@@ -227,6 +227,80 @@ preserve both products and inverses. The same argument proves the
 identity action. These are mathematical expectations, not evidence
 that the replacement runtime executes them.
 
+### Abelianization is a functor on selected group maps
+
+The [September owned-element correction](https://github.com/dzackgarza/research/commit/1362c8dfeb8fad078a39464949ed7c46c521c533)
+changed abelianization to apply the actual group arrow between owned points,
+not assume every admitted arrow has a GAP homomorphism representation. The
+[October native-arrow ownership correction](https://github.com/dzackgarza/research/commit/6431f1916dabfcf8ef66c519d2b7bdb695506087)
+then moved the resulting native homomorphism behind the group-map computation
+boundary; that commit explicitly did not establish execution. The
+[maintained source tests](https://github.com/dzackgarza/sage-extensions/blob/576a2f3fc6f7328c7246135609f0a5ecef02cd1a/tests/groups/test_functors_out_of_groups.sage)
+exercise the quotient, the identity arrow and the abelian counit. The
+[leaf decision](https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/main/specs/013-groups/research.md#free-products-free-groups-and-abelianization-complete-defining-maps)
+already selects the native quotient and generator-image machinery; no new
+engine or public port is needed. Strengthen the independent acceptance to
+exercise nonidentity arrows and the adjunction, not merely group orders.
+
+For f:G→H, f([x,y])=[f(x),f(y)], so f sends [G,G] into [H,H]. Thus
+q_H∘f descends uniquely through q_G, by surjectivity of q_G. This proves
+independence from the chosen lifts of quotient generators; uniqueness proves
+identity, composition and naturality. On abelian A the commutator subgroup
+is trivial, hence q_U(A) is an isomorphism and the counit is its inverse.
+The adjunction's untranspose is descent and transpose is composition with
+the unit. Uniqueness gives the triangle on Ab(G); the other follows from
+the inverse equation. The sign quotient of S₃ is C₂ (its derived subgroup
+is A₃); the map C₂→C₄ sending 1 to 2 is injective with proper image, and
+the parallel zero map sends 1 to 0. This proves the expected distinct
+maps, including on the actual quotient units, without assuming a native
+ordering of the quotient group.
+
+A native GAP probe on 2026-12-02 used `NaturalHomomorphismByNormalSubgroup`,
+`DerivedSubgroup`, `ImagesSource`, `PreImagesRepresentative` and checked
+[`GroupHomomorphismByImages`](https://docs.gap-system.org/doc/ref/chap40.html)
+(on actual generator images). It produced quotient orders 2, 2, 4 and
+verified that the induced inclusion has image order 2 and range the
+whole target of order 4, sends the selected projected generator to the
+projected square, differs from zero, and composes with the induced sign
+map as specified. The GAP reference chapter 40 documents these APIs; use
+representative preimages only along the surjective quotient. For each
+finite quotient, take Q = ImagesSource(q) of the native quotient map q
+and corestrict to Q using GroupHomomorphismByImages on the actual
+generators of the original group and their q-images when needed; retain
+this surjective map as the unit. This is not corestriction of the
+induced homomorphism, whose target is the entire selected abelianization.
+
+For a free group F(S), composing the two free/forgetful adjunctions
+gives Hom_Ab(Ab(F(S)),A) naturally isomorphic to Maps(S,UnderlyingSet(A)).
+Thus its abelianization and the free abelian group on S admit unique
+mutually inverse maps preserving the generator units: each composite
+fixes the generating unit and so is the identity. The projected
+generators commute and are independent, since the free abelian group
+has the independent integer coordinates indexed by S. A generator
+relabeling acts by sending the projected generator to the projected
+generator with the specified target label; different relabelings
+on S = {a,b} into {b,c} give different induced maps.
+
+The 2026-12-02 GAP probe also verified the free-group realization
+selected in the linked leaf research: MaximalAbelianQuotient on
+FreeGroup("a","b") and FreeGroup("b","c") returned homomorphisms;
+AbelianGroup(IsFpGroup,[0,0]) supplied a separate free abelian
+presentation. GroupHomomorphismByImages on the actual projected
+generators and on the independent native generators constructed
+both comparison maps. Both inverse composites agreed on the full
+generating families, and the two distinct generator relabelings
+gave the expected distinct images. This requires neither enumerating
+the infinite group nor searching for arbitrary preimages. Retain
+the actual maps, not merely their invariant factors.
+
+In the leaf's
+`backends/gap_groups.py`, the current `native_homomorphism` handles named,
+graph and composite arrows but has no retained abelianization descent
+branch. Implement the ordinary quotient/generator-image action at its
+actual owner using the selected native handles, applying non-native
+admitted source arrows through their actual point action. The probe is
+native capability evidence, not public runtime acceptance.
+
 ### Group coequalizers use the selected source generators
 
 The October [generated-subgroup correction](https://github.com/dzackgarza/research/commit/ea6b20a118012aa0f938e42a53034a819acb2ab9)

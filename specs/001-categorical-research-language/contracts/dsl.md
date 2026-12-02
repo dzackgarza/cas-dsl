@@ -1187,7 +1187,8 @@ independent exact mathematical expectations, not backend-derived labels.
 
 The ordinary native free-object and group-diagram workloads are specified
 by [free-algebraic-constructions-v0.cas](../../../tests/category-versions/free-algebraic-constructions-v0.cas).
-FreeMagma(S), FreeSemigroup(S), FreeMonoid(S) and FreeGroup(S) select
+FreeMagma(S), FreeSemigroup(S), FreeMonoid(S), FreeGroup(S) and
+FreeAbelianGroup(S) select
 the actual free construction on the supplied finite index S in the
 indicated category, not a provider word type. FreeUnit(F) returns the
 unit S→U(F) of that selected construction; UnderlyingSet(M) selects the
@@ -1208,7 +1209,8 @@ FreeTranspose(T,M,k) ∘ FreeMap(F,T,h) = FreeTranspose(F,M,k ∘ h)
 in Hom(F,M). Equality of homomorphisms from these finite-rank free
 groups is determined by agreement on the complete selected generator
 family, not enumeration of the infinite carrier. In the ordinary empty-index case a free monoid/group has only
-its unit; a free magma/semigroup has no elements.
+its unit; a free abelian group likewise has only its unit. A free
+magma/semigroup has no elements.
 
 Coproduct(X,Y) in Groups selects the free product and its two actual
 injections; in AbelianGroups it selects the abelian biproduct. Its
@@ -1221,7 +1223,50 @@ obj() and projection() return the actual abelian group and quotient
 map (the latter has target the included abelian group in Groups).
 Its factor(f) is the unique map to the included abelian target of f
 whose composite with that projection is f. The abelianization map
-on arrows is the actual functorial descent. For parallel group homomorphisms
+on arrows is the actual functorial descent. `AbelianizationAdjunction()`
+selects this declared adjunction Ab ⊣ U, with the ordinary left(), right(),
+unit(), counit(), transpose() and untranspose() interfaces; U is the full
+inclusion into Groups. For the selected unit q_G:G→U(Ab(G)) and an actual
+arrow f:G→H, the arrow Ab(f):Ab(G)→Ab(H) is uniquely determined by
+U(Ab(f))∘q_G=q_H∘f. Its target is the whole selected Ab(H), not the
+image of Ab(f). The unit and counit are natural; the unit on an included
+abelian object is inverted by the included counit. The fixture uses sign
+S₃→C₂, the inclusion C₂→C₄ given by 1↦2 and the zero map on the same
+endpoints. The two induced maps send q_C₂(1) to q_C₄(2) and q_C₄(0),
+respectively. These points differ since q_C₄ is an isomorphism. This tests
+nonsurjective descent with the actual target, selected quotient maps and
+composition, rather than just object order or the identity arrow. The two
+adjunction triangles and the actual transposes use those same units and
+counits. For u:Ab(G)→A, transpose(u)=U(u)∘q_G; for v:G→U(A),
+untranspose(v)=ε_A∘Ab(v). If Abelianization(G) and the adjunction
+select different quotient occurrences, their comparison and inverse
+are the unique factors over G through their respective projections.
+The fixture checks both factor equations and inverse composites.
+
+On a finite-rank free group G with chosen generator unit on S,
+Ab(G) and FreeAbelianGroup(S) have the same free abelian universal
+property. Select the forward and inverse comparisons by their actual
+generator maps: the forward factor descends the free-group extension
+of the free abelian unit; the inverse extends the projected free-group
+unit. For the full inclusion U, let c_A be the declared invertible
+forgetful comparison UnderlyingSet(A)→UnderlyingSet(U(A)).
+Use the ordinary typed canonical transport rule: in a required
+map S→UnderlyingSet(U(A)), an argument h:S→UnderlyingSet(A)
+elaborates to c_A∘h; in a required UnderlyingSet(A) point,
+a point of UnderlyingSet(U(A)) elaborates by c_A⁻¹. In a point
+equality with left endpoint UnderlyingSet(U(A)), transport the
+right-hand UnderlyingSet(A) point by c_A. Thus in the fixture the
+forward free extension transports FreeUnit(abFree), the reverse
+generator graph transports each qFree point by the inverse
+comparison, and the forward generator equalities transport the
+free abelian unit points. Use only the unique declared comparison
+of the selected forgetful routes, including its actual maps;
+absent or ambiguous evidence does not permit an untyped cast.
+The projected generator points are a generating family for Ab(G),
+so equality of homomorphisms is agreement on them, not an enumeration
+of its infinite carrier. Check both comparison composites and the
+projected commutation relation, then check the actual induced arrows
+of the two different finite generator relabelings. For parallel group homomorphisms
 f,g:A→B, Coequalizer(f,g) in Groups selects q:B→B/N, where N is
 the normal closure in B of f(a)g(a)⁻¹ for a in a generating family of A.
 The family may be the actual generators of a selected subgroup, not a

@@ -82,11 +82,12 @@ test abelian_coproduct.right_factor "The actual abelian fold restricts to the se
   assert g ∘ k = id(A)
 let Q := Abelianization(H)
 let q := Q.projection()
-let s := Q.factor(sign(3))
+let signMap := sign(3) in Hom(H,C)
+let s := Q.factor(signMap)
 test abelianization.order "S3/A3 has two elements":
   assert |Q.obj()| = 2
 test abelianization.actual_descent "The actual sign homomorphism descends along the quotient":
-  assert s ∘ q = sign(3)
+  assert s ∘ q = signMap
 
 -- Historical sage-categories 93c8ff4: equal projected maps were decided false.
 let C2 := ZMod(2) in AbelianGroups
@@ -169,3 +170,81 @@ test group_coequalizer.free_relation "The actual rank-one quotient and its reduc
   assert fp(fx) ≠ fp(fx · fx⁻¹)
   assert fd ∘ fp = fr
   assert fd.is_isomorphism()
+
+-- Abelianization must act on actual arrows, including nonsurjective ones.
+let abJ := AbelianizationAdjunction()
+let abF := abJ.left()
+let abU := abJ.right()
+let abG := H
+let abC := C
+let abD := ZMod(4) in AbelianGroups
+let baseD := abU(abD)
+let abUC := UnderlyingSet(abC)
+let abUD := UnderlyingSet(baseD)
+let incGraph := {0 ↦ 0, 1 ↦ 2} : abUC → abUD
+let incMap := GroupMap(abC,baseD,incGraph)
+let zeroMap := trivial(abC,baseD)
+let qG := abJ.unit(abG)
+let qC := abJ.unit(abC)
+let qD := abJ.unit(baseD)
+let abSign := abF(signMap)
+let abInc := abF(incMap)
+let abZero := abF(zeroMap)
+test abelianization.naturality "The same selected quotient units are natural on sign and the two distinct parallel maps":
+  assert abU(abSign) ∘ qG = qC ∘ signMap
+  assert abU(abInc) ∘ qC = qD ∘ incMap
+  assert abU(abZero) ∘ qC = qD ∘ zeroMap
+  assert abU(abInc)(qC(1)) = qD(2)
+  assert abU(abZero)(qC(1)) = qD(0)
+  assert qD(2) ≠ qD(0)
+  assert abInc ≠ abZero
+  assert abInc ∘ abSign = abF(incMap ∘ signMap)
+  assert abF(id(abG)) = id(abF(abG))
+let qToUnit := Q.factor(qG)
+let unitToQAb := abJ.untranspose(q) in Hom(abF(abG),Q.obj())
+let unitToQ := abU(unitToQAb)
+test abelianization.selected_quotients "Compare the two actual selected quotient constructions over the same group":
+  assert qToUnit ∘ q = qG
+  assert unitToQ ∘ qG = q
+  assert unitToQ ∘ qToUnit = id(q.codomain())
+  assert qToUnit ∘ unitToQ = id(qG.codomain())
+let abE := abJ.counit(abD)
+let abDesc := abJ.untranspose(incMap ∘ signMap) in Hom(abF(abG),abD)
+test abelianization.adjunction "The selected unit and counit give both triangles and actual transpose":
+  assert abJ.counit(abF(abG)) ∘ abF(qG) = id(abF(abG))
+  assert abU(abE) ∘ qD = id(baseD)
+  assert qD ∘ abU(abE) = id(qD.codomain())
+  assert abJ.untranspose(qG) = id(abF(abG))
+  assert abJ.transpose(abE) = id(baseD)
+  assert abU(abDesc) ∘ qG = incMap ∘ signMap
+  assert abJ.transpose(abDesc) = incMap ∘ signMap
+  assert abDesc = abE ∘ abInc ∘ abSign
+
+-- Free abelianization: compare the two selected free constructions on their units.
+let abFree := FreeAbelianGroup(S)
+let abFG := abF(G)
+let abFJ := abF(J)
+let qFree := abJ.unit(G)
+let qRelabel := abJ.unit(J)
+let freeToAb := FreeTranspose(G,abU(abFree),FreeUnit(abFree))
+let forwardAb := abJ.untranspose(freeToAb) in Hom(abFG,abFree)
+let abFreeIndex := {"a" ↦ qFree(x), "b" ↦ qFree(y)} : S → UnderlyingSet(abFG)
+let reverseAb := FreeTranspose(abFree,abFG,abFreeIndex)
+test abelianization.free_comparison "The free abelian group comparison preserves the selected generator units":
+  assert qFree(x · y) = qFree(y · x)
+  assert qFree(x) ≠ qFree(y)
+  assert abU(forwardAb) ∘ qFree = freeToAb
+  assert abU(forwardAb)(qFree(x)) = FreeUnit(abFree)("a")
+  assert abU(forwardAb)(qFree(y)) = FreeUnit(abFree)("b")
+  assert reverseAb ∘ forwardAb = id(abFG)
+  assert forwardAb ∘ reverseAb = id(abFree)
+let abP := abF(p)
+let abP2 := abF(p2)
+test abelianization.free_action "The induced maps distinguish the two actual generator relabelings":
+  assert abU(abP) ∘ qFree = qRelabel ∘ p
+  assert abU(abP2) ∘ qFree = qRelabel ∘ p2
+  assert abU(abP)(qFree(x)) = qRelabel(FreeUnit(J)("c"))
+  assert abU(abP)(qFree(y)) = qRelabel(FreeUnit(J)("b"))
+  assert abU(abP2)(qFree(x)) = qRelabel(FreeUnit(J)("b"))
+  assert abU(abP2)(qFree(y)) = qRelabel(FreeUnit(J)("c"))
+  assert abP ≠ abP2
