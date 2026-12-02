@@ -28,3 +28,15 @@ test sets_maps_v0.core_transport "The selected isomorphism has the supplied maps
   assert c.source() = |A|
   assert c.target() = |B|
   assert c = id(|A| in Cardinals)
+
+-- Same endpoints and cardinal images, different supplied isomorphisms.
+let f2 := {"a" ↦ "d", "b" ↦ "c"} : A → B
+let g2 := {"c" ↦ "b", "d" ↦ "a"} : B → A
+let e2 := CoreMap(A, B, f2, g2)
+let c2 := map e2 along «fun.sets.cardinality»()
+test sets_maps_v0.parallel_core_transport "Cardinality forgets the selected bijection, not its retained occurrence":
+  assert e2.forward() = f2
+  assert e2.backward() = g2
+  assert e.forward() ≠ e2.forward()
+  assert e.backward() ≠ e2.backward()
+  assert c2 = c

@@ -123,6 +123,7 @@ mathematical value such as zero or an execution gap in a valid operation.
 | vector-product.cas | Rejection of multiplicative fold on the selected ordinary vector-space structure, which has only the relevant additive operation. |
 | nonconvergent-limit.cas | The required convergence domain is not admitted; no limit computation returns a real value. |
 | core-inverse-endpoints.cas | Reject the inverse with source C rather than B, even though both have two elements. No core map is admitted. |
+| core-noninverse-maps.cas | Reject the correctly typed bijections: both composites exchange the two points rather than fix them. No core map is admitted. |
 | noncommuting-slice-triangle.cas | Reject the identity of the common carrier as a map between the selected different arrows over B: q ∘ id ≠ p, already at point 0. No slice map is admitted. |
 | noncommuting-coslice-triangle.cas | Reject the identity of the common carrier under A: id ∘ i ≠ j at point 1. No coslice map is admitted. |
 | noncommuting-affine-triangle.cas | Reject the carrier identity over Spec ℚ[t]: the two structure arrows have pullbacks t↦x² and t↦x, which disagree in ℚ[x]. No relative scheme map is admitted. |

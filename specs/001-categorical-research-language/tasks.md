@@ -7,8 +7,8 @@ There is one common kernel implementation. Category versions are the milestones.
 The following tasks coordinate work across the actual owners; they are not a
 sequence of generic kernel subsystems. Do not wait for a complete kernel before
 implementing a real leaf, or for a complete surface parser before computing.
-The first real finite symbolic Sets/Cardinals computation is part of releasing
-the contract. All original mathematical acceptance remains due.
+The first real finite Sets/Core(Sets)/Cardinals computation and actual
+cardinality transport are part of releasing the contract. All original mathematical acceptance remains due.
 
 ## Establish the interfaces first
 
@@ -111,7 +111,7 @@ specification work with engine smoke tests or an implementation spike. Task numb
 - [ ] T058 Deliver `cat.core_subobjects_sets@0` at its mathematical and computational owners; execute its specified independent acceptance.
 - [ ] T059 Deliver `cat.subsets.point_predicates@0` at its mathematical and computational owners; execute its specified independent acceptance.
 - [ ] T060 Deliver `cat.subsets.subset_predicates@0` at its mathematical and computational owners; execute its specified independent acceptance.
-- [ ] T005 Deliver `cat.core_sets@0` at its mathematical and computational owners; execute its specified independent acceptance, including the noncommuting finite core maps in finite-structured-maps-v0.cas and the wrong-endpoint inverse in spike/negative/core-inverse-endpoints.cas. Use actual maps and inverse laws, not a cardinal-only or endpoint-keyed selection.
+- [ ] T005 Deliver `cat.core_sets@0` at its mathematical and computational owners; execute its specified independent acceptance, including the initial selected isomorphisms/cardinal action in sets-maps-v0.cas, the noncommuting finite core maps in finite-structured-maps-v0.cas and both independent inverse controls in frontier A. Use actual maps and inverse laws, not a cardinal-only or endpoint-keyed selection or separate checks that each supplied map is bijective.
 - [ ] T006 Deliver `cat.cardinals@0` at its mathematical and computational owners; execute its specified independent acceptance.
 - [ ] T007 Deliver `cat.sets@1` at its mathematical and computational owners; execute its specified independent acceptance, including the original sets.limit.pullback.card and finite-diagrams-v1.cas. Reuse the selected native pullback and factorizer; replace the legacy serialized/indexed cone path rather than adding a form-specific cardinality port.
 - [ ] T011 Deliver `cat.finite_sets@0` at its mathematical and computational owners; execute its specified independent acceptance, including the original finite_sets.limit.pullback.card and the created cone continuation in finite-diagrams-v1.cas together with T007 and T003. Preserve actual image and source diagrams and leg endpoints; reuse the ordinary cardinal action on the retained apex, not a new computational port.

@@ -110,7 +110,15 @@ card(B) through the retained extent objects, and apply the declared
 cardinality functor Core(Sets) → Disc(Cardinal) to e. Check the actual
 source and target and the equality arrow between the two cardinal objects
 of value 2. The arrow is formal, obtained from e, not an additional CAS
-port or a route chosen from matching counts. Execute the same literal transport continuation in that file through the public session: check the selected forward and inverse arrows and the cardinal image endpoints and identity. Verify the actual typed functor application to that selected occurrence, since the discrete target cannot distinguish maps by their image alone. Reject [core-inverse-endpoints.cas](../../tests/spike/negative/core-inverse-endpoints.cas) at the same core admission boundary. Reuse the selected arrows for the two application and two inverse-composition checks. This needs only the initial finite domains of
+port or a route chosen from matching counts. Execute the same literal
+transport continuation through the public session. The fixture includes
+two different isomorphisms with the same endpoints and identical cardinal
+images; retain and inspect both supplied pairs and their actual typed
+functor applications. Reject [core-inverse-endpoints.cas](../../tests/spike/negative/core-inverse-endpoints.cas)
+and [core-noninverse-maps.cas](../../tests/spike/negative/core-noninverse-maps.cas)
+at core admission. The latter has correctly typed, individually bijective
+arrows that fail both inverse equations. Reuse the finite graph operations
+for these checks. This needs only the initial finite domains of
 T004/T005/T006 and their subobject/predicate interfaces; the @1 diagram
 and named-carrier work is not a release prerequisite. Full version
 acceptance remains due, including later continuations in the table.

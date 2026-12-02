@@ -9,18 +9,21 @@ and its test recipes.
 
 ## First real category versions
 
-Use the direct typed Lean session against the released contract and actual CAS-backed
-finite extent, map, predicate and cardinal interfaces. Construct an arbitrary finite collection of
-formal symbols through the declared extent construction, compute cardinality
-and membership through the real selected ports, retain the result and use it
-again. This is the earliest real computation; no surface parser is needed.
-Freeze the actual verified contract revision in T002.
+Co-develop the initial checked Lean session and real finite category
+implementations with the typed contract (T002/T003). Exercise the
+[initial finite computation and cardinality transport](category-versions.md#a-finite-mathematical-interface)
+directly through Lean, including the selected core arrow and both invalid
+inverse controls, membership, retained results and connection/failure cases.
+No surface parser or previously released contract is a prerequisite.
+Release and pin the jointly verified contract revision in T002.
 
 Once the reader exists, run tests/category-versions/sets-v0.cas and
-sets-v1.cas and sets-maps-v0.cas through the same API. These cases are the literal independent
+sets-maps-v0.cas through the same API. These are the literal independent
 mathematical acceptance of the initial Sets/Core(Sets)/Cardinals versions,
-not examples to hard-code. The category-local research selects existing native
-CAS calls and the engine's own provider language.
+not examples to hard-code. Run sets-v1.cas at the subsequent Sets@1
+frontier; the complete version obligations remain in the milestone table.
+The category-local research selects existing native CAS calls and the
+engine's own provider language.
 
 ## Original set/cardinal/ring session cases
 

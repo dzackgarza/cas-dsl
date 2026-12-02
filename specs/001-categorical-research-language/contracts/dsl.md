@@ -299,9 +299,13 @@ session cases retain e.forward() and e.backward(); inspect the actual
 typed application to verify that e is the supplied argument to the
 formal functor action. Equality in a discrete category alone cannot
 distinguish different isomorphisms with equal cardinal image.
-Reject core-inverse-endpoints.cas at the same admission boundary before
-a cardinality action can use its purported core arrow. Distinct core maps at the same endpoints remain
-distinct selections; aliasing one binding does not select another map.
+Reject core-inverse-endpoints.cas and core-noninverse-maps.cas at this
+admission boundary: the latter supplies two bijections of the correct
+types whose composites are transpositions, not identities. Distinct core
+maps at the same endpoints remain distinct selections; in sets-maps-v0.cas
+the second isomorphism uses the swapped graph and its actual inverse.
+Their cardinal images agree but their forward and inverse maps do not.
+Aliasing one binding does not select another map.
 These are the mathematical constructors and projections
 of the actual category and its morphisms, not new engine types. The selected
 wedge is the coproduct in pointed sets, with the given two base points

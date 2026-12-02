@@ -91,7 +91,8 @@ Before implementing a category version, its actual Lean definitions, domains,
 constructors, operation signatures, structural functor actions, laws and
 computational obligations must exist at lean-categories, checked at the selected
 dependency revision. Correct a missing formal declaration there, not in the
-kernel or leaf. Use the published concrete contract to implement the category at
+kernel or leaf. Use the concrete typed contract co-developed for the initial finite slice,
+and its released version thereafter, to implement the category at
 lean-cas-dsl-leaves (implementation issue [#8](https://github.com/dzackgarza/lean-cas-dsl-leaves/issues/8)).
 For every version: perform the selected computations via the real leaf, then
 execute the specified literal DSL cases through the same kernel. A version has concrete port domains and retained outputs, not falsely
@@ -115,8 +116,8 @@ At the first finite core/diagram interface, exercise the retained-selection
 mechanism with two independent occurrences of the same construction,
 an alias and a repeated projection. Use a controlled protocol peer to
 distinguish returned handles and check exact selected inputs to subsequent
-calls. Separately execute the real finite core composition and mismatched
-inverse-endpoint cases. This recovers the archived occurrence and inverse
+calls. Separately execute the initial real core cases in frontier A
+and the full noncommuting core composition control at T005. This recovers the archived occurrence and inverse
 regressions without building a lift-specific evaluator or waiting for the
 formed-mathematics frontier.
 
