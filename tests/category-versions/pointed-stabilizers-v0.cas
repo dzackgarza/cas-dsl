@@ -1,0 +1,95 @@
+-- Distinct pointed structures on the same selected four-element carrier.
+let X := {"a", "b", "c", "d"}
+let P := Fin(1) in Sets
+let x := {0 ↦ "a"} : P → X
+let y := {0 ↦ "b"} : P → X
+let Xp := PointedSet(X,x)
+let Yp := PointedSet(X,y)
+let f := {"a" ↦ "b", "b" ↦ "c", "c" ↦ "a", "d" ↦ "d"} : X → X
+let g := {"a" ↦ "c", "b" ↦ "a", "c" ↦ "b", "d" ↦ "d"} : X → X
+let ef := PointedMap(Xp,Yp,f)
+let eg := PointedMap(Yp,Xp,g)
+let e := CoreMap(Xp,Yp,ef,eg)
+let ei := CoreMap(Yp,Xp,eg,ef)
+let U := id(Sets)
+let H := Stab(U,Xp)
+let K := Stab(U,Yp)
+let j := H.inclusion()
+let k := K.inclusion()
+let G := j.codomain()
+let L := k.codomain()
+let a0 := {"a" ↦ "a", "b" ↦ "c", "c" ↦ "b", "d" ↦ "d"} : X → X
+let b0 := {"a" ↦ "c", "b" ↦ "b", "c" ↦ "a", "d" ↦ "d"} : X → X
+let a := PermutationPoint(G,a0)
+let b := PermutationPoint(L,b0)
+let h := SubgroupPoint(H,a)
+let bd0 := {"a" ↦ "a", "b" ↦ "d", "c" ↦ "c", "d" ↦ "b"} : X → X
+let bd := PermutationPoint(G,bd0)
+let hb := SubgroupPoint(H,bd)
+let S := map e along Stab(U)
+let T := map ei along Stab(U)
+test pointed_stab.square "Actual conjugation and its restriction move the selected stabilizer":
+  assert |H| = 6
+  assert |K| = 6
+  assert j(hb) = bd
+  assert S.right() ∘ j = k ∘ S.left()
+  assert S.right()(a) = b
+  assert k(S.left()(h)) = b
+  assert PermutationMap(L,k(S.left()(hb))) = f ∘ bd0 ∘ g
+  assert PermutationMap(L,b) = f ∘ a0 ∘ g
+  assert PermutationMap(L,b) ≠ g ∘ a0 ∘ f
+test pointed_stab.inverse "The actual inverse acts on both group maps":
+  assert T.left() ∘ S.left() = id(j.domain())
+  assert S.left() ∘ T.left() = id(k.domain())
+  assert T.right() ∘ S.right() = id(G)
+  assert S.right() ∘ T.right() = id(L)
+let c := component(StabAmbient(),Xp)
+let ci := inverse_component(StabAmbient(),Xp)
+let d := component(StabAmbient(),Yp)
+let di := inverse_component(StabAmbient(),Yp)
+let A := Aut(X)
+let u := map e along Core(PointedProjection())
+let v := map u along Aut()
+test pointed_stab.ambient "Compare the actual ambient groups and their natural map":
+  assert u.forward() = f
+  assert u.backward() = g
+  assert ci ∘ c = id(G)
+  assert c ∘ ci = id(A)
+  assert di ∘ d = id(L)
+  assert d ∘ di = id(A)
+  assert d ∘ S.right() = v ∘ c
+  assert PermutationMap(A,c(a)) = a0
+  assert PermutationMap(A,v(c(a))) = b0
+
+-- These adjacent transpositions generate the ambient S4; agreement on them
+-- determines each of the actual group-homomorphism comparison components.
+let ab0 := {"a" ↦ "b", "b" ↦ "a", "c" ↦ "c", "d" ↦ "d"} : X → X
+let cd0 := {"a" ↦ "a", "b" ↦ "b", "c" ↦ "d", "d" ↦ "c"} : X → X
+test pointed_stab.ambient_generators "Both ambient comparisons preserve the actual permutation graphs":
+  assert PermutationMap(A,c(PermutationPoint(G,ab0))) = ab0
+  assert PermutationMap(A,c(PermutationPoint(G,cd0))) = cd0
+  assert PermutationMap(A,d(PermutationPoint(L,ab0))) = ab0
+  assert PermutationMap(A,d(PermutationPoint(L,a0))) = a0
+  assert PermutationMap(A,d(PermutationPoint(L,cd0))) = cd0
+
+-- A distinct label presentation, not another isomorphism of the same carrier.
+let Y := {"p", "q", "r", "s"}
+let l := {"a" ↦ "q", "b" ↦ "s", "c" ↦ "p", "d" ↦ "r"} : X → Y
+let li := {"p" ↦ "c", "q" ↦ "a", "r" ↦ "d", "s" ↦ "b"} : Y → X
+let E := CoreMap(X,Y,l,li)
+let Ei := CoreMap(Y,X,li,l)
+let B := Aut(Y)
+let alpha := map E along Aut()
+let beta := map Ei along Aut()
+let target0 := {"p" ↦ "s", "q" ↦ "q", "r" ↦ "r", "s" ↦ "p"} : Y → Y
+let t := PermutationPoint(A,a0)
+test pointed_stab.relabel "Transport to disjoint labels and back along the selected inverse":
+  assert PermutationMap(B,alpha(t)) = target0
+  assert beta ∘ alpha = id(A)
+  assert alpha ∘ beta = id(B)
+
+let Z := Fin(0) in Sets
+let AZ := Aut(Z)
+test pointed_stab.empty_aut "The empty set has exactly one automorphism, with the actual empty graph":
+  assert |AZ| = 1
+  assert PermutationMap(AZ,PermutationPoint(AZ,id(Z))) = id(Z)

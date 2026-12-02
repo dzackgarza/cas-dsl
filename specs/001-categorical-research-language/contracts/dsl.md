@@ -295,6 +295,52 @@ These are the mathematical constructors and projections
 of the actual category and its morphisms, not new engine types. The selected
 wedge is the coproduct in pointed sets, with the given two base points
 identified; it has 3+2−1 points. Its actual injections are pointed maps.
+CoreMap on pointed objects takes actual pointed arrows and their inverse
+equations; forgetting sends it to the very same pair of underlying set maps.
+PointedProjection() denotes the registered fun.pointed_sets.projection;
+map e along Core(PointedProjection()) uses the actual functorial core
+construction on that projection and returns the selected set core arrow,
+whose forward() and backward() are the actual two underlying maps.
+In pointed-stabilizers-v0.cas, U=id(Sets) is the selected identity functor,
+and Stab(U,P) is the actual subgroup inclusion of the automorphism group of
+the underlying set that fixes the selected point of P. The supplied U is
+the declaration parameter, not inferred from a backend or dropped. For
+the generic con.stabilizers declaration, infer C from the supplied
+U:C→Sets, check that the receiver is an object of Elements(U) (or the
+actual arrow of its core for map action), and retain U and that receiver.
+At the selected U=id(Sets), the formal owner defines PointedSets as
+Elements(id_Sets); the generic construction reduces to the accepted
+stabilizerDeclaration. Resolve that identification by the actual typed
+declarations, not by spelling or label. Stab(P) is missing the required
+functor parameter; reject missing-stabilizer-functor.cas at reading.
+map e along Stab(U) is the actual arrow of subobjects of Groups:
+its left() is the induced stabilizer homomorphism and its right() the
+ambient conjugation. For the pointed bijection e, both are induced by
+g↦e∘g∘e⁻¹. StabAmbient() denotes the accepted specialized natural
+isomorphism cell core_pointed_sets.stabilizer_ambient at U=id(Sets).
+Its component compares the actual codomain of the stabilizer inclusion to
+Aut of the underlying set; its inverse and naturality are required.
+The specialized cell's generic source/target functors are identified by
+the defining declarations: for U=id(Sets) the left composite is
+stabilizerDeclaration followed by inclusion and codomain, and the right
+is Core(PointedProjection()) followed by coreSetsAutDeclaration. For
+Aut(X) infer C from the selected category of X; for map u along Aut()
+infer C from the exact Core(C) source of u, not a carrier forgetful route.
+At C=Sets the generic con.automorphisms definition reduces to
+coreSetsAutDeclaration. At these finite selected inputs use the actual
+checked functor values and the formal cell; no other U or category is
+admitted to this specialized cell. The formal component is the identity
+on Aut(X), so decoded permutation graphs must agree for all generators,
+not just one centralizing element.
+Aut(X) and map e along Aut() at finite Core(Sets)@1 retain the actual
+automorphism group and conjugation action. PermutationPoint and
+PermutationMap on these finite automorphism groups use their selected
+underlying labeled carrier, with the same inverse comparison as on Sym(n).
+For the empty set this is the trivial group, with its actual empty
+permutation graph. No public ranking or group enumeration is required. Repeated applications
+within these selected functors/cell use coherent endpoints, rather than
+fresh equal-order groups. SubgroupPoint uses the actual mono and rejects
+a permutation moving the mark. The protected nonstabilizer-point.cas reaches the lift only after the ambient permutation is admitted, and uses a permutation fixing the other marked point.
 A triangle or square that fails its defining equation is not a morphism of
 that category. The independent module cases
 [module-universal-v1.cas](../../../tests/category-versions/module-universal-v1.cas)

@@ -128,6 +128,8 @@ mathematical value such as zero or an execution gap in a valid operation.
 | noncommuting-affine-triangle.cas | Reject the carrier identity over Spec ℚ[t]: the two structure arrows have pullbacks t↦x² and t↦x, which disagree in ℚ[x]. No relative scheme map is admitted. |
 | nonconstant-quotient-descent.cas | Reject the identity on Fin(4) as a descent through the quotient identifying 0, 1 and 2: id ∘ a ≠ id ∘ b. No factor is admitted. |
 | nonpointed-identity.cas | Reject the identity between distinct marked points of the same carrier: id(X) ∘ x ≠ y. No pointed map is admitted. |
+| nonstabilizer-point.cas | Admit the ambient permutation (b d) first; reject its lift through the selected stabilizer of b, even though it fixes a. |
+| missing-stabilizer-functor.cas | Reject Stab(Xp) at reading: the actual functor parameter U of the generic construction is missing. |
 | invalid-metric-triangle.cas | Reject the supplied exact distance: 3>1+1. Do not admit a repaired shortest-path metric. |
 | expansive-metric-map.cas | Reject the carrier identity from distance 1 to distance √2; its continuous underlying map is not a nonexpansive arrow. |
 | non-equivariant-restricted-map.cas | Reject the carrier identity from the restricted trivial to the restricted regular action: 1 acts differently at 0. |

@@ -1,0 +1,9 @@
+let X := {"a", "b", "c", "d"}
+let P := Fin(1) in Sets
+let y := {0 ↦ "b"} : P → X
+let Yp := PointedSet(X,y)
+let K := Stab(id(Sets),Yp)
+-- This permutation fixes a, but not the selected b.
+let s := {"a" ↦ "a", "b" ↦ "d", "c" ↦ "c", "d" ↦ "b"} : X → X
+let a := PermutationPoint(K.inclusion().codomain(),s)
+let invalid := SubgroupPoint(K,a)
