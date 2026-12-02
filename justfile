@@ -3,16 +3,20 @@ set dotenv-load := true
 export LEAN_NUM_THREADS := "1"
 
 [doc("List available recipes.")]
+[private]
 default:
     @just --list
 
 [doc("Enforce anti-bloat caps, Expr.mdata ban, and tracked-log ban.")]
+[private]
 check-caps: _check-caps
 
 [doc("Build CasElaborator in sage-research reusing prebuilt LeanCategories oleans.")]
+[private]
 build: _build-lean
 
 [doc("Check source limits and Lean no-sorry policy; not mathematical acceptance.")]
+[private]
 test: check-caps
     @if [ -d CasElaborator ]; then just -f ~/ai-review-ci/justfiles/lean.just -d . lean-no-sorry; fi
 
@@ -20,6 +24,7 @@ test: check-caps
 test-commit: check-caps
 
 [doc("Run source checks.")]
+[private]
 test-ci: test
 
 [private]
@@ -59,6 +64,7 @@ _build-lean:
     "$HOME/bin/docker" exec sage-research bash -c 'cd /repos/cas-dsl && LEAN_NUM_THREADS=1 lake build cas-elaborator'
 
 [doc("Install or refresh the OpenMath OS worker tools.")]
+[private]
 setup-openmath-os:
     #!/usr/bin/env bash
     set -euo pipefail
