@@ -116,3 +116,56 @@ test abelian_coequalizer.descent "The actual quotient projection factors reducti
   assert d ∘ pi = r
 test abelian_coequalizer.iso "Reduction induces an isomorphism of the quotient with C2":
   assert d.is_isomorphism()
+
+let GC4 := ZMod(4) in Groups
+let GH := GeneratedSubgroup(GC4,{2})
+let gi := GH.inclusion()
+let gz := trivial(gi.domain(),GC4)
+let GK := Coequalizer(gi,gz)
+let gp := GK.leg(1)
+let GC2 := ZMod(2) in Groups
+let GU4 := UnderlyingSet(GC4)
+let GU2 := UnderlyingSet(GC2)
+let gr0 := {0 ↦ 0, 1 ↦ 1, 2 ↦ 0, 3 ↦ 1} : GU4 → GU2
+let gr := GroupMap(GC4,GC2,gr0)
+let gd := GK.factor(gr)
+test group_coequalizer.selected_subgroup "Use the selected subgroup generator and retain the quotient descent":
+  assert gp ∘ gi = gp ∘ gz
+  assert gp(0) = gp(2)
+  assert gp(0) ≠ gp(1)
+  assert gd ∘ gp = gr
+  assert gd.is_isomorphism()
+
+let SG := Sym(3) in Groups
+let SI := Fin(3) in Sets
+let st := {0 ↦ 1, 1 ↦ 0, 2 ↦ 2} : SI → SI
+let sa := PermutationPoint(SG,st)
+let SH := GeneratedSubgroup(SG,{sa})
+let si := SH.inclusion()
+let sz := trivial(si.domain(),SG)
+let SK := Coequalizer(si,sz)
+let sp := SK.leg(1)
+let sh := trivial(SG,GC2)
+let sd := SK.factor(sh)
+test group_coequalizer.normal_closure "A transposition normally generates S3, unlike its three cosets":
+  assert |SK.obj()| = 1
+  assert sp ∘ si = sp ∘ sz
+  assert sd ∘ sp = sh
+
+let FI := {"x"}
+let FG := FreeGroup(FI)
+let fx := FreeUnit(FG)("x")
+let FU := UnderlyingSet(FG)
+let cube0 := {"x" ↦ fx · fx · fx} : FI → FU
+let cube := FreeTranspose(FG,FG,cube0)
+let FK := Coequalizer(cube,id(FG))
+let fp := FK.leg(1)
+let fr0 := {"x" ↦ 1} : FI → GU2
+let fr := FreeTranspose(FG,GC2,fr0)
+let fd := FK.factor(fr)
+test group_coequalizer.free_relation "The actual rank-one quotient and its reduction identify x² with the unit but not x":
+  assert fp ∘ cube = fp
+  assert fp(fx · fx) = fp(fx · fx⁻¹)
+  assert fp(fx) ≠ fp(fx · fx⁻¹)
+  assert fd ∘ fp = fr
+  assert fd.is_isomorphism()

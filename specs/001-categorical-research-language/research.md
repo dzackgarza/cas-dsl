@@ -227,6 +227,30 @@ preserve both products and inverses. The same argument proves the
 identity action. These are mathematical expectations, not evidence
 that the replacement runtime executes them.
 
+### Group coequalizers use the selected source generators
+
+The October [generated-subgroup correction](https://github.com/dzackgarza/research/commit/ea6b20a118012aa0f938e42a53034a819acb2ab9)
+and [universal descent test](https://github.com/dzackgarza/research/commit/176bb0843a3e0d92196e7a67e8124390de653ce1)
+repair a coequalizer that unnecessarily required a separate source
+presentation despite already having the selected subgroup generators.
+The same historical tests require the infinite rank-one free source
+with the relation x³=x. The later [generic abelian coequalizer factor
+refactor](https://github.com/dzackgarza/sage-categories/commit/52ee298c66f412e9a417906ff53e4bae502af846)
+retains the generic mediator rather than a second factor path.
+The present group construction is independent of the abelian special
+case: if h kills f(a)g(a)⁻¹ for every generator a, the homomorphisms
+h∘f and h∘g agree on generators and hence on all of A. Its kernel
+therefore contains their normal closure; the quotient universal property
+gives the unique factor. Conversely a factor kills those differences.
+For the selected transposition subgroup of S₃, its conjugates are all
+three transpositions and generate S₃. The sign map is nontrivial on the
+selected generator, distinguishing invalid factor admission from a
+valid quotient construction. For the rank-one free source, x³=x
+imposes x²=1; reduction to C₂ shows that the quotient generator
+is not the identity. The [group owner research](https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/main/specs/013-groups/research.md)
+selects the native GAP mapping path. These cases need no research-stage
+arithmetic group algorithms.
+
 ### Exact finite order admission and operation restriction
 
 The archived [whole-family operation restriction control](https://github.com/dzackgarza/lean-cas-dsl/commit/9e414c20bf3e74d1512efcd3a7d026cbd834dd2e) checked the actual independently declared `PowerSets.le_restriction`, preserving the original first binding, full route and generic object scope before applying operands. Its strict-order negative control rejected an unregistered refinement. Recover this at the ordinary order frontier using current checked declarations, not the old resolver or proof representation. The [selected-order control](https://github.com/dzackgarza/lean-cas-dsl/commit/94f3a4ca032d5c93e386ea627c17f866c168b008) distinguished two orders on one carrier; RX01 observes the relations but alone does not establish the whole-family comparison.

@@ -1150,7 +1150,25 @@ obj() and projection() return the actual abelian group and quotient
 map (the latter has target the included abelian group in Groups).
 Its factor(f) is the unique map to the included abelian target of f
 whose composite with that projection is f. The abelianization map
-on arrows is the actual functorial descent. For parallel arrows in AbelianGroups, Coequalizer(f,g) selects the quotient
+on arrows is the actual functorial descent. For parallel group homomorphisms
+f,g:A→B, Coequalizer(f,g) in Groups selects q:B→B/N, where N is
+the normal closure in B of f(a)g(a)⁻¹ for a in a generating family of A.
+The family may be the actual generators of a selected subgroup, not a
+separate chosen presentation. The construction retains the original pair
+and the actual quotient projection as leg(1). factor(h) requires h:B→D
+with h∘f=h∘g and returns the unique d:B/N→D with d∘q=h.
+This is not GroupQuotient(B,H) by an arbitrary nonnormal subgroup:
+the latter remains invalid. In S₃ a transposition normally generates S₃,
+so coequalizing its subgroup inclusion and the trivial homomorphism
+gives the trivial group, not the three-element coset set. The sign map
+does not coequalize that pair; reject
+[noncoequalizing-group-factor.cas](../../../tests/spike/negative/noncoequalizing-group-factor.cas)
+at mathematical admission. For the free group on one generator x,
+coequalizing x↦x³ and id imposes x²=1; the actual reduction to C₂
+descends and its factor is an isomorphism. No general word-problem
+decision is implied by construction of a finite presentation.
+
+For parallel arrows in AbelianGroups, Coequalizer(f,g) selects the quotient
 by the image of f−g (additive notation), with its actual projection and
 factor as in the selected finite diagram interface. For C₂→C₄ given by zero
 and doubling, specify their graphs on the actual UnderlyingSet carriers;

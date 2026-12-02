@@ -1,0 +1,9 @@
+let G := Sym(3) in Groups
+let I := Fin(3) in Sets
+let s := {0 ↦ 1, 1 ↦ 0, 2 ↦ 2} : I → I
+let a := PermutationPoint(G,s)
+let H := GeneratedSubgroup(G,{a})
+let inc := H.inclusion()
+let z := trivial(inc.domain(),G)
+let Q := Coequalizer(inc,z)
+let bad := Q.factor(sign(3))
