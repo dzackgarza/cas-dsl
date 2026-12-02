@@ -1,0 +1,13 @@
+let R := ℚ[x,z] in CommutativeRings
+let S := ℚ[y,w] in CommutativeRings
+let f := PolynomialMap(R,S,{"x" ↦ 1+y^2 in S,"z" ↦ w in S})
+let C := PrimeLocalization(R,PrincipalIdeal(R,x in R))
+let D := PrimeLocalization(S,PrincipalIdeal(S,y in S))
+let i := C.projection()
+let j := D.projection()
+let L := C.obj()
+let M := D.obj()
+let u := ((i(x-1 in R) in Lˣ)⁻¹) in L
+assert i(x-1 in R)*u = 1 in L
+assert j(y^2 in S) ∉ Mˣ
+let invalid := C.factor(j ∘ f)

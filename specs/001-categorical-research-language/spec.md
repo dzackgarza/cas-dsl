@@ -65,7 +65,7 @@ linear_algebra.cas.
    the supplied map inverts the denominators. The independent
    [integer control](../../tests/category-versions/localization-maps-v0.cas)
    includes a residue target; the later [presented-ring control](../../tests/category-versions/localization-maps-v3.cas)
-   distinguishes zero-divisor localization from a fraction field.
+   distinguishes zero-divisor localization from a fraction field and exercises prime contraction, the selected local map and its action on an inverted denominator; reject the factor at an incompatible prime.
 
 ### User Story 3 - Refine and transport structures; compute lattices (Priority: P3)
 

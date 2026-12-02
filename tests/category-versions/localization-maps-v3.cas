@@ -26,3 +26,33 @@ test localization.nilpotent.zero "Inverting a nonzero nilpotent gives the zero r
   assert n ≠ 0 in B
   assert n*n = 0 in B
   assert 1 = 0 in N.obj()
+
+let P := ℚ[x,z] in CommutativeRings
+let T := ℚ[y,w] in CommutativeRings
+let h := PolynomialMap(P,T,{"x" ↦ 1+y^2 in T,"z" ↦ w in T})
+let J := PrincipalIdeal(T,y in T)
+let I := ContractIdeal(h,J)
+let C1 := PrimeLocalization(P,I)
+let C2 := PrimeLocalization(T,J)
+let i1 := C1.projection()
+let i2 := C2.projection()
+let L1 := C1.obj()
+let L2 := C2.obj()
+let s := C1.factor(i2 ∘ h)
+let a := ((i1(x in P) in L1ˣ)⁻¹) in L1
+let b := ((i2(1+y^2 in T) in L2ˣ)⁻¹) in L2
+test localization.prime.contraction "The prime is the actual inverse image, not a coordinate label":
+  assert I = PrincipalIdeal(P,x-1 in P)
+  assert source(s) = L1
+  assert target(s) = L2
+  assert s ∘ i1 = i2 ∘ h
+  assert s(i1(z in P)) = i2(w in T)
+test localization.prime.denominator "The selected factor acts on inverted points":
+  assert i1(x in P)*a = 1 in L1
+  assert i2(1+y^2 in T)*b = 1 in L2
+  assert s(a) = b
+  assert s(i1(x-1 in P)*a) = i2(y^2 in T)*b
+  assert s(i1(x-1 in P)*a) ≠ 0 in L2
+  assert i1(x-1 in P) ≠ 0 in L1
+  assert i1(x-1 in P) ∉ L1ˣ
+  assert i2(y^2 in T) ∉ L2ˣ

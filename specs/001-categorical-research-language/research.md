@@ -1065,6 +1065,40 @@ without consulting the native answer. The required induced local
 map at a prime is the same factor applied to the selected
 localization composite, not a new evaluator.
 
+The actual [4c7408f regression](https://github.com/dzackgarza/sage-categories/blob/4c7408f15f62bb54e64019055902b23d8a55a903/tests/algebra/test_commutative_ring_presentations.sage)
+asserted that the induced target local ring was a *different occurrence*
+from the separately selected target, and checked no square or denominator.
+The current interface instead factors through the two selected projections.
+For R=ℚ[x,z], S=ℚ[y,w], f(x)=1+y², f(z)=w and q=(y), the map
+R→S/q=ℚ[w] is evaluation x=1 followed by renaming z to w, so its kernel
+is p=(x−1), not (x). In R_p the image of x is invertible; its inverse
+maps to the inverse of 1+y² in S_q. The nonzero numerator x−1 maps to y²,
+so (x−1)/x maps to y²/(1+y²), nonzero in the domain S_q. At the wrong
+prime (x), x−1 is inverted but f(x−1)=y² belongs to q, so the requested
+factor cannot exist. For the correct contraction, every b∉p maps outside
+q and therefore to a unit; uniqueness is the ordinary localization
+universal property. Moreover r/b is in pR_p iff r∈p iff f(r)∈q, proving
+the induced map is local. See [Stacks, Local rings](https://stacks.math.columbia.edu/tag/07BH)
+and the [Oscar localization API](https://docs.oscar-system.org/stable/CommutativeAlgebra/localizations/):
+`complement_of_prime_ideal` and `localization` return the multiplicative
+set and the selected parent/map, including quotient parents. The native
+`hom(RL::MPolyLocRing,S::Ring,phi::Map)` (and its quotient-localized
+analogue) constructs the extension from a supplied base map. For a
+quotient localization the native map starts at the presenting polynomial
+ring: precompose the quotient-ring map with its selected projection, so
+that the composite kills the defining ideal. Oscar
+explicitly does not check the unit condition for general multiplicative
+sets. Discharge that condition before invocation; reuse the selected
+localizations rather than construct fresh endpoints. Both nonzero images
+of x−1 and y² are nonunits, so the positive control excludes fraction-field
+substitution. The existing
+[Sage bridge tests](https://github.com/dzackgarza/sage-julia-bridge/blob/36393847c8e5f0ef8ddd23a5eba952a14967cdc1/tests/test_bridge.py#L619-L711)
+exercise actual parent identity, noncoordinate prime complements and unit
+inverses. Use those native constructions and the existing ideal comap
+and universal map at the selected endpoints, not the old endpoint-only
+wrapper. The integration fixture is the independent mathematical obligation,
+not evidence that this entire DSL path is already implemented.
+
 ### Fitting ideals and local rank: presentation-independent transport
 
 The original integral Fitting tests at research [bf51620f85](https://github.com/dzackgarza/research/commit/bf51620f856ba1da71db9145874b926a16d291c6) precede geometric consumers; the reported rank/cardinality typing failures are distinct from the ideal calculation. Research [65fe44e6a4](https://github.com/dzackgarza/research/commit/65fe44e6a4ca3b3b4f59a6e6f1dbf955dbda1972), [7c2c68f1ec](https://github.com/dzackgarza/research/commit/7c2c68f1ec0ac929f980beddace5d1a5047da1de) and [d9fac9ed28](https://github.com/dzackgarza/research/commit/d9fac9ed28a725281679454a2740ec1423a2141c) preserve actual localization, rank-stratum and trivialization demands. The later sage-categories consolidation 2c0c97e and archived lean-cas-dsl a42bc59 concern the ownership and functor-action boundary; neither proves the current numerical API. Retain the actual native presentation in the [category-local research](https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/main/specs/030-core-modules-r/research.md), not the earlier Python owner wrappers.
