@@ -1061,12 +1061,28 @@ For the affine fibre controls, PolynomialMap(R,A,{"t" ↦ a}) denotes the actual
   is its forgetful action. MetricSpace(X,d) requires a nonnegative,
   symmetric, separating distance satisfying the triangle inequality;
   NonnegativeReals is the actual ordered subtype of ℝ. Product(M,N)
-  retains the max-metric product and projections. distance is the
+  retains the max-metric product and projections (the empty product `Product() in MetricSpaces` is
+  the selected singleton with zero distance, with `factor(H)` selecting
+  the unique arrow from H (its source is explicit because there are no legs)). Subspace(M,j) takes a
+  selected injective set map j:J→U(M); its obj() has carrier J and
+  distance d_M(j(x),j(y)), not a metric chosen from its cardinality or
+  topology. Its inclusion() is the isometric arrow with underlying j.
+  For a nonexpansive h:H→M whose underlying map lands in im(j),
+  factor(h) retains the unique nonexpansive lift through that inclusion;
+  reject a noninjective j or a factor whose image is not contained.
+  The induced topology of this subspace agrees with the topological
+  subspace along the same selected j via the isomorphism with underlying
+  identity on J; retain both maps and the inclusion equation. distance is the
   selected distance evaluated at the two points, with its real
   inclusion when compared in ℝ; OpenBall uses strict inequality.
   IsNonexpansive(M,N,f) decides the distance inequality on all pairs of
   the selected domain; NonexpansiveMap(M,N,f) admits precisely those maps
-  and retains their actual endpoints. InducedTopology(M) gives the
+  and retains their actual endpoints. IsIsometricEmbedding(M,N,f)
+  decides preservation of every pairwise distance by the supplied set map;
+  IsIsometry(M,N,f) additionally requires surjectivity. These are properties
+  of the same map, not new morphism representations. A bijective
+  distance-preserving map and its actual inverse are nonexpansive.
+  InducedTopology(M) gives the
   selected metric topology, and InducedTopologyMap(f) the actual continuous
   arrow on those induced spaces. For the admitted finite separating
   metrics the topology is discrete; the metric is not recovered from it.

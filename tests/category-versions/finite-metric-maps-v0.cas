@@ -29,3 +29,46 @@ test metric_maps.topology "Induced topology preserves the actual map but not dis
   assert g.underlying() = id(X)
   assert g = ContinuousMap(T,S,id(X))
   assert IsContinuous(S,T,id(X)) = true
+
+let Y := Fin(3) in Sets
+let r := {(0,0) ↦ 0, (0,1) ↦ 1, (0,2) ↦ 3, (1,0) ↦ 1, (1,1) ↦ 0, (1,2) ↦ 2, (2,0) ↦ 3, (2,1) ↦ 2, (2,2) ↦ 0} : Y × Y → NonnegativeReals
+let L := MetricSpace(Y,r)
+let j0 := {0 ↦ 2, 1 ↦ 0} : X → Y
+let B := Subspace(L,j0)
+let j := B.inclusion()
+let s0 := {0 ↦ 1, 1 ↦ 0} : X → X
+let s := NonexpansiveMap(B.obj(),B.obj(),s0)
+let k := B.factor(j ∘ s)
+test metric_maps.subspace "Relabeled restriction preserves the actual metric and unique factor":
+  assert distance(B.obj(),0,1) = 3 in ℝ
+  assert j.underlying() = j0
+  assert IsNonexpansive(N,B.obj(),id(X)) = false
+  assert k.underlying() = s0
+  assert j ∘ k = j ∘ s
+  assert B.factor(j) = id(B.obj())
+let TL := InducedTopology(L)
+let TM := InducedTopology(B.obj())
+let Tj := InducedTopologyMap(j)
+let TB := Subspace(TL,j0)
+let v := TB.factor(Tj)
+let w := ContinuousMap(TB.obj(),TM,id(X))
+test metric_maps.subspace_topology "The topology action preserves the selected subspace inclusion via its actual comparison":
+  assert v.underlying() = id(X)
+  assert TB.inclusion() ∘ v = Tj
+  assert w ∘ v = id(TM)
+  assert v ∘ w = id(TB.obj())
+
+let K := Product() in MetricSpaces
+let z := K.factor(L)
+test metric_maps.empty_product "The terminal metric retains its unique map":
+  assert |K.obj().underlying()| = 1
+  assert distance(K.obj(),z.underlying()(0),z.underlying()(2)) = 0 in ℝ
+  assert z ∘ j = K.factor(B.obj())
+  assert K.factor(K.obj()) = id(K.obj())
+test metric_maps.isometry "Embedding, isomorphism and contraction are distinct properties of selected maps":
+  assert IsIsometricEmbedding(B.obj(),L,j0) = true
+  assert IsIsometry(B.obj(),L,j0) = false
+  assert IsIsometry(B.obj(),B.obj(),s0) = true
+  assert IsIsometricEmbedding(N,M,id(X)) = false
+  assert IsIsometry(N,M,id(X)) = false
+  assert s ∘ s = id(B.obj())
