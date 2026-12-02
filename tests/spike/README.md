@@ -116,6 +116,7 @@ mathematical value such as zero or an execution gap in a valid operation.
 | scalar-as-algebra.cas | Reject the scalar point as an object of the selected category of complex algebras; no chosen algebra structure is specified by that scalar. |
 | invalid-finite-topology.cas | Reject the exact family at mathematical admission: the union {0,1} of two declared opens is absent. Do not generate a topology from it. |
 | noncontinuous-identity.cas | Reject the proposed continuous arrow: the inverse image of the Sierpiński open singleton is not open in the indiscrete source. |
+| non-equalizing-topology-factor.cas | Reject the identity factor of a continuous equalizer: both arrows are continuous but disagree at 0. |
 | noninjective-fixed-subset-action.cas | Reject the proposed fixed-cardinality subset action: its map identifies distinct source elements and is not a mono. |
 | nonunital-monoid-map.cas | Reject the supplied multiplication-preserving constant map: it sends the selected unit to the absorbing nonunit. |
 | monoid-algebra-antipode.cas | Reject the antipode request: the selected absorbing idempotent is group-like but not invertible, so this bialgebra cannot be Hopf. |

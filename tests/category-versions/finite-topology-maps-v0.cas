@@ -106,3 +106,77 @@ test finite_topology_maps.indiscrete_adjunction "Indiscrete right transpose and 
   assert H.counit(X) = id(X)
   assert IR(UL(f)) ∘ H.unit(S) = H.unit(I) ∘ f
   assert IR(H.counit(X)) ∘ H.unit(IR(X)) = id(IR(X))
+
+-- Lift the actual selected finite set diagrams; topology is not inferred from cardinality.
+let a0 := {0 ↦ 1, 1 ↦ 1, 2 ↦ 0} : Y → X
+let b0 := {0 ↦ 1, 1 ↦ 0, 2 ↦ 0} : Y → X
+let aT := ContinuousMap(T,S,a0)
+let bT := ContinuousMap(T,S,b0)
+let E := Equalizer(aT,bT)
+let eT := E.leg(0)
+let jE0 := {0 ↦ 2, 1 ↦ 0} : X → Y
+let jE := ContinuousMap(S,T,jE0)
+let BE := Subspace(T,jE0)
+let mE := E.factor(jE)
+let nE := BE.factor(eT)
+let sE := ContinuousMap(BE.obj(),S,id(X))
+test finite_topology_maps.equalizer "Selected nondiscrete equalizer and relabeling comparison":
+  assert |E.obj()| = 2
+  assert |OpenSubsets(E.obj())| = 3
+  assert aT ∘ eT = bT ∘ eT
+  assert eT ∘ mE = jE
+  assert BE.inclusion() ∘ nE = eT
+  assert sE ∘ nE ∘ mE = id(S)
+  assert mE ∘ sE ∘ nE = id(E.obj())
+  assert E.factor(eT) = id(E.obj())
+let t0 := {0 ↦ 0, 1 ↦ 0} : X → X
+let t := ContinuousMap(S,S,t0)
+let EE := Equalizer(cs,t)
+test finite_topology_maps.empty_equalizer "The empty space has one open":
+  assert |EE.obj()| = 0
+  assert |OpenSubsets(EE.obj())| = 1
+let PB := Pullback(aT,cs)
+let mPB := PB.factor(j ∘ k,id(S))
+let kInv := ContinuousMap(B.obj(),S,id(X))
+let pPB := PB.factor(j ∘ k ∘ P.leg(0),P.leg(1))
+let qPB := P.factor(kInv ∘ B.factor(PB.leg(0)),PB.leg(2))
+test finite_topology_maps.pullback "Restricted product topology and both actual projections":
+  assert |PB.obj()| = 4
+  assert |OpenSubsets(PB.obj())| = 6
+  assert aT ∘ PB.leg(0) = cs ∘ PB.leg(2)
+  assert PB.leg(0) ∘ mPB = j ∘ k
+  assert PB.leg(2) ∘ mPB = id(S)
+  assert PB.factor(PB.leg(0),PB.leg(2)) = id(PB.obj())
+  assert qPB ∘ pPB = id(P.obj())
+  assert pPB ∘ qPB = id(PB.obj())
+
+-- A pushout is the coequalizer of the two legs into their coproduct.
+let o0 := {0 ↦ 0} : U → X
+let os := ContinuousMap(O,S,o0)
+let oi := ContinuousMap(O,I,o0)
+let PO := Coequalizer(u0 ∘ os,u1 ∘ oi)
+let po := PO.leg(1)
+let ps := po ∘ u0
+let pI := po ∘ u1
+let poF := PO.factor(w)
+test finite_topology_maps.pushout "Final topology retains both original injections and their common factor":
+  assert |PO.obj()| = 3
+  assert |OpenSubsets(PO.obj())| = 3
+  assert ps ∘ os = pI ∘ oi
+  assert poF ∘ ps = f
+  assert poF ∘ pI = id(I)
+  assert PO.factor(po) = id(PO.obj())
+
+let TT := Product() in Top
+let II := Coproduct() in Top
+let toTT := TT.factor(S)
+let fromII := II.factor(S)
+test finite_topology_maps.nullary "The terminal and initial spaces have their unique arrows":
+  assert |TT.obj()| = 1
+  assert |OpenSubsets(TT.obj())| = 2
+  assert |II.obj()| = 0
+  assert |OpenSubsets(II.obj())| = 1
+  assert toTT ∘ cs = toTT
+  assert cs ∘ fromII = fromII
+  assert TT.factor(TT.obj()) = id(TT.obj())
+  assert II.factor(II.obj()) = id(II.obj())

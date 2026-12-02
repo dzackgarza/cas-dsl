@@ -1034,7 +1034,19 @@ For the affine fibre controls, PolynomialMap(R,A,{"t" ↦ a}) denotes the actual
   generation from a basis. Reject invalid exact families. Product and
   Coequalizer of actual Top objects/maps use the chosen underlying set
   constructions with initial/final topology and retain continuous legs and
-  mediators (finite-topology-maps-v0.cas).
+  mediators (finite-topology-maps-v0.cas). Equalizer(f,g) restricts the
+  topology to the selected set equalizer; Pullback(f,g) restricts the
+  product topology to the selected set pullback. Use the generic leg and
+  factor readings with the actual selected carrier comparison. Reject a
+  continuous arrow that does not satisfy the equalizing equation. The
+  topology of the empty equalizer consists of its single empty open.
+  Finite diagram cones carry the initial topology for all their legs;
+  finite cocones carry the final topology for all their legs. In particular
+  the terminal and initial objects are the singleton and empty spaces,
+  respectively (Product() in Top and Coproduct() in Top, with factor(H)
+  selecting the source and target respectively). A pushout is the
+  coequalizer of the two legs into their selected coproduct; use the
+  actual composed injections and unique factor.
   Coproduct uses the selected set disjoint union with the final topology
   and its actual continuous injections and factor. Subspace(T,j) takes a
   selected injective set map j:J→U(T), not a preselected continuous arrow
