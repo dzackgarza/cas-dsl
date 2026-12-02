@@ -1,0 +1,12 @@
+let R := ℚ[t]
+let A := ℚ[x]
+let g := PolynomialMap(R,A,{"t" ↦ x in A})
+let L := RegularModule(A)
+let rel := a ↦ x*a in Hom(L,L)
+let zer := a ↦ 0 in Hom(L,L)
+let Q := Coequalizer(zer,rel)
+let M := Q.obj()
+let gen := Q.leg(1)(1 in L)
+test affine.differentials.invalid_generator "The proposed image is nonzero":
+  assert gen ≠ 0 in M
+let invalid := Derivation(g,M,{x in A ↦ gen})

@@ -1340,3 +1340,59 @@ factor has singleton source and two-element target, so is not
 surjective. This independent control needs finite-free scalar change
 and the existing invariant factor, not a new invariant solver or an
 exactness assumption.
+
+
+### Relative differential maps depend on the selected base
+
+The archived reader [0b31f36](https://github.com/dzackgarza/lean-cas-dsl/commit/0b31f3672b0ca4618929489048ff465d90b1b904)
+recovered the polynomial d, dx and action by resolving declared source
+maps, not by computing derivatives in the kernel. Research
+[7fe205f79e](https://github.com/dzackgarza/research/commit/7fe205f79eeb0265b3f3a49163074bac8a11b8d2)
+carried the selected differential generator into the de Rham algebra;
+its assertions held but its timing gate was red. The
+[sage-categories correction](https://github.com/dzackgarza/sage-categories/commit/4b91254ed30968a98c52015a6892061b44323594)
+requires discrimination between general constructions and special native
+cases. Retain the actual base map as well as the selected differential
+generator: the same polynomial parent in the affine-fibre control has
+two distinct R-algebra structures.
+
+By the [Stacks Project, §10.131](https://stacks.math.columbia.edu/tag/00RM),
+an R-derivation of A is a ℚ-derivation annihilating the image of R when
+R is a ℚ-algebra. Thus for A=ℚ[x] and R=ℚ[t], such a derivation is
+specified by m=δ(x) with 2xm=0 for f(t)=x², and m=0 for g(t)=x.
+The representing modules are A/(x)·dx and 0: the class of dx is nonzero
+in A/(x) since evaluation at zero sends 1 to 1. The module A/(x)
+admits both m=1 and m=0 and their factors differ on dx. The former
+cannot be a g-derivation. In the fibre B=ℚ[x]/(x²), the conormal relation
+is 2x dx=0, so Ω_{B/ℚ}=B/(x)·dx. Extension of A/(x) along A→B
+is B/(x) by the tensor universal property, and the comparison sends
+1⊗dx to d(x); the map back on d(x) is its inverse because the respective
+generators span. In general the pushout comparison follows by the
+natural bijections Hom_B(B⊗_A Ω_{A/R},M)≅Der_R(A,M)≅Der_S(B,M),
+the last by the pushout universal property (extend the corresponding
+square-zero section). These prove the [public control](contracts/dsl.md#selected-relative-differentials).
+
+The [Sage Extensions differential constructor](https://github.com/dzackgarza/sage-extensions/blob/dbd1b7af9486211d45f6a5170c2fb7a796b20067/src/sage_extensions/categories/algebras/kahler_differentials.py)
+caches by the algebra alone and uses its native polynomial presentation.
+Its from_derivation checks the source algebra, not a separately supplied
+base arrow. Its [native tests](https://github.com/dzackgarza/sage-extensions/blob/dbd1b7af9486211d45f6a5170c2fb7a796b20067/tests/algebras/test_kahler_differentials_of_a_polynomial_quotient.sage)
+exercise the dual numbers over ℚ and 𝔽₂, and retain the conormal map
+for ℚ[x,y]/(xy) but explicitly lack that case's universal derivation
+because of a non-PID kernel. Do not use the native constructor on the
+unchanged A for both f and g. Compose its polynomial differential,
+the ordinary module cokernel of the differentials of the supplied base
+images, and the actual quotient projection. This is the exact sequence
+of Stacks Lemma 10.131.7; the existing native generator-map constructor
+and quotient factor supply the universal transpose. The
+[upstream Sage derivation API](https://github.com/sagemath/sage/blob/develop/src/sage/rings/derivation.py)
+offers algebra-valued derivations including via a supplied target
+algebra map; it does not replace the required arbitrary module-valued
+universal differential. Use the already selected presented-module
+backend for the quotient and maps; the non-PID gap requires that
+backend's actual relation kernel, not a free-module assumption.
+
+A native Sage probe on the two supplied polynomial homomorphisms returned
+relation ideals (x) and (1) from derivatives 2x and 1, respectively,
+and a nonzero square-zero class in the native fibre quotient. This
+checks the selected relation data, not execution of the public differential
+interface.

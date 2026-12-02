@@ -1435,3 +1435,56 @@ moves H: reject its requested restriction as an automorphism of M, not as
 an isometry of L. The U(2) self-dual and odd-glue controls remain required.
 These are equations on the selected constructions and maps, not a new
 kernel operation or a demand for an arithmetic stabilizer enumeration.
+
+
+### Selected relative differentials
+
+Extend the affine-fibre-maps-v1.cas question after the selected pushout has
+been constructed. For an actual commutative ring map f:R→A,
+`RelativeDifferentials(f)` retains Ω_{A/R} in Mod_A and its universal
+R-derivation d:A→U(Ω), accessed by obj() and derivation(). The derivation
+annihilates f(R), not necessarily every element of the presentation's
+native coefficient ring. For an admitted R-derivation δ:A→U(M) into an
+actual A-module M, factor(δ) is the unique A-linear map Ω→M with
+factor(δ)∘d=δ. Here the composition equation uses the underlying maps.
+`Derivation(f,M,{x ↦ m})` in the admitted finite k-presentations
+requires f to be a checked k-algebra map. Keys are the actual selected generating points (in the fibre the point
+is i(x), not a guessed native variable name). The specified images define
+a k-derivation, admitted exactly when the differentiated relations of A
+and the images of the selected k-algebra generators of R vanish. The
+finite presentation determines the extension by the Leibniz rule.
+The control uses k=ℚ. UnderlyingSet(h) acts on a module arrow h as
+its declared underlying set map, and derivation() and Derivation
+return set maps with the admitted derivation law.
+
+For a supplied commuting square of ring maps (f:R→A, j:S→B, q:R→S, i:A→B),
+`DifferentialComparison(D,E,q,i)` denotes the B-linear map
+B⊗_A D.obj()→E.obj() induced by a↦E.derivation()(i(a)), with D and E the
+selected relative differential constructions for f and j. Admit the
+square by i∘f=j∘q. Its source is the actual scalar extension, and its composition
+with the extension unit takes d(a) to d(i(a)). It is invertible for a
+pushout square, not for arbitrary commuting squares. Use the generic
+extension and universal factor; do not introduce a special differential
+transport engine.
+
+Use the selected f(t)=x² and g(t)=x of the existing rational affine
+control, and its squaring fibre D=ℚ[x]/(x²), with i:A→D and j:ℚ→D.
+The following independent observations are required through the public
+session in affine-fibre-maps-v1.cas and nonrelative-derivation.cas:
+
+- For f the universal d has d(x)≠0, x·d(x)=0 and d(f(t))=0, whereas for
+  g its differential module is zero and its universal derivation kills x.
+  Thus two selected algebra structures on the same parent give different
+  results. Use the selected relation cokernel, not just its rank.
+- With M=A/(x) as an A-module and m the image of 1, admit the f-derivation
+  δ sending x to m. Its actual factor h satisfies h(d(x))=m and h∘d=δ.
+  The zero derivation has a distinct factor. Reject the supplied
+  g-derivation with the same nonzero generator image at mathematical
+  admission; the polynomial derivative alone would wrongly admit it.
+- For the actual pushout square with f and q(t)=0, compare
+  Extend(i,RelativeDifferentials(f).obj()) to RelativeDifferentials(j).obj()
+  via DifferentialComparison with the actual q and i. On the actual extended generator the map
+  gives d(i(x))≠0 and i(x)·d(i(x))=0. Require both inverse composites to
+  equal the identities of the selected modules; the inverse is the
+  universal factor obtained from the derivation of D into the extension
+  taking i(x) to the extension unit applied to d(x).

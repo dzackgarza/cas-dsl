@@ -44,3 +44,46 @@ test affine.fibre.action "The induced map of the selected pullback negates its n
   assert CoordinateMap(w)(e) = -e in D
   assert w ∘ w = id(C.obj())
   assert w ≠ id(C.obj())
+
+-- Relative, not absolute, differentials of the same polynomial carrier.
+let Of := RelativeDifferentials(f)
+let Og := RelativeDifferentials(g)
+let df := Of.derivation()
+let dg := Og.derivation()
+let dx := df(x in A)
+test affine.differentials.relative "Selected base images impose distinct differential relations":
+  assert dx ≠ 0 in Of.obj()
+  assert (x in A)*dx = 0 in Of.obj()
+  assert df(f(t in R)) = 0 in Of.obj()
+  assert |Og.obj()| = 1
+  assert dg(x in A) = 0 in Og.obj()
+let L := RegularModule(A)
+let rel := a ↦ x*a in Hom(L,L)
+let zer := a ↦ 0 in Hom(L,L)
+let Q := Coequalizer(zer,rel)
+let M := Q.obj()
+let gen := Q.leg(1)(1 in L)
+let delta := Derivation(f,M,{x in A ↦ gen})
+let delta0 := Derivation(f,M,{x in A ↦ 0 in M})
+let h := Of.factor(delta)
+let h0 := Of.factor(delta0)
+test affine.differentials.factor "A nonzero relative derivation and the zero derivation have different universal factors":
+  assert gen ≠ 0 in M
+  assert h(dx) = gen
+  assert UnderlyingSet(h) ∘ df = delta
+  assert UnderlyingSet(h0) ∘ df = delta0
+  assert h ≠ h0
+let Oj := RelativeDifferentials(j)
+let P := Extend(i,Of.obj())
+let eta := ExtensionUnit(i,Of.obj())
+let comp := DifferentialComparison(Of,Oj,q,i)
+let de := Oj.derivation()(e)
+let ten := PureTensor(P,1 in D,dx)
+let inv := Oj.factor(Derivation(j,P,{e ↦ ten}))
+test affine.differentials.base_change "The pushout comparison and its universal inverse retain the extended generator":
+  assert de ≠ 0 in Oj.obj()
+  assert e*de = 0 in Oj.obj()
+  assert comp(ten) = de
+  assert RestrictMap(i,comp) ∘ eta = Of.factor(Derivation(f,Restrict(i,Oj.obj()),{x in A ↦ de in Restrict(i,Oj.obj())}))
+  assert inv ∘ comp = id(P)
+  assert comp ∘ inv = id(Oj.obj())

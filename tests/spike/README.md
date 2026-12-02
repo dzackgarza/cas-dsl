@@ -126,6 +126,7 @@ mathematical value such as zero or an execution gap in a valid operation.
 | noncommuting-slice-triangle.cas | Reject the identity of the common carrier as a map between the selected different arrows over B: q ∘ id ≠ p, already at point 0. No slice map is admitted. |
 | noncommuting-coslice-triangle.cas | Reject the identity of the common carrier under A: id ∘ i ≠ j at point 1. No coslice map is admitted. |
 | noncommuting-affine-triangle.cas | Reject the carrier identity over Spec ℚ[t]: the two structure arrows have pullbacks t↦x² and t↦x, which disagree in ℚ[x]. No relative scheme map is admitted. |
+| nonrelative-derivation.cas | Reject the nonzero generator image in the selected ℚ[t]-algebra t↦x: an R-derivation must kill x, whereas the chosen quotient generator is nonzero. |
 | nonconstant-quotient-descent.cas | Reject the identity on Fin(4) as a descent through the quotient identifying 0, 1 and 2: id ∘ a ≠ id ∘ b. No factor is admitted. |
 | nonpointed-identity.cas | Reject the identity between distinct marked points of the same carrier: id(X) ∘ x ≠ y. No pointed map is admitted. |
 | nonstabilizer-point.cas | Admit the ambient permutation (b d) first; reject its lift through the selected stabilizer of b, even though it fixes a. |
