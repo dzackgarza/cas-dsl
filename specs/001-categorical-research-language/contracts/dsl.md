@@ -120,6 +120,25 @@ literals in any admitted domain with decidable equality. The required formal
 object, literal, extent construction, evidence and computational ports are
 lean-categories work before the corresponding leaf version.
 
+## Selected finite power Boolean algebras
+
+A point of `𝒫(X)` retains its selected ambient X. In a fixed power object,
+`∪`, `∩`, `\`, `△` and `⊆` act on the actual two points of that
+object. In the finite Boolean algebra the bounds are the whole subset
+and the empty subset. WholeSubset(X) denotes the classified point of
+𝒫(X) of the identity subobject id_X (the existing whole-subobject
+functor followed by classification); it is not a new native port. Write
+relative complement as that point minus the given subset. For a map f:X→Y, InverseImage(f) acts
+from 𝒫(Y) to 𝒫(X) and preserves the Boolean operations and bounds.
+BooleanPreimage(f) selects that arrow in BooleanAlgebras; its
+underlying() is the actual InverseImage(f), under the declared power-object
+identifications, not a new computation. Establish this formal lift upstream;
+DirectImage(f) need not preserve meets or complements. Use the actual
+typed map, not a Boolean structure inferred from a common cardinality.
+Finite literals over Symbols also support the binary operations on their
+finite extents without enumerating Symbols or computing its top.
+The finite and named/symbolic domains are separated in the category versions.
+
 ## Selected finite algebraic structures
 
 The independent source file tests/category-versions/algebra-v0.cas exercises
