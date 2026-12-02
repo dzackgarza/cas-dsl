@@ -218,7 +218,7 @@ with the stated leg composites. Dually Pushout(f,g) selects the universal cocone
 denotes the apex of that construction. For maps in FiniteSets, the accepted
 creation lift transports the complete cone, including its mediator, from
 the image diagram in Sets to the source diagram. The legs have the actual
-source-diagram endpoints. For a selected created limit P, imageCone() projects the actual image cone used by the creation (including its selected apex, legs and factor operation); it is a generic dependent result projection, not a request to recompute another limit. The comparison to the forgotten lifted cone is the factor of its forgotten legs through that image cone. The G-set product control uses this same retained field, not an action-specific projection. A cardinal observation consumes the actual apex
+source-diagram endpoints. For a selected created limit P, imageCone() projects the actual image cone used by the creation (including its selected apex, legs and factor operation); it is a generic dependent result projection, not a request to recompute another limit. The comparison from the forgotten lifted apex to the image apex is the factor of its forgotten legs through that image cone. Dually, imageCocone() projects the actual image cocone used to create a colimit; factoring the forgotten lifted legs through it gives the comparison from the image apex to the forgotten lifted apex. Both comparisons are isomorphisms, with actual inverses. The G-set product and coequalizer controls use these generic retained fields, not action-specific projections. A cardinal observation consumes the actual apex
 through the selected structural action, not a new cardinality operation
 specific to the construction form.
 
