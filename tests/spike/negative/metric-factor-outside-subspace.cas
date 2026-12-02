@@ -1,0 +1,9 @@
+let X := Fin(2) in Sets
+let Y := Fin(3) in Sets
+let r := {(0,0) ↦ 0, (0,1) ↦ 1, (0,2) ↦ 3, (1,0) ↦ 1, (1,1) ↦ 0, (1,2) ↦ 2, (2,0) ↦ 3, (2,1) ↦ 2, (2,2) ↦ 0} : Y × Y → NonnegativeReals
+let L := MetricSpace(Y,r)
+let j0 := {0 ↦ 2, 1 ↦ 0} : X → Y
+let B := Subspace(L,j0)
+let h0 := {0 ↦ 1, 1 ↦ 1} : X → Y
+let h := NonexpansiveMap(B.obj(),L,h0)
+let k := B.factor(h)

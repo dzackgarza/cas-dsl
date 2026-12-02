@@ -931,7 +931,17 @@ For the affine fibre controls, PolynomialMap(R,A,{"t" ↦ a}) denotes the actual
   is its forgetful action. MetricSpace(X,d) requires a nonnegative,
   symmetric, separating distance satisfying the triangle inequality;
   NonnegativeReals is the actual ordered subtype of ℝ. Product(M,N)
-  retains the max-metric product and projections. distance is the
+  retains the max-metric product and projections (the empty product is
+  the selected singleton with zero distance). Subspace(M,j) takes a
+  selected injective set map j:J→U(M); its obj() has carrier J and
+  distance d_M(j(x),j(y)), not a metric chosen from its cardinality or
+  topology. Its inclusion() is the isometric arrow with underlying j.
+  For a nonexpansive h:H→M whose underlying map lands in im(j),
+  factor(h) retains the unique nonexpansive lift through that inclusion;
+  reject a noninjective j or a factor whose image is not contained.
+  The induced topology of this subspace agrees with the topological
+  subspace along the same selected j via the isomorphism with underlying
+  identity on J; retain both maps and the inclusion equation. distance is the
   selected distance evaluated at the two points, with its real
   inclusion when compared in ℝ; OpenBall uses strict inequality.
   IsNonexpansive(M,N,f) decides the distance inequality on all pairs of
