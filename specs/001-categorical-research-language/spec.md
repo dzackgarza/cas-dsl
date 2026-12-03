@@ -37,10 +37,13 @@ selected original set/cardinal and ring statements, and negative controls.
 1. Given the real category implementations, when the researcher asserts
    `|(ℤ/4)^3| = 64` and `2 · 3 = 6 in ℤ`, both hold by registered computation;
    numerals, multiplication and equality use the actual categorical constructions.
-2. Given a named finite product or power, later cardinality and property operations use
+2. Given distinct finite isomorphisms with the same endpoints, retain both
+   map pairs and transport each to the common cardinal equality arrow.
+   Reject both invalid inverse cases in [frontier A](category-versions.md#a-finite-mathematical-interface).
+3. Given a named finite product or power, later cardinality and property operations use
    the retained object, structural transport and target constructor. Infinite and empty
    cases retain their actual cardinal meanings.
-3. Given no implementation, the same meaningful request fails with NoImplementation;
+4. Given no implementation, the same meaningful request fails with NoImplementation;
    given genuinely unagreed routes, the source call fails with AmbiguousRoute before
    any leaf call. A failed cell leaves earlier objects unchanged.
 

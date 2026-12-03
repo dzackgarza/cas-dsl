@@ -85,6 +85,9 @@ let target0 := {"p" ↦ "s", "q" ↦ "q", "r" ↦ "r", "s" ↦ "p"} : Y → Y
 let t := PermutationPoint(A,a0)
 test pointed_stab.relabel "Transport to disjoint labels and back along the selected inverse":
   assert PermutationMap(B,alpha(t)) = target0
+  assert PermutationMap(B,alpha(t)) ∘ l = l ∘ PermutationMap(A,t)
+  assert (l ∘ a0) ∘ li = PermutationMap(B,alpha(t))
+  assert li ∘ (l ∘ a0) = PermutationMap(A,t)
   assert beta ∘ alpha = id(A)
   assert alpha ∘ beta = id(B)
 

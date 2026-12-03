@@ -358,8 +358,23 @@ let r=(0 1 2) and s=(0 1). The composite s∘r=(1 2), whereas r∘s=(0 2).
 The inverse of s∘r is r⁻¹∘s⁻¹, with the same graph (1 2).
 CoreMap(X,Y,f,g) requires g:Y→X at the exact selected endpoints and
 both inverse equations; equal cardinalities of a different carrier do
-not supply that typing. Distinct core maps at the same endpoints remain
-distinct selections; aliasing one binding does not select another map.
+not supply that typing.
+In sets-maps-v0.cas, map e along «fun.sets.cardinality»() applies the
+registered functor Core(Sets)→Cardinals to the selected core arrow e.
+The result is the equality arrow of the two cardinal objects; source()
+and target() are its actual categorical endpoints. The displayed identity
+uses the equality of those objects. The first checked-API and public
+session cases retain e.forward() and e.backward(); inspect the actual
+typed application to verify that e is the supplied argument to the
+formal functor action. Equality in a discrete category alone cannot
+distinguish different isomorphisms with equal cardinal image.
+Reject core-inverse-endpoints.cas and core-noninverse-maps.cas at this
+admission boundary: the latter supplies two bijections of the correct
+types whose composites are transpositions, not identities. Distinct core
+maps at the same endpoints remain distinct selections; in sets-maps-v0.cas
+the second isomorphism uses the swapped graph and its actual inverse.
+Their cardinal images agree but their forward and inverse maps do not.
+Aliasing one binding does not select another map.
 These are the mathematical constructors and projections
 of the actual category and its morphisms, not new engine types. The selected
 wedge is the coproduct in pointed sets, with the given two base points

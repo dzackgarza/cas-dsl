@@ -40,8 +40,10 @@ there once. No second hand-authored schema.
 | Lifetime | Explicit live connection, capture/handle ownership, disposal, close, suspended/deferred calls and resume; no implicit retry/replay or acceptance of stale handles. |
 
 The exact versioned wire contract is frozen by the first real Lean client ↔
-actual Sets/Cardinals leaf execution: handshake, construction of a finite symbolic set,
-cardinality, retained handle use, empty manifest, malformed reply, process
+actual finite Sets/Core(Sets)/Cardinals execution: handshake, finite symbolic
+set construction, cardinality and the selected isomorphism/cardinality
+transport in [frontier A](../category-versions.md#a-finite-mathematical-interface),
+retained handle use, empty manifest, malformed reply, process
 failure and close/restart. Pin the tested contract commit and compatible shared
 Lean/Mathlib tuple. Freeze the public data/protocol interface, not a permanently
 fixed list of categories. New declarations and leaf versions use that interface.

@@ -12,7 +12,7 @@ The initial product is the ordinary categorical construction calculus across a b
 `LeanCategories.Catalogue` declarations, not an export interpreter. Build a persistent
 Lean session whose checked invocation API can be used directly from Lean.
 Reuse `CasContract.Registration`, `CasContract.Port` and `CasContract.Failure` from
-lean-cas-dsl-leaf-contracts; add the released contract as a direct Lake dependency.
+lean-cas-dsl-leaf-contracts as a direct Lake dependency, co-developing the initial interface and pinning the tested release as described below.
 Select the existing `Conn`, frame codecs and Lean `IO.Process.spawn` for
 initial transport. Use ordinary typed Lean calls, not a second VM or host wire
 protocol. The [runtime decision and alternatives](research.md#runtime-placement)
@@ -20,7 +20,7 @@ record why a separate Rust host is not selected, including lean-rs, lean-rs-host
 and Telltale. If native hosting becomes necessary, use compatible existing
 bindings to the same checked Lean API; no second mathematical runtime.
 
-**Leaf implementation**: import the released category interface and an existing
+**Leaf implementation**: import the category interface (co-developed for the initial release, released thereafter) and an existing
 CAS/library in the engine's natural language. Bind its constructors, maps,
 operations and structural actions to native engine calls, using reusable
 argument/result codecs, handle storage, registration and invocation from the
@@ -44,23 +44,10 @@ no archived checkout or separate Lean/Mathlib installation.
    and the supplemental category-version and [spike-recovery source cases](../../tests/spike/README.md). These are independently true
    mathematical questions (plus explicitly designated negative controls). Define
    their meaning before building code; preserve their assertions.
-2. Finish and release the kernel–leaf contract at its owning repository: one
-   versioned typed category interface and wire protocol, actual data shapes,
-   request/reply/error/handle/capture/lifetime semantics, exact input form and
-   selected realization. Retain published cas-computation/2 if it suffices; do not
-   invent a competing protocol. Fix the shared dependency tuple. Verify the real
-   Lean client ↔ first actual category leaf handshake and complete request/reply/error/handle path
-   using the actual first category. Pin the tested contract commit/version. This is
-   the first implementation task, not a claimed existing freeze. The freeze is
-   ordinary versioned API compatibility, not credential isolation or a seal.
-   Subsequent new categories add mathematical interfaces through the same contract.
-3. Use the checked Lean invocation API directly with the first real leaf. The
-   unpretty interface is acceptable: give actual formal declarations, parameters,
-   checked arguments and selected operations to the runtime. No .cas parser or
-   pretty printer is a prerequisite. Observe the actual mathematical result, not a
-   synthetic substitute. Then implement generic elaboration of the frozen source
-   syntax. Run the same literal .cas cases through the public session; never change
-   the questions to fit the implementation.
+2. Co-develop T002, the initial checked Lean API of T003 and the first finite category implementations against the actual typed contract. Use cas-computation/2 if sufficient, with one compatible Lean/Mathlib tuple.
+   Exercise the [first finite computation and transport](category-versions.md#a-finite-mathematical-interface) directly through Lean, including the real connection, retained results and failure controls in the [execution contract](contracts/execution.md).
+   Release and pin the jointly tested interface only after these checks; neither the complete kernel nor the surface reader precedes this release. Freeze ordinary versioned API compatibility, not credentials or a fixed list of categories.
+3. Implement generic elaboration of the fixed syntax over that same checked API. Run the same literal questions through the public session; do not change them to fit the implementation.
 
 ## Mathematical interpretation
 
@@ -100,7 +87,7 @@ Every category has its own version-tagged categorical mathematical API specifica
 the same native CAS routines as other leaves. The common kernel develops
 with these real consumers, not as successive subject-specific components.
 
-Establish each version's checked mathematical declarations and computational obligations at lean-categories, then bind the published concrete contract at lean-cas-dsl-leaves ([#8](https://github.com/dzackgarza/lean-cas-dsl-leaves/issues/8)). Co-develop the actual dependencies as above. Execute the complete version through the real leaf and same public DSL; outside its concrete port domains, missing implementations are not type errors.
+Establish each version's checked mathematical declarations and computational obligations at lean-categories, then bind the concrete category interface at lean-cas-dsl-leaves, using the contract co-developed for the initial finite slice and released thereafter by lean-cas-dsl-leaf-contracts ([#8](https://github.com/dzackgarza/lean-cas-dsl-leaves/issues/8)). Co-develop the actual dependencies as above. Execute the complete version through the real leaf and same public DSL; outside its concrete port domains, missing implementations are not type errors.
 
 The public DSL implementation follows the direct runtime path, rather than
 blocking category work on parser completeness. Add the generic reader, dependent
@@ -121,8 +108,8 @@ At the first finite core/diagram interface, exercise the retained-selection
 mechanism with two independent occurrences of the same construction,
 an alias and a repeated projection. Use a controlled protocol peer to
 distinguish returned handles and check exact selected inputs to subsequent
-calls. Separately execute the real finite core composition and mismatched
-inverse-endpoint cases. This recovers the archived occurrence and inverse
+calls. Separately execute the initial real core cases in frontier A
+and the full noncommuting core composition control at T005. This recovers the archived occurrence and inverse
 regressions without building a lift-specific evaluator or waiting for the
 formed-mathematics frontier.
 
