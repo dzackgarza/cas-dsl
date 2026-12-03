@@ -107,7 +107,7 @@ specification work with engine smoke tests or an implementation spike. Task numb
 
 - [ ] T004 Deliver `cat.sets@0` at its mathematical and computational owners; execute its specified independent acceptance.
 - [ ] T057 Deliver `cat.arrows_sets@0` at its mathematical and computational owners; execute its specified independent acceptance.
-- [ ] T013 Deliver `cat.subobjects_sets@0` at its mathematical and computational owners; execute its specified independent acceptance.
+- [ ] T013 Deliver `cat.subobjects_sets@0` at its mathematical and computational owners; execute its specified independent acceptance. With T007 (Sets@1), T057 (Arrows(Sets)@0), T127 (the mono slice interface) and the image/mono-factor portion of T135, execute finite-subobject-actions-v0.cas and reject noncommuting-subobject-square.cas. Establish the actual fixed-ambient fibre adjunction and comparisons at lean-categories; reuse the selected image, pullback and mono-factor machinery and generic arrow squares for its actual unit/counit, inverse transposes, both triangles and naturality, rather than a separate subset or adjunction evaluator (FR-003, FR-004, FR-007).
 - [ ] T058 Deliver `cat.core_subobjects_sets@0` at its mathematical and computational owners; execute its specified independent acceptance.
 - [ ] T059 Deliver `cat.subsets.point_predicates@0` at its mathematical and computational owners; execute its specified independent acceptance.
 - [ ] T060 Deliver `cat.subsets.subset_predicates@0` at its mathematical and computational owners; execute its specified independent acceptance.

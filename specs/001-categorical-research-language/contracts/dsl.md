@@ -139,6 +139,28 @@ Finite literals over Symbols also support the binary operations on their
 finite extents without enumerating Symbols or computing its top.
 The finite and named/symbolic domains are separated in the category versions.
 
+For actual monos inc:S↪X and j:T↪Y, the ascription
+`inc in Subobjects(Sets)` selects the mono-arrow object, not just its extent.
+An `ArrowMap(inc,j,a,f) in Hom(S0,T0)` between these selected objects
+requires f∘inc=j∘a. With f=id(X) this is a fixed-ambient factor.
+The finite image/preimage adjunction uses ImageFactorization(f∘inc)
+and Pullback(f,j) with the supplied mono. Its unit and counit are the
+actual factors into the selected pullback and through the selected
+target mono, respectively. A square transposes in either direction by
+the existing pullback mediator or FactorThroughMono. `MonoOver(X)`
+denotes the full subcategory of Sets/X on mono structure maps; a
+`SliceObject(X,inc) in MonoOver(X)` retains the selected mono.
+`SubobjectAdjunction(f)` is the declared image/pullback adjunction
+MonoOver(X) ⇄ MonoOver(Y); use the same generic left/right, unit,
+counit, transpose/untranspose and coherent selected functor values
+as for SliceAdjunction below. Its structure() and underlying()
+projections are inherited from the actual slice, not new ports.
+The classified extents use DirectImage and InverseImage. Distinct mono presentations
+of an equal extent compare by inverse factors over the ambient, not
+by object identity. The fixture finite-subobject-actions-v0.cas checks
+both transposes and unit/counit with noninjective nonsurjective f;
+reject noncommuting-subobject-square.cas.
+
 ## Selected finite algebraic structures
 
 The independent source file tests/category-versions/algebra-v0.cas exercises

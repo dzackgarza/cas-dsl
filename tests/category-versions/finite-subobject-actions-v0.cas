@@ -1,0 +1,91 @@
+-- Noninjective, nonsurjective f and deliberately relabeled selected monos.
+let X := Fin(4) in Sets
+let Y := Fin(3) in Sets
+let A := Fin(1) in Sets
+let B := Fin(2) in Sets
+let f := {0 ↦ 0, 1 ↦ 0, 2 ↦ 1, 3 ↦ 1} : X → Y
+let inc := {0 ↦ 1} : A → X
+let j := {0 ↦ 2, 1 ↦ 0} : B → Y
+let S := inc in Subobjects(Sets)
+let T := j in Subobjects(Sets)
+let a := FactorThroughMono(j,f ∘ inc)
+let m := ArrowMap(inc,j,a,f) in Hom(S,T)
+let F := ImageFactorization(f ∘ inc)
+let U := F.inclusion() in Subobjects(Sets)
+let v := FactorThroughMono(F.inclusion(),f ∘ inc)
+let b := FactorThroughMono(j,F.inclusion())
+let m1 := ArrowMap(F.inclusion(),j,b,id(Y)) in Hom(U,T)
+test finite_subobjects.image_transpose "The selected image factor recovers the original square":
+  assert m.left() = a
+  assert m.right() = f
+  assert a(0) = 1 in B
+  assert v = F.projection()
+  assert m1.left() ∘ F.projection() = a
+  assert j ∘ m1.left() = F.inclusion()
+let C := Pullback(f,j)
+let p := C.leg(0)
+let r := C.leg(2)
+let P := p in Subobjects(Sets)
+let u := C.factor(inc,a)
+let m2 := ArrowMap(inc,p,u,id(X)) in Hom(S,P)
+test finite_subobjects.pullback_transpose "The actual pullback mono and transpose retain both components":
+  assert |C.obj()| = 2
+  assert f ∘ p = j ∘ r
+  assert p ∘ m2.left() = inc
+  assert r ∘ m2.left() = a
+  assert C.factor(p,r) = id(C.obj())
+let H := Pullback(f,F.inclusion())
+let eta := H.factor(inc,F.projection())
+let K := ImageFactorization(f ∘ p)
+let eps := FactorThroughMono(j,K.inclusion())
+test finite_subobjects.unit_counit "The actual unit includes into the saturated preimage; counit omits the missing target":
+  assert |H.obj()| = 2
+  assert H.leg(0) ∘ eta = inc
+  assert H.leg(2) ∘ eta = F.projection()
+  assert |K.obj()| = 1
+  assert j ∘ eps = K.inclusion()
+  assert eps ∘ K.projection() = r
+let d := DirectImage(f)
+let pre := InverseImage(f)
+let AA := {1} in 𝒫(X)
+let BB := {0, 2} in 𝒫(Y)
+let CC := {1, 2} in 𝒫(Y)
+test finite_subobjects.classification "Image and preimage on classified extents distinguish both sides of adjunction":
+  assert d(AA) = {0} in 𝒫(Y)
+  assert pre(BB) = {0, 1} in 𝒫(X)
+  assert (d(AA) ⊆ BB) = true
+  assert (AA ⊆ pre(BB)) = true
+  assert (d(AA) ⊆ CC) = false
+  assert (AA ⊆ pre(CC)) = false
+  assert pre(d(AA)) = {0, 1} in 𝒫(X)
+  assert d(pre(BB)) = {0} in 𝒫(Y)
+
+-- The actual adjunction on the mono slices, not just the extent inequality.
+let SX := SliceObject(X,inc) in MonoOver(X)
+let TY := SliceObject(Y,j) in MonoOver(Y)
+let J := SubobjectAdjunction(f)
+let L := J.left()
+let R := J.right()
+let LS := L(SX)
+let RT := R(TY)
+let c := FactorThroughMono(j,LS.structure())
+let lhs := SliceMap(LS,TY,c) in Hom(LS,TY)
+let rhs := J.transpose(lhs)
+let toF := FactorThroughMono(F.inclusion(),LS.structure())
+let fromF := FactorThroughMono(LS.structure(),F.inclusion())
+let toC := FactorThroughMono(p,RT.structure())
+let fromC := FactorThroughMono(RT.structure(),p)
+test finite_subobjects.actual_adjunction "Compare independent choices and transpose in the selected mono fibres":
+  assert toF ∘ fromF = id(F.obj())
+  assert fromF ∘ toF = id(LS.underlying())
+  assert toC ∘ fromC = id(C.obj())
+  assert fromC ∘ toC = id(RT.underlying())
+  assert RT.structure() ∘ rhs.underlying() = inc
+  assert r ∘ toC ∘ rhs.underlying() = a
+  assert J.untranspose(rhs) = lhs
+  assert J.counit(LS) ∘ L(J.unit(SX)) = id(LS)
+  assert R(J.counit(TY)) ∘ J.unit(RT) = id(RT)
+let SY := SliceObject(X,id(X)) in MonoOver(X)
+let t := SliceMap(SX,SY,inc) in Hom(SX,SY)
+test finite_subobjects.naturality "Image and pullback actions use the actual selected unit naturality":
+  assert J.unit(SY) ∘ t = R(L(t)) ∘ J.unit(SX)
