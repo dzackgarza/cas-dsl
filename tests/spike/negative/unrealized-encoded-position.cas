@@ -1,0 +1,5 @@
+let X := Fin(2) in Sets
+let N := ℕ in Sets
+let e := {0 ↦ 5, 1 ↦ 2} : X → N
+let E := EncodedFinite(X,e)
+let x := E[0]

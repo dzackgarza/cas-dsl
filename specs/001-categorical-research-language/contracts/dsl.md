@@ -413,7 +413,7 @@ forms specify the mathematical reading; they are not names of private
 engine methods. Register their actual declarations at lean-categories
 before implementing their corresponding leaf ports.
 
-- A declared ranked set admits indexing at its actual realized positions.
+- A declared ranked or encoded set admits indexing at its actual realized positions, the image of the selected encoding in ℕ. For a general Encodable use Mathlib decode₂, not the domain of raw decode: decode is required to undo encode but may return extra values outside its image. The formal owner must correct realizedPositions/nthMap and establish the two inverse equations on the image before exposing general indexing. `EncodedFinite(X,e)` selects the existing Encodable structure from the supplied finite injective graph e:X→ℕ and the inverse of its image factorization; it requires that actual graph and injection evidence. `RealizedPositions(E)` reads obj.enumerated_sets.realized_positions, with its selected subtype inclusion into ℕ. Membership reads the image subobject via that inclusion, and a natural supplied to nth must lift to that actual subtype; neither operation uses a contiguous rank range. The index map still returns a natural, with its unique factor through the image inclusion when that lift is required. No new computational protocol or implicit ranking choice is involved.
   X[k] is application of the selected nth map, not a polynomial constructor
   in that reading. RankedIntegers() and RankedRationals() denote
   EnumeratedSetCat objects with the chosen Mathlib Denumerable.ofNat
