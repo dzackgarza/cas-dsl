@@ -229,3 +229,5 @@ The [noncommuting subobject square](negative/noncommuting-subobject-square.cas) 
 The [noncommuting subquotient span](negative/noncommuting-subquotient-span.cas) must reject: its quotient square commutes, but its ambient component sends an included point outside the selected image.
 
 The [uncountable refinement](negative/uncountable-refinement.cas) must reject countability of the actual real carrier with mathematical negative evidence before leaf dispatch, once the later real-carrier domain is admitted; not a missing-realization or unknown result. The finite countability introduction does not depend on this later real domain.
+
+The [zero source base power-map control](negative/zero-source-base-power-map.cas) admits both input cardinal inequalities but rejects the proposed arrow operation at mathematical admission, not by dispatch: its hypothetical endpoints are 1 and 0. The positive arithmetic and ordinal-to-cardinal arrow continuations are in [ordered-cardinals-ordinals-v0.cas](../category-versions/ordered-cardinals-ordinals-v0.cas).

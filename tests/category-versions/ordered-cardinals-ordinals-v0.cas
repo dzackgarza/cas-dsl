@@ -88,3 +88,33 @@ test ordered_rankings.core "Actual selected order comparison is an inverse pair 
   assert wb ∘ wa = id(Q)
   assert wa ∘ wb = id(P)
   assert (map c0 along OrderTypeFunctor()) = OrderArrow(Ordinal(3),Ordinal(3))
+
+
+-- Joint natural arithmetic acts on actual inequality arrows.
+let wp := OrdinalSum(w, Ordinal(1))
+let oa := OrderArrow(two,w)
+let ob := OrderArrow(w,wp)
+let oc := OrderArrow(Ordinal(1),two)
+let od := id(two)
+let sm := NaturalOrdinalSumMap(oa,oc)
+let sn := NaturalOrdinalSumMap(ob,od)
+let pm := NaturalOrdinalProductMap(oa,oc)
+let pn := NaturalOrdinalProductMap(ob,od)
+let w2 := OrdinalProduct(w,two)
+test ordinals.natural_arrow_actions "Natural operations retain their exact ordinal endpoints":
+  assert sm = OrderArrow(Ordinal(3),OrdinalSum(w,two))
+  assert sn = OrderArrow(OrdinalSum(w,two),OrdinalSum(w,Ordinal(3)))
+  assert pm = OrderArrow(two,w2)
+  assert pn = OrderArrow(w2,OrdinalSum(w2,two))
+  assert sn ∘ sm = NaturalOrdinalSumMap(ob ∘ oa,od ∘ oc)
+  assert pn ∘ pm = NaturalOrdinalProductMap(ob ∘ oa,od ∘ oc)
+  assert NaturalOrdinalSumMap(oa,oc,od) = OrderArrow(Ordinal(5),OrdinalSum(w,Ordinal(4)))
+  assert NaturalOrdinalProductMap(oa,oc,od) = OrderArrow(Ordinal(4),OrdinalProduct(w,Ordinal(4)))
+  assert NaturalOrdinalSumMap() = id(Ordinal(0))
+  assert NaturalOrdinalProductMap() = id(Ordinal(1))
+let C := OrdinalsCard()
+test ordinals.cardinal_arrow_action "A nonidentity ordinal arrow can have identity cardinal image":
+  assert (map oa along C) = OrderArrow(2 in Cardinalities,ℵ₀ in Cardinalities)
+  assert (map ob along C) = id(ℵ₀ in Cardinalities)
+  assert (map (ob ∘ oa) along C) = (map ob along C) ∘ (map oa along C)
+  assert w < wp

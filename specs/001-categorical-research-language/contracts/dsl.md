@@ -734,7 +734,16 @@ For the affine fibre controls, PolynomialMap(R,A,{"t" ↦ a}) denotes the actual
   finite ordinal; FirstInfiniteOrdinal() is ω. OrdinalProduct,
   NaturalOrdinalProduct and OrdinalPower are the ordinary product,
   Hessenberg product and ordinary exponentiation, not cardinal operations.
-  OrdinalCardinal uses the actual ordinal-to-cardinal order functor.
+  OrdinalSum and NaturalOrdinalSum are the ordinary and Hessenberg sums.
+  NaturalOrdinalSumMap and NaturalOrdinalProductMap apply the actual
+  registered natural sum/product maps on two ordinal inequality arrows; other finite arities use the
+  registered list maps with the same ordered family of arrows (in
+  particular the empty list gives identity at 0 and 1).
+  OrdinalsCard() names fun.ordinals.card; OrdinalCardinal uses its object
+  action, while map along OrdinalsCard() uses its actual arrow action.
+  It can identify distinct ordinal endpoints without identifying the
+  original ordinal arrows. CardinalPowerMap rejects the zero-source-base
+  control before dispatch (0^0=1>0^1=0).
   OrderType and OrderComparison on an admitted finite well-order retain
   its ordinal and its order isomorphism to the increasing Fin(n);
   RankedFin(n) selects that increasing ranking and inverse.
