@@ -1,0 +1,11 @@
+let A := Fin(2) in Sets
+let X := Fin(3) in Sets
+let Y := Fin(4) in Sets
+let ix := {0 ↦ 0, 1 ↦ 2} : A → X
+let iy := {0 ↦ 0, 1 ↦ 3} : A → Y
+let F := CosliceObject(A,ix)
+let G := CosliceObject(A,iy)
+let f := {0 ↦ 0, 1 ↦ 1, 2 ↦ 3} : X → Y
+let g := {0 ↦ 0, 1 ↦ 2, 2 ↦ 3} : X → Y
+let E := Equalizer(CosliceMap(F,G,f),CosliceMap(F,G,g))
+let bad := E.factor(id(F))

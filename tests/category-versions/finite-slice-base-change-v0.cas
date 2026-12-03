@@ -111,3 +111,73 @@ test finite_relative.coslice.coproduct "Exactly four classes and their actual co
   assert c ∘ c0 = m
   assert c ∘ c1 = id(Ip)
   assert C.factor(c0, c1) = id(C.obj())
+
+-- Connected shapes use the carrier construction, but retain the arrow to/from the base.
+let Y := Fin(4) in Sets
+let py := {0 ↦ 0, 1 ↦ 0, 2 ↦ 0, 3 ↦ 1} : Y → B
+let px := {0 ↦ 0, 1 ↦ 0, 2 ↦ 1} : X → B
+let SX := SliceObject(B,px)
+let SY := SliceObject(B,py)
+let sfraw := {0 ↦ 0, 1 ↦ 1, 2 ↦ 3} : X → Y
+let sgraw := {0 ↦ 1, 1 ↦ 2, 2 ↦ 3} : X → Y
+let sf := SliceMap(SX,SY,sfraw)
+let sg := SliceMap(SX,SY,sgraw)
+let Cq := Coequalizer(sf,sg)
+let cq := Cq.leg(1)
+let cqu := cq.underlying()
+let cf := Cq.factor(SliceMap(SY,SliceObject(B,id(B)),py))
+test finite_relative.slice.coequalizer "The carrier coequalizer retains its descended nonconstant structure":
+  assert |Cq.obj().underlying()| = 2
+  assert cq ∘ sf = cq ∘ sg
+  assert cqu(0) = cqu(1)
+  assert cqu(1) = cqu(2)
+  assert cqu(2) ≠ cqu(3)
+  assert Cq.obj().structure() ∘ cqu = py
+  assert cf.underlying() = Cq.obj().structure()
+  assert cf.underlying() ∘ cqu = py
+  assert Cq.factor(cq) = id(Cq.obj())
+
+let ix := {0 ↦ 0, 1 ↦ 2} : A → X
+let iy := {0 ↦ 0, 1 ↦ 3} : A → Y
+let CX := CosliceObject(A,ix)
+let CY := CosliceObject(A,iy)
+let ff := {0 ↦ 0, 1 ↦ 1, 2 ↦ 3} : X → Y
+let gg := {0 ↦ 0, 1 ↦ 2, 2 ↦ 3} : X → Y
+let cf0 := CosliceMap(CX,CY,ff)
+let cg0 := CosliceMap(CX,CY,gg)
+let Eq := Equalizer(cf0,cg0)
+let eq := Eq.leg(0)
+let equ := eq.underlying()
+let ci := CosliceObject(A,id(A))
+let cm := CosliceMap(ci,CX,ix)
+let ef := Eq.factor(cm)
+test finite_relative.coslice.equalizer "The two marked points survive with their actual induced arrow":
+  assert |Eq.obj().underlying()| = 2
+  assert cf0 ∘ eq = cg0 ∘ eq
+  assert equ ∘ Eq.obj().structure() = ix
+  assert eq ∘ ef = cm
+  assert ef.underlying() = Eq.obj().structure()
+  assert Eq.obj().structure()(0) ≠ Eq.obj().structure()(1)
+  assert Eq.factor(eq) = id(Eq.obj())
+
+let ST := Product() in Slice(Sets,B)
+let SI := Coproduct() in Slice(Sets,B)
+let CT := Product() in Coslice(Sets,A)
+let CI := Coproduct() in Coslice(Sets,A)
+let st := ST.factor(F)
+let si := SI.factor(F)
+let ct := CT.factor(I)
+let cinit := CI.factor(I)
+test finite_relative.nullary "Only the correctly oriented carrier constructions retain the nontrivial base":
+  assert |ST.obj().underlying()| = 2
+  assert |SI.obj().underlying()| = 0
+  assert |CT.obj().underlying()| = 1
+  assert |CI.obj().underlying()| = 2
+  assert ST.obj().structure() ∘ st.underlying() = p
+  assert p ∘ si.underlying() = SI.obj().structure()
+  assert ct.underlying() ∘ i = CT.obj().structure()
+  assert cinit.underlying() ∘ CI.obj().structure() = i
+  assert ST.factor(ST.obj()) = id(ST.obj())
+  assert SI.factor(SI.obj()) = id(SI.obj())
+  assert CT.factor(CT.obj()) = id(CT.obj())
+  assert CI.factor(CI.obj()) = id(CI.obj())

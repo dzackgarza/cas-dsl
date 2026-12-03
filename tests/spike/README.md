@@ -127,6 +127,8 @@ mathematical value such as zero or an execution gap in a valid operation.
 | core-inverse-endpoints.cas | Reject the inverse with source C rather than B, even though both have two elements. No core map is admitted. |
 | noncommuting-slice-triangle.cas | Reject the identity of the common carrier as a map between the selected different arrows over B: q ∘ id ≠ p, already at point 0. No slice map is admitted. |
 | noncommuting-coslice-triangle.cas | Reject the identity of the common carrier under A: id ∘ i ≠ j at point 1. No coslice map is admitted. |
+| non-coequalizing-slice-factor.cas | Reject the identity of the target slice object as a coequalizer factor: its composites with the parallel maps differ at 0. |
+| non-equalizing-coslice-factor.cas | Reject the identity of the source coslice object as an equalizer factor: the parallel composites differ at 1. |
 | noncommuting-affine-triangle.cas | Reject the carrier identity over Spec ℚ[t]: the two structure arrows have pullbacks t↦x² and t↦x, which disagree in ℚ[x]. No relative scheme map is admitted. |
 | nonconstant-quotient-descent.cas | Reject the identity on Fin(4) as a descent through the quotient identifying 0, 1 and 2: id ∘ a ≠ id ∘ b. No factor is admitted. |
 | nonpointed-identity.cas | Reject the identity between distinct marked points of the same carrier: id(X) ∘ x ≠ y. No pointed map is admitted. |

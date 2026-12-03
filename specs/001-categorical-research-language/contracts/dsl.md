@@ -306,8 +306,21 @@ uses the pullback of the two defining arrows, with both legs lifted
 over B; Coproduct(I,Ip) in A/Sets uses the pushout of the two defining
 arrows, with both injections lifted under A. Their obj(), leg() and
 factor() are the ordinary selected diagram interface, not distinct
-relative computation ports. The induced structure map is either
-composite of a defining leg with the corresponding base arrow.
+relative computation ports. For limits over B, the structure map is the common composite to B;
+for colimits under A it is the common composite from A. For the
+opposite orientations the structure map is the unique induced mediator:
+a slice colimit has the map to B induced by its cocone, while a coslice
+limit has the map from A induced by its cone. In particular, the slice
+coequalizer descends the actual target structure map along the quotient;
+the coslice equalizer factors the actual source structure map through
+the inclusion. Reject non-coequalizing and non-equalizing factors even
+when they are otherwise valid triangles. For an empty diagram, explicitly
+qualify the selected family by `Slice(Sets,B)` or `Coslice(Sets,A)` (the
+registered generic slice/coslice constructors with the actual base point).
+The slice terminal is id_B, its initial is ∅→B; the coslice initial is
+id_A, its terminal is A→1. These are the nullary Product/Coproduct and
+factor interface, not new category-specific ports. No implicit choice of
+base from the carrier or from a previous operation is permitted.
 Exercise the unit and counit on both sides of each adjunction:
 the triangle equations and naturality compare actual selected arrows
 at those coherent endpoints. The product factor from the five explicitly
