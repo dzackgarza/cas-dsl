@@ -118,6 +118,7 @@ mathematical value such as zero or an execution gap in a valid operation.
 | noncontinuous-identity.cas | Reject the proposed continuous arrow: the inverse image of the Sierpiński open singleton is not open in the indiscrete source. |
 | non-equalizing-topology-factor.cas | Reject the identity factor of a continuous equalizer: both arrows are continuous but disagree at 0. |
 | noninjective-fixed-subset-action.cas | Reject the proposed fixed-cardinality subset action: its map identifies distinct source elements and is not a mono. |
+| noninjective-zero-subset-action.cas | Reject the same nonmono at arity zero after both singleton-family assertions succeed; a well-defined map on those families does not admit the supplied source arrow. |
 | nonunital-monoid-map.cas | Reject the supplied multiplication-preserving constant map: it sends the selected unit to the absorbing nonunit. |
 | monoid-algebra-antipode.cas | Reject the antipode request: the selected absorbing idempotent is group-like but not invertible, so this bialgebra cannot be Hopf. |
 | singular-inverse.cas | Rejection of the demanded inverse: the matrix does not admit the required units refinement. |
