@@ -76,7 +76,7 @@ uses higher comparisons and fibration transport, and calculates with formed latt
 RX01–RX08 and both RX-LIFT files in full.
 **Acceptance Scenarios**:
 1. Given independently justified classifier evidence, refine the binding without losing
-   its identity or other selected structures. True, false and unknown remain distinct.
+   its identity or other selected structures. True, false and unknown remain distinct. The [countable classifier control](../../tests/category-versions/countable-actions-v0.cas) transports finite and enumerated carriers and noninjective maps into the full subcategory, preserving the actual composite and selected product factors; countability does not select an enumeration.
 2. Given distinct presentations of F₉ or multiple structural routes, use the actual
    comparison, direction, map action and higher data; reject unresolved ambiguity.
 3. Given the prescribed MonoLift, each of its four stages consumes the actual preceding

@@ -11,3 +11,14 @@ test mixed_products.second_leg "The actual pairing projects to the given integer
   assert P.leg(1) ∘ m = h
 test mixed_products.empty_factor "A product with an empty factor is empty even with an infinite factor":
   assert |Fin(0) × ℤ| = 0
+test mixed_products.rational_zero_power "The zero-fold product of a countable carrier is a singleton":
+  assert |ℚ^0| = 1
+let XC := Fin(2) in CountableSets
+let ZC := ℤ in CountableSets
+let hc := {0 ↦ -3, 1 ↦ 7} : XC → ZC
+let PC := Product(XC,ZC)
+let mc := PC.factor(id(XC),hc)
+test mixed_products.countable_lift "The selected countable product keeps its actual two projections":
+  assert |PC.obj()| = ℵ₀
+  assert PC.leg(0) ∘ mc = id(XC)
+  assert PC.leg(1) ∘ mc = hc

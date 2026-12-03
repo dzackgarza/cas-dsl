@@ -746,7 +746,7 @@ For the affine fibre controls, PolynomialMap(R,A,{"t" ↦ a}) denotes the actual
   arrow in the wide subcategory exactly when it is monotone for the
   two selected encodings. EnumeratedMonotoneInclusion() and
   EnumeratedMonotoneToWellOrdered() name the registered inclusion and
-  induced-order functors; EnumeratedToSets() and WellOrderedToSets() name
+  induced-order functors; FiniteToCountable() and EnumeratedToCountable() name the existing registered source-owned lifts; CountableToSets() names the classifier forget[clf.sets.countable]. In countable-actions-v0.cas their object action retains the actual underlying carrier and their arrow action retains the supplied function, including noninjective arrows. These are registered readings, not native computations or selections of a ranking. The refinement X in CountableSets requires Countable X of that actual carrier; at the admitted real-carrier frontier uncountable-refinement.cas is invalid by the uncountability of ℝ, not a failed provider lookup. For countable endpoints Product selects the lift of the actual set product, with actual countability evidence and projections/mediator; its forgetful comparison uses the retained set product. EnumeratedToSets() and WellOrderedToSets() name
   the existing classifier projection `forget[clf.sets.enumerated]` and
   registered `fun.well_ordered_sets.sets`, respectively. `view E along EnumeratedMonotoneToWellOrdered()`
   uses E admitted in EnumeratedMonotoneSets (the same objects as

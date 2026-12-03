@@ -1,0 +1,56 @@
+let X := Fin(3) in FiniteSets
+let Y := Fin(2) in FiniteSets
+let f := {0 ↦ 0, 1 ↦ 1, 2 ↦ 1} : X → Y
+let g := {0 ↦ 1, 1 ↦ 0} : Y → Y
+let F := FiniteToCountable()
+let U := CountableToSets()
+let A := view X along F
+let B := view Y along F
+let a := map f along F
+let b := map g along F
+let S := Fin(3) in Sets
+let T := Fin(2) in Sets
+let h := {0 ↦ 1, 1 ↦ 0, 2 ↦ 0} : S → T
+let SA := view A along U
+let bf := map (g ∘ f) along F
+let underlyingComposite := map (b ∘ a) along U
+test countable_actions.finite "Finite evidence yields countability without an enumeration":
+  assert |A| = 3
+  assert |B| = 2
+  assert SA = S
+test countable_actions.composite "Noninjective functions are admitted; actual composite survives":
+  assert bf = b ∘ a
+  assert underlyingComposite = h
+let E := RankedFin(3)
+let R := RankedFin(2)
+let q := {0 ↦ 0, 1 ↦ 1, 2 ↦ 1} : S → T
+let e := EnumeratedMap(E,R,q)
+let V := EnumeratedToCountable()
+let ec := map e along V
+let eu := map ec along U
+let CE := view E along V
+let SE := view CE along U
+test countable_actions.enumerated "The chosen encoding is forgotten, not used as the morphism":
+  assert eu = q
+  assert SE = S
+let P := Product(A,B)
+let m := P.factor(id(A),a)
+let p0 := P.leg(0)
+let p1 := P.leg(1)
+let p := map p0 along U
+let r := map p1 along U
+let n := map m along U
+test countable_actions.product "The countable product retains both actual legs and mediator":
+  assert |P.obj()| = 6
+  assert p ∘ n = id(S)
+  assert r ∘ n = q
+let Z := Fin(0) in CountableSets
+let O := Product() in CountableSets
+let u := O.factor(A)
+let v := O.factor(B)
+let EP := Product(Z,B)
+test countable_actions.boundaries "Empty factors and the selected terminal product":
+  assert |EP.obj()| = 0
+  assert |O.obj()| = 1
+  assert v ∘ a = u
+  assert O.factor(O.obj()) = id(O.obj())

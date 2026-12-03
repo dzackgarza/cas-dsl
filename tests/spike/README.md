@@ -227,3 +227,5 @@ uses the actual image and both factors of a differently labeled mono.
 The [noncommuting subobject square](negative/noncommuting-subobject-square.cas) must reject the two identity components between different singleton inclusions: the square does not commute.
 
 The [noncommuting subquotient span](negative/noncommuting-subquotient-span.cas) must reject: its quotient square commutes, but its ambient component sends an included point outside the selected image.
+
+The [uncountable refinement](negative/uncountable-refinement.cas) must reject countability of the actual real carrier with mathematical negative evidence before leaf dispatch, once the later real-carrier domain is admitted; not a missing-realization or unknown result. The finite countability introduction does not depend on this later real domain.
