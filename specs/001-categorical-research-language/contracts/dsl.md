@@ -732,6 +732,25 @@ are the zero object and omitted maps involving them are zero maps.
 
 For the affine fibre controls, PolynomialMap(R,A,{"t" ↦ a}) denotes the actual unital rational algebra map from the selected polynomial parent R sending its named generator to the point a of A (with the fixed rational coefficient map). SpecMap(f) is the contravariant Spec action. CoordinateRing(X) and CoordinateMap(g) are the affine global-sections object/map, with the actual comparison to the selected presentation; on an explicit Spec of R, transport the map through the canonical Γ(Spec R)≅R comparison so that its endpoint is the selected R. For a map z:A→CoordinateRing(X), AffineMap(X,z):X→Spec A is SpecMap(z) composed with the selected affine unit X≅Spec(CoordinateRing(X)); it does not identify equal printed affine presentations. Use SliceObject(Spec R,SpecMap(f)) for the relative affine object; a supplied SliceMap must commute over the selected base. Pullback(f,g) at Schemes uses obj(), leg(0), leg(2) and factor(u,v) from the generic diagram interface (the common-base component is fixed by either composite). No extra fibre-product evaluator or coordinate-ring inference from labels is licensed. The coordinate map of the projection to Spec A carries the actual generator x into the pushout. The source affine-fibre-maps-v1.cas exercises the same algebra pushout, selected scheme arrows and two distinct mediators, including a nonzero nilpotent. Use the native presentation comparison when identifying the coordinate ring, not printed equations or raw host equality.
 
+- In finite-endofunctors-v0.cas, `«fun.sets.power_set»()` denotes the
+  registered covariant power functor P. `SingletonTransformation()` reads
+  the actual natural transformation Id⇒P to be registered from the
+  existing singleton components. `view X along F` and `map f along F`
+  use the selected object and morphism actions (not structural inheritance).
+  Fun(Sets,Sets) selects the actual functor category. Product and Coproduct
+  on its objects select the pointwise cones/cocones; their leg and factor
+  maps are natural transformations, and component applies them at the
+  supplied X. Composition of functors and vertical composition of cells
+  use the corresponding typed reading of ∘. HorizontalCompose(β,α)
+  selects horizontal composition for α:F⇒G and β:H⇒K, with component
+  β_G(X) ∘ H(α_X) = K(α_X) ∘ β_F(X). These are generic categorical
+  readings, not extra leaf operations. In list-functor-actions-v1.cas
+  the quoted registered `fun.sets.list`, `cell.sets.list.unit`,
+  `cell.sets.list.join` and `cell.sets.list.reverse` names select their existing typed declarations. A bracket list with
+  expected List(X) type is the ordered finite sequence of the supplied
+  points (possibly empty or nested), not a set or a matrix. List(X) here
+  denotes the value of the registered List functor at X, and the selected
+  component maps act on supplied lists without enumerating their parent.
 - For u:X′→X and v:Y→Y′, ExponentialAction(u,v) is the map
   Y^X→Y′^X′ taking f to v∘f∘u. DirectImage(f) and InverseImage(f) are
   the actual direct/preimage maps on power objects; on selected affine maps ℤ→ℤ they act on exact integer cosets, singletons and empty extents without enumeration. A comprehension of the image retains its source map and inclusion; comparing its extent does not compare the source map. SingletonMap(X) sends

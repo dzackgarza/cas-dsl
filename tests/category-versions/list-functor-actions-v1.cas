@@ -1,0 +1,66 @@
+let X := Fin(3) in Sets
+let Y := Fin(2) in Sets
+let f := {0 ↦ 0, 1 ↦ 1, 2 ↦ 0} : X → Y
+let g := {0 ↦ 1, 1 ↦ 0} : Y → Y
+let L := «fun.sets.list»()
+let LX := view X along L
+let LY := view Y along L
+let LLX := view LX along L
+let LLLX := view LLX along L
+let lf := map f along L
+let lg := map g along L
+let llf := map lf along L
+let u := «cell.sets.list.unit»()
+let j := «cell.sets.list.join»()
+let r := «cell.sets.list.reverse»()
+let ux := component(u,X,[])
+let uy := component(u,Y,[])
+let ulx := component(u,LX,[])
+let jx := component(j,X,[])
+let jy := component(j,Y,[])
+let jlx := component(j,LX,[])
+let rx := component(r,X,[])
+let ry := component(r,Y,[])
+let ri := inverse_component(r,X,[])
+let lux := map ux along L
+let ljx := map jx along L
+let w : LX := [0,2,1,0]
+let e : LX := []
+let v : LLX := [[0,2],[],[1,0]]
+let z : LLLX := [[[0,2],[]],[],[[1,0]]]
+test list_actions.map "Actual noninjective map preserves order, multiplicities and empty sequences":
+  assert lf(w) = [0,0,1,0] in LY
+  assert lf(e) = [] in LY
+  assert lg(lf(w)) = [1,1,0,1] in LY
+  assert (map (g ∘ f) along L)(w) = lg(lf(w))
+  assert (map id(X) along L)(w) = w
+test list_actions.components "Unit, join and reversal are actual component maps":
+  assert ux(2) = [2] in LX
+  assert lf(ux(2)) = uy(f(2))
+  assert jx(v) = w
+  assert jy(llf(v)) = lf(jx(v))
+  assert rx(w) = [0,1,2,0] in LX
+  assert ri(rx(w)) = w
+  assert rx(ri(w)) = w
+  assert ry(lf(w)) = lf(rx(w))
+test list_actions.monad "Both units and associative join on selected nested parents":
+  assert jx(ulx(w)) = w
+  assert jx(lux(w)) = w
+  assert jx(jlx(z)) = w
+  assert jx(ljx(z)) = w
+  assert jx(jlx(z)) = jx(ljx(z))
+  assert jx(ulx(e)) = e
+  assert jx(lux(e)) = e
+let uu := HorizontalCompose(u,u)
+let uux := component(uu,X,[])
+test list_actions.whiskering "Horizontal composition retains the nested list codomain":
+  assert uux(2) = [[2]] in LLX
+  assert uux(2) = lux(ux(2))
+  assert uux(2) = ulx(ux(2))
+
+let a := {0 ↦ -2, 1 ↦ 5, 2 ↦ -2} : X → ℤ
+let LZ := view ℤ along L
+let la := map a along L
+test list_actions.named_target "Finite-source graph into a named carrier maps the supplied list, not its parent":
+  assert la(w) = [-2,-2,5,-2] in LZ
+  assert la(e) = [] in LZ
