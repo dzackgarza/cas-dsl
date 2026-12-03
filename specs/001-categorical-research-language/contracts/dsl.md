@@ -1489,6 +1489,7 @@ of the difference is ⟨2⟩. The projection identifies
 0 with 2 but not with 1. Reduction C₄→C₂ has this kernel and descends to an
 isomorphism. The two projected maps agree, while the original maps differ;
 Unknown is neither a proof of equality nor a decision of inequality.
+The same selected coequalizer applies to the admitted finitely generated abelian presentations with Modules@1. FreeTranspose on a rank-one free abelian group supplies parallel maps sending its generator to 3x+2y and x in additive coordinates on the selected rank-two group. Their difference is 2(x+y); the quotient has a nonzero order-two point, the image of that sum, and the common projected map is nonzero. GroupMap from C₂ into this infinite carrier uses the actual two-point source graph, checking multiplication and unit on that finite source, not enumerating the target. The factor to the selected coproduct C₂⊕ℤ sends the two free generators to j(1)·k(t) and k(t)⁻¹, respectively. Its inverse is the coproduct factor sending 1 to the quotient of the product of the two free generators and t to the inverse of the second projected generator. Both composites are identities. Reject the identity of the rank-two group as a proposed factor before dispatch.
 The selected abelian group and its actual maps, not merely its isomorphism
 type, determine the retained quotient and the next call. Free generators, coproduct
 legs and quotient projections must not be reconstructed from cardinalities,

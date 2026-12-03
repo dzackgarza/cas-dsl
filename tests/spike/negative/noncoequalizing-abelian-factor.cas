@@ -1,0 +1,12 @@
+let S := {"a", "b"}
+let T := {"t"}
+let B := FreeAbelianGroup(S)
+let A := FreeAbelianGroup(T)
+let x := FreeUnit(B)("a")
+let y := FreeUnit(B)("b")
+let r := {"t" ↦ x · ((x · y) · (x · y))} : T → UnderlyingSet(B)
+let z := {"t" ↦ x} : T → UnderlyingSet(B)
+let f := FreeTranspose(A,B,r)
+let g := FreeTranspose(A,B,z)
+let Q := Coequalizer(f,g)
+let bad := Q.factor(id(B))
