@@ -646,6 +646,36 @@ from the ordinary product and terminal-point pushout. These are the
 independent continuations in finite-structured-maps-v0.cas. Reuse the
 already compared native finite diagram constructions, not a new algorithm.
 
+The [September lifted-limit repair](https://github.com/dzackgarza/sage-categories/commit/b10b7b9f0dda35fc4e0ac06c40e5e3f4a38b122c)
+retained both the apex and morphism lifts; its pointed-product regression
+used the nonzero marks 1 and 2 and compared both actual projections on
+the mediator. The [November construction control](https://github.com/dzackgarza/lean-cas-dsl/commit/0bc20ef58dd0805821f1bbf849d3cfb439253cf8)
+retained the exact category, identity functor and pointed object rather
+than reconstructing a parameter. Neither commit proves current DSL
+delivery. The same retained-data requirement applies to all finite
+pointed diagrams, not just product or stabilizer consumers.
+
+For the additional fixture use (Fin(3),2) and (Fin(4),3) with f=(0,1,3),
+g=(1,2,3). Their coequalizer classes are {0,1,2} and {3}, marked at
+the latter; the pointed map (0,0,0,1) descends, and the representative
+map (2,3) composed with the quotient gives its inverse. The identity
+of the target is pointed but does not coequalize since f(0)≠g(0).
+The pullback has exactly the pairs (1,0),(2,2) with the second marked.
+The pushout of the same span has two tagged copies of Fin(4), identifying
+left 0 with right 1, left 1 with right 2, left 3 with right 3, with left 2
+and right 0 alone: five classes, marked at the third paired class.
+Both copies of (0,0,0,1) agree on the span, yielding the stated mediator.
+The empty product and coproduct of pointed sets are pointed singletons;
+their comparison is the unique pointed isomorphism and any map factoring
+through it is constant at the target mark. These oracles are independent
+of native label choices. General finite limits are created by the
+projection; finite colimits use the base-augmented diagram as in the
+terminal coslice. For nonempty connected shapes the marks already agree
+in the carrier colimit. This follows from the universal properties
+(see [Mathlib limits in elements](https://leanprover-community.github.io/mathlib4_docs/Mathlib/CategoryTheory/Limits/Elements.html)
+and the [under category construction](https://leanprover-community.github.io/mathlib4_docs/Mathlib/CategoryTheory/Limits/Over.html)).
+The actual native APIs and realization are in the pointed leaf research.
+
 The September [pointed-set specimen](https://github.com/dzackgarza/sage-categories/blob/92d90c23e47bca3d2b33d5f3b4e4079b28f16338/specs/pointed-sets-minimal-template.py) used the actual terminal coslice and its projection rather than defining another pointed-set map layer. The November control above also required the actual identity functor in the generic stabilizer construction. Neither established native stabilizer execution. The current formal [stabilizer ambient cell](https://github.com/dzackgarza/lean-categories/blob/583c73c73f2e9b585c50d2b65944aa9a031133cc/LeanCategories/Catalogue/Semantics/Algebra/Automorphisms.lean#L406-L426) compares the codomain of the selected inclusion to Aut of the forgotten pointed set. This exposes the backward version dependency: finite Aut belongs with Core(Sets)@1 and Groups@0, not only at the named/countable @2 frontier. End and its units comparison retain their later obligations.
 
 For the independent four-symbol control, e=(a b c) carries mark a to b. Each stabilizer has order 6, since its three remaining points can be permuted freely. Conjugating (b c) by e gives (c a), which fixes b; reverse conjugation gives (a b), which moves b. The second generator (b d) of the stabilizer at a does not fix b or d; it distinguishes the two intended marks from a silently chosen common fixed point. The ambient comparison components are formally identities; the adjacent transpositions (a b), (b c), (c d) generate the whole symmetric group since every transposition is a conjugate of an adjacent transposition by a product of adjacent transpositions, and permutations decompose into transpositions. Checking their decoded images therefore determines each group-homomorphism component. A separate bijection from the four symbols to a disjoint labeled carrier tests Aut transport through both label comparisons and its inverse. The distinct symbolic labels exercise the actual native carrier comparison rather than a Fin(n)-only decoder. The empty set has exactly one bijection to itself, the empty graph; GAP SymmetricGroup(0) has order one. The subgroup square follows from restriction of ambient conjugation and its inverse from conjugation by e⁻¹. The ambient comparison is natural by the formal cell, not by native object identity. [GAP group homomorphisms](https://docs.gap-system.org/doc/ref/chap40.html) and Stabilizer provide actual maps. A native GAP probe on labels 1..4 returned both orders 6, the conjugate (1,3) and bijective restricted homomorphism, using e^-1*g*e in GAP's right-action convention. This is native capability evidence, not public DSL execution. The category-local pointed-core research owns the realization decision.

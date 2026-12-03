@@ -320,7 +320,22 @@ terminal object. structure() retains ix, and underlying() forgets only the
 pointed structure on the actual object or map. Product, Coproduct,
 Equalizer and Coequalizer on pointed objects/maps are the same generic
 diagram constructors at the pointed category, with the actual pointed
-legs and factors. For a parallel pair consisting of a pointed map and the
+legs and factors. The category name PointedSets denotes the registered
+Elements(id_Sets) expression, not another realization; Product() in
+PointedSets and Coproduct() in PointedSets select its terminal and
+initial pointed singletons and their unique factors. Their unique
+comparison is an isomorphism; the zero map factors through it.
+Use Pullback and Pushout at the same category, with the ordinary
+ordered cospan/span legs (0 and 2) and factors. A pointed limit is
+created by the carrier projection, with the induced compatible mark.
+A nonempty connected colimit is the carrier colimit with its induced
+mark, whereas a disconnected colimit also identifies the component
+marks and the empty colimit is the pointed singleton, not the empty set.
+In particular the coequalizer of two arbitrary pointed maps identifies
+the generated pairs, not the entire image with the mark. The two
+nonzero maps in finite-structured-maps-v0.cas impose 0~1~2 while
+leaving mark 3 separate. Reject the valid pointed identity as a
+coequalizing factor in non-coequalizing-pointed-factor.cas. For a parallel pair consisting of a pointed map and the
 constant map at its target point, the equalizer and coequalizer are its
 kernel and cokernel. Use the selected finite diagrams, not additive
 subtraction or a second pointed-set evaluator. The nonpointed-identity.cas

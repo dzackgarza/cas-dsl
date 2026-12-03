@@ -1,0 +1,11 @@
+let A := Fin(3) in Sets
+let B := Fin(4) in Sets
+let P := Fin(1) in Sets
+let a := {0 ↦ 2} : P → A
+let b := {0 ↦ 3} : P → B
+let Ap := PointedSet(A,a)
+let Bp := PointedSet(B,b)
+let f := {0 ↦ 0, 1 ↦ 1, 2 ↦ 3} : A → B
+let g := {0 ↦ 1, 1 ↦ 2, 2 ↦ 3} : A → B
+let Q := Coequalizer(PointedMap(Ap,Bp,f),PointedMap(Ap,Bp,g))
+let bad := Q.factor(id(Bp))

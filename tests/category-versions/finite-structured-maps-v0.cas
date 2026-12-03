@@ -123,3 +123,84 @@ test finite_structures.core.reverse_order "The opposite composition is a differe
   assert R ∘ S ≠ Wc
 test finite_structures.core.inverse_composition "The inverses compose in reverse order":
   assert Ri ∘ S ∘ (S ∘ R) = id(T in Core(Sets))
+
+-- The two arrows agree at the selected mark, but generate a nontrivial
+-- relation among the unmarked points. Neither is the zero map.
+let A3 := Fin(3) in Sets
+let B4 := Fin(4) in Sets
+let T2 := Fin(2) in Sets
+let ax := {0 ↦ 2} : P → A3
+let bx := {0 ↦ 3} : P → B4
+let tx := {0 ↦ 1} : P → T2
+let Ap := PointedSet(A3,ax)
+let Bp := PointedSet(B4,bx)
+let Tp := PointedSet(T2,tx)
+let af := {0 ↦ 0, 1 ↦ 1, 2 ↦ 3} : A3 → B4
+let ag := {0 ↦ 1, 1 ↦ 2, 2 ↦ 3} : A3 → B4
+let afp := PointedMap(Ap,Bp,af)
+let agp := PointedMap(Ap,Bp,ag)
+let Qp := Coequalizer(afp,agp)
+let qp := Qp.leg(1)
+let qu := qp.underlying()
+let bh := {0 ↦ 0, 1 ↦ 0, 2 ↦ 0, 3 ↦ 1} : B4 → T2
+let bp := PointedMap(Bp,Tp,bh)
+let qf := Qp.factor(bp)
+let bk := {0 ↦ 2, 1 ↦ 3} : T2 → B4
+let qinv := qp ∘ PointedMap(Tp,Bp,bk)
+test finite_structures.pointed.coequalizer "The unmarked relation closes transitively without collapsing to the mark":
+  assert |Qp.obj()| = 2
+  assert qp ∘ afp = qp ∘ agp
+  assert qu(0) = qu(1)
+  assert qu(1) = qu(2)
+  assert qu(2) ≠ qu(3)
+  assert qu ∘ bx = Qp.obj().structure()
+  assert qf ∘ qp = bp
+  assert qf.underlying() ∘ Qp.obj().structure() = tx
+  assert qf ∘ qinv = id(Tp)
+  assert qinv ∘ qf = id(Qp.obj())
+
+let PL := Pullback(afp,agp)
+let al := {0 ↦ 1, 1 ↦ 2} : T2 → A3
+let ar := {0 ↦ 0, 1 ↦ 2} : T2 → A3
+let lf := PointedMap(Tp,Ap,al)
+let rf := PointedMap(Tp,Ap,ar)
+let pf := PL.factor(lf,rf)
+test finite_structures.pointed.pullback "The two compatible pairs have the induced mark and actual mediator":
+  assert |PL.obj()| = 2
+  assert afp ∘ PL.leg(0) = agp ∘ PL.leg(2)
+  assert PL.leg(0).underlying() ∘ PL.obj().structure() = ax
+  assert PL.leg(2).underlying() ∘ PL.obj().structure() = ax
+  assert PL.leg(0) ∘ pf = lf
+  assert PL.leg(2) ∘ pf = rf
+  assert pf.underlying()(0) ≠ pf.underlying()(1)
+  assert PL.factor(PL.leg(0),PL.leg(2)) = id(PL.obj())
+
+let PS := Pushout(afp,agp)
+let il := PS.leg(0)
+let ir := PS.leg(2)
+let ilu := il.underlying()
+let iru := ir.underlying()
+let psf := PS.factor(bp,bp)
+test finite_structures.pointed.pushout "The five classes and the common induced point are retained":
+  assert |PS.obj()| = 5
+  assert il ∘ afp = ir ∘ agp
+  assert |{ilu(0),ilu(1),ilu(2),ilu(3),iru(0)}| = 5
+  assert ilu ∘ bx = PS.obj().structure()
+  assert iru ∘ bx = PS.obj().structure()
+  assert psf ∘ il = bp
+  assert psf ∘ ir = bp
+  assert PS.factor(il,ir) = id(PS.obj())
+
+let ZT := Product() in PointedSets
+let ZI := Coproduct() in PointedSets
+let zti := ZT.factor(ZI.obj())
+let zit := ZI.factor(ZT.obj())
+let za := ZT.factor(Ap)
+let zb := ZI.factor(Bp)
+let constantB := {0 ↦ 3, 1 ↦ 3, 2 ↦ 3} : A3 → B4
+test finite_structures.pointed.zero "The two nullary constructions are uniquely isomorphic, and give the actual zero map":
+  assert |ZT.obj()| = 1
+  assert |ZI.obj()| = 1
+  assert zti ∘ zit = id(ZT.obj())
+  assert zit ∘ zti = id(ZI.obj())
+  assert (zb ∘ zit ∘ za).underlying() = constantB
