@@ -23,8 +23,14 @@ test ordered_cardinals.reverse_order_type "Reversal of the finite order preserve
 let ordIso := OrderComparison(rev in WellOrderedSets)
 test ordered_cardinals.actual_reverse_comparison "The increasing ordinal rank of label zero in the reversed order is four":
   assert presentation(ordIso)(0) = 4 in FinOrder(5)
+  assert inverse_presentation(ordIso)(4) = 0 in rev
 let two := Ordinal(2)
 let w := FirstInfiniteOrdinal()
+let N := ℕ in WellOrderedSets
+test ordered_cardinals.named_natural_order "The actual natural well-order has order type omega":
+  assert OrderType(N) = w
+  assert 2 ≤ 5 in N
+  assert (5 ≤ 2 in N) = false
 test ordinals.ordinary_left "Two copies per block repeated omega times":
   assert OrdinalProduct(two, w) = w
 test ordinals.ordinary_right "Two successive omega blocks":
@@ -37,3 +43,48 @@ test ordinals.power "The lexicographic omega-by-omega order is larger than omega
   assert w < OrdinalPower(w, two)
 test ordinals.cardinal_power "A positive finite power of a countably infinite set is countable":
   assert OrdinalCardinal(OrdinalPower(w, two)) = ℵ₀ in Cardinalities
+
+-- Selected ranking on the same carrier, not a new sorted enumeration.
+let X := Fin(3) in Sets
+let Y := Fin(2) in Sets
+let r := {0 ↦ 2, 1 ↦ 1, 2 ↦ 0} : X → X
+let E3 := RankedFin(3)
+let R3 := RankedFinite(X, CoreMap(X,X,r,r))
+let E2 := RankedFin(2)
+let F := EnumeratedMonotoneToWellOrdered()
+let J := EnumeratedMonotoneInclusion()
+let U := WellOrderedToSets()
+let V := EnumeratedToSets()
+let swap := EnumeratedMap(E3,E3,r)
+let EE := E3 in EnumeratedMonotoneSets
+let ER := R3 in EnumeratedMonotoneSets
+let ET := E2 in EnumeratedMonotoneSets
+let a1 := EnumeratedMonotoneMap(EE,ER,r)
+let a2 := EnumeratedMonotoneMap(ER,EE,r)
+let f := {0 ↦ 1, 1 ↦ 0, 2 ↦ 0} : X → Y
+let m := EnumeratedMonotoneMap(ER,ET,f)
+let h := m ∘ a1
+let P := view ER along F
+let Q := view EE along F
+let wa := map a1 along F
+let wb := map a2 along F
+let wm := map m along F
+let jh := map h along J
+let wh := map h along F
+let expected := {0 ↦ 0, 1 ↦ 0, 2 ↦ 1} : X → Y
+test ordered_rankings.selected "Two encodings of the same extent induce different orders":
+  assert R3.indexOf(R3[0]) = 0
+  assert R3[0] = 2 in X
+  assert 2 ≤ 0 in P
+  assert (2 ≤ 0 in Q) = false
+  assert swap.underlying() = r
+test ordered_rankings.transport "Both functors retain the composite, including a monotone map that collapses ranks":
+  assert (map wm along U) = f
+  assert (map wh along U) = expected
+  assert (map jh along V) = expected
+  assert wh = wm ∘ wa
+let c0 := CoreMap(Q,P,wa,wb)
+test ordered_rankings.core "Actual selected order comparison is an inverse pair and transports to equal ordinal types":
+  assert wb ∘ wa = id(Q)
+  assert wa ∘ wb = id(P)
+  assert (map c0 along OrderTypeFunctor()) = OrderArrow(Ordinal(3),Ordinal(3))

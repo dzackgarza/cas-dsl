@@ -738,6 +738,29 @@ For the affine fibre controls, PolynomialMap(R,A,{"t" ↦ a}) denotes the actual
   OrderType and OrderComparison on an admitted finite well-order retain
   its ordinal and its order isomorphism to the increasing Fin(n);
   RankedFin(n) selects that increasing ranking and inverse.
+  RankedFinite(X,r) is the existing ranked_fin construction with a selected
+  set core arrow r:X≅Fin(n), not a new ranking algorithm or the later
+  RankedTransport operation. EnumeratedMap(E,F,f) is the all-function
+  arrow with underlying f, available through underlying();
+  EnumeratedMonotoneMap(E,F,f) admits that same
+  arrow in the wide subcategory exactly when it is monotone for the
+  two selected encodings. EnumeratedMonotoneInclusion() and
+  EnumeratedMonotoneToWellOrdered() name the registered inclusion and
+  induced-order functors; EnumeratedToSets() and WellOrderedToSets() name
+  the existing classifier projection `forget[clf.sets.enumerated]` and
+  registered `fun.well_ordered_sets.sets`, respectively. `view E along EnumeratedMonotoneToWellOrdered()`
+  uses E admitted in EnumeratedMonotoneSets (the same objects as
+  EnumeratedSets). The two composite routes to
+  Sets agree by the formal natural isomorphism, not by an engine-specific
+  sort order. MonotoneMap at selected well-orders uses their full monotone
+  Hom, including constant maps. OrderTypeFunctor() names the core functor;
+  its map on a selected order isomorphism is the unique arrow between
+  equal ordinal types. The named `ℕ in WellOrderedSets` selects the
+  actual usual natural-number order (order type ω), not a provider
+  enumeration. OrderComparison(W) retains the actual order
+  isomorphism and inverse; presentation and inverse_presentation denote
+  its two arrows. No order-type action on arbitrary monotone arrows is
+  admitted.
 - RegularAction(G) and TrivialAction(G,X) are the left regular action
   and constant action, as actual functors BG→Sets. act(X,a,x) uses
   the action of X at a, then evaluates it at x. Torsors(G) is the

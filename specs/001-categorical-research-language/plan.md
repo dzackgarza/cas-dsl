@@ -118,7 +118,7 @@ the already fixed source cases. The old five user stories remain full integratio
 requirements, not five sequential source-module tasks. The full mathematically valid original spike (including the added source
 questions and protected negative cells), all 153 permanent and 134 positive extension assertions, all protected controls, live notebook, frozen
 extension trials, 99-root and full RX-LIFT budgets remain due. Preserve the broader
-B0/parity and research-consumer requirements in spec.md.
+B0/parity and research-consumer requirements in spec.md. For the finite selected ranking frontier co-develop the finite part of EnumeratedSets@0, LinearOrders@0 and WellOrderedSets@0. Use the existing ranked_fin declaration with the supplied bijection, then the formal wide subcategory of monotone maps, native finite relation admission and the registered two routes to Sets. Co-develop only the named ℕ domain of Sets@2/LinearOrders@1 and the named countable cardinal domain of Cardinals@1/Cardinalities@0 when extending to ω; the finite case does not wait for other scalar or infinite map domains. The order-type core action uses the actual selected order isomorphism and the existing ordinal interface. Do not require a later ranking-transport construction or a solver for general infinite well-foundedness. Use the literal ordered-cardinals-ordinals-v0.cas continuation and its negative control, as specified in T131–T134.
 
 ## Verification and limits
 

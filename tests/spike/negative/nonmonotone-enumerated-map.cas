@@ -1,0 +1,5 @@
+-- Expected invalid: the same underlying enumerated bijection reverses the selected order.
+let X := Fin(3) in Sets
+let E := RankedFin(3) in EnumeratedMonotoneSets
+let r := {0 ↦ 2, 1 ↦ 1, 2 ↦ 0} : X → X
+let f := EnumeratedMonotoneMap(E,E,r)
