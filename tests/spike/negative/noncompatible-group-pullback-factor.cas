@@ -1,0 +1,11 @@
+-- Finite group limits retain the selected maps, not just their orders.
+let G := Sym(3) in Groups
+let B := ZMod(4) in Groups
+let K := ZMod(2) in Groups
+let f := sign(3) in Hom(G,K)
+let UB := UnderlyingSet(B)
+let UK := UnderlyingSet(K)
+let gr := {0 ↦ 0, 1 ↦ 1, 2 ↦ 0, 3 ↦ 1} : UB → UK
+let g := GroupMap(B,K,gr)
+let P := Pullback(f,g)
+let bad := P.factor(trivial(B,G),id(B))

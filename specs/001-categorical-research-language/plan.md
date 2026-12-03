@@ -100,16 +100,7 @@ Every category has its own version-tagged categorical mathematical API specifica
 the same native CAS routines as other leaves. The common kernel develops
 with these real consumers, not as successive subject-specific components.
 
-Before implementing a category version, its actual Lean definitions, domains,
-constructors, operation signatures, structural functor actions, laws and
-computational obligations must exist at lean-categories, checked at the selected
-dependency revision. Correct a missing formal declaration there, not in the
-kernel or leaf. Use the published concrete contract to implement the category at
-lean-cas-dsl-leaves (implementation issue [#8](https://github.com/dzackgarza/lean-cas-dsl-leaves/issues/8)).
-For every version: perform the selected computations via the real leaf, then
-execute the specified literal DSL cases through the same kernel. A version has concrete port domains and retained outputs, not falsely
-complete Sets. Computation and formal interpretation remain independent. Missing operations
-outside it remain missing implementations, not type errors.
+Establish each version's checked mathematical declarations and computational obligations at lean-categories, then bind the published concrete contract at lean-cas-dsl-leaves ([#8](https://github.com/dzackgarza/lean-cas-dsl-leaves/issues/8)). Co-develop the actual dependencies as above. Execute the complete version through the real leaf and same public DSL; outside its concrete port domains, missing implementations are not type errors.
 
 The public DSL implementation follows the direct runtime path, rather than
 blocking category work on parser completeness. Add the generic reader, dependent
@@ -119,6 +110,8 @@ requirements, not five sequential source-module tasks. The full mathematically v
 questions and protected negative cells), all 153 permanent and 134 positive extension assertions, all protected controls, live notebook, frozen
 extension trials, 99-root and full RX-LIFT budgets remain due. Preserve the broader
 B0/parity and research-consumer requirements in spec.md. For the finite countability frontier use the existing full-subcategory lift and both source functors (T061/T011/T062); countable-actions-v0.cas must preserve the noninjective composite, both actual underlying functions and the selected finite product/terminal factors without an enumeration (Sets@0/1). Extend to the named products with T010/Cardinals@1, then polynomial and actual module carriers with T158/T032 and their selected comparisons. Countability is not an additional native dispatch port. For the finite selected ranking frontier co-develop the finite part of EnumeratedSets@0, LinearOrders@0 and WellOrderedSets@0. T062 first repairs the formal raw-decoder domain to the exact encoding image, including the singleton alias counterexample; use the same selected image and its inverse for sparse finite encodings and reject holes/noninjective graphs. Co-develop only the finite-source natural-valued maps required for that fixture, not a general infinite map solver. RankedProduct in T082 uses the actual selected vector carrier of Sets@3; its later module-transport consumer cannot gate the finite encoding interface. Use the existing ranked_fin declaration with the supplied bijection, then the formal wide subcategory of monotone maps, native finite relation admission and the registered two routes to Sets. Co-develop only the named ℕ domain of Sets@2/LinearOrders@1 and the named countable cardinal domain of Cardinals@1/Cardinalities@0 when extending to ω; the finite case does not wait for other scalar or infinite map domains. The order-type core action uses the actual selected order isomorphism and the existing ordinal interface. Do not require a later ranking-transport construction or a solver for general infinite well-foundedness. Use the literal ordered-cardinals-ordinals-v0.cas continuation and its negative controls, as specified in T009/T131–T134. Bind the existing native natural_sum_morphism/natural_product_morphism to the registered ordinal map operations (including empty lists). Apply the formal ordinal-cardinality comparison to the actual endpoints using the existing native cardinality and target unique arrow, not an infinity sentinel. Admit the positive source base before cardinal power-map dispatch. For T156, extend TwoSubsets through Mathlib powersetCard on the wide mono subcategory; use the existing native finite maps and fixed-size subset parents, the inclusion into the selected power object at Sets@1, and admit the whole source injection before dispatch even for vacuous families.
+
+At Groups@0/T020 co-develop T067/T068 using native paired maps and the diagonal preimage intersected with the actual image; extend the formal kernel equalizer to the general parallel pair. The exact finite group diagram and invalid-factor acceptance is in [category versions](category-versions.md).
 
 ## Verification and limits
 

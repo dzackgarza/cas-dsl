@@ -213,6 +213,46 @@ The September [sage-categories quotient representative change](https://github.co
 
 For the independent finite-quotient-actions-v0.cas control the pairs (0,1) and (1,2) generate exactly the classes {0,1,2} and {3}. The kernel pair therefore has 3²+1²=10 ordered pairs. Both coequalizers identify exactly those classes; their unique factors are inverse because each composite agrees with the identity after the respective surjective projection. The second quotient has classes {0,1} and {2}; both supplied maps preserve the first relation but take its first class to different target classes. Their descended maps differ without comparing representatives. The identity of X is not constant on the first class and cannot descend. These facts prove the expected outputs independently of native class labels.
 
+### Group limits retain the selected projections
+
+The unverified October [research group-product change](https://github.com/dzackgarza/research/commit/d9822ea7b9)
+distinguished native finite product projections from componentwise products
+on more general presentations. The November [limit presentation correction](https://github.com/dzackgarza/lean-cas-dsl/commit/b785450)
+removed an endpoint scan that picked the first definitionally equal binding
+instead of the actual diagram index; its focused source regressions passed,
+not the full workload. The September [sage-categories complaint](https://github.com/dzackgarza/sage-categories/commit/93c8ff41)
+records an actual false decision for equal group-map composites after quotient
+descent, despite pointwise agreement. Preserve the selected diagram and
+compare its maps on generators; do not copy the old wrapper or equate an
+undecided comparison with false.
+
+The formal [GroupPullback](https://github.com/dzackgarza/lean-categories/blob/e38c0f277b35e6adc798db289591c1e8064543f5/LeanCategories/Algebra/GroupPullback.lean)
+proves the subgroup of compatible pairs is limiting; [GroupKernel](https://github.com/dzackgarza/lean-categories/blob/e38c0f277b35e6adc798db289591c1e8064543f5/LeanCategories/Algebra/GroupKernel.lean)
+covers the equalizer against the trivial homomorphism. For parallel f,g,
+the agreement subset is a subgroup by preservation of identity, product
+and inverse, and every equalizing homomorphism corestricts uniquely along
+its inclusion. This requires a general equalizer declaration, not a
+pointwise difference homomorphism (which need not exist for nonabelian
+targets). The finite sign/reduction pullback has 12 elements because for
+each of four residues there are three permutations of its parity; the
+trivial second arrow also gives 12 but only the three even permutations
+in the first projection. The kernel-product comparison is uniquely
+determined by the projections in both directions. For C₄, x=-x iff
+2x=0, so the independent C₂ inclusion is an isomorphism onto the equalizer.
+See the [native comparison](https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/main/specs/013-groups/research.md)
+for actual APIs and the non-epi restriction. In GAP the naive subgroup
+PreImage of the whole diagonal under a nonsurjective paired map can
+return an oversized subgroup: native probes returned order 24 rather
+than 12 for the trivial-second-arrow pullback, 4 rather than 2 for the
+C₄ equalizer, and 6 rather than 2 for the S₃ centralizer equalizer.
+Intersect the diagonal with the actual image first; the same probes
+then give 12, 2 and 2. This is one shared native construction: for a
+homomorphism h and subgroup D of its target, h⁻¹(D)=h⁻¹(D∩im h)
+pointwise. Unlike a kernel, the equalizer of id and conjugation by a
+transposition in S₃ is nonnormal: only the identity and that
+transposition commute with it, and its other transposition conjugates
+are not in the subgroup. The independent fixture tests this case.
+
 ### Free constructions retain their actual generator unit
 
 The [November Sage Extensions issue #407](https://github.com/dzackgarza/sage-extensions/issues/407)

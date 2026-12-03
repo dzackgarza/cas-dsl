@@ -1458,6 +1458,27 @@ coequalizing x↦x³ and id imposes x²=1; the actual reduction to C₂
 descends and its factor is an isomorphism. No general word-problem
 decision is implied by construction of a finite presentation.
 
+For finite admitted group homomorphisms, Equalizer(f,g) selects the subgroup
+of the common domain on which the two maps agree, with its actual inclusion
+as leg(0); factor(h) requires f∘h=g∘h. In particular the identity and
+inversion on C₄ equalize at exactly 0 and 2. Inversion here is a homomorphism
+because C₄ is abelian; no general nonabelian inversion homomorphism is implied.
+In S₃ the equalizer of identity and conjugation by a transposition is its
+order-two centralizer, a nonnormal subgroup; it is not a group kernel.
+Pullback(f,g) selects the subgroup of the actual group product on compatible
+pairs, with the two restricted projections as leg(0) and leg(2).
+factor(h,k) requires f∘h=g∘k and returns the unique homomorphism with
+those projections. The projections need not be surjective. For sign:S₃→C₂
+and reduction C₄→C₂ the twelve compatible pairs include the image of
+C₄→S₃×C₄ taking its generator to (a,1), where a is a transposition.
+Replacing reduction by the trivial map gives ker(sign)×C₄; compare the
+two selected constructions by their defining legs in both directions.
+The empty product and coproduct in Groups give selected trivial groups,
+with the unique actual maps and their zero-map composite. Execute
+[finite-group-limits-v0.cas](../../../tests/category-versions/finite-group-limits-v0.cas);
+reject a noncompatible pullback pair or nonequalizing equalizer factor
+before dispatch, not as a native map-construction error.
+
 For parallel arrows in AbelianGroups, Coequalizer(f,g) selects the quotient
 by the image of f−g (additive notation), with its actual projection and
 factor as in the selected finite diagram interface. For C₂→C₄ given by zero
