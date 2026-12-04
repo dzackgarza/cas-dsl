@@ -669,7 +669,7 @@ become a kernel dependency.
 
 ### Inheritance, mathematical definitions and the leaf boundary
 
-The [research foundations §47](https://github.com/dzackgarza/research/blob/main/references/mathematical-theory-foundations.md#prop-inheritance-composition)
+The [research foundations §47](https://github.com/dzackgarza/research/blob/main/references/mathematical-theory-foundations.md#proposition-471-inheritance-by-composition-prop-inheritance-composition)
 and [§51](https://github.com/dzackgarza/research/blob/main/references/mathematical-theory-foundations.md)
 give the growth mechanism. If F:C→D is structural and T:D→E is a
 construction, T∘F is already a construction on C: its object action is
@@ -693,7 +693,7 @@ Use the upstream generating structural functors and checked comparisons,
 not an independent host-language hierarchy. For k successive diamonds
 there can be 2^k paths, yet if the required comparison is given in each
 diamond, whiskering and composing those comparisons gives agreement with
-one fixed route. The [conditional rewriting result in §53.5](https://github.com/dzackgarza/research/blob/main/references/mathematical-theory-foundations.md#prop-rewriting-decision)
+one fixed route. The [conditional rewriting result in §53.5](https://github.com/dzackgarza/research/blob/main/references/mathematical-theory-foundations.md#proposition-535-conditional-decision-by-convergent-rewriting-prop-rewriting-decision)
 does not promise arbitrary categorical equality is decidable. Establish
 the required agreement at its formal owner; the resolver must not invent
 it or lose possible competing bindings.
@@ -703,14 +703,14 @@ use an implementation built on free-module quotients. That representation
 is not the category interface. For a finitely generated Z-module M, the
 structure theorem supplies the existence of a Smith decomposition
 M ≅ Z^r ⊕ ⊕_i Z/(d_i); a selected decomposition includes the actual
-isomorphism and inverse. The [formal owner's presentation fibre](https://github.com/dzackgarza/lean-categories/blob/main/FOUNDATIONS.md#def-presentation-space-functor)
-and [lift/section definition](https://github.com/dzackgarza/lean-categories/blob/main/FOUNDATIONS.md#def-lift-section)
+isomorphism and inverse. The [formal owner's presentation fibre](https://github.com/dzackgarza/lean-categories/blob/main/FOUNDATIONS.md#definition-34-presentation-space-of-a-functor-value-def-presentation-space-functor)
+and [lift/section definition](https://github.com/dzackgarza/lean-categories/blob/main/FOUNDATIONS.md#definition-53-lift-and-section-def-lift-section)
 distinguish existence from a choice. The [core module version specification](https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/main/specs/030-core-modules-r/spec.md)
 already requires the actual Smith maps. Every implementation of the
 admitted intrinsic interface must supply the required choice operation;
 a consumer of Smith data takes that selected dependent result, not an
 engine-specific matrix class. For choices φ_M, φ_N, the coordinate map
-of f:M→N is φ_N f φ_M⁻¹; the two intermediate inverse maps cancel under
+of f:M→N is φ_N f φ_M⁻¹; the intermediate isomorphism and its inverse cancel under
 composition. Invariant factors alone do not give those maps. Cardinality
 is inherited through the actual underlying set and its core, not a module
 method. Adding a derived construction such as the cardinal of an
@@ -850,7 +850,7 @@ development](https://github.com/sagemathinc/sagebrush/blob/master/DEVELOPMENT.md
 and its actual regressions: [#1370](https://github.com/sagemathinc/sagebrush/commit/72a0376a28ea14cdb6636635c4d87a54327e43ad)
 silently truncated incompatible matrix shapes; [#757](https://github.com/sagemathinc/sagebrush/commit/f9cfbb742f0f14e22a6929d257b986c38a93c8bb)
 confused polynomial coefficients with a new series variable; [#823](https://github.com/sagemathinc/sagebrush/commit/621d2892cd3532117a84cb73b246a12aea1bf839)
-accepted invalid exact/inexact coercions; [#2365](https://github.com/sagemathinc/sagebrush/commit/6f34fd0901ba23ae37b50239d9367cef925b1f4d)
+accepted invalid exact/inexact coercions; [#2365](https://github.com/sagemathinc/sagebrush/pull/2365)
 mispropagated fractional-power precision; [#2587](https://github.com/sagemathinc/sagebrush/commit/e3ee6de65542f0e7940be0072907a958bf6c75b0)
 failed to terminate on erf(0). Some failures were in the compatibility
 layer, so changing only a kernel language would not remedy them. Typed

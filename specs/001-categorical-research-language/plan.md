@@ -121,7 +121,6 @@ use the shared pinned environment with [lean-categories#248](https://github.com/
 Use the [native feedback design](research.md#agent-development-feedback) and
 [validation workflow](quickstart.md#development-feedback). This is not a new kernel subsystem.
 
-
 Separate typed kernel reading/dispatch evidence, correctness of the independently
 specified category computation and whole-product delivery. A peer proves the
 first only; real registered leaves prove actual execution, and independent
