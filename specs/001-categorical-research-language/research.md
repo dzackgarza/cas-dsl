@@ -190,6 +190,59 @@ become a kernel dependency.
   before any real computation. Freeze acceptance and the common public contract
   early; implement the user-facing reader after the direct typed runtime path.
 
+### Inheritance, mathematical definitions and the leaf boundary
+
+The [research foundations §47](https://github.com/dzackgarza/research/blob/main/references/mathematical-theory-foundations.md#prop-inheritance-composition)
+and [§51](https://github.com/dzackgarza/research/blob/main/references/mathematical-theory-foundations.md)
+give the growth mechanism. If F:C→D is structural and T:D→E is a
+construction, T∘F is already a construction on C: its object action is
+T(F(X)), its arrow action T(F(f)), and the two functor laws follow by
+substitution. The same argument on cores covers isomorphism invariants.
+Introducing either F or T does not change the other definition. With the
+constituent computational interfaces supplied, the checked composition
+requires no additional primitive implementation. This is the reason to
+formalize derived functionality at lean-categories rather than introduce
+per-category methods, a second derivation registry or adapter obligations.
+
+The historical [sage-categories complaints](https://github.com/dzackgarza/sage-categories/blob/main/COMPLAINTS.md)
+document the failed black-box leaf premise: leaves knew about refinement,
+native retention, dynamic classes and inherited identity/composition.
+Its [system dependency rules](https://github.com/dzackgarza/sage-categories/blob/main/specs/system.md)
+and the successor's [functorial execution model](https://github.com/dzackgarza/lean-cas-dsl/blob/main/specs/architecture.md)
+specify the intended repair. Sage's controlled C3 solves an order
+linearization problem, not equality of mathematical functors: see
+Hivert and Thiéry, [Controlling the C3 super class linearization algorithm](https://arxiv.org/abs/2401.12740).
+Use the upstream generating structural functors and checked comparisons,
+not an independent host-language hierarchy. For k successive diamonds
+there can be 2^k paths, yet if the required comparison is given in each
+diamond, whiskering and composing those comparisons gives agreement with
+one fixed route. The [conditional rewriting result in §53.5](https://github.com/dzackgarza/research/blob/main/references/mathematical-theory-foundations.md#prop-rewriting-decision)
+does not promise arbitrary categorical equality is decidable. Establish
+the required agreement at its formal owner; the resolver must not invent
+it or lose possible competing bindings.
+
+Sage's [finitely generated PID modules](https://doc.sagemath.org/html/en/reference/modules/sage/modules/fg_pid/fgp_module.html)
+use an implementation built on free-module quotients. That representation
+is not the category interface. For a finitely generated Z-module M, the
+structure theorem supplies the existence of a Smith decomposition
+M ≅ Z^r ⊕ ⊕_i Z/(d_i); a selected decomposition includes the actual
+isomorphism and inverse. The [formal owner's presentation fibre](https://github.com/dzackgarza/lean-categories/blob/main/FOUNDATIONS.md#def-presentation-space-functor)
+and [lift/section definition](https://github.com/dzackgarza/lean-categories/blob/main/FOUNDATIONS.md#def-lift-section)
+distinguish existence from a choice. The [core module version specification](https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/main/specs/030-core-modules-r/spec.md)
+already requires the actual Smith maps. Every implementation of the
+admitted intrinsic interface must supply the required choice operation;
+a consumer of Smith data takes that selected dependent result, not an
+engine-specific matrix class. For choices φ_M, φ_N, the coordinate map
+of f:M→N is φ_N f φ_M⁻¹; the two intermediate inverse maps cancel under
+composition. Invariant factors alone do not give those maps. Cardinality
+is inherited through the actual underlying set and its core, not a module
+method. Adding a derived construction such as the cardinal of an
+underlying cokernel needs no new port once its constituents are available.
+The [published API reference](https://github.com/dzackgarza/lean-cas-dsl-leaf-contracts/blob/main/api/README.md)
+already treats gcd and matrix rank in this manner. The choice of a native
+Smith algorithm or optional fused composite is local implementation
+research, not a mathematical prerequisite imposed on other leaves.
+
 The old [formal source selection contract](https://github.com/dzackgarza/lean-cas-dsl/blob/db211fb/specs/001-categorical-research-language/contracts/mathematical-input.md)
 continues to govern complete reading, whole-family agreement, admitted
 designation, choices and dependent selected data. No old implementation or

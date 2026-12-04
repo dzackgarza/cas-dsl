@@ -27,7 +27,9 @@ the contract. All original mathematical acceptance remains due.
   interface and scoped ordinary realization of FR-012 at the formal owner;
   retain the original higher-mathematics adequacy obligations. Establish
   FR-013's ideal/presentation, finite-family arity and rank comparisons
-  before the corresponding algebraic workloads use them.
+  before the corresponding algebraic workloads use them. Establish derived constructions,
+  structural routes, chosen-data classifiers and their dependent signatures at lean-categories;
+  do not turn derived mathematical definitions into leaf obligations (FR-005/009).
 - [ ] T002 Complete, test and release the actual typed kernel–leaf contract at
   lean-cas-dsl-leaf-contracts, including the binding used by the first real engine, then
   pin the released compatible revision. Use the existing Lean connection and framed
@@ -47,6 +49,8 @@ the contract. All original mathematical acceptance remains due.
   extending this same API to subsequent category versions. Implement complete generic reading, typed catalogue
   loading and source-dependent admission/registered proof discharge, exact
   first-binding inheritance and whole-family comparison or permitted designation,
+  generic execution of upstream checked derived definitions (no mandatory additional
+  registration or name-specific execution case),
   constructor-functor object/map actions, numeral/literal maps, selected
   occurrence/refinement/choice context, dependent endpoints, limits/colimits with
   actual legs and mediators, natural cells and fibration maps, prescribed lift
@@ -78,8 +82,15 @@ Each category task delivers the whole selected mathematical API for that
 version, including the actual construction, mapping-object, property,
 invariant, choice and continuation interfaces. Use the corresponding
 mathematical basis in the local research document. Register only the
-intrinsic operations and actual derived comparisons; compose them
-generically when the desired operation is their mathematical composite.
+actual primitive computational obligations at their formal owners. Derived
+mathematical definitions, including inherited operations and comparisons,
+belong to lean-categories and execute via the same generic path. Do not
+require a leaf author to know the kernel, forward ancestral methods or
+implement derived functionality; expose actual selected mathematical data
+through its typed interface regardless of native representation. Exercise
+existing consumers unchanged on distinct admitted implementations and
+new derived definitions on existing eligible values without adding native
+ports, using the prescribed independent extension trials.
 
 Each task consumes the category-owned specification and research and the
 corresponding independent [mathematical acceptance](category-versions.md).
@@ -275,7 +286,10 @@ Use the exact source workloads linked in category-versions.md; selected domain c
   across three areas with all 17 original connected assertions, complete actual
   lifecycle/cancellation/inspection and stale-owner controls. Freeze the actual
   applicable implementation tuple and run all original independent extension
-  and replacement trials with zero accommodating edits. Fix the general mechanism
+  and replacement trials with zero accommodating edits. In the frozen extension
+  trials exercise both directions of FR-009: a new structural category reaches an
+  unchanged old consumer, and a newly checked derived definition runs on old
+  eligible values with unchanged primitive registrations. Fix the general mechanism
   when a trial exposes a gap; no weakening of the trial (SC-004).
 - [ ] T056 Establish the original independent complete-reading/meaning invariance, the FR-012 higher-universe realization/adequacy requirements,
   primitive correctness assessment, generic composition/continuation preservation

@@ -148,11 +148,14 @@ requests. An absent or changed leaf does not redefine any mathematical question.
   invariant under provider removal, replacement, order and arbitrary reply behavior.
 - **FR-003**: Resolve first-binding structural inheritance and constructor-functor
   composition with actual object/morphism actions and whole-family agreement or explicit
-  permitted designation; reject unresolved ambiguity before execution.
+  permitted designation; establish agreement for the complete family using checked
+  comparisons, without requiring enumeration of equivalent paths. Reject unresolved
+  ambiguity before execution.
 - **FR-004**: Retain occurrence identity and complete typed selected data, including
   refinements, maps, cones, lifts, cells, dependent parameters, comparisons and choices.
 - **FR-005**: Execute the independently specified computational obligations using the
-  selected operation and input form; separate formal discharge from computation and
+  selected operation and input form. Interpret accepted derived definitions compositionally,
+  without extra leaf ports, registrations or kernel special cases. Separate formal discharge from computation and
   distinguish all declared error and unknown strata. No backend fallback decides meaning.
 - **FR-006**: The generic kernel must consume the upstream declarations and registered
   realizations needed for all set, cardinal, ring, morphism, universal, linear-algebra,
@@ -165,9 +168,14 @@ requests. An absent or changed leaf does not redefine any mathematical question.
 - **FR-008**: Provide live notebook execution, mathematical output and inert discovery,
   completion and inspection with exact selected context and actual implementation status.
 - **FR-009**: Permit both directions of generic extension and computational replacement
-  through the public contract without accommodating changes to existing mathematics,
-  kernel, leaf implementations or acceptance, including conforming providers written
-  in different languages. Missing definitions are upstream work.
+  through the public contract without accommodating changes to existing mathematics, kernel, leaves or acceptance.
+  New categories gain old operations by structural composition; new derived definitions
+  in lean-categories reach old eligible objects with unchanged primitive registrations.
+  Every category implementation supplies its whole versioned interface on the admitted
+  mathematical domain, independently of private representation or provider language.
+  Algorithms needing chosen bases/presentations/maps consume their actual dependent types,
+  never native storage. Only new primitive obligations extend the computational interface;
+  missing definitions are upstream work. See constitution I–IV and the [execution contract](contracts/execution.md#category-versions-and-mathematical-interface-composition).
 - **FR-010**: Independently assess complete selected questions, primitive correctness
   and real computations; establish generic preservation separately from actual delivery.
   Reject incomplete, substituted or weaker expectations.
