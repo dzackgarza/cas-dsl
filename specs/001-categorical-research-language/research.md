@@ -667,6 +667,241 @@ become a kernel dependency.
   before any real computation. Freeze acceptance and the common public contract
   early; implement the user-facing reader after the direct typed runtime path.
 
+### Inheritance, mathematical definitions and the leaf boundary
+
+The [research foundations §47](https://github.com/dzackgarza/research/blob/main/references/mathematical-theory-foundations.md#prop-inheritance-composition)
+and [§51](https://github.com/dzackgarza/research/blob/main/references/mathematical-theory-foundations.md)
+give the growth mechanism. If F:C→D is structural and T:D→E is a
+construction, T∘F is already a construction on C: its object action is
+T(F(X)), its arrow action T(F(f)), and the two functor laws follow by
+substitution. The same argument on cores covers isomorphism invariants.
+Introducing either F or T does not change the other definition. With the
+constituent computational interfaces supplied, the checked composition
+requires no additional primitive implementation. This is the reason to
+formalize derived functionality at lean-categories rather than introduce
+per-category methods, a second derivation registry or adapter obligations.
+
+The historical [sage-categories complaints](https://github.com/dzackgarza/sage-categories/blob/main/COMPLAINTS.md)
+document the failed black-box leaf premise: leaves knew about refinement,
+native retention, dynamic classes and inherited identity/composition.
+Its [system dependency rules](https://github.com/dzackgarza/sage-categories/blob/main/specs/system.md)
+and the successor's [functorial execution model](https://github.com/dzackgarza/lean-cas-dsl/blob/main/specs/architecture.md)
+specify the intended repair. Sage's controlled C3 solves an order
+linearization problem, not equality of mathematical functors: see
+Hivert and Thiéry, [Controlling the C3 super class linearization algorithm](https://arxiv.org/abs/2401.12740).
+Use the upstream generating structural functors and checked comparisons,
+not an independent host-language hierarchy. For k successive diamonds
+there can be 2^k paths, yet if the required comparison is given in each
+diamond, whiskering and composing those comparisons gives agreement with
+one fixed route. The [conditional rewriting result in §53.5](https://github.com/dzackgarza/research/blob/main/references/mathematical-theory-foundations.md#prop-rewriting-decision)
+does not promise arbitrary categorical equality is decidable. Establish
+the required agreement at its formal owner; the resolver must not invent
+it or lose possible competing bindings.
+
+Sage's [finitely generated PID modules](https://doc.sagemath.org/html/en/reference/modules/sage/modules/fg_pid/fgp_module.html)
+use an implementation built on free-module quotients. That representation
+is not the category interface. For a finitely generated Z-module M, the
+structure theorem supplies the existence of a Smith decomposition
+M ≅ Z^r ⊕ ⊕_i Z/(d_i); a selected decomposition includes the actual
+isomorphism and inverse. The [formal owner's presentation fibre](https://github.com/dzackgarza/lean-categories/blob/main/FOUNDATIONS.md#def-presentation-space-functor)
+and [lift/section definition](https://github.com/dzackgarza/lean-categories/blob/main/FOUNDATIONS.md#def-lift-section)
+distinguish existence from a choice. The [core module version specification](https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/main/specs/030-core-modules-r/spec.md)
+already requires the actual Smith maps. Every implementation of the
+admitted intrinsic interface must supply the required choice operation;
+a consumer of Smith data takes that selected dependent result, not an
+engine-specific matrix class. For choices φ_M, φ_N, the coordinate map
+of f:M→N is φ_N f φ_M⁻¹; the two intermediate inverse maps cancel under
+composition. Invariant factors alone do not give those maps. Cardinality
+is inherited through the actual underlying set and its core, not a module
+method. Adding a derived construction such as the cardinal of an
+underlying cokernel needs no new port once its constituents are available.
+The [published API reference](https://github.com/dzackgarza/lean-cas-dsl-leaf-contracts/blob/main/api/README.md)
+already treats gcd and matrix rank in this manner. The choice of a native
+Smith algorithm or optional fused composite is local implementation
+research, not a mathematical prerequisite imposed on other leaves.
+
+### What the competing architectures actually establish (December 2026)
+
+The relevant comparison is the rate of correct integrated mathematics as
+new independently authored domains and operations accumulate, not the
+amount of generated code, language syntax, execution performance,
+portability or ease of building a user-facing adapter. Sagebrush is a
+port of existing mathematical functionality, with independent reference
+checks; cas-dsl instead reuses implementations through a single formal
+interface. A verification project such as Hex has a different additional
+deliverable. Its progress cannot be compared to a port on the assumption
+that both must prove all new algorithms. Do not infer language productivity
+from this comparison; there is no paired agent-throughput experiment.
+A new provider is chosen by the actual mathematical functionality and
+complete typed outputs it supplies, not by a mandatory implementation
+language. Haskell's [computational-algebra](https://konn-san.com/computational-algebra/)
+implements generic polynomial/ideal operations and FGLM, including
+runtime-reflected extension-field and quotient parameters, though the
+[Hackage release](https://hackage-content.haskell.org/package/computational-algebra)
+is from 2017; inspect the development repository before adopting it.
+Rust's feanor-math and Algebraeon also contain substantial generic exact
+algebra. Lean's existing executable libraries are distinct from its
+extensive abstract Mathlib theory: importing a noncomputable definition
+does not implement an algorithm. Reuse computational packages and
+available semantic correspondences without a blanket requirement to
+reimplement their algorithms or integrate their entire theory closure.
+Sagebrush's independent-port restrictions are not cas-dsl's reuse policy.
+
+The historical problem is the cross-product of new representations and
+existing operations: each author must rediscover ancestor interfaces,
+fill in forgotten methods and maintain conversions as the catalogue grows.
+In [Thiéry's 2016 Sage–GAP semantic handle prototype](https://github.com/nthiery/sage-gap-semantic-interface),
+the exact example is cardinality: the old handle could call GAP Size only
+when constructed through particular group constructors, although Size is
+a set operation. The prototype places handles in inferred Sage categories
+and shares adapters at category owners. This is useful prior art, not
+proof of independent mathematical authority: inferred backend properties
+are not formal classifier evidence. Its multisystem discussion identifies
+the n(n−1) potential directed pairwise adapters. The [2018 OpenDreamKit
+modularity assessment](https://opendreamkit.org/2018/07/13/ModularityInMathematicalComputation/)
+identifies tightly coupled integration (Sage) and duplicated independent
+packages (GAP); its [Math-in-the-Middle work](https://opendreamkit.org/2017/03/25/Sage-MMT-export/)
+uses a system-independent ontology and alignments. A common typed
+mathematical interface is the relevant reuse mechanism, not a separate
+ontology of native types, per-engine conversions or another adapter DSL.
+
+For finite-dimensional V over F_q, a chosen basis gives a bijection of
+its underlying set with F_q^n, so the cardinal is q^n. Cardinality is an
+invariant on the core of the relevant sets, not on all set maps. The
+number of elements is independent of the selected basis; numbering or
+coordinates are not. The same underlying-set and power constructions
+work for any admissible module realization, including quotients and
+homology objects when the required mathematical maps are supplied.
+The existing object-discovery workload includes finite, countably
+infinite, uncountable and rank-zero cases. Do not implement module-local
+cardinality or require enumeration to compute the cardinal of an
+infinite set. Sage's [free-module tutorial](https://doc.sagemath.org/html/en/reference/modules/sage/modules/tutorial_free_modules.html)
+attributes its separate FreeModule/CombinatorialFreeModule families
+partly to historical accident. Sage also documents [a free-module implementation without a
+distinguished basis](https://doc.sagemath.org/html/en/reference/tensor_free_modules/sage/tensor/modules/finite_rank_free_module.html)
+separate from its based implementations; that valid mathematical
+distinction must not fragment intrinsic module operations.
+
+| Evidence / mechanism | Consequence for the selected architecture |
+| --- | --- |
+| Watt, [Post Facto Type Extension for Mathematical Programming (2006)](https://www.csd.uwo.ca/~watt/pub/reprints/2006-dsal-postfacto.pdf): declaring Integer a differential ring in Axiom indirectly coupled ordinary abelian-group interfaces to differential algebra; full interface type-checking took days. Aldor permits retroactive extension of domains and domain constructors without changing their representation. | Introduce structural relations and new constructions at their generating mathematical owners; old categories do not import future specializations. A post-facto implementation declaration is not a substitute for the checked structural functor or derived definition. |
+| [Sage controlled C3 documentation](https://doc.sagemath.org/html/en/reference/misc/sage/misc/c3_controlled.html) explicitly distinguishes its linearization mechanism from intended semantics independent of linearization; Hivert–Thiéry (2024) show ordinary C3 cannot realize every suitable hierarchy. [OSCAR](https://docs.oscar-system.org/stable/LinearAlgebra/module_introduction/) documents two finitely presented module implementations with different domains and algorithms. | Correct linearization, multiple dispatch and separate optimized implementations can be useful locally but cannot establish coherent mathematical inheritance. Preserve the same intrinsic interface, exact selected domains and public maps; do not reproduce the native class graph. |
+| [CAP derivations](https://github.com/homalg-project/CAP_project/blob/master/CAP/gap/Derivations.gd) declare prerequisite operations, possibly in other categories, and choose derived algorithms using applicability and weights. [Categorical towers](https://github.com/homalg-project/CategoricalTowers) give executable positive evidence: [internal symmetric-algebra modules in graded S4 representations](https://github.com/homalg-project/CategoricalTowers/blob/master/InternalModules/examples/RepS4InternalSymmetricAlgebraModules.g) use generic fiber products and homology; [the biset category (April 2026)](https://arxiv.org/abs/2604.18346) is built by composing standard categorical constructions. | Reuse these implementations where their actual interfaces fit. The general growth mechanism already follows from the formal compositional definitions; do not reproduce a separate derivation registry for that purpose. Algorithm alternatives/cost selection are local realization decisions, distinct from the mathematical definition. |
+| Lynch et al., [GATlab (2024)](https://arxiv.org/abs/2404.04837), migrates models along maps of theories; for a theory map f:T→S the restriction of a model M is M∘f. Its [concrete model interface](https://github.com/AlgebraicJulia/GATlab.jl/blob/main/src/models/ModelInterface.jl) still requires operations supplied by models. [Hierarchy Builder (2020)](https://doi.org/10.4230/LIPIcs.FSCD.2020.34) uses factories/builders to evolve packed algebraic hierarchies compatibly. | These are restricted positive evidence for explicit mathematical interfaces and composition, not additional inheritance systems to build alongside lean-categories. A complete implementation of the required categories and dependent selections is still necessary. |
+| [Algebraeon free modules](https://github.com/pishleback/Algebraeon/blob/main/rings/src/linear/finitely_free_module.rs) explicitly delegate set validation, equality, enumeration and size to their function-space implementation; [feanor-math ring documentation](https://docs.rs/feanor-math/latest/src/feanor_math/ring.rs.html) warns that distinct runtime rings can share an element type. | Strong static traits and generic defaults help but do not eliminate per-representation forwarding or establish selected mathematical identity. Runtime separation is not impossible in these languages: see Kiselyov–Shan's [Implicit Configurations](https://homes.luddy.indiana.edu/ccshan/prepose/p1214-kiselyov.pdf) and Rust's [generative brands](https://docs.rs/generativity/latest/generativity/). Neither establishes the required categorical inheritance. Supply the structural comparison once, let unchanged consumers use it, and retain exact parent data. |
+| [Hex](https://github.com/leanprover/hex), [CompPoly](https://github.com/Verified-zkEVM/CompPoly), and [SymLean](https://github.com/lean-dojo/SymLean) supply relevant executable algebra or certified computation. [Alkahest](https://github.com/alkahest-cas/alkahest) uses symbolic computation and optional Lean certificates. [DeepAI CatLab](https://github.com/deepai-org/catlab/blob/main/Catlab/Operators/TheoryFamily.lean) constructs theories parametrized by syntactic generator assignments, not the needed general executable models of mathematical objects. | Investigate these and newly active GitHub projects for actual reusable computations, formal interfaces and generic extension examples, not only established CAS brands. Neither large algorithm coverage, a certificate-producing interface nor an AST of a mathematical theory is evidence of the full categorical growth mechanism. |
+
+In particular, Hex's [design](https://github.com/kim-em/hex-dev/blob/main/SPEC/design-principles.md)
+uses narrow computational packages and separate mathlib correspondence
+packages. Its dimension-indexed [matrices](https://github.com/kim-em/hex-dev/blob/main/HexMatrix/Basic.lean),
+defining-polynomial-indexed [finite fields](https://github.com/kim-em/hex-dev/blob/main/HexGFqField/Basic.lean),
+and [tower flattening maps](https://github.com/kim-em/hex-dev/blob/main/HexNumberFieldTower/Flatten.lean)
+are strong reusable components. Its commits [#8473](https://github.com/kim-em/hex-dev/commit/6ca15de629ecd456d446fe990cc67e6649e17dde)
+(overlapping matrix scalar actions), [#9193](https://github.com/kim-em/hex-dev/commit/f0899e8ba06158356af9a7ce8e157ff098d36497)
+(duplicate/import-sensitive instances) and [2d4948d](https://github.com/kim-em/hex-dev/commit/2d4948df77c72df4556b22304fdc53569a268503)
+(replacing PolyOps abstraction by DensePoly in consuming libraries) show
+that dependent typing and independent packages alone do not supply
+coherent general mathematical inheritance. Do not require Hex to become
+a general CAS: use its relevant executable packages as leaves with the
+formal owner defining the mathematical meaning. Inspect the actual released
+library and compatibility, rather than treating a planned library in
+hex-dev as available. Reuse existing correspondence proofs when useful;
+ordinary native computations are not obliged to supply new correctness
+proofs for their results.
+
+Wieser's [scalar-actions paper](https://arxiv.org/abs/2108.10700) and
+[multiple-inheritance hazards (2023)](https://arxiv.org/abs/2306.00617)
+explain why typeclass coherence is a separate issue even in Lean.
+For example, on the same scalar field and carrier K=F_4, the usual
+action a·x=ax and the action a·x=a²x differ: Frobenius is a field
+automorphism, and for a generator α with α²+α+1=0 the two actions on 1
+give α and α+1. Both satisfy the module laws by restriction along
+field homomorphisms. Thus equality of carrier and scalar types does
+not identify selected structure. Likewise matrices with compatible
+dimensions need not be composable coordinates of the intended maps if
+the two intermediate bases differ; the actual comparison map must be
+inserted. A natural isomorphism does not give equality of arbitrary
+choice-sensitive results. Use the exact comparison required by the
+typed downstream operation.
+
+**Conclusion and limits of the evidence.** No inspected general-purpose
+CAS demonstrates both directions of this extension model at the required
+generality. CAP and GATlab in particular give positive evidence for
+restricted instances, not counterexamples to functorial inheritance.
+The proposition removes the need for extra definitions/implementations of
+T∘F and hence that mandatory source-edit cost. In particular a new derived definition
+should add one definition at its actual owner, not an entry for every
+existing descendant; a new leaf supplies its own immediate mathematical
+interface, not a catalogue of all ancestral methods. It is not an empirical
+claim that all engineering complexity remains constant or a theorem
+that all operations have executable algorithms: supply the primitive
+obligations on their admitted domains, retain selected data and prove
+the appropriate generic interpretation and comparisons. Do not respond
+to an absent implementation by making a native representation a
+mathematical hypothesis or requiring separate leaf work for a derived
+definition. Confirm the complete result in the real unchanged consumer
+and the prescribed frozen-extension trials. No catalogue-size or
+generated-LOC metric can establish this result.
+
+### Agent development feedback
+
+The porting comparison's relevant causal evidence is [Sagebrush
+development](https://github.com/sagemathinc/sagebrush/blob/master/DEVELOPMENT.md)
+and its actual regressions: [#1370](https://github.com/sagemathinc/sagebrush/commit/72a0376a28ea14cdb6636635c4d87a54327e43ad)
+silently truncated incompatible matrix shapes; [#757](https://github.com/sagemathinc/sagebrush/commit/f9cfbb742f0f14e22a6929d257b986c38a93c8bb)
+confused polynomial coefficients with a new series variable; [#823](https://github.com/sagemathinc/sagebrush/commit/621d2892cd3532117a84cb73b246a12aea1bf839)
+accepted invalid exact/inexact coercions; [#2365](https://github.com/sagemathinc/sagebrush/commit/6f34fd0901ba23ae37b50239d9367cef925b1f4d)
+mispropagated fractional-power precision; [#2587](https://github.com/sagemathinc/sagebrush/commit/e3ee6de65542f0e7940be0072907a958bf6c75b0)
+failed to terminate on erf(0). Some failures were in the compatibility
+layer, so changing only a kernel language would not remedy them. Typed
+dimensions, selected mathematical parent/structure and precise
+operation domains prevent specific classes of invalid compositions;
+ordinary typing alone does not establish correct coercions, precision
+formulae, termination or numerical answers. Use independent
+mathematical expectations and differential reference computations.
+Choose stronger contracts where they eliminate repeated failures,
+not because code is prettier or uses more type-level constructs.
+
+The immediate engineering advantage of Lean must be earned through
+its actual feedback loop, not presumed from the language. Rust's
+targeted Cargo check/test and GHC's typecheck/interface reuse are
+analogous local feedback mechanisms; no measured comparative ranking
+was established. The useful mechanisms here are Lean's
+[module visibility](https://lean-lang.org/doc/reference/latest/Source-Files-and-Modules/),
+semantic import analysis and native artifact reuse in
+[Lake](https://lean-lang.org/doc/reference/latest/Build-Tools-and-Distribution/Lake/),
+and [Beam](https://github.com/leanprover/lean-beam)'s persistent
+elaboration, version-associated diagnostics, concurrent speculation and
+checkpointing. Keep the stable declared interfaces below frequently
+changed native implementations, and avoid reverse dependencies on
+future extensions or aggregating unrelated mathematical libraries in
+the inner loop. Expose typed definitions and dependent signatures to
+agents, not a parallel metadata or semantic runtime. Keep private
+implementation changes from invalidating unrelated consumers where
+the module API permits; the categorical graph may contain mutual
+structural maps, but this does not imply cyclic physical imports.
+
+[#16](https://github.com/dzackgarza/cas-dsl/issues/16) already owns the
+complete executable feedback work, including the measured historical
+[stall](https://github.com/dzackgarza/lean-cas-dsl/issues/73) and
+[edit-to-result investigation](https://github.com/dzackgarza/lean-cas-dsl/issues/84).
+Coordinate with [lean-categories#248](https://github.com/dzackgarza/lean-categories/issues/248).
+Use the pinned Beam rather than assume upstream main's interfaces:
+[status](https://github.com/leanprover/lean-beam/blob/main/docs/STATUS.md)
+and [sync/checkpoint semantics](https://github.com/leanprover/lean-beam/blob/main/docs/SYNC_AND_DIAGNOSTICS.md).
+Speculative elaboration is neither a persisted edit nor a mathematical
+result; checkpoint readiness is not clean batch verification. Refresh
+dependent contexts and the actual CAS runtime after changes; avoid
+racing external builds with live Beam documents. Measure the whole
+repeated edit-to-current-diagnostics and edit-to-original-consumer
+interval, not a cold-install or isolated compiler microbenchmark.
+See [quickstart](quickstart.md#development-feedback) for the work
+sequence and the existing issue for progressive verification recipes,
+negative controls and the required measured improvement. This is
+foundational development infrastructure co-developed with the first
+real slice, not another production interpreter or a gate requiring
+all mathematics to exist before meaningful feedback.
+
 The old [formal source selection contract](https://github.com/dzackgarza/lean-cas-dsl/blob/db211fb/specs/001-categorical-research-language/contracts/mathematical-input.md)
 continues to govern complete reading, whole-family agreement, admitted
 designation, choices and dependent selected data. No old implementation or

@@ -5,8 +5,8 @@
 Use the existing [leaf contract owner](https://github.com/dzackgarza/lean-cas-dsl-leaf-contracts),
 not a new VM or a duplicate protocol. A leaf implements one category or
 parameterized category family at a stated version of its declared interface.
-A registration addresses one port of that leaf. One executable can serve many
-category interfaces; a backend is not a category. The selected typed
+A registration addresses one primitive computational port of that leaf.
+One executable can serve many category interfaces; a backend is not a category. The selected typed
 lean-categories catalogue gives every operation, input form, dependent
 argument/result signature, functor action and formal admission rule.
 
@@ -62,6 +62,19 @@ comparisons and dependent parameters needed by the declared interface.
 The released contract derives its types from the accepted declarations
 and applicable adequacy comparisons, not from the native representation.
 
+The full mathematical API includes inherited and derived operations that
+are not ports. An independently accepted derived definition belongs to
+lean-categories: the common Lean runtime interprets its actual typed
+construction through existing primitive calls, with actual intermediate
+results, maps and choices. Do not require another backend registration,
+method, adapter or special case merely to name or compose those operations.
+For the two directions of extension in FR-009, a new structural functor
+makes old applicable operations available to the new domain, and a new
+derived definition makes new mathematics available on old eligible
+objects with their existing registrations. A fused native operation, when
+admitted by its formal comparison, is optional; absence of that shortcut
+is not a missing implementation of the composite.
+
 An operation retains the actual arity/index object and selected
 coherent action. A fixed binary map is not implicitly variadic;
 an admitted finite-family operation is evaluated on its specified
@@ -78,16 +91,27 @@ All encodings preserve their actual mathematical denotation and
 complete dependent data.
 
 The category-version interface identifies the actual accepted category/family,
-the selected parameters and the supported input presentations and port
-domains. For a port, the declaration identifies the actual source/owner,
+the selected parameters and supported mathematical input forms and port
+domains. Private storage and wire encoding do not define mathematical
+admissibility. A chosen mathematical
+presentation, basis, or comparison is a point of its declared classifier
+fibre over the object; existence alone does not select it. An operation
+requiring a Smith decomposition, for example, consumes the actual
+declared decomposition and comparison maps, regardless of how the leaf
+computed or stores the module. If the intrinsic admitted module
+interface promises that choice, every implementation must supply it
+without consumers knowing its storage. A category of modules with
+selected decomposition maps is a different mathematical domain from
+the property of admitting a decomposition. A port's dependent types
+identify the actual source/owner,
 dependent argument types, hypotheses and result types; an object or map
 action of a functor uses its declared source and target. A surface method's
 receiver can differ from the computational functor's source. In particular,
 the cardinality method of Sets uses Core(Sets) -> Cardinals, and the
 annihilator method of Modules uses Core(Modules_R) -> Ideals(R).
 Register the computed action at its declared interface; include the
-target's representation and actual subsequently demanded operations in the
-compatible workload. Do not move a Sets-owned parameterized morphism to
+target's declared interface and actual subsequently demanded operations in
+the compatible workload. Do not move a Sets-owned parameterized morphism to
 Rings merely because its input involves a ring.
 
 The common Lean boundary is the implemented CasContract.Interface module:
@@ -119,8 +143,11 @@ by the mathematical reading; a larger version is not preferred.
 A category version is not a new ontology or provider-specific type system.
 Admission/selection uses the full accepted mathematical interface whether
 or not a provider implements the particular input. The selected concrete
-registration states which admitted forms it realizes. A purely formal
-construction or comparison has no computational registration requirement.
+registration states which admitted mathematical forms it realizes. A
+category implementation is complete for a version only when every required
+primitive obligation on its admitted domain and the full resulting
+interface are usable. A purely formal construction, derived composition
+or comparison has no separate computational registration requirement.
 One native engine value can support several category interfaces via the
 actual declared structural maps; the binding preserves its selected
 occurrence, representation and owner. If two engines are involved, transfer
@@ -149,7 +176,15 @@ the existing bindings and public protocol; the provider need not know the
 kernel's internal term or session representation.
 
 A category implementation supplies its engine imports and the mapping from
-those declared ports to native engine routines. A handler receives the
+the declared primitive ports to native engine routines. It is a black-box
+implementation of that category: its author uses the published interface,
+not the ancestry of an engine class or the kernel's internal state.
+Use the same target consumers for two independent conforming
+implementations, including actual output maps, without special dispatch
+for the originating representation. It does not
+reimplement inherited or formally derived operations, inspect the category
+resolution machinery, or choose the mathematical domain from native
+storage. A handler receives the
 declared inputs (or resolves their supplied live handles), converts to
 native values when necessary, calls the existing routine and returns the
 complete declared result through the binding. Keep native results available

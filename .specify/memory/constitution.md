@@ -15,19 +15,47 @@ A researcher can construct objects and maps, state propositions, compute
 answers, and use the resulting objects and their selected structure in later
 mathematics. Mathematical growth comes from the formal categorical
 relationships. Computational growth comes from implementing their interfaces.
-A new object gains the operations that apply through its structural maps; a
-new general operation becomes usable by all objects to which it applies.
-Extend either side through the same generic mechanisms, without editing
-existing mathematics, leaves or kernel to accommodate each new category.
+**Functorial inheritance is the mechanism of mathematical growth.**
+For an admitted structural functor F:C→D and construction T:D→E, the
+inherited construction is T∘F (on cores or other declared domains when
+required). The object and arrow actions are the actual composite actions,
+not forwarding methods or a linearized class hierarchy. A new category
+with its generating structural maps gains existing applicable operations;
+a new construction at an existing owner reaches existing eligible objects.
+Neither direction requires edits to existing leaves, kernel or mathematical
+definitions to accommodate that extension. Extend the formal diagram at
+its generating owner; the definitions of foundational objects and
+categories must not import later specializations or their implementations.
+A leaf need only know its own mathematical interface and the shared
+binding, not the full ancestry, other native representations or the
+mechanism that supplies inherited functionality. See the formal owner's
+[inheritance proposition and generated-diagram calculus](https://github.com/dzackgarza/lean-categories/blob/main/FOUNDATIONS.md#prop-inheritance-composition).
+
+**Derived mathematics belongs to lean-categories, never to a leaf.** A new
+operation expressible by the accepted constructions is a checked definition
+at the mathematical owner, including its dependent types, selections and
+comparison laws. The checked definition includes its computational derivation through
+existing declared operations; the kernel interprets it by generic
+composition, projection and application. A noncomputable mathematical
+existence definition alone is not an executable derivation.
+There is no additional primitive port, registration, leaf method, forwarding
+table or kernel special case for that operation. A genuine new primitive
+computational obligation, independently specified at its mathematical
+owner, extends the relevant computational version; it is not introduced
+merely because a native CAS exposes a convenience routine.
 
 A **leaf is an implementation of a category**, possibly a parameterized
-category family. A port is a declared part of that interface. The same
-engine and its native operations may serve several category implementations.
-The mathematical category is independent of its implementation. A version
-of a leaf specifies the supported objects and presentations, morphisms,
-and domains of its computational ports, with their actual input and output
-interfaces. The declared generality of an operation remains unchanged when
-its current computational domain is smaller.
+category family. A port realizes an independently declared primitive
+computational obligation. The same engine and its native operations may
+serve several category implementations. A version specifies a mathematical
+domain of admitted objects, maps and selected data, and the complete
+computational obligations there, not a private representation or a list of
+optional methods. Every implementation of that version must make its
+entire applicable interface usable, through its primitive implementations
+and the common derived operations and structural actions. Native storage,
+algorithms and conversions are private and interchangeable. The declared
+generality of an operation remains unchanged when its current computational
+domain is smaller.
 
 **Grow a usable graph of category implementations.** Develop modest but
 complete interfaces on concrete domains across the mathematical graph
@@ -93,15 +121,35 @@ cells and universal data. A selected structure is more than its carrier or
 apex. Carry its defining maps and witnesses into the next operation. Use
 explicit occurrence identity, rather than expression metadata (Expr.mdata)
 or reconstruction from equal expressions, endpoints or printed names.
+Distinguish a property (existence of data) from a selected point of its
+classifier fibre. A module and a module with a chosen basis, relation
+presentation, Smith decomposition or comparison map are different
+mathematical interfaces. Such data are exposed only through their declared
+dependent constructions over the original object, not inferred from the
+engine's private representation. A choice-producing operation at the
+intrinsic domain must return the actual selected data, including comparison
+maps required by its interface; subsequent algorithms consume that data
+at its exact type. Different valid choices need not be equal or canonical.
+For a selected domain of finitely generated PID modules, a required Smith-decomposition
+operation must supply its declared data for every admitted module,
+irrespective of native storage. A consumer needing the decomposition
+takes that data at its exact type, not a particular implementation
+class. Do not infer a chosen structure from a proof of existence.
+Equal carrier/scalar types, dimensions or endpoint names also do not
+identify selected actions, bases or maps.
 
 Resolve applicable interfaces by the declared structural functors and their
 actual object and morphism actions. Compute the complete first-binding
 candidate family for an inherited operation or composite construction.
 Establish agreement for the whole relevant family through the admitted
 comparisons/equalities, or use an explicitly licensed designation of the
-surviving binding. Report unresolved mathematical ambiguity before dispatch.
-If a resource limit interrupts discovery, report incomplete resolution rather
-than a successful judgment on a truncated family. Parameter projection,
+surviving binding. Reuse the checked generating relations and their
+composition/whiskering to establish whole-family agreement; the requirement
+is agreement, not enumeration of every syntactic path. Do not replace a
+mathematical comparison by equal endpoints, an arbitrary natural isomorphism,
+priority or import order. Report unresolved mathematical ambiguity before
+dispatch. If a resource limit interrupts discovery, report incomplete
+resolution rather than a successful judgment on a truncated family. Parameter projection,
 string equality and path ordering supply neither structural inheritance nor
 mathematical agreement.
 
@@ -150,11 +198,20 @@ path has the following responsibilities:
    gives missing implementation, one gives the call, and several require an
    admitted selection or produce realization ambiguity. Keep the chosen
    realization and its inputs throughout execution.
-3. Invoke the selected leaf through the single released contract. **All
-   mathematical calculations belong to leaves.** The kernel composes
-   declared calls and may settle propositions by registered formal proof
-   procedures; it computes no declared leaf operation. Neither a kernel
-   literal special case, protocol validation nor a mechanical bridge is a
+3. Interpret the accepted derived definitions through the same generic
+   execution path; invoke only their required primitive computations through
+   the single released leaf contract. The formal owner supplies the mathematics
+   of the composition; the kernel supplies its evaluation, not another
+   mathematical algorithm. A formally admitted fused realization may
+   optimize that composition but is not required for its availability;
+   do not introduce a second mathematics or require consumers to select
+   the fused algorithm. Keep formal definitions, derived executable
+   constructions, and primitive computational obligations distinct:
+   a proof of existence or a noncomputable definition is not a concrete
+   result or executable algorithm.
+   The kernel may settle propositions by registered formal proof procedures;
+   it implements no primitive leaf operation. Neither a kernel literal
+   special case, protocol validation nor a mechanical bridge is a
    computational implementation. Use the declared mathematical equality or
    predicate, rather than serialized data, printed terms or raw host equality.
 4. Admit the complete declared result, retain its actual selected fields and
@@ -168,7 +225,13 @@ The public contract carries exact selected calls, complete typed arguments
 and results, native-value handles and distinct outcomes. Mathematical
 meaning, semantic ambiguity and formal proof discharge belong to Lean.
 Leaf answers are computational data, not formal proof or mathematical
-authority. Ordinary computations do not require proof certificates. Preserve
+authority. Ordinary computations do not require proof certificates. A checked
+mathematical interface is not verification of its computational
+implementation. Do not impose runtime recomputation of defining laws,
+universal properties or coherence on every constructor/call to certify
+untrusted native answers. A declared decision/certificate computation is
+not prohibited. Distinguish formal admission (including required classifier
+evidence) from independent correctness tests of the computation. Preserve
 invalid, semantic ambiguity, missing implementation, realization ambiguity,
 unavailable, unknown, malformed and internal-error outcomes distinctly.
 An independently judged wrong answer is a computational result, not a new
@@ -299,10 +362,9 @@ impose a language, or preserve a previous selection.
 Select the realization only after that comparison establishes the choice;
 resolve material unanswered alternatives instead of retrospectively
 justifying a default. A decision concerns the workload and supported
-domain, not a universal CAS ranking. A formal construction or an
-operation realized by an existing composite needs no redundant native
-port. Native API availability is not a mathematical definition or evidence
-of execution correctness. During specification, establish the mathematics
+domain, not a universal CAS ranking. Apply I: a derived definition at
+lean-categories is not an additional port. Native API availability is not
+a mathematical definition or evidence of execution correctness. During specification, establish the mathematics
 and the actual available APIs; implementation tests are not a substitute
 for that work.
 
@@ -339,11 +401,11 @@ cardinals; this does not change the invariant's target. Establish the
 actual mathematical maps, hypotheses and comparisons at lean-categories,
 and derive the released interfaces from those declarations.
 
-An API operation is a mathematical computation or construction. The
-shared contract provides invocation and representation machinery; each
-engine's native values and routines implement the stated mathematical
-operations. Extend earlier supported domains without changing their
-mathematical semantics.
+An API operation is a mathematical computation or construction, not
+necessarily a computational port. The shared contract provides invocation
+and representation machinery for primitive obligations; each engine's
+native values and routines implement those obligations. Extend earlier
+supported domains without changing their mathematical semantics.
 The research identifies the existing
 engine APIs, representations and conversions that realize those interfaces.
 Use the actual selected owner of a declaration; a parameter category or an
@@ -385,10 +447,29 @@ dependencies and actual source declarations.
 
 Exercise the smallest relevant real public regression during development.
 Use test-first defect repair, tiered tests and full required acceptance at
-mathematical milestones. Measure actual feedback and computation costs,
-including setup, inputs, environment, revision and nested work. Retain compact
-durable measurements and useful logs. Improve the actual dominant cost;
-keep routine construction and inspection lazy. Final optimization and
+mathematical milestones. In agent-driven work the limiting cost is often
+detecting wrong or incompatible work, invalidation across dependencies,
+coordination and repeated repair, not writing or reading source code.
+Optimize the rate of correct integrated mathematical capabilities, not
+generated lines, readability, language prestige or installed-tool counts.
+Use static types and checked declarations to reject invalid mathematical
+compositions at their origin; test well-typed results against independent
+mathematics. Keep genuinely independent compilation units and stable
+public interfaces; no unrelated specializations or test aggregates in
+the routine import closure.
+
+Front-load the actual fast feedback loop with the first mathematical
+slice ([#16](https://github.com/dzackgarza/cas-dsl/issues/16), coordinated
+with [lean-categories#248](https://github.com/dzackgarza/lean-categories/issues/248)).
+Measure the interval from a substantive edit to actionable current
+diagnostics and the required unchanged consumer result, including
+elaboration, imports, repeated setup, locks, rebuilds and runtime refresh.
+Reuse the compatible native Lean/Lake/Beam tools, preserve semantic
+dependencies, and keep a warm development context separate from
+independent batch verification and the live CAS runtime. Do not count
+an earlier artifact, mere checkpoint or compiler success as a current
+mathematical result. Retain compact durable measurements and useful logs.
+Improve the actual dominant cost; keep routine construction and inspection lazy. Final optimization and
 independent whole-product trials proceed alongside other required functionality.
 
 ### VIII. Mathematical delivery versus supporting work
@@ -444,4 +525,4 @@ semantic versioning and reconciling affected requirements. When the owner
 corrects an assumption, change the operative source documents and affected
 decisions; do not leave the correction in conversation.
 
-**Version**: 3.11.0 | **Ratified**: 2026-11-28 | **Last Amended**: 2026-11-29
+**Version**: 3.11.1 | **Ratified**: 2026-11-28 | **Last Amended**: 2026-12-04

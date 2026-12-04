@@ -424,8 +424,9 @@ the listed fixed consumers**. The first execution must actually resolve their
 selected routes in the current typed catalogue. Historical exported route
 lists are not proof of that selection. The table covers the current supported version specifications; it is the planned minimum
 baseline, not a claim that this checkout's catalogue or existing providers are
-already complete. A missing declaration is completed at lean-categories; a
-missing port at the leaf owner. It does not become a new kernel subsystem.
+already complete. A missing declaration or derived definition is completed
+at lean-categories; only a missing implementation of a declared primitive
+is leaf work. Neither becomes a new kernel subsystem (FR-005/009).
 
 Run the full original corpus, not only the representative statements in this
 table. Preserve all original independent extension/replacement controls, the

@@ -35,10 +35,10 @@ across subsequent operations.
 
 | Work | Implementation |
 | --- | --- |
-| Mathematical definition, interface or comparison | The typed declarations of lean-categories. |
+| Mathematical definition (including derived operations), interface or comparison | The typed declarations of lean-categories. |
 | Generic language or execution behavior | Use the checked catalogue, explicit typed occurrences, exact selections and the common typed contract in the common Lean kernel; co-develop the initial contract and checked consumer before release as specified in the [plan](specs/001-categorical-research-language/plan.md#first-work-specify-and-freeze-the-public-interfaces), then use the released contract. |
 | Invocation, data representation or provider binding | Extend the reusable public contract and bindings. |
-| Mathematical calculation | Bind existing CAS or mathematical-library routines in the leaf that implements the category. |
+| Primitive computational obligation | Bind existing CAS or mathematical-library routines in the leaf that implements the category; derived definitions execute through generic kernel composition without new leaf ports. |
 | Independent acceptance | Specify the complete mathematical question and independently justified result, then execute it through the common public session. |
 
 Use the engine's natural language. Retain native values and actual dependent

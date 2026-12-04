@@ -12,8 +12,9 @@ in the engine's natural language. lean-categories owns the mathematics;
 lean-cas-dsl-leaf-contracts owns the shared typed contract and bindings;
 lean-cas-dsl-leaves owns the computations. The kernel selects and composes
 these implementations using the actual typed mathematical declarations,
-retaining the selected objects and maps. Mathematical calculations belong
-to leaves.
+retaining the selected objects and maps. Leaves supply primitive computations;
+lean-categories defines derived mathematics, and the kernel evaluates it
+compositionally without extra leaf ports (constitution I–IV).
 
 ## Work on the next mathematical capability
 

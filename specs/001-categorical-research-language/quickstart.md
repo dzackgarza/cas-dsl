@@ -7,6 +7,42 @@ and protocol peers can exercise these without numerical computations. Integratio
 uses separately registered real leaves. T003 establishes the public acceptance driver
 and its test recipes.
 
+## Development feedback
+
+[#16](https://github.com/dzackgarza/cas-dsl/issues/16) owns the
+implementation and acceptance of the agent development loop, coordinated
+with [lean-categories#248](https://github.com/dzackgarza/lean-categories/issues/248).
+The workflows below are required behavior, not a claim that the
+current justfile implements them. Reuse the actual supported native
+toolchain and shared recipes.
+
+- Inspect actual declarations/signatures/references and unresolved
+  obligations; sync the exact edited document and obtain current
+  structured diagnostics. Use Beam's non-mutating position-bound
+  speculation for candidate terms/commands; apply the selected source
+  edit, sync, checkpoint and refresh affected importers when supported.
+- Use focused native Lean/Lake checks and the exact affected public
+  mathematical positive/negative case. A development checkpoint is not
+  an independent batch build. After a real kernel edit rebuild and
+  refresh the running CAS executable; an old warm worker cannot test
+  changed code. Observe the actual native call, typed admission, result
+  and later use. Do not race external builds with live Beam workspaces.
+- The progressively stronger public/private justfile workflows in #16
+  separate one declaration/case from commit, push and independent CI
+  checks: focused checks of changed declarations and the exact real case;
+  commit checks of affected code and regressions; push verification of
+  affected importers and integrations; independent ordinary CI build,
+  full applicable mathematical acceptance and appropriate formal checks.
+  Public recipes expose these useful actions; private recipes handle
+  container, cache, transport and process mechanics. Use upstream
+  Lake import analysis, profiling, lint and focused negative diagnostics
+  rather than maintaining another compiler-feedback subsystem.
+  Use compatible caches and stable semantic import boundaries;
+  keep provisioning, broad suites and profiling out of ordinary edits.
+  Measure paired real edit-to-diagnostics and edit-to-result intervals,
+  actual rebuild fanout, setup and contention. Preserve the existing
+  warm-cell and full-workload acceptance budgets.
+
 ## First real category versions
 
 Co-develop the initial checked Lean session and real finite category
