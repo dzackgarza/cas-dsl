@@ -29,7 +29,7 @@ categories must not import later specializations or their implementations.
 A leaf need only know its own mathematical interface and the shared
 binding, not the full ancestry, other native representations or the
 mechanism that supplies inherited functionality. See the formal owner's
-[inheritance proposition and generated-diagram calculus](https://github.com/dzackgarza/lean-categories/blob/main/FOUNDATIONS.md#prop-inheritance-composition).
+[inheritance proposition and generated-diagram calculus](https://github.com/dzackgarza/lean-categories/blob/main/FOUNDATIONS.md#proposition-471-inheritance-by-composition-prop-inheritance-composition).
 
 **Derived mathematics belongs to lean-categories, never to a leaf.** A new
 operation expressible by the accepted constructions is a checked definition
@@ -452,6 +452,10 @@ detecting wrong or incompatible work, invalidation across dependencies,
 coordination and repeated repair, not writing or reading source code.
 Optimize the rate of correct integrated mathematical capabilities, not
 generated lines, readability, language prestige or installed-tool counts.
+Abstraction and type-inference complexity matter when they impede convergence,
+correct implementation or long-term maintenance, not because humans find the
+source difficult to read. Transcription of existing algorithms and interactive
+ergonomics outside the development feedback loop are not the bottlenecks.
 Use static types and checked declarations to reject invalid mathematical
 compositions at their origin; test well-typed results against independent
 mathematics. Keep genuinely independent compilation units and stable
@@ -525,4 +529,4 @@ semantic versioning and reconciling affected requirements. When the owner
 corrects an assumption, change the operative source documents and affected
 decisions; do not leave the correction in conversation.
 
-**Version**: 3.11.1 | **Ratified**: 2026-11-28 | **Last Amended**: 2026-12-04
+**Version**: 3.12.0 | **Ratified**: 2026-11-28 | **Last Amended**: 2026-12-04
