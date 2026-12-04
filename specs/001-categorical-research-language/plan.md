@@ -113,6 +113,11 @@ B0/parity and research-consumer requirements in spec.md.
 
 ## Verification and limits
 
+Front-load [#16](https://github.com/dzackgarza/cas-dsl/issues/16) alongside T002/T003;
+use the shared pinned environment with [lean-categories#248](https://github.com/dzackgarza/lean-categories/issues/248).
+Use the [native feedback design](research.md#agent-development-feedback) and
+[validation workflow](quickstart.md#development-feedback). This is not a new kernel subsystem.
+
 Separate typed kernel reading/dispatch evidence, correctness of the independently
 specified category computation and whole-product delivery. A peer proves the
 first only; real registered leaves prove actual execution, and independent

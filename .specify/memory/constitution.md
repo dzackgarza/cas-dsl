@@ -23,7 +23,12 @@ not forwarding methods or a linearized class hierarchy. A new category
 with its generating structural maps gains existing applicable operations;
 a new construction at an existing owner reaches existing eligible objects.
 Neither direction requires edits to existing leaves, kernel or mathematical
-definitions to accommodate that extension. See the formal owner's
+definitions to accommodate that extension. Extend the formal diagram at
+its generating owner; the definitions of foundational objects and
+categories must not import later specializations or their implementations.
+A leaf need only know its own mathematical interface and the shared
+binding, not the full ancestry, other native representations or the
+mechanism that supplies inherited functionality. See the formal owner's
 [inheritance proposition and generated-diagram calculus](https://github.com/dzackgarza/lean-categories/blob/main/FOUNDATIONS.md#prop-inheritance-composition).
 
 **Derived mathematics belongs to lean-categories, never to a leaf.** A new
@@ -125,6 +130,13 @@ engine's private representation. A choice-producing operation at the
 intrinsic domain must return the actual selected data, including comparison
 maps required by its interface; subsequent algorithms consume that data
 at its exact type. Different valid choices need not be equal or canonical.
+For a selected domain of finitely generated PID modules, a required Smith-decomposition
+operation must supply its declared data for every admitted module,
+irrespective of native storage. A consumer needing the decomposition
+takes that data at its exact type, not a particular implementation
+class. Do not infer a chosen structure from a proof of existence.
+Equal carrier/scalar types, dimensions or endpoint names also do not
+identify selected actions, bases or maps.
 
 Resolve applicable interfaces by the declared structural functors and their
 actual object and morphism actions. Compute the complete first-binding
@@ -191,7 +203,12 @@ path has the following responsibilities:
    the single released leaf contract. The formal owner supplies the mathematics
    of the composition; the kernel supplies its evaluation, not another
    mathematical algorithm. A formally admitted fused realization may
-   optimize that composition but is not required for its availability.
+   optimize that composition but is not required for its availability;
+   do not introduce a second mathematics or require consumers to select
+   the fused algorithm. Keep formal definitions, derived executable
+   constructions, and primitive computational obligations distinct:
+   a proof of existence or a noncomputable definition is not a concrete
+   result or executable algorithm.
    The kernel may settle propositions by registered formal proof procedures;
    it implements no primitive leaf operation. Neither a kernel literal
    special case, protocol validation nor a mechanical bridge is a
@@ -208,7 +225,13 @@ The public contract carries exact selected calls, complete typed arguments
 and results, native-value handles and distinct outcomes. Mathematical
 meaning, semantic ambiguity and formal proof discharge belong to Lean.
 Leaf answers are computational data, not formal proof or mathematical
-authority. Ordinary computations do not require proof certificates. Preserve
+authority. Ordinary computations do not require proof certificates. A checked
+mathematical interface is not verification of its computational
+implementation. Do not impose runtime recomputation of defining laws,
+universal properties or coherence on every constructor/call to certify
+untrusted native answers. A declared decision/certificate computation is
+not prohibited. Distinguish formal admission (including required classifier
+evidence) from independent correctness tests of the computation. Preserve
 invalid, semantic ambiguity, missing implementation, realization ambiguity,
 unavailable, unknown, malformed and internal-error outcomes distinctly.
 An independently judged wrong answer is a computational result, not a new
@@ -424,10 +447,29 @@ dependencies and actual source declarations.
 
 Exercise the smallest relevant real public regression during development.
 Use test-first defect repair, tiered tests and full required acceptance at
-mathematical milestones. Measure actual feedback and computation costs,
-including setup, inputs, environment, revision and nested work. Retain compact
-durable measurements and useful logs. Improve the actual dominant cost;
-keep routine construction and inspection lazy. Final optimization and
+mathematical milestones. In agent-driven work the limiting cost is often
+detecting wrong or incompatible work, invalidation across dependencies,
+coordination and repeated repair, not writing or reading source code.
+Optimize the rate of correct integrated mathematical capabilities, not
+generated lines, readability, language prestige or installed-tool counts.
+Use static types and checked declarations to reject invalid mathematical
+compositions at their origin; test well-typed results against independent
+mathematics. Keep genuinely independent compilation units and stable
+public interfaces; no unrelated specializations or test aggregates in
+the routine import closure.
+
+Front-load the actual fast feedback loop with the first mathematical
+slice ([#16](https://github.com/dzackgarza/cas-dsl/issues/16), coordinated
+with [lean-categories#248](https://github.com/dzackgarza/lean-categories/issues/248)).
+Measure the interval from a substantive edit to actionable current
+diagnostics and the required unchanged consumer result, including
+elaboration, imports, repeated setup, locks, rebuilds and runtime refresh.
+Reuse the compatible native Lean/Lake/Beam tools, preserve semantic
+dependencies, and keep a warm development context separate from
+independent batch verification and the live CAS runtime. Do not count
+an earlier artifact, mere checkpoint or compiler success as a current
+mathematical result. Retain compact durable measurements and useful logs.
+Improve the actual dominant cost; keep routine construction and inspection lazy. Final optimization and
 independent whole-product trials proceed alongside other required functionality.
 
 ### VIII. Mathematical delivery versus supporting work
@@ -483,4 +525,4 @@ semantic versioning and reconciling affected requirements. When the owner
 corrects an assumption, change the operative source documents and affected
 decisions; do not leave the correction in conversation.
 
-**Version**: 3.11.0 | **Ratified**: 2026-11-28 | **Last Amended**: 2026-11-29
+**Version**: 3.11.1 | **Ratified**: 2026-11-28 | **Last Amended**: 2026-12-04

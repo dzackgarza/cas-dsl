@@ -96,8 +96,12 @@ presentation, basis, or comparison is a point of its declared classifier
 fibre over the object; existence alone does not select it. An operation
 requiring a Smith decomposition, for example, consumes the actual
 declared decomposition and comparison maps, regardless of how the leaf
-computed or stores the module. For a port, the declaration identifies
-the actual source/owner,
+computed or stores the module. If the intrinsic admitted module
+interface promises that choice, every implementation must supply it
+without consumers knowing its storage. A category of modules with
+selected decomposition maps is a different mathematical domain from
+the property of admitting a decomposition. A port's dependent types
+identify the actual source/owner,
 dependent argument types, hypotheses and result types; an object or map
 action of a functor uses its declared source and target. A surface method's
 receiver can differ from the computational functor's source. In particular,
@@ -170,7 +174,12 @@ the existing bindings and public protocol; the provider need not know the
 kernel's internal term or session representation.
 
 A category implementation supplies its engine imports and the mapping from
-the declared primitive ports to native engine routines. It does not
+the declared primitive ports to native engine routines. It is a black-box
+implementation of that category: its author uses the published interface,
+not the ancestry of an engine class or the kernel's internal state.
+Use the same target consumers for two independent conforming
+implementations, including actual output maps, without special dispatch
+for the originating representation. It does not
 reimplement inherited or formally derived operations, inspect the category
 resolution machinery, or choose the mathematical domain from native
 storage. A handler receives the

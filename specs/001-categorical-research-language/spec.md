@@ -174,13 +174,18 @@ requests. An absent or changed leaf does not redefine any mathematical question.
   Every category implementation supplies its whole versioned interface on the admitted
   mathematical domain, independently of private representation or provider language.
   Algorithms needing chosen bases/presentations/maps consume their actual dependent types,
-  never native storage. Only new primitive obligations extend the computational interface;
+  never native storage. Foundational definitions do not depend on later specializations;
+  each leaf author needs only its own declared interface and common binding.
+  Only new primitive obligations extend the computational interface;
   missing definitions are upstream work. See constitution I–IV and the [execution contract](contracts/execution.md#category-versions-and-mathematical-interface-composition).
 - **FR-010**: Independently assess complete selected questions, primitive correctness
   and real computations; establish generic preservation separately from actual delivery.
   Reject incomplete, substituted or weaker expectations.
 - **FR-011**: Maintain fast warm cell feedback, reproducible compatible deployment and
-  useful compact diagnostics; defer computation on construction/inspection until demanded.
+  current, actionable compiler diagnostics plus the actual focused mathematical result.
+  Front-load the development loop in [#16](https://github.com/dzackgarza/cas-dsl/issues/16)
+  with the first slice; preserve the independent batch and full acceptance tiers.
+  Defer computation on construction/inspection until demanded.
 
 - **FR-012 — Higher mathematics (restored original FR-021)**: Retain the
   universe-stratified (∞,2)-categorical semantics of the formal owner's
