@@ -1,5 +1,9 @@
 # cas-dsl Agent Instructions
 
+## Shared workflow
+
+Use the shared [Spec Kit workflow runbook](https://github.com/dzackgarza/ai/blob/main/spec-kit/workflows/README.md). For OpenMath-assigned research-programme work, select the native workflow by the actual deliverable. Use `research-contract` for the mathematical language, kernel, typed contracts and actual consumer interactions; use `research-infrastructure` for the research toolchain and feedback loop. For other work use the applicable shared workflow in the runbook. Before a new OpenMath run, fast-forward the shared `~/ai` checkout to the current workflow source and verify the selected graph is available. Start with `speckit-flow start --workflow WORKFLOW <stable-work-unit-identity>` in the owning workspace; resume an existing run with `speckit-flow next RUN_ID`. The named domain graph owns its independent-review and delivery transitions. A delegated reviewer does not advance the author's run. Preserve the original acceptance, existing work order, and any owner pause. 
+
 ## What this project builds
 
 Make existing computer algebra systems compose through a single categorical
