@@ -30,7 +30,9 @@ Read the active feature's [specification](specs/001-categorical-research-languag
 and [tasks](specs/001-categorical-research-language/tasks.md).
 Follow [CONTRIBUTING.md](CONTRIBUTING.md).
 
-For specification and planning, derive the next category version backwards
+The normative DSL and acceptance-input work in T001 belongs to the separately authorized planner. Formal prerequisites remain tasks at their mathematical owners. Implementation workers consume the fixed approved task and method, and do not revise their own governing specification, plan, task ordering, or acceptance. A genuine defect in those artifacts returns to planning.
+
+For specification and planning, the separately authorized planner derives the next category version backwards
 from the actual independent source questions and common-CAS construction
 interfaces, including subsequent uses and mathematical dependencies. Use
 the [existing workload research](specs/001-categorical-research-language/research.md#what-recovery-means)
