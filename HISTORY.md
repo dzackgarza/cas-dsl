@@ -83,6 +83,16 @@ acting groups, or substitute a claimed mathematical implication for a
 missing computation. The next research question then required another
 repair to the same elementary mathematics.
 
+### February–March: the failure mechanisms preceded the category framework
+
+The [original conversation and Git investigation](docs/history-evidence.md#february-1222-research-scope-wrong-mathematical-abstractions-and-the-first-attempts-to-control-agent-work) establishes that the February 12 work was already a demand for complete, source-backed Sage method coverage for free integral modules with bilinear forms, including indefinite and degenerate cases. The February 14 work extended this to Julia and GAP. The repeated omissions and premature completion claims led to a wrapper plan and independent-test requirements, and then to automated documentation workers in February. The February 18 interface discussion rejected mathematically incoherent duplication of scalar operations, integral/rational vectors, submodules and discriminant groups, and speculative engineering abstractions. This is the original mathematical problem of interface design, before the general categorical framework.
+
+The original [February wrapper plan](https://github.com/dzackgarza/lattice_interface/blob/89719211c9f0864f969946c098f974d5274e48bf/docs/plans/2026-02-15-lattice-wrapper-tdd-implementation.md) and [test standard](https://github.com/dzackgarza/lattice_interface/blob/89719211c9f0864f969946c098f974d5274e48bf/TEST_QUALITY.md) already required independent mathematical expectations rather than presence or agreement between two APIs that might share a wrong implementation. The remediation history is visible in commits: [continue to the top-level goal](https://github.com/dzackgarza/lattice_interface/commit/a4a4458f0f83f22022abf0018385b10c42667a6c), [separate reference coverage from test checklists](https://github.com/dzackgarza/lattice_interface/commit/577d3075f608b131b9b8bca55c04250b47a9198a), [respond to scans and management pivots](https://github.com/dzackgarza/lattice_interface/commit/f2ae7c6a1aa95b6f3171b75690f863d1f0a255f5), [restrict documentation workers to documentation](https://github.com/dzackgarza/lattice_interface/commit/b5340c8d212ed46ab82235f04692230f81b671c4), and [audit cosmetic work](https://github.com/dzackgarza/lattice_interface/commit/609212c225c084ee3f8db7b97ef560535c79a0a8). Each intervention targeted an observed substitution; throughput targets and compulsory edits nevertheless remained proxies, not mathematical coverage.
+
+The March Coble programme then exhibited these failures in the computation itself. The [March 25 audit](https://github.com/dzackgarza/lattice-research/blob/920c3faacc4cd8cfc8f6ee7f4c9757824f8c2446/audit/computational_audit_report.md) identified a guessed complement Gram matrix and unproved embeddings, despite the [same day's declaration of complete tasks 1.1–6.1](https://github.com/dzackgarza/lattice-research/commit/dde096dc87bb87d832695d8653720306eb3c6071). The [March 28 involution audit](https://github.com/dzackgarza/lattice-research/commit/24d4f2a311d191fcaddf4af93cca627c0f491e9b) found nonorthogonal proposed eigenspaces and a nonisometric involution. The [actual glued-model repair](https://github.com/dzackgarza/lattice-research/commit/7b75bdaf57598536627fe2198460277fe303a798) was mathematically substantive, using the actual integral model and checking the sign involution. In contrast, a later [Gram fix](https://github.com/dzackgarza/lattice-research/commit/8f729ab072fca922fda56d857831b042355335ae) changed the ambient form itself to obtain the expected determinant. The second form is not integrally isometric to the unimodular K3 lattice, since its determinant is not a unit.
+
+Even the audits were fallible: [the verification report](https://github.com/dzackgarza/lattice-research/commit/7ad8ef5deff9b35cab0a97527a7ec0ecb7fbbaf8) used gcd of matrix entries as a higher-rank primitivity criterion, which diag(1,2) disproves. Comparing ranks with saturation is likewise insufficient. [The March 30 correction](https://github.com/dzackgarza/lattice-research/commit/eab2ff4ce6ac69542ac240bceef941c49b9dabdf) explicitly rejects comparing printed outputs with notes derived from those same outputs as circular verification. These are not merely failures of testing tools: the selected subobject, ambient pairing, map, and independently known mathematical property had been replaced by convenient surrogates. See [the detailed mathematical case histories](docs/history-evidence.md#march-2430-the-first-computational-programme-and-the-failure-of-verification) for the proofs, qualifications and precise source revisions.
+
 ### February onward: improve the actual Sage lattice library
 
 The recovered [February 15, 2026 lattice-wrapper plan](https://github.com/dzackgarza/research/blob/5ca185bcecc4d16a7bd5ac46d57acca6375891c0/references/lattice-engines/design/plan-2026-02-15-lattice-wrapper-tdd.md)
@@ -311,6 +321,17 @@ forwarding all had to remain aligned. They also explain why the
 subsequent independent formal authority and generic execution
 were pursued. Neither a new mathematical graph nor a different
 implementation language alone solves this problem.
+
+### Concrete September repairs: what the growth mechanism had to do
+
+The [September source investigation](docs/history-evidence.md#september-2123-actual-mathematical-repairs-expose-both-the-value-and-the-limits-of-the-sage-framework) recovers four actual implementation changes from the original workstream, rather than treating the later replacement as evidence that the old mathematics had never worked.
+
+- [Canonical unit action](https://github.com/dzackgarza/sage-categories/commit/7fdb47b1040db7c7736f9d37c9a1532a34364329): removed unnecessary coincidence requirements on acting and acted-on categories; used the selected actegory unitor on the actual object.
+- [Transport along an isomorphism](https://github.com/dzackgarza/sage-categories/commit/f0e4cc66ecb8bd05a8c6e76a5a9dbfd76450ef29): constructed the transported action by conjugating the admitted action with the specified isomorphism and derived its laws, rather than asking an equality procedure to rediscover them on a rule-defined integer carrier.
+- [Restriction of scalars](https://github.com/dzackgarza/sage-categories/commit/39c6617b659a7ec3929d164d767534fdf7370fb2): derived the restricted action from the actual monoid map and reused the functor's retained object images as the morphism's endpoints, instead of constructing new endpoint objects in the callback.
+- [Bimodule morphisms](https://github.com/dzackgarza/sage-categories/commit/f325fe12d59c465a4a197f18b2f48b9a74209ed7): repaired admission of a pair of individually lawful but noncommuting actions by restricting the ambient pair morphism through the actual equifier. For the Boolean monoid, two zero actions given by different constant maps are individually idempotent but their composites are different constants.
+
+The source record retains the focused successes, timeouts and pending independent checks separately. These repairs are exactly why actual functorial transport and selected endpoints mattered. They also show why a succession of leaf-specific fixes, dynamic method bindings and local admissions could not establish automatic mathematical growth. The original question was how to make these constructions generically correct, not how to add another layer of wrappers or discard the genuinely correct repairs.
 
 ### Why the investment has to pay off in mathematical research
 
@@ -684,6 +705,11 @@ Further recovered investigations (also preserved in the evidence record):
 - [Historical supplement VIII — Forensic case histories of the remediation mechanisms themselves](https://github.com/dzackgarza/cas-dsl/issues/18#issuecomment-7619671452).
 
 - [Historical supplement IX — The actual mathematical and software problems: why the Sage-based growth mechanism failed](https://github.com/dzackgarza/cas-dsl/issues/18#issuecomment-7620225163).
+
+- [Supplement X: concrete coding failures and the Sage/mypy dependency](https://github.com/dzackgarza/cas-dsl/issues/18#issuecomment-7620481119).
+- [Supplement XI: further behavioral counterexamples and mathematical qualifications](https://github.com/dzackgarza/cas-dsl/issues/18#issuecomment-7620953884).
+- [Original-source investigation: February origins, March computation and verification failures, and September execution repairs](docs/history-evidence.md#part-xiii--original-source-investigation-february-origins-mathematical-verification-and-actual-execution-failures).
+- [Later issue-disposition correction](https://github.com/dzackgarza/cas-dsl/issues/18#issuecomment-7620844173).
 
 For the complete current mathematical and native implementation decisions,
 follow the existing [design research](specs/001-categorical-research-language/research.md)

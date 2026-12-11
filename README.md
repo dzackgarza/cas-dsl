@@ -2,6 +2,8 @@
 
 ## Why this project exists
 
+The recovered history begins with actual Sage lattice-method and interface research in February 2026 and the Coble computations in March. See [the historical reconstruction](HISTORY.md#februarymarch-the-failure-mechanisms-preceded-the-category-framework) for the original source failures and [the concrete September repairs](HISTORY.md#concrete-september-repairs-what-the-growth-mechanism-had-to-do) for the mathematical execution problem that motivated the later architecture.
+
 The original problem was doing computational research in lattice theory and
 algebraic geometry, in SageMath. In particular, the Coble and Enriques surface
 programme requires explicit indefinite lattices, primitive embeddings, finite
