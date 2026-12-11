@@ -163,6 +163,8 @@ wrong property propagation, and new copies of already available algorithms.
 No amount of asking each contributor to remember all of these relationships
 established a sustainable development trajectory.
 
+The [temporal implementation history](HISTORY.md#temporal-implementation-history-why-elementary-requirements-consumed-months) documents this mechanism directly in Git, rather than inferring it from the number of projects. The May 3 requirement for generic product enumeration was followed by a July lattice-local iterator, repeated repairs to set products and rankings, an October module-local iterator and November repairs to that same iterator. One set-level construction was still generating owner-specific work 197 calendar days later. The history also traces repeated reconstruction of the Hom interfaces, a forwarding mechanism added and removed within 27 minutes, and a bisected regression in actual Coble plane-orbit enumeration caused by exhaustive factor hashing.
+
 ### How the project evolved
 
 The original response was **to improve Sage itself**, not to replace it.

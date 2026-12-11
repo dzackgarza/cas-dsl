@@ -441,6 +441,331 @@ subsequent independent formal authority and generic execution
 were pursued. Neither a new mathematical graph nor a different
 implementation language alone solves this problem.
 
+### Temporal implementation history: why elementary requirements consumed months
+
+The decisive evidence is not the number of plans or redesigns, but the
+succession of implementations of the *same* mathematical operation. The
+following longitudinal reconstruction compares actual source changes, removed
+implementations, failing consumer tests and recorded measurements. Dates are
+commit dates (UTC where a time of day is given), not estimates of continuous
+agent working time. Different repositories and overlapping branches are
+distinguished. Commit descriptions of passing tests are historical reports;
+a source diff establishes what changed, not that every reported result was
+reproduced here.
+
+#### Enumeration: one set construction, repeatedly repaired at every other level
+
+The requirement was already explicit on May 3 in the
+[original universal categorical algorithms goal](https://github.com/dzackgarza/lattice-research/blob/f3c2a1b81df279439ff632d351ce791059c16cce/GOAL.md#L46-L55).
+Choose an enumeration of $\mathbb Z$ as a set, enumerate finite Cartesian
+products at the set level, and obtain free-module and lattice enumeration
+by their mathematical constructions. The May 18 owner discussion, recovered
+in [Supplement XII](docs/history-evidence.md#part-xiv--the-original-mathematical-requirements-recovered-from-primary-conversations),
+makes this requirement explicit as a test of the architecture itself.
+
+The mathematics is elementary. If $e_i:D_i\to X_i$ are selected bijections
+from finite initial segments of $\mathbb N$ or from $\mathbb N$, enumerate
+$\prod_{i=1}^n D_i$ by increasing sum of the coordinates, with a fixed
+tie-breaker, skipping coordinates outside finite $D_i$. Every admissible
+tuple occurs in exactly one finite layer. Thus the componentwise map
+$(k_i)\mapsto(e_i(k_i))$ is a bijective enumeration when the factors have
+bijective enumerations. Stop after the last layer for finite factors; an
+empty factor gives the empty product set and zero factors give a singleton.
+For a selected finite basis $(b_i)$ of an $R$-module, the map
+$(r_i)\mapsto\sum_i r_i b_i$ is bijective by spanning and linear independence.
+Compose the two maps. Forgetting the ring operations, module operations or
+bilinear form does not change the underlying points.
+
+There is **one product-enumeration algorithm to implement** (or to reuse
+from an existing library), with its legitimate finite/infinite domain cases.
+The coefficient enumeration is an input. Neither a lattice nor a module
+should independently choose a product traversal, decide which concrete
+coefficient-ring classes are enumerable, or maintain copies of set-level
+cardinality, finiteness, ranking and iteration. Transporting an actual
+enumeration through a selected basis isomorphism is not a new enumeration
+algorithm. The same mechanism should work for future ring and module
+implementations without edits to their consumers.
+
+This does not identify countability with a supplied executable enumeration:
+an arbitrary countable set need not be given a computable enumeration.
+Nor does it assert that arbitrary infinite products are countable, or that
+a norm-fibre search can decide exhaustion. An infinite product of
+two-element sets is uncountable by diagonalization; a free module on an
+infinite basis instead uses finite support. Those are mathematical
+distinctions for the generic constructions, not reasons for a lattice-only
+iterator.
+
+Here is what the code did instead.
+
+| Date and source | Actual implementation and consequence |
+| --- | --- |
+| May 5, lattice-research [c9e84331](https://github.com/dzackgarza/lattice-research/commit/c9e84331ddef314d09b44de2419486eb00437d54) | The category-specification layer had installed abstract placeholders that shadowed existing Sage methods. Countable-set, facade-set, finite-set and integer-range methods had to be manually delegated to existing Sage classes. The abstraction had already interfered with the very operations it was intended to make available. |
+| May 18, research [2b8a3e9e](https://github.com/dzackgarza/research/commit/2b8a3e9ec5daccd543c5c3c56cc8dee4154b0634) | The 204-line `category_specs/modules/free_module_witnesses.py` experiment describes the carrier of a module by manually supplied obligation/provider IDs. Tests assert strings such as `CartesianPower(GF(5), 3)`, the cardinality 125, and that deterministic enumeration of $\mathbb Z^2$ has no provider. It is a report experiment, not an executable module constructed from a set product. It leaves the generative implementation problem open. |
+| July 16, research [7f6e8f49](https://github.com/dzackgarza/research/commit/7f6e8f490eb68b86a1ac505f1ededf680512d42f) and [bd6d786b](https://github.com/dzackgarza/research/commit/bd6d786b1d66df3394539e720c8ea66e10bb46c2) | The spike supplies generic set constructions and a module spine with coordinates. Thus there is already an appropriate set-level starting point and a mathematical coordinate map. The next commit does not make the entire set interface descend along that map. |
+| July 16, research [706e1f1d](https://github.com/dzackgarza/research/commit/706e1f1dc7b7a1888e4e059422ccf62179429641) | The concrete `Lattice` class in `algebra/domain_algebra.py` gains its own `_coordinate_trivialization`, `cardinality`, four cardinality predicates and `__iter__`. Its iterator applies the basis map to the points of the coordinate product. The underlying traversal can be correct while the architecture is defective: this particular lattice class has been individually wired to the set algorithm, and the generated inheritance obligation has not been met. |
+| July 30–August 5, lean-cas-dsl [12a46ad0](https://github.com/dzackgarza/lean-cas-dsl/commit/12a46ad00ed2515dd3328762c457f22e8bc0973e) → [6f4e19ba](https://github.com/dzackgarza/lean-cas-dsl/commit/6f4e19ba166e0b7f412d827b861e2680df272f3c) | The separate Lean prototype supplies its own integer and rational enumeration functions, including `ratPosEnum` and `ratEnum`. They are then deleted in favour of Mathlib's `Denumerable.ofNat`. The change recovers the chosen formal enumeration, but does not yet remove receiver-specific native branches. Even the independent formal prototype repeated the temptation to implement a basic operation rather than take it from its owner. |
+| August 19, research [9c9b85f7](https://github.com/dzackgarza/research/commit/9c9b85f79be624071f3c5275213c6ea12ffb85b8) and [35421aef](https://github.com/dzackgarza/research/commit/35421aef96b679a5983dfd683595936fab5e8683) | The spike set files are removed during absorption into the preamble. The preamble's product iterator had used eager `itertools.product`; this cannot fairly traverse infinite coefficient iterators. It is replaced by Sage's Cartesian-product enumeration. A local cardinality body is deleted, but the ring layer separately acquires an `index` special case for integers and a generic scan. A set algorithm that already existed had to be recovered during the migration. |
+| August 20, research [83b25ed4](https://github.com/dzackgarza/research/commit/83b25ed40398ad85c183865923457595a4148231) → [e38a169b](https://github.com/dzackgarza/research/commit/e38a169bd339f0462521a8ed9f21c26ea3d68faa) | The first change introduces module-local cardinality calculations and `FormModules.cardinality` forwarding to `forget_form().cardinality()`. Its commit description records that a free $\mathbb Z$-module still lacks a chosen enumeration, and identifies the mistaken direction of the calculation. The second change deletes the newly added formed-module method and removes the claim that every formed module is framed; it reports successful finite-field lattice cardinalities 9, 27, 81 at the set level. That is a real finite specimen, not evidence that countable product enumeration now works for all represented free modules. |
+| August 20, research [ad064e21](https://github.com/dzackgarza/research/commit/ad064e21aca46ff39d3ee3a87de265306feb1fc6) | `CountableSets.__getitem__` attempted to enumerate `self` even when no iterator existed. Python's sequence iteration then called `__getitem__` again. The recorded failure was roughly 3,000 recursive frames while asking for the cardinality of a Coxeter group of type $H_3$. The repair adds a guard for a chosen enumeration, removes an enumeration-based cardinality fallback and supplies additional local cardinality bodies. This is an infrastructure error exposed by a group computation, not new Coxeter-group mathematics. |
+| August 27–September 13, sage-categories [cbf04d00](https://github.com/dzackgarza/sage-categories/commit/cbf04d00f3d7a9818a46c406ed353c2ccd7a7eeb), [120cbb61](https://github.com/dzackgarza/sage-categories/commit/120cbb61e27163b0e40d8d28c18a637d097c10a8), [66c09436](https://github.com/dzackgarza/sage-categories/commit/66c09436e26a6cc667f35e425139e33746e61a84), [80c00dde](https://github.com/dzackgarza/sage-categories/commit/80c00ddeef865ad7525e7437e2c02843b4ce812c) | The parallel framework again implements set products, then repairs products of rule-defined sets, then products involving nonenumerable carriers and their mediators, then retains the supplied factor enumerations rather than relying on a local dictionary. Rule-defined products are legitimate mathematical objects; the point is that a new categorical implementation had again to establish elementary product and transport behaviour before the research operations could rely on it. |
+| September 6, research [83ac7998](https://github.com/dzackgarza/research/commit/83ac799816295e2d6d65b61a8374a21f14e500a0) → [5bd03974](https://github.com/dzackgarza/research/commit/5bd03974d735792ddde4866b72dcb77f21f930ae) | Independent rank/unrank methods are replaced with one ranking isomorphism. The first migration's root implementation still raises `NotImplementedError`. The second rejects arrows whose applications would fail on infinite factors or which have no represented inverse. That correction is necessary, but it leaves the original infinite-product witness missing. |
+| September 13–24, research [b18de423](https://github.com/dzackgarza/research/commit/b18de423fbe29572e5edb79c1ddee06a435a29d2), [f14efd31](https://github.com/dzackgarza/research/commit/f14efd31a3b60292059c21e65f35ed38288f2d10), [28ce147e](https://github.com/dzackgarza/research/commit/28ce147edaf990544db6ad8927f050a2e3297dd9) | Finite mixed-radix ranking and placement are repaired; a separate module verification helper acquires a special case to enumerate the zero module. The September 24 consumer failures are decisive: $\mathbb N\times\mathbb N$ can iterate diagonally, but `ranking_map` requires finite factors; finite/countable disjoint unions lack `_ranking_isomorphism`. The product was able to produce points without meeting its own advertised enumeration contract. |
+| October 23, research [b775b513](https://github.com/dzackgarza/research/commit/b775b513306dd529a00b8685391acb8b61643a3c) | Norm-fibre consumers again need enumeration. A new `__iter__` is added on finite framed free modules, calling Sage's `cantor_product` directly and selecting $\mathbb Z$, $\mathbb Q$ and finite rings by special cases. It builds owned module points from coordinate dictionaries. This is not a reinvention of the native Cantor traversal itself; it is another reinvention of the owner-specific traversal selection, conversion and composition that should have been inherited. The repair is recorded as unverified. |
+| November 8–16, sage-extensions [adfdc635](https://github.com/dzackgarza/sage-extensions/commit/adfdc635962fb8aef0d210112c47396308099113), [b5cfd57f](https://github.com/dzackgarza/sage-extensions/commit/b5cfd57f77dfbf298964784e37050636bf0b080f), [7b23fc36](https://github.com/dzackgarza/sage-extensions/commit/7b23fc36203757da3c3f7bcf55f1f86dcd1d8489), [519c5da6](https://github.com/dzackgarza/sage-extensions/commit/519c5da6dcf17eca33625e46d1cb8ff30482a32f) | After the October extraction, product iteration again needs a repair; ring iteration is moved from the root to a finite-ring axiom, followed by a correction of that refusal because infinite rings can be enumerable. The general ring receives `__iter__ = None` to prevent Python treating polynomial-adjunction indexing as sequence indexing. The module-local enumeration from October then fails for owned integers, number fields and product rings: a coordinate dictionary is interpreted as an engine scalar. The repair calls `linear_combination` instead and changes refinement handling of `__iter__`. The [resulting source](https://github.com/dzackgarza/sage-extensions/blob/519c5da6dcf17eca33625e46d1cb8ff30482a32f/src/sage_extensions/categories/modules/framed/framed_free_modules.py#L854-L913) still contains the module iterator and concrete ring restrictions; it explicitly does not supply a ranking. |
+
+The November 16 revision is **197 calendar days after the May 3 requirement**.
+It is not evidence of 197 days of uninterrupted work on enumeration; it is
+evidence that the same basic architectural obligation persisted for that
+span and that a wrong-level implementation of it was still being repaired.
+The positive finite specimens, genuine native algorithm reuse, and useful
+mathematical corrections did not establish the original compositional
+guarantee. An inherited operation should not become another implementation
+task merely because a ring, module, lattice, or product realization is new.
+
+The July source is particularly revealing. In the
+[actual lattice class](https://github.com/dzackgarza/research/blob/706e1f1dc7b7a1888e4e059422ccf62179429641/computations/experiments/sage_lattice_category_spike/algebra/domain_algebra.py#L323-L350),
+`__iter__` constructs the coordinate trivialization, then maps it over the
+product. The mathematics of that short body is precisely the desired
+composition. Its presence *on the concrete lattice class*, along with
+individually forwarded set predicates, is the defect. Treating the fact
+that an individual lattice now iterates as completion of the category
+architecture reverses the intended test of the system.
+
+#### Repeated repairs to the inheritance mechanism itself
+
+The efforts to eliminate such local wiring did not produce a stable
+abstraction. The code history contains unusually short construction–removal
+cycles, in addition to the months-long recurrence of the functionality.
+
+On August 20 at 04:43:52, research
+[49b08952](https://github.com/dzackgarza/research/commit/49b08952fc3b44d82b1a55e582eb56fccfda947d)
+introduced `enrichment.py` (383 lines) and `test_derived_forwarding.sage`
+(478 lines). It introduced another declaration mechanism (`@forgets_to`),
+a realization registry and automatic generation of forwarding methods on
+the parent, element and morphism classes. At 05:11:02,
+[c3bfa825](https://github.com/dzackgarza/research/commit/c3bfa825abba9d7d825edae9768736ddb71ea07a)
+removed both files: the category graph already declared the relationships,
+and the new mechanism restated them. **861 added implementation/test lines
+were removed 27 minutes and 10 seconds later.** The removal does not by
+itself solve transport along nontrivial functors; declaring a supercategory
+is not the same as implementing its action on objects and arrows.
+
+The alternative [e7028a13](https://github.com/dzackgarza/research/commit/e7028a13c5b34c9792c9bfb7fc7a7614aec03a3a)
+had to change Sage's dynamic-class construction again. Copying a provider's
+class dictionary leaves its `__class__` cell pointing outside the new MRO,
+so zero-argument `super()` can fail. Making the actual provider a base,
+rather than copying its methods, needs another owned-category mechanism.
+This is how a mathematical requirement to inherit the operations of a set
+became a problem in Python metaclasses, C3 linearization, initialization,
+and faithful static projection.
+
+On August 22 at 11:12:16,
+[e114fa95](https://github.com/dzackgarza/research/commit/e114fa95b14e5c03dd01d83b855303547014dfe6)
+attempted to move products out of the abstract category layer, deleting the
+874-line `products.sage` and, in the same diff, lattice tensor operations
+`__matmul__` and `_pure_tensor`. At 11:14:33,
+[66f874c9](https://github.com/dzackgarza/research/commit/66f874c9e2444000ddd8c7682080a6d85e7e22e8)
+reverted the removal to preserve product functionality. A more selective
+move followed at 11:19:04 in
+[4c5d4775](https://github.com/dzackgarza/research/commit/4c5d4775789e63cdc114848618d5cd1dbc4ae3d0).
+On September 5,
+[73e47b16](https://github.com/dzackgarza/research/commit/73e47b16e24d9f18bb4d282d91ba307656f0f3db)
+replaced the dedicated product parent and element classes with
+category-generated types and changed initialization to avoid a second
+dynamic class rewrite by `Parent.__init__`. On September 15,
+[885ed022](https://github.com/dzackgarza/research/commit/885ed022d795c9ac2f68f7fb13a36844ad23c7f0)
+again moved Cartesian products to the category owner, changing even
+geometric cohomology consumers from a global constructor to
+`Sets().product((NN, NN))`. That revision was recorded as unverified.
+This sequence changed the mechanism for representing products many times,
+including deleting working mathematical operations outside the intended
+change. It did not represent five different mathematical product problems.
+
+The separate sage-categories implementation then went through its own
+version of the same cycle:
+
+- August 24, [e20b412f](https://github.com/dzackgarza/sage-categories/commit/e20b412ffa5c397b91354d032dedc2965c2c7905)
+  introduces role-specific descriptors for full-route transport of
+  receivers, arguments and results. The same day
+  [8546cb1b](https://github.com/dzackgarza/sage-categories/commit/8546cb1b8a3d23c957e9bff5cfd37352e154ce1c)
+  replaces the shared forwarding routine with specialized role dispatch
+  and explicitly reconstructs intermediate objects for reverse transport.
+- August 25, [92181bec](https://github.com/dzackgarza/sage-categories/commit/92181bec2176038713846e566a41ecbd4652d79b)
+  removes name-based re-dispatch on the transported receiver and binds the
+  selected declaration in the compiler. In
+  [65ec77cc](https://github.com/dzackgarza/sage-categories/commit/65ec77cc28dc963400815d7285086a7467c1edce),
+  canonicalization and set representation transport change again,
+  including a new route for already placed subcategory values and
+  reconstruction of image elements through the owning category.
+- August 27, [784b87d7](https://github.com/dzackgarza/sage-categories/commit/784b87d7)
+  turns to Sage's existing controlled C3 merge rather than a hand-kept
+  ordering of generated bases. The next repair
+  [917f8860](https://github.com/dzackgarza/sage-categories/commit/917f886015ec066b472870269a41271548827ad9)
+  corrects how the implementation consumed that merge: dropping a
+  supposedly redundant control edge and retaining the first occurrence
+  of a shared class destroyed the ordering guarantee. The regression is
+  simply a finite two-point ordered set narrowed by two independent
+  properties, whose identity and ordinary composition must still work.
+- August 30, [5a53c92f](https://github.com/dzackgarza/sage-categories/commit/5a53c92fbf7b4413dcff079f2b573a37ee693b5f)
+  removes the 190-line constructor-transport implementation;
+  [7e10dd6d](https://github.com/dzackgarza/sage-categories/commit/7e10dd6dee002df2f44dd48d04f419cbcb66eb4d)
+  removes the role-indexed canonical transport cache registry and its
+  associated state. The mechanism that was supposed to make later
+  constructors cheap and uniform is itself being rewritten.
+- September 2, [563ed089](https://github.com/dzackgarza/sage-categories/commit/563ed089b9ceb0283da7c08f4e939a9a9b27c73b)
+  replaces cooperative initialization by a kernel that runs each
+  reached declaration with datum obtained from its actual structural
+  functor. It removes `super().__init__()` from 42 source declarations and
+  13 kernel-test declarations. It reports 27 passing kernel tests but
+  **16 failing algebra, poset and set leaf tests** under the new mechanism.
+  The missing leaf capabilities are consequences of a foundational change,
+  not sixteen independent new mathematical research requests.
+
+This is a particularly important distinction from an implementation backlog.
+The framework was not waiting merely for more category definitions; its
+existing definitions repeatedly became non-executable under new attempts
+to fix the framework. A successful isolated demonstration did not ensure
+that the next property intersection, group, module or arrow would inherit
+the operations that should already have been available.
+
+#### The same process on ordinary maps and automorphism groups
+
+The corresponding elementary requirement for morphisms is that a linear map
+from a module with a chosen presentation be determined by images of its
+generators, subject to the relations. If $p:F_R(S)\twoheadrightarrow M$
+is the presentation, an assignment extends to $F_R(S)$ by the free-module
+universal property; it descends to $M$ exactly when it vanishes on
+$\ker p$. This does not require constructing a presented model of the
+entire module $\operatorname{Hom}_R(M,N)$ simply to store one linear map.
+Likewise, over a commutative base ring, pointwise sum, negation and scalar
+multiplication preserve linearity, and composable linear maps compose.
+An isomorphism represented by mutually inverse maps obtains its inverse
+by exchanging them; the composite of two such pairs
+$(f,f^{-1}):M\to N$ and $(g,g^{-1}):N\to P$ is
+$(g\circ f,f^{-1}\circ g^{-1})$.
+These statements follow directly from linearity and the inverse equations.
+They do not eliminate the need for appropriate algorithms to *find* an
+inverse, present an enriched Hom module, or determine whether a map
+preserves a given form. They identify which operations must not be
+reimplemented for every mathematical category or native presentation.
+
+| Date and source | Actual failure or reconstruction |
+| --- | --- |
+| August 20–21, research [0c880a9c](https://github.com/dzackgarza/research/commit/0c880a9cf07b3c36ee41e0f1a171ef5c650b674f), [d56f8ea7](https://github.com/dzackgarza/research/commit/d56f8ea7dd28e3c2eec7151188b6f9be4a2217c9) | The new categorical Hom implementation passes an already constructed Homsets category into Sage's Homset constructor, which applies Homsets again. A lattice Homset also had the wrong supercategory, `Sets()`, instead of the formed-module Homsets category. The resulting maps could be built without `Map.__init__` and have no domain. This is a failure of the foundational arrow constructor. |
+| August 21, [5d75f186](https://github.com/dzackgarza/research/commit/5d75f186b22044600f21bc33f90250ab15a1d539) | The vector-space category reached by field-dependent module dispatch did not expose the inherited Homsets class at the place Sage's lookup expected. Sage fell back to a bare set morphism. Constructing the graded piece of a free $\mathbb Q$-algebra failed. The repair adds the explicit vector-space `Homsets(Modules.Homsets)` declaration, i.e. yet another edge that a specialized category must remember to provide. |
+| September 4, [d8c356f9](https://github.com/dzackgarza/research/commit/d8c356f955e5317a907d0f8b6b6b4bad921fd041) → [0210aef4](https://github.com/dzackgarza/research/commit/0210aef4fcd42227221b9ce3bc955d029ef45acf) → [a32f096f](https://github.com/dzackgarza/research/commit/a32f096f7fb74ef5f86cc36d42d4994393a0d37f) | The arrow API moves from `Hom` to `Mor`, then from `hom/homset` to lowercase `mor` with a capitalized alias, then to uppercase `Mor` alone. The last two commits each report about 170 call-site changes. The second conversion also leaves `Mor = morset` because of a string-prefix replacement; import breaks and is repaired in the third. All three commits fall within 9 minutes 57 seconds. The notation change does not implement any additional mathematical composition. |
+| September 4–7, [be8a14c1](https://github.com/dzackgarza/research/commit/be8a14c19a6c2f10eca1b951bdc0d4d5e7484f0d), [869ae048](https://github.com/dzackgarza/research/commit/869ae048bcfe758a223cd2aa807ee3848af2b959) | Fourteen Hom classes are converted from the old OwnedHomset base to CategoricalHomset, with ambient-category corrections. Exact endpoints, identities and composition of constructed categories, squares, opposite arrows and functor categories require another correction, recorded as unverified. A common arrow abstraction is repeatedly announced while its existing realizations still fail to meet its contract. |
+| September 13, [0c80c18f](https://github.com/dzackgarza/research/commit/0c80c18f3e147c702cdd50038d625a6d82fcafb7), [b0e5e23f](https://github.com/dzackgarza/research/commit/b0e5e23f212f7de302bcb27dbabdb89f73f7a967), [c6f2c163](https://github.com/dzackgarza/research/commit/c6f2c16350f56f202bd614db88fb405aaba777d2), [747d6e65](https://github.com/dzackgarza/research/commit/747d6e655741b1c00d57386d30dacf1a7e015281) | A special ModuleAutomorphism wrapper is introduced, followed by separate repairs to its presented-module inverse, composition with module maps, and coercion of a group element back into its parent. The mathematical operations of the isomorphism and group interfaces existed in the specification; this new realization still had to acquire each operation by another edit. |
+| September 21–26, [1c11f3a9](https://github.com/dzackgarza/research/commit/1c11f3a9e05797de32735f4f254af193b745257c), [a0772f95](https://github.com/dzackgarza/research/commit/a0772f954df2b2930b273d5660a20ed362689c65) | Duplicate inherited operations, including G-set/orbit cardinalities, lattice generator indexing and module morphism aliases, are removed. Evaluation of a linear map had been calling `framing_morphism().lift`, which recursively constructed the internal Hom model. The recorded consumers Hom($\mathbb Z/4,\mathbb Z/6$), End($\mathbb Z/6$), and Tor/Ext timed out. The actual fix uses the domain's retained framing lift directly. |
+| October 7, [03bb5fc8](https://github.com/dzackgarza/research/commit/03bb5fc8af7f4db26e7eae776a5a18faa4004623), [b51f077d](https://github.com/dzackgarza/research/commit/b51f077daca34edeaa80429defcce3d5e9881f4c) | Constructing one map from generator images had tested membership of those images in an internal Hom model, building two tensor products and a kernel for each new endpoint pair. Direct image input is separated from that optional model. A further diff removes twelve hand-built arrow hosts for ordinary operations, including zero, identity, sum, negation, scalar multiplication, composition and universal-construction legs, replacing them by the appropriate Mor element construction on the defining data. |
+
+The last change is not merely a stylistic deletion of wrappers: it is
+evidence of the earlier failure to implement a common mechanism for
+constructing elements of Hom categories. Every additional local arrow
+class creates a new surface on which evaluation, parentage, identity,
+composition and inherited group/module operations can be missing or
+inconsistent. The October repair removes precisely the source of many
+future integration obligations. It does not certify every arrow in the
+programme.
+
+#### The obstruction becomes measurable in actual Coble computations
+
+The interaction with research performance can be traced to particular
+code, rather than inferred from the growth of the repository.
+
+The October 7 Hom-model repair
+[03bb5fc8](https://github.com/dzackgarza/research/commit/03bb5fc8af7f4db26e7eae776a5a18faa4004623)
+records the time to obtain the first cardinality of the orthogonal group
+of the discriminant module of $A_1^n$. For $n=3$, the reported time drops
+from 2.600 s to 0.581 s when unnecessary model construction is bypassed;
+the corresponding Sage native timing is 0.070–0.095 s. At $n=4$ the
+repaired route still takes 2.335 s against 0.237 s natively. The reported
+profile attributes much of the remainder to the normalization isometry
+and repeated construction of the quadratic-form space. This is a
+specific example of the cost of locally integrating each construction:
+the expense is incurred before the genuine lattice algorithm can
+complete its work.
+
+A still more direct later example is the November 15 sage-extensions
+change [2291235e](https://github.com/dzackgarza/sage-extensions/commit/2291235e3d2c04d7ca5effb4b9c0f8b6cfaa5537).
+Its finite-product interning key hashes the factors; the hash of a finite
+ordered set is computed from the tuple of its elements. Consequently
+constructing a represented product can require iterating every point of
+a factor, although retaining its defining presentation should not require
+that traversal. This is not a difficult new enumeration problem. It is an
+unnecessary enumeration inserted into a generic set construction.
+
+The historical investigation
+[353418f7](https://github.com/dzackgarza/sage-extensions/commit/353418f784644cc3ed722796611d2d4bd0e324bd)
+bisects the actual slowdown in
+`NamedLattices.Tco.stable_orthogonal_group().isotropic_orbit_representatives(2)`
+to that change. The baseline reaches the first plane in 352.6 s and
+356.9 s on two runs; the changed tree takes 441.8 s in one run and has not
+reached a first plane by 514.1 s in the other. Calibrated completed runs
+indicate a 25–27% regression, while subsequent plane production remains
+about 56–59 planes per second. The sampled path passes through
+`_integral_lift_locus`, `product_with`, `_finite_product`,
+`_interned_by_equality`, `_finite_family_key`, finite ordered set
+`__hash__`, iteration, `point_at`, and finally the element constructor and
+`is_subcategory`. The slowdown was in the machinery of constructing
+sets, not in a harder integral isometry calculation.
+
+The November 16 repair
+[6c9a3087](https://github.com/dzackgarza/sage-extensions/commit/6c9a308791f8279078df9b685974b07082430f7b)
+allows a declared factor key instead of exhaustive enumeration. Its
+[benchmark and regression record](https://github.com/dzackgarza/sage-extensions/commit/5871adf4e4add8668ab6bf4f253ffb45a80eabda)
+reports that a 32,768-point factor changes from 218.9 ms to about 0.21 ms
+with zero points read when an appropriate key is supplied; keyless
+construction still takes 208.4 ms. The record also retains 24 pre-existing
+set-test failures and 20 consumer-test failures. The keyed case is a
+real improvement, not a proof that all product construction is now
+cheap or that its equality semantics are complete.
+
+These observations explain why the research can stagnate even when many
+mathematical algorithms exist. A new isometry or stabilizer result must
+first be admitted as an ordinary object, acquire its inherited methods,
+retain all its actual defining arrows, and survive the next common
+construction. When those obligations are instead solved locally, the
+next mathematical operation encounters new missing or inconsistent
+behaviour in code written to solve the previous problem. Fixing that
+behaviour changes the common abstractions and may break other previously
+working operations. The historical record above identifies both the
+source changes and particular downstream failures; the pattern is a
+loss of the *marginal cost advantage* that abstraction was meant to give.
+
+#### What the later formal redesign was supposed to remove
+
+By September 28 the first Lean CAS had already expressed the correct
+prohibition in executable form:
+[8637dfdd](https://github.com/dzackgarza/lean-cas-dsl/commit/8637dfddb69a2f064d11a2aa568a641fa4fed4a2)
+rejects a duplicate formed-module cardinality declaration when its
+registered functor is definitionally the existing cardinality pulled back
+along the structural route. The actual issue was not lack of another
+mathematical explanation of what an underlying set is. It was the inability
+to make the available operation automatically usable on each future
+implementation without further handwritten special cases.
+
+The subsequent Lean architecture also failed to maintain that invariant
+generally, as the [October–November execution history](#why-the-successive-implementations-stalled)
+and [full forensic evidence](docs/history-evidence.md#part-x--actual-mathematical-and-software-problems-of-sage-based-growth)
+record. Its own native exception paths, reconstruction of formal information
+from erased handles, and repeated repairs to result ownership reproduced
+the earlier failure at a different implementation boundary. The intended
+successor is therefore not just a different host language, more declared
+categories, or another implementation checklist. It must make the actual
+mathematical relationships executable at a single authority and prevent
+each local implementation from becoming a new partial mathematical
+universe.
+
+The case histories establish recurring failure in the foundational set,
+product, refinement, enumeration, morphism and automorphism interfaces
+and connect those failures to actual research consumers. They are
+source-supported longitudinal examples, not a claim that every commit in
+every predecessor was defective or a complete enumeration of all
+historical defects. In particular, the historical dates delimit the
+recurrence of an obligation, not its total labour cost.
+
+
 ### Concrete September repairs: what the growth mechanism had to do
 
 The [September source investigation](docs/history-evidence.md#september-2123-actual-mathematical-repairs-expose-both-the-value-and-the-limits-of-the-sage-framework) recovers four actual implementation changes from the original workstream, rather than treating the later replacement as evidence that the old mathematics had never worked.
