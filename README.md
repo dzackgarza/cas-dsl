@@ -1,6 +1,8 @@
 # cas-dsl
 
-## The problem with computer algebra in Sage
+## Why this project exists
+
+### The elementary mathematical problem in Sage
 
 Suppose we want to enumerate the elements of a free module of finite rank over
 a countable ring. There is essentially no new mathematics to implement. Given
@@ -39,10 +41,11 @@ This is not a hypothetical limitation. In the Sage 10.9 source:
   implements a separate enumeration in the module class. It works for ordinary
   integer free modules, but the branch for infinite enumerated rings generates
   vectors of **integer** coefficients, irrespective of the enumeration of the
-  actual ring. In particular it cannot exhaust the elements of a rational
-  vector space. The other branch advances to the next coordinate only when
-  the previous iterator ends; over an infinite coefficient set that traversal
-  cannot exhaust a product of two or more factors either. In contrast, the
+  actual ring. In particular it misses the vector $(0,1/2)$ in $\mathbb Q^2$.
+  The other branch advances to the next coordinate only when the previous
+  iterator ends; over an infinite coefficient set it never varies the second
+  coordinate and misses the same vector. Neither is an enumeration of the
+  mathematical product. In contrast, the
   [rational field already has an enumeration](https://github.com/sagemath/sage/blob/10.9/src/sage/rings/rational_field.py#L407-L436)
   of its elements, and the [generic Cartesian-product set iterator](https://github.com/sagemath/sage/blob/10.9/src/sage/categories/sets_cat.py#L2234)
   already has a fair product traversal. None of this requires a new vector-space
@@ -213,7 +216,7 @@ There are two essential directions of growth:
 
 Genuinely new primitive computations still require native implementations.
 Formal mathematics and checked composition do not prove every backend
-algorithm correct. They do prevent a backend from deciding that the
+algorithm correct. They are intended to prevent a backend from deciding that the
 orthogonal group is not a group, or that a module has a different
 mathematical interface merely because its native implementation is
 inconvenient. Independent mathematical acceptance checks the actual
