@@ -12,14 +12,17 @@ selected perpendicular and its quotient, and use the resulting objects and maps
 in the next calculation.
 
 Sage was the original working environment. Weeks of attempting the research
-computations exposed gaps in indefinite-lattice algorithms, inconsistent
-mathematical interfaces and fragmented access to existing software. The
+computations exposed computational limitations of the available Sage algorithms,
+missing indefinite-lattice operations, inconsistent mathematical interfaces and
+fragmented access to existing software. The
 [early lattice-engine research](https://github.com/dzackgarza/research/blob/5ca185bcecc4d16a7bd5ac46d57acca6375891c0/references/lattice-engines/INDEX.md) compared Sage, Oscar/Hecke, GAP and
 other systems operation by operation, with the mathematical hypotheses and
 result types. The first response was to improve the Sage lattice library, then
 to organize its methods at their mathematically correct owners throughout the
 category hierarchy. This work preceded the separate sage-categories and Lean
-projects.
+projects. The mathematical method ordering, static projection of Sage's dynamic
+categories and first-class functor implementations were already attempts to
+solve this research problem inside Sage.
 
 The difficulty is that research continually generates new mathematical
 requirements. If an agent must write a new script, wrapper, conversion or

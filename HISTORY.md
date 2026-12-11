@@ -221,6 +221,97 @@ reimplementing the upstream software stack. This is why the native
 computational implementations and the formal categorical language are
 distinct, complementary parts of the programme.
 
+### Why the actual Sage growth mechanism failed
+
+The original mathematical difficulty was maintaining the whole applicable
+interface of each newly constructed object, not merely locating an
+algorithm. Sage's category system supplies genuine inherited methods,
+axioms, native parent/element facilities and coercion; its dynamically
+generated method classes do not by themselves construct the object and
+arrow actions of a mathematical functor. See the
+[Sage category documentation](https://doc.sagemath.org/html/en/reference/categories/sage/categories/category.html)
+and the detailed source reconstruction in
+[Supplement IX](https://github.com/dzackgarza/cas-dsl/issues/18#issuecomment-7620225163).
+
+**Static typing was an attempted repair of this actual architecture.**
+The [May 14 QC report](https://github.com/dzackgarza/research/blob/main/archives/provenance/lattice-research/QC_REPORT.md)
+distinguishes invisible dynamic overrides, missing axiom-method
+projections and incorrect provider types. The
+[May 27 owner correction](https://github.com/dzackgarza/sage-stubs/issues/5#issuecomment-4554495471)
+distinguishes the external signatures, the static projection of Sage's
+dynamic classes, and the internally correct mathematical category graph.
+The [May 25 purge](https://github.com/dzackgarza/research/commit/2488ec93c74134306540d7f36d0a82c84eb0dced)
+restored 1,791 diagnostics and a 370-row stub-owned subset after
+consumer changes hid obligations; its [per-hunk audit](https://github.com/dzackgarza/research/blob/f4463040cde2a44ff83266a5e0887750f6ae42e6/reports/workstreams/category-specs-purge-audit/latest.md)
+documents removed subobject operations, widened signatures, casts and
+deleted override markers. In the later [mypy-plugin issue #14](https://github.com/dzackgarza/sagemath-mypy-plugin/issues/14),
+the actual owned lattice's `base_ring()` returns an owned ring,
+but the projected signature comes from the broader Sage Parent,
+including None. Ordinary scalar construction, zero, one,
+fraction-field maps and free modules in the indefinite-lattice port
+then fail static checking. The issue gives a concrete runtime MRO
+(position 2 versus 22); its proposed plugin-internal cause was not
+verified there. This was a real cost of keeping a static model of
+the dynamic implementation hierarchy aligned with the mathematics.
+
+**Functorial transport was already real code.** The
+[July 16 implementation](https://github.com/dzackgarza/research/blob/bbea1c84b7351baff89ce00464c9c940d27abfab/computations/experiments/sage_lattice_category_spike/objects/functors.py#L1-L109)
+extends Sage functors with composition checking endpoints, absorbing
+identities, flattening chains, and applying actual object and arrow
+actions in order. It adds functor spaces and natural isomorphisms.
+The [consumer tests](https://github.com/dzackgarza/research/blob/bbea1c84b7351baff89ce00464c9c940d27abfab/computations/experiments/sage_lattice_category_spike/tests/core/test_functor_kernel.sage)
+exercise nonidentity maps and naturality. The point of this work is
+that a formed module's underlying-set cardinality is computed using
+its actual module and carrier projections, rather than writing a
+new cardinality method on every kind of lattice. Forgetting a form
+is not a subclass inclusion. Multiple functors can have the same
+endpoints and different actions.
+
+**The failure became visible in the actual constructors.** The
+September 7 source audit identified modules placed in categories
+before their scalar actions were constructed, confusion between
+algebras and chosen presentations, and generic categories depending
+on specialized consumers. The [framing implementation](https://github.com/dzackgarza/research/blob/84c8f978cf588a4a2f4169678aaba8328f2d1394/src/dzack_research/preamble/categories/modules/pure/modules.py#L1458-L1502)
+even permitted missing generating data. The
+[executed September framing/coercion complaint](https://github.com/dzackgarza/research/blob/d5b8b78d2a003e10939e5490a13c52f91c686d07/COMPLAINTS.md#chosen-generators-are-encoded-as-a-global-axiom-instead-of-a-resolution)
+traces how a globally inherited Framed axiom disrupted coercion
+between ordinary scalar rings; a free cover, a presentation and
+a basis isomorphism are different selected mathematics, not one
+global property. For example the quotient map from the integers
+to the integers modulo two is surjective but not injective.
+The repair cannot be to add another empty framing to an unrelated
+category until coercion works.
+
+The [constructor architecture](https://github.com/dzackgarza/research/blob/d5b8b78d2a003e10939e5490a13c52f91c686d07/docs/constructor-architecture.md)
+and the [pointed-set](https://github.com/dzackgarza/sage-categories/blob/93c8ff41d7d78b023dc5aea879b20f9ce468bf1a/specs/pointed-sets-minimal-template.py)
+and [poset-product](https://github.com/dzackgarza/sage-categories/blob/93c8ff41d7d78b023dc5aea879b20f9ce468bf1a/specs/poset-products-minimal-template.py)
+templates show the intended repair: use the actual coslice under a
+terminal set, the selected product cone and a lifting of the order;
+do not copy constructor or cardinality implementations. A subgroup
+of an orthogonal group retains its monomorphism and the underlying
+set map obtained by applying the selected functor.
+
+However, [the actual Sage core compiler](https://github.com/dzackgarza/sage-categories/blob/93c8ff41d7d78b023dc5aea879b20f9ce468bf1a/src/sage_categories/kernel/compiler.py)
+still had to interpret attributes written by several mathematical
+implementations on a single Python instance, retaining preferred
+state or checking available comparisons between paths. Distinct
+selected actions need not be interchangeable: on the same nonzero
+rational vector space, the two projections from the product of two
+copies of the rational field define module actions for which the
+element (1,0) acts respectively as identity and zero. Choosing a
+preferred shared field cannot preserve both actions. Retaining
+actual typed functor images separately lets a common evaluator
+apply the selected target operation without merging native layouts.
+
+These concrete failures explain why maintenance of the Sage
+implementation became the research bottleneck: mathematical
+structure, the Sage graph, generated method classes, native
+initialization and coercion, static typing, and handwritten
+forwarding all had to remain aligned. They also explain why the
+subsequent independent formal authority and generic execution
+were pursued. Neither a new mathematical graph nor a different
+implementation language alone solves this problem.
+
 ### Why the investment has to pay off in mathematical research
 
 The aim is to be able to specify new research mathematics and immediately
@@ -524,6 +615,27 @@ explained in earlier conversations. The [topic index](docs/history-index.md)
 connects these attempts to their public issues, implementation revisions,
 and current authority.
 
+### What the original remediation attempts actually did
+
+[Supplement VIII](https://github.com/dzackgarza/cas-dsl/issues/18#issuecomment-7619671452)
+reconstructs original working sessions and the dated Git changes,
+rather than merely naming the tools.
+
+| Original task | Concrete failure of the remedy | Evidence |
+| --- | --- | --- |
+| A real subspace should support both ambient-space openness and openness in its selected ambient. | Agents proposed dropping inheritance, separating the mathematical relationships, or documenting the signature conflict. The owner distinguished the ambient predicate from the zero-argument subspace predicate: the latter evaluates the former using the retained ambient and inclusion. Later source has explicit subset predicates and native adapters. | [May RealSet sessions, Supplement VIII §3](https://github.com/dzackgarza/cas-dsl/issues/18#issuecomment-7619671452). |
+| Read actual Sage lattice operations, identify their mathematical meaning, weakest hypotheses, result and owner. | On June 5 repeated corrections produced an empty frontier, excluded plumbing, required a finite universe, and then reversed the mistaken theory-sheet-first ordering. The ledger itself had become the work. A later 251-file terminology rewrite left actual mathematical assertions red. | [Initial frontier](https://github.com/dzackgarza/research/commit/b3ae71a4edb85c3829f449f36e1311199ad1cc5e), [source-first correction](https://github.com/dzackgarza/research/commit/2e2b78e0ac646f257566f4a22cb007e4a8d3d3f4), [rename commit](https://github.com/dzackgarza/research/commit/6fdd56738d933881b7f560fffa76bcdfd4da93ba). |
+| Use the generic mathematical interface for the actual indefinite-lattice algorithms. | The September port had to distinguish full orthogonal-group orbits from specified subgroup orbits and preserve actual integral maps. The October reports record genuine discriminant-action and Witt-extension repairs, but an acceptance run used the wrong provider tree and expanded fixtures. Repeatedly polling it did not establish the required frozen-family acceptance. | [Native port](https://github.com/dzackgarza/sage-indefinite-port), [Supplement VII §§3–4](https://github.com/dzackgarza/cas-dsl/issues/18#issuecomment-7619225083), [research notebooks #79](https://github.com/dzackgarza/research/issues/79). |
+
+The earlier formal-graph claim of 179/179 constructible against an
+independent JSON export, the fabricated free and presented
+objects, and the later Lean descriptor reconstruction are analogous
+substitutions at different abstraction levels. See
+[Supplement VI](https://github.com/dzackgarza/cas-dsl/issues/18#issuecomment-7619141518).
+The point of this history is to avoid reintroducing a mechanism that
+makes those substitutions easy, not to add another independent
+review or progress ledger.
+
 ## What remains owed
 
 The first finite category versions are an integration frontier, not a
@@ -565,11 +677,13 @@ and their corrections. Consult the standing issue for later supplements.
 - [Supplement IV: Remediation attempts, April–September](https://github.com/dzackgarza/cas-dsl/issues/18#issuecomment-7618824350).
 - [Supplement V: Remediation attempts, October–December](https://github.com/dzackgarza/cas-dsl/issues/18#issuecomment-7618895711).
 
-Later recovered investigations (see the standing issue for further updates):
+Further recovered investigations (also preserved in the evidence record):
 
 - [Historical supplement VI — Earlier control strategies, the first Lean prototypes, and mathematical design decisions already available before the rewrites](https://github.com/dzackgarza/cas-dsl/issues/18#issuecomment-7619141518).
 - [Historical supplement VII — Pacing, execution control, source-faithful algorithm work, and the limits of the later remedies](https://github.com/dzackgarza/cas-dsl/issues/18#issuecomment-7619225083).
 - [Historical supplement VIII — Forensic case histories of the remediation mechanisms themselves](https://github.com/dzackgarza/cas-dsl/issues/18#issuecomment-7619671452).
+
+- [Historical supplement IX — The actual mathematical and software problems: why the Sage-based growth mechanism failed](https://github.com/dzackgarza/cas-dsl/issues/18#issuecomment-7620225163).
 
 For the complete current mathematical and native implementation decisions,
 follow the existing [design research](specs/001-categorical-research-language/research.md)
