@@ -29,6 +29,105 @@ not establish that the successor has been implemented.
 
 ## The original objective
 
+### The geometric objective: compactifying moduli of surfaces
+
+The original problem was to construct geometrically meaningful
+compactifications of moduli spaces of algebraic surfaces, with an explicit
+classification of their boundary strata. In particular, the Coble project
+was intended to extend the work on degree-two numerically polarized
+Enriques surfaces to terminal Coble surfaces of K3 type. This is the
+research programme stated in the [research statement](https://github.com/dzackgarza/research/blob/eecfd83090703c88cffdd79ef4f29437aad35d3f/writing/research-statement/ResearchStatement.md),
+its [overview](https://github.com/dzackgarza/research/blob/eecfd83090703c88cffdd79ef4f29437aad35d3f/writing/research-statement/sections/overview.md), and the
+[original computational goals](https://github.com/dzackgarza/research/blob/eecfd83090703c88cffdd79ef4f29437aad35d3f/archives/provenance/lattice-research/GOAL.md). Computing a Gram matrix,
+classifying an integral lattice or writing a CAS was never the geometric
+endpoint.
+
+The starting point in the literature was not a conjectural computational
+framework. Alexeev, Engel, Garza and Schaffler,
+[*Compact moduli of Enriques surfaces of degree 2*](https://doi.org/10.1017/nmj.2025.10)
+(Nagoya Mathematical Journal 259 (2025), 581–624;
+[preprint](https://arxiv.org/abs/2312.03638)), had identified the normalization of the
+KSBA compactification of degree-two numerically polarized Enriques
+surfaces with an explicit semitoroidal compactification (Theorem 5.9).
+The construction describes the boundary through Coxeter diagrams,
+hyperbolic polyhedra, integral-affine surfaces with involutions and
+ADE+BC stable limits. The broader method of using recognizable divisors
+on K3 surfaces is developed in Alexeev–Engel,
+[*Compact moduli of K3 surfaces*](https://doi.org/10.4007/annals.2023.198.2.5).
+See the [original research strategy](https://github.com/dzackgarza/research/blob/eecfd83090703c88cffdd79ef4f29437aad35d3f/writing/research-statement/sections/compactifications.md) and
+[Enriques construction](https://github.com/dzackgarza/research/blob/eecfd83090703c88cffdd79ef4f29437aad35d3f/writing/research-statement/sections/past-work.md).
+
+The Coble problem was to obtain an analogous geometric description by
+relating Coble period loci to Enriques and K3 period spaces where
+compactification data was already understood. Baily–Borel (BB) gives
+arithmetically accessible cusps but does not by itself classify the
+limiting surfaces. Semitoroidal compactifications add the appropriate
+fan/semifan data at these cusps. KSBA stable pairs supply a moduli
+interpretation in terms of actual degenerations with controlled
+singularities. The goal is to connect these descriptions, not just
+compute a BB incidence diagram. The
+[Coble research programme](https://github.com/dzackgarza/research/blob/eecfd83090703c88cffdd79ef4f29437aad35d3f/writing/research-statement/sections/current-work.md) describes the intended
+passage from period and cusp correspondences to affine surgery,
+equivariant degenerations, dlt models and stable limits.
+
+### Why the geometry led to indefinite-lattice computation
+
+In the classical one-boundary-component case, start with a rational
+plane sextic with ten ordinary nodes, blow them up to obtain a Coble
+surface $S$, and take its K3 double cover $f:X\to S$ branched along
+the proper transform of the sextic. The natural invariant lattice
+$S_{\mathrm{Co}}$ is obtained from the actual pullback of divisor classes
+and the complementary period lattice $T_{\mathrm{Co}}$ from its integral
+orthogonal complement. The
+[historical problem statement](https://github.com/dzackgarza/research/blob/eecfd83090703c88cffdd79ef4f29437aad35d3f/archives/provenance/lattice-research/GOAL.md)
+requires this construction and its maps, rather than simply postulating
+a form with the expected signature and discriminant.
+
+The comparison with the Enriques period domain gives a concrete source
+of the arithmetic problem. In the notation of the
+[integral comparison and cusp correspondence](https://github.com/dzackgarza/research/blob/eecfd83090703c88cffdd79ef4f29437aad35d3f/writing/coble/cusp-correspondence/cusps-over-sterk-cusps.md#L5-L22),
+put
+$$
+T_{\mathrm{En}}=U\oplus U(2)\oplus E_8(2),\qquad
+\delta=e-f,\quad \delta^2=-2
+$$
+where $e,f$ form the isotropic basis of the first $U$ and $E_8$ has
+negative-definite sign. Since a vector $ae+bf$ pairs with $\delta$
+by $b-a$, the perpendicular of $\delta$ is
+$$
+T_{\mathrm{Co}}=\delta^\perp_{T_{\mathrm{En}}}
+=\mathbb Z(e+f)\oplus U(2)\oplus E_8(2).
+$$
+This determines the inclusion of the Coble type-IV domain in the
+Enriques domain. Passing to quotients requires identifying the
+appropriate arithmetic stabilizer and its restriction to the
+perpendicular; the lattice embedding by itself does not identify the
+quotient or the moduli problem.
+
+The original work needed the cusps of the resulting quotient and their
+images in the known Enriques cusp diagram. For a period lattice $T$
+of signature $(2,n)$ and the chosen arithmetic group $\Gamma$, the
+zero- and one-dimensional BB strata correspond respectively to
+$\Gamma$-orbits of primitive isotropic lines $I=\mathbb Z e$ and planes
+$J$. Incidences come from flags $I\subset J$. Their boundary lattices
+$e^\perp/I$ and $J^\perp/J$, with the induced stabilizer actions, are
+inputs to the reflection and degeneration calculations. The precise
+arithmetic statements are given in the
+[BB boundary and integral cusp analysis](https://github.com/dzackgarza/research/blob/eecfd83090703c88cffdd79ef4f29437aad35d3f/writing/coble/heegner-report/coble-heegner-research-report/baily-borel-boundary-and-integral-cusp-problems.md#L1-L35).
+In particular one needs the **image of the specified stabilizer** on
+the quotient, not an arbitrarily substituted full orthogonal group.
+
+The original [task sequence](https://github.com/dzackgarza/research/blob/eecfd83090703c88cffdd79ef4f29437aad35d3f/archives/provenance/lattice-research/GOAL.md) (Tasks 1.1–6.1) records
+this dependence: construct the surface and integral embeddings; compute
+discriminant forms and lift finite isotropic orbits to integral ones;
+determine the polarization/involution stabilizer and plane quotients;
+find the relevant Coxeter parabolic configurations; construct and
+check the integral involution; then use the resulting data for
+monodromy, surgery and stable-pair models. These were research tasks
+and proposed routes, not a collection of independently established
+claims. Later work corrected several of the initial predictions.
+The Sage scripts below arose from attempting this programme.
+
 ### The actual mathematical problems came first
 
 The starting point was a researcher using Sage to tackle difficult,
@@ -386,6 +485,121 @@ and the current [inheritance research](specs/001-categorical-research-language/r
 The hypotheses, actual maps, selected constructions and comparisons still
 matter: existence of an abstract functor or universal construction does
 not provide an executable algorithm.
+
+### How the geometric research itself evolved
+
+The original geometric objective persisted while the mathematics of the
+comparison changed. The following account uses the
+[original goals](https://github.com/dzackgarza/research/blob/eecfd83090703c88cffdd79ef4f29437aad35d3f/archives/provenance/lattice-research/GOAL.md) and the research volume at
+[\`eecfd830\`](https://github.com/dzackgarza/research/tree/eecfd83090703c88cffdd79ef4f29437aad35d3f),
+rather than reading later theorems back into the March 2026 scripts.
+The current mathematical statements and their proofs live in that
+volume, not in the CAS history.
+
+**The moduli problem and its group had to be identified.** Initially
+the research sought a Coble-to-Enriques cusp correspondence using
+polarization and involution stabilizers. The early description of one
+cusp and the prediction that it lay over Sterk's cusp 2 were not a
+complete answer for degree-two polarized Coble surfaces. The later
+[three restricted stabilizers](https://github.com/dzackgarza/research/blob/eecfd83090703c88cffdd79ef4f29437aad35d3f/writing/coble/lattices-and-moduli/lattices/restricted-stabilizers-and-normalization.md#L47-L93)
+distinguish the groups coming from different Enriques comparison
+problems. They also distinguish the finite discriminant action from
+its integral preimage. For the degree-two restriction, let
+$\bar\rho:O(T_{\mathrm{Co}})\to O(q_{T_{\mathrm{Co}}})$ be the
+discriminant representation and $P$ the stabilizer of the discriminant
+block decomposition corresponding to $U(2)\oplus E_8(2)$. The relevant
+restriction group is $R=\bar\rho^{-1}(P)$; the
+[geometric monodromy theorem](https://github.com/dzackgarza/research/blob/eecfd83090703c88cffdd79ef4f29437aad35d3f/writing/coble/lattices-and-moduli/lattices/restricted-stabilizers-and-normalization.md#L178-L206)
+identifies the cover-retaining degree-two family's monodromy as
+$R\cap O^+(T_{\mathrm{Co}})$, not $R$ itself. The plane-sextic
+presentation has yet another group. An isometry of one fiber, an
+isometry of the discriminant form and an actual geometric monodromy
+element are therefore not interchangeable data.
+
+**The cusp classification changed with the question.** The
+[unpolarized cusp theorem](https://github.com/dzackgarza/research/blob/eecfd83090703c88cffdd79ef4f29437aad35d3f/writing/coble/heegner-report/coble-heegner-research-report/baily-borel-boundary-and-integral-cusp-problems.md#L19-L35)
+records one line orbit and one plane orbit for $O^+(T_{\mathrm{Co}})$.
+The degree-two problem instead has four zero-cusps, seven one-cusps
+and thirteen incidences, with the four zero-cusps over Sterk's types
+2, 3, 4 and 5; see the proved
+[cusp diagram and its arithmetic derivation](https://github.com/dzackgarza/research/blob/eecfd83090703c88cffdd79ef4f29437aad35d3f/writing/coble/cusp-correspondence/cusps-over-sterk-cusps.md#L540-L553).
+The marked plane presentation is a different moduli problem again:
+the [plane-model theorem](https://github.com/dzackgarza/research/blob/eecfd83090703c88cffdd79ef4f29437aad35d3f/writing/coble/stable-limits/polarizing-divisors-for-coble-moduli.md#L293-L323)
+computes five zero-cusps for its quotient. These are different
+orbit problems, not competing estimates for one fixed group.
+For a subgroup $H\subseteq G$ acting on the same set, the $H$-orbits
+refine the $G$-orbits, since every $H$-translate is a $G$-translate.
+It is thus invalid to transfer a full-group transitivity result to
+a proper subgroup without a further argument.
+
+This distinction produced actual new computational obligations.
+For example, the
+[finite discriminant-orbit analysis](https://github.com/dzackgarza/research/blob/eecfd83090703c88cffdd79ef4f29437aad35d3f/writing/coble/heegner-report/coble-heegner-research-report/baily-borel-boundary-and-integral-cusp-problems.md#L37-L110)
+lists five finite singular-plane types, whereas the integral
+degree-two plane classification has seven orbits. The
+[plane stabilizer analysis](https://github.com/dzackgarza/research/blob/eecfd83090703c88cffdd79ef4f29437aad35d3f/writing/coble/cusp-correspondence/cusps-over-sterk-cusps.md#L208-L300)
+determines the action on root pairs of the boundary quotients.
+The [recorded integral generator attempt](https://github.com/dzackgarza/research/blob/eecfd83090703c88cffdd79ef4f29437aad35d3f/writing/coble/cusp-correspondence/cusps-over-sterk-cusps.md#L555-L565)
+reports that filtering returned plane-stabilizer generators by their
+discriminant action produced subgroup orbit counts $(1,4,2,2,3)$
+instead of the established full-stabilizer counts $(1,1,2,1,2)$
+on those root pairs. In three cases this proves that the subgroup
+is proper: equal groups have equal orbits. In the other two,
+agreement of orbit counts does not certify generation. This is a
+concrete reason that actual subgroup preimages, actions, quotient
+maps, orbit transporters and integral completeness arguments are
+needed, rather than simply routines returning plausible matrices.
+The full integral stabilizer generation questions remain explicitly
+separate in the research record.
+
+**The polarization and the stable pair are part of the geometry.**
+The original strategy also had to address the absence of a canonical
+big polarizing class on a Picard-general unpolarized Coble surface.
+The [finite-orbit theorem and corollary](https://github.com/dzackgarza/research/blob/eecfd83090703c88cffdd79ef4f29437aad35d3f/writing/coble/stable-limits/polarizing-divisors-for-coble-moduli.md#L155-L205)
+show that the finite-orbit rational divisor classes are multiples
+of the canonical class, and that no invariant line bundle on such a
+surface is big. Consequently adding a plane model or a numerical
+polarization is not merely choosing coordinates for an unpolarized
+problem. These are additional moduli data with their own forgetful
+maps and stabilizers. The research develops
+[the two polarized compactification constructions](https://github.com/dzackgarza/research/blob/eecfd83090703c88cffdd79ef4f29437aad35d3f/writing/coble/stable-limits/polarizing-divisors-for-coble-moduli.md#L356-L423)
+and [the unpolarized arithmetic comparison](https://github.com/dzackgarza/research/blob/eecfd83090703c88cffdd79ef4f29437aad35d3f/writing/coble/stable-limits/polarizing-divisors-for-coble-moduli.md#L1203-L1253).
+A construction of a normal arithmetic compactification is not yet
+a classification of its geometric stable limits. The
+[remaining compactification questions](https://github.com/dzackgarza/research/blob/eecfd83090703c88cffdd79ef4f29437aad35d3f/writing/open-questions.md#L79-L99)
+include the exact stable-pair interpretation, the resolved versus
+contracted degree-two closures, affine realization, equivariant
+Kulikov and dlt models, conductor and branch data, and constancy
+and separation for the proposed semifan. Those are the original
+geometric objectives in a more precise form, not CAS implementation
+milestones.
+
+**The research was never a fixed list of lattice routines.** The
+[broader surface programme](https://github.com/dzackgarza/research/blob/eecfd83090703c88cffdd79ef4f29437aad35d3f/writing/research-statement/sections/future-work.md)
+also asks how the construction extends to other Coble boundary
+component counts, nodal Enriques surfaces and Halphen/rational
+elliptic surfaces. These introduce other integral forms,
+polarizations, arithmetic subgroups, elliptic fibrations and
+degeneration problems; the future-work source marks the proposed
+extensions and conjectures separately from proved results. Even in
+the original one-boundary case, research now requires relative
+Picard and cover constructions, comparisons of moduli stacks and
+monodromy of actual families, not just operations on a single
+Gram matrix. The [open mathematical questions](https://github.com/dzackgarza/research/blob/eecfd83090703c88cffdd79ef4f29437aad35d3f/writing/open-questions.md#L44-L99)
+state these obligations at their mathematical owners.
+
+This is why the computation language had to be extensible in both
+directions. An integral lattice, its quotient with its induced form,
+an actual group action, and a geometric family with selected maps
+must be usable by the mathematics already available in the system.
+New research can change the group or the moduli data, demand an
+entirely new construction, or bring in a different native algorithm.
+It must not entail rebuilding the whole numerical or type
+infrastructure for each such change. The categorical interface and
+eventually the Lean authority/execution split were responses to
+that requirement. The extracted Sage library and the CAS are
+instruments for the continuing geometric research; neither is a
+replacement for it.
 
 ## Repository genealogy
 

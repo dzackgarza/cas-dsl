@@ -2,16 +2,26 @@
 
 ## Why this project exists
 
-The recovered history begins with actual Sage lattice-method and interface research in February 2026 and the Coble computations in March. See [the historical reconstruction](HISTORY.md#februarymarch-the-failure-mechanisms-preceded-the-category-framework) for the original source failures and [the concrete September repairs](HISTORY.md#concrete-september-repairs-what-the-growth-mechanism-had-to-do) for the mathematical execution problem that motivated the later architecture.
+The original problem was to construct and explicitly describe KSBA stable-pair
+compactifications of moduli spaces of Coble surfaces, extending
+[the earlier degree-two Enriques compactification research](https://doi.org/10.1017/nmj.2025.10).
+The geometric strategy relates Coble, Enriques and K3 period loci, their
+Baily–Borel cusps, semifans and actual stable degenerations. See the
+[research statement](https://github.com/dzackgarza/research/blob/eecfd83090703c88cffdd79ef4f29437aad35d3f/writing/research-statement/sections/current-work.md) and
+[original computational programme](https://github.com/dzackgarza/research/blob/eecfd83090703c88cffdd79ef4f29437aad35d3f/archives/provenance/lattice-research/GOAL.md).
 
-The original problem was doing computational research in lattice theory and
-algebraic geometry, in SageMath. In particular, the Coble and Enriques surface
-programme requires explicit indefinite lattices, primitive embeddings, finite
-discriminant forms, integral orthogonal groups, and orbits of primitive isotropic
-lines and planes. A cusp calculation must combine these constructions: obtain the
-actual acting group, compute an orbit representative or stabilizer, form the
-selected perpendicular and its quotient, and use the resulting objects and maps
-in the next calculation.
+This requires explicit indefinite lattices, primitive embeddings, discriminant
+forms, the arithmetic groups of the specified moduli problems, and orbits of
+primitive isotropic lines and planes with their incidence relations.
+For example, forgetting a polarization changes the arithmetic quotient;
+the [unpolarized Coble quotient](https://github.com/dzackgarza/research/blob/eecfd83090703c88cffdd79ef4f29437aad35d3f/writing/coble/heegner-report/coble-heegner-research-report/baily-borel-boundary-and-integral-cusp-problems.md#L19-L35) has one line cusp and
+one plane cusp, whereas the [degree-two quotient](https://github.com/dzackgarza/research/blob/eecfd83090703c88cffdd79ef4f29437aad35d3f/writing/coble/cusp-correspondence/cusps-over-sterk-cusps.md#L540-L553)
+has four line cusps, seven plane cusps and thirteen incidences. A computation
+must retain the actual acting subgroup, stabilizer, embedding, quotient form
+and induced maps, rather than returning isolated matrices or invariants.
+Those outputs are inputs to the later reflection, affine and stable-model
+constructions. The [geometric research history](HISTORY.md#the-geometric-objective-compactifying-moduli-of-surfaces)
+explains how these requirements changed as the mathematics developed.
 
 Sage was the original working environment. Weeks of attempting the research
 computations exposed computational limitations of the available Sage algorithms,
