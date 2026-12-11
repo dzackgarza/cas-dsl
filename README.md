@@ -18,7 +18,8 @@ the purpose and architecture of every implementation.
 lattice research, Sage implementations and Lean predecessors; why each
 redesign occurred; CAP, CompilerForCAP and Catlab/GATlab research and
 actual integration; which decisions survived. Includes the complete
-recovered [historical evidence](docs/history-evidence.md).
+recovered [historical evidence](docs/history-evidence.md) and
+[topic/source index](docs/history-index.md).
 
 ## Architecture
 

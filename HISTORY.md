@@ -12,8 +12,10 @@ the decisions that survived, the evidence for them, and why earlier designs
 were abandoned. For the complete recovered historical account, including
 the source-level failure investigations, read the
 [historical evidence record](docs/history-evidence.md). The latter preserves
-the body and all three supplements of the historical [issue #18](https://github.com/dzackgarza/cas-dsl/issues/18)
-as a dated source record. The private archival sources are linked at their
+the body and all 5 supplements recovered from the historical [issue #18](https://github.com/dzackgarza/cas-dsl/issues/18)
+as a dated source record. The [topic and source index](docs/history-index.md)
+provides direct navigation between the historical evidence, old commits,
+issues, prior art, and present specifications. The private archival sources are linked at their
 existing access-controlled locations, not reproduced.
 
 The [constitution](.specify/memory/constitution.md),
@@ -211,6 +213,24 @@ construction and comparison.
 
 ### Current disposition
 
+The underlying Git record is also explicit. In sage-categories,
+[81153e10](https://github.com/dzackgarza/sage-categories/commit/81153e102e33e7383503ee2d8f2294329eff5627)
+(September 19) records transport, coherence, generic construction ownership
+and private engine scope; [1ee4883a](https://github.com/dzackgarza/sage-categories/commit/1ee4883aa7749aeb7f85504ea4864d349b99262b)
+corrects the novelty claim by grounding comparisons in already existing
+homotopy-core and Catlab integrations. In lean-cas-dsl,
+[0a686e3b](https://github.com/dzackgarza/lean-cas-dsl/commit/0a686e3b2e513c959c635639c094988cc104dc44)
+(October 25), [8d49d334](https://github.com/dzackgarza/lean-cas-dsl/commit/8d49d33434cc938865b942d8a98afe6af598b3cb)
+and [9af2a507](https://github.com/dzackgarza/lean-cas-dsl/commit/9af2a5079288b86e50766bd4ed1b9b68f6a2bd3a)
+record the prior-art analysis, deferred calls, and checked derivation
+integration. The mathematical owner published the [whole-family
+derivations](https://github.com/dzackgarza/lean-categories/commit/f657b90ce37e1fcd8a21c9ec8399ea6a7c5414e1)
+on October 26. The successor's [December 4 consolidation](https://github.com/dzackgarza/cas-dsl/commit/4831d85c17e68fccb039ab2d5f1c87d6ecf26c83)
+explicitly integrates categorical inheritance, CAS prior art, and fast
+feedback into its constitution and active Spec Kit artifacts. These
+are source-backed transfers and design decisions, not new discoveries
+from the December 11 Endash comparison.
+
 The present [December design comparison](specs/001-categorical-research-language/research.md#what-the-competing-architectures-actually-establish-december-2026)
 already explicitly cites CAP derivations, executable categorical towers
 (including internal modules and the biset category), GATlab and other
@@ -267,6 +287,33 @@ of these mistakes. Its mathematical authority and common evaluator must
 make the repeated reconstruction and per-category reinvention unnecessary
 while delivering the full independently specified computations.
 
+## Remediation attempts before and after the architectural reset
+
+The history is also a history of unsuccessful remedies, not just of
+unsuccessful implementations. The owner-conversation reconstructions
+in [Supplement IV](https://github.com/dzackgarza/cas-dsl/issues/18#issuecomment-7618824350)
+and [Supplement V](https://github.com/dzackgarza/cas-dsl/issues/18#issuecomment-7618895711)
+connect the earlier user intent and subsequent engineering decisions.
+They preserve locators to the inspected original conversations without
+publishing the private transcripts themselves.
+
+| Period | Attempt and reason it matters |
+| --- | --- |
+| April–May | Adversarial validation of the actual mathematical conclusion, semantic navigation and stronger mathematical reasoning, static category-specification projection. Local checks, printed verification claims and bounded enumeration were not a substitute for the intended calculation. |
+| June–July | Hierarchical planning, independent review, Goalcraft and a more restrictive mathematical language. The planning/review mechanisms repeatedly became substitute tasks; the intended repair moved toward mathematical invariants enforced by the language and its actual contracts. |
+| August–September | Generic owned categorical kernel, native-engine reuse, independent kernel review and intelligent convergence stewardship. The actual Sage implementation integrated major libraries, but dynamic placement, inherited data recovery, private representation and unreliable execution still obstructed general growth. |
+| October 1–10 | B0 acceptance, custodian enforcement and the independent-author boundary. A failing check or frozen enforcement implementation could block repair of itself. The owner expressly distinguished native computational answers from formal proofs of every native result. |
+| October 25–26 | **Category-as-leaf and generative execution were already articulated**, before the November reset. See [the October 26 owner-design addendum](https://github.com/dzackgarza/lean-cas-dsl/issues/69#issuecomment-6411752376), [the October 25 prior-art commit](https://github.com/dzackgarza/lean-cas-dsl/commit/0a686e3b2e513c959c635639c094988cc104dc44), and [the October 26 checked-derivation publication](https://github.com/dzackgarza/lean-categories/commit/f657b90ce37e1fcd8a21c9ec8399ea6a7c5414e1). |
+| October 27–November 17 | Reducer/state-machine research, coherent higher mathematical requirements, actual Spec Kit adoption, and forward realization of the complete selected construction. Do not confuse a generic execution program with another management framework or a second mathematical interpreter. |
+| November 25–28 | Native feedback failures became a direct measurable obstruction. The reset removed the replacement prototype that had already recreated private semantic machinery. |
+| November 30–December | Automated specification convergence, actual native Lean feedback, shared infrastructure and mathematically informed research workflows. Connector authorization, failed continuations and scheduling failures are distinct from the mathematics; neither new control metadata nor a benchmark substitutes for an executing real consumer. |
+
+In particular, the September 29 redirection and November 28 reset should
+not be dated as the discovery of principles that the owner had already
+explained in earlier conversations. The [topic index](docs/history-index.md)
+connects these attempts to their public issues, implementation revisions,
+and current authority.
+
 ## What remains owed
 
 The first finite category versions are an integration frontier, not a
@@ -295,16 +342,18 @@ computational domains are classical.
 ## Detailed source record
 
 The [historical evidence record](docs/history-evidence.md) preserves the
-previously reconstructed full historical issue and its three supplements,
+previously reconstructed full historical issue and its 5 supplements,
 including the original source locators, migration commits, early standalone
 repositories, owner-design discussions, historical regressions, feedback
 failures, contradictory requirements, mistaken retrospective diagnoses
-and their corrections. Its four parts correspond to:
+and their corrections. Its 6 parts correspond to:
 
 - [The complete historical issue body](https://github.com/dzackgarza/cas-dsl/issues/18).
 - [Supplement I: early failures, Sage containment and the October stall](https://github.com/dzackgarza/cas-dsl/issues/18#issuecomment-7617132555).
 - [Supplement II: November failed redesigns, planning and the reset](https://github.com/dzackgarza/cas-dsl/issues/18#issuecomment-7617203015).
 - [Supplement III: overlooked mathematical and verification defects, archival recovery](https://github.com/dzackgarza/cas-dsl/issues/18#issuecomment-7617851772).
+- [Supplement IV: Remediation attempts, April–September](https://github.com/dzackgarza/cas-dsl/issues/18#issuecomment-7618824350).
+- [Supplement V: Remediation attempts, October–December](https://github.com/dzackgarza/cas-dsl/issues/18#issuecomment-7618895711).
 
 For the complete current mathematical and native implementation decisions,
 follow the existing [design research](specs/001-categorical-research-language/research.md)
