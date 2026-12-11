@@ -342,6 +342,26 @@ arrow actions of a mathematical functor. See the
 and the detailed source reconstruction in
 [Supplement IX](https://github.com/dzackgarza/cas-dsl/issues/18#issuecomment-7620225163).
 
+The elementary motivating counterexample is enumeration of a finite-rank
+free module over an effectively enumerated countable ring. A selected basis
+gives the actual bijection $U(R)^n\to U(M)$; composing a fair enumeration
+of the finite Cartesian product with this bijection enumerates the module.
+No module-specific, tensor-specific or lattice-specific enumeration
+algorithm is needed. Sage's [10.9 free-module source](https://github.com/sagemath/sage/blob/10.9/src/sage/modules/free_module.py#L2489-L2594)
+instead implements its own iterator: the infinite-enumerated-ring branch
+generates integer coefficient tuples, so it does not exhaust even
+$\mathbb Q^2$; the other branch advances to another factor only upon
+exhausting the previous one. Neither branch is the generic transport of
+the [actual Cartesian-product set enumeration](https://github.com/sagemath/sage/blob/10.9/src/sage/categories/sets_cat.py#L2234)
+of the coefficient sets. The separate tensor-library
+[FiniteRankFreeModule](https://github.com/sagemath/sage/blob/10.9/src/sage/tensor/modules/finite_rank_free_module.py#L735-L1001)
+already supplies a basis isomorphism to an ordinary free module, but that
+isomorphism is not a mechanism for obtaining the complete set interface.
+The [README's opening example](README.md#why-this-project-exists)
+states the actual mathematical and software problem. This is a source
+analysis of the pinned version, not a newly executed failure trace or a
+claim that ordinary integer free modules cannot iterate in that version.
+
 **Static typing was an attempted repair of this actual architecture.**
 The [May 14 QC report](https://github.com/dzackgarza/research/blob/main/archives/provenance/lattice-research/QC_REPORT.md)
 distinguishes invisible dynamic overrides, missing axiom-method
