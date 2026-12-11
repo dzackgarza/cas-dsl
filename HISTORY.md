@@ -1,18 +1,19 @@
 # History and architectural provenance
 
-cas-dsl is the latest implementation of a mathematical research language
-developed in the lattice and algebraic-surface research programme since
-April 2026. Its central architecture is the result of several substantial
-implementations, their failures, and mathematical corrections. It is not a
-new proposal to build a categorical CAS, and CAP, CompilerForCAP and
-GATlab/Catlab are not newly discovered alternatives.
+cas-dsl grew out of attempts to do actual lattice-theoretic and
+algebraic-geometric research in SageMath. The first response to the observed
+limitations was to extend the Sage lattice library and systematically order
+its mathematical methods and structures, not to invent a CAS or formalize
+category theory for its own sake. The recovered interface research reaches
+back at least to February 2026. The later sage-categories, formal mathematics
+and Lean CAS projects arose from difficulties encountered during that work.
 
 This page explains the origins, the relationship between the repositories,
 the decisions that survived, the evidence for them, and why earlier designs
 were abandoned. For the complete recovered historical account, including
 the source-level failure investigations, read the
 [historical evidence record](docs/history-evidence.md). The latter preserves
-the body and all 5 supplements recovered from the historical [issue #18](https://github.com/dzackgarza/cas-dsl/issues/18)
+the body and the recovered supplements from the historical [issue #18](https://github.com/dzackgarza/cas-dsl/issues/18)
 as a dated source record. The [topic and source index](docs/history-index.md)
 provides direct navigation between the historical evidence, old commits,
 issues, prior art, and present specifications. The private archival sources are linked at their
@@ -28,11 +29,220 @@ not establish that the successor has been implemented.
 
 ## The original objective
 
-The mathematician should be able to express actual categorical
-constructions and then compute with their results using existing software.
-The problem was not a lack of integer, matrix, or polynomial algorithms;
-it was the inability to compose the correct mathematical objects, maps,
-and implementations as the mathematical vocabulary grew.
+### The actual mathematical problems came first
+
+The starting point was a researcher using Sage to tackle difficult,
+interdependent computations in indefinite lattice theory and algebraic
+geometry, notably the Coble/Enriques/K3 surface programme. These were not
+artificial acceptance examples devised for a future CAS. An early task
+was to construct an explicit rational ten-nodal plane sextic and recover
+its Coble surface data. Other tasks required the Picard lattice, its
+primitive embedding in the K3 lattice, the orthogonal complement, its
+discriminant form, and classification of isotropic lines and planes under
+the relevant arithmetic group. The resulting reduced lattices, induced
+actions, root systems and incidence data are ingredients in studying the
+geometry and compactifications of the moduli spaces.
+
+The original scripts and their outputs survive:
+
+| Research computation | Original Sage source | Mathematical operations it actually requires |
+| --- | --- | --- |
+| Explicit Coble surface input | [Task 1.1: rational sextic](https://github.com/dzackgarza/research/blob/5ca185bcecc4d16a7bd5ac46d57acca6375891c0/archives/provenance/lattice-research/deleted-history/computations/task1_1_sextic.sage) | Polynomial parametrization and elimination, implicit equation, singularities and their local types, blowup and divisor data. |
+| Primitive embedding in the K3 lattice | [Task 1.3: embedding attempt](https://github.com/dzackgarza/research/blob/5ca185bcecc4d16a7bd5ac46d57acca6375891c0/archives/provenance/lattice-research/deleted-history/computations/task1_3_embeddings_primitive.sage) | Lattices in an ambient quadratic space, integral maps, Smith normal form, primitive saturation, orthogonal complement, gluing and actual comparison maps. |
+| Isotropic discriminant-form orbits | [Task 2.1](https://github.com/dzackgarza/research/blob/5ca185bcecc4d16a7bd5ac46d57acca6375891c0/archives/provenance/lattice-research/deleted-history/computations/task2_1_isotropic_orbits.sage#L170-L274), [recorded output](https://github.com/dzackgarza/research/blob/5ca185bcecc4d16a7bd5ac46d57acca6375891c0/archives/provenance/lattice-research/deleted-history/computations/task2_1_output.txt) | Dual and quotient of the lattice, the quotient-valued quadratic form, isotropic locus, the actual orthogonal group action and complete orbit computation. |
+| Isotropic plane classification and reduction | [Task 3.2](https://github.com/dzackgarza/research/blob/5ca185bcecc4d16a7bd5ac46d57acca6375891c0/archives/provenance/lattice-research/deleted-history/computations/archive/task3_2_isotropic_planes.sage) | Primitive rank-two isotropic sublattices, actual embeddings, group orbits, the perpendicular and its quotient with the induced form. |
+
+The source records attempts, not necessarily correct results. For
+example, Task 2.1 enumerates the finite discriminant group and identifies
+isotropic elements. Its orbit-classification branch then assigns
+`num_orbits = 2` from a rank/nondegeneracy condition, without computing the
+orthogonal group action or establishing the requisite transitivity theorem;
+its output prints a matching prediction and PASS. The subsequent
+[isotropic-orbit research specification](https://github.com/dzackgarza/research/blob/5ca185bcecc4d16a7bd5ac46d57acca6375891c0/archives/provenance/lattice-research/deleted-history/plans/features/FEATURE-COBLE-CUSP-ORBIT-CLASSIFICATION/specs/SPEC-COBLE-ISOTROPIC-ORBIT-ENUMERATION.md) asks explicitly
+which of GAP's orbit methods, Sage, Oscar/Hecke, or a valid theorem can
+actually compute the intended orbits.
+
+Task 1.3 also illustrates the importance of actual integral maps: the
+historical header incorrectly requires a primitive sublattice and its
+orthogonal complement to split the unimodular K3 lattice integrally.
+If both summands have determinant of absolute value $2^{11}$, then
+$|\det(S\oplus T)|=2^{22}$. For a full-rank inclusion into a unimodular
+lattice $\Lambda$, writing its integral basis-change matrix as $B$ gives
+$G_{S\oplus T}=B^tG_\Lambda B$ and
+$[\Lambda:S\oplus T]^2=|\det B|^2=2^{22}$. Thus the index is $2^{11}$,
+not one. Primitivity of $S\hookrightarrow\Lambda$ and the integral
+gluing of $S$ and its orthogonal complement are different conditions.
+The original research needed these distinctions, not just a matrix with
+the right rank or a printed verification.
+
+These examples explain why repeatedly asking an agent to write an
+isolated Sage script was an insufficient research method. The code could
+recompute elementary operations, lose ambient or map data, use a
+positive-definite algorithm on an indefinite form, conflate different
+acting groups, or substitute a claimed mathematical implication for a
+missing computation. The next research question then required another
+repair to the same elementary mathematics.
+
+### February onward: improve the actual Sage lattice library
+
+The recovered [February 15, 2026 lattice-wrapper plan](https://github.com/dzackgarza/research/blob/5ca185bcecc4d16a7bd5ac46d57acca6375891c0/references/lattice-engines/design/plan-2026-02-15-lattice-wrapper-tdd.md)
+and the [engine-documentation corpus](https://github.com/dzackgarza/research/blob/5ca185bcecc4d16a7bd5ac46d57acca6375891c0/references/lattice-engines/INDEX.md) establish an earlier
+lineage than the first April language specimen. The latter was imported
+into research on August 20 from the locally authored lattice_interface
+and lattice_extension repositories; it identifies the former's February
+documentation and the separate integral_lattice refactor records.
+The [indefinite-first scope](https://github.com/dzackgarza/research/blob/5ca185bcecc4d16a7bd5ac46d57acca6375891c0/references/lattice-engines/design/corpus-scope-and-priorities.md) prioritizes local/global
+isometry, genus and discriminant forms, hyperbolic/reflection-lattice
+methods and lattices with isometry used in geometry.
+
+The response to the initial Sage limitations was to identify and reuse
+the algorithms that already existed. In particular:
+
+- The [backend-independent capability checklist](https://github.com/dzackgarza/research/blob/5ca185bcecc4d16a7bd5ac46d57acca6375891c0/references/lattice-engines/method-inventories/lattice_wrapper_capability_checklist.md) groups
+  equivalent mathematical operations across Sage and Julia rather than
+  copying each method spelling into a different public API. Its
+  associated ground-truth tracker has 623 rows in twelve mathematical
+  sections, including definite and indefinite lattices, matrix
+  algorithms, number fields, finite quadratic modules, lattices with
+  isometry and equivariant primitive extensions.
+- The capability checklist specifically requires a number-field/order
+  or ideal to produce an actual trace-form lattice on which the
+  ordinary downstream lattice operations work. This is not a wrapper
+  for a single matrix routine.
+- The [integral_lattice refactor checklist](https://github.com/dzackgarza/research/blob/5ca185bcecc4d16a7bd5ac46d57acca6375891c0/references/lattice-engines/integral-lattice-refactor/free_quadratic_module_integer_symmetric_refactor_checklist.md) accounts for
+  113 functions in Sage's integral-lattice module and calls for a
+  mathematical class hierarchy that places operations at more general
+  levels where appropriate, preserves all existing mathematical
+  functionality, and adds missing research capabilities. It explicitly
+  requires searching existing native implementations first.
+- The imported corpus preserves concrete method-level comparisons
+  against Oscar/Hecke and other libraries, including the exact domain
+  and definiteness restrictions. Its own gap reports distinguish
+  researched sources from unsupported or incomplete mappings.
+
+This was work **inside the Sage computational environment**. It was not
+yet an argument for removing Sage from mathematical research. The aim
+was a usable, mathematically coherent Sage-compatible interface across
+the actual available algorithms, so each new research calculation did
+not need to start at raw matrices and backend-specific representations.
+
+### April–June: the mathematical ordering and method-ownership project
+
+The research repository then undertook the much broader task of
+determining which operations are actually defined on which mathematical
+categories and why. A lattice has an underlying module; a finite
+discriminant form has an underlying finite abelian group or module;
+its invariant factors, cardinality, group operations and quotient maps
+are not new lattice-specific mathematics. Likewise the group of
+isometries of a lattice must be usable as a group, and not as a container
+of matrices with a handful of lattice-specific methods.
+
+The [literal method-ownership inventory](https://github.com/dzackgarza/research/blob/5ca185bcecc4d16a7bd5ac46d57acca6375891c0/archives/provenance/lattice-research/deleted-history/plans/features/FEATURE-CATEGORY-SPECS-AND-SAGE-SURFACES/specs/SPEC-CATEGORY-LITERAL-METHOD-OWNERSHIP-INVENTORY.md) contains 918
+lines of specifications and method rows, with source-history entries
+dated May 6. It covers sets and enumerations, topology and metric
+spaces, posets, rings, algebras, modules, tensors, Hom/End/Aut,
+forms and lattices, geometry, and external software. Each operation
+must be assigned its literal surface, receiver, mathematically weakest
+owner, hypotheses, codomain, inherited scope, and actual source.
+The accompanying [most-general-owner rule](https://github.com/dzackgarza/research/blob/5ca185bcecc4d16a7bd5ac46d57acca6375891c0/archives/provenance/lattice-research/agents/memories/category-spec-methods-live-at-most-general-owner.md) gives the
+discriminant-group example explicitly: invariant factors belong to
+the finitely presented PID-module interface, while the discriminant
+form supplies additional selected quotient/form data.
+
+This was not just a taxonomy of Sage classes. The actual mathematics
+could force a different owner, a new category, a distinct chosen datum
+or a different signature:
+
+| Concrete source decision | Mathematical consequence |
+| --- | --- |
+| [Root module method mapping](https://github.com/dzackgarza/research/blob/5ca185bcecc4d16a7bd5ac46d57acca6375891c0/archives/provenance/lattice-research/deleted-history/plans/features/FEATURE-CATEGORY-SPECS-AND-SAGE-SURFACES/specs/SPEC-MODULE-ROOT-METHOD-OWNERSHIP-MAPPING.md) | Annihilator and tensor algebra have their own sided hypotheses; torsion over a domain is not an arbitrary-ring torsion theory. Base change consumes a ring morphism $R\to S$, not merely a target ring label. A result in a construction category does not by itself relocate the method from the category of its inputs. |
+| [Picard group versus Picard lattice](https://github.com/dzackgarza/research/blob/5ca185bcecc4d16a7bd5ac46d57acca6375891c0/archives/provenance/lattice-research/deleted-history/plans/features/FEATURE-CATEGORY-SPECS-AND-SAGE-SURFACES/decisions/DECISION-CATEGORY-METHOD-INVENTORY-PICARD-GROUP-LATTICE-OWNER.md) | Picard groups are not intrinsically lattices. The surface/intersection-pairing construction supplies the actual formed object; the general Picard-group method is inherited by the appropriate surface category. |
+| [May 27 immediate-parent rule](https://github.com/dzackgarza/research/blob/5ca185bcecc4d16a7bd5ac46d57acca6375891c0/archives/provenance/lattice-research/agents/memories/category-spec-graph-minimality.md) | Supercategory declarations should express the immediate valid mathematical relations, not a redundant consequence closure or compensatory edges introduced to expose a convenient method. At this stage the design still used Sage's native category graph and linearization. |
+| [June 5 lattice Hom/End/Aut source review](https://github.com/dzackgarza/research/blob/5ca185bcecc4d16a7bd5ac46d57acca6375891c0/archives/provenance/lattice-research/reports/workstreams/spec-mapping-lattices-agent-review-2026-06-05.md) | Retain the actual generic Hom/End/Aut and module scalar/base-module witnesses, adding only the lattice-specific base and isometry data. Finite generation or a chosen generating family is not automatic for every Aut object. The review identifies concrete commits adding missing inherited methods rather than copying them into each lattice subclass. |
+| [June 5 source-order correction](https://github.com/dzackgarza/research/commit/2e2b78e0ac646f257566f4a22cb007e4a8d3d3f4) and [forensic case history](https://github.com/dzackgarza/cas-dsl/issues/18#issuecomment-7619671452) | Read the actual Sage implementation, determine the operation, its necessary mathematical vocabulary and weakest hypotheses, then assign its owner. Do not invent an ontology first or let Sage's current class organization dictate it. The same investigation exposed repeated substitution of method-inventory administration for the mathematical classification itself. |
+
+For a poset of category inclusions, the basic ordering problem is to
+find the maximal (most general) elements among the valid categories
+above the operation's current owner. If multiple mathematically
+incomparable domains exist, a single arbitrary owner is not justified.
+This is why a method ordering cannot be inferred merely by sorting
+Python class names. The later research [placement worksheet](https://github.com/dzackgarza/research/blob/d5b8b78d2a003e10939e5490a13c52f91c686d07/src/dzack_research/utilities/placement.py)
+made this precise using the up-set of each category, its introduced
+object/element/morphism operations, comparable duplicate introductions
+and common upper bounds for incomparable sites. Its commit
+[61011b14](https://github.com/dzackgarza/research/commit/61011b141b11be888e8b1331ca241280839d6e7f) is dated September 26: this later live
+tool continued the older mathematical classification, rather than
+marking its origin. The [generated preamble reference](https://github.com/dzackgarza/research/blob/d5b8b78d2a003e10939e5490a13c52f91c686d07/docs/preamble-megadoc.md)
+at the inspected historical revision reports 315 category nodes,
+235 built and interrogated, and 2,090 operations written at their
+introducing owners. Those are historical survey counts, not proof
+of complete mathematical coverage.
+
+### From extending Sage to a separate generic categorical framework
+
+The original category-specification project attempted to retain Sage's
+own operations, refine the actual Sage objects and impose the
+mathematically ordered public interface. The July 3 lattice audit and
+July 13 owner discussion, recovered in [Supplement VI](https://github.com/dzackgarza/cas-dsl/issues/18#issuecomment-7619141518), already
+distinguish an intrinsic formed module from an ambient embedding,
+matrix presentation, Euclidean reduction lattice, or finite torsion
+quadratic module. They also explain the general inheritance example:
+the cardinality of the underlying set of a lattice must be obtained
+by its actual module/carrier projections, not another implementation
+of lattice cardinality. The [July 16 first-class functor kernel](https://github.com/dzackgarza/research/commit/bbea1c84b7351baff89ce00464c9c940d27abfab)
+is an implementation record of this direction in research.
+
+There was a concrete cost to repeatedly extending the Sage code:
+class placement did not in general establish actual mathematical
+structure, chosen data were lost, abstract methods and native
+implementations were confused, and each repair had to manage more
+initialization, inheritance, conversion and forwarding logic. The
+[research constructor analysis](https://github.com/dzackgarza/research/blob/d5b8b78d2a003e10939e5490a13c52f91c686d07/docs/constructor-architecture.md) records how
+the eventual sage-categories core was intended to supply the generic
+construction owner, actual retained universal data, ordered functor
+actions and generated implementation inheritance that the preamble
+kept rebuilding. The subsequent attempts and the September 29 decision
+are documented in the chronology below.
+
+The initial order is therefore **research in Sage → lattice-library
+improvement and native-engine reuse → mathematical category/method
+ordering in research → Sage-based generic categorical framework →
+independent formal authority and generic Lean execution**. The
+projects overlap chronologically, particularly the July formal-library
+and Lean-CAS experiments. This is an intellectual/causal sequence, not
+a claim of a linear Git ancestry or of a completed migration between
+each stage.
+
+The later [September 1 indefinite-lattice port investigation](https://github.com/dzackgarza/cas-dsl/issues/18#issuecomment-7619225083)
+is a direct return to the real research need: recover the actual
+orthogonal-group, integral-isometry and vector/subspace/stabilizer-orbit
+algorithms, and express them using the mathematical objects instead of
+reimplementing the upstream software stack. This is why the native
+computational implementations and the formal categorical language are
+distinct, complementary parts of the programme.
+
+### Why the investment has to pay off in mathematical research
+
+The aim is to be able to specify new research mathematics and immediately
+use it with the existing mathematical world. It is not merely a nicer
+syntax for a known, fixed collection of computations. In the
+[September 29 owner discussion](https://github.com/dzackgarza/lean-cas-dsl/blob/df43c82e939d3b5a54c9b1126abcaa2927c62e3f/specs/owner/intent-discussion.md#L612-L619) the recurring failure of
+agent-written Sage code is identified as a structural problem: every
+correct extension needs mathematically correct integration with its
+ancestors, while a superficially working local patch is easier. As the
+mathematical hierarchy grows, that development gradient becomes
+untenable. The [next owner correction](https://github.com/dzackgarza/lean-cas-dsl/blob/df43c82e939d3b5a54c9b1126abcaa2927c62e3f/specs/owner/intent-discussion.md#L774-L781) makes the intended
+containment concrete: a newly defined orthogonal group, subgroup or
+stabilizer must acquire its whole applicable mathematical interface
+without asking the author of its native implementation to reproduce it.
+
+The computational engine can still return an incorrect answer. The
+[formal/native responsibility correction](https://github.com/dzackgarza/lean-cas-dsl/blob/df43c82e939d3b5a54c9b1126abcaa2927c62e3f/specs/owner/intent-discussion.md#L1058-L1065) explicitly
+does not require proving every native algorithm anew. Mathematical
+definitions, applicable constructions and their relations are fixed
+independently; the generic kernel composes them, native software supplies
+the computations, and independent mathematical acceptance distinguishes
+correct computations from incorrect ones.
 
 The [April 13 lattice language](https://github.com/dzackgarza/research/blob/5ca185bcecc4d16a7bd5ac46d57acca6375891c0/computations/scripts/lattice-research/written-spec/lattice_methods_recovered_from_codex_transcript_2026_04_13.sage)
 already requires isotropic subobjects, actual inclusions, orthogonal
@@ -72,7 +282,7 @@ lineages. It depicts provenance and present interfaces, not Git ancestry.
 
 ```mermaid
 flowchart TD
-    R0["April–June: lattice research, category-specs, lattice-impl"]
+    R0["February–June: Sage research, lattice interfaces, category-specs, lattice-impl"]
     R0 --> R1["Research Sage spikes and owned preamble"]
     R0 --> L0["CategoryGraph / lean-lattices"]
     R1 --> SC["sage-categories: generic Sage framework"]
@@ -113,7 +323,7 @@ a rename of the CAS. The current dependency choices are visible in
 
 | Period | Evidence | Architectural consequence |
 | --- | --- | --- |
-| April–June | [Original lattice DSL](https://github.com/dzackgarza/research/blob/5ca185bcecc4d16a7bd5ac46d57acca6375891c0/computations/scripts/lattice-research/written-spec/lattice_methods_recovered_from_codex_transcript_2026_04_13.sage); [May 29 object-before-artifact rule](https://github.com/dzackgarza/research/blob/e97780e442e6c6dd4ef3c4b436c3c156929eb555/.agents/memories/category-spec-epistemic-foundation.md); [restricted June category-spec audit](https://github.com/dzackgarza/category-specs/issues/1). | Determine the correct mathematical owner and weakest sufficient hypotheses, derive operations when possible, distinguish representations and intrinsic structures. Native class availability and test success cannot decide the mathematics. |
+| February–June | [Original lattice DSL](https://github.com/dzackgarza/research/blob/5ca185bcecc4d16a7bd5ac46d57acca6375891c0/computations/scripts/lattice-research/written-spec/lattice_methods_recovered_from_codex_transcript_2026_04_13.sage); [May 29 object-before-artifact rule](https://github.com/dzackgarza/research/blob/e97780e442e6c6dd4ef3c4b436c3c156929eb555/.agents/memories/category-spec-epistemic-foundation.md); [restricted June category-spec audit](https://github.com/dzackgarza/category-specs/issues/1). | Determine the correct mathematical owner and weakest sufficient hypotheses, derive operations when possible, distinguish representations and intrinsic structures. Native class availability and test success cannot decide the mathematics. |
 | July 16–August 30 | [Research first-class functor kernel bbea1c84](https://github.com/dzackgarza/research/commit/bbea1c84b7351baff89ce00464c9c940d27abfab); [spike absorption](https://github.com/dzackgarza/research/commit/fce77d581cc7bf00e00cafae58df42859cbfec17); [archived preamble](https://github.com/dzackgarza/research/blob/main/archives/preamble/README.md). | The Sage experiments attempted actual functorial construction and automatic inheritance. Placement, dynamic Python classes, incomplete initialization and forwarding proved inadequate as mathematical authority. |
 | July 22–August 10 | [CategoryGraph extraction](https://github.com/dzackgarza/lean-categories/commit/4e861d62f); [rename/reorganization PR #57](https://github.com/dzackgarza/lean-categories/pull/57); [namespace merge](https://github.com/dzackgarza/lean-categories/commit/59b78137e). | Extract the reusable independent Lean mathematical library, from lean-lattices to lean-categories. |
 | July 29–30 | [First Lean CAS README](https://github.com/dzackgarza/lean-cas-dsl/blob/a206552ca315726c5d8cca356cebc65f617d4d7a/README.md) and [vertical slice](https://github.com/dzackgarza/lean-cas-dsl/commit/eca90bead8a52ea452fa15398ff30124ee9dc5a0). | Backend-blind mathematical syntax, category-owned constructions, separate mathematical applicability and installed computation. |
@@ -342,11 +552,11 @@ computational domains are classical.
 ## Detailed source record
 
 The [historical evidence record](docs/history-evidence.md) preserves the
-previously reconstructed full historical issue and its 5 supplements,
+previously reconstructed full historical issue and its recovered supplements,
 including the original source locators, migration commits, early standalone
 repositories, owner-design discussions, historical regressions, feedback
 failures, contradictory requirements, mistaken retrospective diagnoses
-and their corrections. Its 6 parts correspond to:
+and their corrections. Consult the standing issue for later supplements.
 
 - [The complete historical issue body](https://github.com/dzackgarza/cas-dsl/issues/18).
 - [Supplement I: early failures, Sage containment and the October stall](https://github.com/dzackgarza/cas-dsl/issues/18#issuecomment-7617132555).
@@ -354,6 +564,12 @@ and their corrections. Its 6 parts correspond to:
 - [Supplement III: overlooked mathematical and verification defects, archival recovery](https://github.com/dzackgarza/cas-dsl/issues/18#issuecomment-7617851772).
 - [Supplement IV: Remediation attempts, April–September](https://github.com/dzackgarza/cas-dsl/issues/18#issuecomment-7618824350).
 - [Supplement V: Remediation attempts, October–December](https://github.com/dzackgarza/cas-dsl/issues/18#issuecomment-7618895711).
+
+Later recovered investigations (see the standing issue for further updates):
+
+- [Historical supplement VI — Earlier control strategies, the first Lean prototypes, and mathematical design decisions already available before the rewrites](https://github.com/dzackgarza/cas-dsl/issues/18#issuecomment-7619141518).
+- [Historical supplement VII — Pacing, execution control, source-faithful algorithm work, and the limits of the later remedies](https://github.com/dzackgarza/cas-dsl/issues/18#issuecomment-7619225083).
+- [Historical supplement VIII — Forensic case histories of the remediation mechanisms themselves](https://github.com/dzackgarza/cas-dsl/issues/18#issuecomment-7619671452).
 
 For the complete current mathematical and native implementation decisions,
 follow the existing [design research](specs/001-categorical-research-language/research.md)

@@ -1,25 +1,65 @@
 # cas-dsl
 
-A categorical computer-algebra language for mathematical research. Use existing
-CAS and mathematical libraries together: construct objects and maps, compute
-answers, and compose the results through independently formalized categorical
-interfaces. The aim is to expose existing computations with minimal new code.
+## Why this project exists
 
-Each leaf implements a category. It can use any suitable engine or combination
-of engines, in their natural languages. One common Lean kernel determines
-mathematical meaning, selects the actual declared computations and composes
-their results. The [constitution](.specify/memory/constitution.md) defines
-the purpose and architecture of every implementation.
+The original problem was doing computational research in lattice theory and
+algebraic geometry, in SageMath. In particular, the Coble and Enriques surface
+programme requires explicit indefinite lattices, primitive embeddings, finite
+discriminant forms, integral orthogonal groups, and orbits of primitive isotropic
+lines and planes. A cusp calculation must combine these constructions: obtain the
+actual acting group, compute an orbit representative or stabilizer, form the
+selected perpendicular and its quotient, and use the resulting objects and maps
+in the next calculation.
 
-> Supersedes the archived [lean-cas-dsl](https://github.com/dzackgarza/lean-cas-dsl).
-> The [roadmap](https://github.com/dzackgarza/cas-dsl/issues/1) owns delivery.
+Sage was the original working environment. Weeks of attempting the research
+computations exposed gaps in indefinite-lattice algorithms, inconsistent
+mathematical interfaces and fragmented access to existing software. The
+[early lattice-engine research](https://github.com/dzackgarza/research/blob/5ca185bcecc4d16a7bd5ac46d57acca6375891c0/references/lattice-engines/INDEX.md) compared Sage, Oscar/Hecke, GAP and
+other systems operation by operation, with the mathematical hypotheses and
+result types. The first response was to improve the Sage lattice library, then
+to organize its methods at their mathematically correct owners throughout the
+category hierarchy. This work preceded the separate sage-categories and Lean
+projects.
 
-**[History and architectural provenance](HISTORY.md)** — the original
-lattice research, Sage implementations and Lean predecessors; why each
-redesign occurred; CAP, CompilerForCAP and Catlab/GATlab research and
-actual integration; which decisions survived. Includes the complete
-recovered [historical evidence](docs/history-evidence.md) and
-[topic/source index](docs/history-index.md).
+The difficulty is that research continually generates new mathematical
+requirements. If an agent must write a new script, wrapper, conversion or
+inherited method for every new construction, the effort of reconciling that
+software eventually displaces the research. For example, an orthogonal group of
+a lattice must already be a group in the mathematical sense: its subgroups,
+stabilizers and actions must support the applicable existing operations on
+groups, including operations introduced later. The discriminant module
+$L^\#/L$ must support the applicable module operations; its quadratic form
+and the actual quotient map provide its additional structure. These interfaces
+must follow from mathematics, not from which native class happened to implement
+the construction.
+
+**cas-dsl is intended to make such mathematical growth compositional and
+sustainable.** A researcher or agent should specify new mathematics once,
+implement its genuinely new computations using the available native algorithms,
+and immediately be able to compose the results with existing mathematics.
+Neither the addition of a new category nor the addition of a generic operation
+should require repairing all existing downstream implementations. The system
+must preserve mathematical meaning even when a computational implementation
+is incomplete or wrong.
+
+The earlier Sage experiments attempted to realize this goal directly within
+Sage's category system. Their repeated inheritance, construction, and
+method-placement failures motivated the independent typed mathematical
+authority and generic evaluator described below. See the
+[original research and architectural history](HISTORY.md) for the actual
+Sage workloads, method inventories, successive implementations and source
+evidence, and the [topic/source index](docs/history-index.md) for the original
+records. The [September 29 design discussion](https://github.com/dzackgarza/lean-cas-dsl/blob/df43c82e939d3b5a54c9b1126abcaa2927c62e3f/specs/owner/intent-discussion.md#L612-L619)
+explains why the architectural change was necessary.
+
+cas-dsl replaces the archived [lean-cas-dsl](https://github.com/dzackgarza/lean-cas-dsl).
+The replacement is under development; [the roadmap](https://github.com/dzackgarza/cas-dsl/issues/1)
+owns delivery. The [constitution](.specify/memory/constitution.md) governs its
+architecture and the independently specified mathematical requirements.
+
+Each leaf implements a category using suitable existing engines, in their
+natural languages. The common Lean kernel determines mathematical meaning,
+selects the actual declared computations and composes their results.
 
 ## Architecture
 
