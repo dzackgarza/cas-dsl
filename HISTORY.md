@@ -1,0 +1,313 @@
+# History and architectural provenance
+
+cas-dsl is the latest implementation of a mathematical research language
+developed in the lattice and algebraic-surface research programme since
+April 2026. Its central architecture is the result of several substantial
+implementations, their failures, and mathematical corrections. It is not a
+new proposal to build a categorical CAS, and CAP, CompilerForCAP and
+GATlab/Catlab are not newly discovered alternatives.
+
+This page explains the origins, the relationship between the repositories,
+the decisions that survived, the evidence for them, and why earlier designs
+were abandoned. For the complete recovered historical account, including
+the source-level failure investigations, read the
+[historical evidence record](docs/history-evidence.md). The latter preserves
+the body and all three supplements of the historical [issue #18](https://github.com/dzackgarza/cas-dsl/issues/18)
+as a dated source record. The private archival sources are linked at their
+existing access-controlled locations, not reproduced.
+
+The [constitution](.specify/memory/constitution.md),
+[design research](specs/001-categorical-research-language/research.md),
+[feature specification](specs/001-categorical-research-language/spec.md)
+and [execution contract](specs/001-categorical-research-language/contracts/execution.md)
+govern the current design. This history is explanatory, not an additional
+specification or task list. Historical implementation and test results do
+not establish that the successor has been implemented.
+
+## The original objective
+
+The mathematician should be able to express actual categorical
+constructions and then compute with their results using existing software.
+The problem was not a lack of integer, matrix, or polynomial algorithms;
+it was the inability to compose the correct mathematical objects, maps,
+and implementations as the mathematical vocabulary grew.
+
+The [April 13 lattice language](https://github.com/dzackgarza/research/blob/5ca185bcecc4d16a7bd5ac46d57acca6375891c0/computations/scripts/lattice-research/written-spec/lattice_methods_recovered_from_codex_transcript_2026_04_13.sage)
+already requires isotropic subobjects, actual inclusions, orthogonal
+complements, group actions, isometries, stabilizers, roots and reduction.
+[Research #79](https://github.com/dzackgarza/research/issues/79) (July 10)
+extends this to executable research-paper companions. [The original
+CAS language](https://github.com/dzackgarza/lean-cas-dsl/blob/73bfb1110eb319ff6a6689ac5b01e3b2b1ee049d/SPEC.md)
+includes exact and approximate scalars, maps, infinite families,
+polynomials, differentials, integrals as families of primitives, limits,
+series and linear algebra. [Object-directed specification inspection](https://github.com/dzackgarza/cas-dsl/issues/10)
+descends from the May 18 Spec Core query design.
+
+Two directions of mathematical growth are essential:
+
+1. Introducing a category and its genuine structural functors gives access
+   to existing applicable constructions without editing the old consumers.
+2. Introducing a construction at its mathematical owner gives access to
+   that construction on existing eligible categories without adding
+   forwarding methods to every implementation.
+
+For structural functors $F:C\to D$ and $T:D\to E$, the composite
+acts by $X\mapsto T(F(X))$ and $f\mapsto T(F(f))$.
+Its functor laws follow from those of $F$ and $T$.
+If both computational actions are available, their composite is not a
+new primitive implementation obligation. This elementary argument is a
+core design principle, not a recent insight from another CAS. See the
+[research foundations §47 and §51](https://github.com/dzackgarza/research/blob/main/references/mathematical-theory-foundations.md)
+and the current [inheritance research](specs/001-categorical-research-language/research.md#inheritance-mathematical-definitions-and-the-leaf-boundary).
+The hypotheses, actual maps, selected constructions and comparisons still
+matter: existence of an abstract functor or universal construction does
+not provide an executable algorithm.
+
+## Repository genealogy
+
+The following diagram distinguishes the two principal implementation
+lineages. It depicts provenance and present interfaces, not Git ancestry.
+
+```mermaid
+flowchart TD
+    R0["April–June: lattice research, category-specs, lattice-impl"]
+    R0 --> R1["Research Sage spikes and owned preamble"]
+    R0 --> L0["CategoryGraph / lean-lattices"]
+    R1 --> SC["sage-categories: generic Sage framework"]
+    R1 --> SE["sage-extensions: extracted mathematical library"]
+    SC --> SE
+    L0 --> LC["lean-categories: mathematical authority"]
+    LC --> OLD["lean-cas-dsl: first Lean CAS"]
+    SC --> OLD
+    OLD --> NEW["cas-dsl: replacement generic Lean kernel"]
+    LC --> NEW
+    LC --> CT["lean-cas-dsl-leaf-contracts"]
+    CT --> NEW
+    CT --> LEAF["lean-cas-dsl-leaves"]
+    SE -. "native implementation candidate" .-> LEAF
+    LEAF --> NEW
+    SE --> R["research: notebooks and independent expectations"]
+```
+
+| Repository | Actual role |
+| --- | --- |
+| [lattice-research archive](https://github.com/dzackgarza/research/tree/main/archives/provenance/lattice-research), [category-specs](https://github.com/dzackgarza/category-specs), [lattice-impl](https://github.com/dzackgarza/lattice-impl) | Earliest mathematical source contracts and Sage implementation attempts. The latter two are restricted-access archival sources; outstanding reconciliation belongs to [#17](https://github.com/dzackgarza/cas-dsl/issues/17). |
+| [research](https://github.com/dzackgarza/research) | Originating and continuing research, notebook/public mathematical language, independent mathematical expectations. |
+| [sage-categories](https://github.com/dzackgarza/sage-categories) | Archived Sage categorical framework; direct CAP and Catlab/GATlab integration, owned category/arrow machinery, native adapters. It remains a software dependency of sage-extensions. |
+| [sage-extensions](https://github.com/dzackgarza/sage-extensions) | Maintained mathematical implementation library extracted from research's preamble; native computations are reusable without adopting its Python ontology as the CAS kernel. |
+| [lean-categories](https://github.com/dzackgarza/lean-categories) | Sole formal mathematical authority for cas-dsl. Formerly named lean-lattices. |
+| [lean-cas-dsl](https://github.com/dzackgarza/lean-cas-dsl) | Archived first Lean CAS; its source requirements, architectural research and independent acceptance remain historical inputs. Its rejected runtime is not the replacement implementation. |
+| [cas-dsl](README.md) | Successor common Lean kernel, interpreting formal definitions, selected routes, exact realization, retained context, composition and proof discharge. |
+| [lean-cas-dsl-leaf-contracts](https://github.com/dzackgarza/lean-cas-dsl-leaf-contracts) | Public language-neutral typed invocation, codecs, registration, results and lifecycle. |
+| [lean-cas-dsl-leaves](https://github.com/dzackgarza/lean-cas-dsl-leaves) | Native category implementations against the public interface. |
+
+An intellectual predecessor is not necessarily a package dependency.
+In particular, sage-categories did not become lean-cas-dsl, and
+sage-extensions is an extraction of research's mathematical library, not
+a rename of the CAS. The current dependency choices are visible in
+[lakefile.lean](lakefile.lean), the leaf contract and the native implementations.
+
+## Chronology: what changed and why
+
+| Period | Evidence | Architectural consequence |
+| --- | --- | --- |
+| April–June | [Original lattice DSL](https://github.com/dzackgarza/research/blob/5ca185bcecc4d16a7bd5ac46d57acca6375891c0/computations/scripts/lattice-research/written-spec/lattice_methods_recovered_from_codex_transcript_2026_04_13.sage); [May 29 object-before-artifact rule](https://github.com/dzackgarza/research/blob/e97780e442e6c6dd4ef3c4b436c3c156929eb555/.agents/memories/category-spec-epistemic-foundation.md); [restricted June category-spec audit](https://github.com/dzackgarza/category-specs/issues/1). | Determine the correct mathematical owner and weakest sufficient hypotheses, derive operations when possible, distinguish representations and intrinsic structures. Native class availability and test success cannot decide the mathematics. |
+| July 16–August 30 | [Research first-class functor kernel bbea1c84](https://github.com/dzackgarza/research/commit/bbea1c84b7351baff89ce00464c9c940d27abfab); [spike absorption](https://github.com/dzackgarza/research/commit/fce77d581cc7bf00e00cafae58df42859cbfec17); [archived preamble](https://github.com/dzackgarza/research/blob/main/archives/preamble/README.md). | The Sage experiments attempted actual functorial construction and automatic inheritance. Placement, dynamic Python classes, incomplete initialization and forwarding proved inadequate as mathematical authority. |
+| July 22–August 10 | [CategoryGraph extraction](https://github.com/dzackgarza/lean-categories/commit/4e861d62f); [rename/reorganization PR #57](https://github.com/dzackgarza/lean-categories/pull/57); [namespace merge](https://github.com/dzackgarza/lean-categories/commit/59b78137e). | Extract the reusable independent Lean mathematical library, from lean-lattices to lean-categories. |
+| July 29–30 | [First Lean CAS README](https://github.com/dzackgarza/lean-cas-dsl/blob/a206552ca315726c5d8cca356cebc65f617d4d7a/README.md) and [vertical slice](https://github.com/dzackgarza/lean-cas-dsl/commit/eca90bead8a52ea452fa15398ff30124ee9dc5a0). | Backend-blind mathematical syntax, category-owned constructions, separate mathematical applicability and installed computation. |
+| August–September | [sage-categories system](https://github.com/dzackgarza/sage-categories/blob/main/specs/system.md), [leaf boundary](https://github.com/dzackgarza/sage-categories/blob/main/specs/leaves.md), [functor specification](https://github.com/dzackgarza/sage-categories/blob/main/specs/functor.md), [computational generality](https://github.com/dzackgarza/sage-categories/blob/f37647af4f59d8f3505e1b18b11dab30bf3edf84/specs/computational-generality.md). | Separate generic Cat, semantic functor/placement machinery, private host engineering, and category leaves. Use actual functors, universal data, isofibration transport and coherence rather than classes as mathematics. CAP and Catlab/GATlab were implemented here (see below). |
+| September 17–29 | [COMPLAINTS.md](https://github.com/dzackgarza/sage-categories/blob/main/COMPLAINTS.md), [research architecture history](https://github.com/dzackgarza/research/blob/main/references/preamble-architecture.md), [September 29 owner discussion](https://github.com/dzackgarza/lean-cas-dsl/blob/df43c82e939d3b5a54c9b1126abcaa2927c62e3f/specs/owner/intent-discussion.md). | The black-box leaf premise failed in practice: native retention, refinement, initialization and inherited identities/composition leaked into the leaves. Replace mutable downstream semantics with independent formal authority. A leaf can compute the wrong answer; it cannot redefine the question to make its answer correct. |
+| October 25–28 | [Cross-repository execution prior art](https://github.com/dzackgarza/lean-cas-dsl/blob/60829a1f7db040f6a8ae394777c0a10bc00d3946/specs/reuse/cross-repository-execution-prior-art.md); [#71 architectural reassessment](https://github.com/dzackgarza/lean-cas-dsl/issues/71), [#79 compositional realization](https://github.com/dzackgarza/lean-cas-dsl/issues/79), [#66 interpretation](https://github.com/dzackgarza/lean-cas-dsl/issues/66), [#69 realization](https://github.com/dzackgarza/lean-cas-dsl/issues/69). | Recover actual functor actions, complete dependent results, checked derivations, explicit models and selected comparisons. Consolidate into delivery rather than another redesign queue. |
+| October 26 | [sage-extensions initial import c7311754](https://github.com/dzackgarza/sage-extensions/commit/c731175410f577aee47485890907ca97eae0a89f); [research extraction 279bde69](https://github.com/dzackgarza/research/commit/279bde696de69dee3c9feafd4cdea4e93c74a9ad); [restore independent expectations ea138dc5](https://github.com/dzackgarza/research/commit/ea138dc50fc9a5ff1d81e0eeaabea803dd53c3e4). | Retain the useful Sage mathematics at the implementation owner; do not transfer the verification oracle to the implementer. |
+| November 2–17 | [#85 reconstruction critique](https://github.com/dzackgarza/lean-cas-dsl/issues/85); [November 4 authority correction](https://github.com/dzackgarza/lean-cas-dsl/issues/85#issuecomment-6629038594); [November 9 planning correction](https://github.com/dzackgarza/lean-cas-dsl/issues/85#issuecomment-6737120228); [#91 owner-design reconstruction](https://github.com/dzackgarza/lean-cas-dsl/issues/91); [C23 fe0469f9](https://github.com/dzackgarza/lean-cas-dsl/commit/fe0469f92e12460f0056c741a4d70752f9b8eca7). | The Lean prototype repeated the Sage failure internally: discarding selected construction data and reconstructing mathematics from descriptors, repeated subsystem repair, and planning that withheld necessary design knowledge. Realize the complete selected construction forward through its public interfaces. |
+| November 27–28 | [504-second first statement and feedback evidence](https://github.com/dzackgarza/lean-cas-dsl/commit/42e58732d11d); [initial cas-dsl commit 0bc965c8](https://github.com/dzackgarza/cas-dsl/commit/0bc965c829484e53d1c334611d8ee67c820d7d64); [all-Lean kernel correction 303359ac](https://github.com/dzackgarza/cas-dsl/commit/303359acf43f48528235913429c351c143885649); [remove rejected prototype 86e16901](https://github.com/dzackgarza/cas-dsl/commit/86e169012e568fa364b7a11ad91e73e80ee33280). | The replacement initially revived a Python VM, printed metadata and category-specific execution. Reject that prototype while preserving the independent mathematics. Use a single typed Lean session, released language-neutral contract and real category implementations. |
+| November 28 onward | [Co-development correction 3064b4ba](https://github.com/dzackgarza/cas-dsl/commit/3064b4ba1c5924b3c34bb60d9e134300740748ed); [category-as-leaf 95b00035](https://github.com/dzackgarza/cas-dsl/commit/95b00035787c8e74968162fe7cc21d69088d6460); [leaf owner alignment](https://github.com/dzackgarza/lean-cas-dsl-leaves/commit/8fbf3952fd76870ce71956af53cafe1cab21b36b); [current constitution](.specify/memory/constitution.md). | Start with concrete ordinary mathematical interfaces, developing the real typed boundary and kernel together. Do not replace the project with an implementation-first framework, a formal-only catalogue or a new CAS. |
+
+The [complete historical evidence record](docs/history-evidence.md) preserves
+the detailed causal account, including the separate standalone Sage origins,
+the archival corrections, exact failure reports and the successive proposals
+that were rejected. Its source-scope caveat is important: not every archive
+has been reconciled against the live mathematical obligations.
+
+## CAP, CompilerForCAP, and GATlab/Catlab: prior art already used
+
+### September 2026: actual integrations in sage-categories
+
+These systems were not just listed in an engine survey. The following
+commits and their surviving source record establish real integration work.
+
+| Date | Source | What was implemented |
+| --- | --- | --- |
+| September 8 | [6b8601a6](https://github.com/dzackgarza/sage-categories/commit/6b8601a6517c7ea4775b70eb04136ead21825d4b) | Execute functor calculus through Catlab. |
+| September 8 | [3fa33323](https://github.com/dzackgarza/sage-categories/commit/3fa33323cb70977ae12b05c04b0bff2974ee48), [78e48e58](https://github.com/dzackgarza/sage-categories/commit/78e48e58e228f84abe378c2596d5014be79631f3), [da9059e0](https://github.com/dzackgarza/sage-categories/commit/da9059e06d74315efc72b31ae237a8b4b6e4f221) | CAP-backed finite maps, selected universal constructions and finite diagrams. |
+| September 8 | [0f89547d](https://github.com/dzackgarza/sage-categories/commit/0f89547d5b42e233db16cf879bfa317301355a6d), [bcd29058](https://github.com/dzackgarza/sage-categories/commit/bcd290588afcd0326f20791d739ddffc7908a79d) | Native presented colimits and CAP Cartesian coherence comparisons. |
+| September 10 | [412b56fb](https://github.com/dzackgarza/sage-categories/commit/412b56fb025408f5e120e836c732b3fab4eed4cf), [b8763bd4](https://github.com/dzackgarza/sage-categories/commit/b8763bd4478d2ae751824783a4c34704f8ab9fba) | CAP biproduct structure and zero morphisms. These commits explicitly record a blocked verification dependency; do not infer a green run. |
+| September 20 | [5e061f7d](https://github.com/dzackgarza/sage-categories/commit/5e061f7d4852e4805f0daf23f85fb7e89527b246) | Further generic universal calculus and native transformation actions. |
+
+The pinned [September/October predecessor snapshot](https://github.com/dzackgarza/sage-categories/tree/37ec1642fe19f24fb00f402fe45350341ebf6920)
+has the actual [Julia bridge](https://github.com/dzackgarza/sage-categories/blob/37ec1642fe19f24fb00f402fe45350341ebf6920/src/sage_categories/engines/SageCategoriesBridge.jl)
+importing both Catlab and GATlab. Its callable category model supplies
+domain, codomain, identities and composition to GATlab's category instance.
+The bridge supplies Catlab functor object/map actions and composition,
+callable natural transformations, vertical/horizontal composition and
+whiskering. The [Python adapter](https://github.com/dzackgarza/sage-categories/blob/37ec1642fe19f24fb00f402fe45350341ebf6920/src/sage_categories/engines/catlab.py)
+retains selected native category/functor/transformations and lazy recipes.
+[The native functor-calculus tests](https://github.com/dzackgarza/sage-categories/blob/37ec1642fe19f24fb00f402fe45350341ebf6920/tests/engines/test_catlab_functor_calculus.sage)
+include nonidentity actions and executable components without enumerating
+the entire source category.
+
+The [CAP-backed equalizer](https://github.com/dzackgarza/sage-categories/blob/37ec1642fe19f24fb00f402fe45350341ebf6920/src/sage_categories/engines/finite_sets.py#L506-L543)
+computes an actual equalizer, obtains its inclusion with the given
+equalizer, retains the selected native apex, then computes the universal
+factor into that same apex. [Its tests](https://github.com/dzackgarza/sage-categories/blob/37ec1642fe19f24fb00f402fe45350341ebf6920/tests/sets/test_native_finite_diagrams.sage#L92-L120)
+exercise a nontrivial factor and defining equation. The snapshot also has
+[CAP biproduct](https://github.com/dzackgarza/sage-categories/blob/37ec1642fe19f24fb00f402fe45350341ebf6920/tests/algebra/test_abelian_biproduct_cap.sage),
+[coequalizer](https://github.com/dzackgarza/sage-categories/blob/37ec1642fe19f24fb00f402fe45350341ebf6920/tests/algebra/test_abelian_coequalizer_cap.sage),
+[tensor](https://github.com/dzackgarza/sage-categories/blob/37ec1642fe19f24fb00f402fe45350341ebf6920/tests/algebra/test_abelian_tensor_cap.sage)
+and [polynomial-module kernel](https://github.com/dzackgarza/sage-categories/blob/37ec1642fe19f24fb00f402fe45350341ebf6920/tests/algebra/test_polynomial_module_kernel_cap.sage)
+tests. These are concrete reusable implementation sources. They do not
+establish a present compatible release or the successor's independent
+acceptance. Direct use of the separate CompilerForCAP compiler by
+sage-categories was not established by this source audit.
+
+### October–November: transfer, comparison, and rejected alternatives
+
+The authoritative historical comparison is the [October 25–26
+cross-repository prior-art review](https://github.com/dzackgarza/lean-cas-dsl/blob/60829a1f7db040f6a8ae394777c0a10bc00d3946/specs/reuse/cross-repository-execution-prior-art.md).
+It was prompted by the owner's [October 25 Addendum IV](https://github.com/dzackgarza/lean-cas-dsl/issues/69#issuecomment-6402830212)
+and explicitly examines the actual Sage implementations and their earlier
+failures. The [October 28 detailed comparison](https://github.com/dzackgarza/lean-cas-dsl/issues/71#issuecomment-6475224799),
+[follow-up disposition](https://github.com/dzackgarza/lean-cas-dsl/issues/71#issuecomment-6475380370),
+[#79's categorical-tower discussion](https://github.com/dzackgarza/lean-cas-dsl/issues/79#issuecomment-6473776460)
+and [November 2 reconstruction analysis](https://github.com/dzackgarza/lean-cas-dsl/issues/85#issuecomment-6570686947)
+carry the source-level assessment much further than merely naming the
+libraries.
+
+| Prior art | Adopted insight and existing owner | Boundary or rejected transfer |
+| --- | --- | --- |
+| [CAP derivations](https://homalg-project.github.io/CAP_project/CAP/doc/chap8_mj.html), supplied universal objects | Exact prerequisites, derivation closure, actual chosen universal object and its mediators. The formal owner's [Computation.lean](https://github.com/dzackgarza/lean-categories/blob/91328d012d59cc49a40b05496e01fa389d4808b3/LeanCategories/Catalogue/Registry/Computation.lean) already publishes checked whole-family plans and exact prerequisites. | CAP applicability, weights and installation order are local realization mechanisms, not proofs of mathematical meaning or route coherence. No second derivation registry in cas-dsl. |
+| [CAP categorical towers](https://github.com/homalg-project/CategoricalTowers) and [CompilerForCAP](https://homalg-project.github.io/CAP_project/CompilerForCAP/doc/chap1_mj.html), [Zickgraf dissertation](https://doi.org/10.25819/ubsi/10541) | Generate and compose category constructors; derive computations from the supported input interfaces. Reuse actual implementations where appropriate. The same construction should serve every admitted base category. The October #79 discussion explicitly identified this architecture. | CompilerForCAP's functional-code assumptions and attribute reconstruction limitations were already identified in #85. Do not transplant the GAP compiler to Lean, erase selected occurrences or equate chosen results by representation. Compilation speed is not the product goal. |
+| [GATlab](https://arxiv.org/abs/2404.04837), [explicit models](https://blog.algebraicjulia.org/post/2025/02/refactor1/index.html), [slice/opposite model examples](https://github.com/dzackgarza/lean-cas-dsl/issues/85#issuecomment-6570686947) | An actual model is an explicit value; identical carriers need not determine the same category or operation dictionary. Retain endpoints, parameters, dependent results and selected model. Theory maps are prior art for deriving interfaces through mathematical translation. The old CategoryContext implementation and current [data model](specs/001-categorical-research-language/data-model.md) address this. | Model signatures and runtime validation do not establish all mathematical axioms. Do not introduce another theory/model registry as a competing mathematical authority. |
+| Catlab's executable functors/cells, retained Sage functor images, actual selected transports | Ordinary object and arrow actions, transformation components, actual whiskering and coherent comparisons. The historic [functor cache](https://github.com/dzackgarza/sage-categories/blob/37ec1642fe19f24fb00f402fe45350341ebf6920/src/sage_categories/kernel/functor_cache.py) and bridge are reusable source evidence. | A formal natural isomorphism alone does not compute a component; two identical carriers do not identify the selected data. Do not import the old semantic runtime or its private class graph. |
+| Sage controlled C3, [Aldor/Axiom post-facto extension](https://www.csd.uwo.ca/~watt/pub/reprints/2006-dsal-postfacto.pdf), OpenDreamKit [Math-in-the-Middle](https://opendreamkit.org/2017/03/25/Sage-MMT-export/) | Independent formal interfaces, actual structural relations and mathematical growth independent of native representation; reuse suitable native methods. | C3 and dispatch priority linearize implementation choices, not mathematical functors. Do not revive a native inheritance ontology, n-by-n private conversions or a second mediator language. |
+
+The October review describes an actual then-existing proof-bearing
+derivation checkpoint for ring multiplication through two forgetful
+actions and monoid multiplication, with controls for alternative
+applicability, missing support, changed-argument cycles and wrong/malformed
+replies. It separately states that those process-level controls were not
+the full real native-engine or frozen-extension acceptance. The same
+distinction applies now: preserve the research and use the current
+approved interfaces, not the archived compiler's historical completion
+claims.
+
+The unresolved composite-isofibration classification dependency in that
+review must also be read at its original scope. A structure-functor flag,
+a selected MonoLift, or a proof of IsFibered is not a replacement for the
+mathematical classification it identified. Transport of isomorphisms
+does not imply creation of arbitrary limits. The current formal owner,
+not the old Python placement rule, supplies the precise admissible
+construction and comparison.
+
+### Current disposition
+
+The present [December design comparison](specs/001-categorical-research-language/research.md#what-the-competing-architectures-actually-establish-december-2026)
+already explicitly cites CAP derivations, executable categorical towers
+(including internal modules and the biset category), GATlab and other
+established mathematical software. The [archived engine survey](https://github.com/dzackgarza/lean-cas-dsl/blob/db211fb85443cbc6f7b63d6cc4a3ff00f1d5fe43/specs/001-categorical-research-language/research/engine-survey.md)
+and the [current category-local comparisons](https://github.com/dzackgarza/lean-cas-dsl-leaves/tree/main/specs)
+select engines at concrete supported interfaces. In particular the
+[Sets research](https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/main/specs/001-sets/research.md#foundational-finite-construction-calculus)
+selects actual native finite-diagram constructions and label transport
+where relevant; the [module research](https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/main/specs/025-modules-r/research.md)
+compares the selected presentation implementations.
+
+[Research #27](https://github.com/dzackgarza/cas-dsl/issues/27) contains
+a later Endash comparison, its provenance and mathematical audit, and
+independently supportable architectural deductions. Endash is not a
+Lean development or an independently validated foundational calculus.
+The historical correction at the head of that issue identifies CAP,
+CompilerForCAP and GATlab/Catlab as already researched and used. Its
+generic-construction recommendations must be read against the actual
+September–November decisions above. A new description of a known
+mechanism is not evidence that the current architecture should be reset.
+
+## Why the successive implementations stalled
+
+The recurring failure was recovery of a mathematical relationship after
+losing the data that defined it. In Sage this took the form of class
+placement and dynamic inherited methods; in the first Lean kernel it
+reappeared as expression/descriptor matching, reconstructed endpoints,
+parallel lowering and execution paths, and ad hoc result wrappers.
+The next contributor inherited a local patch as architecture, then
+created another patch for its consequences.
+
+| Repeated failure | Current design consequence | Primary historical source |
+| --- | --- | --- |
+| Class/placement acquired the method before constructing the actual action, form or presentation. | Mathematical membership, chosen data and actual structural actions are independent of native class ancestry. | [September 29 discussion](https://github.com/dzackgarza/lean-cas-dsl/blob/df43c82e939d3b5a54c9b1126abcaa2927c62e3f/specs/owner/intent-discussion.md#L131), [COMPLAINTS](https://github.com/dzackgarza/sage-categories/blob/main/COMPLAINTS.md). |
+| Empty or mathematically incorrect constructions passed retention/shape tests. | Independent mathematical expectations exercise defining relations, actual arrows, universal properties and downstream use. No backend-authored semantics. | [Groups #21](https://github.com/dzackgarza/sage-categories/issues/21), [modules #22](https://github.com/dzackgarza/sage-categories/issues/22), [algebras #23](https://github.com/dzackgarza/sage-categories/issues/23). |
+| Shared carriers, equal apexes or equal printed expressions identified different selected choices. | Retain exact occurrence, parameters, actual maps, selected comparisons and live owner. Isomorphism is not equality of computational occurrences. | [#66](https://github.com/dzackgarza/lean-cas-dsl/issues/66), [#69](https://github.com/dzackgarza/lean-cas-dsl/issues/69), [current data model](specs/001-categorical-research-language/data-model.md). |
+| A global semantic requirement was pursued through isolated local tests, wrappers, new gates or policy additions. | Use the generating mathematical relationship, real dependent continuations and independent acceptance. Check feedback on actual functionality rather than administrative throughput. | [October stall audit #72](https://github.com/dzackgarza/lean-cas-dsl/issues/72), [feedback audit #73](https://github.com/dzackgarza/lean-cas-dsl/issues/73), [November 9 correction](https://github.com/dzackgarza/lean-cas-dsl/issues/85#issuecomment-6737120228). |
+| Research/planning itself revived rejected premises or withheld the owner's generative design. | Understand the complete actual mathematical objective and historical alternatives before changing the design; forward realization, not reconstruction. | [November 4 withdrawal](https://github.com/dzackgarza/lean-cas-dsl/issues/85#issuecomment-6629038594), [#91](https://github.com/dzackgarza/lean-cas-dsl/issues/91#issuecomment-6941908752). |
+| CI, custody, sealing and verification prerequisites displaced useful mathematics; a new prototype again introduced a Python runtime and private dispatch. | One checked Lean kernel, ordinary native Spec Kit workflow and actual category implementations developed together. | [November 28 purge](https://github.com/dzackgarza/cas-dsl/commit/86e169012e568fa364b7a11ad91e73e80ee33280), [design decision](specs/001-categorical-research-language/research.md#why-the-replacement-and-workflow-exist). |
+
+The evidence includes recorded historical measurements: 402 single-surface
+test commits in a twelve-hour research session with about sixteen lines
+changed in actual architecture nodes; the October prototype PR #67 growing
+from 21,612 to 75,037 Lean lines with 22 consecutive candidate build
+failures and mean CI rounds of 28 minutes; the November suspension of
+independent expectation execution with zero of 754 files run on a verified
+image. These are dated measurements reported in their source audits, not
+present-day counts. See the [full failure evidence](docs/history-evidence.md)
+for their dates, qualifications, the exact source corrections, and the
+separate positive repairs.
+
+The intended design is not a static set of rules banning manifestations
+of these mistakes. Its mathematical authority and common evaluator must
+make the repeated reconstruction and per-category reinvention unnecessary
+while delivering the full independently specified computations.
+
+## What remains owed
+
+The first finite category versions are an integration frontier, not a
+reduction of the product. The [current roadmap #1](https://github.com/dzackgarza/cas-dsl/issues/1),
+[specification](specs/001-categorical-research-language/spec.md) and
+[category milestones](specs/001-categorical-research-language/category-versions.md)
+preserve the original valid spike and the fixed acceptance corpus, real
+selected maps and later research workloads. The [original research archive](https://github.com/dzackgarza/research/tree/main/archives/provenance/lattice-research)
+preserves the old branch tips, deleted source paths, requirements,
+original discussions and actual successor owners.
+
+| Recovered requirement | Current owner |
+| --- | --- |
+| Sets and integral modules, actual maps, presentations, infinite images | [#7](https://github.com/dzackgarza/cas-dsl/issues/7) |
+| Lattices, isometries, embeddings, cusps and selected maps | [#8](https://github.com/dzackgarza/cas-dsl/issues/8) |
+| Geometry, surfaces, hypersurface families and maps | [#9](https://github.com/dzackgarza/cas-dsl/issues/9) |
+| Inspect actual objects, inherited obligations and realizations | [#10](https://github.com/dzackgarza/cas-dsl/issues/10) |
+| Additional standalone Sage contracts and fixtures not yet reconciled | [#17](https://github.com/dzackgarza/cas-dsl/issues/17) |
+
+Full B0 and broader parity, real public acceptance and frozen-extension
+trials remain required. The intended higher-categorical universe in
+[FOUNDATIONS.md](https://github.com/dzackgarza/lean-categories/blob/main/FOUNDATIONS.md)
+is not restricted to ordinary categories simply because the first
+computational domains are classical.
+
+## Detailed source record
+
+The [historical evidence record](docs/history-evidence.md) preserves the
+previously reconstructed full historical issue and its three supplements,
+including the original source locators, migration commits, early standalone
+repositories, owner-design discussions, historical regressions, feedback
+failures, contradictory requirements, mistaken retrospective diagnoses
+and their corrections. Its four parts correspond to:
+
+- [The complete historical issue body](https://github.com/dzackgarza/cas-dsl/issues/18).
+- [Supplement I: early failures, Sage containment and the October stall](https://github.com/dzackgarza/cas-dsl/issues/18#issuecomment-7617132555).
+- [Supplement II: November failed redesigns, planning and the reset](https://github.com/dzackgarza/cas-dsl/issues/18#issuecomment-7617203015).
+- [Supplement III: overlooked mathematical and verification defects, archival recovery](https://github.com/dzackgarza/cas-dsl/issues/18#issuecomment-7617851772).
+
+For the complete current mathematical and native implementation decisions,
+follow the existing [design research](specs/001-categorical-research-language/research.md)
+and the applicable category-local research. For historical decisions,
+use the source revisions and discussion locators above rather than
+treating an archived report as a current instruction.

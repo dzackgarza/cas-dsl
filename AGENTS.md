@@ -36,7 +36,9 @@ For specification and planning, the separately authorized planner derives the ne
 from the actual independent source questions and common-CAS construction
 interfaces, including subsequent uses and mathematical dependencies. Use
 the [existing workload research](specs/001-categorical-research-language/research.md#what-recovery-means)
-and actual formal and native sources. Compare all credible implementations
+and actual formal and native sources. For architectural or prior-art
+research, read the [history and inherited decisions](HISTORY.md), then the
+relevant pinned predecessor sources. Compare all credible implementations
 before selecting one; preserve the decision and alternatives in the local
 research and reconcile the affected owner specifications and tasks.
 

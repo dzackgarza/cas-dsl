@@ -1,5 +1,12 @@
 # Design decisions
 
+See the [repository history and inherited architectural decisions](../../HISTORY.md)
+for the originating mathematical requirements, predecessor implementations,
+CAP/CompilerForCAP/GATlab research and the reasons for the redesigns. The
+[full historical evidence record](../../docs/history-evidence.md) preserves
+the earlier source investigations and corrections. This file owns the
+current design research.
+
 ## Why the replacement and workflow exist
 
 The owner-approved reset replaces the archived lean-cas-dsl, not the

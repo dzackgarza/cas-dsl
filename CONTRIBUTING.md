@@ -6,6 +6,11 @@ using the shared research environment and native Spec Kit workflow.
 
 ## Specify and plan a mathematical capability
 
+For a design or prior-art decision, start from the [architectural history](HISTORY.md)
+and the existing design/category research. The predecessor comparisons
+and actual native integrations are already substantial; distinguish a new
+finding from a known decision or a previously rejected proposal.
+
 Start from the literal mathematical questions, their required results and
 continuations, or a concrete ordinary CAS construction with a mathematical
 use. Derive the typed interface and the earliest dependency-closed version

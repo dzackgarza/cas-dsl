@@ -14,6 +14,12 @@ the purpose and architecture of every implementation.
 > Supersedes the archived [lean-cas-dsl](https://github.com/dzackgarza/lean-cas-dsl).
 > The [roadmap](https://github.com/dzackgarza/cas-dsl/issues/1) owns delivery.
 
+**[History and architectural provenance](HISTORY.md)** — the original
+lattice research, Sage implementations and Lean predecessors; why each
+redesign occurred; CAP, CompilerForCAP and Catlab/GATlab research and
+actual integration; which decisions survived. Includes the complete
+recovered [historical evidence](docs/history-evidence.md).
+
 ## Architecture
 
 | Responsibility | Owner |
