@@ -3,11 +3,14 @@ digraph CoreTransport {
   node [shape=box, style=rounded, fontname="sans-serif", fontsize=10];
   edge [color="#596579"];
 
+  ai_core_timing [label="ai 000 T001\nShared timing contract"];
+  qc_core_timing [label="ai-review-ci 000 T009\nCore profile recording and publication\nT001/T002/T003/T006/T008 prerequisites"];
   f_initial [label="lean-categories 010\nT001–T008: checked APIs and laws"];
   f_publish [label="lean-categories 010\nT011: initial publication"];
   c160 [label="cas-dsl T160\nConsume checked interfaces"];
   c161 [label="cas-dsl T161\nPublic API closure and fixed source"];
-  ct_initial [label="leaf-contracts 002\nT001–T003: usable binding"];
+  ct_initial [label="leaf-contracts 002\nT001/T007: generic binding"];
+  ct_conformance [label="leaf-contracts 002\nT002/T003: real-provider conformance"];
   c162 [label="cas-dsl T162\nDirect public invocation"];
   c163 [label="cas-dsl T163\nGeneric evaluation"];
   l_initial [label="leaves 089\nT001–T003: real finite witness"];
@@ -35,12 +38,19 @@ digraph CoreTransport {
   c172 [label="cas-dsl T172\nComplete core qualification", penwidth=3];
   downstream [label="M4–M8\nComplete downstream tasks at their owners"];
 
+  ai_core_timing -> qc_core_timing;
+  qc_core_timing -> f_initial;
+  qc_core_timing -> ct_initial;
+  qc_core_timing -> l_initial;
   f_initial -> f_publish;
   f_publish -> c160;
   c160 -> c161;
   f_publish -> ct_initial;
-  ct_initial -> c162;
-  c160 -> c162;
+  ct_conformance -> c162;
+  c161 -> c162;
+  l_initial -> c162;
+  l_initial -> ct_conformance;
+  ct_initial -> ct_conformance;
   c161 -> c163;
   c162 -> c163;
   ct_initial -> l_initial;
@@ -85,5 +95,16 @@ digraph CoreTransport {
   c170 -> c172;
   c171 -> c172;
   l_release -> c172;
-  c172 -> downstream;
+  primitive_mono [label="T174\nformal005 T192–T194\nleaves006 T010–T012"];
+  primitive_factors [label="T175\nformal001 T434–T436\nleaves001 T022–T024"];
+  subobjects [label="T013\nFull Subobjects@0"];
+  slices [label="T127 / T135\nFull Slice / Quotients@0"];
+  finite_sets [label="T007\nFull Sets@1"];
+  c172 -> primitive_mono;
+  primitive_mono -> primitive_factors;
+  primitive_factors -> subobjects;
+  primitive_factors -> slices;
+  subobjects -> finite_sets;
+  finite_sets -> downstream;
+  slices -> downstream;
 }

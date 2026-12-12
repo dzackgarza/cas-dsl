@@ -1,446 +1,562 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
 <!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
-<svg width="1000pt" height="1359pt"
- viewBox="0.00 0.00 1000.38 1359.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
-<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 1355)">
+<svg width="950pt" height="2058pt"
+ viewBox="0.00 0.00 950.04 2058.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 2054)">
 <title>CoreTransport</title>
-<polygon fill="white" stroke="transparent" points="-4,4 -4,-1355 996.38,-1355 996.38,4 -4,4"/>
-<text text-anchor="middle" x="496.19" y="-1335.8" font-family="Times,serif" font-size="14.00">Core transport prerequisites</text>
+<polygon fill="white" stroke="transparent" points="-4,4 -4,-2054 946.04,-2054 946.04,4 -4,4"/>
+<text text-anchor="middle" x="471.02" y="-2034.8" font-family="Times,serif" font-size="14.00">Core transport prerequisites</text>
 <g id="node1" class="node">
-<title>f_initial</title>
-<path fill="none" stroke="black" d="M778,-1328C778,-1328 626,-1328 626,-1328 620,-1328 614,-1322 614,-1316 614,-1316 614,-1304 614,-1304 614,-1298 620,-1292 626,-1292 626,-1292 778,-1292 778,-1292 784,-1292 790,-1298 790,-1304 790,-1304 790,-1316 790,-1316 790,-1322 784,-1328 778,-1328"/>
-<text text-anchor="middle" x="702" y="-1313" font-family="sans-serif" font-size="10.00">lean&#45;categories 010</text>
-<text text-anchor="middle" x="702" y="-1302" font-family="sans-serif" font-size="10.00">T001–T008: checked APIs and laws</text>
+<title>ai_core_timing</title>
+<path fill="none" stroke="black" d="M665.5,-2027C665.5,-2027 569.5,-2027 569.5,-2027 563.5,-2027 557.5,-2021 557.5,-2015 557.5,-2015 557.5,-2003 557.5,-2003 557.5,-1997 563.5,-1991 569.5,-1991 569.5,-1991 665.5,-1991 665.5,-1991 671.5,-1991 677.5,-1997 677.5,-2003 677.5,-2003 677.5,-2015 677.5,-2015 677.5,-2021 671.5,-2027 665.5,-2027"/>
+<text text-anchor="middle" x="617.5" y="-2012" font-family="sans-serif" font-size="10.00">ai 000 T001</text>
+<text text-anchor="middle" x="617.5" y="-2001" font-family="sans-serif" font-size="10.00">Shared timing contract</text>
 </g>
 <g id="node2" class="node">
-<title>f_publish</title>
-<path fill="none" stroke="black" d="M751,-1252C751,-1252 653,-1252 653,-1252 647,-1252 641,-1246 641,-1240 641,-1240 641,-1228 641,-1228 641,-1222 647,-1216 653,-1216 653,-1216 751,-1216 751,-1216 757,-1216 763,-1222 763,-1228 763,-1228 763,-1240 763,-1240 763,-1246 757,-1252 751,-1252"/>
-<text text-anchor="middle" x="702" y="-1237" font-family="sans-serif" font-size="10.00">lean&#45;categories 010</text>
-<text text-anchor="middle" x="702" y="-1226" font-family="sans-serif" font-size="10.00">T011: initial publication</text>
+<title>qc_core_timing</title>
+<path fill="none" stroke="black" d="M711,-1951C711,-1951 524,-1951 524,-1951 518,-1951 512,-1945 512,-1939 512,-1939 512,-1922 512,-1922 512,-1916 518,-1910 524,-1910 524,-1910 711,-1910 711,-1910 717,-1910 723,-1916 723,-1922 723,-1922 723,-1939 723,-1939 723,-1945 717,-1951 711,-1951"/>
+<text text-anchor="middle" x="617.5" y="-1939" font-family="sans-serif" font-size="10.00">ai&#45;review&#45;ci 000 T009</text>
+<text text-anchor="middle" x="617.5" y="-1928" font-family="sans-serif" font-size="10.00">Core profile recording and publication</text>
+<text text-anchor="middle" x="617.5" y="-1917" font-family="sans-serif" font-size="10.00">T001/T002/T003/T006/T008 prerequisites</text>
 </g>
 <g id="edge1" class="edge">
-<title>f_initial&#45;&gt;f_publish</title>
-<path fill="none" stroke="#596579" d="M702,-1291.84C702,-1283.06 702,-1272.16 702,-1262.27"/>
-<polygon fill="#596579" stroke="#596579" points="705.5,-1262.07 702,-1252.07 698.5,-1262.07 705.5,-1262.07"/>
+<title>ai_core_timing&#45;&gt;qc_core_timing</title>
+<path fill="none" stroke="#596579" d="M617.5,-1990.64C617.5,-1982.03 617.5,-1971.38 617.5,-1961.5"/>
+<polygon fill="#596579" stroke="#596579" points="621,-1961.22 617.5,-1951.22 614,-1961.22 621,-1961.22"/>
 </g>
 <g id="node3" class="node">
-<title>c160</title>
-<path fill="none" stroke="black" d="M708.5,-1176C708.5,-1176 583.5,-1176 583.5,-1176 577.5,-1176 571.5,-1170 571.5,-1164 571.5,-1164 571.5,-1152 571.5,-1152 571.5,-1146 577.5,-1140 583.5,-1140 583.5,-1140 708.5,-1140 708.5,-1140 714.5,-1140 720.5,-1146 720.5,-1152 720.5,-1152 720.5,-1164 720.5,-1164 720.5,-1170 714.5,-1176 708.5,-1176"/>
-<text text-anchor="middle" x="646" y="-1161" font-family="sans-serif" font-size="10.00">cas&#45;dsl T160</text>
-<text text-anchor="middle" x="646" y="-1150" font-family="sans-serif" font-size="10.00">Consume checked interfaces</text>
+<title>f_initial</title>
+<path fill="none" stroke="black" d="M567.5,-1870C567.5,-1870 415.5,-1870 415.5,-1870 409.5,-1870 403.5,-1864 403.5,-1858 403.5,-1858 403.5,-1846 403.5,-1846 403.5,-1840 409.5,-1834 415.5,-1834 415.5,-1834 567.5,-1834 567.5,-1834 573.5,-1834 579.5,-1840 579.5,-1846 579.5,-1846 579.5,-1858 579.5,-1858 579.5,-1864 573.5,-1870 567.5,-1870"/>
+<text text-anchor="middle" x="491.5" y="-1855" font-family="sans-serif" font-size="10.00">lean&#45;categories 010</text>
+<text text-anchor="middle" x="491.5" y="-1844" font-family="sans-serif" font-size="10.00">T001–T008: checked APIs and laws</text>
 </g>
 <g id="edge2" class="edge">
-<title>f_publish&#45;&gt;c160</title>
-<path fill="none" stroke="#596579" d="M689.01,-1215.84C681.87,-1206.4 672.89,-1194.53 664.98,-1184.07"/>
-<polygon fill="#596579" stroke="#596579" points="667.74,-1181.93 658.92,-1176.07 662.16,-1186.16 667.74,-1181.93"/>
-</g>
-<g id="node5" class="node">
-<title>ct_initial</title>
-<path fill="none" stroke="black" d="M469,-1176C469,-1176 353,-1176 353,-1176 347,-1176 341,-1170 341,-1164 341,-1164 341,-1152 341,-1152 341,-1146 347,-1140 353,-1140 353,-1140 469,-1140 469,-1140 475,-1140 481,-1146 481,-1152 481,-1152 481,-1164 481,-1164 481,-1170 475,-1176 469,-1176"/>
-<text text-anchor="middle" x="411" y="-1161" font-family="sans-serif" font-size="10.00">leaf&#45;contracts 002</text>
-<text text-anchor="middle" x="411" y="-1150" font-family="sans-serif" font-size="10.00">T001–T003: usable binding</text>
-</g>
-<g id="edge4" class="edge">
-<title>f_publish&#45;&gt;ct_initial</title>
-<path fill="none" stroke="#596579" d="M641,-1217.49C596.4,-1206.15 535.61,-1190.69 487.72,-1178.51"/>
-<polygon fill="#596579" stroke="#596579" points="488.57,-1175.11 478.02,-1176.04 486.84,-1181.9 488.57,-1175.11"/>
-</g>
-<g id="node14" class="node">
-<title>f_extensions</title>
-<path fill="none" stroke="black" d="M838.5,-872C838.5,-872 677.5,-872 677.5,-872 671.5,-872 665.5,-866 665.5,-860 665.5,-860 665.5,-848 665.5,-848 665.5,-842 671.5,-836 677.5,-836 677.5,-836 838.5,-836 838.5,-836 844.5,-836 850.5,-842 850.5,-848 850.5,-848 850.5,-860 850.5,-860 850.5,-866 844.5,-872 838.5,-872"/>
-<text text-anchor="middle" x="758" y="-857" font-family="sans-serif" font-size="10.00">lean&#45;categories 010</text>
-<text text-anchor="middle" x="758" y="-846" font-family="sans-serif" font-size="10.00">T009–T010: independent extensions</text>
-</g>
-<g id="edge17" class="edge">
-<title>f_publish&#45;&gt;f_extensions</title>
-<path fill="none" stroke="#596579" d="M713.06,-1215.77C729.38,-1188.66 758,-1133.87 758,-1083 758,-1083 758,-1083 758,-1005 758,-962.09 758,-912.28 758,-882.23"/>
-<polygon fill="#596579" stroke="#596579" points="761.5,-882.1 758,-872.1 754.5,-882.1 761.5,-882.1"/>
-</g>
-<g id="node24" class="node">
-<title>f_feedback</title>
-<path fill="none" stroke="black" d="M961,-568C961,-568 817,-568 817,-568 811,-568 805,-562 805,-556 805,-556 805,-544 805,-544 805,-538 811,-532 817,-532 817,-532 961,-532 961,-532 967,-532 973,-538 973,-544 973,-544 973,-556 973,-556 973,-562 967,-568 961,-568"/>
-<text text-anchor="middle" x="889" y="-553" font-family="sans-serif" font-size="10.00">lean&#45;categories 010 T013</text>
-<text text-anchor="middle" x="889" y="-542" font-family="sans-serif" font-size="10.00">Current core edit/consumer loop</text>
-</g>
-<g id="edge33" class="edge">
-<title>f_publish&#45;&gt;f_feedback</title>
-<path fill="none" stroke="#596579" d="M755.34,-1215.94C810.61,-1194.52 889,-1151.98 889,-1083 889,-1083 889,-1083 889,-701 889,-658.09 889,-608.28 889,-578.23"/>
-<polygon fill="#596579" stroke="#596579" points="892.5,-578.1 889,-568.1 885.5,-578.1 892.5,-578.1"/>
-</g>
-<g id="node4" class="node">
-<title>c161</title>
-<path fill="none" stroke="black" d="M553,-1100C553,-1100 401,-1100 401,-1100 395,-1100 389,-1094 389,-1088 389,-1088 389,-1076 389,-1076 389,-1070 395,-1064 401,-1064 401,-1064 553,-1064 553,-1064 559,-1064 565,-1070 565,-1076 565,-1076 565,-1088 565,-1088 565,-1094 559,-1100 553,-1100"/>
-<text text-anchor="middle" x="477" y="-1085" font-family="sans-serif" font-size="10.00">cas&#45;dsl T161</text>
-<text text-anchor="middle" x="477" y="-1074" font-family="sans-serif" font-size="10.00">Public API closure and fixed source</text>
-</g>
-<g id="edge3" class="edge">
-<title>c160&#45;&gt;c161</title>
-<path fill="none" stroke="#596579" d="M606.8,-1139.84C582.49,-1129.19 551.06,-1115.43 525.23,-1104.12"/>
-<polygon fill="#596579" stroke="#596579" points="526.55,-1100.87 515.98,-1100.07 523.74,-1107.29 526.55,-1100.87"/>
-</g>
-<g id="node6" class="node">
-<title>c162</title>
-<path fill="none" stroke="black" d="M701.5,-1100C701.5,-1100 602.5,-1100 602.5,-1100 596.5,-1100 590.5,-1094 590.5,-1088 590.5,-1088 590.5,-1076 590.5,-1076 590.5,-1070 596.5,-1064 602.5,-1064 602.5,-1064 701.5,-1064 701.5,-1064 707.5,-1064 713.5,-1070 713.5,-1076 713.5,-1076 713.5,-1088 713.5,-1088 713.5,-1094 707.5,-1100 701.5,-1100"/>
-<text text-anchor="middle" x="652" y="-1085" font-family="sans-serif" font-size="10.00">cas&#45;dsl T162</text>
-<text text-anchor="middle" x="652" y="-1074" font-family="sans-serif" font-size="10.00">Direct public invocation</text>
-</g>
-<g id="edge6" class="edge">
-<title>c160&#45;&gt;c162</title>
-<path fill="none" stroke="#596579" d="M647.39,-1139.84C648.1,-1131.06 648.99,-1120.16 649.79,-1110.27"/>
-<polygon fill="#596579" stroke="#596579" points="653.3,-1110.32 650.62,-1100.07 646.32,-1109.75 653.3,-1110.32"/>
+<title>qc_core_timing&#45;&gt;f_initial</title>
+<path fill="none" stroke="#596579" d="M585.38,-1910C567.96,-1899.42 546.36,-1886.31 528.27,-1875.32"/>
+<polygon fill="#596579" stroke="#596579" points="530.07,-1872.32 519.7,-1870.12 526.43,-1878.3 530.07,-1872.32"/>
 </g>
 <g id="node7" class="node">
-<title>c163</title>
-<path fill="none" stroke="black" d="M570.5,-1024C570.5,-1024 491.5,-1024 491.5,-1024 485.5,-1024 479.5,-1018 479.5,-1012 479.5,-1012 479.5,-1000 479.5,-1000 479.5,-994 485.5,-988 491.5,-988 491.5,-988 570.5,-988 570.5,-988 576.5,-988 582.5,-994 582.5,-1000 582.5,-1000 582.5,-1012 582.5,-1012 582.5,-1018 576.5,-1024 570.5,-1024"/>
-<text text-anchor="middle" x="531" y="-1009" font-family="sans-serif" font-size="10.00">cas&#45;dsl T163</text>
-<text text-anchor="middle" x="531" y="-998" font-family="sans-serif" font-size="10.00">Generic evaluation</text>
+<title>ct_initial</title>
+<path fill="none" stroke="black" d="M550.5,-1642C550.5,-1642 430.5,-1642 430.5,-1642 424.5,-1642 418.5,-1636 418.5,-1630 418.5,-1630 418.5,-1618 418.5,-1618 418.5,-1612 424.5,-1606 430.5,-1606 430.5,-1606 550.5,-1606 550.5,-1606 556.5,-1606 562.5,-1612 562.5,-1618 562.5,-1618 562.5,-1630 562.5,-1630 562.5,-1636 556.5,-1642 550.5,-1642"/>
+<text text-anchor="middle" x="490.5" y="-1627" font-family="sans-serif" font-size="10.00">leaf&#45;contracts 002</text>
+<text text-anchor="middle" x="490.5" y="-1616" font-family="sans-serif" font-size="10.00">T001/T007: generic binding</text>
 </g>
-<g id="edge7" class="edge">
-<title>c161&#45;&gt;c163</title>
-<path fill="none" stroke="#596579" d="M489.52,-1063.84C496.34,-1054.5 504.9,-1042.76 512.48,-1032.39"/>
-<polygon fill="#596579" stroke="#596579" points="515.48,-1034.21 518.54,-1024.07 509.82,-1030.08 515.48,-1034.21"/>
-</g>
-<g id="node8" class="node">
-<title>l_initial</title>
-<path fill="none" stroke="black" d="M442.5,-1024C442.5,-1024 313.5,-1024 313.5,-1024 307.5,-1024 301.5,-1018 301.5,-1012 301.5,-1012 301.5,-1000 301.5,-1000 301.5,-994 307.5,-988 313.5,-988 313.5,-988 442.5,-988 442.5,-988 448.5,-988 454.5,-994 454.5,-1000 454.5,-1000 454.5,-1012 454.5,-1012 454.5,-1018 448.5,-1024 442.5,-1024"/>
-<text text-anchor="middle" x="378" y="-1009" font-family="sans-serif" font-size="10.00">leaves 089</text>
-<text text-anchor="middle" x="378" y="-998" font-family="sans-serif" font-size="10.00">T001–T003: real finite witness</text>
-</g>
-<g id="edge10" class="edge">
-<title>c161&#45;&gt;l_initial</title>
-<path fill="none" stroke="#596579" d="M454.04,-1063.84C440.67,-1053.84 423.63,-1041.11 409.07,-1030.23"/>
-<polygon fill="#596579" stroke="#596579" points="410.94,-1027.25 400.84,-1024.07 406.75,-1032.86 410.94,-1027.25"/>
-</g>
-<g id="edge5" class="edge">
-<title>ct_initial&#45;&gt;c162</title>
-<path fill="none" stroke="#596579" d="M466.59,-1139.93C502.32,-1128.96 548.9,-1114.66 586.44,-1103.13"/>
-<polygon fill="#596579" stroke="#596579" points="587.74,-1106.39 596.27,-1100.11 585.68,-1099.7 587.74,-1106.39"/>
-</g>
-<g id="edge9" class="edge">
-<title>ct_initial&#45;&gt;l_initial</title>
-<path fill="none" stroke="#596579" d="M396.89,-1139.73C389.07,-1129 380.1,-1114.53 376,-1100 369.92,-1078.46 371,-1052.99 373.28,-1034.16"/>
-<polygon fill="#596579" stroke="#596579" points="376.76,-1034.57 374.68,-1024.18 369.83,-1033.6 376.76,-1034.57"/>
-</g>
-<g id="node21" class="node">
-<title>ct_common</title>
-<path fill="none" stroke="black" d="M204,-796C204,-796 12,-796 12,-796 6,-796 0,-790 0,-784 0,-784 0,-772 0,-772 0,-766 6,-760 12,-760 12,-760 204,-760 204,-760 210,-760 216,-766 216,-772 216,-772 216,-784 216,-784 216,-790 210,-796 204,-796"/>
-<text text-anchor="middle" x="108" y="-781" font-family="sans-serif" font-size="10.00">leaf&#45;contracts 001</text>
-<text text-anchor="middle" x="108" y="-770" font-family="sans-serif" font-size="10.00">Advertised common protocol requirements</text>
-</g>
-<g id="edge28" class="edge">
-<title>ct_initial&#45;&gt;ct_common</title>
-<path fill="none" stroke="#596579" d="M360.58,-1139.93C307.02,-1118.22 230,-1075.16 230,-1007 230,-1007 230,-1007 230,-929 230,-874 180.01,-827.95 144.03,-801.93"/>
-<polygon fill="#596579" stroke="#596579" points="145.88,-798.95 135.68,-796.06 141.85,-804.68 145.88,-798.95"/>
-</g>
-<g id="edge8" class="edge">
-<title>c162&#45;&gt;c163</title>
-<path fill="none" stroke="#596579" d="M623.94,-1063.84C607.14,-1053.56 585.6,-1040.39 567.49,-1029.32"/>
-<polygon fill="#596579" stroke="#596579" points="569.27,-1026.3 558.91,-1024.07 565.62,-1032.27 569.27,-1026.3"/>
-</g>
-<g id="node9" class="node">
-<title>c164</title>
-<path fill="none" stroke="black" d="M567,-948C567,-948 473,-948 473,-948 467,-948 461,-942 461,-936 461,-936 461,-924 461,-924 461,-918 467,-912 473,-912 473,-912 567,-912 567,-912 573,-912 579,-918 579,-924 579,-924 579,-936 579,-936 579,-942 573,-948 567,-948"/>
-<text text-anchor="middle" x="520" y="-933" font-family="sans-serif" font-size="10.00">cas&#45;dsl T164</text>
-<text text-anchor="middle" x="520" y="-922" font-family="sans-serif" font-size="10.00">Actual leaf integration</text>
-</g>
-<g id="edge11" class="edge">
-<title>c163&#45;&gt;c164</title>
-<path fill="none" stroke="#596579" d="M528.45,-987.84C527.14,-979.06 525.52,-968.16 524.05,-958.27"/>
-<polygon fill="#596579" stroke="#596579" points="527.47,-957.45 522.54,-948.07 520.55,-958.48 527.47,-957.45"/>
-</g>
-<g id="edge12" class="edge">
-<title>l_initial&#45;&gt;c164</title>
-<path fill="none" stroke="#596579" d="M410.93,-987.84C431.01,-977.38 456.84,-963.91 478.33,-952.71"/>
-<polygon fill="#596579" stroke="#596579" points="479.99,-955.8 487.24,-948.07 476.76,-949.59 479.99,-955.8"/>
-</g>
-<g id="node16" class="node">
-<title>l_second</title>
-<path fill="none" stroke="black" d="M509.5,-568C509.5,-568 348.5,-568 348.5,-568 342.5,-568 336.5,-562 336.5,-556 336.5,-556 336.5,-544 336.5,-544 336.5,-538 342.5,-532 348.5,-532 348.5,-532 509.5,-532 509.5,-532 515.5,-532 521.5,-538 521.5,-544 521.5,-544 521.5,-556 521.5,-556 521.5,-562 515.5,-568 509.5,-568"/>
-<text text-anchor="middle" x="429" y="-553" font-family="sans-serif" font-size="10.00">leaves 089 T004</text>
-<text text-anchor="middle" x="429" y="-542" font-family="sans-serif" font-size="10.00">Independent second representation</text>
-</g>
-<g id="edge21" class="edge">
-<title>l_initial&#45;&gt;l_second</title>
-<path fill="none" stroke="#596579" d="M371.25,-987.75C361.08,-960.17 343,-904.2 343,-855 343,-855 343,-855 343,-701 343,-651.34 378.92,-603.22 404.33,-575.39"/>
-<polygon fill="#596579" stroke="#596579" points="406.89,-577.78 411.18,-568.09 401.78,-572.98 406.89,-577.78"/>
-</g>
-<g id="node25" class="node">
-<title>l_feedback</title>
-<path fill="none" stroke="black" d="M761.5,-720C761.5,-720 594.5,-720 594.5,-720 588.5,-720 582.5,-714 582.5,-708 582.5,-708 582.5,-696 582.5,-696 582.5,-690 588.5,-684 594.5,-684 594.5,-684 761.5,-684 761.5,-684 767.5,-684 773.5,-690 773.5,-696 773.5,-696 773.5,-708 773.5,-708 773.5,-714 767.5,-720 761.5,-720"/>
-<text text-anchor="middle" x="678" y="-705" font-family="sans-serif" font-size="10.00">leaves 000 T001/T002/T004</text>
-<text text-anchor="middle" x="678" y="-694" font-family="sans-serif" font-size="10.00">Focused invocation, hooks and core CI</text>
-</g>
-<g id="edge35" class="edge">
-<title>l_initial&#45;&gt;l_feedback</title>
-<path fill="none" stroke="#596579" d="M375.16,-987.98C368.84,-943.78 358.65,-824.34 420,-760 430.99,-748.47 505.98,-732.68 572.3,-720.64"/>
-<polygon fill="#596579" stroke="#596579" points="573.21,-724.03 582.43,-718.82 571.97,-717.14 573.21,-724.03"/>
-</g>
-<g id="node10" class="node">
-<title>c165</title>
-<path fill="none" stroke="black" d="M578.5,-872C578.5,-872 461.5,-872 461.5,-872 455.5,-872 449.5,-866 449.5,-860 449.5,-860 449.5,-848 449.5,-848 449.5,-842 455.5,-836 461.5,-836 461.5,-836 578.5,-836 578.5,-836 584.5,-836 590.5,-842 590.5,-848 590.5,-848 590.5,-860 590.5,-860 590.5,-866 584.5,-872 578.5,-872"/>
-<text text-anchor="middle" x="520" y="-857" font-family="sans-serif" font-size="10.00">cas&#45;dsl T165</text>
-<text text-anchor="middle" x="520" y="-846" font-family="sans-serif" font-size="10.00">Object and arrow transport</text>
-</g>
-<g id="edge13" class="edge">
-<title>c164&#45;&gt;c165</title>
-<path fill="none" stroke="#596579" d="M520,-911.84C520,-903.06 520,-892.16 520,-882.27"/>
-<polygon fill="#596579" stroke="#596579" points="523.5,-882.07 520,-872.07 516.5,-882.07 523.5,-882.07"/>
+<g id="edge3" class="edge">
+<title>qc_core_timing&#45;&gt;ct_initial</title>
+<path fill="none" stroke="#596579" d="M612.97,-1909.95C608.34,-1890.54 600.67,-1860 592.5,-1834 581.71,-1799.66 579.52,-1790.71 564.5,-1758 546.85,-1719.55 522.33,-1677.17 506.44,-1650.81"/>
+<polygon fill="#596579" stroke="#596579" points="509.38,-1648.92 501.2,-1642.19 503.4,-1652.56 509.38,-1648.92"/>
 </g>
 <g id="node11" class="node">
-<title>c166</title>
-<path fill="none" stroke="black" d="M595.5,-796C595.5,-796 444.5,-796 444.5,-796 438.5,-796 432.5,-790 432.5,-784 432.5,-784 432.5,-772 432.5,-772 432.5,-766 438.5,-760 444.5,-760 444.5,-760 595.5,-760 595.5,-760 601.5,-760 607.5,-766 607.5,-772 607.5,-772 607.5,-784 607.5,-784 607.5,-790 601.5,-796 595.5,-796"/>
-<text text-anchor="middle" x="520" y="-781" font-family="sans-serif" font-size="10.00">cas&#45;dsl T166</text>
-<text text-anchor="middle" x="520" y="-770" font-family="sans-serif" font-size="10.00">Domain, equality and route checks</text>
+<title>l_initial</title>
+<path fill="none" stroke="black" d="M664,-1566C664,-1566 535,-1566 535,-1566 529,-1566 523,-1560 523,-1554 523,-1554 523,-1542 523,-1542 523,-1536 529,-1530 535,-1530 535,-1530 664,-1530 664,-1530 670,-1530 676,-1536 676,-1542 676,-1542 676,-1554 676,-1554 676,-1560 670,-1566 664,-1566"/>
+<text text-anchor="middle" x="599.5" y="-1551" font-family="sans-serif" font-size="10.00">leaves 089</text>
+<text text-anchor="middle" x="599.5" y="-1540" font-family="sans-serif" font-size="10.00">T001–T003: real finite witness</text>
 </g>
-<g id="edge14" class="edge">
-<title>c165&#45;&gt;c166</title>
-<path fill="none" stroke="#596579" d="M520,-835.84C520,-827.06 520,-816.16 520,-806.27"/>
-<polygon fill="#596579" stroke="#596579" points="523.5,-806.07 520,-796.07 516.5,-806.07 523.5,-806.07"/>
+<g id="edge4" class="edge">
+<title>qc_core_timing&#45;&gt;l_initial</title>
+<path fill="none" stroke="#596579" d="M628.57,-1909.97C643.57,-1881.62 668.5,-1826.97 668.5,-1777 668.5,-1777 668.5,-1777 668.5,-1699 668.5,-1651.72 639.86,-1603.1 619.48,-1574.49"/>
+<polygon fill="#596579" stroke="#596579" points="622.2,-1572.27 613.46,-1566.28 616.55,-1576.41 622.2,-1572.27"/>
 </g>
-<g id="node12" class="node">
-<title>c167</title>
-<path fill="none" stroke="black" d="M545,-720C545,-720 393,-720 393,-720 387,-720 381,-714 381,-708 381,-708 381,-696 381,-696 381,-690 387,-684 393,-684 393,-684 545,-684 545,-684 551,-684 557,-690 557,-696 557,-696 557,-708 557,-708 557,-714 551,-720 545,-720"/>
-<text text-anchor="middle" x="469" y="-705" font-family="sans-serif" font-size="10.00">cas&#45;dsl T167</text>
-<text text-anchor="middle" x="469" y="-694" font-family="sans-serif" font-size="10.00">Product and universal continuation</text>
+<g id="node4" class="node">
+<title>f_publish</title>
+<path fill="none" stroke="black" d="M539.5,-1794C539.5,-1794 441.5,-1794 441.5,-1794 435.5,-1794 429.5,-1788 429.5,-1782 429.5,-1782 429.5,-1770 429.5,-1770 429.5,-1764 435.5,-1758 441.5,-1758 441.5,-1758 539.5,-1758 539.5,-1758 545.5,-1758 551.5,-1764 551.5,-1770 551.5,-1770 551.5,-1782 551.5,-1782 551.5,-1788 545.5,-1794 539.5,-1794"/>
+<text text-anchor="middle" x="490.5" y="-1779" font-family="sans-serif" font-size="10.00">lean&#45;categories 010</text>
+<text text-anchor="middle" x="490.5" y="-1768" font-family="sans-serif" font-size="10.00">T011: initial publication</text>
 </g>
-<g id="edge15" class="edge">
-<title>c166&#45;&gt;c167</title>
-<path fill="none" stroke="#596579" d="M508.17,-759.84C501.73,-750.5 493.65,-738.76 486.5,-728.39"/>
-<polygon fill="#596579" stroke="#596579" points="489.32,-726.32 480.76,-720.07 483.56,-730.29 489.32,-726.32"/>
+<g id="edge5" class="edge">
+<title>f_initial&#45;&gt;f_publish</title>
+<path fill="none" stroke="#596579" d="M491.27,-1833.84C491.15,-1825.06 491,-1814.16 490.87,-1804.27"/>
+<polygon fill="#596579" stroke="#596579" points="494.37,-1804.02 490.73,-1794.07 487.37,-1804.12 494.37,-1804.02"/>
 </g>
-<g id="node13" class="node">
-<title>c168</title>
-<path fill="none" stroke="black" stroke-width="2" d="M666.5,-644C666.5,-644 535.5,-644 535.5,-644 529.5,-644 523.5,-638 523.5,-632 523.5,-632 523.5,-620 523.5,-620 523.5,-614 529.5,-608 535.5,-608 535.5,-608 666.5,-608 666.5,-608 672.5,-608 678.5,-614 678.5,-620 678.5,-620 678.5,-632 678.5,-632 678.5,-638 672.5,-644 666.5,-644"/>
-<text text-anchor="middle" x="601" y="-629" font-family="sans-serif" font-size="10.00">cas&#45;dsl T168</text>
-<text text-anchor="middle" x="601" y="-618" font-family="sans-serif" font-size="10.00">Public session; freeze baseline</text>
+<g id="node5" class="node">
+<title>c160</title>
+<path fill="none" stroke="black" d="M405,-1718C405,-1718 280,-1718 280,-1718 274,-1718 268,-1712 268,-1706 268,-1706 268,-1694 268,-1694 268,-1688 274,-1682 280,-1682 280,-1682 405,-1682 405,-1682 411,-1682 417,-1688 417,-1694 417,-1694 417,-1706 417,-1706 417,-1712 411,-1718 405,-1718"/>
+<text text-anchor="middle" x="342.5" y="-1703" font-family="sans-serif" font-size="10.00">cas&#45;dsl T160</text>
+<text text-anchor="middle" x="342.5" y="-1692" font-family="sans-serif" font-size="10.00">Consume checked interfaces</text>
 </g>
-<g id="edge16" class="edge">
-<title>c167&#45;&gt;c168</title>
-<path fill="none" stroke="#596579" d="M499.62,-683.84C518.11,-673.47 541.86,-660.15 561.73,-649.02"/>
-<polygon fill="#596579" stroke="#596579" points="563.54,-652.01 570.55,-644.07 560.12,-645.91 563.54,-652.01"/>
+<g id="edge6" class="edge">
+<title>f_publish&#45;&gt;c160</title>
+<path fill="none" stroke="#596579" d="M456.17,-1757.84C435.16,-1747.33 408.08,-1733.79 385.63,-1722.57"/>
+<polygon fill="#596579" stroke="#596579" points="387.15,-1719.41 376.64,-1718.07 384.02,-1725.67 387.15,-1719.41"/>
 </g>
-<g id="node27" class="node">
-<title>ct_release</title>
-<path fill="none" stroke="black" d="M348.5,-264C348.5,-264 211.5,-264 211.5,-264 205.5,-264 199.5,-258 199.5,-252 199.5,-252 199.5,-240 199.5,-240 199.5,-234 205.5,-228 211.5,-228 211.5,-228 348.5,-228 348.5,-228 354.5,-228 360.5,-234 360.5,-240 360.5,-240 360.5,-252 360.5,-252 360.5,-258 354.5,-264 348.5,-264"/>
-<text text-anchor="middle" x="280" y="-249" font-family="sans-serif" font-size="10.00">leaf&#45;contracts 002 T006</text>
-<text text-anchor="middle" x="280" y="-238" font-family="sans-serif" font-size="10.00">Compatible contract publication</text>
-</g>
-<g id="edge41" class="edge">
-<title>c167&#45;&gt;ct_release</title>
-<path fill="none" stroke="#596579" d="M380.94,-686.15C263.44,-663.79 70,-616.96 70,-551 70,-551 70,-551 70,-397 70,-328.74 144.37,-288.6 204.6,-267.29"/>
-<polygon fill="#596579" stroke="#596579" points="205.8,-270.58 214.13,-264.03 203.54,-263.95 205.8,-270.58"/>
-</g>
-<g id="node15" class="node">
-<title>f_final</title>
-<path fill="none" stroke="black" d="M664,-492C664,-492 538,-492 538,-492 532,-492 526,-486 526,-480 526,-480 526,-468 526,-468 526,-462 532,-456 538,-456 538,-456 664,-456 664,-456 670,-456 676,-462 676,-468 676,-468 676,-480 676,-480 676,-486 670,-492 664,-492"/>
-<text text-anchor="middle" x="601" y="-477" font-family="sans-serif" font-size="10.00">lean&#45;categories 010</text>
-<text text-anchor="middle" x="601" y="-466" font-family="sans-serif" font-size="10.00">T012: final formal publication</text>
-</g>
-<g id="edge18" class="edge">
-<title>c168&#45;&gt;f_final</title>
-<path fill="none" stroke="#596579" d="M601,-607.79C601,-581.91 601,-532.73 601,-502.03"/>
-<polygon fill="#596579" stroke="#596579" points="604.5,-502.01 601,-492.01 597.5,-502.01 604.5,-502.01"/>
-</g>
-<g id="edge20" class="edge">
-<title>c168&#45;&gt;l_second</title>
-<path fill="none" stroke="#596579" d="M561.11,-607.84C536.36,-597.19 504.38,-583.43 478.08,-572.12"/>
-<polygon fill="#596579" stroke="#596579" points="479.25,-568.81 468.68,-568.07 476.48,-575.24 479.25,-568.81"/>
-</g>
-<g id="node20" class="node">
-<title>ct_help</title>
-<path fill="none" stroke="black" d="M260,-416C260,-416 120,-416 120,-416 114,-416 108,-410 108,-404 108,-404 108,-392 108,-392 108,-386 114,-380 120,-380 120,-380 260,-380 260,-380 266,-380 272,-386 272,-392 272,-392 272,-404 272,-404 272,-410 266,-416 260,-416"/>
-<text text-anchor="middle" x="190" y="-401" font-family="sans-serif" font-size="10.00">leaf&#45;contracts 001 T017</text>
-<text text-anchor="middle" x="190" y="-390" font-family="sans-serif" font-size="10.00">Generated public language help</text>
-</g>
-<g id="edge27" class="edge">
-<title>c168&#45;&gt;ct_help</title>
-<path fill="none" stroke="#596579" d="M523.21,-623.12C464.61,-618.5 384.32,-605.12 324,-568 266.38,-532.54 223.34,-462.95 203.01,-425.07"/>
-<polygon fill="#596579" stroke="#596579" points="206.08,-423.39 198.33,-416.16 199.88,-426.64 206.08,-423.39"/>
-</g>
-<g id="node23" class="node">
-<title>c170</title>
-<path fill="none" stroke="black" d="M838.5,-264C838.5,-264 671.5,-264 671.5,-264 665.5,-264 659.5,-258 659.5,-252 659.5,-252 659.5,-240 659.5,-240 659.5,-234 665.5,-228 671.5,-228 671.5,-228 838.5,-228 838.5,-228 844.5,-228 850.5,-234 850.5,-240 850.5,-240 850.5,-252 850.5,-252 850.5,-258 844.5,-264 838.5,-264"/>
-<text text-anchor="middle" x="755" y="-249" font-family="sans-serif" font-size="10.00">cas&#45;dsl T170</text>
-<text text-anchor="middle" x="755" y="-238" font-family="sans-serif" font-size="10.00">Atomic context and resource behavior</text>
-</g>
-<g id="edge32" class="edge">
-<title>c168&#45;&gt;c170</title>
-<path fill="none" stroke="#596579" d="M614.69,-607.95C633.65,-583.59 667.83,-536.78 688,-492 721.93,-416.65 742.09,-320.33 750.45,-274.12"/>
-<polygon fill="#596579" stroke="#596579" points="753.9,-274.72 752.2,-264.26 747.01,-273.5 753.9,-274.72"/>
-</g>
-<g id="edge34" class="edge">
-<title>c168&#45;&gt;f_feedback</title>
-<path fill="none" stroke="#596579" d="M667.43,-607.93C710.77,-596.8 767.46,-582.23 812.65,-570.62"/>
-<polygon fill="#596579" stroke="#596579" points="813.59,-573.99 822.4,-568.11 811.84,-567.21 813.59,-573.99"/>
-</g>
-<g id="node26" class="node">
-<title>c171</title>
-<path fill="none" stroke="black" d="M941.5,-492C941.5,-492 836.5,-492 836.5,-492 830.5,-492 824.5,-486 824.5,-480 824.5,-480 824.5,-468 824.5,-468 824.5,-462 830.5,-456 836.5,-456 836.5,-456 941.5,-456 941.5,-456 947.5,-456 953.5,-462 953.5,-468 953.5,-468 953.5,-480 953.5,-480 953.5,-486 947.5,-492 941.5,-492"/>
-<text text-anchor="middle" x="889" y="-477" font-family="sans-serif" font-size="10.00">cas&#45;dsl T171</text>
-<text text-anchor="middle" x="889" y="-466" font-family="sans-serif" font-size="10.00">Actual focused feedback</text>
-</g>
-<g id="edge38" class="edge">
-<title>c168&#45;&gt;c171</title>
-<path fill="none" stroke="#596579" d="M633.76,-607.94C686.27,-580.59 789.24,-526.96 847.05,-496.85"/>
-<polygon fill="#596579" stroke="#596579" points="849.02,-499.77 856.27,-492.04 845.79,-493.56 849.02,-499.77"/>
-</g>
-<g id="edge19" class="edge">
-<title>f_extensions&#45;&gt;f_final</title>
-<path fill="none" stroke="#596579" d="M766.62,-835.63C780.9,-804.34 806.03,-736.84 786,-684 755.26,-602.91 677.09,-533.05 632.82,-498.36"/>
-<polygon fill="#596579" stroke="#596579" points="634.76,-495.43 624.71,-492.09 630.49,-500.97 634.76,-495.43"/>
-</g>
-<g id="node18" class="node">
-<title>ct_extension</title>
-<path fill="none" stroke="black" d="M440.5,-416C440.5,-416 309.5,-416 309.5,-416 303.5,-416 297.5,-410 297.5,-404 297.5,-404 297.5,-392 297.5,-392 297.5,-386 303.5,-380 309.5,-380 309.5,-380 440.5,-380 440.5,-380 446.5,-380 452.5,-386 452.5,-392 452.5,-392 452.5,-404 452.5,-404 452.5,-410 446.5,-416 440.5,-416"/>
-<text text-anchor="middle" x="375" y="-401" font-family="sans-serif" font-size="10.00">leaf&#45;contracts 002 T005</text>
-<text text-anchor="middle" x="375" y="-390" font-family="sans-serif" font-size="10.00">Extension and lifetime binding</text>
-</g>
-<g id="edge24" class="edge">
-<title>f_final&#45;&gt;ct_extension</title>
-<path fill="none" stroke="#596579" d="M548.87,-455.93C515.5,-445.01 472.05,-430.78 436.93,-419.28"/>
-<polygon fill="#596579" stroke="#596579" points="437.85,-415.9 427.26,-416.11 435.68,-422.55 437.85,-415.9"/>
-</g>
-<g id="node22" class="node">
-<title>c169</title>
-<path fill="none" stroke="black" d="M622.5,-264C622.5,-264 449.5,-264 449.5,-264 443.5,-264 437.5,-258 437.5,-252 437.5,-252 437.5,-240 437.5,-240 437.5,-234 443.5,-228 449.5,-228 449.5,-228 622.5,-228 622.5,-228 628.5,-228 634.5,-234 634.5,-240 634.5,-240 634.5,-252 634.5,-252 634.5,-258 628.5,-264 622.5,-264"/>
-<text text-anchor="middle" x="536" y="-249" font-family="sans-serif" font-size="10.00">cas&#45;dsl T169</text>
-<text text-anchor="middle" x="536" y="-238" font-family="sans-serif" font-size="10.00">Frozen extension and substitution trials</text>
-</g>
-<g id="edge30" class="edge">
-<title>f_final&#45;&gt;c169</title>
-<path fill="none" stroke="#596579" d="M609.5,-455.96C624.13,-424.05 650.01,-353.98 623,-304 615.11,-289.4 601.67,-277.93 587.68,-269.23"/>
-<polygon fill="#596579" stroke="#596579" points="589.35,-266.16 578.94,-264.17 585.84,-272.21 589.35,-266.16"/>
-</g>
-<g id="edge44" class="edge">
-<title>f_final&#45;&gt;ct_release</title>
-<path fill="none" stroke="#596579" d="M576.61,-455.83C519.48,-415.61 376.98,-315.28 312.55,-269.91"/>
-<polygon fill="#596579" stroke="#596579" points="314.55,-267.04 304.35,-264.15 310.52,-272.76 314.55,-267.04"/>
+<g id="edge8" class="edge">
+<title>f_publish&#45;&gt;ct_initial</title>
+<path fill="none" stroke="#596579" d="M490.5,-1757.79C490.5,-1731.91 490.5,-1682.73 490.5,-1652.03"/>
+<polygon fill="#596579" stroke="#596579" points="494,-1652.01 490.5,-1642.01 487,-1652.01 494,-1652.01"/>
 </g>
 <g id="node17" class="node">
-<title>ct_second</title>
-<path fill="none" stroke="black" d="M430.5,-492C430.5,-492 329.5,-492 329.5,-492 323.5,-492 317.5,-486 317.5,-480 317.5,-480 317.5,-468 317.5,-468 317.5,-462 323.5,-456 329.5,-456 329.5,-456 430.5,-456 430.5,-456 436.5,-456 442.5,-462 442.5,-468 442.5,-468 442.5,-480 442.5,-480 442.5,-486 436.5,-492 430.5,-492"/>
-<text text-anchor="middle" x="380" y="-477" font-family="sans-serif" font-size="10.00">leaf&#45;contracts 002 T004</text>
-<text text-anchor="middle" x="380" y="-466" font-family="sans-serif" font-size="10.00">Public author path trial</text>
+<title>f_extensions</title>
+<path fill="none" stroke="black" d="M173,-1414C173,-1414 12,-1414 12,-1414 6,-1414 0,-1408 0,-1402 0,-1402 0,-1390 0,-1390 0,-1384 6,-1378 12,-1378 12,-1378 173,-1378 173,-1378 179,-1378 185,-1384 185,-1390 185,-1390 185,-1402 185,-1402 185,-1408 179,-1414 173,-1414"/>
+<text text-anchor="middle" x="92.5" y="-1399" font-family="sans-serif" font-size="10.00">lean&#45;categories 010</text>
+<text text-anchor="middle" x="92.5" y="-1388" font-family="sans-serif" font-size="10.00">T009–T010: independent extensions</text>
 </g>
-<g id="edge22" class="edge">
-<title>l_second&#45;&gt;ct_second</title>
-<path fill="none" stroke="#596579" d="M417.64,-531.84C411.51,-522.59 403.84,-511 397.02,-500.7"/>
-<polygon fill="#596579" stroke="#596579" points="399.74,-498.48 391.3,-492.07 393.91,-502.34 399.74,-498.48"/>
+<g id="edge24" class="edge">
+<title>f_publish&#45;&gt;f_extensions</title>
+<path fill="none" stroke="#596579" d="M429.45,-1764C322.03,-1742.89 110.5,-1692.73 110.5,-1625 110.5,-1625 110.5,-1625 110.5,-1547 110.5,-1503.78 103.04,-1454.06 97.73,-1424.11"/>
+<polygon fill="#596579" stroke="#596579" points="101.13,-1423.23 95.89,-1414.02 94.24,-1424.48 101.13,-1423.23"/>
 </g>
-<g id="node19" class="node">
-<title>l_extension</title>
-<path fill="none" stroke="black" d="M598.5,-340C598.5,-340 473.5,-340 473.5,-340 467.5,-340 461.5,-334 461.5,-328 461.5,-328 461.5,-316 461.5,-316 461.5,-310 467.5,-304 473.5,-304 473.5,-304 598.5,-304 598.5,-304 604.5,-304 610.5,-310 610.5,-316 610.5,-316 610.5,-328 610.5,-328 610.5,-334 604.5,-340 598.5,-340"/>
-<text text-anchor="middle" x="536" y="-325" font-family="sans-serif" font-size="10.00">leaves 089 T005</text>
-<text text-anchor="middle" x="536" y="-314" font-family="sans-serif" font-size="10.00">Unchanged leaf continuation</text>
-</g>
-<g id="edge26" class="edge">
-<title>l_second&#45;&gt;l_extension</title>
-<path fill="none" stroke="#596579" d="M437.22,-531.64C455.86,-492.27 501.44,-396 523.55,-349.29"/>
-<polygon fill="#596579" stroke="#596579" points="526.78,-350.64 527.9,-340.11 520.46,-347.65 526.78,-350.64"/>
-</g>
-<g id="edge23" class="edge">
-<title>ct_second&#45;&gt;ct_extension</title>
-<path fill="none" stroke="#596579" d="M378.84,-455.84C378.25,-447.06 377.51,-436.16 376.84,-426.27"/>
-<polygon fill="#596579" stroke="#596579" points="380.32,-425.81 376.15,-416.07 373.34,-426.28 380.32,-425.81"/>
-</g>
-<g id="edge25" class="edge">
-<title>ct_extension&#45;&gt;l_extension</title>
-<path fill="none" stroke="#596579" d="M412.34,-379.84C435.4,-369.24 465.18,-355.55 489.73,-344.27"/>
-<polygon fill="#596579" stroke="#596579" points="491.24,-347.43 498.86,-340.07 488.31,-341.07 491.24,-347.43"/>
-</g>
-<g id="edge39" class="edge">
-<title>ct_extension&#45;&gt;ct_release</title>
-<path fill="none" stroke="#596579" d="M364.1,-379.79C347.5,-353.57 315.74,-303.43 296.36,-272.83"/>
-<polygon fill="#596579" stroke="#596579" points="299.08,-270.58 290.77,-264.01 293.16,-274.33 299.08,-270.58"/>
-</g>
-<g id="edge29" class="edge">
-<title>l_extension&#45;&gt;c169</title>
-<path fill="none" stroke="#596579" d="M536,-303.84C536,-295.06 536,-284.16 536,-274.27"/>
-<polygon fill="#596579" stroke="#596579" points="539.5,-274.07 536,-264.07 532.5,-274.07 539.5,-274.07"/>
-</g>
-<g id="edge31" class="edge">
-<title>l_extension&#45;&gt;c170</title>
-<path fill="none" stroke="#596579" d="M586.52,-303.93C618.71,-293.05 660.6,-278.9 694.55,-267.43"/>
-<polygon fill="#596579" stroke="#596579" points="696,-270.63 704.36,-264.11 693.76,-264 696,-270.63"/>
+<g id="node27" class="node">
+<title>f_feedback</title>
+<path fill="none" stroke="black" d="M911.5,-882C911.5,-882 767.5,-882 767.5,-882 761.5,-882 755.5,-876 755.5,-870 755.5,-870 755.5,-858 755.5,-858 755.5,-852 761.5,-846 767.5,-846 767.5,-846 911.5,-846 911.5,-846 917.5,-846 923.5,-852 923.5,-858 923.5,-858 923.5,-870 923.5,-870 923.5,-876 917.5,-882 911.5,-882"/>
+<text text-anchor="middle" x="839.5" y="-867" font-family="sans-serif" font-size="10.00">lean&#45;categories 010 T013</text>
+<text text-anchor="middle" x="839.5" y="-856" font-family="sans-serif" font-size="10.00">Current core edit/consumer loop</text>
 </g>
 <g id="edge40" class="edge">
-<title>l_extension&#45;&gt;ct_release</title>
-<path fill="none" stroke="#596579" d="M476.95,-303.93C438.75,-292.89 388.88,-278.47 348.88,-266.91"/>
-<polygon fill="#596579" stroke="#596579" points="349.78,-263.53 339.2,-264.11 347.83,-270.25 349.78,-263.53"/>
+<title>f_publish&#45;&gt;f_feedback</title>
+<path fill="none" stroke="#596579" d="M511.05,-1757.97C550.17,-1724.65 636.1,-1646.99 688.5,-1566 791.04,-1407.5 839.5,-1357.78 839.5,-1169 839.5,-1169 839.5,-1169 839.5,-1015 839.5,-972.09 839.5,-922.28 839.5,-892.23"/>
+<polygon fill="#596579" stroke="#596579" points="843,-892.1 839.5,-882.1 836,-892.1 843,-892.1"/>
+</g>
+<g id="node6" class="node">
+<title>c161</title>
+<path fill="none" stroke="black" d="M368.5,-1642C368.5,-1642 216.5,-1642 216.5,-1642 210.5,-1642 204.5,-1636 204.5,-1630 204.5,-1630 204.5,-1618 204.5,-1618 204.5,-1612 210.5,-1606 216.5,-1606 216.5,-1606 368.5,-1606 368.5,-1606 374.5,-1606 380.5,-1612 380.5,-1618 380.5,-1618 380.5,-1630 380.5,-1630 380.5,-1636 374.5,-1642 368.5,-1642"/>
+<text text-anchor="middle" x="292.5" y="-1627" font-family="sans-serif" font-size="10.00">cas&#45;dsl T161</text>
+<text text-anchor="middle" x="292.5" y="-1616" font-family="sans-serif" font-size="10.00">Public API closure and fixed source</text>
+</g>
+<g id="edge7" class="edge">
+<title>c160&#45;&gt;c161</title>
+<path fill="none" stroke="#596579" d="M330.9,-1681.84C324.59,-1672.5 316.66,-1660.76 309.65,-1650.39"/>
+<polygon fill="#596579" stroke="#596579" points="312.53,-1648.4 304.03,-1642.07 306.73,-1652.32 312.53,-1648.4"/>
+</g>
+<g id="node9" class="node">
+<title>c162</title>
+<path fill="none" stroke="black" d="M466,-1414C466,-1414 367,-1414 367,-1414 361,-1414 355,-1408 355,-1402 355,-1402 355,-1390 355,-1390 355,-1384 361,-1378 367,-1378 367,-1378 466,-1378 466,-1378 472,-1378 478,-1384 478,-1390 478,-1390 478,-1402 478,-1402 478,-1408 472,-1414 466,-1414"/>
+<text text-anchor="middle" x="416.5" y="-1399" font-family="sans-serif" font-size="10.00">cas&#45;dsl T162</text>
+<text text-anchor="middle" x="416.5" y="-1388" font-family="sans-serif" font-size="10.00">Direct public invocation</text>
+</g>
+<g id="edge10" class="edge">
+<title>c161&#45;&gt;c162</title>
+<path fill="none" stroke="#596579" d="M288.9,-1605.92C283.04,-1573.33 275,-1501.29 306.5,-1454 316.81,-1438.52 332.71,-1426.99 349.25,-1418.52"/>
+<polygon fill="#596579" stroke="#596579" points="350.95,-1421.58 358.47,-1414.11 347.93,-1415.26 350.95,-1421.58"/>
+</g>
+<g id="node10" class="node">
+<title>c163</title>
+<path fill="none" stroke="black" d="M456,-1338C456,-1338 377,-1338 377,-1338 371,-1338 365,-1332 365,-1326 365,-1326 365,-1314 365,-1314 365,-1308 371,-1302 377,-1302 377,-1302 456,-1302 456,-1302 462,-1302 468,-1308 468,-1314 468,-1314 468,-1326 468,-1326 468,-1332 462,-1338 456,-1338"/>
+<text text-anchor="middle" x="416.5" y="-1323" font-family="sans-serif" font-size="10.00">cas&#45;dsl T163</text>
+<text text-anchor="middle" x="416.5" y="-1312" font-family="sans-serif" font-size="10.00">Generic evaluation</text>
+</g>
+<g id="edge14" class="edge">
+<title>c161&#45;&gt;c163</title>
+<path fill="none" stroke="#596579" d="M286.34,-1605.8C282.67,-1594.62 278.38,-1579.64 276.5,-1566 269.69,-1516.56 266.06,-1500.37 284.5,-1454 303.36,-1406.55 348.72,-1367.28 380.99,-1344"/>
+<polygon fill="#596579" stroke="#596579" points="383.14,-1346.77 389.3,-1338.15 379.11,-1341.05 383.14,-1346.77"/>
+</g>
+<g id="edge17" class="edge">
+<title>c161&#45;&gt;l_initial</title>
+<path fill="none" stroke="#596579" d="M363.32,-1605.93C409.79,-1594.73 470.67,-1580.05 518.98,-1568.41"/>
+<polygon fill="#596579" stroke="#596579" points="519.87,-1571.79 528.77,-1566.05 518.23,-1564.99 519.87,-1571.79"/>
+</g>
+<g id="node8" class="node">
+<title>ct_conformance</title>
+<path fill="none" stroke="black" d="M502.5,-1490C502.5,-1490 330.5,-1490 330.5,-1490 324.5,-1490 318.5,-1484 318.5,-1478 318.5,-1478 318.5,-1466 318.5,-1466 318.5,-1460 324.5,-1454 330.5,-1454 330.5,-1454 502.5,-1454 502.5,-1454 508.5,-1454 514.5,-1460 514.5,-1466 514.5,-1466 514.5,-1478 514.5,-1478 514.5,-1484 508.5,-1490 502.5,-1490"/>
+<text text-anchor="middle" x="416.5" y="-1475" font-family="sans-serif" font-size="10.00">leaf&#45;contracts 002</text>
+<text text-anchor="middle" x="416.5" y="-1464" font-family="sans-serif" font-size="10.00">T002/T003: real&#45;provider conformance</text>
+</g>
+<g id="edge13" class="edge">
+<title>ct_initial&#45;&gt;ct_conformance</title>
+<path fill="none" stroke="#596579" d="M482.01,-1605.79C469.13,-1579.68 444.55,-1529.87 429.44,-1499.23"/>
+<polygon fill="#596579" stroke="#596579" points="432.45,-1497.43 424.89,-1490.01 426.18,-1500.52 432.45,-1497.43"/>
+</g>
+<g id="edge16" class="edge">
+<title>ct_initial&#45;&gt;l_initial</title>
+<path fill="none" stroke="#596579" d="M515.78,-1605.84C530.64,-1595.75 549.61,-1582.87 565.73,-1571.92"/>
+<polygon fill="#596579" stroke="#596579" points="568.05,-1574.58 574.36,-1566.07 564.12,-1568.79 568.05,-1574.58"/>
+</g>
+<g id="node24" class="node">
+<title>ct_common</title>
+<path fill="none" stroke="black" d="M326.5,-1338C326.5,-1338 134.5,-1338 134.5,-1338 128.5,-1338 122.5,-1332 122.5,-1326 122.5,-1326 122.5,-1314 122.5,-1314 122.5,-1308 128.5,-1302 134.5,-1302 134.5,-1302 326.5,-1302 326.5,-1302 332.5,-1302 338.5,-1308 338.5,-1314 338.5,-1314 338.5,-1326 338.5,-1326 338.5,-1332 332.5,-1338 326.5,-1338"/>
+<text text-anchor="middle" x="230.5" y="-1323" font-family="sans-serif" font-size="10.00">leaf&#45;contracts 001</text>
+<text text-anchor="middle" x="230.5" y="-1312" font-family="sans-serif" font-size="10.00">Advertised common protocol requirements</text>
+</g>
+<g id="edge35" class="edge">
+<title>ct_initial&#45;&gt;ct_common</title>
+<path fill="none" stroke="#596579" d="M456.84,-1605.84C416.48,-1583.79 348.95,-1542.1 306.5,-1490 270.99,-1446.42 248.54,-1383.59 237.88,-1348.1"/>
+<polygon fill="#596579" stroke="#596579" points="241.22,-1347.05 235.06,-1338.43 234.5,-1349.01 241.22,-1347.05"/>
+</g>
+<g id="edge9" class="edge">
+<title>ct_conformance&#45;&gt;c162</title>
+<path fill="none" stroke="#596579" d="M416.5,-1453.84C416.5,-1445.06 416.5,-1434.16 416.5,-1424.27"/>
+<polygon fill="#596579" stroke="#596579" points="420,-1424.07 416.5,-1414.07 413,-1424.07 420,-1424.07"/>
+</g>
+<g id="edge15" class="edge">
+<title>c162&#45;&gt;c163</title>
+<path fill="none" stroke="#596579" d="M416.5,-1377.84C416.5,-1369.06 416.5,-1358.16 416.5,-1348.27"/>
+<polygon fill="#596579" stroke="#596579" points="420,-1348.07 416.5,-1338.07 413,-1348.07 420,-1348.07"/>
+</g>
+<g id="node12" class="node">
+<title>c164</title>
+<path fill="none" stroke="black" d="M470.5,-1262C470.5,-1262 376.5,-1262 376.5,-1262 370.5,-1262 364.5,-1256 364.5,-1250 364.5,-1250 364.5,-1238 364.5,-1238 364.5,-1232 370.5,-1226 376.5,-1226 376.5,-1226 470.5,-1226 470.5,-1226 476.5,-1226 482.5,-1232 482.5,-1238 482.5,-1238 482.5,-1250 482.5,-1250 482.5,-1256 476.5,-1262 470.5,-1262"/>
+<text text-anchor="middle" x="423.5" y="-1247" font-family="sans-serif" font-size="10.00">cas&#45;dsl T164</text>
+<text text-anchor="middle" x="423.5" y="-1236" font-family="sans-serif" font-size="10.00">Actual leaf integration</text>
+</g>
+<g id="edge18" class="edge">
+<title>c163&#45;&gt;c164</title>
+<path fill="none" stroke="#596579" d="M418.12,-1301.84C418.95,-1293.06 419.98,-1282.16 420.92,-1272.27"/>
+<polygon fill="#596579" stroke="#596579" points="424.43,-1272.36 421.89,-1262.07 417.46,-1271.7 424.43,-1272.36"/>
+</g>
+<g id="edge12" class="edge">
+<title>l_initial&#45;&gt;ct_conformance</title>
+<path fill="none" stroke="#596579" d="M557.06,-1529.84C530.49,-1519.1 496.1,-1505.19 467.99,-1493.82"/>
+<polygon fill="#596579" stroke="#596579" points="469.3,-1490.57 458.71,-1490.07 466.67,-1497.06 469.3,-1490.57"/>
+</g>
+<g id="edge11" class="edge">
+<title>l_initial&#45;&gt;c162</title>
+<path fill="none" stroke="#596579" d="M589.4,-1529.72C576.92,-1509.52 554.04,-1476.05 527.5,-1454 510.32,-1439.72 488.96,-1427.7 469.59,-1418.43"/>
+<polygon fill="#596579" stroke="#596579" points="470.81,-1415.14 460.27,-1414.1 467.86,-1421.49 470.81,-1415.14"/>
+</g>
+<g id="edge19" class="edge">
+<title>l_initial&#45;&gt;c164</title>
+<path fill="none" stroke="#596579" d="M593.68,-1529.74C579.07,-1487.94 537.83,-1378.99 480.5,-1302 471.84,-1290.37 460.86,-1278.82 450.85,-1269.19"/>
+<polygon fill="#596579" stroke="#596579" points="453.12,-1266.52 443.44,-1262.23 448.33,-1271.63 453.12,-1266.52"/>
+</g>
+<g id="node19" class="node">
+<title>l_second</title>
+<path fill="none" stroke="black" d="M616,-882C616,-882 455,-882 455,-882 449,-882 443,-876 443,-870 443,-870 443,-858 443,-858 443,-852 449,-846 455,-846 455,-846 616,-846 616,-846 622,-846 628,-852 628,-858 628,-858 628,-870 628,-870 628,-876 622,-882 616,-882"/>
+<text text-anchor="middle" x="535.5" y="-867" font-family="sans-serif" font-size="10.00">leaves 089 T004</text>
+<text text-anchor="middle" x="535.5" y="-856" font-family="sans-serif" font-size="10.00">Independent second representation</text>
+</g>
+<g id="edge28" class="edge">
+<title>l_initial&#45;&gt;l_second</title>
+<path fill="none" stroke="#596579" d="M597.89,-1529.8C589.27,-1438.03 548.73,-1006.01 538.07,-892.42"/>
+<polygon fill="#596579" stroke="#596579" points="541.53,-891.78 537.11,-882.15 534.56,-892.44 541.53,-891.78"/>
 </g>
 <g id="node28" class="node">
-<title>l_release</title>
-<path fill="none" stroke="black" d="M463,-188C463,-188 335,-188 335,-188 329,-188 323,-182 323,-176 323,-176 323,-164 323,-164 323,-158 329,-152 335,-152 335,-152 463,-152 463,-152 469,-152 475,-158 475,-164 475,-164 475,-176 475,-176 475,-182 469,-188 463,-188"/>
-<text text-anchor="middle" x="399" y="-173" font-family="sans-serif" font-size="10.00">leaves 089 T006</text>
-<text text-anchor="middle" x="399" y="-162" font-family="sans-serif" font-size="10.00">Compatible native publication</text>
-</g>
-<g id="edge46" class="edge">
-<title>l_extension&#45;&gt;l_release</title>
-<path fill="none" stroke="#596579" d="M482.15,-303.92C461.66,-294.98 439.72,-282.04 425,-264 409.81,-245.39 403.48,-218.49 400.85,-198.4"/>
-<polygon fill="#596579" stroke="#596579" points="404.32,-197.88 399.76,-188.32 397.36,-198.64 404.32,-197.88"/>
+<title>l_feedback</title>
+<path fill="none" stroke="black" d="M789,-1262C789,-1262 622,-1262 622,-1262 616,-1262 610,-1256 610,-1250 610,-1250 610,-1238 610,-1238 610,-1232 616,-1226 622,-1226 622,-1226 789,-1226 789,-1226 795,-1226 801,-1232 801,-1238 801,-1238 801,-1250 801,-1250 801,-1256 795,-1262 789,-1262"/>
+<text text-anchor="middle" x="705.5" y="-1247" font-family="sans-serif" font-size="10.00">leaves 000 T001/T002/T004</text>
+<text text-anchor="middle" x="705.5" y="-1236" font-family="sans-serif" font-size="10.00">Focused invocation, hooks and core CI</text>
 </g>
 <g id="edge42" class="edge">
-<title>ct_help&#45;&gt;ct_release</title>
-<path fill="none" stroke="#596579" d="M200.32,-379.79C216.06,-353.57 246.14,-303.43 264.5,-272.83"/>
-<polygon fill="#596579" stroke="#596579" points="267.65,-274.38 269.8,-264.01 261.65,-270.78 267.65,-274.38"/>
+<title>l_initial&#45;&gt;l_feedback</title>
+<path fill="none" stroke="#596579" d="M632.13,-1529.87C647.21,-1520.22 663.88,-1506.73 673.5,-1490 713.89,-1419.81 712.11,-1319.9 708.39,-1272.28"/>
+<polygon fill="#596579" stroke="#596579" points="711.86,-1271.8 707.51,-1262.14 704.89,-1272.41 711.86,-1271.8"/>
 </g>
-<g id="edge43" class="edge">
-<title>ct_common&#45;&gt;ct_release</title>
-<path fill="none" stroke="#596579" d="M89.13,-759.6C63,-733.52 19,-681.51 19,-627 19,-627 19,-627 19,-397 19,-316.35 113.84,-278.42 189.19,-261.02"/>
-<polygon fill="#596579" stroke="#596579" points="190.2,-264.38 199.21,-258.8 188.68,-257.55 190.2,-264.38"/>
+<g id="node13" class="node">
+<title>c165</title>
+<path fill="none" stroke="black" d="M482,-1186C482,-1186 365,-1186 365,-1186 359,-1186 353,-1180 353,-1174 353,-1174 353,-1162 353,-1162 353,-1156 359,-1150 365,-1150 365,-1150 482,-1150 482,-1150 488,-1150 494,-1156 494,-1162 494,-1162 494,-1174 494,-1174 494,-1180 488,-1186 482,-1186"/>
+<text text-anchor="middle" x="423.5" y="-1171" font-family="sans-serif" font-size="10.00">cas&#45;dsl T165</text>
+<text text-anchor="middle" x="423.5" y="-1160" font-family="sans-serif" font-size="10.00">Object and arrow transport</text>
 </g>
-<g id="node29" class="node">
-<title>c172</title>
-<path fill="none" stroke="black" stroke-width="3" d="M731,-112C731,-112 613,-112 613,-112 607,-112 601,-106 601,-100 601,-100 601,-88 601,-88 601,-82 607,-76 613,-76 613,-76 731,-76 731,-76 737,-76 743,-82 743,-88 743,-88 743,-100 743,-100 743,-106 737,-112 731,-112"/>
-<text text-anchor="middle" x="672" y="-97" font-family="sans-serif" font-size="10.00">cas&#45;dsl T172</text>
-<text text-anchor="middle" x="672" y="-86" font-family="sans-serif" font-size="10.00">Complete core qualification</text>
+<g id="edge20" class="edge">
+<title>c164&#45;&gt;c165</title>
+<path fill="none" stroke="#596579" d="M423.5,-1225.84C423.5,-1217.06 423.5,-1206.16 423.5,-1196.27"/>
+<polygon fill="#596579" stroke="#596579" points="427,-1196.07 423.5,-1186.07 420,-1196.07 427,-1196.07"/>
 </g>
-<g id="edge47" class="edge">
-<title>c169&#45;&gt;c172</title>
-<path fill="none" stroke="#596579" d="M551.6,-227.79C575.68,-201.23 622.01,-150.13 649.65,-119.65"/>
-<polygon fill="#596579" stroke="#596579" points="652.46,-121.77 656.58,-112.01 647.27,-117.06 652.46,-121.77"/>
+<g id="node14" class="node">
+<title>c166</title>
+<path fill="none" stroke="black" d="M499,-1110C499,-1110 348,-1110 348,-1110 342,-1110 336,-1104 336,-1098 336,-1098 336,-1086 336,-1086 336,-1080 342,-1074 348,-1074 348,-1074 499,-1074 499,-1074 505,-1074 511,-1080 511,-1086 511,-1086 511,-1098 511,-1098 511,-1104 505,-1110 499,-1110"/>
+<text text-anchor="middle" x="423.5" y="-1095" font-family="sans-serif" font-size="10.00">cas&#45;dsl T166</text>
+<text text-anchor="middle" x="423.5" y="-1084" font-family="sans-serif" font-size="10.00">Domain, equality and route checks</text>
 </g>
-<g id="edge48" class="edge">
-<title>c170&#45;&gt;c172</title>
-<path fill="none" stroke="#596579" d="M745.48,-227.79C730.97,-201.57 703.23,-151.43 686.29,-120.83"/>
-<polygon fill="#596579" stroke="#596579" points="689.31,-119.06 681.41,-112.01 683.19,-122.45 689.31,-119.06"/>
+<g id="edge21" class="edge">
+<title>c165&#45;&gt;c166</title>
+<path fill="none" stroke="#596579" d="M423.5,-1149.84C423.5,-1141.06 423.5,-1130.16 423.5,-1120.27"/>
+<polygon fill="#596579" stroke="#596579" points="427,-1120.07 423.5,-1110.07 420,-1120.07 427,-1120.07"/>
 </g>
-<g id="edge36" class="edge">
-<title>f_feedback&#45;&gt;c171</title>
-<path fill="none" stroke="#596579" d="M889,-531.84C889,-523.06 889,-512.16 889,-502.27"/>
-<polygon fill="#596579" stroke="#596579" points="892.5,-502.07 889,-492.07 885.5,-502.07 892.5,-502.07"/>
+<g id="node15" class="node">
+<title>c167</title>
+<path fill="none" stroke="black" d="M499.5,-1034C499.5,-1034 347.5,-1034 347.5,-1034 341.5,-1034 335.5,-1028 335.5,-1022 335.5,-1022 335.5,-1010 335.5,-1010 335.5,-1004 341.5,-998 347.5,-998 347.5,-998 499.5,-998 499.5,-998 505.5,-998 511.5,-1004 511.5,-1010 511.5,-1010 511.5,-1022 511.5,-1022 511.5,-1028 505.5,-1034 499.5,-1034"/>
+<text text-anchor="middle" x="423.5" y="-1019" font-family="sans-serif" font-size="10.00">cas&#45;dsl T167</text>
+<text text-anchor="middle" x="423.5" y="-1008" font-family="sans-serif" font-size="10.00">Product and universal continuation</text>
 </g>
-<g id="edge37" class="edge">
-<title>l_feedback&#45;&gt;c171</title>
-<path fill="none" stroke="#596579" d="M773.85,-687.79C845.68,-672.32 939.29,-639.06 986,-568 994.79,-554.63 993.95,-545.89 986,-532 977.32,-516.84 962.87,-505.31 947.73,-496.73"/>
-<polygon fill="#596579" stroke="#596579" points="949.26,-493.58 938.78,-492.02 946,-499.77 949.26,-493.58"/>
+<g id="edge22" class="edge">
+<title>c166&#45;&gt;c167</title>
+<path fill="none" stroke="#596579" d="M423.5,-1073.84C423.5,-1065.06 423.5,-1054.16 423.5,-1044.27"/>
+<polygon fill="#596579" stroke="#596579" points="427,-1044.07 423.5,-1034.07 420,-1044.07 427,-1044.07"/>
 </g>
-<g id="edge49" class="edge">
-<title>c171&#45;&gt;c172</title>
-<path fill="none" stroke="#596579" d="M889,-455.9C889,-428.06 889,-371.18 889,-323 889,-323 889,-323 889,-245 889,-175.99 813.81,-136.25 751.95,-115.23"/>
-<polygon fill="#596579" stroke="#596579" points="752.75,-111.81 742.15,-112.02 750.57,-118.46 752.75,-111.81"/>
+<g id="node16" class="node">
+<title>c168</title>
+<path fill="none" stroke="black" stroke-width="2" d="M735,-958C735,-958 604,-958 604,-958 598,-958 592,-952 592,-946 592,-946 592,-934 592,-934 592,-928 598,-922 604,-922 604,-922 735,-922 735,-922 741,-922 747,-928 747,-934 747,-934 747,-946 747,-946 747,-952 741,-958 735,-958"/>
+<text text-anchor="middle" x="669.5" y="-943" font-family="sans-serif" font-size="10.00">cas&#45;dsl T168</text>
+<text text-anchor="middle" x="669.5" y="-932" font-family="sans-serif" font-size="10.00">Public session; freeze baseline</text>
 </g>
-<g id="edge45" class="edge">
-<title>ct_release&#45;&gt;l_release</title>
-<path fill="none" stroke="#596579" d="M307.6,-227.84C323.97,-217.66 344.92,-204.63 362.63,-193.62"/>
-<polygon fill="#596579" stroke="#596579" points="364.91,-196.32 371.55,-188.07 361.21,-190.38 364.91,-196.32"/>
-</g>
-<g id="edge50" class="edge">
-<title>l_release&#45;&gt;c172</title>
-<path fill="none" stroke="#596579" d="M461.97,-151.93C502.88,-140.84 556.34,-126.35 599.09,-114.76"/>
-<polygon fill="#596579" stroke="#596579" points="600.13,-118.11 608.87,-112.11 598.3,-111.35 600.13,-118.11"/>
+<g id="edge23" class="edge">
+<title>c167&#45;&gt;c168</title>
+<path fill="none" stroke="#596579" d="M480.25,-997.93C516.72,-986.96 564.27,-972.66 602.58,-961.13"/>
+<polygon fill="#596579" stroke="#596579" points="604.05,-964.34 612.61,-958.11 602.03,-957.64 604.05,-964.34"/>
 </g>
 <g id="node30" class="node">
-<title>downstream</title>
-<path fill="none" stroke="black" d="M770,-36C770,-36 574,-36 574,-36 568,-36 562,-30 562,-24 562,-24 562,-12 562,-12 562,-6 568,0 574,0 574,0 770,0 770,0 776,0 782,-6 782,-12 782,-12 782,-24 782,-24 782,-30 776,-36 770,-36"/>
-<text text-anchor="middle" x="672" y="-21" font-family="sans-serif" font-size="10.00">M4–M8</text>
-<text text-anchor="middle" x="672" y="-10" font-family="sans-serif" font-size="10.00">Complete downstream tasks at their owners</text>
+<title>ct_release</title>
+<path fill="none" stroke="black" d="M305,-578C305,-578 168,-578 168,-578 162,-578 156,-572 156,-566 156,-566 156,-554 156,-554 156,-548 162,-542 168,-542 168,-542 305,-542 305,-542 311,-542 317,-548 317,-554 317,-554 317,-566 317,-566 317,-572 311,-578 305,-578"/>
+<text text-anchor="middle" x="236.5" y="-563" font-family="sans-serif" font-size="10.00">leaf&#45;contracts 002 T006</text>
+<text text-anchor="middle" x="236.5" y="-552" font-family="sans-serif" font-size="10.00">Compatible contract publication</text>
+</g>
+<g id="edge48" class="edge">
+<title>c167&#45;&gt;ct_release</title>
+<path fill="none" stroke="#596579" d="M335.23,-1011.79C237.18,-1002.93 92.5,-971.78 92.5,-865 92.5,-865 92.5,-865 92.5,-711 92.5,-652.53 150.15,-608 192.5,-583.18"/>
+<polygon fill="#596579" stroke="#596579" points="194.31,-586.17 201.27,-578.18 190.85,-580.08 194.31,-586.17"/>
+</g>
+<g id="node18" class="node">
+<title>f_final</title>
+<path fill="none" stroke="black" d="M364.5,-806C364.5,-806 238.5,-806 238.5,-806 232.5,-806 226.5,-800 226.5,-794 226.5,-794 226.5,-782 226.5,-782 226.5,-776 232.5,-770 238.5,-770 238.5,-770 364.5,-770 364.5,-770 370.5,-770 376.5,-776 376.5,-782 376.5,-782 376.5,-794 376.5,-794 376.5,-800 370.5,-806 364.5,-806"/>
+<text text-anchor="middle" x="301.5" y="-791" font-family="sans-serif" font-size="10.00">lean&#45;categories 010</text>
+<text text-anchor="middle" x="301.5" y="-780" font-family="sans-serif" font-size="10.00">T012: final formal publication</text>
+</g>
+<g id="edge25" class="edge">
+<title>c168&#45;&gt;f_final</title>
+<path fill="none" stroke="#596579" d="M591.91,-928.38C543.87,-919.92 481.79,-905.49 430.5,-882 391.71,-864.24 352.74,-834.03 327.95,-812.88"/>
+<polygon fill="#596579" stroke="#596579" points="329.96,-809.99 320.11,-806.08 325.37,-815.28 329.96,-809.99"/>
+</g>
+<g id="edge27" class="edge">
+<title>c168&#45;&gt;l_second</title>
+<path fill="none" stroke="#596579" d="M638.42,-921.84C619.65,-911.47 595.53,-898.15 575.37,-887.02"/>
+<polygon fill="#596579" stroke="#596579" points="576.86,-883.84 566.41,-882.07 573.47,-889.97 576.86,-883.84"/>
+</g>
+<g id="node23" class="node">
+<title>ct_help</title>
+<path fill="none" stroke="black" d="M282.5,-730C282.5,-730 142.5,-730 142.5,-730 136.5,-730 130.5,-724 130.5,-718 130.5,-718 130.5,-706 130.5,-706 130.5,-700 136.5,-694 142.5,-694 142.5,-694 282.5,-694 282.5,-694 288.5,-694 294.5,-700 294.5,-706 294.5,-706 294.5,-718 294.5,-718 294.5,-724 288.5,-730 282.5,-730"/>
+<text text-anchor="middle" x="212.5" y="-715" font-family="sans-serif" font-size="10.00">leaf&#45;contracts 001 T017</text>
+<text text-anchor="middle" x="212.5" y="-704" font-family="sans-serif" font-size="10.00">Generated public language help</text>
+</g>
+<g id="edge34" class="edge">
+<title>c168&#45;&gt;ct_help</title>
+<path fill="none" stroke="#596579" d="M591.81,-930.67C529.23,-922.5 439.62,-907.47 364.5,-882 293.72,-858 254.3,-869.25 214.5,-806 202.25,-786.54 203.01,-759.95 206.1,-740.19"/>
+<polygon fill="#596579" stroke="#596579" points="209.55,-740.74 207.92,-730.27 202.67,-739.47 209.55,-740.74"/>
+</g>
+<g id="node26" class="node">
+<title>c170</title>
+<path fill="none" stroke="black" d="M795,-578C795,-578 628,-578 628,-578 622,-578 616,-572 616,-566 616,-566 616,-554 616,-554 616,-548 622,-542 628,-542 628,-542 795,-542 795,-542 801,-542 807,-548 807,-554 807,-554 807,-566 807,-566 807,-572 801,-578 795,-578"/>
+<text text-anchor="middle" x="711.5" y="-563" font-family="sans-serif" font-size="10.00">cas&#45;dsl T170</text>
+<text text-anchor="middle" x="711.5" y="-552" font-family="sans-serif" font-size="10.00">Atomic context and resource behavior</text>
+</g>
+<g id="edge39" class="edge">
+<title>c168&#45;&gt;c170</title>
+<path fill="none" stroke="#596579" d="M668.94,-921.91C668.07,-894.06 666.5,-837.19 666.5,-789 666.5,-789 666.5,-789 666.5,-711 666.5,-666.05 685.26,-616.61 698.56,-587.21"/>
+<polygon fill="#596579" stroke="#596579" points="701.78,-588.59 702.82,-578.05 695.43,-585.64 701.78,-588.59"/>
+</g>
+<g id="edge41" class="edge">
+<title>c168&#45;&gt;f_feedback</title>
+<path fill="none" stroke="#596579" d="M708.93,-921.84C733.39,-911.19 765,-897.43 790.99,-886.12"/>
+<polygon fill="#596579" stroke="#596579" points="792.51,-889.27 800.29,-882.07 789.72,-882.85 792.51,-889.27"/>
+</g>
+<g id="node29" class="node">
+<title>c171</title>
+<path fill="none" stroke="black" d="M896,-806C896,-806 791,-806 791,-806 785,-806 779,-800 779,-794 779,-794 779,-782 779,-782 779,-776 785,-770 791,-770 791,-770 896,-770 896,-770 902,-770 908,-776 908,-782 908,-782 908,-794 908,-794 908,-800 902,-806 896,-806"/>
+<text text-anchor="middle" x="843.5" y="-791" font-family="sans-serif" font-size="10.00">cas&#45;dsl T171</text>
+<text text-anchor="middle" x="843.5" y="-780" font-family="sans-serif" font-size="10.00">Actual focused feedback</text>
+</g>
+<g id="edge45" class="edge">
+<title>c168&#45;&gt;c171</title>
+<path fill="none" stroke="#596579" d="M680.16,-921.94C693.25,-901.95 717.02,-868.69 743.5,-846 759.4,-832.38 779.02,-820.37 796.67,-810.92"/>
+<polygon fill="#596579" stroke="#596579" points="798.44,-813.95 805.69,-806.22 795.2,-807.74 798.44,-813.95"/>
+</g>
+<g id="edge26" class="edge">
+<title>f_extensions&#45;&gt;f_final</title>
+<path fill="none" stroke="#596579" d="M91,-1377.92C88.68,-1350.1 84.5,-1293.25 84.5,-1245 84.5,-1245 84.5,-1245 84.5,-1167 84.5,-1015.28 217.61,-869.35 275.32,-813.2"/>
+<polygon fill="#596579" stroke="#596579" points="277.84,-815.64 282.62,-806.19 272.99,-810.6 277.84,-815.64"/>
+</g>
+<g id="node21" class="node">
+<title>ct_extension</title>
+<path fill="none" stroke="black" d="M514,-730C514,-730 383,-730 383,-730 377,-730 371,-724 371,-718 371,-718 371,-706 371,-706 371,-700 377,-694 383,-694 383,-694 514,-694 514,-694 520,-694 526,-700 526,-706 526,-706 526,-718 526,-718 526,-724 520,-730 514,-730"/>
+<text text-anchor="middle" x="448.5" y="-715" font-family="sans-serif" font-size="10.00">leaf&#45;contracts 002 T005</text>
+<text text-anchor="middle" x="448.5" y="-704" font-family="sans-serif" font-size="10.00">Extension and lifetime binding</text>
+</g>
+<g id="edge31" class="edge">
+<title>f_final&#45;&gt;ct_extension</title>
+<path fill="none" stroke="#596579" d="M335.59,-769.84C356.37,-759.38 383.12,-745.91 405.36,-734.71"/>
+<polygon fill="#596579" stroke="#596579" points="407.23,-737.69 414.59,-730.07 404.08,-731.44 407.23,-737.69"/>
+</g>
+<g id="node25" class="node">
+<title>c169</title>
+<path fill="none" stroke="black" d="M579,-578C579,-578 406,-578 406,-578 400,-578 394,-572 394,-566 394,-566 394,-554 394,-554 394,-548 400,-542 406,-542 406,-542 579,-542 579,-542 585,-542 591,-548 591,-554 591,-554 591,-566 591,-566 591,-572 585,-578 579,-578"/>
+<text text-anchor="middle" x="492.5" y="-563" font-family="sans-serif" font-size="10.00">cas&#45;dsl T169</text>
+<text text-anchor="middle" x="492.5" y="-552" font-family="sans-serif" font-size="10.00">Frozen extension and substitution trials</text>
+</g>
+<g id="edge37" class="edge">
+<title>f_final&#45;&gt;c169</title>
+<path fill="none" stroke="#596579" d="M376.61,-772.03C440.98,-758.69 525.34,-739.82 538.5,-730 581.36,-698.02 608.29,-664.85 582.5,-618 574.38,-603.24 560.64,-591.77 546.31,-583.11"/>
+<polygon fill="#596579" stroke="#596579" points="547.79,-579.93 537.36,-578.08 544.36,-586.03 547.79,-579.93"/>
 </g>
 <g id="edge51" class="edge">
-<title>c172&#45;&gt;downstream</title>
-<path fill="none" stroke="#596579" d="M672,-75.84C672,-67.06 672,-56.16 672,-46.27"/>
-<polygon fill="#596579" stroke="#596579" points="675.5,-46.07 672,-36.07 668.5,-46.07 675.5,-46.07"/>
+<title>f_final&#45;&gt;ct_release</title>
+<path fill="none" stroke="#596579" d="M305.69,-769.92C309.61,-751.05 313.98,-719.9 307.5,-694 297.44,-653.8 272.67,-612.45 255.23,-586.75"/>
+<polygon fill="#596579" stroke="#596579" points="257.97,-584.57 249.4,-578.34 252.22,-588.55 257.97,-584.57"/>
+</g>
+<g id="node20" class="node">
+<title>ct_second</title>
+<path fill="none" stroke="black" d="M514,-806C514,-806 413,-806 413,-806 407,-806 401,-800 401,-794 401,-794 401,-782 401,-782 401,-776 407,-770 413,-770 413,-770 514,-770 514,-770 520,-770 526,-776 526,-782 526,-782 526,-794 526,-794 526,-800 520,-806 514,-806"/>
+<text text-anchor="middle" x="463.5" y="-791" font-family="sans-serif" font-size="10.00">leaf&#45;contracts 002 T004</text>
+<text text-anchor="middle" x="463.5" y="-780" font-family="sans-serif" font-size="10.00">Public author path trial</text>
+</g>
+<g id="edge29" class="edge">
+<title>l_second&#45;&gt;ct_second</title>
+<path fill="none" stroke="#596579" d="M518.8,-845.84C509.44,-836.22 497.61,-824.06 487.29,-813.46"/>
+<polygon fill="#596579" stroke="#596579" points="489.59,-810.8 480.11,-806.07 484.57,-815.68 489.59,-810.8"/>
+</g>
+<g id="node22" class="node">
+<title>l_extension</title>
+<path fill="none" stroke="black" d="M558,-654C558,-654 433,-654 433,-654 427,-654 421,-648 421,-642 421,-642 421,-630 421,-630 421,-624 427,-618 433,-618 433,-618 558,-618 558,-618 564,-618 570,-624 570,-630 570,-630 570,-642 570,-642 570,-648 564,-654 558,-654"/>
+<text text-anchor="middle" x="495.5" y="-639" font-family="sans-serif" font-size="10.00">leaves 089 T005</text>
+<text text-anchor="middle" x="495.5" y="-628" font-family="sans-serif" font-size="10.00">Unchanged leaf continuation</text>
+</g>
+<g id="edge33" class="edge">
+<title>l_second&#45;&gt;l_extension</title>
+<path fill="none" stroke="#596579" d="M539.53,-845.64C545.98,-814.35 556.21,-746.87 538.5,-694 534.6,-682.36 527.29,-671.2 519.78,-661.89"/>
+<polygon fill="#596579" stroke="#596579" points="522.38,-659.54 513.22,-654.22 517.06,-664.09 522.38,-659.54"/>
+</g>
+<g id="edge30" class="edge">
+<title>ct_second&#45;&gt;ct_extension</title>
+<path fill="none" stroke="#596579" d="M460.02,-769.84C458.22,-760.96 455.99,-749.93 453.96,-739.95"/>
+<polygon fill="#596579" stroke="#596579" points="457.38,-739.18 451.96,-730.07 450.52,-740.57 457.38,-739.18"/>
+</g>
+<g id="edge32" class="edge">
+<title>ct_extension&#45;&gt;l_extension</title>
+<path fill="none" stroke="#596579" d="M459.4,-693.84C465.27,-684.59 472.64,-673 479.18,-662.7"/>
+<polygon fill="#596579" stroke="#596579" points="482.25,-664.39 484.66,-654.07 476.34,-660.63 482.25,-664.39"/>
+</g>
+<g id="edge46" class="edge">
+<title>ct_extension&#45;&gt;ct_release</title>
+<path fill="none" stroke="#596579" d="M433.69,-693.93C415.7,-673.93 383.77,-640.66 351.5,-618 331.81,-604.17 308.28,-591.87 287.64,-582.27"/>
+<polygon fill="#596579" stroke="#596579" points="288.94,-579.01 278.39,-578.05 286.03,-585.38 288.94,-579.01"/>
+</g>
+<g id="edge36" class="edge">
+<title>l_extension&#45;&gt;c169</title>
+<path fill="none" stroke="#596579" d="M494.8,-617.84C494.45,-609.06 494.01,-598.16 493.61,-588.27"/>
+<polygon fill="#596579" stroke="#596579" points="497.09,-587.92 493.19,-578.07 490.1,-588.2 497.09,-587.92"/>
+</g>
+<g id="edge38" class="edge">
+<title>l_extension&#45;&gt;c170</title>
+<path fill="none" stroke="#596579" d="M545.33,-617.93C577.08,-607.05 618.39,-592.9 651.88,-581.43"/>
+<polygon fill="#596579" stroke="#596579" points="653.23,-584.66 661.55,-578.11 650.96,-578.04 653.23,-584.66"/>
+</g>
+<g id="edge47" class="edge">
+<title>l_extension&#45;&gt;ct_release</title>
+<path fill="none" stroke="#596579" d="M435.75,-617.93C397.11,-606.89 346.66,-592.47 306.19,-580.91"/>
+<polygon fill="#596579" stroke="#596579" points="306.97,-577.49 296.39,-578.11 305.05,-584.22 306.97,-577.49"/>
+</g>
+<g id="node31" class="node">
+<title>l_release</title>
+<path fill="none" stroke="black" d="M419.5,-502C419.5,-502 291.5,-502 291.5,-502 285.5,-502 279.5,-496 279.5,-490 279.5,-490 279.5,-478 279.5,-478 279.5,-472 285.5,-466 291.5,-466 291.5,-466 419.5,-466 419.5,-466 425.5,-466 431.5,-472 431.5,-478 431.5,-478 431.5,-490 431.5,-490 431.5,-496 425.5,-502 419.5,-502"/>
+<text text-anchor="middle" x="355.5" y="-487" font-family="sans-serif" font-size="10.00">leaves 089 T006</text>
+<text text-anchor="middle" x="355.5" y="-476" font-family="sans-serif" font-size="10.00">Compatible native publication</text>
+</g>
+<g id="edge53" class="edge">
+<title>l_extension&#45;&gt;l_release</title>
+<path fill="none" stroke="#596579" d="M439.62,-617.98C418.75,-609.1 396.5,-596.18 381.5,-578 366.21,-559.48 359.89,-532.56 357.29,-512.45"/>
+<polygon fill="#596579" stroke="#596579" points="360.76,-511.92 356.22,-502.35 353.8,-512.66 360.76,-511.92"/>
+</g>
+<g id="edge49" class="edge">
+<title>ct_help&#45;&gt;ct_release</title>
+<path fill="none" stroke="#596579" d="M215.25,-693.79C219.39,-667.91 227.26,-618.73 232.18,-588.03"/>
+<polygon fill="#596579" stroke="#596579" points="235.66,-588.43 233.78,-578.01 228.74,-587.33 235.66,-588.43"/>
+</g>
+<g id="edge50" class="edge">
+<title>ct_common&#45;&gt;ct_release</title>
+<path fill="none" stroke="#596579" d="M217.51,-1301.92C174.81,-1244.02 41.5,-1048.56 41.5,-865 41.5,-865 41.5,-865 41.5,-711 41.5,-644.78 113.01,-603.76 169.43,-581.69"/>
+<polygon fill="#596579" stroke="#596579" points="170.93,-584.87 179.05,-578.05 168.46,-578.32 170.93,-584.87"/>
+</g>
+<g id="node32" class="node">
+<title>c172</title>
+<path fill="none" stroke="black" stroke-width="3" d="M687.5,-426C687.5,-426 569.5,-426 569.5,-426 563.5,-426 557.5,-420 557.5,-414 557.5,-414 557.5,-402 557.5,-402 557.5,-396 563.5,-390 569.5,-390 569.5,-390 687.5,-390 687.5,-390 693.5,-390 699.5,-396 699.5,-402 699.5,-402 699.5,-414 699.5,-414 699.5,-420 693.5,-426 687.5,-426"/>
+<text text-anchor="middle" x="628.5" y="-411" font-family="sans-serif" font-size="10.00">cas&#45;dsl T172</text>
+<text text-anchor="middle" x="628.5" y="-400" font-family="sans-serif" font-size="10.00">Complete core qualification</text>
+</g>
+<g id="edge54" class="edge">
+<title>c169&#45;&gt;c172</title>
+<path fill="none" stroke="#596579" d="M508.1,-541.79C532.18,-515.23 578.51,-464.13 606.15,-433.65"/>
+<polygon fill="#596579" stroke="#596579" points="608.96,-435.77 613.08,-426.01 603.77,-431.06 608.96,-435.77"/>
+</g>
+<g id="edge55" class="edge">
+<title>c170&#45;&gt;c172</title>
+<path fill="none" stroke="#596579" d="M701.98,-541.79C687.47,-515.57 659.73,-465.43 642.79,-434.83"/>
+<polygon fill="#596579" stroke="#596579" points="645.81,-433.06 637.91,-426.01 639.69,-436.45 645.81,-433.06"/>
+</g>
+<g id="edge43" class="edge">
+<title>f_feedback&#45;&gt;c171</title>
+<path fill="none" stroke="#596579" d="M840.43,-845.84C840.9,-837.06 841.49,-826.16 842.03,-816.27"/>
+<polygon fill="#596579" stroke="#596579" points="845.53,-816.24 842.58,-806.07 838.54,-815.87 845.53,-816.24"/>
+</g>
+<g id="edge44" class="edge">
+<title>l_feedback&#45;&gt;c171</title>
+<path fill="none" stroke="#596579" d="M722.7,-1225.79C747.01,-1199.55 788.5,-1146.87 788.5,-1093 788.5,-1093 788.5,-1093 788.5,-1015 788.5,-926.56 900.49,-962.77 936.5,-882 943.01,-867.39 944.32,-859.96 936.5,-846 928.22,-831.22 914.38,-819.81 899.87,-811.22"/>
+<polygon fill="#596579" stroke="#596579" points="901.24,-807.98 890.79,-806.23 897.87,-814.12 901.24,-807.98"/>
+</g>
+<g id="edge56" class="edge">
+<title>c171&#45;&gt;c172</title>
+<path fill="none" stroke="#596579" d="M843.88,-769.9C844.46,-742.06 845.5,-685.18 845.5,-637 845.5,-637 845.5,-637 845.5,-559 845.5,-489.99 770.31,-450.25 708.45,-429.23"/>
+<polygon fill="#596579" stroke="#596579" points="709.25,-425.81 698.65,-426.02 707.07,-432.46 709.25,-425.81"/>
+</g>
+<g id="edge52" class="edge">
+<title>ct_release&#45;&gt;l_release</title>
+<path fill="none" stroke="#596579" d="M264.1,-541.84C280.47,-531.66 301.42,-518.63 319.13,-507.62"/>
+<polygon fill="#596579" stroke="#596579" points="321.41,-510.32 328.05,-502.07 317.71,-504.38 321.41,-510.32"/>
+</g>
+<g id="edge57" class="edge">
+<title>l_release&#45;&gt;c172</title>
+<path fill="none" stroke="#596579" d="M418.47,-465.93C459.38,-454.84 512.84,-440.35 555.59,-428.76"/>
+<polygon fill="#596579" stroke="#596579" points="556.63,-432.11 565.37,-426.11 554.8,-425.35 556.63,-432.11"/>
+</g>
+<g id="node34" class="node">
+<title>primitive_mono</title>
+<path fill="none" stroke="black" d="M676,-350C676,-350 581,-350 581,-350 575,-350 569,-344 569,-338 569,-338 569,-321 569,-321 569,-315 575,-309 581,-309 581,-309 676,-309 676,-309 682,-309 688,-315 688,-321 688,-321 688,-338 688,-338 688,-344 682,-350 676,-350"/>
+<text text-anchor="middle" x="628.5" y="-338" font-family="sans-serif" font-size="10.00">T174</text>
+<text text-anchor="middle" x="628.5" y="-327" font-family="sans-serif" font-size="10.00">formal005 T192–T194</text>
+<text text-anchor="middle" x="628.5" y="-316" font-family="sans-serif" font-size="10.00">leaves006 T010–T012</text>
+</g>
+<g id="edge58" class="edge">
+<title>c172&#45;&gt;primitive_mono</title>
+<path fill="none" stroke="#596579" d="M628.5,-389.64C628.5,-381.03 628.5,-370.38 628.5,-360.5"/>
+<polygon fill="#596579" stroke="#596579" points="632,-360.22 628.5,-350.22 625,-360.22 632,-360.22"/>
+</g>
+<g id="node33" class="node">
+<title>downstream</title>
+<path fill="none" stroke="black" d="M726.5,-36C726.5,-36 530.5,-36 530.5,-36 524.5,-36 518.5,-30 518.5,-24 518.5,-24 518.5,-12 518.5,-12 518.5,-6 524.5,0 530.5,0 530.5,0 726.5,0 726.5,0 732.5,0 738.5,-6 738.5,-12 738.5,-12 738.5,-24 738.5,-24 738.5,-30 732.5,-36 726.5,-36"/>
+<text text-anchor="middle" x="628.5" y="-21" font-family="sans-serif" font-size="10.00">M4–M8</text>
+<text text-anchor="middle" x="628.5" y="-10" font-family="sans-serif" font-size="10.00">Complete downstream tasks at their owners</text>
+</g>
+<g id="node35" class="node">
+<title>primitive_factors</title>
+<path fill="none" stroke="black" d="M676,-269C676,-269 581,-269 581,-269 575,-269 569,-263 569,-257 569,-257 569,-240 569,-240 569,-234 575,-228 581,-228 581,-228 676,-228 676,-228 682,-228 688,-234 688,-240 688,-240 688,-257 688,-257 688,-263 682,-269 676,-269"/>
+<text text-anchor="middle" x="628.5" y="-257" font-family="sans-serif" font-size="10.00">T175</text>
+<text text-anchor="middle" x="628.5" y="-246" font-family="sans-serif" font-size="10.00">formal001 T434–T436</text>
+<text text-anchor="middle" x="628.5" y="-235" font-family="sans-serif" font-size="10.00">leaves001 T022–T024</text>
+</g>
+<g id="edge59" class="edge">
+<title>primitive_mono&#45;&gt;primitive_factors</title>
+<path fill="none" stroke="#596579" d="M628.5,-308.97C628.5,-300.05 628.5,-289.27 628.5,-279.36"/>
+<polygon fill="#596579" stroke="#596579" points="632,-279.08 628.5,-269.08 625,-279.08 632,-279.08"/>
+</g>
+<g id="node36" class="node">
+<title>subobjects</title>
+<path fill="none" stroke="black" d="M718.5,-188C718.5,-188 642.5,-188 642.5,-188 636.5,-188 630.5,-182 630.5,-176 630.5,-176 630.5,-164 630.5,-164 630.5,-158 636.5,-152 642.5,-152 642.5,-152 718.5,-152 718.5,-152 724.5,-152 730.5,-158 730.5,-164 730.5,-164 730.5,-176 730.5,-176 730.5,-182 724.5,-188 718.5,-188"/>
+<text text-anchor="middle" x="680.5" y="-173" font-family="sans-serif" font-size="10.00">T013</text>
+<text text-anchor="middle" x="680.5" y="-162" font-family="sans-serif" font-size="10.00">Full Subobjects@0</text>
+</g>
+<g id="edge60" class="edge">
+<title>primitive_factors&#45;&gt;subobjects</title>
+<path fill="none" stroke="#596579" d="M641.89,-227.8C648.36,-218.28 656.21,-206.74 663.13,-196.55"/>
+<polygon fill="#596579" stroke="#596579" points="666.19,-198.27 668.92,-188.04 660.4,-194.34 666.19,-198.27"/>
+</g>
+<g id="node37" class="node">
+<title>slices</title>
+<path fill="none" stroke="black" d="M617.5,-112C617.5,-112 517.5,-112 517.5,-112 511.5,-112 505.5,-106 505.5,-100 505.5,-100 505.5,-88 505.5,-88 505.5,-82 511.5,-76 517.5,-76 517.5,-76 617.5,-76 617.5,-76 623.5,-76 629.5,-82 629.5,-88 629.5,-88 629.5,-100 629.5,-100 629.5,-106 623.5,-112 617.5,-112"/>
+<text text-anchor="middle" x="567.5" y="-97" font-family="sans-serif" font-size="10.00">T127 / T135</text>
+<text text-anchor="middle" x="567.5" y="-86" font-family="sans-serif" font-size="10.00">Full Slice / Quotients@0</text>
+</g>
+<g id="edge61" class="edge">
+<title>primitive_factors&#45;&gt;slices</title>
+<path fill="none" stroke="#596579" d="M620.65,-227.88C609.84,-200.84 590.33,-152.06 578.19,-121.72"/>
+<polygon fill="#596579" stroke="#596579" points="581.34,-120.18 574.38,-112.2 574.84,-122.78 581.34,-120.18"/>
+</g>
+<g id="node38" class="node">
+<title>finite_sets</title>
+<path fill="none" stroke="black" d="M712,-112C712,-112 667,-112 667,-112 661,-112 655,-106 655,-100 655,-100 655,-88 655,-88 655,-82 661,-76 667,-76 667,-76 712,-76 712,-76 718,-76 724,-82 724,-88 724,-88 724,-100 724,-100 724,-106 718,-112 712,-112"/>
+<text text-anchor="middle" x="689.5" y="-97" font-family="sans-serif" font-size="10.00">T007</text>
+<text text-anchor="middle" x="689.5" y="-86" font-family="sans-serif" font-size="10.00">Full Sets@1</text>
+</g>
+<g id="edge62" class="edge">
+<title>subobjects&#45;&gt;finite_sets</title>
+<path fill="none" stroke="#596579" d="M682.59,-151.84C683.66,-143.06 684.98,-132.16 686.18,-122.27"/>
+<polygon fill="#596579" stroke="#596579" points="689.69,-122.42 687.42,-112.07 682.74,-121.57 689.69,-122.42"/>
+</g>
+<g id="edge64" class="edge">
+<title>slices&#45;&gt;downstream</title>
+<path fill="none" stroke="#596579" d="M581.65,-75.84C589.42,-66.4 599.21,-54.53 607.83,-44.07"/>
+<polygon fill="#596579" stroke="#596579" points="610.77,-46.01 614.43,-36.07 605.37,-41.56 610.77,-46.01"/>
+</g>
+<g id="edge63" class="edge">
+<title>finite_sets&#45;&gt;downstream</title>
+<path fill="none" stroke="#596579" d="M675.35,-75.84C667.58,-66.4 657.79,-54.53 649.17,-44.07"/>
+<polygon fill="#596579" stroke="#596579" points="651.63,-41.56 642.57,-36.07 646.23,-46.01 651.63,-41.56"/>
 </g>
 </g>
 </svg>
