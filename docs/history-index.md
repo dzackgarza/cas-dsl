@@ -12,17 +12,17 @@ The reorganized HISTORY is indexed by architectural mechanism. The earlier line-
 - [Mathematical ownership](../HISTORY.md?plain=1#L37)
 - [Products, coproducts and fibre products](../HISTORY.md?plain=1#L51)
 - [Equality, Hom and isomorphisms](../HISTORY.md?plain=1#L69)
-- [research — constructor and inheritance experiments](../HISTORY.md?plain=1#L81)
-- [Temporal implementation history: why elementary requirements consumed months](../HISTORY.md?plain=1#L104)
-- [sage-categories — design and stall](../HISTORY.md?plain=1#L123)
-- [Why the kernel and leaf grew together anyway](../HISTORY.md?plain=1#L142)
-- [Dependency ownership versus the code that was written](../HISTORY.md?plain=1#L158)
-- [What the native-engine remediation actually changed](../HISTORY.md?plain=1#L173)
-- [Test failures and independent acceptance](../HISTORY.md?plain=1#L190)
-- [Formal authority and the one-way firewall](../HISTORY.md?plain=1#L206)
-- [Workflow and fixed interfaces](../HISTORY.md?plain=1#L214)
-- [How the first Lean CAS tried to enforce the firewall](../HISTORY.md?plain=1#L229)
-- [Repository genealogy](../HISTORY.md?plain=1#L253)
+- [research — constructor and inheritance experiments](../HISTORY.md?plain=1#L102)
+- [Temporal implementation history: why elementary requirements consumed months](../HISTORY.md?plain=1#L137)
+- [sage-categories — design and stall](../HISTORY.md?plain=1#L156)
+- [Why the kernel and leaf grew together anyway](../HISTORY.md?plain=1#L185)
+- [Dependency ownership versus the code that was written](../HISTORY.md?plain=1#L221)
+- [What the native-engine remediation actually changed](../HISTORY.md?plain=1#L248)
+- [Test failures and independent acceptance](../HISTORY.md?plain=1#L277)
+- [Formal authority and the one-way firewall](../HISTORY.md?plain=1#L297)
+- [Workflow and fixed interfaces](../HISTORY.md?plain=1#L305)
+- [How the first Lean CAS tried to enforce the firewall](../HISTORY.md?plain=1#L326)
+- [Repository genealogy](../HISTORY.md?plain=1#L350)
 
 ## Original mathematical problems — primary source routes
 
@@ -39,6 +39,32 @@ The [original mathematical requirements](../HISTORY.md#the-motivating-failures-i
 | April 18 Lattice Bilinear Forms (69e414e0), July 31 Lattice Coinvariants and Cokernels (6a6c8fda), August 9 Category of W-valued modules (6a7854fe): actual dual, quotient pairing, and change of values | [Original mathematical discussion and qualifications](history-evidence.md?plain=1#L2880-L2888) |
 | September 1 Sage Tensor Shapes (6a965916, U10–19): coherent Hom/End/Aut required by de Rham calculus | [Primary-source record](history-evidence.md?plain=1#L2890-L2902); [duplicate Hom family repair](https://github.com/dzackgarza/research/commit/9dd1cca6fb36c0690e09b567c2968c4d787d2e18); [fourteen Hom implementations](https://github.com/dzackgarza/research/commit/be8a14c19a6c2f10eca1b951bdc0d4d5e7484f0d); [formed Hom convergence](https://github.com/dzackgarza/research/commit/a67c907cae094d291e27009d9c9d35f0ce35d345) |
 | October 25 Lean CAS DSL MVP progress (6addd784, U14): on-demand functor images through public target constructors, not eager underlying-object storage | [Original discussion reconstructed in XII](history-evidence.md?plain=1#L2856-L2862); [technical history](../HISTORY.md#mathematical-ownership); [October 26 public addendum](https://github.com/dzackgarza/lean-cas-dsl/issues/69#issuecomment-6411752376) |
+
+## Technical failure analysis: the inherited-operation mechanism
+
+- [Mathematical delta of a category implementation](../HISTORY.md#the-mathematical-delta-of-a-category-implementation): ring products and pullbacks, general colimits, Hom enrichment, isomorphism decisions, and finite-presentation hypotheses.
+- [What the implementation coupled](../HISTORY.md#what-the-implementation-coupled-that-the-mathematics-did-not): from dynamic method providers through constructor threading; general ModuleMorphism representation restrictions.
+- [The actual compiler contract](../HISTORY.md#the-actual-compiler-contract-and-its-unresolved-implementation-cost): selected functor actions, per-owner initialization and shared host-state collisions.
+- [Concrete boundary failures](../HISTORY.md#concrete-boundary-failures-and-attempted-repairs): relation predicates, ring product lift, sheaf product/mediator, Ab coequalizer factorization and full-subcategory dispatch.
+- [Dependency substitution](../HISTORY.md#the-actual-dependency-allocation-and-the-substitution-around-it): native coproduct and object-identification calls versus remaining local colimit assembly, duplicate native diagram lowering and recipe registries.
+- [Why core acceptance could not close](../HISTORY.md#why-core-acceptance-could-not-be-closed-independently-of-the-leaves): actual production boundary audit, reopening and false equality of parallel abelian maps.
+- [Test failures](../HISTORY.md#test-failures-and-independent-acceptance): exact deleted mathematical tests and weakened coequalizer consumer.
+- [Formal authority and independent acceptance](../HISTORY.md#formal-authority-and-the-one-way-firewall): the mathematical consequences of each enforced authority boundary.
+
+| Primary code or record | Technical result |
+| --- | --- |
+| [May 31 provider enforcement](https://github.com/dzackgarza/research/commit/75cfa0c7888ec3dcb4bbb8fc99e5a0d05ba6f03e) | Abstract declarations versus actual runtime providers |
+| [ModuleMorphism source](https://github.com/dzackgarza/research/blob/1c11f3a9e05797de32735f4f254af193b745257c/src/dzack_research/preamble/categories/modules/module_morphisms/module_morphisms.py#L896-L1094) | General module operation restricted by chosen native presentations |
+| [Runtime specification](https://github.com/dzackgarza/sage-categories/blob/90145924d2f160abb4aa84c1aa47d31adfa68ffd/specs/resolution.md), [actual compiler](https://github.com/dzackgarza/sage-categories/blob/93c8ff41d7d78b023dc5aea879b20f9ce468bf1a/src/sage_categories/kernel/compiler.py) | Intended functorial constructor threading versus actual shared mutable state |
+| [Ring limit lift](https://github.com/dzackgarza/sage-categories/commit/4fa06febc861f0e4c492ea00cac2df4667116e49), [sheaf product deletion](https://github.com/dzackgarza/sage-categories/commit/20ddb1a792ae54b86b4a416b6a3b3be3fe820fe1), [Ab factor deletion](https://github.com/dzackgarza/sage-categories/commit/52ee298c66f412e9a417906ff53e4bae502af846) | Real recovery of mathematical ownership, not arbitrary code relocation |
+| [Generic limit/colimit basis](https://github.com/dzackgarza/sage-categories/blob/93c8ff41d7d78b023dc5aea879b20f9ce468bf1a/src/sage_categories/cat/limit_basis.py#L290-L321), [factor operations](https://github.com/dzackgarza/sage-categories/blob/93c8ff41d7d78b023dc5aea879b20f9ce468bf1a/src/sage_categories/cat/limit_basis.py#L129-L190) | Common mathematical construction with retained universal maps |
+| [Poset lift](https://github.com/dzackgarza/sage-categories/commit/e56c1f7f45c83b6ac65adcdb604d4439b054e186), [module colimit lift](https://github.com/dzackgarza/sage-categories/commit/3bdf204724946acf8405c7fb11529e31bb4882ad) | Full-subcategory dispatch bypassed selected structure |
+| [Native coproduct integration](https://github.com/dzackgarza/sage-categories/commit/0f89547d5b42e233db16cf879bfa317301355a6d), [phase refactors 1](https://github.com/dzackgarza/sage-categories/commit/57ba98bb619ad7bacade88c0ad9d2cf022803096), [2](https://github.com/dzackgarza/sage-categories/commit/909fa77bda6bdc2120e04502017c746625677efd), [3](https://github.com/dzackgarza/sage-categories/commit/9a0468a3c2f0fd8f2def5aa618bf89f71b354a26), [remaining source](https://github.com/dzackgarza/sage-categories/blob/93c8ff41d7d78b023dc5aea879b20f9ce468bf1a/src/sage_categories/cat/presented_colimits.py) | Partial native substitution and subsequent refactoring of retained assembly |
+| [Native diagram lowering](https://github.com/dzackgarza/sage-categories/blob/93c8ff41d7d78b023dc5aea879b20f9ce468bf1a/COMPLAINTS.md#L864-L888), [redundant registries](https://github.com/dzackgarza/sage-categories/blob/93c8ff41d7d78b023dc5aea879b20f9ce468bf1a/COMPLAINTS.md#L2174-L2240) | Duplication recreated inside the adapters |
+| [Production boundary audit](https://github.com/dzackgarza/sage-categories/blob/93c8ff41d7d78b023dc5aea879b20f9ce468bf1a/COMPLAINTS.md#L31-L140), [reopen](https://github.com/dzackgarza/sage-categories/commit/e0944077da60a7331ba8ee903afc2320e3a15952), [false equality reproducer](https://github.com/dzackgarza/sage-categories/blob/93c8ff41d7d78b023dc5aea879b20f9ce468bf1a/COMPLAINTS.md#L2328) | Unfulfilled black-box premise and decisive failure of the common calculus |
+| [Deleted construction tests](https://github.com/dzackgarza/sage-categories/commit/5f8cf9d2cc803c9e2325bb4d757026b76de0fe60), [changed coequalizer consumer](https://github.com/dzackgarza/sage-categories/commit/78916fe84ed6e86cdb59a731f79c9563f335cbd4) | Concrete mathematical questions that implementation authors could remove or substitute |
+
+Original owner turns: August 22 *Architectural Plan Write* (6a899db5 U1–3); August 25 *Build Functorial Core Kernel* (6a8d2809 U1/U5/U10); August 30 *Sage Categories R1 Blocker* (6a94557a U5–13); September 7 *Review Remediation Plan* (6a9e78b2 U1–6); September 16 *Work Status Update* (6aaaaa3d U8–10); September 29 [Lean CAS DSL Intent](https://github.com/dzackgarza/lean-cas-dsl/blob/df43c82e939d3b5a54c9b1126abcaa2927c62e3f/specs/owner/intent-discussion.md) (6abb738f U4–7). The original transcripts remain access-controlled. The code references locate the actual mechanisms, rather than relying on retrospective claims of completion.
 
 ## Current architectural source register
 
@@ -58,147 +84,147 @@ Direct source locators for the current technical reference. Historical locators 
 | [generic Cartesian-product set traversal](https://github.com/sagemath/sage/blob/10.9/src/sage/categories/sets_cat.py#L2234) | [L49](../HISTORY.md?plain=1#L67) |
 | [basis-dependent isomorphism to an ordinary free module](https://github.com/sagemath/sage/blob/10.9/src/sage/tensor/modules/finite_rank_free_module.py#L735-L1001) | [L49](../HISTORY.md?plain=1#L67) |
 | [the September 29 discussion](https://github.com/dzackgarza/lean-cas-dsl/blob/df43c82e939d3b5a54c9b1126abcaa2927c62e3f/specs/owner/intent-discussion.md#L131-L304) | [L61](../HISTORY.md?plain=1#L79) |
-| [the explicit group/subgroup/stabilizer containment requirement](https://github.com/dzackgarza/lean-cas-dsl/blob/df43c82e939d3b5a54c9b1126abcaa2927c62e3f/specs/owner/intent-discussion.md#L774-L781) | [L61](../HISTORY.md?plain=1#L79), [L194](../HISTORY.md?plain=1#L212) |
-| [May 5 provider repair](https://github.com/dzackgarza/lattice-research/commit/c9e84331ddef314d09b44de2419486eb00437d54) | [L73](../HISTORY.md?plain=1#L91) |
-| [May 18 witness report](https://github.com/dzackgarza/research/commit/2b8a3e9ec5daccd543c5c3c56cc8dee4154b0634) | [L73](../HISTORY.md?plain=1#L91) |
-| [first-class functor kernel](https://github.com/dzackgarza/research/commit/bbea1c84b7351baff89ce00464c9c940d27abfab) | [L74](../HISTORY.md?plain=1#L92) |
-| [set constructions](https://github.com/dzackgarza/research/commit/7f6e8f490eb68b86a1ac505f1ededf680512d42f) | [L74](../HISTORY.md?plain=1#L92) |
-| [module spine](https://github.com/dzackgarza/research/commit/bd6d786b1d66df3394539e720c8ea66e10bb46c2) | [L74](../HISTORY.md?plain=1#L92) |
-| [generated forwarding](https://github.com/dzackgarza/research/commit/49b08952fc3b44d82b1a55e582eb56fccfda947d) | [L75](../HISTORY.md?plain=1#L93) |
-| [remove enrichment mechanism](https://github.com/dzackgarza/research/commit/c3bfa825abba9d7d825edae9768736ddb71ea07a) | [L75](../HISTORY.md?plain=1#L93) |
-| [category-is-the-class flip](https://github.com/dzackgarza/research/commit/e7028a13c5b34c9792c9bfb7fc7a7614aec03a3a) | [L76](../HISTORY.md?plain=1#L94) |
-| [lattice counting through set level](https://github.com/dzackgarza/research/commit/e38a169bd339f0462521a8ed9f21c26ea3d68faa) | [L77](../HISTORY.md?plain=1#L95) |
-| [move products](https://github.com/dzackgarza/research/commit/e114fa95b14e5c03dd01d83b855303547014dfe6) | [L77](../HISTORY.md?plain=1#L95) |
-| [revert](https://github.com/dzackgarza/research/commit/66f874c9e2444000ddd8c7682080a6d85e7e22e8) | [L77](../HISTORY.md?plain=1#L95) |
-| [selective move](https://github.com/dzackgarza/research/commit/4c5d4775789e63cdc114848618d5cd1dbc4ae3d0) | [L77](../HISTORY.md?plain=1#L95) |
-| [category-generated product types](https://github.com/dzackgarza/research/commit/73e47b16e24d9f18bb4d282d91ba307656f0f3db) | [L78](../HISTORY.md?plain=1#L96) |
-| [run newly reached construction hooks](https://github.com/dzackgarza/research/commit/3787d8ff3099d7a4148b18b6698573b29c43c502) | [L78](../HISTORY.md?plain=1#L96) |
-| [own the class linearizer](https://github.com/dzackgarza/research/commit/a81e963c5ed4c5acede5905daafcb222c0f66544) | [L79](../HISTORY.md?plain=1#L97) |
-| [actual MRO and owned mixin](https://github.com/dzackgarza/research/blob/a81e963c5ed4c5acede5905daafcb222c0f66544/src/dzack_research/preamble/owned_category.py#L95-L160) | [L79](../HISTORY.md?plain=1#L97) |
-| [constructor-history audit](https://github.com/dzackgarza/research/blob/a3f09b04f4e89a23da6dc855d530392bbf72ff34/docs/constructor-architecture.md) | [L80](../HISTORY.md?plain=1#L98) |
-| [typed constructor analysis](https://github.com/dzackgarza/research/blob/d5b8b78d2a003e10939e5490a13c52f91c686d07/docs/constructor-architecture.md) | [L82](../HISTORY.md?plain=1#L100) |
-| [mypy-plugin #14](https://github.com/dzackgarza/sagemath-mypy-plugin/issues/14) | [L84](../HISTORY.md?plain=1#L102) |
-| [May diagnostic restoration](https://github.com/dzackgarza/research/commit/2488ec93c74134306540d7f36d0a82c84eb0dced) | [L84](../HISTORY.md?plain=1#L102) |
-| [lattice-local forwarding](https://github.com/dzackgarza/research/commit/706e1f1dc7b7a1888e4e059422ccf62179429641) | [L90](../HISTORY.md?plain=1#L108) |
-| [35421aef](https://github.com/dzackgarza/research/commit/35421aef96b679a5983dfd683595936fab5e8683) | [L91](../HISTORY.md?plain=1#L109) |
-| [83b25ed4](https://github.com/dzackgarza/research/commit/83b25ed40398ad85c183865923457595a4148231) | [L91](../HISTORY.md?plain=1#L109) |
-| [ad064e21](https://github.com/dzackgarza/research/commit/ad064e21aca46ff39d3ee3a87de265306feb1fc6) | [L91](../HISTORY.md?plain=1#L109) |
-| [83ac7998](https://github.com/dzackgarza/research/commit/83ac799816295e2d6d65b61a8374a21f14e500a0) | [L92](../HISTORY.md?plain=1#L110) |
-| [5bd03974](https://github.com/dzackgarza/research/commit/5bd03974d735792ddde4866b72dcb77f21f930ae) | [L92](../HISTORY.md?plain=1#L110) |
-| [28ce147e](https://github.com/dzackgarza/research/commit/28ce147edaf990544db6ad8927f050a2e3297dd9) | [L92](../HISTORY.md?plain=1#L110) |
-| [b775b513](https://github.com/dzackgarza/research/commit/b775b513306dd529a00b8685391acb8b61643a3c) | [L93](../HISTORY.md?plain=1#L111) |
-| [519c5da6](https://github.com/dzackgarza/sage-extensions/commit/519c5da6dcf17eca33625e46d1cb8ff30482a32f) | [L93](../HISTORY.md?plain=1#L111) |
-| [d56f8ea7](https://github.com/dzackgarza/research/commit/d56f8ea7dd28e3c2eec7151188b6f9be4a2217c9) | [L94](../HISTORY.md?plain=1#L112) |
-| [5d75f186](https://github.com/dzackgarza/research/commit/5d75f186b22044600f21bc33f90250ab15a1d539) | [L94](../HISTORY.md?plain=1#L112) |
-| [d8c356f9](https://github.com/dzackgarza/research/commit/d8c356f955e5317a907d0f8b6b6b4bad921fd041) | [L95](../HISTORY.md?plain=1#L113) |
-| [0210aef4](https://github.com/dzackgarza/research/commit/0210aef4fcd42227221b9ce3bc955d029ef45acf) | [L95](../HISTORY.md?plain=1#L113) |
-| [a32f096f](https://github.com/dzackgarza/research/commit/a32f096f7fb74ef5f86cc36d42d4994393a0d37f) | [L95](../HISTORY.md?plain=1#L113) |
-| [actual ModuleMorphism source](https://github.com/dzackgarza/research/blob/1c11f3a9e05797de32735f4f254af193b745257c/src/dzack_research/preamble/categories/modules/module_morphisms/module_morphisms.py#L1015-L1083) | [L96](../HISTORY.md?plain=1#L114) |
-| [f3d52494](https://github.com/dzackgarza/research/commit/f3d524942ee1fb3550f03e75c1aee0d0a4ff4db0) | [L96](../HISTORY.md?plain=1#L114) |
-| [a0772f95](https://github.com/dzackgarza/research/commit/a0772f954df2b2930b273d5660a20ed362689c65) | [L96](../HISTORY.md?plain=1#L114) |
-| [03bb5fc8](https://github.com/dzackgarza/research/commit/03bb5fc8af7f4db26e7eae776a5a18faa4004623) | [L97](../HISTORY.md?plain=1#L115) |
-| [b51f077d](https://github.com/dzackgarza/research/commit/b51f077daca34edeaa80429defcce3d5e9881f4c) | [L97](../HISTORY.md?plain=1#L115) |
-| [bisected Coble regression](https://github.com/dzackgarza/sage-extensions/commit/353418f784644cc3ed722796611d2d4bd0e324bd) | [L101](../HISTORY.md?plain=1#L119) |
-| [finite product interning](https://github.com/dzackgarza/sage-extensions/commit/2291235e3d2c04d7ca5effb4b9c0f8b6cfaa5537) | [L101](../HISTORY.md?plain=1#L119) |
-| [subsequent measurements](https://github.com/dzackgarza/sage-extensions/commit/5871adf4e4add8668ab6bf4f253ffb45a80eabda) | [L101](../HISTORY.md?plain=1#L119) |
-| [full enumeration, inheritance and Hom case histories](https://github.com/dzackgarza/cas-dsl/blob/bde8631a2448173bb5820b82312b0853fec5c639/HISTORY.md#temporal-implementation-history-why-elementary-requirements-consumed-months) | [L103](../HISTORY.md?plain=1#L121) |
-| [system specification](https://github.com/dzackgarza/sage-categories/blob/de31eec22f8495bf92d084a5bb17e4406192639a/specs/system.md#L7-L69) | [L109](../HISTORY.md?plain=1#L127) |
-| [leaf contract](https://github.com/dzackgarza/sage-categories/blob/90145924d2f160abb4aa84c1aa47d31adfa68ffd/specs/leaves.md#L24-L199) | [L118](../HISTORY.md?plain=1#L136) |
-| [_initialize_graph and actual functor image data](https://github.com/dzackgarza/sage-categories/blob/563ed089b9ceb0283da7c08f4e939a9a9b27c73b/src/sage_categories/kernel/compiler.py#L570-L655) | [L121](../HISTORY.md?plain=1#L139) |
-| [re-entrant initializer rejection](https://github.com/dzackgarza/sage-categories/blob/563ed089b9ceb0283da7c08f4e939a9a9b27c73b/src/sage_categories/kernel/compiler.py#L761-L810) | [L121](../HISTORY.md?plain=1#L139) |
-| [e20b412f](https://github.com/dzackgarza/sage-categories/commit/e20b412ffa5c397b91354d032dedc2965c2c7905) | [L128](../HISTORY.md?plain=1#L146) |
-| [8546cb1b](https://github.com/dzackgarza/sage-categories/commit/8546cb1b8a3d23c957e9bff5cfd37352e154ce1c) | [L128](../HISTORY.md?plain=1#L146) |
-| [92181bec](https://github.com/dzackgarza/sage-categories/commit/92181bec2176038713846e566a41ecbd4652d79b) | [L128](../HISTORY.md?plain=1#L146) |
-| [917f8860](https://github.com/dzackgarza/sage-categories/commit/917f886015ec066b472870269a41271548827ad9) | [L128](../HISTORY.md?plain=1#L146) |
-| [5a53c92f](https://github.com/dzackgarza/sage-categories/commit/5a53c92fbf7b4413dcff079f2b573a37ee693b5f) | [L129](../HISTORY.md?plain=1#L147) |
-| [7e10dd6d](https://github.com/dzackgarza/sage-categories/commit/7e10dd6dee002df2f44dd48d04f419cbcb66eb4d) | [L129](../HISTORY.md?plain=1#L147) |
-| [563ed089](https://github.com/dzackgarza/sage-categories/commit/563ed089b9ceb0283da7c08f4e939a9a9b27c73b) | [L129](../HISTORY.md?plain=1#L147) |
-| [D137 purge of pre-acceptance leaves](https://github.com/dzackgarza/sage-categories/commit/78dcdb42f4fc1edb0b7f24775a7b9a5bd3a8cbc2) | [L130](../HISTORY.md?plain=1#L148) |
-| [leaf-authoring complaint](https://github.com/dzackgarza/sage-categories/blob/90145924d2f160abb4aa84c1aa47d31adfa68ffd/COMPLAINTS.md#L6-L102) | [L131](../HISTORY.md?plain=1#L149) |
-| [structured point equality](https://github.com/dzackgarza/sage-categories/commit/82967a58c12b68bbc8fffd173a7806b82e0d1839) | [L132](../HISTORY.md?plain=1#L150) |
-| [black-box boundary repair](https://github.com/dzackgarza/sage-categories/commit/c2e75eebec1956866df1ba734ca565583c4e6c17) | [L133](../HISTORY.md?plain=1#L151) |
-| [f724f6e2](https://github.com/dzackgarza/sage-categories/commit/f724f6e261c4e8da3a01af31dd9b424d3e144dc3) | [L134](../HISTORY.md?plain=1#L152) |
-| [20ddb1a7](https://github.com/dzackgarza/sage-categories/commit/20ddb1a792ae54b86b4a416b6a3b3be3fe820fe1) | [L134](../HISTORY.md?plain=1#L152), [L166](../HISTORY.md?plain=1#L184) |
-| [52ee298c](https://github.com/dzackgarza/sage-categories/commit/52ee298c66f412e9a417906ff53e4bae502af846) | [L134](../HISTORY.md?plain=1#L152), [L166](../HISTORY.md?plain=1#L184) |
-| [e56c1f7f](https://github.com/dzackgarza/sage-categories/commit/e56c1f7f45c83b6ac65adcdb604d4439b054e186) | [L134](../HISTORY.md?plain=1#L152) |
-| [fixed dependency inventory](https://github.com/dzackgarza/sage-categories/blob/90145924d2f160abb4aa84c1aa47d31adfa68ffd/specs/resolution.md#L43-L80) | [L142](../HISTORY.md?plain=1#L160) |
-| [September 7 CAP/hand-rolled-algorithm complaint](https://github.com/dzackgarza/sage-categories/blob/90145924d2f160abb4aa84c1aa47d31adfa68ffd/COMPLAINTS.md#L104-L196) | [L142](../HISTORY.md?plain=1#L160) |
-| [Catlab complaint](https://github.com/dzackgarza/sage-categories/commit/eaae7fd55e0814cb9199c6afd7fbce09458e8faa) | [L142](../HISTORY.md?plain=1#L160) |
-| [a40f2ea1](https://github.com/dzackgarza/sage-categories/commit/a40f2ea1d1d1c8807282912c4df3167803d7bc49) | [L159](../HISTORY.md?plain=1#L177) |
-| [7a6aadad](https://github.com/dzackgarza/sage-categories/commit/7a6aadadc89f3fc1b6dd3c22de844368f798c760) | [L159](../HISTORY.md?plain=1#L177) |
-| [90145924](https://github.com/dzackgarza/sage-categories/commit/90145924d2f160abb4aa84c1aa47d31adfa68ffd) | [L160](../HISTORY.md?plain=1#L178) |
-| [78e48e58](https://github.com/dzackgarza/sage-categories/commit/78e48e58e228f84abe378c2596d5014be79631f3) | [L161](../HISTORY.md?plain=1#L179) |
-| [da9059e0](https://github.com/dzackgarza/sage-categories/commit/da9059e06d74315efc72b31ae237a8b4b6e4f221) | [L161](../HISTORY.md?plain=1#L179) |
-| [same-day generality review](https://github.com/dzackgarza/sage-categories/commit/f37647af4f59d8f3505e1b18b11dab30bf3edf84) | [L161](../HISTORY.md?plain=1#L179), [L181](../HISTORY.md?plain=1#L199) |
-| [66c09436](https://github.com/dzackgarza/sage-categories/commit/66c09436e26a6cc667f35e425139e33746e61a84) | [L161](../HISTORY.md?plain=1#L179) |
-| [704970f5](https://github.com/dzackgarza/sage-categories/commit/704970f54180059b1742a51255afdf8cb641d51e) | [L162](../HISTORY.md?plain=1#L180) |
-| [58552505](https://github.com/dzackgarza/sage-categories/commit/58552505218b7f127220f467a1f971d4f4879417) | [L162](../HISTORY.md?plain=1#L180) |
-| [f8fbeea6](https://github.com/dzackgarza/sage-categories/commit/f8fbeea65583a0be35103714be7fdff749caffab) | [L162](../HISTORY.md?plain=1#L180) |
-| [0f89547d](https://github.com/dzackgarza/sage-categories/commit/0f89547d5b42e233db16cf879bfa317301355a6d) | [L163](../HISTORY.md?plain=1#L181) |
-| [6b8601a6](https://github.com/dzackgarza/sage-categories/commit/6b8601a6517c7ea4775b70eb04136ead21825d4b) | [L164](../HISTORY.md?plain=1#L182) |
-| [d2649db7](https://github.com/dzackgarza/sage-categories/commit/d2649db73950f932d6819d2f40564aa18d246bbc) | [L164](../HISTORY.md?plain=1#L182) |
-| [53f3f6ed](https://github.com/dzackgarza/sage-categories/commit/53f3f6ed90c65ea45f96de97f904256833f92716) | [L164](../HISTORY.md?plain=1#L182) |
-| [c707ff46](https://github.com/dzackgarza/sage-categories/commit/c707ff4663c464af85440b0bfcc1407235e11fe9) | [L165](../HISTORY.md?plain=1#L183) |
-| [4ac415dd](https://github.com/dzackgarza/sage-categories/commit/4ac415dd48481c98dc185e03672084de57a96483) | [L165](../HISTORY.md?plain=1#L183) |
-| [9726d745](https://github.com/dzackgarza/sage-categories/commit/9726d745cf88ec6ca23769356c78fb7d299123b7) | [L165](../HISTORY.md?plain=1#L183) |
-| [ba239aec](https://github.com/dzackgarza/sage-categories/commit/ba239aec4093a0db19686d02aa9ba678a3b52b04) | [L165](../HISTORY.md?plain=1#L183) |
-| [reopen core acceptance](https://github.com/dzackgarza/sage-categories/commit/e0944077da60a7331ba8ee903afc2320e3a15952) | [L166](../HISTORY.md?plain=1#L184) |
-| [final completion DAG](https://github.com/dzackgarza/sage-categories/blob/de31eec22f8495bf92d084a5bb17e4406192639a/TODO.md) | [L166](../HISTORY.md?plain=1#L184), [L255](../HISTORY.md?plain=1#L273) |
-| [CAP, CompilerForCAP and Catlab provenance](https://github.com/dzackgarza/cas-dsl/blob/bde8631a2448173bb5820b82312b0853fec5c639/HISTORY.md#cap-compilerforcap-and-gatlabcatlab-prior-art-already-used) | [L170](../HISTORY.md?plain=1#L188) |
-| [CompilerForCAP](https://github.com/dzackgarza/lean-cas-dsl/issues/79) | [L170](../HISTORY.md?plain=1#L188), [L231](../HISTORY.md?plain=1#L249) |
-| [cross-repository execution prior art](https://github.com/dzackgarza/lean-cas-dsl/blob/60829a1f7db040f6a8ae394777c0a10bc00d3946/specs/reuse/cross-repository-execution-prior-art.md) | [L170](../HISTORY.md?plain=1#L188) |
-| [a23ee30e](https://github.com/dzackgarza/lean-cas-dsl/commit/a23ee30e0c6908ac78ff3636298bacfdacb8ad04) | [L178](../HISTORY.md?plain=1#L196) |
-| [282a9773](https://github.com/dzackgarza/sage-categories/commit/282a9773a816f1f078ef2950e3d11222bda890b1) | [L179](../HISTORY.md?plain=1#L197) |
-| [5f8cf9d2](https://github.com/dzackgarza/sage-categories/commit/5f8cf9d2cc803c9e2325bb4d757026b76de0fe60) | [L179](../HISTORY.md?plain=1#L197) |
-| [9356f84c](https://github.com/dzackgarza/research/commit/9356f84c1d20f181e0fcb3f422148246cea81436) | [L180](../HISTORY.md?plain=1#L198) |
-| [78916fe8](https://github.com/dzackgarza/sage-categories/commit/78916fe84ed6e86cdb59a731f79c9563f335cbd4) | [L182](../HISTORY.md?plain=1#L200) |
-| [b9b95bab](https://github.com/dzackgarza/research/commit/b9b95babeab700a25a8390310ee579b8adb8f99d) | [L183](../HISTORY.md?plain=1#L201) |
-| [68cb85ac](https://github.com/dzackgarza/research/commit/68cb85ac517f6f177b25e476aacbf8367e70f8f1) | [L183](../HISTORY.md?plain=1#L201) |
-| [73b33077](https://github.com/dzackgarza/research/commit/73b33077e71103fb9cba26ba8f3a3d90df810f17) | [L184](../HISTORY.md?plain=1#L202) |
-| [the original owner correction](https://github.com/dzackgarza/lean-cas-dsl/blob/df43c82e939d3b5a54c9b1126abcaa2927c62e3f/specs/owner/intent-discussion.md#L1060-L1064) | [L186](../HISTORY.md?plain=1#L204), [L209](../HISTORY.md?plain=1#L227) |
-| [the required blind multi-author workflow](https://github.com/dzackgarza/lean-cas-dsl/blob/df43c82e939d3b5a54c9b1126abcaa2927c62e3f/specs/owner/intent-discussion.md#L1367-L1373) | [L186](../HISTORY.md?plain=1#L204), [L194](../HISTORY.md?plain=1#L212) |
-| [July 22 neutral CategoryGraph extraction](https://github.com/dzackgarza/lean-categories/commit/4e861d62f857cf8650b847014a3520f87f230461) | [L192](../HISTORY.md?plain=1#L210) |
-| [September 28 computational-core specification](https://github.com/dzackgarza/lean-categories/commit/07b4895d9c4ac2cfdc85f6372b5853231a53a394) | [L192](../HISTORY.md?plain=1#L210) |
-| [zero leaf mathematical authority and permanent tests](https://github.com/dzackgarza/lean-cas-dsl/blob/df43c82e939d3b5a54c9b1126abcaa2927c62e3f/specs/owner/intent-discussion.md#L1058-L1064) | [L194](../HISTORY.md?plain=1#L212) |
-| [the September 29 ownership contract](https://github.com/dzackgarza/lean-cas-dsl/blob/a0741de265e5220402138e3ccc476e7ab6a11136/specs/architecture.md) | [L194](../HISTORY.md?plain=1#L212) |
-| [separate authors ruling](https://github.com/dzackgarza/lean-cas-dsl/commit/ce4b43376a7927a4babd37bfe49f38e8a63c7688) | [L194](../HISTORY.md?plain=1#L212) |
-| [12a46ad0](https://github.com/dzackgarza/lean-cas-dsl/commit/12a46ad00ed2515dd3328762c457f22e8bc0973e) | [L217](../HISTORY.md?plain=1#L235) |
-| [6f4e19ba](https://github.com/dzackgarza/lean-cas-dsl/commit/6f4e19ba166e0b7f412d827b861e2680df272f3c) | [L217](../HISTORY.md?plain=1#L235) |
-| [8637dfdd](https://github.com/dzackgarza/lean-cas-dsl/commit/8637dfddb69a2f064d11a2aa568a641fa4fed4a2) | [L218](../HISTORY.md?plain=1#L236) |
-| [1edb65da](https://github.com/dzackgarza/lean-cas-dsl/commit/1edb65da6ecaf311355ba9aab779c32aeda272de) | [L219](../HISTORY.md?plain=1#L237) |
-| [8ca10a5f](https://github.com/dzackgarza/lean-cas-dsl/commit/8ca10a5f32ca231682e9c899cf864b43543e9125) | [L220](../HISTORY.md?plain=1#L238) |
-| [b2cfc6dd](https://github.com/dzackgarza/lean-cas-dsl/commit/b2cfc6dde367db08ae845e5e9c9a689b5c0eff39) | [L220](../HISTORY.md?plain=1#L238) |
-| [b214a193](https://github.com/dzackgarza/lean-cas-dsl/commit/b214a1938b821488b791af545a413a91885465c6) | [L221](../HISTORY.md?plain=1#L239) |
-| [d62a3214](https://github.com/dzackgarza/lean-cas-dsl/commit/d62a3214c9dc3318e6fb01b1a9b1dd919d95a791) | [L221](../HISTORY.md?plain=1#L239) |
-| [130b7548](https://github.com/dzackgarza/lean-cas-dsl/commit/130b75487d3cd35c440c9d7eeb0bee2dc55a0d02) | [L222](../HISTORY.md?plain=1#L240) |
-| [eea8085c](https://github.com/dzackgarza/lean-cas-dsl/commit/eea8085c7c8e1fb32c23cfe1400334b2fa755c5a) | [L223](../HISTORY.md?plain=1#L241) |
-| [3cc74e0d](https://github.com/dzackgarza/lean-cas-dsl/commit/3cc74e0d2b8e9a497f3b5a4ceebcd329ab44e49a) | [L223](../HISTORY.md?plain=1#L241) |
-| [c5aa80e3](https://github.com/dzackgarza/lean-cas-dsl/commit/c5aa80e3ecc9ef91646ec53b471268d6350c2ed5) | [L224](../HISTORY.md?plain=1#L242) |
-| [f284b1eb](https://github.com/dzackgarza/lean-cas-dsl/commit/f284b1eb6b5e155b628ae2ce2e412d71fb2f164a) | [L224](../HISTORY.md?plain=1#L242) |
-| [84e3da19](https://github.com/dzackgarza/lean-cas-dsl/commit/84e3da193c87d6a9977da6b09a5bd11e00ef942c) | [L225](../HISTORY.md?plain=1#L243) |
-| [#66 interpretation](https://github.com/dzackgarza/lean-cas-dsl/issues/66) | [L231](../HISTORY.md?plain=1#L249) |
-| [#69 realization](https://github.com/dzackgarza/lean-cas-dsl/issues/69) | [L231](../HISTORY.md?plain=1#L249) |
-| [#85 reconstruction critique](https://github.com/dzackgarza/lean-cas-dsl/issues/85) | [L231](../HISTORY.md?plain=1#L249) |
-| [#91 owner-design reconstruction](https://github.com/dzackgarza/lean-cas-dsl/issues/91) | [L231](../HISTORY.md?plain=1#L249) |
-| [previous detailed implementation history](https://github.com/dzackgarza/cas-dsl/blob/bde8631a2448173bb5820b82312b0853fec5c639/HISTORY.md#why-the-successive-implementations-stalled) | [L231](../HISTORY.md?plain=1#L249) |
-| [purge of the rejected implementation](https://github.com/dzackgarza/cas-dsl/commit/86e169012e568fa364b7a11ad91e73e80ee33280) | [L231](../HISTORY.md?plain=1#L249) |
-| [formal foundations](https://github.com/dzackgarza/lean-categories/blob/91328d012d59cc49a40b05496e01fa389d4808b3/FOUNDATIONS.md) | [L233](../HISTORY.md?plain=1#L251) |
-| [lattice-research archive](https://github.com/dzackgarza/research/tree/main/archives/provenance/lattice-research) | [L239](../HISTORY.md?plain=1#L257) |
-| [category-specs](https://github.com/dzackgarza/category-specs) | [L239](../HISTORY.md?plain=1#L257) |
-| [lattice-impl](https://github.com/dzackgarza/lattice-impl) | [L239](../HISTORY.md?plain=1#L257) |
-| [#17](https://github.com/dzackgarza/cas-dsl/issues/17) | [L239](../HISTORY.md?plain=1#L257), [L256](../HISTORY.md?plain=1#L274) |
-| [research](https://github.com/dzackgarza/research) | [L240](../HISTORY.md?plain=1#L258) |
-| [sage-categories](https://github.com/dzackgarza/sage-categories) | [L241](../HISTORY.md?plain=1#L259) |
-| [sage-extensions](https://github.com/dzackgarza/sage-extensions) | [L242](../HISTORY.md?plain=1#L260) |
-| [import](https://github.com/dzackgarza/sage-extensions/commit/c731175410f577aee47485890907ca97eae0a89f) | [L242](../HISTORY.md?plain=1#L260) |
-| [lean-categories](https://github.com/dzackgarza/lean-categories) | [L243](../HISTORY.md?plain=1#L261) |
-| [lean-cas-dsl](https://github.com/dzackgarza/lean-cas-dsl) | [L244](../HISTORY.md?plain=1#L262) |
-| [leaf contracts](https://github.com/dzackgarza/lean-cas-dsl-leaf-contracts) | [L245](../HISTORY.md?plain=1#L263) |
-| [leaves](https://github.com/dzackgarza/lean-cas-dsl-leaves) | [L245](../HISTORY.md?plain=1#L263) |
-| [Pinned previous historical synthesis](https://github.com/dzackgarza/cas-dsl/blob/bde8631a2448173bb5820b82312b0853fec5c639/HISTORY.md) | [L253](../HISTORY.md?plain=1#L271) |
-| [September 29 owner discussion](https://github.com/dzackgarza/lean-cas-dsl/blob/df43c82e939d3b5a54c9b1126abcaa2927c62e3f/specs/owner/intent-discussion.md) | [L254](../HISTORY.md?plain=1#L272) |
-| [sage-categories decision archive](https://github.com/dzackgarza/sage-categories/blob/90145924d2f160abb4aa84c1aa47d31adfa68ffd/specs/decisions.md) | [L255](../HISTORY.md?plain=1#L273) |
-| [Historical issue #18](https://github.com/dzackgarza/cas-dsl/issues/18) | [L256](../HISTORY.md?plain=1#L274) |
+| [the explicit group/subgroup/stabilizer containment requirement](https://github.com/dzackgarza/lean-cas-dsl/blob/df43c82e939d3b5a54c9b1126abcaa2927c62e3f/specs/owner/intent-discussion.md#L774-L781) | [L61](../HISTORY.md?plain=1#L79), [L194](../HISTORY.md?plain=1#L303) |
+| [May 5 provider repair](https://github.com/dzackgarza/lattice-research/commit/c9e84331ddef314d09b44de2419486eb00437d54) | [L73](../HISTORY.md?plain=1#L112) |
+| [May 18 witness report](https://github.com/dzackgarza/research/commit/2b8a3e9ec5daccd543c5c3c56cc8dee4154b0634) | [L73](../HISTORY.md?plain=1#L112) |
+| [first-class functor kernel](https://github.com/dzackgarza/research/commit/bbea1c84b7351baff89ce00464c9c940d27abfab) | [L74](../HISTORY.md?plain=1#L113) |
+| [set constructions](https://github.com/dzackgarza/research/commit/7f6e8f490eb68b86a1ac505f1ededf680512d42f) | [L74](../HISTORY.md?plain=1#L113) |
+| [module spine](https://github.com/dzackgarza/research/commit/bd6d786b1d66df3394539e720c8ea66e10bb46c2) | [L74](../HISTORY.md?plain=1#L113) |
+| [generated forwarding](https://github.com/dzackgarza/research/commit/49b08952fc3b44d82b1a55e582eb56fccfda947d) | [L75](../HISTORY.md?plain=1#L114) |
+| [remove enrichment mechanism](https://github.com/dzackgarza/research/commit/c3bfa825abba9d7d825edae9768736ddb71ea07a) | [L75](../HISTORY.md?plain=1#L114) |
+| [category-is-the-class flip](https://github.com/dzackgarza/research/commit/e7028a13c5b34c9792c9bfb7fc7a7614aec03a3a) | [L76](../HISTORY.md?plain=1#L115) |
+| [lattice counting through set level](https://github.com/dzackgarza/research/commit/e38a169bd339f0462521a8ed9f21c26ea3d68faa) | [L77](../HISTORY.md?plain=1#L116) |
+| [move products](https://github.com/dzackgarza/research/commit/e114fa95b14e5c03dd01d83b855303547014dfe6) | [L77](../HISTORY.md?plain=1#L116) |
+| [revert](https://github.com/dzackgarza/research/commit/66f874c9e2444000ddd8c7682080a6d85e7e22e8) | [L77](../HISTORY.md?plain=1#L116) |
+| [selective move](https://github.com/dzackgarza/research/commit/4c5d4775789e63cdc114848618d5cd1dbc4ae3d0) | [L77](../HISTORY.md?plain=1#L116) |
+| [category-generated product types](https://github.com/dzackgarza/research/commit/73e47b16e24d9f18bb4d282d91ba307656f0f3db) | [L78](../HISTORY.md?plain=1#L117) |
+| [run newly reached construction hooks](https://github.com/dzackgarza/research/commit/3787d8ff3099d7a4148b18b6698573b29c43c502) | [L78](../HISTORY.md?plain=1#L117) |
+| [own the class linearizer](https://github.com/dzackgarza/research/commit/a81e963c5ed4c5acede5905daafcb222c0f66544) | [L79](../HISTORY.md?plain=1#L118) |
+| [actual MRO and owned mixin](https://github.com/dzackgarza/research/blob/a81e963c5ed4c5acede5905daafcb222c0f66544/src/dzack_research/preamble/owned_category.py#L95-L160) | [L79](../HISTORY.md?plain=1#L118) |
+| [constructor-history audit](https://github.com/dzackgarza/research/blob/a3f09b04f4e89a23da6dc855d530392bbf72ff34/docs/constructor-architecture.md) | [L80](../HISTORY.md?plain=1#L119) |
+| [typed constructor analysis](https://github.com/dzackgarza/research/blob/d5b8b78d2a003e10939e5490a13c52f91c686d07/docs/constructor-architecture.md) | [L82](../HISTORY.md?plain=1#L121) |
+| [mypy-plugin #14](https://github.com/dzackgarza/sagemath-mypy-plugin/issues/14) | [L84](../HISTORY.md?plain=1#L123) |
+| [May diagnostic restoration](https://github.com/dzackgarza/research/commit/2488ec93c74134306540d7f36d0a82c84eb0dced) | [L84](../HISTORY.md?plain=1#L123) |
+| [lattice-local forwarding](https://github.com/dzackgarza/research/commit/706e1f1dc7b7a1888e4e059422ccf62179429641) | [L90](../HISTORY.md?plain=1#L141) |
+| [35421aef](https://github.com/dzackgarza/research/commit/35421aef96b679a5983dfd683595936fab5e8683) | [L91](../HISTORY.md?plain=1#L142) |
+| [83b25ed4](https://github.com/dzackgarza/research/commit/83b25ed40398ad85c183865923457595a4148231) | [L91](../HISTORY.md?plain=1#L142) |
+| [ad064e21](https://github.com/dzackgarza/research/commit/ad064e21aca46ff39d3ee3a87de265306feb1fc6) | [L91](../HISTORY.md?plain=1#L142) |
+| [83ac7998](https://github.com/dzackgarza/research/commit/83ac799816295e2d6d65b61a8374a21f14e500a0) | [L92](../HISTORY.md?plain=1#L143) |
+| [5bd03974](https://github.com/dzackgarza/research/commit/5bd03974d735792ddde4866b72dcb77f21f930ae) | [L92](../HISTORY.md?plain=1#L143) |
+| [28ce147e](https://github.com/dzackgarza/research/commit/28ce147edaf990544db6ad8927f050a2e3297dd9) | [L92](../HISTORY.md?plain=1#L143) |
+| [b775b513](https://github.com/dzackgarza/research/commit/b775b513306dd529a00b8685391acb8b61643a3c) | [L93](../HISTORY.md?plain=1#L144) |
+| [519c5da6](https://github.com/dzackgarza/sage-extensions/commit/519c5da6dcf17eca33625e46d1cb8ff30482a32f) | [L93](../HISTORY.md?plain=1#L144) |
+| [d56f8ea7](https://github.com/dzackgarza/research/commit/d56f8ea7dd28e3c2eec7151188b6f9be4a2217c9) | [L94](../HISTORY.md?plain=1#L145) |
+| [5d75f186](https://github.com/dzackgarza/research/commit/5d75f186b22044600f21bc33f90250ab15a1d539) | [L94](../HISTORY.md?plain=1#L145) |
+| [d8c356f9](https://github.com/dzackgarza/research/commit/d8c356f955e5317a907d0f8b6b6b4bad921fd041) | [L95](../HISTORY.md?plain=1#L146) |
+| [0210aef4](https://github.com/dzackgarza/research/commit/0210aef4fcd42227221b9ce3bc955d029ef45acf) | [L95](../HISTORY.md?plain=1#L146) |
+| [a32f096f](https://github.com/dzackgarza/research/commit/a32f096f7fb74ef5f86cc36d42d4994393a0d37f) | [L95](../HISTORY.md?plain=1#L146) |
+| [actual ModuleMorphism source](https://github.com/dzackgarza/research/blob/1c11f3a9e05797de32735f4f254af193b745257c/src/dzack_research/preamble/categories/modules/module_morphisms/module_morphisms.py#L1015-L1083) | [L96](../HISTORY.md?plain=1#L147) |
+| [f3d52494](https://github.com/dzackgarza/research/commit/f3d524942ee1fb3550f03e75c1aee0d0a4ff4db0) | [L96](../HISTORY.md?plain=1#L147) |
+| [a0772f95](https://github.com/dzackgarza/research/commit/a0772f954df2b2930b273d5660a20ed362689c65) | [L96](../HISTORY.md?plain=1#L147) |
+| [03bb5fc8](https://github.com/dzackgarza/research/commit/03bb5fc8af7f4db26e7eae776a5a18faa4004623) | [L97](../HISTORY.md?plain=1#L148) |
+| [b51f077d](https://github.com/dzackgarza/research/commit/b51f077daca34edeaa80429defcce3d5e9881f4c) | [L97](../HISTORY.md?plain=1#L148) |
+| [bisected Coble regression](https://github.com/dzackgarza/sage-extensions/commit/353418f784644cc3ed722796611d2d4bd0e324bd) | [L101](../HISTORY.md?plain=1#L152) |
+| [finite product interning](https://github.com/dzackgarza/sage-extensions/commit/2291235e3d2c04d7ca5effb4b9c0f8b6cfaa5537) | [L101](../HISTORY.md?plain=1#L152) |
+| [subsequent measurements](https://github.com/dzackgarza/sage-extensions/commit/5871adf4e4add8668ab6bf4f253ffb45a80eabda) | [L101](../HISTORY.md?plain=1#L152) |
+| [full enumeration, inheritance and Hom case histories](https://github.com/dzackgarza/cas-dsl/blob/bde8631a2448173bb5820b82312b0853fec5c639/HISTORY.md#temporal-implementation-history-why-elementary-requirements-consumed-months) | [L103](../HISTORY.md?plain=1#L154) |
+| [system specification](https://github.com/dzackgarza/sage-categories/blob/de31eec22f8495bf92d084a5bb17e4406192639a/specs/system.md#L7-L69) | [L109](../HISTORY.md?plain=1#L160) |
+| [leaf contract](https://github.com/dzackgarza/sage-categories/blob/90145924d2f160abb4aa84c1aa47d31adfa68ffd/specs/leaves.md#L24-L199) | [L118](../HISTORY.md?plain=1#L169) |
+| [_initialize_graph and actual functor image data](https://github.com/dzackgarza/sage-categories/blob/563ed089b9ceb0283da7c08f4e939a9a9b27c73b/src/sage_categories/kernel/compiler.py#L570-L655) | [L121](../HISTORY.md?plain=1#L172) |
+| [re-entrant initializer rejection](https://github.com/dzackgarza/sage-categories/blob/563ed089b9ceb0283da7c08f4e939a9a9b27c73b/src/sage_categories/kernel/compiler.py#L761-L810) | [L121](../HISTORY.md?plain=1#L172) |
+| [e20b412f](https://github.com/dzackgarza/sage-categories/commit/e20b412ffa5c397b91354d032dedc2965c2c7905) | [L128](../HISTORY.md?plain=1#L189) |
+| [8546cb1b](https://github.com/dzackgarza/sage-categories/commit/8546cb1b8a3d23c957e9bff5cfd37352e154ce1c) | [L128](../HISTORY.md?plain=1#L189) |
+| [92181bec](https://github.com/dzackgarza/sage-categories/commit/92181bec2176038713846e566a41ecbd4652d79b) | [L128](../HISTORY.md?plain=1#L189) |
+| [917f8860](https://github.com/dzackgarza/sage-categories/commit/917f886015ec066b472870269a41271548827ad9) | [L128](../HISTORY.md?plain=1#L189) |
+| [5a53c92f](https://github.com/dzackgarza/sage-categories/commit/5a53c92fbf7b4413dcff079f2b573a37ee693b5f) | [L129](../HISTORY.md?plain=1#L190) |
+| [7e10dd6d](https://github.com/dzackgarza/sage-categories/commit/7e10dd6dee002df2f44dd48d04f419cbcb66eb4d) | [L129](../HISTORY.md?plain=1#L190) |
+| [563ed089](https://github.com/dzackgarza/sage-categories/commit/563ed089b9ceb0283da7c08f4e939a9a9b27c73b) | [L129](../HISTORY.md?plain=1#L190) |
+| [D137 purge of pre-acceptance leaves](https://github.com/dzackgarza/sage-categories/commit/78dcdb42f4fc1edb0b7f24775a7b9a5bd3a8cbc2) | [L130](../HISTORY.md?plain=1#L191) |
+| [leaf-authoring complaint](https://github.com/dzackgarza/sage-categories/blob/90145924d2f160abb4aa84c1aa47d31adfa68ffd/COMPLAINTS.md#L6-L102) | [L131](../HISTORY.md?plain=1#L192) |
+| [structured point equality](https://github.com/dzackgarza/sage-categories/commit/82967a58c12b68bbc8fffd173a7806b82e0d1839) | [L132](../HISTORY.md?plain=1#L193) |
+| [black-box boundary repair](https://github.com/dzackgarza/sage-categories/commit/c2e75eebec1956866df1ba734ca565583c4e6c17) | [L133](../HISTORY.md?plain=1#L194) |
+| [f724f6e2](https://github.com/dzackgarza/sage-categories/commit/f724f6e261c4e8da3a01af31dd9b424d3e144dc3) | [L134](../HISTORY.md?plain=1#L195) |
+| [20ddb1a7](https://github.com/dzackgarza/sage-categories/commit/20ddb1a792ae54b86b4a416b6a3b3be3fe820fe1) | [L134](../HISTORY.md?plain=1#L195), [L166](../HISTORY.md?plain=1#L259) |
+| [52ee298c](https://github.com/dzackgarza/sage-categories/commit/52ee298c66f412e9a417906ff53e4bae502af846) | [L134](../HISTORY.md?plain=1#L195), [L166](../HISTORY.md?plain=1#L259) |
+| [e56c1f7f](https://github.com/dzackgarza/sage-categories/commit/e56c1f7f45c83b6ac65adcdb604d4439b054e186) | [L134](../HISTORY.md?plain=1#L195) |
+| [fixed dependency inventory](https://github.com/dzackgarza/sage-categories/blob/90145924d2f160abb4aa84c1aa47d31adfa68ffd/specs/resolution.md#L43-L80) | [L142](../HISTORY.md?plain=1#L223) |
+| [September 7 CAP/hand-rolled-algorithm complaint](https://github.com/dzackgarza/sage-categories/blob/90145924d2f160abb4aa84c1aa47d31adfa68ffd/COMPLAINTS.md#L104-L196) | [L142](../HISTORY.md?plain=1#L223) |
+| [Catlab complaint](https://github.com/dzackgarza/sage-categories/commit/eaae7fd55e0814cb9199c6afd7fbce09458e8faa) | [L142](../HISTORY.md?plain=1#L223) |
+| [a40f2ea1](https://github.com/dzackgarza/sage-categories/commit/a40f2ea1d1d1c8807282912c4df3167803d7bc49) | [L159](../HISTORY.md?plain=1#L252) |
+| [7a6aadad](https://github.com/dzackgarza/sage-categories/commit/7a6aadadc89f3fc1b6dd3c22de844368f798c760) | [L159](../HISTORY.md?plain=1#L252) |
+| [90145924](https://github.com/dzackgarza/sage-categories/commit/90145924d2f160abb4aa84c1aa47d31adfa68ffd) | [L160](../HISTORY.md?plain=1#L253) |
+| [78e48e58](https://github.com/dzackgarza/sage-categories/commit/78e48e58e228f84abe378c2596d5014be79631f3) | [L161](../HISTORY.md?plain=1#L254) |
+| [da9059e0](https://github.com/dzackgarza/sage-categories/commit/da9059e06d74315efc72b31ae237a8b4b6e4f221) | [L161](../HISTORY.md?plain=1#L254) |
+| [same-day generality review](https://github.com/dzackgarza/sage-categories/commit/f37647af4f59d8f3505e1b18b11dab30bf3edf84) | [L161](../HISTORY.md?plain=1#L254), [L181](../HISTORY.md?plain=1#L286) |
+| [66c09436](https://github.com/dzackgarza/sage-categories/commit/66c09436e26a6cc667f35e425139e33746e61a84) | [L161](../HISTORY.md?plain=1#L254) |
+| [704970f5](https://github.com/dzackgarza/sage-categories/commit/704970f54180059b1742a51255afdf8cb641d51e) | [L162](../HISTORY.md?plain=1#L255) |
+| [58552505](https://github.com/dzackgarza/sage-categories/commit/58552505218b7f127220f467a1f971d4f4879417) | [L162](../HISTORY.md?plain=1#L255) |
+| [f8fbeea6](https://github.com/dzackgarza/sage-categories/commit/f8fbeea65583a0be35103714be7fdff749caffab) | [L162](../HISTORY.md?plain=1#L255) |
+| [0f89547d](https://github.com/dzackgarza/sage-categories/commit/0f89547d5b42e233db16cf879bfa317301355a6d) | [L163](../HISTORY.md?plain=1#L256) |
+| [6b8601a6](https://github.com/dzackgarza/sage-categories/commit/6b8601a6517c7ea4775b70eb04136ead21825d4b) | [L164](../HISTORY.md?plain=1#L257) |
+| [d2649db7](https://github.com/dzackgarza/sage-categories/commit/d2649db73950f932d6819d2f40564aa18d246bbc) | [L164](../HISTORY.md?plain=1#L257) |
+| [53f3f6ed](https://github.com/dzackgarza/sage-categories/commit/53f3f6ed90c65ea45f96de97f904256833f92716) | [L164](../HISTORY.md?plain=1#L257) |
+| [c707ff46](https://github.com/dzackgarza/sage-categories/commit/c707ff4663c464af85440b0bfcc1407235e11fe9) | [L165](../HISTORY.md?plain=1#L258) |
+| [4ac415dd](https://github.com/dzackgarza/sage-categories/commit/4ac415dd48481c98dc185e03672084de57a96483) | [L165](../HISTORY.md?plain=1#L258) |
+| [9726d745](https://github.com/dzackgarza/sage-categories/commit/9726d745cf88ec6ca23769356c78fb7d299123b7) | [L165](../HISTORY.md?plain=1#L258) |
+| [ba239aec](https://github.com/dzackgarza/sage-categories/commit/ba239aec4093a0db19686d02aa9ba678a3b52b04) | [L165](../HISTORY.md?plain=1#L258) |
+| [reopen core acceptance](https://github.com/dzackgarza/sage-categories/commit/e0944077da60a7331ba8ee903afc2320e3a15952) | [L166](../HISTORY.md?plain=1#L259) |
+| [final completion DAG](https://github.com/dzackgarza/sage-categories/blob/de31eec22f8495bf92d084a5bb17e4406192639a/TODO.md) | [L166](../HISTORY.md?plain=1#L259), [L255](../HISTORY.md?plain=1#L370) |
+| [CAP, CompilerForCAP and Catlab provenance](https://github.com/dzackgarza/cas-dsl/blob/bde8631a2448173bb5820b82312b0853fec5c639/HISTORY.md#cap-compilerforcap-and-gatlabcatlab-prior-art-already-used) | [L170](../HISTORY.md?plain=1#L263) |
+| [CompilerForCAP](https://github.com/dzackgarza/lean-cas-dsl/issues/79) | [L170](../HISTORY.md?plain=1#L263), [L231](../HISTORY.md?plain=1#L346) |
+| [cross-repository execution prior art](https://github.com/dzackgarza/lean-cas-dsl/blob/60829a1f7db040f6a8ae394777c0a10bc00d3946/specs/reuse/cross-repository-execution-prior-art.md) | [L170](../HISTORY.md?plain=1#L263) |
+| [a23ee30e](https://github.com/dzackgarza/lean-cas-dsl/commit/a23ee30e0c6908ac78ff3636298bacfdacb8ad04) | [L178](../HISTORY.md?plain=1#L283) |
+| [282a9773](https://github.com/dzackgarza/sage-categories/commit/282a9773a816f1f078ef2950e3d11222bda890b1) | [L179](../HISTORY.md?plain=1#L284) |
+| [5f8cf9d2](https://github.com/dzackgarza/sage-categories/commit/5f8cf9d2cc803c9e2325bb4d757026b76de0fe60) | [L179](../HISTORY.md?plain=1#L284) |
+| [9356f84c](https://github.com/dzackgarza/research/commit/9356f84c1d20f181e0fcb3f422148246cea81436) | [L180](../HISTORY.md?plain=1#L285) |
+| [78916fe8](https://github.com/dzackgarza/sage-categories/commit/78916fe84ed6e86cdb59a731f79c9563f335cbd4) | [L182](../HISTORY.md?plain=1#L287) |
+| [b9b95bab](https://github.com/dzackgarza/research/commit/b9b95babeab700a25a8390310ee579b8adb8f99d) | [L183](../HISTORY.md?plain=1#L288) |
+| [68cb85ac](https://github.com/dzackgarza/research/commit/68cb85ac517f6f177b25e476aacbf8367e70f8f1) | [L183](../HISTORY.md?plain=1#L288) |
+| [73b33077](https://github.com/dzackgarza/research/commit/73b33077e71103fb9cba26ba8f3a3d90df810f17) | [L184](../HISTORY.md?plain=1#L289) |
+| [the original owner correction](https://github.com/dzackgarza/lean-cas-dsl/blob/df43c82e939d3b5a54c9b1126abcaa2927c62e3f/specs/owner/intent-discussion.md#L1060-L1064) | [L186](../HISTORY.md?plain=1#L295), [L209](../HISTORY.md?plain=1#L324) |
+| [the required blind multi-author workflow](https://github.com/dzackgarza/lean-cas-dsl/blob/df43c82e939d3b5a54c9b1126abcaa2927c62e3f/specs/owner/intent-discussion.md#L1367-L1373) | [L186](../HISTORY.md?plain=1#L295), [L194](../HISTORY.md?plain=1#L303) |
+| [July 22 neutral CategoryGraph extraction](https://github.com/dzackgarza/lean-categories/commit/4e861d62f857cf8650b847014a3520f87f230461) | [L192](../HISTORY.md?plain=1#L301) |
+| [September 28 computational-core specification](https://github.com/dzackgarza/lean-categories/commit/07b4895d9c4ac2cfdc85f6372b5853231a53a394) | [L192](../HISTORY.md?plain=1#L301) |
+| [zero leaf mathematical authority and permanent tests](https://github.com/dzackgarza/lean-cas-dsl/blob/df43c82e939d3b5a54c9b1126abcaa2927c62e3f/specs/owner/intent-discussion.md#L1058-L1064) | [L194](../HISTORY.md?plain=1#L303) |
+| [the September 29 ownership contract](https://github.com/dzackgarza/lean-cas-dsl/blob/a0741de265e5220402138e3ccc476e7ab6a11136/specs/architecture.md) | [L194](../HISTORY.md?plain=1#L303) |
+| [separate authors ruling](https://github.com/dzackgarza/lean-cas-dsl/commit/ce4b43376a7927a4babd37bfe49f38e8a63c7688) | [L194](../HISTORY.md?plain=1#L303) |
+| [12a46ad0](https://github.com/dzackgarza/lean-cas-dsl/commit/12a46ad00ed2515dd3328762c457f22e8bc0973e) | [L217](../HISTORY.md?plain=1#L332) |
+| [6f4e19ba](https://github.com/dzackgarza/lean-cas-dsl/commit/6f4e19ba166e0b7f412d827b861e2680df272f3c) | [L217](../HISTORY.md?plain=1#L332) |
+| [8637dfdd](https://github.com/dzackgarza/lean-cas-dsl/commit/8637dfddb69a2f064d11a2aa568a641fa4fed4a2) | [L218](../HISTORY.md?plain=1#L333) |
+| [1edb65da](https://github.com/dzackgarza/lean-cas-dsl/commit/1edb65da6ecaf311355ba9aab779c32aeda272de) | [L219](../HISTORY.md?plain=1#L334) |
+| [8ca10a5f](https://github.com/dzackgarza/lean-cas-dsl/commit/8ca10a5f32ca231682e9c899cf864b43543e9125) | [L220](../HISTORY.md?plain=1#L335) |
+| [b2cfc6dd](https://github.com/dzackgarza/lean-cas-dsl/commit/b2cfc6dde367db08ae845e5e9c9a689b5c0eff39) | [L220](../HISTORY.md?plain=1#L335) |
+| [b214a193](https://github.com/dzackgarza/lean-cas-dsl/commit/b214a1938b821488b791af545a413a91885465c6) | [L221](../HISTORY.md?plain=1#L336) |
+| [d62a3214](https://github.com/dzackgarza/lean-cas-dsl/commit/d62a3214c9dc3318e6fb01b1a9b1dd919d95a791) | [L221](../HISTORY.md?plain=1#L336) |
+| [130b7548](https://github.com/dzackgarza/lean-cas-dsl/commit/130b75487d3cd35c440c9d7eeb0bee2dc55a0d02) | [L222](../HISTORY.md?plain=1#L337) |
+| [eea8085c](https://github.com/dzackgarza/lean-cas-dsl/commit/eea8085c7c8e1fb32c23cfe1400334b2fa755c5a) | [L223](../HISTORY.md?plain=1#L338) |
+| [3cc74e0d](https://github.com/dzackgarza/lean-cas-dsl/commit/3cc74e0d2b8e9a497f3b5a4ceebcd329ab44e49a) | [L223](../HISTORY.md?plain=1#L338) |
+| [c5aa80e3](https://github.com/dzackgarza/lean-cas-dsl/commit/c5aa80e3ecc9ef91646ec53b471268d6350c2ed5) | [L224](../HISTORY.md?plain=1#L339) |
+| [f284b1eb](https://github.com/dzackgarza/lean-cas-dsl/commit/f284b1eb6b5e155b628ae2ce2e412d71fb2f164a) | [L224](../HISTORY.md?plain=1#L339) |
+| [84e3da19](https://github.com/dzackgarza/lean-cas-dsl/commit/84e3da193c87d6a9977da6b09a5bd11e00ef942c) | [L225](../HISTORY.md?plain=1#L340) |
+| [#66 interpretation](https://github.com/dzackgarza/lean-cas-dsl/issues/66) | [L231](../HISTORY.md?plain=1#L346) |
+| [#69 realization](https://github.com/dzackgarza/lean-cas-dsl/issues/69) | [L231](../HISTORY.md?plain=1#L346) |
+| [#85 reconstruction critique](https://github.com/dzackgarza/lean-cas-dsl/issues/85) | [L231](../HISTORY.md?plain=1#L346) |
+| [#91 owner-design reconstruction](https://github.com/dzackgarza/lean-cas-dsl/issues/91) | [L231](../HISTORY.md?plain=1#L346) |
+| [previous detailed implementation history](https://github.com/dzackgarza/cas-dsl/blob/bde8631a2448173bb5820b82312b0853fec5c639/HISTORY.md#why-the-successive-implementations-stalled) | [L231](../HISTORY.md?plain=1#L346) |
+| [purge of the rejected implementation](https://github.com/dzackgarza/cas-dsl/commit/86e169012e568fa364b7a11ad91e73e80ee33280) | [L231](../HISTORY.md?plain=1#L346) |
+| [formal foundations](https://github.com/dzackgarza/lean-categories/blob/91328d012d59cc49a40b05496e01fa389d4808b3/FOUNDATIONS.md) | [L233](../HISTORY.md?plain=1#L348) |
+| [lattice-research archive](https://github.com/dzackgarza/research/tree/main/archives/provenance/lattice-research) | [L239](../HISTORY.md?plain=1#L354) |
+| [category-specs](https://github.com/dzackgarza/category-specs) | [L239](../HISTORY.md?plain=1#L354) |
+| [lattice-impl](https://github.com/dzackgarza/lattice-impl) | [L239](../HISTORY.md?plain=1#L354) |
+| [#17](https://github.com/dzackgarza/cas-dsl/issues/17) | [L239](../HISTORY.md?plain=1#L354), [L256](../HISTORY.md?plain=1#L371) |
+| [research](https://github.com/dzackgarza/research) | [L240](../HISTORY.md?plain=1#L355) |
+| [sage-categories](https://github.com/dzackgarza/sage-categories) | [L241](../HISTORY.md?plain=1#L356) |
+| [sage-extensions](https://github.com/dzackgarza/sage-extensions) | [L242](../HISTORY.md?plain=1#L357) |
+| [import](https://github.com/dzackgarza/sage-extensions/commit/c731175410f577aee47485890907ca97eae0a89f) | [L242](../HISTORY.md?plain=1#L357) |
+| [lean-categories](https://github.com/dzackgarza/lean-categories) | [L243](../HISTORY.md?plain=1#L358) |
+| [lean-cas-dsl](https://github.com/dzackgarza/lean-cas-dsl) | [L244](../HISTORY.md?plain=1#L359) |
+| [leaf contracts](https://github.com/dzackgarza/lean-cas-dsl-leaf-contracts) | [L245](../HISTORY.md?plain=1#L360) |
+| [leaves](https://github.com/dzackgarza/lean-cas-dsl-leaves) | [L245](../HISTORY.md?plain=1#L360) |
+| [Pinned previous historical synthesis](https://github.com/dzackgarza/cas-dsl/blob/bde8631a2448173bb5820b82312b0853fec5c639/HISTORY.md) | [L253](../HISTORY.md?plain=1#L368) |
+| [September 29 owner discussion](https://github.com/dzackgarza/lean-cas-dsl/blob/df43c82e939d3b5a54c9b1126abcaa2927c62e3f/specs/owner/intent-discussion.md) | [L254](../HISTORY.md?plain=1#L369) |
+| [sage-categories decision archive](https://github.com/dzackgarza/sage-categories/blob/90145924d2f160abb4aa84c1aa47d31adfa68ffd/specs/decisions.md) | [L255](../HISTORY.md?plain=1#L370) |
+| [Historical issue #18](https://github.com/dzackgarza/cas-dsl/issues/18) | [L256](../HISTORY.md?plain=1#L371) |
 
 ## Earlier topic register (pinned synthesis)
 
