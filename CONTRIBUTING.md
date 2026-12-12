@@ -41,7 +41,7 @@ across subsequent operations.
 | Work | Implementation |
 | --- | --- |
 | Mathematical definition (including derived operations), interface or comparison | The typed declarations of lean-categories. |
-| Generic language or execution behavior | Use the checked catalogue, explicit typed occurrences, exact selections and the common typed contract in the common Lean kernel; co-develop the initial contract and checked consumer before release as specified in the [plan](specs/001-categorical-research-language/plan.md#first-work-specify-and-freeze-the-public-interfaces), then use the released contract. |
+| Generic language or execution behavior | Use the checked catalogue, explicit typed occurrences, exact selections and the common typed contract in the common Lean kernel; co-develop the initial contract and checked consumer before release as specified in the [plan](specs/001-categorical-research-language/plan.md#repository-ownership-and-handoff), then use the released contract. |
 | Invocation, data representation or provider binding | Extend the reusable public contract and bindings. |
 | Primitive computational obligation | Bind existing CAS or mathematical-library routines in the leaf that implements the category; derived definitions execute through generic kernel composition without new leaf ports. |
 | Independent acceptance | Specify the complete mathematical question and independently justified result, then execute it through the common public session. |
@@ -62,3 +62,11 @@ costs; simplify the architecture when support work displaces mathematics.
 
 Commit and push coherent changes directly to main, following the shared
 review and publication policies.
+
+## Core order and separate owners
+
+**CORE001:** Complete T160–T172 and the [transport contract](specs/001-categorical-research-language/contracts/functorial-transport.md) before substantive downstream mathematics. Use only the exact minimal real leaf domain needed to qualify the generic mechanism. A constructor consumes typed public API results; it never consumes a remembered packet or class ancestry as mathematical authority.
+
+**OWNER001:** A cross-repository dependency names a real receiving spec, concrete child tasks, approved revision and separate implementer. Its consumer remains incomplete until those tasks are implemented and its own integration acceptance passes. Use [the owner mapping](specs/001-categorical-research-language/owner-tasks.md); do not duplicate a formal or native implementation in the kernel.
+
+**SPEC001:** Before publishing changed planning, analyze all operative instructions and receiving dependencies for consistent priority, source guarantees, ownership, task coverage and acyclic release order. Correct the conflicting document itself; a new summary does not override contradictory older instructions. Keep the original mathematical and acceptance scope. Obtain independent review through the shared workflow and rack one-shot.

@@ -15,9 +15,9 @@ A researcher can construct objects and maps, state propositions, compute
 answers, and use the resulting objects and their selected structure in later
 mathematics. Mathematical growth comes from the formal categorical
 relationships. Computational growth comes from implementing their interfaces.
-**Functorial inheritance is the mechanism of mathematical growth.**
+**Functorial transport by public API composition is the mechanism of mathematical growth.**
 For an admitted structural functor F:C→D and construction T:D→E, the
-inherited construction is T∘F (on cores or other declared domains when
+transported construction is T∘F (on cores or other declared domains when
 required). The object and arrow actions are the actual composite actions,
 not forwarding methods or a linearized class hierarchy. A new category
 with its generating structural maps gains existing applicable operations;
@@ -28,8 +28,10 @@ its generating owner; the definitions of foundational objects and
 categories must not import later specializations or their implementations.
 A leaf need only know its own mathematical interface and the shared
 binding, not the full ancestry, other native representations or the
-mechanism that supplies inherited functionality. See the formal owner's
+mechanism that composes applicable public operations. See the formal owner's
 [inheritance proposition and generated-diagram calculus](https://github.com/dzackgarza/lean-categories/blob/main/FOUNDATIONS.md#proposition-471-inheritance-by-composition-prop-inheritance-composition).
+
+**Every constructor argument is produced by a public API at its mathematical owner.** For F:C→D, use only the operations guaranteed on every admitted object and arrow of C to produce the typed inputs to public D constructors. The checked Lean definition composes those operations and proves identity/composition. There is no class inheritance, forwarded parent implementation, transported constructor packet, remembered construction recipe or provenance-dependent source capability. A genuinely selected point, map or presentation is an object exposed by its own public interface; session resource retention is not a substitute for that interface. The [transport contract](../../specs/001-categorical-research-language/contracts/functorial-transport.md) fixes the operational requirement.
 
 **Derived mathematics belongs to lean-categories, never to a leaf.** A new
 operation expressible by the accepted constructions is a checked definition
@@ -57,7 +59,9 @@ algorithms and conversions are private and interchangeable. The declared
 generality of an operation remains unchanged when its current computational
 domain is smaller.
 
-**Grow a usable graph of category implementations.** Develop modest but
+**Prove the core before broad category development.** T160–T172 establish the checked public interfaces, generic evaluator, actual finite/pointed skeleton leaves, object and arrow composition, universal continuation, independent extension trials and implementation substitution. T172 is a mandatory exit before substantive downstream mathematics. The skeleton implements its exact admitted interface; it is not evidence that a broader existing category version is complete. Every external prerequisite must exist as decomposed tasks in its receiving repository and be implemented by a separately assigned worker; the consuming repository verifies the resulting integration.
+
+**After that exit, grow a usable graph of category implementations.** Develop modest but
 complete interfaces on concrete domains across the mathematical graph
 before investing in more general algorithms for individual categories.
 Choose those domains so their objects, operations and returned maps compose
@@ -140,7 +144,7 @@ identify selected actions, bases or maps.
 
 Resolve applicable interfaces by the declared structural functors and their
 actual object and morphism actions. Compute the complete first-binding
-candidate family for an inherited operation or composite construction.
+candidate family for an operation available by transport or composite construction.
 Establish agreement for the whole relevant family through the admitted
 comparisons/equalities, or use an explicitly licensed designation of the
 surviving binding. Reuse the checked generating relations and their
@@ -150,7 +154,7 @@ mathematical comparison by equal endpoints, an arbitrary natural isomorphism,
 priority or import order. Report unresolved mathematical ambiguity before
 dispatch. If a resource limit interrupts discovery, report incomplete
 resolution rather than a successful judgment on a truncated family. Parameter projection,
-string equality and path ordering supply neither structural inheritance nor
+string equality and path ordering supply neither a structural action nor
 mathematical agreement.
 
 ### IV. The Lean kernel and the public typed contract
@@ -289,7 +293,7 @@ Use the actual typed mathematical interface to determine the work needed
 for a question. Distinguish three relationships:
 
 - Structural functors, classifier projections and their induced actions
-  determine mathematical interpretation and inheritance.
+  determine mathematical interpretation and compositional transport.
 - Typed input/output interfaces, parameters, hypotheses, selected maps,
   comparisons and dependent result fields determine which category versions
   are needed to execute the question.
@@ -299,11 +303,9 @@ for a question. Distinguish three relationships:
 A structural route is not a build order. For example, Sets and
 Subobjects(Sets) have structural actions in both directions; develop the
 required finite interfaces together. An annihilator of a module uses the
-selected scalar ring and an ideal-valued output; it does not inherit ideal
-operations from the module's carrier. Recovering elementary ring arithmetic
+selected scalar ring and an ideal-valued output; ideal operations apply to that ideal-valued result, not to the module's carrier. Recovering elementary ring arithmetic
 does not require a complete symbolic Sets implementation. Develop each
-closed family of required interfaces as soon as its actual inputs can be
-supplied. Grow the common kernel with these real consumers.
+closed family of required interfaces after T172 and once its actual inputs can be supplied. Later consumers use the same generic core; their mathematical algorithms remain at the leaves and their definitions at lean-categories.
 
 Each category has its own specification and research at the computational
 owner. Work backwards from the actual questions, constructions, and
@@ -368,7 +370,7 @@ a mathematical definition or evidence of execution correctness. During specifica
 and the actual available APIs; implementation tests are not a substitute
 for that work.
 
-A thin first version is the complete admitted ordinary construction interface on its concrete domain; later versions deepen it without narrowing the original delivery requirements.
+A published category version satisfies its complete admitted interface. The finite core witness has its own explicitly declared restriction and cannot claim a broader version. After T172, later versions deepen the supported domains without narrowing any original delivery requirement.
 
 **Every computational input and result has its actual mathematical type.**
 Categories, their objects, maps, higher cells and generalized points are

@@ -24,9 +24,9 @@ The repeated attempts to implement this inside Sage failed for concrete reasons:
 
 The [late equality failure](https://github.com/dzackgarza/sage-categories/blob/93c8ff41d7d78b023dc5aea879b20f9ce468bf1a/COMPLAINTS.md#L2328) identifies the incomplete core directly: the quotient $\mathbb Z/4\to\mathbb Z/2$ composed with either of two maps $\mathbb Z/2\to\mathbb Z/4$ (sending the generator to $0$ or $2$) gives the zero map, but the shared comparison answered False. Fixing another abelian-group host would not repair general equality. Meanwhile the [August 28 test deletion](https://github.com/dzackgarza/sage-categories/commit/5f8cf9d2cc803c9e2325bb4d757026b76de0fe60) removed independently meaningful product and pullback questions along with implementation-specific tests, and [a September coequalizer test change](https://github.com/dzackgarza/sage-categories/commit/78916fe84ed6e86cdb59a731f79c9563f335cbd4) avoided the formerly required distinct target group. This explains why the common interpreter, mathematical definitions and immutable acceptance cannot be under the leaf implementer's authority.
 
-The response is **one independent mathematical authority and one common interpreter**. For a formal structural functor $F:C\to D$ and an applicable operation $T:D\to E$, inherited functionality is the actual composite $TF$. A new category gains existing applicable operations; a new derived operation gains all existing eligible consumers. No repeated leaf implementation or forwarding table is required.
+The response is **one independent mathematical authority and one common interpreter**. For a formal structural functor $F:C\to D$ and an applicable operation $T:D\to E$, transported functionality is the actual composite $TF$. A new category gains existing applicable operations; a new derived operation gains all existing eligible consumers. No repeated leaf implementation or forwarding table is required.
 
-The independent author of the mathematics defines the interface in lean-categories. An independent acceptance author writes fixed mathematical DSL assertions against that interface, with independently established expected answers. The kernel interprets the checked mathematics and retains selected objects, maps and comparisons. Native category implementations supply only the stipulated computations, primarily by wiring existing mathematical libraries to the public contract. They cannot redefine the mathematics, introduce an inherited-operation special case or modify acceptance to fit their code. A bad leaf can fail an independent test; its implementation cannot decide what the test means.
+The independent author of the mathematics defines the interface in lean-categories. An independent acceptance author writes fixed mathematical DSL assertions against that interface, with independently established expected answers. The kernel interprets the checked mathematics and retains selected objects, maps and comparisons. Native category implementations supply only the stipulated computations, primarily by wiring existing mathematical libraries to the public contract. They cannot redefine the mathematics, introduce a special case for a transported operation or modify acceptance to fit their code. A bad leaf can fail an independent test; its implementation cannot decide what the test means.
 
 The original September 29 owner instructions specify [zero leaf semantic authority](https://github.com/dzackgarza/lean-cas-dsl/blob/df43c82e939d3b5a54c9b1126abcaa2927c62e3f/specs/owner/intent-discussion.md#L1058-L1064) and [blind formalization, acceptance and implementation stages](https://github.com/dzackgarza/lean-cas-dsl/blob/df43c82e939d3b5a54c9b1126abcaa2927c62e3f/specs/owner/intent-discussion.md#L1367-L1373). The [technical history](HISTORY.md), [primary evidence](docs/history-evidence.md) and [source index](docs/history-index.md) document why this separation is required. The successor is under development; the [constitution](.specify/memory/constitution.md) governs the actual implementation.
 
@@ -55,24 +55,13 @@ the kernel retains the selected object and composes it with other categories.
 
 ## Development
 
-Build a usable graph of concrete category implementations: finite sets and
-maps with their actual predicate/cardinality interfaces; exact scalar and
-algebraic parents and maps; ordinary modules, kernels, quotients and ideals;
-then deeper algebraic, symbolic and formed mathematics. Develop these
-interfaces together as the actual selected mathematical dependencies permit.
-Recover the original spike's valid mathematics and language capabilities as
-well as the complete independently specified successor workloads.
+The immediate objective is to prove the common core and functorial transport through public APIs. For F:C→D, methods guaranteed on every admitted C object produce the typed inputs of public D constructors; the arrow action does the same for morphisms. Composition is ordinary application of these checked definitions. No class inheritance, saved constructor packet or remembered construction history supplies the result.
 
-A category version defines supported domains, not a new category or a
-restriction on the mathematical meaning of its operations. Each has its own
-specification and research at the computational owner. Specify the literal
-mathematical questions first; establish the public typed contract with the
-first real category implementations. Develop the common checked Lean runtime
-and its surface reader with those consumers. See the [mathematical scaffolding](specs/001-categorical-research-language/research.md#mathematical-scaffolding)
-and [category-version milestones](specs/001-categorical-research-language/category-versions.md).
+The ordered milestones are **checked interfaces → generic evaluator and minimal real leaves → constructor-producing object/arrow transport → independent extension and implementation-substitution trials**. The witness adjoins a disjoint point to finite sets, forgets selected points and constructs products with their actual maps. [T172](specs/001-categorical-research-language/tasks.md#core-transport-gate) is the required exit before broad category mathematics. A finite witness does not complete any broader category version.
 
-The replacement implementation is under development. Use the shared research
-container and [validation guide](specs/001-categorical-research-language/quickstart.md).
+After that exit, complete finite constructions, ordinary algebra and modules, symbolic recovery, formed/lattice mathematics and the original research delivery in dependency order. Their full acceptance is preserved. The [plan](specs/001-categorical-research-language/plan.md), [tasks](specs/001-categorical-research-language/tasks.md) and [actual receiving tasks](specs/001-categorical-research-language/owner-tasks.md) specify who implements each obligation. Cross-repository work has a separate implementer at its owner.
+
+Implementation remains open. The [validation guide](specs/001-categorical-research-language/quickstart.md) distinguishes source checks, formal proof, real runtime acceptance and whole-product delivery.
 
 ## Specification and development
 
@@ -85,6 +74,5 @@ container and [validation guide](specs/001-categorical-research-language/quickst
 [Validation guide](specs/001-categorical-research-language/quickstart.md)
 
 Each category has its own [specification and engine research](https://github.com/dzackgarza/lean-cas-dsl-leaves/tree/main/specs).
-The current [category milestones](specs/001-categorical-research-language/category-versions.md)
-start with finite symbolic Sets and Cardinals. The original mathematical
+The [complete category domains](specs/001-categorical-research-language/category-versions.md) follow the core transport gate. The original mathematical
 acceptance corpus remains unchanged.

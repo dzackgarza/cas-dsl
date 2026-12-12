@@ -2,7 +2,7 @@
 
 ## Shared workflow
 
-Use the shared [Spec Kit workflow runbook](https://github.com/dzackgarza/ai/blob/main/spec-kit/workflows/README.md). For OpenMath-assigned research-programme work, the existing allocator binds the actual next ready task round from the repository's approved Spec Kit features, task order and prerequisites. A separately authorized planner uses `research-plan`; an execution worker uses `research-task` with the assigned feature, exact task IDs, approved planning revision, authority locator and authenticated allocation from the shared runbook. Use the domain research-contract for language, kernel and typed mathematical interfaces; research-infrastructure for feedback and tooling. The domain is a standard for planning and independent review, not a separate execution workflow. The executor follows the fixed-task implementation skill and does not select a new task, regenerate planning artifacts or change acceptance. A genuine planning defect returns to its authorized planner. Before a new run, fast-forward the shared `~/ai` checkout, preserving unrelated work. Continue a correct run with `speckit-flow next RUN_ID` in its actual workspace. Preserve retired run evidence and reassign only the same unfinished obligation; follow actual prerequisites before later work. Preserve the original acceptance, existing work order, and any owner pause. 
+Use the shared [Spec Kit workflow runbook](https://github.com/dzackgarza/ai/blob/main/spec-kit/workflows/README.md). For OpenMath-assigned research-programme work, the existing allocator binds the actual next ready task round from the repository's approved Spec Kit features, task order and prerequisites. A separately authorized planner uses `research-plan`; an execution worker uses `research-task` with the assigned feature, exact task IDs, approved planning revision, authority locator and authenticated allocation from the shared runbook. Use the software domain for an authorized specification/task-order planning assignment; mathematical statement and proof assignments use their actual research-contract or other mathematical domain and fixed propositions. Use research-infrastructure for feedback and tooling. The domain is a standard for planning and independent review, not a separate execution workflow. The executor follows the fixed-task implementation skill and does not select a new task, regenerate planning artifacts or change acceptance. A genuine planning defect returns to its authorized planner. Before a new run, fast-forward the shared `~/ai` checkout, preserving unrelated work. Continue a correct run with `speckit-flow next RUN_ID` in its actual workspace. Preserve retired run evidence and reassign only the same unfinished obligation; follow actual prerequisites before later work. Preserve the original acceptance, existing work order, and any owner pause.
 
 ## What this project builds
 
@@ -42,17 +42,9 @@ relevant pinned predecessor sources. Compare all credible implementations
 before selecting one; preserve the decision and alternatives in the local
 research and reconcile the affected owner specifications and tasks.
 
-For implementation, choose the next closed ordinary construction domain in
-the [integration milestones](specs/001-categorical-research-language/category-versions.md)
-and use its category-local specification and comparative native research.
-Establish the actual mapping objects, operations, universal maps, functor
-actions, selected parameters and mathematical comparisons. Build the finite
-set, diagram, subquotient and pointed/slice interfaces first, then the broad
-elementary algebra, module, free-presentation, tensor, scalar-change, action,
-grading, filtration and complex interfaces. The structural category graph is
-not a serial schedule: co-develop the actual dependencies. Fixed source
-acceptance checks these interfaces and extends their domains. Specialized
-research algorithms follow the ordinary mathematical machinery they consume.
+For implementation, follow the ordered tasks T160–T172 first and the [public-API transport contract](specs/001-categorical-research-language/contracts/functorial-transport.md). Prove generic evaluation, constructor-producing object and arrow actions, composition and both extension directions with the minimal finite/pointed leaves. Every target-constructor input is an output of public APIs guaranteed on the source domain; no inheritance, remembered constructor packet or provenance-dependent capability is permitted. T172 must close before substantive downstream category work. Thereafter select only a task whose actual prerequisites are complete in the ordered finite, ordinary algebra, symbolic, formed and research frontiers.
+
+For every external prerequisite, use [owner-tasks.md](specs/001-categorical-research-language/owner-tasks.md) and its real receiving spec/task decomposition. The coordinator assigns a separate implementing worker in that repository; the cas-dsl worker consumes its published result and completes local integration acceptance. Do not turn a cross-repository task sentence into instructions for one worker to implement another owner's mathematics or bindings. Parent completion requires both deliveries.
 
 Use existing CAS calls and retain the actual native results and maps. Grow
 the common Lean runtime and public contract with these real category
@@ -217,3 +209,7 @@ or a narrative of what did get done.
 Nuance belongs in the evidence and blocker analysis, not in softening the completion
 standard. The review should make it easy to finish the work, not easy to feel satisfied
 with less than the original contract required.
+
+## Planning coherence
+
+After changing specs or task order, run the native Spec Kit analysis against constitution, spec, plan, tasks, data model, contracts, entrypoints and receiving-repository dependencies. Resolve contradictions and missing children before independent planning review through a fresh rack Chat On Steroids one-shot. The shared research-plan workflow governs; the vendored legacy graph does not replace this analysis. Preserve every original requirement when reprioritizing it.

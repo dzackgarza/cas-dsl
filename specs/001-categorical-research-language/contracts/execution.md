@@ -2,6 +2,8 @@
 
 ## Boundary to freeze first
 
+The [public-API transport contract](functorial-transport.md) is normative. Mathematical transport evaluates source operations and target constructors; physical wire arguments and resource handles do not authorize inheritance, saved constructor packets or remembered provenance. Core tasks T160–T172 and their real receiving tasks precede broad category delivery.
+
 Use the existing [leaf contract owner](https://github.com/dzackgarza/lean-cas-dsl-leaf-contracts),
 not a new VM or a duplicate protocol. A leaf implements one category or
 parameterized category family at a stated version of its declared interface.
@@ -22,13 +24,12 @@ host is needed. The protocol and its category interfaces remain language-neutral
 The boundary must make direct wiring to existing CAS operations straightforward,
 without an intervening private mathematical object model or mandatory host language.
 
-Complete cas-computation/2 or release the minimal compatible successor at the
-contract owner before relying on it. The published f3f351e revision contains
+The core candidate and final release use the sole `cas-computation/3` contract at the contract owner. The existing v2 residual-action request form conflicts with public functional evaluation; removing it is the breaking change governed by that owner's RC8/RC10 version and coordinated-release rules. Both public endpoints migrate together, with no v2 fallback. The published f3f351e revision contains
 Lean connection/framing and partial computational structures; it is not a
-verified complete v2 freeze. The published wire format, Lean codecs and actual provider bindings
+verified complete v2 freeze. T162 consumes the corrected v3 candidate, and T172 pins the published compatible v3 tuple. The published wire format, Lean codecs and actual provider bindings
 must agree, including all the following logical data. Use the owner's
 existing field names and concrete representation, correcting any omissions
-there once. No second hand-authored schema.
+there once. The candidate uses protocol 3 in ready/hello/ack and every frame that already has a protocol field; a v1/v2 peer is unavailable with `incompatible_protocol` before computation. Replies without that field do not gain one. Calls contain only the selected primitive operation, input form and actual checked arguments; the kernel evaluates public compositions instead of sending a residual route for the provider to execute. Unchanged facility names `scoped-values/2`, `deferred/2`, `suspend-resume/2` and `export-capture-frames/2` remain at their existing versions. These are implementation requirements, not claims that the current endpoints have migrated. No second hand-authored schema.
 
 | Boundary type | Required information and behavior |
 |---|---|
@@ -39,8 +40,7 @@ there once. No second hand-authored schema.
 | Reply | Same request identity; successful typed inline value or scoped handle/declared structured output; or distinct unsupported, unknown, cancellation, failure or malformed outcomes. Validate mandatory fields and owner generation before use. |
 | Lifetime | Explicit live connection, capture/handle ownership, disposal, close, suspended/deferred calls and resume; no implicit retry/replay or acceptance of stale handles. |
 
-The exact versioned wire contract is frozen by the first real Lean client ↔
-actual finite Sets/Core(Sets)/Cardinals execution: handshake, finite symbolic
+The exact versioned wire contract is frozen by the real constructor-bearing finite free-pointing/forget/product witness, including nonidentity arrow composition and public-result continuation, plus the existing finite Sets/Core(Sets)/Cardinals execution: handshake, finite symbolic
 set construction, cardinality and the selected isomorphism/cardinality
 transport in [frontier A](../category-versions.md#a-finite-mathematical-interface),
 retained handle use, empty manifest, malformed reply, process
@@ -62,7 +62,7 @@ comparisons and dependent parameters needed by the declared interface.
 The released contract derives its types from the accepted declarations
 and applicable adequacy comparisons, not from the native representation.
 
-The full mathematical API includes inherited and derived operations that
+The full mathematical API includes operations available by transport and derived definitions that
 are not ports. An independently accepted derived definition belongs to
 lean-categories: the common Lean runtime interprets its actual typed
 construction through existing primitive calls, with actual intermediate
@@ -150,9 +150,7 @@ interface are usable. A purely formal construction, derived composition
 or comparison has no separate computational registration requirement.
 One native engine value can support several category interfaces via the
 actual declared structural maps; the binding preserves its selected
-occurrence, representation and owner. If two engines are involved, transfer
-only the exact data required by their common declared interface, or invoke
-the explicit selected mapping, without inventing a mathematical conversion.
+occurrence, representation and owner. If two engines are involved, compute the target constructor arguments by the same declared public source operations and invoke that public constructor. The shared binding may encode those actual typed values; it cannot add a retained transport packet, private cross-engine conversion or new mathematical premise.
 
 The first contract release exercises the finite extent, actual inclusion,
 finite graph map, membership/equality predicate and finite cardinal
@@ -182,7 +180,7 @@ not the ancestry of an engine class or the kernel's internal state.
 Use the same target consumers for two independent conforming
 implementations, including actual output maps, without special dispatch
 for the originating representation. It does not
-reimplement inherited or formally derived operations, inspect the category
+reimplement transported or formally derived operations, inspect the category
 resolution machinery, or choose the mathematical domain from native
 storage. A handler receives the
 declared inputs (or resolves their supplied live handles), converts to
@@ -237,3 +235,7 @@ Kernel mechanism tests may use a peer to observe actual checked calls and reply
 admission. Mathematical acceptance uses real leaves and independently fixed
 mathematical statements. All prescribed lifecycle, same-question and extension
 controls remain due.
+
+## Owner-local implementation tasks
+
+The contract changes are [feature 002 T001–T006](https://github.com/dzackgarza/lean-cas-dsl-leaf-contracts/blob/main/specs/002-core-functorial-transport/tasks.md), and the actual minimal native bindings are [leaves feature 089 T001–T006](https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/main/specs/089-core-transport-witnesses/tasks.md). Each has a separate implementing worker. cas-dsl consumes candidate interfaces for joint checks, then pins the published compatible tuple at T172. Creating these task links is not implementation or release evidence. Later full-version tasks remain independently due at their owners.

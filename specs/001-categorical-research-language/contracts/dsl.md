@@ -8,6 +8,10 @@ This file fixes surface notation, not a second mathematical catalogue.
 Fix source questions and expected relations before implementing any leaf.
 The direct typed Lean session does not depend on parsing this syntax.
 
+## First implementation boundary
+
+The [core transport contract](functorial-transport.md) fixes the initial finite free-pointing, forgetting, product and nonidentity-arrow questions. T161 has an independent acceptance author materialize their source using the syntax below before the affected implementation begins; T168 executes those same fixed questions through the public session. All broader source cases in this document remain required after T172 and their own prerequisites. This complete syntax contract does not authorize broad downstream mathematics before the core exit.
+
 ## Source syntax
 
 Unicode identifiers (including Lean quoted names `«…»`) and mathematical
@@ -154,7 +158,7 @@ denotes the full subcategory of Sets/X on mono structure maps; a
 MonoOver(X) ⇄ MonoOver(Y); use the same generic left/right, unit,
 counit, transpose/untranspose and coherent selected functor values
 as for SliceAdjunction below. Its structure() and underlying()
-projections are inherited from the actual slice, not new ports.
+projections use the actual slice public API, without new primitive ports.
 The classified extents use DirectImage and InverseImage. Distinct mono presentations
 of an equal extent compare by inverse factors over the ambient, not
 by object identity. The fixture finite-subobject-actions-v0.cas checks
@@ -623,7 +627,7 @@ fix the selected objects, operations, comparisons and continuation questions.
 `inspect X` reads the checked occurrence or category expression X. It exposes
 its actual category/family parameters, selected structure and declaration
 references, and its mathematical constructors and available operations, including
-inherited ones. For each operation it presents the complete domain, codomain,
+ones available by composition. For each operation it presents the complete domain, codomain,
 dependent parameters and hypotheses, what the checked data actually discharge,
 what hypotheses still need evidence, the surviving structural routes and their
 actual comparison or designation, and the available computational realizations.
@@ -764,7 +768,7 @@ For the affine fibre controls, PolynomialMap(R,A,{"t" ↦ a}) denotes the actual
   registered covariant power functor P. `SingletonTransformation()` reads
   the actual natural transformation Id⇒P to be registered from the
   existing singleton components. `view X along F` and `map f along F`
-  use the selected object and morphism actions (not structural inheritance).
+  use the selected object and morphism actions (without implicit structural receiver lookup).
   Fun(Sets,Sets) selects the actual functor category. Product and Coproduct
   on its objects select the pointwise cones/cocones; their leg and factor
   maps are natural transformations, and component applies them at the

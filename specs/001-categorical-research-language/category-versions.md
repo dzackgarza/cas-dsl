@@ -1,6 +1,6 @@
-# Category-version integration milestones
+# Category-version acceptance after the core transport gate
 
-The [individual category specifications and research](https://github.com/dzackgarza/lean-cas-dsl-leaves/tree/main/specs) live at the computational owner. Each specifies its formal prerequisites, supported interface and native implementation decisions. This file owns the independent integration order and mathematical acceptance.
+The [individual category specifications and research](https://github.com/dzackgarza/lean-cas-dsl-leaves/tree/main/specs) live at the computational owner. Each specifies its formal prerequisites, supported interface and native implementation decisions. This file owns the complete version domains and independent mathematical acceptance. [plan.md](plan.md) and [tasks.md](tasks.md) own the core-first milestone and task order.
 Each linked specification's version-tagged mathematical API is a delivery
 requirement in full at its stated domain; the original literal cases below
 remain the independent recovery targets. Establish each version from actual
@@ -14,8 +14,7 @@ an invariant or one representative. The category specifications and their
 mathematical research establish the defining properties of those results.
 
 Use the [scaffolding decision](research.md#mathematical-scaffolding).
-**The first mathematical product is the ordinary categorical construction
-calculus**, broadly available on concrete domains. Its required operations
+**The first delivery is the generic core and functional transport witnessed by minimal real leaves, ending at [T172](tasks.md#core-transport-gate).** The broader ordinary categorical construction calculus follows that exit, on the complete concrete domains below. Its required operations
 are the generic constructors and actual map actions, free/forget and
 base-change adjunctions, limits/colimits, subquotients, chosen presentations,
 tensor/dual, actions and degree/filtration structures, not just computations
@@ -34,16 +33,17 @@ extensions do not gate them. A version with additional
 polynomial coefficient cases still owes those cases when that coefficient
 domain arrives. Prioritize specification and implementation of the ordinary categorical
 machinery over specialized consumer/backend research in E. This is a
-development priority, not a new global gate: a closed spike or ordinary
-workload may proceed as soon as its own interfaces are available.
+mandatory priority after the core exit: a closed spike or ordinary workload may proceed only after T172 and its own actual prerequisites.
 Preserve every original later requirement. Family names in
 the table without a registered category ID denote actual mathematical
 category expressions to establish at lean-categories, not proposed IDs.
 Purely formal constructions require no fabricated provider registration.
 
+The skeleton in [the transport contract](contracts/functorial-transport.md) proves only its explicit finite restriction. It does not complete any row below. The existing cardinality transport regression remains additional acceptance; the constructor-producing free-pointing witness supplies the nontrivial arrow action required for the core.
+
 ## A. Finite mathematical interface
 
-Start with finite labeled extents, actual maps and their graphs, composition, chosen inclusions, membership, equality and cardinality. Co-develop the closed finite part of Sets and its subobject/predicate routes with the first common contract. Extend it to products, coproducts, power objects and finite algebra of subsets, keeping the defining maps.
+Start with finite labeled extents, actual maps and their graphs, composition, chosen inclusions, membership, equality and cardinality. After T172, extend the published core interface to the closed finite part of Sets and its subobject/predicate routes. Extend it to products, coproducts, power objects and finite algebra of subsets, keeping the defining maps.
 
 The finite API also includes mapping-object evaluation/currying, image
 factorization and fibres, the required finite diagram limits and colimits of finite
