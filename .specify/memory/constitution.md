@@ -531,4 +531,4 @@ semantic versioning and reconciling affected requirements. When the owner
 corrects an assumption, change the operative source documents and affected
 decisions; do not leave the correction in conversation.
 
-**Version**: 3.12.0 | **Ratified**: 2026-11-28 | **Last Amended**: 2026-12-04
+**Version**: 3.13.0 | **Ratified**: 2026-11-28 | **Last Amended**: 2026-12-12

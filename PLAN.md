@@ -4,6 +4,7 @@ The [constitution](.specify/memory/constitution.md) fixes the repository's purpo
 and invariants. Use the active [Spec Kit plan](specs/001-categorical-research-language/plan.md),
 [category versions](specs/001-categorical-research-language/category-versions.md)
 and [tasks](specs/001-categorical-research-language/tasks.md). These select the
-concrete architecture and category-version development sequence within those
-invariants. The [roadmap](https://github.com/dzackgarza/cas-dsl/issues/1) and
+concrete architecture and core-first development sequence within those invariants. T160–T172 qualify the generic mechanism with minimal real leaves before the complete downstream category versions. The [roadmap](https://github.com/dzackgarza/cas-dsl/issues/1) and
 issues #2–#10 preserve the original integration and research requirements.
+
+[Receiving repository tasks](specs/001-categorical-research-language/owner-tasks.md) identify the actual separately implemented mathematical, binding, native-repair and notebook prerequisites.

@@ -1,11 +1,16 @@
 # Quickstart and Validation
 
+## First required execution
+
+Start with [T160–T172](tasks.md#core-transport-gate) and the [finite public-API witness](contracts/functorial-transport.md#required-acceptance). Formal laws are checked at lean-categories; native primitive implementations have their separate leaf tasks; execute C01–C14 through the real checked runtime and the same public session. T172 precedes all substantive downstream mathematics. The receiving tasks and release order are in [owner-tasks.md](owner-tasks.md).
+
+The current tracked sources do not contain the CasElaborator implementation. The `.cas` files are independent requirements, and `just test` checks source limits plus the conditional no-sorry scan; its success cannot establish runtime execution. T163–T168 add the actual runtime/reader and selective public acceptance driver, and T171 provides its focused recipe. Do not fabricate command output or mark the core complete before those implementations exist.
+
 Use the current shared Lean/Mathlib closure and the actual public kernel session.
 The kernel's source-level tests inspect typed readings, exact prepared calls,
 dispatch, reply admission, selected occurrences and later use. Missing implementations
 and protocol peers can exercise these without numerical computations. Integration
-uses separately registered real leaves. T003 establishes the public acceptance driver
-and its test recipes.
+uses separately registered real leaves. T163–T168 establish the initial public acceptance driver; T171 supplies its focused recipe. T003 retains the complete later generic-runtime obligation.
 
 ## Development feedback
 
@@ -43,23 +48,11 @@ toolchain and shared recipes.
   actual rebuild fanout, setup and contention. Preserve the existing
   warm-cell and full-workload acceptance budgets.
 
-## First real category versions
+## Minimal real witness and later category versions
 
-Co-develop the initial checked Lean session and real finite category
-implementations with the typed contract (T002/T003). Exercise the
-[initial finite computation and cardinality transport](category-versions.md#a-finite-mathematical-interface)
-directly through Lean, including the selected core arrow and both invalid
-inverse controls, membership, retained results and connection/failure cases.
-No surface parser or previously released contract is a prerequisite.
-Release and pin the jointly verified contract revision in T002.
+T160–T164 co-develop the initial checked interfaces, candidate binding and real finite/pointed primitive leaves. Use the exact formal010, contract002 and leaves089 children named by those tasks. The candidate need not already be released. T165–T168 execute the object and arrow actions, selected products, finite Core(Sets)/cardinal regression and the same independent source through the actual public session. Freeze that usable baseline at T168; T169–T170 conduct the independent extensions, second native representation and lifecycle qualification. Publish the tested contract, then the leaf against it, and pin their exact compatible tuple at T172.
 
-Once the reader exists, run tests/category-versions/sets-v0.cas and
-sets-maps-v0.cas through the same API. These are the literal independent
-mathematical acceptance of the initial finite release slice,
-not examples to hard-code or completion of every @0 obligation. Run sets-v1.cas at the subsequent Sets@1
-frontier; the complete version obligations remain in the milestone table.
-The category-local research selects existing native CAS calls and the
-engine's own provider language.
+The initial finite cardinality controls preserve both inverse equations, the noncommuting-map negatives and continued use of the result. They do not close the complete Sets@0 or Core(Sets)@0 tasks. After T172, execute the full sets-v0.cas and sets-maps-v0.cas obligations and their receiving children, then sets-v1.cas at the Sets@1 frontier. The complete domain and continuation requirements remain in [category-versions.md](category-versions.md). The category-local research selects the actual native calls and the engine's own provider language.
 
 ## Original set/cardinal/ring session cases
 
@@ -91,3 +84,16 @@ same-question control and independently expected outcome. Execute the live
 notebook, connected workflows, lifecycle controls and frozen extension trials.
 Complete the full original performance budgets. Source checks alone are not
 mathematical acceptance.
+
+## Original connected notebook sources
+
+T055 and notebook002 T006 preserve the exact original statements at [lean-cas-dsl db211fb85443cbc6f7b63d6cc4a3ff00f1d5fe43](https://github.com/dzackgarza/lean-cas-dsl/tree/db211fb85443cbc6f7b63d6cc4a3ff00f1d5fe43/examples/kernel-v1):
+
+| Original source | Named assertions |
+|---|---:|
+| [01-selected-arithmetic.cas](https://github.com/dzackgarza/lean-cas-dsl/blob/db211fb85443cbc6f7b63d6cc4a3ff00f1d5fe43/examples/kernel-v1/01-selected-arithmetic.cas) | 8 |
+| [02-finite-pullback.cas](https://github.com/dzackgarza/lean-cas-dsl/blob/db211fb85443cbc6f7b63d6cc4a3ff00f1d5fe43/examples/kernel-v1/02-finite-pullback.cas) | 2 |
+| [03-matrix-iteration.cas](https://github.com/dzackgarza/lean-cas-dsl/blob/db211fb85443cbc6f7b63d6cc4a3ff00f1d5fe43/examples/kernel-v1/03-matrix-iteration.cas) | 3 |
+| [04-presentation-transport.cas](https://github.com/dzackgarza/lean-cas-dsl/blob/db211fb85443cbc6f7b63d6cc4a3ff00f1d5fe43/examples/kernel-v1/04-presentation-transport.cas) | 4 |
+
+The [original six-cell notebook](https://github.com/dzackgarza/lean-cas-dsl/blob/db211fb85443cbc6f7b63d6cc4a3ff00f1d5fe43/notebooks/kernel-v1.ipynb) identifies those four workflows. Its [checker](https://github.com/dzackgarza/lean-cas-dsl/blob/db211fb85443cbc6f7b63d6cc4a3ff00f1d5fe43/scripts/run_kernel_v1_demo.py) requires each of the 17 named results exactly once and holding, with an actual completed backend dispatch in each workflow. Preserve these independent questions, selected intermediate values, maps and results through the current public session and live multi-cell notebook acceptance. The historical manifest, installer and adapter spellings are not the new execution architecture. Do not substitute the separate demo.ipynb or regard stored output, an unavailable result or an unexecuted dependent suffix as acceptance. The notebook's old examples/kernel-v1.md and mathematical-review.md links are absent at that revision; the exact statement files above, rather than those stale links, are the source.
