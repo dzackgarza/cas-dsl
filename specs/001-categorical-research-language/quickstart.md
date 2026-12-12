@@ -140,9 +140,18 @@ The planned `tests/checked/CoreInterfaces.lean` imports the real formal
 `Foundation/PublicTransportChecks.lean` and the public typed catalogue. Check the
 owner's `publicFiniteInputs` and `initialPublication` groups. The literal typed
 positive examples are the public empty finite object, singleton and selected
-binary sum; a pointed constructor accepts the pair `(X, x : X)`, and a pointed
-arrow constructor accepts `(P,Q,f : U(P) → U(Q), f(point P)=point Q)`. Its public
-inputs include the actual endpoints of f. Fixed negatives: the empty set has no
+binary sum. The canonical checked pointed constructor accepts `(X,h : 1 → X)`.
+Its element presentation `(X,x : X)` uses the checked public composite
+`const_X(x) : 1 → X`. The inverse public operation is
+`ev_X(h) = app(h,unitElt)`, with both inverse laws and naturality fixed in the
+formal owner's [core obligations](https://github.com/dzackgarza/lean-categories/blob/main/specs/010-public-api-functorial-transport/core-obligations.md).
+Here `unitElt : 1` is the unique carrier element and `star : 1 → 1` with `star = id_1` is
+the global point arrow; they have distinct types. Check both presentations and
+their public equivalence, without another constructor ID, primitive or private
+conversion. A pointed arrow constructor accepts
+`(P,Q,f : U(P) → U(Q), f ∘ point(P) = point(Q))`; evaluation gives the
+corresponding element equation. Its public inputs include the actual endpoints
+of f. Fixed negatives: the empty set has no
 point argument; a point of Y cannot be used as a point of an unrelated X; a map
 with codomain Y cannot be installed at the selected endpoint Z without the
 declared comparison. Use Lean's ordinary typed examples and expected-error
