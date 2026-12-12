@@ -14,7 +14,8 @@ digraph CoreTransport {
   ct_conformance [label="leaf-contracts 002\nT002/T003: real-provider conformance"];
   c162 [label="cas-dsl T162\nDirect public invocation"];
   c163 [label="cas-dsl T163\nGeneric evaluation"];
-  l_initial [label="leaves 089\nT001–T003: real finite witness"];
+  l_port [label="leaves 089 T001\nInitial real candidate port"];
+  l_initial [label="leaves 089\nT002–T003: real finite witness"];
   c164 [label="cas-dsl T164\nActual leaf integration"];
   c165 [label="cas-dsl T165\nObject and arrow transport"];
   c166 [label="cas-dsl T166\nDomain, equality and route checks"];
@@ -33,7 +34,7 @@ digraph CoreTransport {
   c169 [label="cas-dsl T169\nFrozen extension and substitution trials"];
   c170 [label="cas-dsl T170\nAtomic context and resource behavior"];
   f_feedback [label="lean-categories 010 T013\nCurrent core edit/consumer loop"];
-  l_feedback [label="leaves 000 T001/T002/T004\nFocused invocation, hooks and core CI"];
+  l_feedback [label="leaves 000 T002/T004\nHooks and current-core CI"];
   c171 [label="cas-dsl T171\nActual focused feedback"];
   ct_release [label="leaf-contracts 001 T019 / 002 T006\nOne compatible contract publication"];
   l_release [label="leaves 089 T006\nCompatible native publication"];
@@ -50,7 +51,7 @@ digraph CoreTransport {
   ai_core_timing -> qc_core_timing;
   qc_core_timing -> f_initial;
   qc_core_timing -> ct_initial;
-  qc_core_timing -> l_initial;
+  qc_core_timing -> l_port;
   f_initial -> f_publish;
   f_publish -> c160;
   c160 -> c161;
@@ -61,14 +62,15 @@ digraph CoreTransport {
   c161 -> c162;
   l_initial -> c162;
   l_invocation [label="leaves 000 T001\nComplete initial executable and argv"];
-  l_initial -> l_invocation;
+  l_port -> l_invocation;
   l_invocation -> c162;
   l_initial -> ct_conformance;
   ct_binding -> ct_conformance;
   c161 -> c163;
   c162 -> c163;
-  ct_binding -> l_initial;
-  c161 -> l_initial;
+  ct_binding -> l_port;
+  c161 -> l_port;
+  l_port -> l_initial;
   c163 -> c164;
   l_initial -> c164;
   c164 -> c165;
@@ -96,6 +98,7 @@ digraph CoreTransport {
   c168 -> c170;
   f_diagonal -> f_feedback;
   l_initial -> l_feedback;
+  l_invocation -> l_feedback;
   f_feedback -> c171;
   l_feedback -> c171;
   c168 -> c171;
@@ -173,4 +176,24 @@ digraph CoreTransport {
   input_selected_linear_inputs -> input_selected_module_constructions;
   input_selected_linear_inputs -> input_selected_bilinear_inputs;
   input_selected_module_constructions -> input_selected_bilinear_inputs;
+
+  f_exact_poly [label="formal005 T201\nExact rational and polynomial inputs"];
+  n_exact_poly [label="leaves021 T007\nNative rational and polynomial inputs"];
+  input_selected_real_order_inputs [label="Actual real order and nonnegative inputs\nformal005 T210–T212\nleaves009 T007–T009"];
+  cas_T085 [label="T085\ncat.linear_orders@1"];
+  cas_T151 [label="T151\nMetricSpaces@0"];
+  c172 -> f_exact_poly;
+  f_exact_poly -> n_exact_poly;
+  f_exact_poly -> input_selected_divisibility;
+  n_exact_poly -> input_selected_divisibility;
+  f_exact_poly -> input_selected_real_order_inputs;
+  n_exact_poly -> input_selected_real_order_inputs;
+  input_selected_real_order_inputs -> cas_T085;
+  input_selected_real_order_inputs -> cas_T151;
+  input_selected_closed_module_inputs [label="Selected module Hom, tensor and currying\nformal009 T180–T182\nleaves025 T016–T018"];
+  cas_T033 [label="T033\ncat.modules_r@0"];
+  c172 -> input_selected_closed_module_inputs;
+  input_selected_linear_inputs -> input_selected_closed_module_inputs;
+  input_selected_bilinear_inputs -> input_selected_closed_module_inputs;
+  input_selected_closed_module_inputs -> cas_T033;
 }
