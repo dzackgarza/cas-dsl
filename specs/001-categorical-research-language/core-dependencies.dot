@@ -40,6 +40,13 @@ digraph CoreTransport {
   c172 [label="cas-dsl T172\nComplete core qualification", penwidth=3];
   downstream [label="All downstream tasks\nT172 and actual receiving prerequisites"];
 
+  qc_base [label="QC000 T002\nComplete common recording base"];
+  qc_process [label="QC000 T011\nComplete native process observer"];
+  lean_producer [label="lean4 001 T001–T007\nQualified native source producer"];
+  ai_core_timing -> qc_base;
+  qc_base -> qc_process;
+  qc_process -> lean_producer;
+  lean_producer -> qc_core_timing;
   ai_core_timing -> qc_core_timing;
   qc_core_timing -> f_initial;
   qc_core_timing -> ct_initial;
@@ -53,6 +60,9 @@ digraph CoreTransport {
   ct_conformance -> c162;
   c161 -> c162;
   l_initial -> c162;
+  l_invocation [label="leaves 000 T001\nComplete initial executable and argv"];
+  l_initial -> l_invocation;
+  l_invocation -> c162;
   l_initial -> ct_conformance;
   ct_binding -> ct_conformance;
   c161 -> c163;
