@@ -1404,4 +1404,3 @@ Commit check: `just test-commit`. Milestone push check: `just test-push`. Accept
   No imported archived kernel.
   No mathematical category, port implementation, engine dependency, name table
   or duplicate contract belongs in the kernel. Establish their generic operation in T163–T170 before T172; every later category-version workload must use that same mechanism. Complete the additional original typed domains and continuations through their named downstream integration tasks.
-

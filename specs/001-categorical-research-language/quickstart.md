@@ -358,4 +358,3 @@ The planned CompleteInvocation.lean runs the actual contract001 complete typed-f
 ### T003
 
 The planned CompleteKernel.lean executes the full unchanged source corpus, prescribed typed forms, natural-cell/lifting/deferred continuations and session behavior through the same generic evaluator; all original kernel caps and full-domain obligations remain. The exact native invocation is written in this task in [tasks.md](tasks.md). Planned file names identify required delivery targets and are not claims of existing implementation.
-
