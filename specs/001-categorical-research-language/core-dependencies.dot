@@ -9,6 +9,8 @@ digraph CoreTransport {
   f_publish [label="lean-categories 010\nT011: initial publication"];
   c160 [label="cas-dsl T160\nConsume checked interfaces"];
   c161 [label="cas-dsl T161\nPublic API closure and fixed source"];
+  ct_prepared [label="leaf-contracts 001 T022\nExisting compatible baseline"];
+  ct_first_recording [label="leaf-contracts 001 T036\nActual first-use recording adoption"];
   ct_initial [label="leaf-contracts 002 T001\nChecked primitive signatures"];
   ct_binding [label="leaf-contracts 002 T007\nComplete generic binding"];
   ct_conformance [label="leaf-contracts 002\nT002/T003: real-provider conformance"];
@@ -50,7 +52,11 @@ digraph CoreTransport {
   lean_producer -> qc_core_timing;
   ai_core_timing -> qc_core_timing;
   qc_core_timing -> f_initial;
-  qc_core_timing -> ct_initial;
+  qc_core_timing -> c160;
+  qc_core_timing -> ct_first_recording;
+  ct_prepared -> ct_first_recording;
+  ct_first_recording -> ct_initial;
+  ct_first_recording -> ct_binding;
   qc_core_timing -> l_port;
   f_initial -> f_publish;
   f_publish -> c160;
