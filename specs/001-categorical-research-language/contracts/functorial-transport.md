@@ -4,7 +4,7 @@ This is the core acceptance contract for [FR-003, FR-005, FR-009 and FR-015](../
 
 ## Constructor inputs and source guarantees
 
-For a declared functor $F:C\to D$, the implementation of $F(X)$ is a composition of public operations guaranteed for every object of $C$, ending in a public constructor for $D$. Each constructor argument has its actual mathematical type and is the result of a declared public API. Dependent arguments may use earlier API results. The corresponding action on $f:X\to Y$ uses the public morphism APIs of $C$ and the public morphism constructor of $D$, with exactly the selected endpoints $F(X)$ and $F(Y)$.
+For a declared functor $F:C\to D$, the implementation of $F(X)$ is a composition of public operations guaranteed for every object of $C$. Whenever it constructs a target object, every input of that public $D$ constructor is the result of a declared public API, at its actual mathematical type. Dependent arguments may use earlier API results. A public projection that already returns the selected $D$ object returns that object directly; it does not rebuild it. The corresponding action on $f:X\to Y$ uses the public morphism APIs of $C$ and, when constructing an arrow, the public morphism constructor of $D$, with exactly the selected endpoints $F(X)$ and $F(Y)$.
 
 A constructor application therefore has the form
 
@@ -14,7 +14,7 @@ where each $a_i$ is a checked composition of public operations on its declared d
 
 The source interface quantifies over every admitted object, morphism and implementation of $C$. An operation available only for a native subclass, only after one particular constructor, or only because an earlier caller retained extra information is not a source guarantee. If an operation needs a selected basis, point, presentation or comparison, either a public operation on $C$ supplies it on the whole stated domain, or the source is the category with that selected structure. Existence of a choice alone does not supply a chosen value. Fixed functor parameters are selected, typed public values at functor construction; they do not permit extra per-object inputs to an action already declared on $C$.
 
-Every definition records the precise source methods, their domains, the target constructor signature, the expressions producing its arguments, and the proofs of its admission conditions. The formal owner proves the object and arrow action laws, including identities and composition. A runtime test on a few finite sets is not that universal proof.
+Each definition's actual checked type and body expose its source operations, their domains, the target constructor signature, the expressions producing its arguments, and the proofs of its admission conditions. A second metadata table does not supply these dependencies. The formal owner proves the object and arrow action laws, including identities and composition. A runtime test on a few finite sets is not that universal proof.
 
 ## Composition and ownership
 
@@ -32,19 +32,48 @@ Use the existing ordinary mathematical categories and library constructions, res
 
 $$F(X)=(X\amalg\{*\},\operatorname{inr}(*)),\qquad F(f)=f\amalg\operatorname{id}_{\{*\}}.$$
 
-The formal owner reuses Mathlib's pointed category and `typeToPointed`/`Option` construction, establishes the finite restriction and the comparison to the selected coproduct, and proves all the required laws. The product and its pairing use the actual selected projections. Their proof and declaration locators are released by the owner tasks; these displayed formulas are the required statements, not a claim that the project has already checked their proofs.
+The formal owner reuses Mathlib's pointed category and `typeToPointed`/`Option` construction, establishes the finite restriction and the explicit comparison below to the catalogue's existing `Elements(id_Sets)` pointed realization, and proves all the required laws. Their proof and declaration locators are released by the owner tasks; the formulas below are required definitions and proofs to formalize, not a claim that the project has already checked them.
+
+### Public parameterized constructions and exact endpoints
+
+The finite-set API supplies one declared chosen coproduct family $S(X,Y)$, its public arrows $i^0_{X,Y}:X\to S(X,Y)$ and $i^1_{X,Y}:Y\to S(X,Y)$, and its copairing operation. Use the existing tagged-sum construction, with the mathematical type and tags declared by this API. These operations are indexed by the actual public objects $X,Y$; they do not discover a coproduct by inspecting an arbitrary carrier. Calling this family again denotes the same declared mathematical construction. A different native encoding must realize it through its public injections and eliminator; it cannot silently choose an unrelated coproduct or use handle equality to identify the endpoints.
+
+For $f:X\to X'$ and $g:Y\to Y'$, the public definition is
+
+$$S(f,g)=[i^0_{X',Y'}\circ f,\ i^1_{X',Y'}\circ g]:S(X,Y)\longrightarrow S(X',Y').$$
+
+It satisfies $S(f,g)i^0_{X,Y}=i^0_{X',Y'}f$ and $S(f,g)i^1_{X,Y}=i^1_{X',Y'}g$. Equality after both injections proves its identity and composition laws by coproduct uniqueness. The arrow's declared domain and codomain are the exact objects of the chosen family, including when the caller created those objects earlier. Native resources may be fresh, but their public maps and typed realizations must satisfy these same equations at those endpoints.
+
+Let $1$ be the public singleton with its public point $*$. Define $s_X=i^1_{X,1}(*)$. Then
+
+$$F(X)=\operatorname{Pointed.make}(S(X,1),s_X),\qquad
+F(f)=\operatorname{Pointed.hom}(F(X),F(Y),S(f,\operatorname{id}_1),\ S(f,\operatorname{id}_1)(s_X)=s_Y).$$
+
+The last argument is the checked point-preservation law from the right-injection equation. The source and target $X,Y$ come from the public endpoints of $f$; the implementation never attempts to recover $X$, an injection or a coproduct witness from the plain pointed object $F(X)$. The public inputs suffice for the entire definition. The comparison from `Option X` sends `some x` to $i^0_{X,1}(x)$ and `none` to $s_X$; its inverse is the public sum eliminator. The two inverse equations follow by the two sum cases, and the equations above prove naturality with `Option.map f`. At the pointed owner, the comparison to `Elements(id_Sets)` sends a pointed carrier and mark to that same carrier with the corresponding global element, and a pointed arrow to its same underlying arrow with the point equation. It changes neither the selected mark nor the underlying action.
+
+Products have the same explicit discipline. The finite-set API supplies a chosen family $B(X,Y)$ with public projections $p^0_{X,Y},p^1_{X,Y}$ and pairing $\langle u,v\rangle$. For $P=(X,x)$ and $Q=(Y,y)$, the pointed-product object has carrier $B(X,Y)$ and mark $\langle x,y\rangle$. Its arrow on $(h,k)$ has underlying map $\langle h\circ p^0_{X,Y},k\circ p^1_{X,Y}\rangle$ with the exact chosen product endpoints. The projection equations prove point preservation, identity and composition; equality after both projections proves uniqueness. The public product-cone constructor exposes its actual apex, projections and mediator as a typed mathematical cone. An arbitrary pointed carrier has no product-projection API. A consumer wanting the projections uses the declared parameterized product operations or the actual public cone, never construction history attached to the apex.
+
+Both providers must implement the public sum/product families and their equations on their whole admitted finite domain. The substitution trial uses objects and maps obtained before the tested operation and checks the equations against their actual selected public injections/projections. A provider-specific permutation of a sum carrier or change of product coordinates requires the declared public comparison with its equations; a private layout guess or remembered constructor call cannot supply it.
 
 The constructor dependency chain is concrete:
 
 | Constructed value | Public outputs consumed |
 |---|---|
-| $F(X)$ | The selected finite carrier of $X$, the public singleton, the selected coproduct and its right injection, and the point obtained by applying that injection. |
-| $F(f)$ | The actual source arrow, singleton identity, coproduct map or mediator, selected endpoints $F(X),F(Y)$, and the checked point-preservation equation. |
+| $F(X)$ | The selected finite carrier of $X$, the public singleton, $S(X,1)$ and $i^1_{X,1}$ from the public parameterized family, and its applied point $s_X$. |
+| $F(f)$ | Public endpoints $X,Y$ and the actual source arrow $f$, singleton identity, the declared $S(f,\operatorname{id}_1)$ on the same chosen family, selected endpoints $F(X),F(Y)$, and its checked point-preservation equation. No injection is recovered from a plain pointed object. |
 | $U(P)$ and $U(h)$ | The pointed object's public carrier and the pointed morphism's public underlying arrow. A pointed object need not have been produced by $F$. |
-| $P\times Q$ | The public carriers and marks, selected carrier product and projections, and the paired mark; its map action uses the public component arrows and pairing. |
+| $P\times Q$ | The public carriers and marks, the parameterized carrier product $B(X,Y)$ and its public projections/pairing, and the paired mark; its map action uses the public component arrows and pairing. A public cone supplies projections when the consumer asks for the whole selected limit. |
 | $U\circ F$ and a product after $F$ | The actual results of the preceding public applications. No composite port or remembered source arguments. |
 
-The witness domain includes all finite objects and arrows admitted by these interfaces, including empty source sets and noninjective functions. It does not require all Sets@1 operations, all PointedSets@0 operations, infinite carriers, arithmetic, modules, topology or lattices. The witness's admitted domain is explicit in the formal declarations and contract. It must not be published as a completed broad category version whose remaining obligations are absent.
+The witness domain includes all finite objects and arrows admitted by these interfaces, including empty source sets and noninjective functions. The finite route fixture below adds only the fixed two-point coslice and its public structural actions. It does not require all Sets@1 operations, all PointedSets@0 or CosliceSets@0 operations, infinite carriers, arithmetic, modules, topology or lattices. The witness's admitted domain is explicit in the formal declarations and contract. It must not be published as a completed broad category version whose remaining obligations are absent.
+
+### Concrete structural routes
+
+Let $K=\{0,1\}$ be the public two-element finite set and $C=(K\downarrow\mathrm{FinSet})$. Its object is an actual public arrow $q:K\to X$; an arrow from $q$ to $q'$ is $u:X\to X'$ with $u q=q'$. Reuse the formal owner's fixed-coslice construction and these ordinary finite arrows, without a new native mathematical engine. Its public projections supply $q$, $X$ and $u$.
+
+There are two declared structural functors $E_0,E_1:C\to\mathrm{FinPointed}$, with $E_j(q)=(X,q(j))$ and $E_j(u)=u$, and the ordinary coslice forgetful functor $H:C\to\mathrm{FinSet}$ with $H(q)=X$, $H(u)=u$. Evaluation of the commuting-triangle equation at $j$ proves point preservation; the underlying identity and composition prove the functor laws. The fixture's structural diagram contains $H,E_0,E_1,U$ and their composites and identities. The explicit free-pointing functor is not an additional implicit structural route. All three first-binding routes $H,U E_0,U E_1$ to `FinSet` agree on every object and arrow. The declared comparisons $U E_j\Rightarrow H$ have component $\operatorname{id}_X$ at $q$, so their naturality equation is $u\operatorname{id}_X=\operatorname{id}_{X'}u$. For a finite-set operation whose first applicable binding is at `FinSet`, use these comparisons for the whole candidate family, including the direct forgetful route.
+
+The two first bindings at `FinPointed` need not agree: at $q=\operatorname{id}_K$, the public selected-point operations return $0$ and $1$. A carrier identity does not preserve these marks. There is also no natural isomorphism $E_0\Rightarrow E_1$ on the whole source category: take $X=\{0,1,z\}$, let $q$ include $K$, and let $e:X\to X$ fix $0,1$ and send $z$ to $0$. If such an isomorphism had component $a:X\to X$, pointedness gives $a(0)=1$ and naturality gives $ea=ae$. Evaluating at $z$ yields $e(a(z))=1$. As $e^{-1}(1)=\{1\}$, this forces $a(z)=1=a(0)$, contradicting injectivity. An arbitrary pointed isomorphism on one two-element carrier cannot replace the missing natural comparison. Without an explicitly licensed route at the source, the pointed-level lookup therefore reports ambiguity before a native call. A source-specific designation may select $E_0$ or $E_1$ only under the existing explicit designation rule; it cannot assert their equality.
 
 ## Required acceptance
 
@@ -53,10 +82,10 @@ The independent acceptance author fixes these cases before their implementation.
 | Case | Required observable result |
 |---|---|
 | C01: object constructor | Adjoin the point to the empty set and to a two-element set. The former has one point and the latter has three; the added point is disjoint from every original point. All constructor inputs arise from the public operations listed above. |
-| C02: arrow constructor | For $X=\{a,b\}$, $Y=\{0,1,2\}$ and $Z=\{u,v\}$, use $f(a)=0,f(b)=1$ and $g(0)=u,g(1)=g(2)=v$. Verify the actual images of every original and added point under $F(f)$, $F(g)$ and $F(gf)$. The target arrow is constructed on the selected endpoints. |
+| C02: arrow constructor | For $X=\{a,b\}$, $Y=\{0,1,2\}$ and $Z=\{u,v\}$, use $f(a)=0,f(b)=1$ and $g(0)=u,g(1)=g(2)=v$. Verify the actual images of every original and added point under $F(f)$, $F(g)$ and $F(gf)$. The target arrow is constructed on the previously selected endpoints and satisfies both public injection equations above; deriving it from a differently permuted, un-compared coproduct fails those equations. |
 | C03: laws and distinguishability | Verify identity and composition against the formal laws. Replace $f$ by $f'(a)=1,f'(b)=0$ and distinguish $F(f)$ from $F(f')$ by public evaluation. Equal endpoints or cardinalities cannot identify the maps. |
 | C04: composite use | Apply $UF$ to those objects and arrows and continue into a binary product. Compare with the separately applied functors using the declared comparison. Neither composite is registered as a new primitive. |
-| C05: universal continuation | Use both projections, construct a nonconstant paired arrow, and check both projection equations and the declared uniqueness criterion. The resulting pointed product remains usable by $U$ and further public operations. |
+| C05: universal continuation | Obtain the actual public product cone or the parameterized public projections, construct a nonconstant paired arrow, and check both projection equations and the declared uniqueness criterion. The resulting pointed product remains usable by $U$ and further public operations. Do not obtain projections from a plain pointed carrier. |
 | C06: construction independence | Consume an independently constructed pointed object and a finite object returned by a different public construction. The same source API expressions work without their creation arguments or history. |
 | C07: selected structure and equality | Keep two pointed objects with the same carrier and different marks. Reject a carrier identity that is not point preserving. Compare actual arrows by the declared mathematical equality, not handles, source text or host identity. |
 | C08: source-domain closure | Reject a proposed action whose derivation requires a point-selection method unavailable on its declared source. Admit it on the explicitly pointed source when the actual point is supplied through that API. The empty set also rules out a total operation selecting a point from every finite set. |
@@ -65,7 +94,7 @@ The independent acceptance author fixes these cases before their implementation.
 | C11: new derived operation | After freezing the kernel, contract and existing leaves, an independent author adds the pointed diagonal using only the published product and pairing operations. It runs on pre-existing eligible objects without a new primitive, forwarding method or kernel case. |
 | C12: new source category | After that baseline freeze, a separate author supplies the public arrow-category interface for pointed finite sets and its domain functor. Reuse the formal owner's existing arrow-category construction and commuting-square laws. Existing operations become available by composition through that functor without edits to old consumers, leaves or kernel. |
 | C13: selected lifetime | Reuse aliases and declared projections, retain the actual selected maps, and exercise failure, cancellation and worker replacement. Earlier valid values survive failed cells; stale resources are rejected; lost state is not recovered by replay. Deferred public functions use their actual typed captures, not a transport packet. |
-| C14: structural selection | Exercise two genuinely different admitted routes and a declared agreeing comparison, then a case without agreement. Use the complete relevant comparison family or the permitted designation; the unresolved case is rejected before a native call. |
+| C14: structural selection | Use the fixed two-point coslice and the exact structural diagram $H,E_0,E_1,U$ above. At the `FinSet` first binding, check the actual identity comparisons for all three routes on objects and nonidentity arrows. At the `FinPointed` first binding, $q=\operatorname{id}_K$ yields distinct marks and the three-element endomorphism rules out a whole-domain natural isomorphism. Without the permitted explicit designation, reject the unresolved lookup before a native call. The compared routes, components and negative instance are fixed independently of the provider. |
 
 C11 and C12 are independently authored extension trials against a recorded baseline. They are additional early instances of the existing full extension requirement, not replacements for the later independent choices in T056. C02–C03 are essential: the original Core(Sets) cardinality regression remains required, but its discrete target cannot by itself distinguish the nontrivial target map action above.
 

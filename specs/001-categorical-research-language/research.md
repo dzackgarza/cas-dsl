@@ -13,6 +13,8 @@ The [transport contract](contracts/functorial-transport.md) makes the prior comp
 
 The formal implementation reuses Mathlib's [Pointed and typeToPointed declarations](https://github.com/leanprover-community/mathlib4/blob/9f5e3ee/Mathlib/CategoryTheory/Category/Pointed.lean), together with existing finite full-subcategory and product interfaces. [Formal feature010](https://github.com/dzackgarza/lean-categories/tree/main/specs/010-public-api-functorial-transport) owns the actual finite restriction, constructor signatures, arrow actions, proofs and library comparisons. The native implementation uses the existing category research; the core adds no replacement finite algebra engine.
 
+The chosen sum/product families, injections, projections and map actions are public parameterized constructions with exact dependent endpoints. A plain pointed object supplies its carrier and mark, never the injections of an alleged earlier coproduct. The [complete dependency expressions](contracts/functorial-transport.md#public-parameterized-constructions-and-exact-endpoints) give the Option comparison and the existing Elements(id_Sets) realization. A forgetful projection returns the existing selected public value without reconstruction. The [finite structural-route fixture](contracts/functorial-transport.md#concrete-structural-routes) fixes all three agreeing routes from the two-point coslice to FinSet and proves why the two Pointed first bindings cannot be naturally identified. These are required formal/public-API properties of the mechanism, not native layout or retained constructor history.
+
 ## Why the replacement and workflow exist
 
 The owner-approved reset replaces the archived lean-cas-dsl, not the
