@@ -20,7 +20,8 @@ digraph CoreTransport {
   c167 [label="cas-dsl T167\nProduct and universal continuation"];
   c168 [label="cas-dsl T168\nPublic session; freeze baseline", penwidth=2];
 
-  f_extensions [label="lean-categories 010\nT009–T010: independent extensions"];
+  f_diagonal [label="lean-categories 010 T009\nPost-baseline diagonal publication"];
+  f_arrow_extension [label="lean-categories 010 T010\nArrow(FinPointed) source and composite"];
   f_final [label="lean-categories 010\nT012: final formal publication"];
   l_second [label="leaves 089 T004\nIndependent second representation"];
   ct_second [label="leaf-contracts 002 T004\nPublic author path trial"];
@@ -61,9 +62,12 @@ digraph CoreTransport {
   c165 -> c166;
   c166 -> c167;
   c167 -> c168;
-  f_publish -> f_extensions;
-  c168 -> f_final;
-  f_extensions -> f_final;
+  f_publish -> f_diagonal;
+  c168 -> f_diagonal;
+  f_diagonal -> f_arrow_extension;
+  c168 -> f_arrow_extension;
+  f_diagonal -> f_final;
+  f_arrow_extension -> f_final;
   c168 -> l_second;
   l_initial -> l_second;
   l_second -> ct_second;
@@ -77,8 +81,7 @@ digraph CoreTransport {
   f_final -> c169;
   l_extension -> c170;
   c168 -> c170;
-  f_publish -> f_feedback;
-  c168 -> f_feedback;
+  f_diagonal -> f_feedback;
   l_initial -> l_feedback;
   f_feedback -> c171;
   l_feedback -> c171;
