@@ -34,7 +34,7 @@ digraph CoreTransport {
   f_feedback [label="lean-categories 010 T013\nCurrent core edit/consumer loop"];
   l_feedback [label="leaves 000 T001/T002/T004\nFocused invocation, hooks and core CI"];
   c171 [label="cas-dsl T171\nActual focused feedback"];
-  ct_release [label="leaf-contracts 002 T006\nCompatible contract publication"];
+  ct_release [label="leaf-contracts 001 T019 / 002 T006\nOne compatible contract publication"];
   l_release [label="leaves 089 T006\nCompatible native publication"];
   c172 [label="cas-dsl T172\nComplete core qualification", penwidth=3];
   downstream [label="All downstream tasks\nT172 and actual receiving prerequisites"];
