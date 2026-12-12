@@ -89,7 +89,7 @@ The [downstream implementation notes](downstream-implementation.md) retain the s
 
 ## Verification and publication
 
-The [fixed acceptance index](acceptance-checks.md) names each task's exact focused command, fixed input/outcome or full-domain proposition. T160/T161/T162 provide their native semantic checks before execution work; T163/T168 add the direct and public source forms. T171 does not postpone their availability.
+Each [task](tasks.md) names its exact focused command and fixed input/outcome or full-domain proposition; [quickstart.md](quickstart.md) fixes the common core cases. T160/T161/T162 provide their native semantic checks before execution work; T163/T168 add the direct and public source forms. T171 does not postpone their availability.
 
 At each task boundary, establish the named public behavior at its owner, not merely an internal helper result. The mathematical owner checks the general laws; leaves verify the actual admitted primitive domain; cas-dsl checks the genuine composed runtime and independent source expectations. Protocol peers test protocol behavior only. Run the smallest affected public case during development, then the complete required milestone acceptance once at its delivery boundary, retaining still-valid evidence.
 
