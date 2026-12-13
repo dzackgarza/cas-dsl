@@ -37,6 +37,7 @@ digraph CoreTransport {
   c170 [label="cas-dsl T170\nAtomic context and resource behavior"];
   f_feedback [label="lean-categories 010 T013\nCurrent core edit/consumer loop"];
   l_feedback [label="leaves 000 T002/T004\nHooks and current-core CI"];
+  c179 [label="cas-dsl T179\nComplete initialized current consumer"];
   c171 [label="cas-dsl T171\nActual focused feedback"];
   ct_release [label="leaf-contracts 001 T019 / 002 T006\nOne compatible contract publication"];
   l_release [label="leaves 089 T006\nCompatible native publication"];
@@ -110,6 +111,11 @@ digraph CoreTransport {
   f_diagonal -> f_feedback;
   l_initial -> l_feedback;
   l_invocation -> l_feedback;
+  c168 -> c179;
+  f_diagonal -> c179;
+  f_resident -> c179;
+  c179 -> f_feedback;
+  c179 -> c171;
   f_feedback -> c171;
   l_feedback -> c171;
   c168 -> c171;
@@ -332,4 +338,12 @@ digraph CoreTransport {
   nb_trials -> c055;
   c055 -> c056;
   qc_full -> c056;
+  ai_full_delivery [label="ai000 T002/T003\nComplete shared producer publication"];
+  l_full_timing [label="leaves000 T003\nComplete actual native history integration"];
+  ct_full_timing [label="contract001 T035\nComplete actual contract history integration"];
+  qc_full -> ai_full_delivery;
+  ai_full_delivery -> l_full_timing;
+  ai_full_delivery -> ct_full_timing;
+  l_full_timing -> c056;
+  ct_full_timing -> c056;
 }

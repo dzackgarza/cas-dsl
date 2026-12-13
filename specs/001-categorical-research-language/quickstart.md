@@ -4,13 +4,13 @@
 
 Start with [T160–T172](tasks.md#core-transport-gate) and the [finite public-API witness](contracts/functorial-transport.md#required-acceptance). Formal laws are checked at lean-categories; native primitive implementations have their separate leaf tasks; execute C01–C14 through the real checked runtime and the same public session. T172 precedes all substantive downstream mathematics. The receiving tasks and release order are in [owner-tasks.md](owner-tasks.md).
 
-The current tracked sources do not contain the CasElaborator implementation. The `.cas` files are independent requirements, and `just test` checks source limits plus the conditional no-sorry scan; its success cannot establish runtime execution. T160 provides the first native Lean check and ordinary test-file delegation; T161/T162 have fixed typed/admission/real-provider checks, T163 adds the direct-runtime case driver, and T168 adds the public-session form. T171 completes current diagnostics and resident refresh. [the fixed validation cases](quickstart.md#fixed-acceptance-and-focused-checks) fixes the exact commands and expected cases. Do not fabricate command output or mark the core complete before those implementations exist.
+The current tracked sources do not contain the CasElaborator implementation. The `.cas` files are independent requirements, and `just test` checks source limits plus the conditional no-sorry scan; its success cannot establish runtime execution. T160 provides the first native Lean check and ordinary test-file delegation; T161/T162 have fixed typed/admission/real-provider checks, T163 adds the direct-runtime case driver, and T168 adds the public-session form. T179 supplies the complete current-consumer operation before formal010 T013; T171 completes their core feedback integration. [the fixed validation cases](quickstart.md#fixed-acceptance-and-focused-checks) fixes the exact commands and expected cases. Do not fabricate command output or mark the core complete before those implementations exist.
 
 Use the current shared Lean/Mathlib closure and the actual public kernel session.
 The kernel's source-level tests inspect typed readings, exact prepared calls,
 dispatch, reply admission, selected occurrences and later use. Missing implementations
 and protocol peers can exercise these without numerical computations. Integration
-uses separately registered real leaves. T160/T163/T168 supply focused semantic checks at their first use; T171 adds the resident refresh loop. T003 retains the complete later generic-runtime obligation.
+uses separately registered real leaves. T160/T163/T168 supply focused semantic checks at their first use; T179 delivers the actual initialized/refreshed current consumer; T171 completes the integrated feedback loop. T003 retains the complete later generic-runtime obligation.
 
 ## Development feedback
 
@@ -144,7 +144,7 @@ T163 adds the ordinary direct-runtime test executable
 C01–C14 identifier. T168 connects the same cases to the real public DSL/session
 and the planned `just test-file tests/core-transport/C05.cas` form. No case choice,
 expected result, general-law obligation or negative outcome is delegated to that
-runner's implementer. T171 adds resident diagnostics and current-consumer refresh;
+runner's implementer. T179 supplies the current-consumer operation before formal T013; T171 integrates the complete loop;
 it does not delay these earlier semantic checks. Commit/push hooks remain required
 in addition to each unit's focused semantic check.
 
@@ -358,13 +358,17 @@ Complete all C10–C12 independently authored frozen trials; no old consumer/ker
 
 Execute every ordered C13 cell and control action below through the actual session and real native resource boundary. The exact native invocation is written in this task in [tasks.md](tasks.md). Planned file names identify required delivery targets and are not claims of existing implementation.
 
+### T179
+
+Consume completed formal010 T015 and the actual post-freeze T009 source on the working T168/T011 tuple. Initialize and refresh a separate current CAS consumer; execute the independently fixed positive C10 diagonal cell and its actual selected-product/map results through that public session. Qualify source-located current diagnostics, admitted resident/source identity, real failed/stale/incomplete/old-result rejection and actual durable observations. The formal refresh keeps E4/#248's default 60 s tier; the initialized current CAS cell separately retains the original <2 s bound. Publish this complete usable operation/observation to formal010 T013 before its full loop qualification. Preserve the frozen T168 consumer for T169. The working focused command is `just test-file tests/core-transport/C10.cas` on the prepared current tuple; all other controls remain complete-unit acceptance.
+
 ### T171
 
-Make a real formal-source edit, obtain current versioned diagnostics and refresh its dependent consumer under E4/#248; execute the fixed C02 source on that refreshed tuple and preserve the separate warm CAS <2s bound after initialization. A failed refresh must reject stale work. The exact native invocation is written in this task in [tasks.md](tasks.md). Planned file names identify required delivery targets and are not claims of existing implementation.
+Consume the completed T179 current consumer and formal010 T013 full loop qualification, with the real source edit, current versioned diagnostics and dependent refresh under E4/#248; execute the fixed C02 source on that refreshed tuple and preserve the separate warm CAS <2s bound after initialization. A failed refresh must reject stale work. The exact native invocation is written in this task in [tasks.md](tasks.md). Planned file names identify required delivery targets and are not claims of existing implementation.
 
 ### T172
 
-Run every C01–C14 through both direct and public forms, all required formal publication groups, the initial Core(Sets) cardinal regression, valid independent frozen trials, full actual native witness conformance and the exact compatible release tuple. All earlier implementation tasks and receiving children are complete. The exact native invocation is written in this task in [tasks.md](tasks.md). Planned file names identify required delivery targets and are not claims of existing implementation.
+Run every C01–C14 through both direct and public forms, all required formal publication groups, the initial Core(Sets) cardinal regression, valid independent frozen trials, full actual native witness conformance and the exact compatible release tuple. All earlier core implementation tasks, including T179, and receiving children are complete. The exact native invocation is written in this task in [tasks.md](tasks.md). Planned file names identify required delivery targets and are not claims of existing implementation.
 
 ### T174
 
