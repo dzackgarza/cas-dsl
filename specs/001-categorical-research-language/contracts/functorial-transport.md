@@ -1,6 +1,6 @@
 # Functorial transport through public APIs
 
-This is the core acceptance contract for [FR-003, FR-005, FR-009 and FR-015](../spec.md). [T160–T172](../tasks.md#core-transport-gate) implement it. The checked mathematical definitions and proofs belong to [lean-categories feature 010](https://github.com/dzackgarza/lean-categories/tree/main/specs/010-public-api-functorial-transport); the invocation contract and native primitive implementations have separate receiving tasks at their owners.
+This is the core acceptance contract for [FR-003, FR-005, FR-009 and FR-015](../spec.md). [T160–T172](../tasks.md#core-transport-gate) implement it. The checked mathematical definitions and proofs belong to [lean-categories feature 010](https://github.com/dzackgarza/lean-categories/tree/ec1ca96e921ab09dd678e451b683c8420451768f/specs/010-public-api-functorial-transport); the invocation contract and native primitive implementations have separate receiving tasks at their owners.
 
 ## Constructor inputs and source guarantees
 
