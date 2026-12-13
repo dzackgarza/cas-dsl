@@ -37,6 +37,7 @@ digraph CoreTransport {
   c170 [label="cas-dsl T170\nAtomic context and resource behavior"];
   f_feedback [label="lean-categories 010 T013\nCurrent core edit/consumer loop"];
   l_feedback [label="leaves 000 T002/T004\nHooks and current-core CI"];
+  c180 [label="cas-dsl T180\nIndependent C11 source and qualification"];
   c179 [label="cas-dsl T179\nComplete initialized current consumer"];
   c171 [label="cas-dsl T171\nActual focused feedback"];
   ct_release [label="leaf-contracts 001 T019 / 002 T006\nOne compatible contract publication"];
@@ -112,6 +113,9 @@ digraph CoreTransport {
   l_initial -> l_feedback;
   l_invocation -> l_feedback;
   c168 -> c179;
+  f_diagonal -> c180;
+  c180 -> c179;
+  c180 -> c169;
   f_diagonal -> c179;
   f_resident -> c179;
   c179 -> f_feedback;
