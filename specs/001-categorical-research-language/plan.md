@@ -37,7 +37,7 @@ The [constitution](../../.specify/memory/constitution.md) is checked against thi
 | lakefile.lean, lake-manifest.json, lean-toolchain | The compatible formal/contract/leaf dependency tuple, resolved and tested at the named release boundaries. |
 | Existing lean-categories / contract / leaf repositories | Mathematical declarations and proofs / shared primitive binding / native algorithms respectively; no copy of these owners is added here. |
 
-The [dependency graph](core-dependencies.dot) ([rendering](core-dependencies.svg)) gives the core owner prerequisites, baseline freeze and publication order. The supporting native-build chain is QC002 → complete QC011 → Lean001–007 → QC006/QC009; Cargo still begins after T172. Grouped downstream nodes mark complete interface availability; the receiving task files give the exact constructor/action/release order and own allocation and completion.
+The [dependency graph](core-dependencies.dot) ([rendering](core-dependencies.svg)) gives the core owner prerequisites, baseline freeze and publication order. The supporting native-build chain is QC002 → complete QC011 → Lean001–007 → QC006/QC009; The later Rust branch is T172 plus QC002/QC011 → independently published QC012 prepared-libtest capability → Cargo001–005 → QC005/full-profile closure; it never becomes a core prerequisite. Grouped downstream nodes mark complete interface availability; the receiving task files give the exact constructor/action/release order and own allocation and completion.
 
 ## Governing order
 
