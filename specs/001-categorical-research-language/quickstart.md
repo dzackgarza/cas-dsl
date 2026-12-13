@@ -98,6 +98,28 @@ T055 and notebook002 T006 preserve the exact original statements at [lean-cas-ds
 
 The [original six-cell notebook](https://github.com/dzackgarza/lean-cas-dsl/blob/db211fb85443cbc6f7b63d6cc4a3ff00f1d5fe43/notebooks/kernel-v1.ipynb) identifies those four workflows. Its [checker](https://github.com/dzackgarza/lean-cas-dsl/blob/db211fb85443cbc6f7b63d6cc4a3ff00f1d5fe43/scripts/run_kernel_v1_demo.py) requires each of the 17 named results exactly once and holding, with an actual completed backend dispatch in each workflow. Preserve these independent questions, selected intermediate values, maps and results through the current public session and live multi-cell notebook acceptance. The historical manifest, installer and adapter spellings are not the new execution architecture. Do not substitute the separate demo.ipynb or regard stored output, an unavailable result or an unexecuted dependent suffix as acceptance. The notebook's old examples/kernel-v1.md and mathematical-review.md links are absent at that revision; the exact statement files above, rather than those stale links, are the source.
 
+T176 is the complete direct checked/public-session producer of these sources; notebook002 T006 consumes its published tuple for the actual installed notebook. The stable result identities are fixed by those original files:
+
+| Workflow | Exact original result identities |
+|---|---|
+| Selected arithmetic | `v1.additional.arithmetic.integer`, `v1.additional.arithmetic.integer_reuse`, `v1.additional.arithmetic.quotient`, `v1.additional.arithmetic.rational_reuse`, `v1.additional.arithmetic.exact_rescaling`, `v1.additional.arithmetic.selected_modulus`, `v1.additional.arithmetic.modular_reuse`, `v1.additional.arithmetic.modular_rescaling` |
+| Finite pullback and later product | `v1.finite.pullback`, `v1.finite.result_reuse` |
+| Three matrix applications | `v1.additional.matrix.first_application`, `v1.additional.matrix.second_application`, `v1.additional.matrix.third_application` |
+| Chosen F9 comparison and later use | `v1.transport.forward`, `v1.transport.computed_square`, `v1.transport.computed_return`, `v1.transport.source_square` |
+
+The first focused arithmetic case is literally `let arithmetic_integer := 17 - 29 in ℤ` followed by `assert arithmetic_integer = -12 in ℤ` (the original file blob is7937e97364a205d236903a4205037a447acb5008). All remaining expressions, selected inputs and expected relations come unchanged from their linked original sources. A source author cannot replace the finite continuation, omit either later matrix application, or treat the inverse F9 comparison as a field-inversion requirement. [The receiving map](owner-tasks.md#original-notebook-workflow-producers) names the real formal/native phases before each complete workflow.
+
+### Complete applicable baseline and independent trials
+
+Notebook002 T006 publishes the complete installed workflow/lifecycle result after T176 and the T008→CAS T173→notebook T001–T005 chain. CAS T178 then actually qualifies and freezes the complete original applicable V1 baseline B on one published compatible tuple, consuming T052/T053/T054's full original fixed-corpus/source-reading/control results and that installed notebook. It establishes the required generic behavior on B under T003's semantic contract without waiting for the broader aggregate T003 or all 149 category releases. B fixes the kernel, contract/API, mathematical inputs, registrations/profile, old objects/leaves/consumer, source/runtime configuration and unchanged questions/expected relations.
+
+Only after T178 do the independent formal005 T373–T391 and native090 authors choose and implement the original new contributions E. CAS T177 owns their complete original trial execution through the existing FullExtensionAcceptance check owner; notebook002 T007 independently qualifies the supplied trials through the actual installed session. T055/T056 retain the full original final assessment. Preserve every original independence, complete-reading, continuation, provider-replacement, zero-accommodation and negative-control requirement in db211fb's FR-015/023/024/031/032 and SC-005/008, original T076/T078–T082/T108 and [the clarified source/freeze rules](https://github.com/dzackgarza/lean-cas-dsl/issues/24#issuecomment-6586827500). The historical ci_kernel_candidate.py produces engineering records and supplies no dedicated independent-trial acceptance command.
+
+The exact complete baseline argv is `lake env lean --run tests/checked/FullExtensionAcceptance.lean baseline`; its focused form appends `v1.additional.arithmetic.integer`. The exact complete trial argv is `lake env lean --run tests/checked/FullExtensionAcceptance.lean trials`; it covers all nine original mechanisms, both growth directions, all original replacement/removal/ambiguity controls and the complete required negative/continuation inventory. The `new-construction` mode is one focused question fixed by the independent author, and cannot close that complete trial. These are required future modes at the same CAS acceptance owner. The existing no-argument T056 command retains the broader whole-product/FR-012 assessment; it is not an incoming dependency of the baseline or trial delivery.
+
+The fixed mathematical outcome for each genuinely future contribution is established by its independent source author after B is frozen and before that contribution's affected implementation; the kernel/consumer implementer cannot choose or weaken it. The formal owner fixes the complete dependent API and laws and the native owner implements only actual new primitive obligations. New derived operations execute with unchanged old primitive registrations. Reuse valid earlier trial evidence only if every relevant source and hypothesis is unchanged; affected changes require the prescribed refreeze, genuinely new independent choice and rerun. This does not demand a duplicate example inventory for unchanged mechanisms, and finite C10–C12 never replace the full original trials.
+
+
 ## Fixed acceptance and focused checks
 
 This is the task-local acceptance index for [tasks.md](tasks.md). It fixes inputs,
@@ -236,7 +258,13 @@ product arguments, ancestry or layout permutation is available to the action.
 Use one real public session and these distinct cells/control actions:
 
 1. Construct C05's P,Q,W,h,k and selected cone B; bind ℓ=⟨h,k⟩ and alias a=ℓ.
-   Commit. Public a(t) is (1,b), p₀a(t)=1 and p₁a(t)=b.
+   Commit. In a second cell bind the actual returned point r=a(t)=(1,b) and
+   commit it. In a later cell apply the actual projection to that retained r:
+   p₀(r)=1 and p₁(r)=b are two actual committed result occurrences from that one
+   successful cell. Their stable identities are C13.output.first_projection and
+   C13.output.second_projection. The owner supplies these verbatim cell sources and
+   control actions; each original cell/request ID is dispatched exactly once,
+   with all legitimate nested native observations retained.
 2. Bind temporary=P and then assert a(t)=(0,a), which is false. The cell fails.
    In the next cell a(t) is still (1,b), and temporary is unbound.
 3. Request both declared projections twice from the actual retained cone; each
@@ -255,6 +283,24 @@ Use one real public session and these distinct cells/control actions:
 The implementation must exercise its actual public failure/cancellation/lifetime
 mechanisms and actual native call observations. A mock of the session or a
 pre-filled result table cannot satisfy this sequence.
+
+T161's separately assigned acceptance author delivers the following stable run-only source fixtures and the action schedule in the existing `tests/checked/CoreTransport.lean` C13 owner before the affected runtime implementation. These paths are required future outputs; they are not claims of files already implemented. Each source is a literal translation of the corresponding fixed cells above through the accepted DSL, with unchanged values, equations and rejection strata.
+
+| Stable case identity | CAS source fixture under `tests/core-transport/C13/` | Fixed observable result |
+|---|---|---|
+| `C13.retained-map` | `retained-map.cas`, `use-retained-map.cas`, `use-retained-point.cas` | Commit the actual selected cone/map and alias, then commit r=a(t)=(1,b), then apply p₀/p₁ to that retained point in one later successful cell, returning the two actual committed outputs 1 and b. The owner supplies the complete source/action/output schedule. |
+| `C13.failed-cell-rollback` | `failed-cell.cas`, `use-temporary-binding.cas`, `use-retained-map.cas` | The fixed false assertion aborts the candidate; a later aliasing reference to temporary fails as unbound, while the earlier map still gives(1,b). |
+| `C13.selected-projections` | `projection-reuse.cas` | Repeated actual cone projections are mathematically equal and evaluate to h,k; fresh handle IDs do not change the result. |
+| `C13.deferred-capture` | `deferred-map.cas`, `use-deferred-map.cas` | After the real caller releases its alias, the retained deferred public map still gives d(u)=(1,c) and d(t)=(1,b). |
+| `C13.cancel-before-commit` | `canceled-cell.cas`, `use-canceled-binding.cas`, `use-deferred-map.cas` | The canceled cell supplies only the real binding canceled=P; cancellation and drain leave that binding unbound and preserve the committed deferred result. |
+| `C13.close-restart` | `use-lost-binding.cas`, `retained-map.cas`, plus the actual previously returned references held by the caller | Public use of an old reference is refused after close/restart; the fresh session has no d, performs no replay, and accepts a newly submitted ordinary construction. |
+
+The negative binding fixtures are ordinary aliasing references to the fixed absent names, so they need no new mathematical operation or artificial delay syntax. T170 publishes the actual direct-session source/actions and typed mathematical results.
+
+### Installed notebook use of C13
+
+After T172, T173 qualifies the same cells and two-output publication through the real CAS plugin and publishes the complete run-only source/action/output schedule for notebook002 T002/T003/T005. The independent CAS acceptance author fixes the complete MIME expectations for the two known mathematical outputs before the affected adapter implementation. At these post-core adapter/display checks, the one successful projection cell publishes exactly two complete display bundles; duplicate delivery or refresh publishes no new message and runs no computation, and a failed/canceled candidate publishes no result. The notebook owner's existing generic001 T007/T008 scheduling/drain test support supplies real transport barriers for queued cancellation, commit/cancel races, forced owner loss, stale snapshots, duplicate requests and lost replies after actual effects, with the exact protocol outcomes fixed at that owner. It consumes these real CAS sources and returned values; arbitrary Lean IO, a testing-only CAS plugin, fabricated slow mathematics or a session mock cannot substitute. The unchanged existing `tests/session/{define-kept-binding,failed-cell,use-kept-binding,use-rolled-back-binding}.cas` sequence remains the independent Fin(3)/Fin(5) rollback regression; its false cardinality99 does not replace the C13 selected-map sequence.
+
 
 ## Downstream primitive prerequisites
 
@@ -336,9 +382,21 @@ Inertly inspect the directly constructed C06 pointed P and the C05 selected cone
 
 Compile the actual CasElaborator/Notebook.lean against the separately published notebook002 T008 tuple; the real Worker.Cell plugin registers startup/begin/close and active-cell prepare/commit/cancel/force/drain. Then run C13 through that adapter, preserving every expected state transition and value. The exact native invocation is written in this task in [tasks.md](tasks.md). Planned file names identify required delivery targets and are not claims of existing implementation.
 
+### T176
+
+Run all 17 original result identities above through the real direct checked/public session, with every original continuation and a completed backend dispatch per workflow; publish those run-only inputs to notebook002 T006. The exact focused command in tasks.md selects the original 17−29=−12 case, not a substitute source.
+
+### T178
+
+Qualify and publish the complete applicable V1 B described above, including all fixed-corpus, source-reading, control, required continuation, original budget and same-tuple installed-notebook requirements before any independent E choice. Its focused arithmetic check does not close the complete baseline.
+
+### T177
+
+Execute every original independently chosen formal/native contribution and replacement trial against B, with the formal owner's complete public APIs and checked laws, actual native implementations and unchanged old consumers. Supply the exact trial sources, fixed independent expectations, frozen-source comparison and independent assessor result to notebook002 T007. The original T108 reuse/refreeze conditions apply at final assessment.
+
 ### T055
 
-Execute all17 original connected notebook assertions at their exact quickstart source revision, plus actual public inspection, rendering, completion and the original full notebook lifecycle/latency requirements. The existing generic notebook acceptance and actual CAS adapter remain mandatory. The exact native invocation is written in this task in [tasks.md](tasks.md). Planned file names identify required delivery targets and are not claims of existing implementation.
+Execute all 17 original connected notebook assertions at their exact quickstart source revision, plus actual public inspection, rendering, completion and the original full notebook lifecycle/latency requirements. The existing generic notebook acceptance and actual CAS adapter remain mandatory. The exact native invocation is written in this task in [tasks.md](tasks.md). Planned file names identify required delivery targets and are not claims of existing implementation.
 
 ### T052
 
@@ -358,7 +416,7 @@ Execute the entire original full-domain independent frozen-extension and meaning
 
 ### T001
 
-The planned CompleteCatalogue.lean imports all149 fullDomainPublication proposition groups and the core initial/extension publication groups; every original declaration/domain/general-law requirement in the unchanged task must be kernel checked at its formal owner. The exact native invocation is written in this task in [tasks.md](tasks.md). Planned file names identify required delivery targets and are not claims of existing implementation.
+The planned CompleteCatalogue.lean imports all 149 fullDomainPublication proposition groups and the core initial/extension publication groups; every original declaration/domain/general-law requirement in the unchanged task must be kernel checked at its formal owner. The exact native invocation is written in this task in [tasks.md](tasks.md). Planned file names identify required delivery targets and are not claims of existing implementation.
 
 ### T002
 
