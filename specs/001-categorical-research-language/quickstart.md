@@ -220,8 +220,9 @@ C14's complete coslice diagram and separating endomorphism. Use those exact
 inputs and outcomes. In C04 use the C02 f and g under U∘F, then pair U(F(f))
 with itself; the two projections each recover U(F(f)) at the previously selected
 endpoints. C07 uses X={a,b}, P=(X,a), Q=(X,b): identity_X is not P→Q, whereas
-the swap is a valid pointed map and its square is identity_P. C09 removes only
-the selected realization of that same valid swap. C10 preserves C01–C09 and C14 unchanged, including the compared set routes and
+the swap gives a valid pointed arrow σ:P→Q. Construct its reverse τ:Q→P
+with the same underlying permutation; τ∘σ=id_P and σ∘τ=id_Q by extensional
+equality on the two-point carrier. C09 removes only the selected realization of σ. C10 preserves C01–C09 and C14 unchanged, including the compared set routes and
 the pre-dispatch pointed ambiguity, under the independently supplied representation. C11's pointed
 diagonal and C12's Arrow(FinPointed) source/domain-functor trials are independently
 authored after the recorded freeze, with the exact accepted general definitions;
@@ -229,13 +230,19 @@ their independent author and zero-accommodating-change conditions remain binding
 
 ### C05: literal universal continuation
 
+Here and in C06/C13, displayed marks are carrier elements: `Pointed.make(X,a)`
+elaborates through the canonical global-point constructor and `const_X(a)`.
+Evaluation of a pointed map h at a carrier element t means `app(U(h),t)`;
+pointed-map composition remains in the pointed category.
+
 Let P=({0,1},0), Q=({a,b,c},a), W=({s,t,u},s). Use the public pointed
 constructors and maps h(s)=0,h(t)=h(u)=1 and
-k(s)=a,k(t)=b,k(u)=c. Select the product cone B(P,Q) once. Here each written carrier mark denotes its public global point via const, not a raw
-constructor input. The public pairing
-ℓ=⟨h,k⟩ has values (0,a),(1,b),(1,c), in that order, and selected mark (0,a).
+k(s)=a,k(t)=b,k(u)=c. Select the pointed product cone with apex Ppt(P,Q) once. Its underlying
+carrier is B(U(P),U(Q)). The public pointed pairing
+ℓ=⟨h,k⟩ has underlying evaluations (0,a),(1,b),(1,c), in that order.
+The target product has global mark const((0,a)).
 Its projections satisfy p₀ℓ=h and p₁ℓ=k on all three points. The formal
-uniqueness assertion quantifies over every pointed m:W→B(P,Q): these two
+uniqueness assertion quantifies over every pointed m:W→Ppt(P,Q): these two
 equations imply m=ℓ. Public evaluation distinguishes ℓ from the constant map
 to (0,a). Apply U to ℓ, the actual selected pointed projections p₀,p₁, and h,k;
 verify U(p₀)∘U(ℓ)=U(h) and U(p₁)∘U(ℓ)=U(k) at their exact carrier endpoints. No projection is recovered from a
@@ -258,21 +265,21 @@ product arguments, ancestry or layout permutation is available to the action.
 
 Use one real public session and these distinct cells/control actions:
 
-1. Construct C05's P,Q,W,h,k and selected cone B; bind ℓ=⟨h,k⟩ and alias a=ℓ.
-   Commit. In a second cell bind the actual returned point r=a(t)=(1,b) and
+1. Construct C05's P,Q,W,h,k and selected cone B; bind ℓ=⟨h,k⟩ and alias aliasMap=ℓ.
+   Commit. In a second cell bind the actual returned carrier element r=app(U(aliasMap),t)=(1,b) and
    commit it. In a later cell apply the actual projection to that retained r:
-   p₀(r)=1 and p₁(r)=b are two actual committed result occurrences from that one
+   app(U(p₀),r)=1 and app(U(p₁),r)=b are two actual committed result occurrences from that one
    successful cell. Their stable identities are C13.output.first_projection and
    C13.output.second_projection. The owner supplies these verbatim cell sources and
    control actions; each original cell/request ID is dispatched exactly once,
    with all legitimate nested native observations retained.
-2. Bind temporary=P and then assert a(t)=(0,a), which is false. The cell fails.
-   In the next cell a(t) is still (1,b), and temporary is unbound.
+2. Bind temporary=P and then assert app(U(aliasMap),t)=(0,a), which is false. The cell fails.
+   In the next cell app(U(aliasMap),t) is still (1,b), and temporary is unbound.
 3. Request both declared projections twice from the actual retained cone; each
-   pair is mathematically equal and their evaluations still give h,k. Fresh
+   pair is mathematically equal, and composing them with ℓ still gives h,k. Fresh
    resource handles are not an equality test.
-4. Construct the deferred public map d(w)=U(ℓ)(w) through typed function
-   composition/capture, commit, drop the caller alias a, and call d(u)=(1,c).
+4. Construct the deferred public map d(w)=app(U(ℓ),w) through typed function
+   composition/capture, commit, drop the caller alias aliasMap, and call d(u)=(1,c).
    The captured value is the actual typed ℓ, without its constructor arguments.
 5. Begin a cell defining canceled=P, cancel before commit through the public
    cancellation operation, drain, then require canceled unbound and d(t)=(1,b).
@@ -289,9 +296,9 @@ T161's separately assigned acceptance author delivers the following stable run-o
 
 | Stable case identity | CAS source fixture under `tests/core-transport/C13/` | Fixed observable result |
 |---|---|---|
-| `C13.retained-map` | `retained-map.cas`, `use-retained-map.cas`, `use-retained-point.cas` | Commit the actual selected cone/map and alias, then commit r=a(t)=(1,b), then apply p₀/p₁ to that retained point in one later successful cell, returning the two actual committed outputs 1 and b. The owner supplies the complete source/action/output schedule. |
+| `C13.retained-map` | `retained-map.cas`, `use-retained-map.cas`, `use-retained-point.cas` | Commit the actual selected cone/map and alias, then commit r=app(U(aliasMap),t)=(1,b), then apply U(p₀)/U(p₁) by public app to that retained element in one later successful cell, returning the two actual committed outputs 1 and b. The owner supplies the complete source/action/output schedule. |
 | `C13.failed-cell-rollback` | `failed-cell.cas`, `use-temporary-binding.cas`, `use-retained-map.cas` | The fixed false assertion aborts the candidate; a later aliasing reference to temporary fails as unbound, while the earlier map still gives(1,b). |
-| `C13.selected-projections` | `projection-reuse.cas` | Repeated actual cone projections are mathematically equal and evaluate to h,k; fresh handle IDs do not change the result. |
+| `C13.selected-projections` | `projection-reuse.cas` | Repeated actual cone projections are mathematically equal and their composites with ℓ are h,k; fresh handle IDs do not change the result. |
 | `C13.deferred-capture` | `deferred-map.cas`, `use-deferred-map.cas` | After the real caller releases its alias, the retained deferred public map still gives d(u)=(1,c) and d(t)=(1,b). |
 | `C13.cancel-before-commit` | `canceled-cell.cas`, `use-canceled-binding.cas`, `use-deferred-map.cas` | The canceled cell supplies only the real binding canceled=P; cancellation and drain leave that binding unbound and preserve the committed deferred result. |
 | `C13.close-restart` | `use-lost-binding.cas`, `retained-map.cas`, plus the actual previously returned references held by the caller | Public use of an old reference is refused after close/restart; the fresh session has no d, performs no replay, and accepts a newly submitted ordinary construction. |
