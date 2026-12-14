@@ -366,7 +366,7 @@ Qualify this one request and its complete continuation on a separate prepared re
 
 ### T169
 
-Complete all C10–C12 independently authored frozen trials, consuming T180's unchanged published C11 source; no old consumer/kernel/interface/leaf accommodation. The chosen second actual native representation satisfies the full admitted witness domain. The exact native invocation is written in this task in [tasks.md](tasks.md). Planned file names identify required delivery targets and are not claims of existing implementation.
+Complete all C10–C12 independently authored frozen trials, consuming T180's unchanged published C11 source; no old consumer/kernel/interface/leaf accommodation. The chosen second actual native representation satisfies the full admitted witness domain. In C10, also run the fixed [mixed-engine map continuation](contracts/functorial-transport.md#c10-mixed-engine-map-continuation) on the same frozen core: retain the Sage finite-sum values and actual CAP pointed results in one session, then evaluate the returned underlying map via Sage with the stated public comparisons. Verify the three fixed point images and both native call/result boundaries, not two separate homogeneous executions. The exact native invocation is written in this task in [tasks.md](tasks.md). Planned file names identify required delivery targets and are not claims of existing implementation.
 
 ### T170
 

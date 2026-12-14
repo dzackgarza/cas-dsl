@@ -21,7 +21,7 @@ remain due in their dependency-closed domains.
 
 ### User Story 0 - Construct functor images entirely through public APIs (Priority: P0)
 
-A researcher applies a declared functor and its map action to any admitted source object, including objects returned by other operations, and composes the results into another category's constructor. Every constructor argument comes from guaranteed public source APIs. No construction history, inheritance or transported packet is required. The first witness uses finite free-pointing, forgetting and products, with actual nonidentity arrows. [C01–C14](contracts/functorial-transport.md#required-acceptance) require both frozen extension directions, unchanged C01–C09/C14 consumers on a second implementation, exact choices and domain checks through the genuine runtime and public session. Checked general laws belong to lean-categories. **Exit:** T160–T172 and their actual owner-local implementation children are complete. All later stories retain their full original acceptance and follow that exit.
+A researcher applies a declared functor and its map action to any admitted source object, including objects returned by other operations, and composes the results into another category's constructor. Every constructor argument comes from guaranteed public source APIs. No construction history, inheritance or transported packet is required. The first witness uses finite free-pointing, forgetting and products, with actual nonidentity arrows. [C01–C14](contracts/functorial-transport.md#required-acceptance) require both frozen extension directions, unchanged C01–C09/C14 consumers on a second implementation and the C10 mixed-engine returned-map continuation, exact choices and domain checks through the genuine runtime and public session. Checked general laws belong to lean-categories. **Exit:** T160–T172 and their actual owner-local implementation children are complete. All later stories retain their full original acceptance and follow that exit.
 
 ### User Story 1 - Evaluate sets, cardinals and rings (Priority: P2)
 
@@ -247,7 +247,7 @@ requests. An absent or changed leaf does not redefine any mathematical question.
   Ordinary focused development feedback stays within the existing 300 s bound.
   The final performance phase does not block unrelated functionality.
 
-- **SC-007 — Core transport qualification**: Before any substantive downstream category delivery, all C01–C14 and the retained initial finite cardinality regression execute through the real checked runtime and public session on the declared finite interfaces. The formal owner checks the general laws; independent post-freeze extension authors and a second native representation pass unchanged consumers. Every required external child and its local integration is complete at T172.
+- **SC-007 — Core transport qualification**: Before any substantive downstream category delivery, all C01–C14 and the retained initial finite cardinality regression execute through the real checked runtime and public session on the declared finite interfaces. The formal owner checks the general laws; independent post-freeze extension authors and a second native representation pass unchanged consumers, including C10’s real mixed-engine constructor and returned-map continuation. Every required external child and its local integration is complete at T172.
 
 ## Assumptions
 
