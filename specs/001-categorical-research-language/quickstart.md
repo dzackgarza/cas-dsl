@@ -221,8 +221,8 @@ inputs and outcomes. In C04 use the C02 f and g under U∘F, then pair U(F(f))
 with itself; the two projections each recover U(F(f)) at the previously selected
 endpoints. C07 uses X={a,b}, P=(X,a), Q=(X,b): identity_X is not P→Q, whereas
 the swap is a valid pointed map and its square is identity_P. C09 removes only
-the selected realization of that same valid swap. C10 preserves these unchanged
-consumers under the independently supplied representation. C11's pointed
+the selected realization of that same valid swap. C10 preserves C01–C09 and C14 unchanged, including the compared set routes and
+the pre-dispatch pointed ambiguity, under the independently supplied representation. C11's pointed
 diagonal and C12's Arrow(FinPointed) source/domain-functor trials are independently
 authored after the recorded freeze, with the exact accepted general definitions;
 their independent author and zero-accommodating-change conditions remain binding.
@@ -231,13 +231,14 @@ their independent author and zero-accommodating-change conditions remain binding
 
 Let P=({0,1},0), Q=({a,b,c},a), W=({s,t,u},s). Use the public pointed
 constructors and maps h(s)=0,h(t)=h(u)=1 and
-k(s)=a,k(t)=b,k(u)=c. Select the product cone B(P,Q) once. The public pairing
+k(s)=a,k(t)=b,k(u)=c. Select the product cone B(P,Q) once. Here each written carrier mark denotes its public global point via const, not a raw
+constructor input. The public pairing
 ℓ=⟨h,k⟩ has values (0,a),(1,b),(1,c), in that order, and selected mark (0,a).
 Its projections satisfy p₀ℓ=h and p₁ℓ=k on all three points. The formal
 uniqueness assertion quantifies over every pointed m:W→B(P,Q): these two
 equations imply m=ℓ. Public evaluation distinguishes ℓ from the constant map
-to (0,a). Applying U to the actual ℓ and then composing either previously
-selected projection gives the same h or k. No projection is recovered from a
+to (0,a). Apply U to ℓ, the actual selected pointed projections p₀,p₁, and h,k;
+verify U(p₀)∘U(ℓ)=U(h) and U(p₁)∘U(ℓ)=U(k) at their exact carrier endpoints. No projection is recovered from a
 plain carrier's construction history. Product/map/uniqueness laws on the full
 admitted domain remain required independently of this finite example.
 
