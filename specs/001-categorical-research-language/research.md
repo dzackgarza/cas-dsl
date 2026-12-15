@@ -715,16 +715,27 @@ it or lose possible competing bindings.
 
 Sage's [finitely generated PID modules](https://doc.sagemath.org/html/en/reference/modules/sage/modules/fg_pid/fgp_module.html)
 use an implementation built on free-module quotients. That representation
-is not the category interface. For a finitely generated Z-module M, the
-structure theorem supplies the existence of a Smith decomposition
-M ≅ Z^r ⊕ ⊕_i Z/(d_i); a selected decomposition includes the actual
-isomorphism and inverse. The [formal owner's presentation fibre](https://github.com/dzackgarza/lean-categories/blob/main/FOUNDATIONS.md#definition-34-presentation-space-of-a-functor-value-def-presentation-space-functor)
+is not the category interface. For an admitted finitely generated PID-module M, the structure theorem
+gives the existence of an invariant-factor decomposition
+M ≅ R^r ⊕ ⊕_i R/(d_i), with r the cardinal of a finite basis of
+the free summand, not the cardinality of that summand's carrier. Use a
+divisibility-ordered sequence of nonzero nonunit invariant factors,
+normalizing only in the specified section; zero diagonal factors
+contribute free summands and unit factors contribute zero modules.
+A selected decomposition includes the actual isomorphism and inverse.
+Its invariant-factor ideals/associate classes are mathematical
+invariants; the normalizing section and decomposition isomorphism
+are selected data, not canonical maps. A chosen free presentation
+R^m --A--> R^n --> M and its selected matrix diagonalization PAQ=D
+are distinct: Q is invertible so im(AQ)=im(A), and P maps im(A)
+onto im(D). Thus P descends to the cokernel isomorphism with inverse
+induced by P⁻¹; preserve the original projection, comparison and
+zero/unit factors as required by the selected presentation.
+The intrinsic interface does not demand the presentation as input;
+native Smith algorithms may supply the choice internally. The [formal owner's presentation fibre](https://github.com/dzackgarza/lean-categories/blob/main/FOUNDATIONS.md#definition-34-presentation-space-of-a-functor-value-def-presentation-space-functor)
 and [lift/section definition](https://github.com/dzackgarza/lean-categories/blob/main/FOUNDATIONS.md#definition-53-lift-and-section-def-lift-section)
 distinguish existence from a choice. The [core module version specification](https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/6eb36e2d4eb75e015dd6c33ca55e2802ab768f22/specs/030-core-modules-r/spec.md)
-already requires the actual Smith maps. Every implementation of the
-admitted intrinsic interface must supply the required choice operation;
-a consumer of Smith data takes that selected dependent result, not an
-engine-specific matrix class. For choices φ_M, φ_N, the coordinate map
+requires the actual invariant-factor comparison and separately the selected presentation's Smith maps. Every implementation of the admitted intrinsic interface must supply the required decomposition choice; its consumer takes the selected dependent result, not an engine-specific matrix class. For choices φ_M, φ_N, the coordinate map
 of f:M→N is φ_N f φ_M⁻¹; the intermediate isomorphism and its inverse cancel under
 composition. Invariant factors alone do not give those maps. Cardinality
 is inherited through the actual underlying set and its core, not a module
@@ -1031,9 +1042,11 @@ and later uses of their maps and results. For example, the R01
 annihilator requires the selected quotient scalar map, restricted
 module, core invariant to discrete ideal objects and actual principal
 ideal comparison. It does not require a general ideal decomposition
-or lattice algorithm. P13 requires the actual root multiset and its
-multiplicity/size/support maps, rather than a new factorization result
-ontology. RX-LIFT requires the actual typed carrier/value morphisms,
+or lattice algorithm. P13 requires the actual pointwise root-multiplicity
+construction over its stated coefficient ring and, on admitted finite-support
+domains, the multiplicity-bearing multiset with its size/support/membership
+maps, rather than a new factorization result ontology or an arbitrary
+coefficient-ring root enumeration. RX-LIFT requires the actual typed carrier/value morphisms,
 restriction object, forward/inverse comparisons and induced factors
 with the selected cone; a numerical kernel alone cannot realize it.
 The early category versions are the closure of these requirements and

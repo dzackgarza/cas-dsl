@@ -1,0 +1,2 @@
+-- No branch was selected; the complex root multiset is not a scalar.
+let x : ℂ := sqrt(-3)

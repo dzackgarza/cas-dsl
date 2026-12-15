@@ -484,10 +484,25 @@ before implementing their corresponding leaf ports.
   Polynomial factorization uses the existing declared nonzero input,
   polynomial unit and multiset of normalized factors. The returned
   factors_with_multiplicity() retains its multiset and admits size(),
-  support() and multiplicity. Polynomial roots() returns the actual Mathlib Polynomial.roots multiset
-  in the selected coefficient ring, as in the original spike.
-  roots_with_multiplicity() is an alias for that same mathematical map;
-  root_support() is the existing finite root-set map obtained by support.
+  support() and multiplicity. For a nonzero polynomial p over a selected
+  nontrivial commutative ring R, the root relation is p(a)=0 on the actual
+  coefficient carrier. The multiplicity at a is the greatest n such that
+  (X−a)^n divides p, bounded by deg(p) because the divisor is monic.
+  root_multiplicity(a) observes this number, and root_support() denotes the
+  subset of R on which it is positive. The formal owner fixes these
+  definitions and the monic division comparison independently of any
+  engine. A finite multiset of these roots is admitted when the support is
+  finite, including the integral-domain case and finite coefficient rings;
+  roots() and roots_with_multiplicity() denote that same multiset, with
+  Mathlib Polynomial.roots as a checked realization on its actual domain.
+  The finite multiset is not a general root-family representation. In
+  particular a nonzero polynomial over a ring with zero divisors can
+  have more distinct roots than its degree or infinite root support.
+  The zero polynomial is not admitted to this bounded multiplicity map.
+  Neither a missing enumeration nor the absence of a native routine
+  changes the root relation or the pointwise multiplicity. Coefficient
+  extension always uses an actual selected ring map and forms the new
+  polynomial before asking its root question.
   The formal owner must attach these distinct readings to their actual
   declarations. A finite multiset M of points of X denotes its finite
   indexed family with occurrence set Σ x∈support(M), Fin(count(M,x))
@@ -505,11 +520,36 @@ before implementing their corresponding leaf ports.
   provider-specific overload selection. On finite cardinal
   values, exponentiation is Cardinal.power with its finite result, not
   exponentiation on a syntactic set description.
-- sqrt uses the selected nonnegative real square root in its admitted
-  real reading; on the complex domain the principal branch is selected,
-  with the positive imaginary root on the negative real axis. Exact
-  algebraic points carry the selected inclusion into the real or complex
-  field. For approximate(x, ε), admit ε as a positive rational.
+- The notation sqrt(t) and √t must resolve to an independently fixed
+  mathematical reading. In the real square-root reading the radicand
+  must be a nonnegative real; the result is the unique nonnegative real
+  whose square is t. Negative real inputs are inadmissible, not zero by
+  totalization. A known nonnegative real root may subsequently be mapped
+  along the actual selected real-to-complex inclusion, as in the original
+  positive radical controls. In the complex root-family reading, an
+  expected Multiset(ℂ) (the actual finite-multiset object of the formal
+  coefficient carrier) requests all roots of X²−t in ℂ with their
+  multiplicities; a nonzero t has two simple roots, and zero has the
+  single root zero of multiplicity two. In particular sqrt(−3) on this
+  reading contains ±i√3 once each, using the selected inclusion of the
+  nonnegative real root √3. The unqualified negative radical cannot
+  elaborate to a scalar complex root, even if an engine offers a default.
+  No admissible unambiguous mathematical reading means rejection before
+  provider selection; an admitted complex root-family request without a
+  realization is instead a missing computation.
+  The explicitly selected principal complex square-root map is separately
+  applied as principal_complex_sqrt(t), retaining its branch and its
+  defining square and range conditions with the actual selected result.
+  Its value on the negative real axis has positive imaginary part. This
+  preserves the explicitly selected historical branch without authorizing
+  it as the default reading of an unqualified radical. Exact algebraic
+  points retain the actual selected inclusion into the real or complex
+  field, and a branch choice or embedding is displayed with the dependent
+  result it qualifies. The earlier N18 selected-root question is kept
+  with the selection explicit; the corrected unqualified radical
+  questions and protected negatives in tests/spike/exact-algebraic.cas
+  and tests/spike/negative/ are cumulative.
+  For approximate(x, ε), admit ε as a positive rational.
   On the real reading the result retains the exact source x,
   rational value q, requested ε and a positive rational error
   bound δ ≤ ε with abs(q−x)<δ. On the complex reading
@@ -577,7 +617,22 @@ before implementing their corresponding leaf ports.
   formulas in the recovered source. A matrix acting on a tuple is a
   single application to that vector. PolynomialDerivativeLinearMap(K)
   for the selected characteristic-zero field K denotes the K-linear
-  polynomial derivative on the polynomial module. ConstantPolynomialSubmodule(K)
+  polynomial derivative on the polynomial module, a K-linear map distinct
+  from the universal K-derivation d:P→Ω¹_{P/K}. The universal derivation
+  is K-linear with the Leibniz rule and is generally not P-linear; for
+  univariate P=K[x], the selected P-linear comparison P≅Ω¹_{P/K},
+  a↦a dx, has inverse determined by dx, and the underlying-set coordinate
+  and inverse-coordinate observations come from that comparison through
+  the declared forgetful functor, not separate native conversion
+  primitives. The derivative's kernel is the constants when multiplication
+  by every positive integer is injective on K (for example a
+  characteristic-zero domain); over F_p it contains F_p[x^p].
+  ∫ω denotes the whole fibre {h:d h=ω}, an affine coset of the derivative
+  kernel when nonempty and empty when ω is not in the image, never one
+  arbitrary primitive with an omitted constant; a further normalization
+  such as h(0)=0 selects inside that fibre. Preserve the readings d(f),
+  (d/dx)(f) and f dx and the universal-differential display with its
+  coordinate comparison. ConstantPolynomialSubmodule(K)
   denotes the subobject of that very module given by the constants map,
   not a different set object. Their kernel/equality uses the actual
   subobject interface.
@@ -720,7 +775,7 @@ The 38 behavior families in the [archived spike inventory](https://github.com/dz
 
 - **Scope and spelling:** preserve original let ascriptions, function/indeterminate binders, bare assignments, tuple-pattern binders, Mod(QQ) / QQ-Mod, and braced exponents. A local binder must not leak after a comprehension, map or finite sum. Local bindings shadow ordinary constants, notation aliases such as R, and prefix-method names; e and i remain reserved. The original pin(x) substitution and ASCII φq source are recovered in the spike corpus. An independently contributed production such as tripleof x denotes the actual checked multiplication map with scalar three through its declared translator; evaluate it without edits to the core parser or old providers.
 - **Exactness and display:** map x to ℝ/O(ε) selects the same rational-approximation fibre as approximate(x,ε), not a quotient ring. Retain the exact source, tolerance, achieved positive bound and rational coordinate data. Bare arithmetic on an approximate-result object and bare numeric equality between approximations do not coerce it into the exact field. Access its selected value projection explicitly; the exact source remains usable. A valid but unrealized tolerance (a provider refusing the requested precision) reports the tolerance and inability, not invalid mathematical input. A real approximation of a nonreal complex point is rejected. See the source cases and the original [exact-value and tolerance tests](https://github.com/dzackgarza/lean-cas-dsl/blob/32e6872/tests/test_e2e.py#L1504-L1668).
-- **Mathematical output:** on the live notebook protocol produce one display bundle for each requested result, with plain text and LaTeX where the value has an actual natural mathematical rendering. Keep the existing public mathematical-value MIME type application/vnd.casdsl.value+json for complete represented data (e.g. a multiset, selected progression or approximation); derive its value layout from the public typed interface, not the old private tags. A merely denoted set may have no materialized value payload. Do not compute or enumerate a lazy object to display it. A root or factor census states the coefficient field and multiplicities; a non-split polynomial's advisory note follows from the total multiplicity in the actual returned root multiset being less than the degree (including multiplicities). A selected branch or embedding is displayed with the result it qualifies; a rational square root with its unique nonnegative value needs no artificial warning. Display a span by its actual chosen basis and ambient, a vector as a tuple, a series by its rule, and a truncation by its quotient precision. Display the relative universal differential and its coordinate comparison to the one-form dx; the primitive fibre is the affine coset of the derivative kernel, not a selected antiderivative with an arbitrary omitted constant.
+- **Mathematical output:** on the live notebook protocol produce one display bundle for each requested result, with plain text and LaTeX where the value has an actual natural mathematical rendering. Keep the existing public mathematical-value MIME type application/vnd.casdsl.value+json for complete represented data (e.g. a multiset, selected progression or approximation); derive its value layout from the public typed interface, not the old private tags. A merely denoted set may have no materialized value payload. Do not compute or enumerate a lazy object to display it. A root or factor census states the selected coefficient ring and actual multiplicities; the degree-deficit non-splitting advisory for a nonzero polynomial is justified on the integral-domain locus, where the sum of root multiplicities equals its degree exactly when it splits into linear factors up to its nonzero leading coefficient. Do not use that criterion on arbitrary rings with zero divisors or on a mere subset or incomplete enumeration of roots. A selected branch or embedding is displayed with the result it qualifies; a rational square root with its unique nonnegative value needs no artificial warning. Display a span by its actual chosen basis and ambient, a vector as a tuple, a series by its rule, and a truncation by its quotient precision. Display the relative universal differential and its coordinate comparison to the one-form dx; the primitive fibre is the affine coset of the derivative kernel, not a selected antiderivative with an arbitrary omitted constant.
 - **Diagnostics and failure:** #explain_route, #capabilities, #capability_gaps and #canonical_maps expose the complete actual mathematical route, declaration, selected comparison and eligible computation with native provenance. Missing implementations do not erase mathematically available operations. A defective or ambiguous canonical inclusion is not silently selected. Conjunction identifies the failed conjunct and commits once, while a bare false or unknown proposition can be displayed without asserting it. Report actual domain/type failures, including the recovered mixed-category equality, nonreal approximation, scalar Krull dimension and mixed-ambient union controls. A valid affine or nonlinear map of Sets is not automatically a module hom; an arrow is not an object of its source category. Never drop a constant or nonlinear term to make a linear map.
 - **Independent reply correctness:** on the actual selected factors multiply back with their unit and multiplicities; evaluate returned roots in the selected polynomial and coefficient ring; compare actual characteristic polynomial, determinant and companion-matrix maps with the independent expected relations. These are independent mathematical assertions or admitted formal proof procedures, not a kernel CAS implementation. Malformed number, denominator, graph, shape, reference and result layouts are rejected by the typed contract. Unknown operations cannot gain meaning from a provider advertisement.
 - **Document execution:** use the real installed Jupyter protocol and the existing lean-jupyter-kernel integration, with a plain Python control notebook unaffected by the CAS kernel. Ordinary Lean commands in a CAS notebook remain ordinary Lean. Re-execute the original demo in document order through its selected live session, compare stored mathematical outputs to the live outputs, retain timing observations locally, and stop the dependent suffix after an upstream cell failure. An edited cell reruns the visible suffix against its correct prefix, not surviving hidden state; a failed cell publishes neither checked context nor native handles. Retain explicit interpreter selection, missing-engine error and restart of stale kernels. The old installer command and adapter process spelling are historical deployment choices, not another required runtime.
@@ -1088,8 +1143,13 @@ For the affine fibre controls, PolynomialMap(R,A,{"t" ↦ a}) denotes the actual
   ring, including characteristic two; the exterior square-zero
   relation is independent of the sign rule. Neither a native unsigned
   tensor fallback nor equality of dimensions supplies these maps.
-- CochainComplex(R,C,d) retains the bounded indexed terms and
-  differentials d:C^n→C^(n+1), admitted by d∘d=0. Omitted terms are zero
+- CochainComplex(R,C,d) retains the bounded finite indexed presentation
+  and cohomological differentials d:C^n→C^(n+1), admitted by d∘d=0.
+  This is distinct from a homological chain differential d_n:C_n→C_{n−1};
+  a change of convention is the explicit reindexing C^n=C_{−n} with its
+  functor/comparison, not a silent sign or degree change. This bounded
+  presentation does not assert that every complex or resolution is bounded.
+  Omitted terms are zero
   objects; omitted differential or cochain-map components are typed zero
   maps at the selected endpoints. Cohomology(C,n) is the actual quotient of the degree-n cycles by boundaries,
   retaining both subobject data and its projection. Cycle(C,n,x)
@@ -1120,16 +1180,29 @@ For the affine fibre controls, PolynomialMap(R,A,{"t" ↦ a}) denotes the actual
   not independent native computation ports. The cone triangle is in
   the homotopy category; passage to the derived category is a separate
   comparison. Acyclicity does not in general supply a contraction.
-  FreeResolution(M,P,a) admits a bounded nonpositive cochain complex P
-  with selected finite free terms and a cochain augmentation a to its
-  actual selected target complex supported at M in degree zero, provided
-  the induced cohomology maps are isomorphisms in every degree. Its obj() and
-  augmentation() retain P and a. Neither exactness alone nor a free
-  term list supplies this selected resolution. Any derived reading
-  additionally requires the chosen adequate model and its comparison:
-  extend the retained free model, not its augmentation target or its
-  cohomology. Ordinary extension of a quasi-isomorphism of arbitrary
-  presented terms need not be a quasi-isomorphism.
+  FreeResolution(M,P,a) denotes an augmented complex P of free modules
+  with a cochain augmentation a to the selected target complex supported
+  at M in degree zero whose induced cohomology maps are isomorphisms in
+  every degree (equivalently the selected quasi-isomorphism). Boundedness,
+  termwise finite generation/freeness, projectivity and finite projective
+  dimension are extra restrictions or independent classifiers, not the
+  definition of every free resolution. This literal form may represent a
+  chosen bounded finite-free model when that model is the admitted one;
+  obj() and augmentation() retain P, a, its actual differentials, syzygies
+  and comparison maps. A requested finite range of Tor or Ext selects an
+  adequate model with enough terms and its comparison, without asserting a
+  globally bounded resolution. For R=k[ε]/(ε²) and k=R/(ε), the infinite
+  free resolution with every differential multiplication by ε is exact in
+  positive degrees since ker(ε·)=im(ε·)=(ε), and after tensoring with k
+  every differential vanishes, so Tor_n^R(k,k)≅k for every n≥0; no bounded
+  projective resolution exists. Tensor/Hom derived readings require the
+  selected model's adequate flatness/projectivity and comparison
+  hypotheses. Neither exactness alone nor a free term list supplies this
+  selected resolution. Any derived reading additionally requires the
+  chosen adequate model and its comparison: extend the retained free
+  model, not its augmentation target or its cohomology. Ordinary extension
+  of a quasi-isomorphism of arbitrary presented terms need not be a
+  quasi-isomorphism.
 - GroupModule(G,M,rho) requires the actual action homomorphism
   G→Aut_R(M); each family member is the selected invertible map
   with its inverse. The sign actions have identity and negation,
@@ -1575,6 +1648,14 @@ arrow and unique descent (I in the kernel of f). Retain the actual
 structure maps when using a quotient as the source of a localization.
 In the polynomial controls the quotient generator is obtained by
 application of the selected projection, not by reusing the old variable.
+Distinguish the quotient ring R/I, the field quotient R/m for a maximal
+ideal m, the residue field κ(p)=Frac(R/p) at a prime ideal p, and the
+fraction field Frac(R) only on an integral domain. Retain their actual
+quotient and localization maps (R→R/p→κ(p) and the injection R→Frac(R));
+for maximal m, R/m is already a field and compares with κ(m) by the
+canonical isomorphism. They are distinct from a principal or prime
+localization, and a zero-divisor ring does not acquire a fraction field
+through a convenient backend totalization.
 `ContractIdeal(f,J)` is the actual ideal comap along the selected ring map f,
 not the ideal generated by preimages of the displayed generators. At
 CommutativeRings@3, `PrimeLocalization(R,I)` selects localization at R∖I

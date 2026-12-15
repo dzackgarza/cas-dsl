@@ -41,8 +41,20 @@ already executed behavior.
   [0,-1,1,-2,2] and [0,-1,-1/2,1,1/2] respectively for indices 0 through 4.
   Their inverses are Mathlib's corresponding rank maps.
 - Exact real and complex values: the stated real radicals are characterized
-  by their squares and nonnegativity; the negative radicand uses the
-  selected principal complex square root. Irrationality of sqrt(2) follows
+  by their squares and nonnegativity. The original explicitly selected
+  principal complex branch on −4 is retained under its explicit map.
+  Under the current owner correction
+  ([#28](https://github.com/dzackgarza/cas-dsl/issues/28#issuecomment-7709540510)),
+  the unqualified complex root multiset of −4 is {2i,−2i}, and of −3 is
+  {i√3,−i√3}, with both roots simple: X²+a=(X−i√a)(X+i√a) in ℂ,
+  and the two factors have distinct roots for positive a. The root of
+  X² at zero has multiplicity two. The protected
+  [real negative radical](negative/negative-real-radical.cas) and
+  [unselected scalar complex radical](negative/unselected-complex-radical.cas)
+  fail mathematical admission, before dispatch; real totalization or
+  silently selecting a branch is not acceptance. The positive
+  [algebraic controls](exact-algebraic.cas) retain all earlier real,
+  approximation and inclusion continuations. Irrationality of sqrt(2) follows
   from parity in a reduced rational fraction; a nonzero imaginary part
   excludes membership in the included reals. An approximation is a choice
   of rational q with actual error below the selected positive tolerance,
@@ -166,6 +178,8 @@ mathematical value such as zero or an execution gap in a valid operation.
 | mixed-category-equality.cas | A module object and a point of a power object of Sets are not two arguments of one equality predicate. The old spike returned false from its private sum type; the actual typed reading rejects the comparison. The valid underlying-set comparison in modules.cas remains required. |
 | scalar-krull-dimension.cas | The point 3 of ℤ is not a commutative-ring object. No Krull-dimension operation at that receiver; do not fabricate a ring structure. |
 | complex-to-real-approximation.cas | The specified nonreal point does not lie in the selected included real line; no real approximation request is admitted. The complex approximation in ceiling-recovery.cas is a separate valid question. |
+| negative-real-radical.cas | Reject sqrt(−3) in the real square-root reading: no real y has y²=−3; fail mathematical admission before dispatch, not by totalization to zero. |
+| unselected-complex-radical.cas | Reject sqrt(−3) as a scalar complex root: the unqualified radical has the complex root-multiset reading, not a selected principal branch; no scalar admission. |
 
 The existing session controls and extension negative tests remain required.
 For well-posed computations use the original actual leaf calls, including
@@ -246,3 +260,16 @@ The [noncomposable singleton cells](negative/noncomposable-singleton-cells.cas) 
 The [noncoequalizing abelian factor](negative/noncoequalizing-abelian-factor.cas) rejects the identity of the rank-two free abelian target as a factor of the quotient by twice the sum of its selected generators, at mathematical admission. The [mixed quotient control](../category-versions/mixed-abelian-coequalizer-v0.cas) exercises actual descent and inverse comparison to the chosen mixed coproduct at AbelianGroups@0 with Modules@1.
 
 The [nonequalizing mixed abelian factor](negative/non-equalizing-abelian-factor.cas) rejects the identity of C₂⊕ℤ as a factor of two distinct parallel maps to C₄. The [mixed equalizer control](../category-versions/mixed-abelian-equalizer-v0.cas) checks the actual inclusion and inverse comparison with the free summand.
+
+
+The restored [zero-divisor coefficient root control](polynomials.cas)
+follows the archived [August 6 correction](https://github.com/dzackgarza/lean-cas-dsl/commit/97b285a389a7b4c43c0266eb544e58c2360a4004).
+In ℤ/8, the four odd classes square to 1; even classes square to 0 or 4.
+Each odd root a is simple, since divisibility of the monic degree-two
+polynomial X²−1 by (X−a)² would force equality with that monic polynomial,
+whose linear coefficient −2a is nonzero modulo 8. Thus the root
+multiset has total multiplicity four, not two. For infinite-support
+domains the pointwise definition is still meaningful: in ℚ×ℚ, the
+nonzero polynomial (1,0)X vanishes at every (0,b). Do not infer finite
+support, splitting, or a degree-bound on total root multiplicity merely
+from the availability of an integral-domain root API.

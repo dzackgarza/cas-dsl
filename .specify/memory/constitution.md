@@ -227,6 +227,43 @@ independently reusable.
 | lean-cas-dsl-leaf-contracts | One published typed, language-neutral invocation/data contract; generated category-version signatures and reusable bindings, codecs, registration, dispatch, handles, failures and lifetime services. |
 | lean-cas-dsl-leaves | Actual category implementations, primarily wiring to existing CAS/library code, with native engine objects, algorithms and private representations. |
 
+**Specification ownership follows these boundaries.** This constitution
+governs the programme-wide architecture, purpose, mathematical independence
+and quality requirements. The kernel's feature specifications own the
+complete user-facing language, workload, generic execution behavior and
+independent consumer acceptance; its plan owns integration and the actual
+cross-owner dependencies. They request, but do not define, the mathematics
+or prescribe the provider's private realization. The formal owner's
+constitution governs its local formalization, source-fidelity, proof and
+publication standards. Its foundations, mathematical specifications and
+checked declarations alone fix mathematical definitions, dependent
+interfaces, laws, comparisons and derived constructions. The contract
+owner's constitution governs its reusable typed boundary; its specifications
+and public interface artifacts fix the actual protocol, encodings, bindings,
+lifetimes and conformance, projecting accepted mathematical declarations
+rather than inventing their meaning. The leaves adopt these common
+principles; their local guidance governs native contribution and the
+category specifications fix actual required computational domains, complete
+result and map obligations, and provider conformance. Their category-local
+research and plans choose native realizations and algorithms, not
+mathematical semantics. Each owner's actual tasks implement and publish
+its own approved work. Protected consumer acceptance remains independent
+of formal and native implementers' outputs. A leaf author consumes its
+public mathematical interface and binding, not the kernel source or
+protected expected answers.
+
+Local governing documents may add owner-local requirements consistent
+with the common boundaries. They do not amend another owner's mathematics,
+common architecture, or independent acceptance. A missing mathematical
+interface is specified and established at the formal owner, a missing
+protocol capability at the contract owner, and a missing primitive
+realization at its native owner; the kernel composes and independently
+qualifies their published results. Receiving specifications state the
+actual obligation and its complete acceptance, not just a link or a
+consumer demand. Resolve a cross-owner conflict at the owner of the
+affected requirement and reconcile its consumers before accepting the
+change.
+
 **Implement a leaf by binding existing mathematical software.** Choose an
 existing CAS or mathematical library that supplies the category's operations.
 Reuse suitable existing implementations and adapters first. In the language
@@ -499,6 +536,21 @@ they already supply the computation.
 
 ### VII. Simplicity and fast feedback serve mathematical correctness
 
+**The independent workflow owns every evaluation.** The authorized
+evaluator exclusively owns preparation and the execution of focused,
+commit, push, broader and independent acceptance checks, with isolated
+protected source, expectations, runners, selectors and scoring.
+Implementation workers receive public obligations and authorized opaque
+diagnostics; they must neither access nor execute protected evaluation
+machinery. A command printed in a plan is a description of a workflow
+obligation, not implementer permission. The existing shared feedback
+authority implements and qualifies that boundary before first use,
+including ordinary focused checks; no manual or pre-hook exception.
+Preserve all first-use and subsequent recording requirements and
+independent mathematical authority. The workflow infrastructure's
+specific implementation and release prerequisites live at its owner.
+
+
 Reuse existing CAS implementations, libraries, bindings and infrastructure.
 Prefer small native engine adapters and common reusable interfaces. Keep
 supporting machinery proportional to the mathematical capabilities it delivers.
@@ -563,6 +615,29 @@ on working mathematical category versions. Use its native extension and
 artifact mechanisms for Frontier Simplify, including remote or autonomous
 agents; use the normal CLI/skill workflow, not a second workflow router.
 Resolve substantive dependencies and defects in the owning artifacts.
+A requirement moved out of a governing artifact remains binding until
+its full valid obligation is present at its actual authoritative owner.
+Preserve exact mathematical scope, domains, required maps, acceptance
+and dependencies when correcting placement. An erroneous formulation
+must be replaced by the correct mathematics of the intended requirement
+at its owner, not merely deleted or copied elsewhere. Verify the previous
+and resulting operative artifacts against each other; history and generic
+principles alone cannot substitute for a concrete displaced requirement.
+
+**State each normative fact once at its authoritative owner.** Every
+normative fact, including a mathematical type, domain, hypothesis,
+requirement, version membership, dependency edge, completion state or
+acceptance relation, has one authoritative owner and artifact. Other
+documents cite that stable identity at its pinned revision or maintain an
+explicitly subordinate derived view that is checked against it; they do
+not independently redefine the same fact. A consumer owns its own
+dependencies and completion state, a category specification consumes its
+formal owner's exact version selection, and protected acceptance is never
+generated from the implementation under test. On a revision, update and
+verify every affected projection and consumer so stale or mismatched
+identities cannot pass as coherent planning. Use deterministic validation
+where the fact is mechanically checkable, and retain mathematical review
+for semantic consistency; do not invent a second registry or workflow.
 
 **Maintain the purpose and quality of every governing artifact.** Apply the
 upstream Spec Kit
@@ -646,4 +721,4 @@ semantic versioning and reconciling affected requirements. When the owner
 corrects an assumption, change the operative source documents and affected
 decisions; do not leave the correction in conversation.
 
-**Version**: 3.14.0 | **Ratified**: 2026-11-28 | **Last Amended**: 2026-12-15
+**Version**: 3.15.0 | **Ratified**: 2026-11-28 | **Last Amended**: 2026-12-15

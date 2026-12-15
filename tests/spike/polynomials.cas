@@ -141,3 +141,14 @@ test spike.P18.substitution "Substitution into pin and addition of one":
   assert pcomp(2) = 5 in ℚ
 test spike.P18.substitution_zero "The constant term is one":
   assert pcomp(0) = 1 in ℚ
+
+
+-- Recovered August 6 root-multiplicity decision: coefficient rings with zero divisors.
+let p8(x) := x² - 1 in (ℤ/8)[x]
+let roots8 := (p8 in (ℤ/8)[x] ∖ 0).roots()
+test spike.P13.residue_ring_roots "All four odd residue classes are roots":
+  assert roots8.support() = {1, 3, 5, 7}
+test spike.P13.residue_ring_multiplicity "All four roots are simple by monic linear-factor divisibility":
+  assert roots8.size() = 4 and roots8.multiplicity(1) = 1 and roots8.multiplicity(3) = 1 and roots8.multiplicity(5) = 1 and roots8.multiplicity(7) = 1
+test spike.P13.residue_ring_pointwise "Pointwise multiplicity is not dependent on root enumeration":
+  assert p8.root_multiplicity(3 in ℤ/8) = 1 and p8.root_multiplicity(2 in ℤ/8) = 0

@@ -2,7 +2,7 @@
 
 ## First required execution
 
-Start with [T160–T172](tasks.md#core-transport-gate) and the [finite public-API witness](contracts/functorial-transport.md#required-acceptance). Formal laws are checked at lean-categories; native primitive implementations have their separate leaf tasks; execute C01–C14 through the real checked runtime and the same public session. T172 precedes all substantive downstream mathematics. The receiving tasks and release order are in [owner-tasks.md](owner-tasks.md).
+Start with [the complete core order](tasks.md#core-transport-gate) and the [finite public-API witness](contracts/functorial-transport.md#required-acceptance). Formal laws are checked at lean-categories; native primitive implementations have their separate leaf tasks; execute fixed C01–C15 and post-freeze independently chosen C16/C17 through the real checked runtime and the same public session. T172 precedes all substantive downstream mathematics. The receiving tasks and release order are in [owner-tasks.md](owner-tasks.md).
 
 The current tracked sources do not contain the CasElaborator implementation. The `.cas` files are independent requirements, and `just test` checks source limits plus the conditional no-sorry scan; its success cannot establish runtime execution. T160 provides the first native Lean check and ordinary test-file delegation; T161/T162 have fixed typed/admission/real-provider checks, T163 adds the direct-runtime case driver, and T168 adds the public-session form. T179 supplies the complete current-consumer operation before formal010 T013; T171 completes their core feedback integration. [the fixed validation cases](quickstart.md#fixed-acceptance-and-focused-checks) fixes the exact commands and expected cases. Do not fabricate command output or mark the core complete before those implementations exist.
 
@@ -141,7 +141,7 @@ native command remains available immediately. T161 similarly checks
 with `lake env lean --run tests/checked/CoreInvocation.lean`.
 T163 adds the ordinary direct-runtime test executable
 `lake env lean --run tests/checked/CoreTransport.lean CASE`, where CASE is an exact
-C01–C14 identifier. T168 connects the same cases to the real public DSL/session
+C01–C17 identifier (C16/C17 concrete inputs are fixed only after T182). T168 connects the fixed baseline cases to the real public DSL/session
 and the planned `just test-file tests/core-transport/C05.cas` form. No case choice,
 expected result, general-law obligation or negative outcome is delegated to that
 runner's implementer. T179 supplies the current-consumer operation before formal T013; T171 integrates the complete loop;
@@ -211,7 +211,7 @@ two unselected competing realizations retain the existing ambiguity result.
 An invalid point-preservation obligation remains an admission error irrespective
 of provider availability. Protocol peers cannot satisfy these real-call cases.
 
-### C01–C04 and C07–C12/C14
+### C01–C04 and C07–C12/C14–C15
 
 The transport contract fixes C01's empty/two-point sets, C02's X,Y,Z,f,g and
 every image including the added points, C03's swapped f′, C07's different marks,
@@ -223,10 +223,11 @@ endpoints. C07 uses X={a,b}, P=(X,a), Q=(X,b): identity_X is not P→Q, whereas
 the swap gives a valid pointed arrow σ:P→Q. Construct its reverse τ:Q→P
 with the same underlying permutation; τ∘σ=id_P and σ∘τ=id_Q by extensional
 equality on the two-point carrier. C09 removes only the selected realization of σ. C10 preserves C01–C09 and C14 unchanged, including the compared set routes and
-the pre-dispatch pointed ambiguity, under the independently supplied representation. C11's pointed
+the pre-dispatch pointed ambiguity, under the independently supplied representation; its fixed [mixed-engine map continuation](contracts/functorial-transport.md#c10-mixed-engine-map-continuation) exercises the actual Sage→CAP/GAP→Sage use of returned values. C11's pointed
 diagonal and C12's Arrow(FinPointed) source/domain-functor trials are independently
 authored after the recorded freeze, with the exact accepted general definitions;
 their independent author and zero-accommodating-change conditions remain binding.
+C15's fixed cross-engine labelled Sage/GAP/CAP product and inverse-comparison continuation is specified in the transport contract.
 
 ### C05: literal universal continuation
 
@@ -366,7 +367,7 @@ Qualify this one request and its complete continuation on a separate prepared re
 
 ### T169
 
-Complete all C10–C12 independently authored frozen trials, consuming T180's unchanged published C11 source; no old consumer/kernel/interface/leaf accommodation. The chosen second actual native representation satisfies the full admitted witness domain. The exact native invocation is written in this task in [tasks.md](tasks.md). Planned file names identify required delivery targets and are not claims of existing implementation.
+Complete all C10–C12 independently authored fixed frozen trials and C15 actual mixed-engine continuation, consuming T180's unchanged published C11 source; no old consumer/kernel/interface/leaf accommodation. The chosen second actual native representation satisfies the full admitted witness domain. In C10, also run the fixed [mixed-engine map continuation](contracts/functorial-transport.md#c10-mixed-engine-map-continuation) on the same frozen core: retain the Sage finite-sum values and actual CAP pointed results in one session, then evaluate the returned underlying map via Sage with the stated public comparisons. Verify the three fixed point images and both native call/result boundaries, not two separate homogeneous executions. Execute C15's independently fixed mixed-engine workload on the same two actual candidate implementations through the public session and verify the actual source→consumer→source map/point observations and all comparison/projection equations; native089 T004 remains separately required. The exact native invocation is written in this task in [tasks.md](tasks.md). Planned file names identify required delivery targets and are not claims of existing implementation.
 
 ### T170
 
@@ -380,9 +381,26 @@ Consume completed formal010 T015 and the actual post-freeze T009 source on the w
 
 Consume the completed T179 current consumer and formal010 T013 full loop qualification, with the real source edit, current versioned diagnostics and dependent refresh under E4/#248; execute the fixed C02 source on that refreshed tuple and preserve the separate warm CAS <2s bound after initialization. A failed refresh must reject stale work. The exact native invocation is written in this task in [tasks.md](tasks.md). Planned file names identify required delivery targets and are not claims of existing implementation.
 
+### T182–T184
+
+T182 uses the final actual compatible base, after T169/T170/T171 and
+the existing formal/contract/native releases. Check all fixed C01–C15
+and the actual theorem imports (`lake env lean tests/checked/CoreCorrectness.lean`)
+and freeze the exact base. No concrete C16/C17 choice is made before
+this freeze. T183's independently authored C16/C17 literal files and the additive IndependentCoreDerived.lean/IndependentCoreSource.lean checked fixtures use the generic source-check mode established in T168. The frozen driver validates both new mathematical
+choices' actual types, input and expected relation and complete
+continuation before affected provider implementation. T184 executes
+both C16/C17 using that driver and actual public session, the exact
+frozen base and only the allowed additive declarations/signatures and
+genuine new-source primitives. The transport contract fixes the scope,
+all defining-map and proof obligations, identity checks and fresh
+choice upon invalidation; no old code/consumer accommodation. C15
+checks the actual Sage→CAP/GAP→Sage map/point continuation, not two
+separate complete runs.
+
 ### T172
 
-Run every C01–C14 through both direct and public forms, all required formal publication groups, the initial Core(Sets) cardinal regression, valid independent frozen trials, full actual native witness conformance and the exact compatible release tuple. All earlier core implementation tasks, including T179, and receiving children are complete. The exact native invocation is written in this task in [tasks.md](tasks.md). Planned file names identify required delivery targets and are not claims of existing implementation.
+Run every C01–C17 through both direct and public forms, all required formal publication groups, the initial Core(Sets) cardinal regression, valid independent frozen trials on the exact final B and allowed additive trial inputs, full native witness conformance, actual evaluator correctness theorem imports and genuine mixed-engine continuation. All earlier core implementation tasks, including T179, and receiving children are complete. The exact native invocation is written in this task in [tasks.md](tasks.md). Planned file names identify required delivery targets and are not claims of existing implementation.
 
 ### T174
 
