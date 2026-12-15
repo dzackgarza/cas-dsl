@@ -227,7 +227,7 @@ the pre-dispatch pointed ambiguity, under the independently supplied representat
 diagonal and C12's Arrow(FinPointed) source/domain-functor trials are independently
 authored after the recorded freeze, with the exact accepted general definitions;
 their independent author and zero-accommodating-change conditions remain binding.
-C15's fixed cross-engine labelled Sage/GAP/CAP product and inverse-comparison continuation is specified in the transport contract.
+C15's fixed cross-engine labelled Sage/GAP/CAP product and inverse-comparison continuation is specified in the transport contract; T169 executes it on the two actual candidate implementations, while C11/C12 remain fixed disclosed controls and do not supply independent-choice evidence.
 
 ### C05: literal universal continuation
 
@@ -367,7 +367,7 @@ Qualify this one request and its complete continuation on a separate prepared re
 
 ### T169
 
-Complete all C10–C12 independently authored fixed frozen trials and C15 actual mixed-engine continuation, consuming T180's unchanged published C11 source; no old consumer/kernel/interface/leaf accommodation. The chosen second actual native representation satisfies the full admitted witness domain. In C10, also run the fixed [mixed-engine map continuation](contracts/functorial-transport.md#c10-mixed-engine-map-continuation) on the same frozen core: retain the Sage finite-sum values and actual CAP pointed results in one session, then evaluate the returned underlying map via Sage with the stated public comparisons. Verify the three fixed point images and both native call/result boundaries, not two separate homogeneous executions. Execute C15's independently fixed mixed-engine workload on the same two actual candidate implementations through the public session and verify the actual source→consumer→source map/point observations and all comparison/projection equations; native089 T004 remains separately required. The exact native invocation is written in this task in [tasks.md](tasks.md). Planned file names identify required delivery targets and are not claims of existing implementation.
+Complete all C10–C12 independently authored frozen trials, consuming T180's unchanged published C11 source; no old consumer/kernel/interface/leaf accommodation. The chosen second actual native representation satisfies the full admitted witness domain. In C10, also run the fixed [mixed-engine map continuation](contracts/functorial-transport.md#c10-mixed-engine-map-continuation) on the same frozen core: retain the Sage finite-sum values and actual CAP pointed results in one session, then evaluate the returned underlying map via Sage with the stated public comparisons. Verify the three fixed point images and both native call/result boundaries, not two separate homogeneous executions. The exact native invocation is written in this task in [tasks.md](tasks.md). Planned file names identify required delivery targets and are not claims of existing implementation.
 
 ### T170
 
