@@ -2,7 +2,7 @@
 
 ## Boundary to freeze first
 
-The [public-API transport contract](functorial-transport.md) is normative. Mathematical transport evaluates source operations and target constructors; physical wire arguments and resource handles do not authorize inheritance, saved constructor packets or remembered provenance. Core tasks T160–T172 and their real receiving tasks precede broad category delivery.
+The [public-API transport contract](functorial-transport.md) is normative. Mathematical transport evaluates source operations and target constructors; physical wire arguments and resource handles do not authorize inheritance, saved constructor packets or remembered provenance. The complete core tasks T160–T172, T179/T180, T182–T184 and their real receiving tasks precede broad category delivery.
 
 Use the existing [leaf contract owner](https://github.com/dzackgarza/lean-cas-dsl-leaf-contracts),
 not a new VM or a duplicate protocol. A leaf implements one category or
@@ -95,14 +95,21 @@ the selected parameters and supported mathematical input forms and port
 domains. Private storage and wire encoding do not define mathematical
 admissibility. A chosen mathematical
 presentation, basis, or comparison is a point of its declared classifier
-fibre over the object; existence alone does not select it. An operation
-requiring a Smith decomposition, for example, consumes the actual
-declared decomposition and comparison maps, regardless of how the leaf
-computed or stores the module. If the intrinsic admitted module
-interface promises that choice, every implementation must supply it
-without consumers knowing its storage. A category of modules with
-selected decomposition maps is a different mathematical domain from
-the property of admitting a decomposition. A port's dependent types
+fibre over the object; existence alone does not select it. The required intrinsic invariant-factor construction on the admitted
+finitely generated PID-module domain takes the actual module and returns
+its invariant data, selected direct-sum object and actual comparison
+isomorphism with inverse, without requiring its caller to supply native
+storage or a presentation. Existence of a decomposition does not select
+one. A selected presentation and its coordinate matrix are separate
+mathematical data; Smith diagonalization on that matrix is a separate
+operation with its full invertible transformations. For the selected
+presentation R^m --A--> R^n --> M, PAQ=D induces the cokernel comparison
+by P and its inverse by P⁻¹, since im(D)=P im(A). Retain these actual
+comparisons whenever the selected construction requires them. Every
+provider of the admitted intrinsic operation must realize it regardless
+of native storage. The accepted mathematical types and supported domains
+are supplied by the formal/category owners; no requirement to compute
+all PID domains is inferred from the abstract theorem. A port's dependent types
 identify the actual source/owner,
 dependent argument types, hypotheses and result types; an object or map
 action of a functor uses its declared source and target. A surface method's
@@ -236,6 +243,130 @@ admission. Mathematical acceptance uses real leaves and independently fixed
 mathematical statements. All prescribed lifecycle, same-question and extension
 controls remain due.
 
+## Generic evaluator semantics and correctness
+
+The executable input is the actual checked Lean term and its dependent
+type, in the accepted formal environment. Use the upstream
+CheckedComputationDerivation with its ordered exact-reference slots,
+whole-family equality and checked domain evidence. Do not translate it
+into an independent semantic language. Define the evaluator's admissible
+fragment by the following closure rules, not by category or declaration
+names:
+- Rigid universe/type parameters, bound variables, checked local values,
+  resolved public constants and exact tagged primitive/derived references
+  retain their mathematical identity. All metavariables affecting a
+  computation must be resolved; incidental expression metadata has no
+  identity or meaning.
+- Typed abstraction, application, capture, let, dependent substitution,
+  composition and declared projections evaluate the actual subterms at
+  their substituted types. A function-valued result retains its checked
+  body, actual typed captures and domain, and is evaluated on demand; an
+  opaque native value is never inspected as a Lean constructor.
+- Expand transparent definitions through their checked bodies and use
+  kernel-checked definitional reductions for purely formal terms.
+  Constructor, match, projection and recursor reductions use actual
+  formal constructor data and checked eliminators. When case data comes
+  from a native object, obtain it through its declared public operation
+  and exact dependent evidence. Do not implement an external primitive
+  by reduction over a private representation. Proof/type arguments
+  determine admission and dependent typing before any erasure.
+- A recursive helper is admitted only with a checked decreasing/finite
+  evaluation argument on its specified executable domain; instantiate
+  the public recursion/induction rule and actual smaller arguments.
+  Detecting a repeated declaration name is not a termination proof or
+  a reason to reject justified recursion. Noncomputable existence or
+  unrestricted classical choice is not a native operation. A choice
+  needed by execution has a declared realized construction/primitive
+  or a grounded checked derivation.
+- At an external computational head use the exact authoritative
+  ComputationRef and checked argument/result telescope. Only the
+  independently declared primitive obligation crosses the boundary.
+  An unregistered opaque mathematical head, unsupported expression,
+  missing primitive realization, ambiguous realization and an
+  ungrounded dependency cycle have distinct explanations. Preserve
+  all proved alternative derivations; an ungrounded alternative is
+  not grounds to reject an available finite grounded derivation.
+  Unknown admission or unavailable result is not a negative theorem.
+
+At each version, inspect its complete demanded checked definitions and
+all required dependent intermediate computations; their executable
+closures must be expressible in these rules, with any necessary further
+generic rule specified and proved before admitting that version.
+Report exact uncovered expression/dependency and repair the generic
+mechanism at its owner, not a special case or a narrower mathematical
+domain. For a finite published alternative family and a finite grounded
+derivation (including checked well-founded unfoldings), prerequisite
+discovery terminates and finds an admitted available derivation or the
+actual unsatisfied/ambiguous obligation. This is conditional on the
+specified finite search/grounding witnesses and completed primitive
+calls, not a decision procedure for arbitrary Lean terms or termination
+of arbitrary native software.
+
+Let E be the fixed checked mathematical environment and Γ the actual
+checked context, including the selected mathematical inputs and their
+evidence. Let read_E(Γ,q) denote the independently determined mathematical
+reading, applicable domains and correct-result relation (possibly a
+choice fibre). A concrete session state σ realizes Γ via the accepted
+types, parameters, comparison maps and retained dependent selections.
+Use the formal owner's realization/adequacy relations at that interface;
+the kernel's relation relates its actual bindings, handles and
+invocation results to those mathematical values. It is not a new
+mathematical catalogue or a test of host equality.
+
+The kernel owner proves the following for the actual checked runtime,
+with theorem statements defined over its real reading, selection,
+invocation, evaluation and session transition definitions:
+1. **Semantic safety.** For fixed E, Γ and q, changing registered
+   providers or their arbitrary response traces (including absence,
+   wrong but well-shaped data, malformed replies and failure) cannot
+   change the independently fixed reading, applicable mathematical
+   domain or correct-result relation. Provider-dependent availability
+   and computation/admission outcomes remain distinct. No untrusted
+   reply supplies a formal proof or changes semantic identity. If a
+   continuation requires evidence, it is admitted only under its
+   declared evidence rule; a failed or unknown check cannot certify it.
+2. **Conditional evaluator correctness.** For a well-typed admitted
+   expression e in the required executable fragment, σ realizing Γ,
+   a grounded derivation using the accepted exact references and
+   correct primitive realizations on every selected call (including
+   their full dependent results), every successful execution of the
+   actual evaluator returns a value realizing the mathematical result
+   relation of e in Γ. Prove substitution, application, projection,
+   captures, selection and each actual reduction/recursive case;
+   use the upstream checked equality at each derived-plan boundary.
+   Each intermediate result extends the realizing environment at its
+   actual dependent type, with its actual choices and maps, so the
+   next step's hypothesis applies to that same selected value.
+   Nonunique selected results need not be equal to a different valid
+   choice. Prove completeness/progress under the finite grounded
+   derivation and returning-correct-primitives hypotheses above.
+3. **Session preservation.** Under the same realization hypotheses,
+   a successful actual session step preserves the realizing context
+   and all live selected dependent results, and its later calls
+   preserve their identity and correctness relation. Failure or
+   cancellation does not commit a new context/result pair; stale or
+   lost resources follow the contract and cannot be replayed as
+   evidence. These are guarantees of the managed session, not of
+   arbitrary side effects of a foreign process.
+
+T161 supplies checked admission/closure and the independent required
+reading/source controls; T163 proves safety and evaluation correctness
+of the actual core evaluator, using its real primitive-call trace
+relation and the checked interface, not an alternative abstract
+interpreter. T166 extends the proof to actual selection/ambiguity,
+T170 proves managed session preservation, and T172 checks the complete
+core theorem declarations by importing the implemented runtime and
+session in tests/checked/CoreCorrectness.lean. T056 checks these
+proofs on the complete required admitted fragment and every actual
+version's executable closure through the same definitions, in the
+existing FullExtensionAcceptance check and the checked theorem imports.
+Keep the original real native execution and independent primitive
+correctness assessments; these conditional theorems neither certify
+native results nor replace H217/T217 and the higher-model comparisons.
+A theorem about only the equality of an upstream plan, an unrelated
+abstract evaluator, or finitely many native outputs does not meet
+these obligations.
+
 ## Owner-local implementation tasks
 
-The contract changes are [feature 002 T001–T006](https://github.com/dzackgarza/lean-cas-dsl-leaf-contracts/blob/01d9b76fc29102b190defccb104893fbb43543b3/specs/002-core-functorial-transport/tasks.md), and the actual minimal native bindings are [leaves feature 089 T001–T006](https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/6eb36e2d4eb75e015dd6c33ca55e2802ab768f22/specs/089-core-transport-witnesses/tasks.md). Each has a separate implementing worker. cas-dsl consumes candidate interfaces for joint checks, then pins the published compatible tuple at T172. Creating these task links is not implementation or release evidence. Later full-version tasks remain independently due at their owners.
+The contract changes are [feature 002 T001–T007](https://github.com/dzackgarza/lean-cas-dsl-leaf-contracts/blob/01d9b76fc29102b190defccb104893fbb43543b3/specs/002-core-functorial-transport/tasks.md), and the actual minimal native bindings are [leaves feature 089 T001–T006](https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/6eb36e2d4eb75e015dd6c33ca55e2802ab768f22/specs/089-core-transport-witnesses/tasks.md). Each has a separate implementing worker. cas-dsl consumes candidate interfaces for joint checks, then pins the published compatible tuple at T172. Creating these task links is not implementation or release evidence. Later full-version tasks remain independently due at their owners.

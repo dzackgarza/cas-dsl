@@ -1,0 +1,2 @@
+-- No real y satisfies y²=-3; reject before dispatch, not by totalization.
+let x : ℝ := sqrt(-3)

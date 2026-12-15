@@ -6,8 +6,22 @@ test spike.N18.sqrt9 "The nonnegative square root of nine":
   assert sqrt(9) = 3 in ℝ
 test spike.N18.sqrt_half "Both sides are nonnegative and square to one half":
   assert sqrt(1/2) = (1/2) · sqrt(2) in ℝ
-test spike.N18.sqrt_negative "Principal complex square root has nonnegative imaginary part on the negative real axis":
-  assert sqrt(-4) = 2 · i in ℂ
+-- The historical selected branch remains required, but is no longer an implicit default.
+test spike.N18.sqrt_negative "Explicitly selected principal complex square root on the negative real axis":
+  assert principal_complex_sqrt(-4) = 2 · i in ℂ
+let negativeRoots : Multiset(ℂ) := sqrt(-4)
+test spike.N18.negative_multiset "Both roots are retained, not a selected branch":
+  assert negativeRoots = {2 · i, -2 · i}
+test spike.N18.negative_multiplicities "Two distinct roots each have multiplicity one":
+  assert negativeRoots.size() = 2 and negativeRoots.multiplicity(2 · i) = 1 and negativeRoots.multiplicity(-2 · i) = 1
+let minusThreeRoots : Multiset(ℂ) := sqrt(-3)
+test spike.N18.minus_three "The owner-corrected unqualified radical has both roots":
+  assert minusThreeRoots = {i · sqrt(3), -i · sqrt(3)}
+test spike.N18.minus_three_multiplicity "The two roots of X²+3 are simple":
+  assert minusThreeRoots.size() = 2 and minusThreeRoots.multiplicity(i · sqrt(3)) = 1 and minusThreeRoots.multiplicity(-i · sqrt(3)) = 1
+let zeroRoots : Multiset(ℂ) := sqrt(0)
+test spike.N18.zero_complex_multiplicity "The zero root of X² occurs twice":
+  assert zeroRoots.size() = 2 and zeroRoots.multiplicity(0) = 2 and zeroRoots.support() = {0}
 test spike.N19.square "The defining equation of the positive square root":
   assert sqrt(2) · sqrt(2) = 2 in ℝ
 test spike.N19.conjugate_product "One minus two":
