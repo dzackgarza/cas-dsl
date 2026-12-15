@@ -14,24 +14,24 @@ Formal checks are staged at the actual mathematical owner. Statements fixes the 
 
 The existing fixed-witness formal010 T009/T010/T012, contract002 T004/T005,
 leaves089 T004/T005 and cas-dsl T169 remain required. The final qualification
-also requires these receiving-owner tasks. Contract feature 002 T008 and
-T009 are published at the immutable revision
-`326ed8cb2bb536a99a62fdb043395b92d616e581`; each has its separate contract
-implementer. The formal010 and leaves089 successors are still unpublished in
-their repositories at live `main` checked on 2026-12-15; their owners must
-publish concrete tasks and immutable revisions before the dependent cas-dsl
-tasks bind. No unpublished ID or revision is invented here.
+also requires these published receiving-owner tasks: contract feature 002
+T008/T009 at `326ed8cb2bb536a99a62fdb043395b92d616e581`, formal feature 010
+T016/T017 at `7c03f29a1f799d0b40788e0bc38a7b9792c64ea9`, and leaves feature 089
+T007/T008 at `3000c9d5dd69acfc49ffaeab75a66c71edc51b0d`. Each has its separate
+owner implementer. The formal owner's reconciliation commit preserves its
+edited Lean sources separately as an unverified unpublished patch; cas-dsl
+does not treat that patch as verified delivery.
 
 | CAS consumer | Receiving owner task | Order and actual result |
 |---|---|---|
 | T182 | [contract002 T008](https://github.com/dzackgarza/lean-cas-dsl-leaf-contracts/blob/326ed8cb2bb536a99a62fdb043395b92d616e581/specs/002-core-functorial-transport/tasks.md) at `326ed8c` | Mixed-engine typed conformance on the actual candidate providers, before contract001 T019 / contract002 T006 publication and the leaves089 T006 publication. |
-| T183 | [formal010](https://github.com/dzackgarza/lean-categories/blob/ec1ca96e921ab09dd678e451b683c8420451768f/specs/010-public-api-functorial-transport/tasks.md) required successor, still unpublished | Separate mathematical choice authorities receive only the qualified frozen B from T182, choose both new mathematical inputs, and publish definitions and exact propositions. Protected source fixation follows and precedes affected native work. |
-| T184 | [formal010](https://github.com/dzackgarza/lean-categories/blob/ec1ca96e921ab09dd678e451b683c8420451768f/specs/010-public-api-functorial-transport/tasks.md) required successor, still unpublished | Complete checked laws, grounded derived bodies and additive publication of those exact choices. |
+| T183 | [formal010 T016](https://github.com/dzackgarza/lean-categories/blob/7c03f29a1f799d0b40788e0bc38a7b9792c64ea9/specs/010-public-api-functorial-transport/tasks.md) at `7c03f29a` | Separate mathematical choice authorities receive only the qualified frozen B from T182, choose both new mathematical inputs, and publish definitions and exact propositions. Protected source fixation follows and precedes affected native work. |
+| T184 | [formal010 T017](https://github.com/dzackgarza/lean-categories/blob/7c03f29a1f799d0b40788e0bc38a7b9792c64ea9/specs/010-public-api-functorial-transport/tasks.md) at `7c03f29a` | Complete checked laws, grounded derived bodies and additive publication of those exact choices. |
 | T184 | [contract002 T009](https://github.com/dzackgarza/lean-cas-dsl-leaf-contracts/blob/326ed8cb2bb536a99a62fdb043395b92d616e581/specs/002-core-functorial-transport/tasks.md) at `326ed8c` | Frozen-interface extension conformance for both independently chosen C16/C17 additions through the unchanged published contract generation and invocation mechanism, after T006/T008 and cas-dsl T182; not a prerequisite of the earlier fixed C11/C12 witnesses. |
-| T184 | [leaves089](https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/6eb36e2d4eb75e015dd6c33ca55e2802ab768f22/specs/089-core-transport-witnesses/tasks.md) required successor, still unpublished | After T183 fixes protected source, and the formal and contract successors supply public mathematical and binding inputs, implement only genuine new-source primitives and independently conform them; publish the additive native tuple. |
-| T172 | [leaves089](https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/6eb36e2d4eb75e015dd6c33ca55e2802ab768f22/specs/089-core-transport-witnesses/tasks.md) required independent final-tuple verification successor, still unpublished | After T184 independently executes both trials, verify the final published tuple retains the exact tested base and additions. A relevant change invalidates independence and requires fresh choices after a repaired final freeze. |
+| T184 | [leaves089 T007](https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/3000c9d5dd69acfc49ffaeab75a66c71edc51b0d/specs/089-core-transport-witnesses/tasks.md) at `3000c9d` | After T183 fixes protected source, and the formal and contract successors supply public mathematical and binding inputs, implement only genuine new-source primitives and independently conform them; publish the additive native tuple. |
+| T172 | [leaves089 T008](https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/3000c9d5dd69acfc49ffaeab75a66c71edc51b0d/specs/089-core-transport-witnesses/tasks.md) at `3000c9d` | After T184 independently executes both trials, verify the final published tuple retains the exact tested base and additions. A relevant change invalidates independence and requires fresh choices after a repaired final freeze. |
 
-Resolve each published or future receiving task to its immutable reviewed
+Resolve each published receiving task to its immutable reviewed
 revision when accepting the input; no link to a repository revision certifies
 implementation or a tested tuple. No final-base trial task can become a
 prerequisite of the original base publication.
