@@ -453,11 +453,14 @@ native obligations and independently fixed acceptance; justify explicit
 exclusions or compatibility-only names and retain unresolved entries
 until corrected. Use the existing many-to-many correspondence, not a
 parallel registry or a claim that an existing provider's capabilities
-define the scope. The [#20](https://github.com/dzackgarza/cas-dsl/issues/20) owned raw observer and its versioned snapshot are
+define the scope. The [#20](https://github.com/dzackgarza/cas-dsl/issues/20) raw observer implementation remains available as
 [scripts/sage_functionality_inventory.py](../../scripts/sage_functionality_inventory.py)
-and [data/sage-functionality](../../data/sage-functionality/README.md); they
-record source/runtime facts only, without mathematical classification, and
-their retained unresolved counts prevent a completeness claim. Reconcile the complete inventory with the category
+(with its raw helper and source-identity scripts); it records source/runtime
+facts only, without mathematical classification. No dirty or unresolved raw
+snapshot is committed here as a parity deliverable. The clean versioned
+inventory, mathematical classification and execution remain due at the
+existing #19/#20–#23 owners; the historical B0 K1–K14 denominator below is
+the complete classified B0 portion. Reconcile the complete inventory with the category
 versions and exact owner-local work, and assess actual execution
 separately; a classification alone is not parity. The archived
 analysis does not establish that inventory.

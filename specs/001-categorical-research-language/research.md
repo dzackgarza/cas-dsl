@@ -991,7 +991,7 @@ For the independent four-symbol control, e=(a b c) carries mark a to b. Each sta
 
 ### Decision
 
-First establish the public-API core and the minimal real transport witness specified by [T160–T172](tasks.md#core-transport-gate). After that mandatory exit, use breadth-first mathematical growth with closed concrete interfaces, directed by the complete source requirements and spike recovery. A category implementation is a versioned supported domain
+First establish the public-API core and the minimal real transport witness specified by the complete core task order [T160–T172, T179/T180 and T182–T184](tasks.md#core-transport-gate). After that mandatory exit, use breadth-first mathematical growth with closed concrete interfaces, directed by the complete source requirements and spike recovery. A category implementation is a versioned supported domain
 of its actual interface, not a claim to implement every computation possible
 in the category. Start with small usable extents and maps, then connect a
 wide graph of concrete algebraic parents, maps, actions and outputs. Deepen
@@ -1086,6 +1086,64 @@ admit the appropriate actual root result type. Recover the later selected
 spike convention using its actual ranking and inverse, rather than pretending
 countability determines it. The leaf author gets the admitted interface,
 not the independent fixture answers.
+
+### Radical, root-family and branch provenance
+
+The current radical and root semantics restores a decision whose earlier
+record was a *selected complex branch*, not an unqualified scalar radical.
+The retrieved chronology is:
+
+- July 31 issue #31 item 10 raised noncanonical field embeddings and
+  disclosure at use; its [disposition](https://github.com/dzackgarza/lean-cas-dsl/issues/31#issuecomment-5140993489)
+  records disclosure for the radical branch and the selected
+  algebraic-closure embedding.
+- The archived notebook at `9c7d438`, cell 123 (id 34be6b3c), contains an
+  output disclosing the convention for a single selected root, including
+  the positive imaginary branch on the negative real axis.
+- The [August 6 correction `ca9798c`](https://github.com/dzackgarza/lean-cas-dsl/commit/ca9798cb285e2e696e3401aad27831b8353d6264)
+  moved disclosures from an independent advisory into notation attached to
+  the particular dependent result. The resulting
+  [DESIGN lines 1983–2014](https://github.com/dzackgarza/lean-cas-dsl/blob/32e6872/DESIGN.md#L1983-L2014)
+  distinguish the selected branch from the fixed embedding of an algebraic
+  closure of the rationals into the complex field; the planned
+  representation of choices in the family/classifier machinery was
+  deferred to the foundations rewrite, not abandoned.
+- The later [spike inventory N18/N18.3](https://github.com/dzackgarza/lean-cas-dsl/blob/db211fb/specs/001-categorical-research-language/research/spike-inventory.md#L297-L299)
+  carried the selected-root example into the reconstructed tests. At
+  `1fcf7dd`, `tests/spike/exact-algebraic.cas` lines 9–10 fixed the value of
+  `sqrt(-4)` to `2i` in the complex field, and `contracts/dsl.md` retained
+  the branch and disclosure requirement. Those passages do not authorize
+  erasing the distinction between a root relation, its multiplicity-bearing
+  multiset and an explicitly selected branch, nor representing the
+  selected embedding as a disposable annotation.
+
+The owner correction in [#28](https://github.com/dzackgarza/cas-dsl/issues/28#issuecomment-7709540510)
+makes the current accepted reading explicit. For the real square-root
+reading the input must be a nonnegative real and the result is its unique
+nonnegative root; a negative real input is inadmissible rather than
+totalized to zero. In the complex root-family reading, `sqrt(-3)` denotes
+the two simple roots `i√3` and `-i√3` of `X²+3` (the complex root multiset),
+not one privileged scalar. `principal_complex_sqrt(t)` is a separately
+selected branch operation with its own branch/range data and retains the
+historical negative-real-axis selection without becoming the default
+unqualified radical. A totalized real function returning zero at negative
+inputs is yet another function and is not a solution of the square
+equation. The earliest retrieved implementation documents record the
+selected complex branch, not an unqualified multiset or an inadmissible
+negative radical; no original conversation or later historical decision
+establishing the latter interpretation was located. The current owner
+requirement therefore governs the accepted semantics, while the earlier
+selected-branch record remains provenance for the separate explicit branch
+operation, not timeless authority for an unqualified scalar default.
+
+The loss occurred when later rewrites replaced the dependent
+selected-branch/disclosure distinction with a library-totalized or
+principal-branch default on an unqualified radical. The corrected DSL
+contract and protected fixtures preserve the three distinct constructions
+and reject both the totalized real reading and silent scalar selection;
+the formal and receiving owners must propagate the same typed definitions
+and acceptance (see the remaining cross-owner gaps recorded in the run
+evidence).
 
 ### The dependency relation
 

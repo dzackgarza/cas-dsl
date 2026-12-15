@@ -196,6 +196,7 @@ digraph CoreTransport {
   n_mono -> n_factor;
   f_factor -> primitive_factors;
   n_factor -> primitive_factors;
+  primitive_mono -> primitive_factors;
   f_mono -> f_pred;
   f_pred -> f_sets0_inputs;
   f_sets0_inputs -> f_sets0_release;

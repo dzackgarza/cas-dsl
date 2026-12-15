@@ -11,17 +11,35 @@ default:
 [private]
 check-caps: _check-caps
 
+[doc("Validate version links, dependency projection and retained negative controls.")]
+[private]
+check-projections: _check-projections
+
+[doc("Verify the committed formal projection against the pinned lean-categories checkout.")]
+[private]
+verify-version-projection FORMAL_CHECKOUT:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    python3 scripts/check_version_links.py --formal-checkout "{{FORMAL_CHECKOUT}}"
+
+[doc("Regenerate the committed formal projection from the pinned lean-categories checkout.")]
+[private]
+refresh-version-projection FORMAL_CHECKOUT:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    python3 scripts/check_version_links.py --formal-checkout "{{FORMAL_CHECKOUT}}" --write-projection
+
 [doc("Build CasElaborator in sage-research reusing prebuilt LeanCategories oleans.")]
 [private]
 build: _build-lean
 
 [doc("Check source limits and Lean no-sorry policy; not mathematical acceptance.")]
 [private]
-test: check-caps
+test: check-caps check-projections
     @if [ -d CasElaborator ]; then just -f ~/ai-review-ci/justfiles/lean.just -d . lean-no-sorry; fi
 
 [private]
-test-commit: check-caps
+test-commit: check-caps check-projections
 
 [doc("Run source checks.")]
 [private]
@@ -29,6 +47,18 @@ test-ci: test
 
 [private]
 test-push: test-ci
+
+[private]
+_check-projections:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    python3 scripts/check_version_links.py
+    python3 scripts/check_version_links.py --self-test
+    python3 scripts/check_core_dependencies.py --check-svg
+    python3 scripts/check_core_dependencies.py --self-test
+    if [ -n "${FORMAL_CATEGORIES_CHECKOUT:-}" ]; then
+        python3 scripts/check_version_links.py --formal-checkout "$FORMAL_CATEGORIES_CHECKOUT"
+    fi
 
 [private]
 _check-caps:
