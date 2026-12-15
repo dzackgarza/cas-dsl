@@ -43,11 +43,11 @@ digraph CoreTransport {
   ct_release [label="leaf-contracts 001 T019 / 002 T006\nOne compatible contract publication"];
   l_release [label="leaves 089 T006\nCompatible native publication"];
   c182 [label="cas-dsl T182\nExact final base B freeze", penwidth=2];
-  f_fresh [label="formal010 required owner successor (unpublished)\nIndependent post-B choices and definitions"];
+  f_fresh [label="formal010 T016\nIndependent post-B choices and definitions"];
   c183 [label="cas-dsl T183\nIndependent protected source fixation"];
   ct_fresh [label="leaf-contracts 002 T009\nFrozen interface extension conformance"];
-  l_fresh [label="leaves089 required owner successor (unpublished)\nGenuine new-source primitives if required"];
-  f_fresh_laws [label="formal010 required owner successor (unpublished)\nComplete laws and additive publication"];
+  l_fresh [label="leaves089 T007\nGenuine new-source primitives if required"];
+  f_fresh_laws [label="formal010 T017\nComplete laws and additive publication"];
   c184 [label="cas-dsl T184\nBoth independently chosen trials on B"];
   c172 [label="cas-dsl T172\nComplete core qualification", penwidth=3];
   downstream [label="All downstream tasks\nT172 and actual receiving prerequisites"];
@@ -165,7 +165,7 @@ digraph CoreTransport {
   c183 -> c184;
   c182 -> c184;
   ct_mixed [label="leaf-contracts 002 T008\nMixed-engine typed conformance"];
-  l_verified [label="leaves089 required owner successor (unpublished)\nVerify tested final published tuple"];
+  l_verified [label="leaves089 T008\nVerify tested final published tuple"];
   l_second -> ct_mixed;
   ct_extension -> ct_mixed;
   l_extension -> ct_mixed;
