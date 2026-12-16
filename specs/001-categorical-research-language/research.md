@@ -1220,14 +1220,21 @@ in the DSL contract and in `spike.R03.category_bound`; the negative control
 is removed.
 
 **Equality in one category.** The contract gave bare = a value between
-objects of different categories only. Between two objects X and Y of one
-category, bare = is the proposition that the selected monomorphisms contain
-an arrow X → Y and an arrow Y → X. For sets this is X ⊆ Y together with
-Y ⊆ X, and two such arrows are inverse to each other (Lemma 12.4 of the
-addendum that the [concordance](#formal-catalogue-decisions-stated-at-the-formal-owner)
-cites). For two subobjects of one object it is their equality in the
-subobject order. Two other readings do not apply. Isomorphism is not the
-reading: ℤ/6 and ℤ/2 × ℤ/3 are isomorphic ℤ-modules, an isomorphism is a
+objects of different categories only. Between two objects of one category
+the value has three cases. Between two sets X and Y it is X ⊆ Y together
+with Y ⊆ X for the selected inclusions, and two such arrows are inverse to
+each other (Lemma 12.4 of the addendum that the [concordance](#formal-catalogue-decisions-stated-at-the-formal-owner)
+cites). Between two subobjects of one object Z of another category it is
+their equality in the subobject order of Z, and Z is its own greatest
+subobject; for modules this is the equality of two submodules
+(Proposition 1.1 of the addendum). Between two other objects of one
+category it is false. A family of selected monomorphisms on the objects
+of a category other than Sets is not the reading, because an object does
+not determine a monomorphism into another object: ℤ/2 embeds in (ℤ/2)² as
+the first factor and as the second factor, so the factorizations between
+subobjects give two arrows ℤ/2 → (ℤ/2)², and the family does not have at
+most one arrow between two objects. Two other readings do not apply.
+Isomorphism is not the reading: ℤ/6 and ℤ/2 × ℤ/3 are isomorphic ℤ-modules, an isomorphism is a
 choice of a map, and bare = inserts no map. Identity of the two written
 expressions is not the reading: for a linear map phi with source V and a
 submodule W of V, the sentence W = phi.ker() compares two submodules of V
@@ -1386,6 +1393,7 @@ The addendum also states the formal inputs of the readings restored above.
 | --- | --- |
 | Inclusion between sets | [§12](https://github.com/dzackgarza/lean-categories/blob/a0b01d9fb2048cd8141ecf1c71cf192fc234a26a/FOUNDATIONS.md?plain=1#L9944-L9978): Definition 12.1, Convention 12.2, Remark 12.3 and Example 12.5. The two proof obligations of Convention 12.2 are open at lean-categories#262. |
 | Equality in one category, for two sets | [Lemma 12.4](https://github.com/dzackgarza/lean-categories/blob/a0b01d9fb2048cd8141ecf1c71cf192fc234a26a/FOUNDATIONS.md?plain=1#L9970-L9974) |
+| Equality in one category, for two submodules of one module | [Proposition 1.1](https://github.com/dzackgarza/lean-categories/blob/a0b01d9fb2048cd8141ecf1c71cf192fc234a26a/FOUNDATIONS.md?plain=1#L9701-L9709) |
 | Ellipses | [§13](https://github.com/dzackgarza/lean-categories/blob/a0b01d9fb2048cd8141ecf1c71cf192fc234a26a/FOUNDATIONS.md?plain=1#L9980-L9996): Definition 13.1, Remark 13.2 and Example 13.3 |
 | A scalar before a set | [§14](https://github.com/dzackgarza/lean-categories/blob/a0b01d9fb2048cd8141ecf1c71cf192fc234a26a/FOUNDATIONS.md?plain=1#L9998-L10016): Definition 14.1, Proposition 14.2 and Example 14.3 |
 | Subobject ascription | [§15](https://github.com/dzackgarza/lean-categories/blob/a0b01d9fb2048cd8141ecf1c71cf192fc234a26a/FOUNDATIONS.md?plain=1#L10018-L10026): Definition 15.1 and Example 15.2 |
