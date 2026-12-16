@@ -1,10 +1,14 @@
 {
   "formal_path": "specs/010-public-api-functorial-transport/downstream-owners.md",
   "formal_repository": "dzackgarza/lean-categories",
-  "formal_revision": "ec1ca96e921ab09dd678e451b683c8420451768f",
-  "formal_sha256": "4184fa30c73c565a1c79d9914ec34334194cd3a68827723a7d7816a6f19ecadf",
+  "formal_revision": "7c03f29a1f799d0b40788e0bc38a7b9792c64ea9",
+  "formal_sources": {
+    "scripts/category_version_projection.py": "bba986a7f1246eb5d76adee1a2964f844419dee1d2764ec627008e085ea4b6bf",
+    "specs/010-public-api-functorial-transport/api-obligations.md": "17e28f0280257ed3c80d4fcb58c1e44686dd1d2599e4c2f857eccef2fd833f78",
+    "specs/010-public-api-functorial-transport/downstream-owners.md": "96f5699620b6a3bf5fce23fdbf1d5616103181df55077066ffe4e7853f6dc9e8"
+  },
   "row_memberships": 1280,
-  "schema": 1,
+  "schema": 2,
   "versions": {
     "T004": {
       "anchor": "001-sets-version-0",
