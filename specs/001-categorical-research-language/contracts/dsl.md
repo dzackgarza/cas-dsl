@@ -727,24 +727,27 @@ before implementing their corresponding leaf ports.
   the empty set gives a true inclusion, displayed with a note that it is
   vacuous. Reject the sentence only when a side has no reading as an object
   of Sets, as for ℝ/O(ε).
-- Bare = inserts no functor. Between two objects X and Y of one category
-  C it is the proposition that the selected monomorphisms of C contain an
-  arrow X → Y and an arrow Y → X. In Sets these are the arrows of ⊆ above.
-  In another category they are the identities and the factorizations
-  between two subobjects of one object, such as kernels, images, spans
-  and ideals. The family has at most one arrow between two objects and
-  contains each identity, so the two arrows are inverse to each other.
-  For two subobjects of one object Z the proposition is their equality in
-  the subobject order of Z: in Sets it is the registered predicate
-  set_eq, and W = phi.ker() compares two submodules of V. Its value is
-  true, or false with a point of one side that the other side does not
-  contain, or unknown when the context decides neither. When the family
-  has no arrow in one of the two directions the value is false, and as
-  for ⊆ this value is a statement about the selected family: ℕ = ℤ is
-  false because no arrow ℤ → ℕ is selected, and ℤ/2 = ℤ/4 is false in
-  CyclicModules(ℤ). An isomorphism does not make the proposition true:
-  ℤ/6 and the product of ℤ/2 and ℤ/3 are isomorphic ℤ-modules, and their
-  equality is false. Between objects of different categories the
+- Bare = inserts no functor. Between two objects of one category it has
+  three cases. Between two sets X and Y it is the proposition that X ⊆ Y
+  and Y ⊆ X hold for the selected inclusions of ⊆ above; two such arrows
+  are inverse to each other, and for two subsets of one set the
+  proposition is their equality, the registered predicate set_eq
+  ([Lemma 12.4](https://github.com/dzackgarza/lean-categories/blob/a0b01d9fb2048cd8141ecf1c71cf192fc234a26a/FOUNDATIONS.md?plain=1#L9970-L9974)
+  of the formal owner). Between two subobjects of one object Z of another
+  category it is their equality in the subobject order of Z; Z is the
+  greatest subobject of Z. For modules this is the equality of two
+  submodules
+  ([Proposition 1.1](https://github.com/dzackgarza/lean-categories/blob/a0b01d9fb2048cd8141ecf1c71cf192fc234a26a/FOUNDATIONS.md?plain=1#L9701-L9709)
+  of the formal owner): W = phi.ker() compares two submodules of V.
+  Between two other objects of one category the value is false. In the
+  first two cases the value is true, or false with a point of one side
+  that the other side does not contain, or unknown when the context
+  decides neither. ℕ = ℤ is false because no arrow ℤ → ℕ is selected,
+  and as for ⊆ this value is a statement about the selected family.
+  ℤ/2 = ℤ/4 is false in CyclicModules(ℤ): the two modules are not
+  subobjects of one object. An isomorphism does not make the proposition
+  true: ℤ/6 and the product of ℤ/2 and ℤ/3 are isomorphic ℤ-modules, and
+  their equality is false. Between objects of different categories the
   proposition is false, not a rejected sentence: for the ℤ-module F on
   ℤ/4, F = {0,1,2,3} is false and F ≠ {0,1,2,3} is true, because a
   four-element set carries the non-isomorphic group structures of ℤ/4
