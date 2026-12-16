@@ -1,0 +1,25 @@
+let X := {"a", "b"}
+let Y := {"b", "c", "d"}
+let k := {"a" ↦ "b", "b" ↦ "c"} : X → Y
+let r := {"b" ↦ "b", "c" ↦ "a", "d" ↦ "a"} : Y → X
+let P := Product(X, Y)
+let m := P.factor(id(X), k)
+test sets_defining_maps_v1.product "The projections of the 2·3-element product and the unique mediator of (id, k)":
+  assert |P.obj()| = 6
+  assert P.leg(0) ∘ m = id(X)
+  assert P.leg(1) ∘ m = k
+  assert P.factor(P.leg(0), P.leg(1)) = id(P.obj())
+let Q := Product(X, X)
+let s := Q.factor(Q.leg(1), Q.leg(0))
+test sets_defining_maps_v1.square "The two projections of X × X differ at (a,b); the swap mediator is an involution by uniqueness of the mediator of the two projections":
+  assert Q.leg(0) ≠ Q.leg(1)
+  assert Q.leg(0) ∘ s = Q.leg(1)
+  assert s ∘ s = id(Q.obj())
+let C := Coproduct(X, Y)
+let u := C.factor(id(X), r)
+test sets_defining_maps_v1.coproduct "The injections into the 2+3-element coproduct and the unique mediator of (id, r); the symbol b of X and of Y has two distinct images":
+  assert |C.obj()| = 5
+  assert u ∘ C.leg(0) = id(X)
+  assert u ∘ C.leg(1) = r
+  assert C.factor(C.leg(0), C.leg(1)) = id(C.obj())
+  assert (C.leg(0)("b") = C.leg(1)("b") in C.obj()) = false

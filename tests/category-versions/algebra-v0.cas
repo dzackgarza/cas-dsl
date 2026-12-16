@@ -1,4 +1,3 @@
--- All three operation tables use the same actual two-element carrier.
 let X := {"a", "b"}
 let flip := {("a","a") ↦ "b", ("a","b") ↦ "b", ("b","a") ↦ "a", ("b","b") ↦ "a"} : X × X → X
 let M := Magma(X, flip)
@@ -46,3 +45,18 @@ test algebra_v0.group_map.application "The actual identity map on this selected 
   assert H("b") = "b" in G
 test algebra_v0.group_map.composition "Compose the actual homomorphism, not a new graph":
   assert H ∘ H = H
+test algebra_v0.semigroup.noncommutative "In the left-zero table a·b = a and b·a = b with a ≠ b":
+  assert S.is_commutative() = false
+test algebra_v0.monoid.commutative "The xor table on the same carrier is symmetric: a·b = b = b·a":
+  assert N.is_commutative()
+test algebra_v0.group.abelian "The xor group is abelian by the same symmetric table":
+  assert G.is_abelian()
+context do
+  let t in X
+  let par := {("a","a") ↦ "a", ("a","b") ↦ "a", ("b","a") ↦ t, ("b","b") ↦ "b"} : X × X → X
+  let P := Magma(X, par)
+  P.is_commutative()
+  assume hP : P.is_commutative()
+  P.is_commutative()
+  inspect P
+end

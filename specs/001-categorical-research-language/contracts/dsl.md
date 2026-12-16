@@ -190,6 +190,25 @@ the first operand. The xor table is the transported addition table of
 Z/2 under a↔0, b↔1, hence associative with identity a and both elements
 self-inverse. These prove the fixture's actual structure admissions and
 the negative semigroup case independently of any engine response.
+Every table of the fixture uses the one two-element carrier X.
+For a selected magma A or one of its refinements, A.is_commutative() is the
+proposition m(x,y)=m(y,x) for all x,y of its carrier, and G.is_abelian()
+is the same proposition for a selected group; both read the declared
+commutativity classifier on the selected operation, not on the carrier.
+The xor table is symmetric, m(a,b)=b=m(b,a), so the xor monoid and group
+are commutative; the left-zero table has m(a,b)=a≠b=m(b,a), so the
+left-zero semigroup is not. On these finite graphs both propositions are
+decidable, and false is the displayed counterexample, not missing evidence.
+The closing context of the fixture declares an arbitrary point t of X and
+the magma P on X with m(a,a)=a, m(a,b)=a, m(b,a)=t and m(b,b)=b. A magma
+requires no law, so P is admitted with no evidence about t.
+P.is_commutative() holds exactly when t=a: t=a gives the symmetric table of
+the minimum for a<b, and t=b gives the left-zero table. The context proves
+neither t=a nor t=b, so the bare proposition displays unknown, which is
+neither false nor a missing realization. After
+`assume hP : P.is_commutative()` the same proposition displays true,
+discharged by hP, and `inspect P` reports the same occurrence of P with its
+carrier X and its table unchanged.
 
 ## Selected finite diagram constructions
 
@@ -199,9 +218,16 @@ constructions of the actual diagram of parallel maps X→Y. Both retain
 the diagram, universal (co)cone and universal property. Their obj()
 projection is the actual apex. For this diagram, leg(0) and leg(1)
 denote the actual legs at X and Y respectively. For a limit they point
-from the apex; for a colimit they point to it. The indices are positions
-in the declared parallel-pair shape, not engine-specific return offsets.
-For a selected binary product P=Product(X,Y) in Sets, obj() is its actual apex and leg(0), leg(1) are its projections onto X and Y. P.factor(f,g) for a common source denotes the unique map with those two projection composites equal to f and g. This same reading applies to admitted named finite/countable factors at Sets@2; a product or its cardinality does not select an enumeration.
+from the apex; for a colimit they point to it. Each index names an object
+of the selected formal limit shape: leg(0) and leg(1) are the legs at the
+objects that the pinned lean-categories `LimitEntry.objectNames` labels
+"zero" and "one" for a parallel pair and "left" and "right" for a binary
+product or coproduct, and leg(0), leg(1) and leg(2) of a cospan are the
+legs at "left", "one" and "right". Each label resolves to its declared
+shape object through `LimitEntry.objectName?`; it is never inferred from
+Lean constructor order, from the order of `objectNames` or from a
+provider's return order.
+For a selected binary product P=Product(X,Y) in Sets, obj() is its actual apex and leg(0), leg(1) are its projections onto X and Y. P.factor(f,g) for a common source denotes the unique map with those two projection composites equal to f and g. This same reading applies to admitted named finite/countable factors at Sets@2; a product or its cardinality does not select an enumeration. For a selected binary coproduct C=Coproduct(X,Y) in Sets, obj() is its actual apex, leg(0), leg(1) are its injections from X and Y, and C.factor(f,g) for f:X→Z and g:Y→Z denotes the unique map with C.factor(f,g)∘leg(0)=f and C.factor(f,g)∘leg(1)=g. The source tests/category-versions/sets-defining-maps-v1.cas checks the product and coproduct equations; the two injections send a symbol common to X and Y to distinct points of the apex.
 E.factor(h) for h:P→X requires f∘h=g∘h and denotes the unique map
 P→E.obj() inducing the cone with legs h and f∘h. Q.factor(k) for k:Y→Z
 requires k∘f=k∘g and denotes the unique descent Q.obj()→Z inducing
@@ -436,7 +462,7 @@ recover the maintained [ordinary module constructions](https://github.com/dzackg
 the selected free module on Fin(n), abstract linear maps, equalizer and
 coequalizer in the fixed module category, their actual legs and factors.
 At rank one t denotes the coordinate of the actual chosen one-index
-basis; at rank two the tuple denotes its two coordinates. The coequalizer
+basis; at rank n≥2 an n-tuple denotes its n coordinates at the canonical generators. The coequalizer
 of the inclusions is the quotient by the image of their difference,
 with its descended sum isomorphism, not a new rank-one module substituted
 without comparison. These definitions require the existing selected module
@@ -577,6 +603,20 @@ before implementing their corresponding leaf ports.
   is the composite on the canonical generators, a map from the
   selected index set to U(R). Its generation recovers the actual
   ideal, but need not recover a previously selected family.
+  I.cover() is the selected epi q:R^(S)↠I of the image factorization
+  of the free-module extension of the original family a, and
+  I.inclusion() is the ideal inclusion i:I↪R into the regular module;
+  q.domain() is the standard free module R^(S) on the original index S.
+  Hence i∘q is that free-module extension and sends the canonical
+  generator at s to a(s). I.generators() is a separately selected point
+  of the presentation fibre; it may choose another cover and does not
+  denote q. For F=R^(Fin n), c=FiniteSupportComparison(F) selects
+  Finsupp.linearEquivFunOnFinite R R (Fin n) : F ≅ Vec(R,n);
+  presentation, inverse_presentation and target project its two maps
+  and its target, and q∘inverse_presentation(c) presents the same cover
+  on the coordinate module. The source
+  tests/category-versions/ideal-cover-v0.cas checks these maps for the
+  family (6,10,14).
   I.generator() on the admitted principal domain selects a point
   of the generator fibre and denotes its value projection in U(R), retaining the actual chosen lift, satisfying
   PrincipalIdeal(R,d)=I. The integer reading uses the nonnegative
@@ -686,6 +726,10 @@ ones available by composition. For each operation it presents the complete domai
 dependent parameters and hypotheses, what the checked data actually discharge,
 what hypotheses still need evidence, the surviving structural routes and their
 actual comparison or designation, and the available computational realizations.
+It also lists the values already computed and retained for X in the committed
+context, each with its result occurrence and the selected realization that
+produced it; before such a computation it reports no value. Reading a retained
+value reuses the retained typed result and dispatches no computation.
 A mathematical operation with no eligible realization remains discoverable.
 A construction that needs a missing hypothesis is distinguished from an
 available construction with no realization. `#explain_route expression`
@@ -716,9 +760,14 @@ selected comparison, not an independent construction with an equal-looking
 carrier. The source of this comparison is the carrier obtained through the
 selected BasedModule → Coord → Mod_R → total modules → Sets route.
 Both composites are identities by the inverse
-laws of e and the finite-support comparison. The source cases use the standard
-frame, including the empty one; changing to a different chosen frame changes
-the actual comparison maps even if the cardinality is unchanged.
+laws of e and the finite-support comparison. For a selected permutation σ
+of Fin n, `PermutedBasedVec(R,n,σ)` selects the object of BasedModule R (Fin n)
+with the same underlying module Vec(R,n) and augmentation the standard one
+precomposed with `Finsupp.domLCongr σ`, so its i-th frame vector is e_σ(i).
+The source cases use the standard frame, including the empty one, and the
+frame of the permutation exchanging 0 and 1 on the same GF(5)³ module;
+changing to a different chosen frame changes the actual comparison maps even
+if the cardinality is unchanged.
 
 `RankedResidues(p)` selects the usual Fin(p) ranking of the nonzero-modulus
 residue set by the canonical representative 0,…,p−1.
@@ -743,7 +792,7 @@ The mathematical owner must expose these existing constructions at their
 actual signatures; the provider uses the selected maps, not an unrelated
 native iteration order.
 
-**Independent inspection expectations.** For the four checked objects in
+**Independent inspection expectations.** For the five checked objects in
 object-discovery-inert.cas, run inspection with the normal manifest and with
 tests/session/empty-leaves.json. Check the actual typed category, selected
 frame, carrier comparison and cardinality applicability in both runs. Check
@@ -759,13 +808,31 @@ unique Fin(1) ranking is available without any ranking of ℝ. Countability
 or freeness alone does not select a ranking. Under the empty manifest
 the valid cardinality and ranking computations have no installed
 realization; their mathematical signatures and applicability are unchanged.
-No inspection call may invoke the leaf. With the normal manifest, execute
-the literal continuations of object-discovery.cas. The positive finite
-rank and rank-zero cases must preserve both directions of the selected
-comparison and consume its actual maps. The [missing-evidence control](../../../tests/session/object-discovery-missing-evidence.cas)
+No inspection call may invoke the leaf. For B5s, with frame (e₂,e₁,e₃),
+inspection reports a selected frame distinct from that of B5 on the same
+underlying module, and retains both comparisons. After that inert control,
+execute the literal continuations of object-discovery.cas with the normal
+manifest. There `inspect B5` before the cardinality computation reports no
+retained cardinality; after `let n5 := |B5|` computes 125 through the
+ordinary typed path, `inspect B5` reports the retained value 125 with its
+result occurrence n5 and the selected realization that produced it. Neither
+inspection dispatches a computation or changes the committed context. The
+positive finite rank and rank-zero cases must preserve both directions of
+the selected comparison and consume its actual maps. In the two frames,
+v=d5((1,0,0))=e₁ has e5(v)=(1,0,0) but e5s(v)=(0,1,0); with the mixed-radix
+rank 25x+5y+z, EB5.indexOf(v)=25 but EB5s.indexOf(v)=5, and EB5s[25]=e₂, so
+e5(EB5s[25])=(0,1,0). The [missing-evidence control](../../../tests/session/object-discovery-missing-evidence.cas)
 asks for an inverse at an arbitrary rational point without nonzero
-evidence: it must report the unsupplied unit/nonzero hypothesis rather
-than missing realization, and must not dispatch an inverse. All of these
+evidence; membership of a in the field ℚ does not supply it. It must report
+the unsupplied unit/nonzero hypothesis rather than missing realization, and
+must not dispatch an inverse. Before the assumption, `inspect a` reports the
+same unsupplied hypothesis of the inverse operation as the route
+explanation. After `assume ha : a ≠ 0` on the same occurrence, `inspect a`
+reports that hypothesis discharged by ha and the inverse applicable, without
+executing the inverse or selecting a realization. Run this control with the
+normal manifest and with tests/session/empty-leaves.json: the missing
+evidence stays missing under both, and under the empty manifest the
+applicable inverse reports no installed realization. All of these
 are the recovered post-baseline #10 obligation, not a new prerequisite to
 the first ordinary category computation.
 
@@ -969,6 +1036,7 @@ For the affine fibre controls, PolynomialMap(R,A,{"t" ↦ a}) denotes the actual
   with expected Hom(M,N) are actual linear maps admitted by their
   checked linearity, using the selected coordinates.
 - FittingIdeal(M,i) denotes the actual ideal of (n−i)-minors of a selected finite presentation with n generators, independent of that presentation. ExtendIdeal(q,I) denotes the ideal image of S⊗_R I→S along the selected commutative ring map q:R→S, retaining the inclusion into S; this is not in general an injective tensor of the original inclusion. PrimePoint(R,I) selects the point of Spec R determined by the admitted prime ideal I. FibreDimension(M,p) is the finite natural dimension of the actual residue fibre. IsLocallyFreeAt(M,p) decides whether the actual localization is free, not whether the fibre has a basis. FibreDimensionStratum(M,d) and LocalFreenessLocus(M) are the subobjects of the selected spectrum defined by the corresponding predicates; reuse the existing subobject constructor. LocalFreeTrivialization(M,p) selects the actual isomorphism from a finite free module over the selected local ring to the localized module, with its inverse; it is admitted only on the locally free locus. These readings use the declared presentation, scalar-change, ideal and local module interfaces, not a kernel implementation of minors or prime predicates.
+- For a module M admitted as finitely generated over a PID R, InvariantFactorDecomposition(M) selects the formal owner's intrinsic decomposition c:M≅R^r⊕⊕_{i=1}^k R/(d_i); it takes the module, not a presentation. c.free_rank() is r, and c.invariant_factors() is the Fin(k)-indexed family of the nonzero proper ideals (d_1)⊇…⊇(d_k) under the selected normalization; a displayed tuple of ideals denotes its Fin(k)-indexed form. target(c) is the direct-sum object determined by these invariants, and presentation(c) and inverse_presentation(c) are the selected isomorphism and its inverse. Decompositions with equal invariants have the same target, so inverse_presentation(c′)∘presentation(c) is the selected isomorphism M≅M′; equality of the invariants alone is not that map. For a selected linear map d:ℤ^m→ℤ^n between finite free modules, SmithForm(d) is a separate construction on that presentation: target_change(), source_change() and diagonal() select invertible P on ℤ^n, invertible Q on ℤ^m and the diagonal map D with P∘d∘Q=D, whose nonnegative diagonal entries each divide the next; P⁻¹ and Q⁻¹ denote the retained inverses. Since Q is surjective, P maps im(d) onto im(D), so P descends to an isomorphism coker(d)→coker(D) whose inverse descends from P⁻¹; on the Coequalizer presentations these are the factors of the composites with P and P⁻¹. The source tests/category-versions/invariant-factors-v1.cas checks both constructions on ℤ/4⊕ℤ/6⊕ℤ.
 - Extend(q,M)=S⊗_R M and Restrict(q,N) along q:R→S are the selected
   extension and restriction functors, ExtendMap and RestrictMap their
   map actions. ExtensionUnit and ExtensionCounit are the adjunction

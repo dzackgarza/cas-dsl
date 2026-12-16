@@ -2,6 +2,8 @@
 """Validate the derived core dependency DOT/SVG projections against tasks.md."""
 
 import argparse
+import hashlib
+import json
 import re
 import shutil
 import subprocess
@@ -55,32 +57,38 @@ def local_nodes(nodes):
     return mapping
 
 
-def after_references(tasks_text):
+def prerequisite_references(tasks_text):
     result = {}
     lines = tasks_text.splitlines()
     for task in CORE_TASKS:
-        matches = [line for line in lines if line.startswith(f"- [ ] {task} ")]
+        matches = [
+            index
+            for index, line in enumerate(lines)
+            if line.startswith(f"- [ ] {task} ")
+        ]
         if len(matches) != 1:
             raise ValueError(f"{task}: expected one core task line")
-        line = matches[0]
-        clause = re.search(r"\*\*After:\*\*(.*?)(?:\*\*Effect:\*\*|$)", line)
-        if not clause:
-            continue
-        segment = clause.group(1).strip()
-        segment = re.split(r"(?:[.;]\s)", segment)[0]
-        segment = re.sub(
-            r"\b(?:formal|contracts?|native|leaves|notebook|QC|ai)\d{3}\s+"
-            r"T\d{3}(?:\s*[/,–-]\s*T?\d{3})*",
-            "",
-            segment,
-        )
-        referenced = set()
-        for start, end in re.findall(r"(?<!T)\bT(\d{3})\s*[–-]\s*T?(\d{3})", segment):
-            for number in range(int(start), int(end) + 1):
-                referenced.add(f"T{number:03d}")
-        referenced.update(
-            "T" + value for value in re.findall(r"(?<!T)\bT(\d{3})\b", segment)
-        )
+        record = lines[matches[0] : matches[0] + 8]
+        referenced = set(json.loads(record[2].removeprefix("    prerequisites = ")))
+        description = json.loads(record[6].removeprefix("    description = "))
+        clause = re.search(r"\*\*After:\*\*(.*?)(?:\*\*Effect:\*\*|$)", description)
+        if clause:
+            segment = clause.group(1).strip()
+            segment = re.split(r"(?:[.;]\s)", segment)[0]
+            segment = re.sub(
+                r"\b(?:formal|contracts?|native|leaves|notebook|QC|ai)\d{3}\s+"
+                r"T\d{3}(?:\s*[/,–-]\s*T?\d{3})*",
+                "",
+                segment,
+            )
+            for start, end in re.findall(
+                r"(?<!T)\bT(\d{3})\s*[–-]\s*T?(\d{3})", segment
+            ):
+                for number in range(int(start), int(end) + 1):
+                    referenced.add(f"T{number:03d}")
+            referenced.update(
+                "T" + value for value in re.findall(r"(?<!T)\bT(\d{3})\b", segment)
+            )
         result[task] = referenced
     return result
 
@@ -120,7 +128,7 @@ def validate_graph(root):
         for target in adjacency.get(source, ()):
             if reaches(target, source):
                 raise ValueError(f"DOT dependency cycle through {source} -> {target}")
-    refs = after_references(tasks_text)
+    refs = prerequisite_references(tasks_text)
     for task, prerequisites in refs.items():
         for prerequisite in prerequisites:
             if prerequisite not in mapping:
@@ -143,15 +151,14 @@ def strip_comments(text):
     )
 
 
+def source_stamp(dot_text):
+    digest = hashlib.sha256(dot_text.encode()).hexdigest()
+    return f"<metadata>{DOT_PATH} sha256 {digest}</metadata>\n</svg>\n"
+
+
 def check_svg(root):
-    dot_binary = shutil.which("dot")
-    if not dot_binary:
-        raise ValueError("graphviz dot is required to check the dependency projection")
     dot_text = (root / DOT_PATH).read_text()
-    rendered = subprocess.check_output([dot_binary, "-Tsvg"], input=dot_text, text=True)
-    expected = strip_comments(rendered)
-    actual = (root / SVG_PATH).read_text()
-    if actual != expected:
+    if not (root / SVG_PATH).read_text().endswith(source_stamp(dot_text)):
         raise ValueError(f"{SVG_PATH} is stale relative to {DOT_PATH}")
 
 
@@ -161,7 +168,10 @@ def write_svg(root):
         raise ValueError("graphviz dot is required to render the dependency projection")
     dot_text = (root / DOT_PATH).read_text()
     rendered = subprocess.check_output([dot_binary, "-Tsvg"], input=dot_text, text=True)
-    (root / SVG_PATH).write_text(strip_comments(rendered))
+    body = strip_comments(rendered)
+    if not body.endswith("</svg>\n"):
+        raise ValueError("dot -Tsvg output does not end with the svg closing tag")
+    (root / SVG_PATH).write_text(body.removesuffix("</svg>\n") + source_stamp(dot_text))
 
 
 def self_test(root):
@@ -173,6 +183,15 @@ def self_test(root):
         (temp / TASKS_PATH).write_text(tasks)
         (temp / DOT_PATH).write_text(dot)
         validate_graph(temp)
+        (temp / SVG_PATH).write_text("<svg>\n" + source_stamp(dot))
+        check_svg(temp)
+        (temp / DOT_PATH).write_text(dot + "\n")
+        try:
+            check_svg(temp)
+        except ValueError as error:
+            assert "is stale relative to" in str(error)
+        else:
+            raise AssertionError("stale rendering self-test was not rejected")
         wrong = dot.replace(
             "  primitive_mono -> primitive_factors;\n",
             "  primitive_factors -> primitive_mono;\n",

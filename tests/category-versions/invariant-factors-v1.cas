@@ -1,0 +1,55 @@
+let R := ℤ in CommutativeRings
+let F := FreeModule(R, Fin(3))
+let G := FreeModule(R, Fin(2))
+let zero := (a,b) ↦ (0,0,0) in Hom(G,F)
+let d := (a,b) ↦ (4*a,6*b,0) in Hom(G,F)
+let Q := Coequalizer(zero,d)
+let M := Q.obj()
+let x := Q.leg(1)((1, 0, 0) in F)
+let c := InvariantFactorDecomposition(M)
+let T := target(c)
+test invariant_factors_v1.data "ℤ/4⊕ℤ/6⊕ℤ has free rank one and invariant factors (2) ⊇ (12), not the diagonal entries 4 and 6 of its presentation":
+  assert c.free_rank() = 1
+  assert c.invariant_factors() = (PrincipalIdeal(R,2), PrincipalIdeal(R,12))
+test invariant_factors_v1.inverse "The selected decomposition isomorphism and its inverse compose to both identities":
+  assert inverse_presentation(c) ∘ presentation(c) = id(M)
+  assert presentation(c) ∘ inverse_presentation(c) = id(T)
+test invariant_factors_v1.order "The class of the first generator has order four, and a linear isomorphism preserves its order":
+  assert 2 • presentation(c)(x) ≠ 0 in T
+  assert 4 • presentation(c)(x) = 0 in T
+let e := (a,b) ↦ (2*a,12*b,0) in Hom(G,F)
+let QN := Coequalizer(zero,e)
+let N := QN.obj()
+let cN := InvariantFactorDecomposition(N)
+let h := inverse_presentation(cN) ∘ presentation(c)
+test invariant_factors_v1.comparison "ℤ/2⊕ℤ/12⊕ℤ has the same rank and invariant factors, so the two decompositions compose to an isomorphism M ≅ N":
+  assert cN.free_rank() = 1
+  assert cN.invariant_factors() = c.invariant_factors()
+  assert inverse_presentation(c) ∘ presentation(cN) ∘ h = id(M)
+  assert h ∘ inverse_presentation(c) ∘ presentation(cN) = id(N)
+let H := FreeModule(R, Fin(1))
+let z1 := a ↦ (0,0) in Hom(H,G)
+let w := a ↦ (24*a,0) in Hom(H,G)
+let QK := Coequalizer(z1,w)
+let cK := InvariantFactorDecomposition(QK.obj())
+test invariant_factors_v1.distinct "ℤ/24⊕ℤ has the same rank and torsion order 24, but its single invariant factor (24) differs, since ℤ/4⊕ℤ/6 has no element of order 24":
+  assert cK.free_rank() = 1
+  assert (cK.invariant_factors() = c.invariant_factors()) = false
+let S := SmithForm(d)
+let P := S.target_change()
+let U := S.source_change()
+let D := S.diagonal()
+test invariant_factors_v1.smith "The selected Smith transforms diagonalize the presentation matrix with entries 2 | 12":
+  assert P ∘ d ∘ U = D
+  assert D((1, 0) in G) = (2, 0, 0) in F
+  assert D((0, 1) in G) = (0, 12, 0) in F
+  assert P⁻¹ ∘ P = id(F)
+  assert U⁻¹ ∘ U = id(G)
+let QD := Coequalizer(zero,D)
+let k := Q.factor(QD.leg(1) ∘ P)
+let l := QD.factor(Q.leg(1) ∘ P⁻¹)
+test invariant_factors_v1.smith_cokernel "P maps im(d) onto im(D), so it descends to coker(d) → coker(D) with inverse descended from P⁻¹":
+  assert k ∘ Q.leg(1) = QD.leg(1) ∘ P
+  assert l ∘ QD.leg(1) = Q.leg(1) ∘ P⁻¹
+  assert l ∘ k = id(M)
+  assert k ∘ l = id(QD.obj())

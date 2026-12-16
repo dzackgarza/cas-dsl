@@ -149,6 +149,18 @@ familiar CAS names, native algorithms, host types, a convenient formal
 encoding, successful elaboration, nor a passing implementation test fixes
 the mathematical question.
 
+**Precise mathematics belongs in the checked formal specification.** State
+definitions, dependent types, classifiers, source and target categories,
+selected objects and maps, defining equations, universal properties,
+functor actions, domain restrictions and theorems in Lean at the formal
+owner. A claim of equivalence, naturality, invariance, uniqueness,
+admissibility or a particular consequence requires its checked statement
+and proof, or the precise unresolved proof obligation retained at its
+owner. Resolve a substantive mathematical disagreement by a proof of the
+faithful formal statement or by a formal counterexample. A vacuous
+theorem, an added axiom, a sorry, a hidden strengthened premise or an
+altered statement resolves nothing.
+
 **Mathematical precision is a specification obligation.** Distinguish
 objects, points, morphisms, arrow objects, mapping objects, endomorphism
 objects, identities and monoidal units. Composition uses the actual
@@ -581,11 +593,12 @@ preparation, fixtures, elaboration, imports, locks, rebuilds, nested work
 and runtime refresh, with durable comparable input, environment and
 revision context. Use the existing shared compatible native tooling,
 preserve semantic dependencies, and separate the development context from
-independent batch verification and the live CAS runtime. Measure the
-interval from a substantive edit to current actionable diagnostics and
-the required unchanged consumer result; a stale artifact or compiler
-success alone is not that result. Keep routine construction and inspection
-lazy; improve the actual measured dominant costs. Final optimization and
+independent batch verification and the live CAS runtime. Exercise the
+loop on real edits and their actual affected consumer, with freshness and
+failure controls; a stale artifact or compiler success alone is not the
+required consumer result. Keep routine construction and inspection lazy.
+Investigate a concrete bottleneck with the native diagnostics when it
+obstructs ordinary development. Final optimization and
 independent whole-product trials proceed alongside the required
 functionality. The feedback-loop specification and its owning plans and
 tasks state the precise tools, bounds, current implementations and release
@@ -721,4 +734,4 @@ semantic versioning and reconciling affected requirements. When the owner
 corrects an assumption, change the operative source documents and affected
 decisions; do not leave the correction in conversation.
 
-**Version**: 3.15.0 | **Ratified**: 2026-11-28 | **Last Amended**: 2026-12-15
+**Version**: 3.16.0 | **Ratified**: 2026-11-28 | **Last Amended**: 2026-12-16
