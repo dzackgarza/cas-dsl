@@ -60,3 +60,15 @@ test spike.E05.primes_thirteen "Thirteen has no prime divisor at most its square
   assert 13 ∈ {n ∈ ℕ | n.is_prime()}
 test spike.E05.composite_fifteen "Fifteen is three times five":
   assert 15 ∉ {n ∈ ℕ | n.is_prime()}
+test spike.E03.not_multiples "One is a natural and is not twice a natural":
+  assert (X = 2ℕ) = false
+let T := {1, 2} in 𝒫(ℤ)
+test spike.E03.scaled_finite "The image of {1, 2} under multiplication by three":
+  assert 3T = {3, 6} in 𝒫(ℤ)
+test spike.E01.unit_step "The progression 5, 6, 7, … contains six and omits four":
+  assert 6 ∈ {5, ...}
+  assert 4 ∉ {5, ...}
+let frob(t) := t^5 in ℤ/5 → ℤ/5
+let ident(t) := t in ℤ/5 → ℤ/5
+test spike.H07.extensional "a^5 = a for each of the five residues, although t^5 and t are different polynomials over ℤ/5":
+  assert frob = ident

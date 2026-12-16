@@ -29,7 +29,11 @@ already executed behavior.
   modulo the selected modulus.
 - Finite sets and rankings: extensional equality and subset relations
   follow from their displayed extents; the bounded progression has exactly
-  (last-first)/step + 1 elements. For a finite set of n distinct elements
+  (last-first)/step + 1 elements. One leading term selects step one:
+  {1,...,4} is {1,2,3,4}, and {5,...} consists of the naturals from five
+  upward. A scalar before a set denotes the image of the set under
+  multiplication by the scalar, so 3·{1,2} is {3,6} and 2ℕ omits one.
+  For a finite set of n distinct elements
   a subset is uniquely its n Boolean membership choices. Empty finite
   sums/products use the identities of the *selected* additive/multiplicative
   structures. Countable polynomial sets are countable unions of finite
@@ -39,7 +43,8 @@ already executed behavior.
   countability or an engine's default ordering. The pinned shared image's
   Mathlib.Data.Rat.Denumerable evaluation returned
   [0,-1,1,-2,2] and [0,-1,-1/2,1,1/2] respectively for indices 0 through 4.
-  Their inverses are Mathlib's corresponding rank maps.
+  Their inverses are Mathlib's corresponding rank maps. The atom ℤ carries
+  no selected ranking, so the original line ℤ[3] is rejected.
 - Exact real and complex values: the stated real radicals are characterized
   by their squares and nonnegativity. The original explicitly selected
   principal complex branch on −4 is retained under its explicit map.
@@ -62,7 +67,9 @@ already executed behavior.
   are retained. Density of rationals in reals gives existence; compare
   the actual returned q against the independent inequality.
 - Functions, subsets, polynomial arithmetic: the image of doubling is
-  the even naturals. The displayed finite bounds and constant images follow
+  the even naturals. Equality of maps is extensional: t^5 and t are
+  different polynomials over ℤ/5 and the same function on ℤ/5, since
+  a^5 = a for each of its five elements. The displayed finite bounds and constant images follow
   by arithmetic and extensionality. Polynomial identities follow by
   coefficient multiplication. The cubic factors as (x-1)(x^2+x-1),
   the degree-five polynomial as (x-1)(x^2-2)(x^2+1).
@@ -79,22 +86,30 @@ already executed behavior.
 - Modules: for the actual quotient homomorphism q: Z -> Z/n, the restricted
   regular module is killed by r iff q(r)=0, since applying r to the class
   of one detects q(r). Its annihilator is the principal ideal (n), not
-  the scalar n; its carrier has n residue classes. Set equality compares
-  this carrier via the selected underlying-set action. A module and an
-  arbitrary set do not have bare equality in one category simply because
-  they have equal extents.
+  the scalar n; its carrier has n residue classes. Its rank over ℤ is
+  zero, because n kills every element, so no element is linearly
+  independent. Set equality compares
+  this carrier via the selected underlying-set action. Bare equality
+  inserts no functor. A four-element set carries the non-isomorphic group
+  structures of ℤ/4 and (ℤ/2)², so it determines no module: the bare
+  equality of the module with its set of residues is false, its negation
+  is true, and the explicit set comparison is true.
 - Linear algebra: the plane W is exactly c=a+b, since its displayed
   generators are independent and span those triples. This proves the
   kernel equality, changed-basis equality, the strict non-equality and
-  containment tests. The selected map fh has matrix rows (2,3,1),
+  containment tests. The original subobject ascription
+  span_QQ{w₁, w₂} \leq ℚ³ in Mod(QQ) declares the same plane as a
+  subobject of ℚ³, of dimension two; QQ-Mod is an alias of Mod(QQ).
+  The selected map fh has matrix rows (2,3,1),
   (1,-1,0),(-1,0,3) and determinant -16; its kernel is zero and its
   image is all Q^3. Direct substitution gives its two applications to
   the first basis vector and phi after fh. The other matrix assertions
   follow by multiplication, the determinant formula and the trace and
   characteristic polynomial definitions. These are exact finite-dimensional
   computations, not requirements to enumerate infinite vector spaces.
-- Differentiation and series: characteristic zero implies a polynomial has
-  zero derivative exactly when every positive-degree coefficient is zero.
+- Differentiation and series: over a field of characteristic zero, a
+  polynomial has zero derivative exactly when every positive-degree
+  coefficient is zero.
   Thus the derivative's kernel is the actual constant submodule. The
   displayed primitive differentiates to f; all primitives differ by
   rational constants. Translation identifies that affine coset with Q;
@@ -110,10 +125,13 @@ already executed behavior.
 
 Containments of number systems and their polynomial or series extensions use
 the actual selected inclusions into a common ambient. The image of the
-integers in a residue ring is a quotient, not an embedding. Membership of a
+integers in a residue ring is a quotient, not an embedding: every map from
+ℤ to the five residue classes sends two of the integers 0,…,5 to one class,
+so no monomorphism ℤ → ℤ/5 exists and ℤ ⊆ ℤ/5 is false. Membership of a
 subset in a smaller power object uses its direct image under the selected
-ambient inclusion. Do not interpret the absence of a preferred map as a
-proof of nonmembership.
+ambient inclusion. Decide nonmembership and noninclusion from the selected
+family of canonical monomorphisms. A missing implementation of a selected
+map is not absence of the map.
 
 ## Protected negative cells
 
@@ -171,11 +189,12 @@ mathematical value such as zero or an execution gap in a valid operation.
 | noncomposable.cas | The selected intermediate objects do not agree; no composite map is formed. |
 | outside-domain.cas | The argument is outside the selected finite domain. |
 | nonpositive-tolerance.cas | The required positive rational tolerance is not admitted. |
-| reserved-i.cas, reserved-e.cas | Rebinding the reserved mathematical notation is rejected. |
 | nonassociative-semigroup.cas | The supplied flip table fails associativity, as proved in the finite algebraic structure section of the DSL contract. |
 | unselected-enumeration.cas | Indexing requires a selected ranking; an unordered set literal supplies none. |
+| unranked-integers-index.cas | The atom ℤ denotes the integers with no selected ranking, and the numeral 3 is no indeterminate. Reject ℤ[3]; do not select an enumeration. RankedIntegers()[3] in enumeration.cas is the valid question. |
+| integer-module-dimension.cas | The restricted regular module is a ℤ-module, and ℤ is not a field. No dim at that receiver; do not answer with the rank 0 or with the cardinal 4. The rank in modules.cas is the valid question. |
 | mixed-ambient-union.cas | No selected common ambient with the required inclusions for the integers and their subsets. Reject the untyped union; do not infer a disjoint union or a new ambient. |
-| mixed-category-equality.cas | A module object and a point of a power object of Sets are not two arguments of one equality predicate. The old spike returned false from its private sum type; the actual typed reading rejects the comparison. The valid underlying-set comparison in modules.cas remains required. |
+| nonprogression-ellipsis.cas | The leading terms 0, 2, 5 have the differences 2 and 3, so they begin no arithmetic progression. Reject the literal; do not select a step. |
 | scalar-krull-dimension.cas | The point 3 of ℤ is not a commutative-ring object. No Krull-dimension operation at that receiver; do not fabricate a ring structure. |
 | complex-to-real-approximation.cas | The specified nonreal point does not lie in the selected included real line; no real approximation request is admitted. The complex approximation in ceiling-recovery.cas is a separate valid question. |
 | negative-real-radical.cas | Reject sqrt(−3) in the real square-root reading: no real y has y²=−3; fail mathematical admission before dispatch, not by totalization to zero. |
@@ -199,7 +218,11 @@ Do not reintroduce the archived implementation or its local category model.
 [ceiling-recovery.cas](ceiling-recovery.cas) recovers the mathematical questions
 X01–X18 of the original inventory, with the complete result projections where
 a former one-line request hid dependent data. The historical refusal itself
-does not waive the valid admitted workload. The matrix characteristic
+does not waive the valid admitted workload. A formal power series over ℤ is
+an arbitrary sequence of integer coefficients, so the cardinal of ℤ[[t]] is
+ℵ₀^ℵ₀ = 2^ℵ₀. The polynomial map of affine three-space over ℚ is the
+morphism over Spec ℚ given by its three components; a rational point maps to
+their values at that point. The matrix characteristic
 polynomial uses trace 0 and determinant 3 modulo five; x⁵−1 has five distinct
 complex roots because its derivative 5x⁴ has no common root with it. The
 large square bound counts the closed integer interval [-100000,100000].

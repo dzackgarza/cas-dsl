@@ -1,0 +1,6 @@
+let R := ℤ in Rings
+let Scomm := ZMod(4) in CommutativeRings
+let S := view Scomm along «fun.commutative_rings.ring»()
+let q := map integerCoefficients(Scomm) along «fun.commutative_rings.ring»()
+let F := RestrictedRegularModule(R, S, q)
+let d := F.dim()

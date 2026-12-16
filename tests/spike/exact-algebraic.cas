@@ -101,3 +101,5 @@ test spike.N07.rational_complex "Composite of the selected rational-real and rea
   assert ℚ ⊆ ℂ
 test spike.N07.natural_integer "The usual inclusion of nonnegative integers":
   assert ℕ ⊆ ℤ
+test spike.N07.residue_quotient "Every map from the integers to five residue classes sends two of 0,…,5 to one class, so no monomorphism exists":
+  assert (ℤ ⊆ ℤ/5) = false
