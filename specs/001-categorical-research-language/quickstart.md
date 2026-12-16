@@ -44,9 +44,11 @@ toolchain and shared recipes.
   rather than maintaining another compiler-feedback subsystem.
   Use compatible caches and stable semantic import boundaries;
   keep provisioning, broad suites and profiling out of ordinary edits.
-  Measure paired real edit-to-diagnostics and edit-to-result intervals,
-  actual rebuild fanout, setup and contention. Preserve the existing
-  warm-cell and full-workload acceptance budgets.
+  Exercise the loop on real edits and the actual affected consumer, with
+  freshness and failure controls; investigate a concrete bottleneck with
+  native diagnostics when it obstructs ordinary development. Preserve the
+  existing focused-check bounds and the warm-cell and full-workload
+  acceptance budgets.
 
 ## Minimal real witness and later category versions
 

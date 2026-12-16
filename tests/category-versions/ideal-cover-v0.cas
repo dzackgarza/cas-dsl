@@ -1,0 +1,24 @@
+let R := ℤ in CommutativeRings
+let a := (6, 10, 14) in ℤ³
+let I := GeneratedIdeal(R, a)
+let q := I.cover()
+let i := I.inclusion()
+let F := q.domain()
+test ideal_cover_v0.source "The free source of the original family is indexed by its three entries, so it is not a rank-one cover of I = (2)":
+  assert F.rank() = 3
+test ideal_cover_v0.basis "The inclusion after the selected epi sends the canonical generators to the original values 6, 10, 14":
+  assert i(q((1, 0, 0) in F)) = 6 in ℤ
+  assert i(q((0, 1, 0) in F)) = 10 in ℤ
+  assert i(q((0, 0, 1) in F)) = 14 in ℤ
+test ideal_cover_v0.composite "i∘q is (x,y,z) ↦ 6x+10y+14z, so (2,-1,0) ↦ 2·6−10 = 2":
+  assert i(q((2, -1, 0) in F)) = 2 in ℤ
+test ideal_cover_v0.relation "(5,-3,0) ↦ 5·6−3·10 = 0, so this nonzero source point lies in the relation kernel of q":
+  assert q((5, -3, 0) in F) = 0 in I
+let c := FiniteSupportComparison(F)
+let V := target(c)
+test ideal_cover_v0.coordinates "The finite-support comparison keeps the three entries and has an inverse":
+  assert presentation(c)((2, -1, 0) in F) = (2, -1, 0) in V
+  assert inverse_presentation(c) ∘ presentation(c) = id(F)
+  assert presentation(c) ∘ inverse_presentation(c) = id(V)
+test ideal_cover_v0.coordinate_cover "The coordinate presentation q∘c⁻¹ of the same cover has the same composite with the inclusion":
+  assert i(q(inverse_presentation(c)((2, -1, 0) in V))) = 2 in ℤ

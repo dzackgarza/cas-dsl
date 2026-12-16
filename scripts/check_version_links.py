@@ -211,10 +211,13 @@ def validate_owner_and_tasks(root, projection):
         }
         if actual != wanted:
             raise ValueError(f"{task}: formal pin, version anchor or domain mismatch")
-        task_lines = re.findall(rf"(?m)^- \[[ xX]\] {re.escape(task)}\b.*$", task_text)
-        if len(task_lines) != 1:
+        records = re.findall(
+            rf"(?m)^- \[[ xX]\] {re.escape(task)} id = .*\n(?:    .*\n){{7}}",
+            task_text,
+        )
+        if len(records) != 1:
             raise ValueError(f"{task}: expected one integration task")
-        if f"(owner-tasks.md#{task.lower()})" not in task_lines[0]:
+        if f"(owner-tasks.md#{task.lower()})" not in records[0]:
             raise ValueError(
                 f"{task}: integration task does not consume its version authority"
             )
@@ -267,9 +270,21 @@ def self_test():
             f"**Domain:** `cat.sets@0`.\n\n"
             "**Fixed mathematical statements and release:** "
             f"[Complete pinned formal version](https://github.com/dzackgarza/lean-categories/blob/{'0' * 40}/"
+            f"{FORMAL_PATH}#001-sets-version-0).\n\n"
+            "**Historical source:** "
+            f"[earlier statement](https://github.com/dzackgarza/lean-categories/blob/{'9' * 40}/"
             f"{FORMAL_PATH}#001-sets-version-0).\n"
         )
-        tasks.write_text("- [ ] T004 **Task:** [authority](owner-tasks.md#t004).\n")
+        tasks.write_text(
+            '- [ ] T004 id = "T004"\n'
+            "    order = 0\n"
+            "    prerequisites = []\n"
+            "    requirements = []\n"
+            '    evidence = {"pending":"version link"}\n'
+            "    goals = []\n"
+            '    description = "**Task:** [authority](owner-tasks.md#t004)."\n'
+            '    acceptance = "The complete requirement in the description."\n'
+        )
         count, rows = validate_owner_and_tasks(root, generated)
         assert (count, rows) == (1, 2)
         owner.write_text(

@@ -11,7 +11,9 @@
   `--self-test` runs retained negative controls.
 - `check_core_dependencies.py`: validates `core-dependencies.dot`, its
   SVG rendering and task-prerequisite reachability, including retained
-  negative controls for a wrong dependency edge.
+  negative controls for a wrong dependency edge and a stale rendering.
+  The rendering records the SHA-256 of its DOT source, so the check does
+  not depend on the Graphviz version.
 - `sage_functionality_inventory.py`, `sage_inventory_raw.py` and
   `sage_source_identity.py`: the owned raw observer implementation for the
   existing #20 Sage functionality inventory programme. They record source

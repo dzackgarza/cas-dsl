@@ -1,13 +1,15 @@
--- FR-014 / #10: checked formal objects and their actual selected data.
--- Run with the normal and the empty manifest; no leaf call or engine launch.
 let R5 := ZMod(5) in CommutativeRings
 let RZ := ℤ in CommutativeRings
 let Rreal := ℝ in CommutativeRings
 let B5 := BasedVec(R5, 3)
+let I3 := Fin(3) in Sets
+let s01 := {0 ↦ 1, 1 ↦ 0, 2 ↦ 2} : I3 → I3
+let B5s := PermutedBasedVec(R5, 3, s01)
 let BZ := BasedVec(RZ, 2)
 let BR := BasedVec(Rreal, 1)
 let B0 := BasedVec(Rreal, 0)
 inspect B5
+inspect B5s
 inspect BZ
 inspect BR
 inspect B0
