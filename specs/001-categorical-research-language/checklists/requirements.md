@@ -26,6 +26,6 @@
 - [x] Every constructor input and object/arrow action is justified by guaranteed public source APIs, with no packet, inheritance or creation-history premise.
 - [x] The finite witness checks nontrivial arrows, composition, universal continuation, distinct selected structures and both extension directions on real leaves.
 - [x] All 158 original task IDs and their original requirements remain accounted for; all original acceptance sources and budgets remain binding.
-- [x] Every external implementation dependency resolves to a receiving spec and concrete task decomposition with a separate implementing worker.
+- [ ] Every external implementation dependency resolves to a receiving spec and concrete task decomposition with a separate implementing worker.
 - [x] Release prerequisites have no circular dependency; candidate checks and final publication are distinct.
 - [ ] Native cross-artifact analysis and independent rack one-shot review cover the actual complete changed planning contribution.
