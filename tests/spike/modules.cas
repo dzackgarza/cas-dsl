@@ -7,10 +7,15 @@ test spike.R01.annihilator "An integer kills the module exactly when it kills th
   assert F.annihilator() = PrincipalIdeal(R, 4)
 test spike.R02.cardinality "The underlying set has four residue classes":
   assert F.cardinality() = 4
+test spike.R02.rank "Four kills every element, so no element is linearly independent over ℤ":
+  assert F.rank() = 0
 test spike.R02.member "Two denotes a residue in the actual module carrier":
   assert 2 ∈ F
 test spike.R03.set_eq "The underlying carrier consists of the four residue classes":
   assert F.set_eq({0, 1, 2, 3} in 𝒫(ZMod(4) in Sets))
+test spike.R03.category_bound "Bare equality inserts no functor; a four-element set carries the non-isomorphic group structures of ℤ/4 and (ℤ/2)², so it determines no module":
+  assert (F = {0, 1, 2, 3}) = false
+  assert F ≠ {0, 1, 2, 3}
 let Tcomm := ZMod(12) in CommutativeRings
 let T := view Tcomm along «fun.commutative_rings.ring»()
 let q12 := map integerCoefficients(Tcomm) along «fun.commutative_rings.ring»()

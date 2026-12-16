@@ -1145,6 +1145,297 @@ the formal and receiving owners must propagate the same typed definitions
 and acceptance (see the remaining cross-owner gaps recorded in the run
 evidence).
 
+### Historical decisions compared with the present specification
+
+The comparison that recovered the radical decision was extended to every
+decision in four historical sources, as the
+[recovery requirement of #28](https://github.com/dzackgarza/cas-dsl/issues/28#issuecomment-7709955782)
+asks. The present text was read at cas-dsl `90fd12c`, lean-categories
+`7c03f29a` and lean-cas-dsl-leaves `3000c9d`. The later revisions that
+this repository pins, lean-categories `05c0edfe` and lean-cas-dsl-leaves
+`2e47e1c`, change no passage that this subsection cites. A decision that
+occurs in several sources is counted in each source.
+
+| Source | Decisions | Preserved | In the thirteen earlier topics | Lost | Error in the source | Superseded | Implementation detail |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| lean-cas-dsl issues [#31](https://github.com/dzackgarza/lean-cas-dsl/issues/31) and [#35](https://github.com/dzackgarza/lean-cas-dsl/issues/35), their comments, and the correction commits 47bce16, dc80f25, 3ad077f, 25c9e26, 97b285a, ca9798c | 82 | 28 | 17 | 7 | 1 | 2 | 27 |
+| lean-categories [#56](https://github.com/dzackgarza/lean-categories/issues/56), body and eight comments | 109 | 49 | 29 | 13 | 1 | 5 | 12 |
+| [spike inventory](https://github.com/dzackgarza/lean-cas-dsl/blob/db211fb/specs/001-categorical-research-language/research/spike-inventory.md) at `db211fb` | 245 | 193 | 28 | 1 | 0 | 1 | 22 |
+| [DESIGN.md](https://github.com/dzackgarza/lean-cas-dsl/blob/32e6872/DESIGN.md) and [SPEC.md](https://github.com/dzackgarza/lean-cas-dsl/blob/32e6872/SPEC.md) at `32e6872` | 139 | 55 | 22 | 4 | 6 | 0 | 52 |
+
+The table gives the first classification. Two entries changed after the
+search for a later decision: the bare equality of a module with a set,
+first read as superseded in the inventory comparison, is a lost decision,
+and the reservation of e and i, first read as preserved, contradicts later
+required acceptance. Both are treated below. The primary locators of every
+decision named here are in
+[Part XVI of the history evidence](../../docs/history-evidence.md#part-xvi--historical-decisions-compared-with-the-present-specification).
+
+#### Decisions restored in this repository
+
+**Inclusion between sets.** The source rules that, for sets X and Y, the
+sentence X ⊆ Y is a proposition with a truth value: it is true exactly when
+a canonical monomorphism m: X → Y identifies X with the subset m(X) of Y,
+and false otherwise. A sentence is refused only when a side is not a set,
+as for ℝ/O(ε), and an inclusion with an empty left side is true and is
+displayed with a note
+([DESIGN lines 758–772](https://github.com/dzackgarza/lean-cas-dsl/blob/32e6872/DESIGN.md#L758-L772), [issue #31 item 9](https://github.com/dzackgarza/lean-cas-dsl/issues/31)).
+The source tests give ℤ ⊆ ℤ/5 the value false, because the selected map
+ℤ → ℤ/5 is a quotient ([inventory N07](https://github.com/dzackgarza/lean-cas-dsl/blob/db211fb/specs/001-categorical-research-language/research/spike-inventory.md#L69),
+[test lines 1264–1274](https://github.com/dzackgarza/lean-cas-dsl/blob/32e6872/tests/test_e2e.py#L1264-L1274)). The present text had no rule for
+the relation outside one power object, had no test of ℤ ⊆ ℤ/5, and its
+recovery notes forbade a negative answer from the absence of a preferred
+map. The two are reconciled as follows. The canonical monomorphisms are a
+mathematical datum that the formal owner selects at each pinned version.
+They are not the set of implemented routes. The value false states that
+this family has no arrow X → Y, and a missing implementation or an
+interrupted resolution is a different outcome. For ℤ and ℤ/5 a stronger
+statement holds: no injective map ℤ → ℤ/5 exists, because the six integers
+0,…,5 have at most five images. A truth value is stable under
+category-version growth when the formal owner fixes the arrows between two
+objects at the version that introduces the later object; that condition is
+part of the formal input below. Restored in the
+[DSL contract](contracts/dsl.md#recovered-spike-notation-and-declared-interfaces),
+in `spike.N07.residue_quotient` and in the
+[recovery notes](../../tests/spike/README.md).
+
+**Category-bound equality.** The source rules that bare = inserts no
+functor, so that equality between objects of different categories is false.
+For the ℤ-module F on ℤ/4 the sentence F = {0,1,2,3} is false and
+F ≠ {0,1,2,3} is true, because the set does not determine a module
+structure, and F.set_eq({0,1,2,3}) is the question in Sets and is true
+([DESIGN lines 1750–1756](https://github.com/dzackgarza/lean-cas-dsl/blob/32e6872/DESIGN.md#L1750-L1756), design review of 2026-07-30;
+[inventory R03](https://github.com/dzackgarza/lean-cas-dsl/blob/db211fb/specs/001-categorical-research-language/research/spike-inventory.md#L276) and [feature G21](https://github.com/dzackgarza/lean-cas-dsl/blob/db211fb/specs/001-categorical-research-language/research/spike-inventory.md#L435);
+[test lines 600–609](https://github.com/dzackgarza/lean-cas-dsl/blob/32e6872/tests/test_e2e.py#L600-L609)). The issue #31 body lists this value
+among the intended behaviours. The present text instead rejected the
+sentence through a protected negative control, and attributed the earlier
+value to a private sum type of the first implementation. The source records
+a ruling with a mathematical reason, not an implementation detail: a
+four-element set carries the non-isomorphic group structures of ℤ/4 and
+(ℤ/2)², so no functor from Sets recovers the module. No later decision that
+changes the value was found in the record described under Limits. Restored
+in the DSL contract and in `spike.R03.category_bound`; the negative control
+is removed.
+
+**Subobject ascription.** The source line
+`let W := span_QQ{u₁, u₂} \leq ℚ³ in Mod(QQ)` declares W as a subobject of
+ℚ³, with the note that \leq means subobject in a category
+([SPEC lines 263–271](https://github.com/dzackgarza/lean-cas-dsl/blob/32e6872/SPEC.md#L263-L271)). The relation ≤ is the subobject
+ascription between a subspace and its ambient, the ambient is checked, and
+the operands select between this reading and the order relation
+([DESIGN lines 1054–1058](https://github.com/dzackgarza/lean-cas-dsl/blob/32e6872/DESIGN.md#L1054-L1058)). Mod(QQ) is the category
+spelling and QQ-Mod its alias
+([disposition of 2026-07-31](https://github.com/dzackgarza/lean-cas-dsl/issues/31#issuecomment-5140993489),
+[test lines 1849–1871](https://github.com/dzackgarza/lean-cas-dsl/blob/32e6872/tests/test_e2e.py#L1849-L1871), [inventory W01](https://github.com/dzackgarza/lean-cas-dsl/blob/db211fb/specs/001-categorical-research-language/research/spike-inventory.md#L231)).
+The present text had neither the spelling nor the reading; the permanent
+acceptance file declares the plane by `span({u₁, u₂})`. Restored in the DSL
+contract and in `spike.W01.subobject_ascription` and
+`spike.W01.module_alias`.
+
+**A scalar before a set.** The source rules that kS is the image of S under
+the scaling map: a progression scales to a progression, a finite set scales
+elementwise, 2ℕ is {0,2,4,…}, and ℕ = 2ℕ is false
+([DESIGN lines 774–782](https://github.com/dzackgarza/lean-cas-dsl/blob/32e6872/DESIGN.md#L774-L782), ruling of 2026-07-31 on issue #31
+item 6; [test lines 2149–2156](https://github.com/dzackgarza/lean-cas-dsl/blob/32e6872/tests/test_e2e.py#L2149-L2156);
+[inventory E03](https://github.com/dzackgarza/lean-cas-dsl/blob/db211fb/specs/001-categorical-research-language/research/spike-inventory.md#L261)). The present text kept instances only and
+listed 2ℕ as notation without a reading. For k ≠ 0 the image of
+{a+nd | n ∈ ℕ} under x ↦ kx is {ka+n(kd) | n ∈ ℕ}. Restored in the DSL
+contract and in `spike.E03.not_multiples` and `spike.E03.scaled_finite`.
+
+**Ellipses.** The source admits exactly the progression literals {a,...},
+{a,b,...}, {a,...,z} and {a,b,...,z}
+([DESIGN lines 1758–1759](https://github.com/dzackgarza/lean-cas-dsl/blob/32e6872/DESIGN.md#L1758-L1759)). One leading term gives the
+step 1, and leading terms that begin no arithmetic progression, such as
+0, 2, 5, are rejected
+([checked statements, lines 97–109](https://github.com/dzackgarza/lean-cas-dsl/blob/32e6872/CasDslTests/Eval.lean#L97-L109)).
+The present grammar admitted the one-term form, and the contract defined
+only the step b−a of two leading terms. Restored in the DSL contract, in
+`spike.F15.unit_step` and `spike.E01.unit_step`, and in the negative
+control [nonprogression-ellipsis.cas](../../tests/spike/negative/nonprogression-ellipsis.cas).
+
+**Cardinal of a power-series ring.** The source states that a formal power
+series is an arbitrary sequence of coefficients, so ℤ[[t]] is uncountable
+([DESIGN lines 731–734](https://github.com/dzackgarza/lean-cas-dsl/blob/32e6872/DESIGN.md#L731-L734)). The present text had no cardinal
+statement for a series ring. The cardinal is |ℤ^ℕ| = ℵ₀^ℵ₀ = 2^ℵ₀, since
+2^ℵ₀ ≤ ℵ₀^ℵ₀ ≤ (2^ℵ₀)^ℵ₀ = 2^(ℵ₀·ℵ₀) = 2^ℵ₀. Restored in
+`ceiling.X06.series_cardinal`.
+
+**Polynomial map of affine space.** The reference examples of issue #31
+contain the map AA^3(QQ) → AA^3(QQ),
+(x,y,z) ↦ (3x², y³−z², x²+3y²+z²), as the second-tier example of a
+polynomial map of affine space, held with the AA^n(K) spelling for the
+scheme work ([cost determination](https://github.com/dzackgarza/lean-cas-dsl/issues/31#issuecomment-5139139804),
+[disposition](https://github.com/dzackgarza/lean-cas-dsl/issues/31#issuecomment-5140993489)). The present text had the
+AA^n(K) notation and a one-variable spectrum map only. The reading is the
+morphism over Spec ℚ whose ℚ-algebra map sends the j-th coordinate of the
+target to the j-th component, and its action on a ℚ-point is evaluation of
+the components: (1,1,1) ↦ (3,0,5) and (1,2,0) ↦ (3,8,13). Restored in the
+DSL contract and in `ceiling.X15.affine_map`.
+
+#### Reserved symbols and the unchanged extension questions
+
+The source reserved e and i as Euler's number and the imaginary unit, with
+no binding allowed to shadow them
+([disposition of 2026-07-31, item 3](https://github.com/dzackgarza/lean-cas-dsl/issues/31#issuecomment-5140993489),
+[test lines 708–723](https://github.com/dzackgarza/lean-cas-dsl/blob/32e6872/tests/test_e2e.py#L708-L723), [inventory G05](https://github.com/dzackgarza/lean-cas-dsl/blob/db211fb/specs/001-categorical-research-language/research/spike-inventory.md#L419)). On the
+same day this replaced the rule of commit 3ad077f that a binding wins and
+that e^t is refused after a binding of e. The
+[restoration commit de268f7](https://github.com/dzackgarza/cas-dsl/commit/de268f7783c17e392bdd41b6b336900db537e144)
+carried the reservation into the DSL contract with two negative controls.
+The specification also requires every extension assertion unchanged
+(User Story 4, SC-002 and SC-003 of [spec.md](spec.md)), and these files
+bind the two letters:
+
+| Directory | Files that bind e | Files that bind i |
+| --- | ---: | ---: |
+| tests/acceptance/extensions | 3 | 0 |
+| tests/category-versions | 15 | 11 |
+| tests/spike/negative | 4 | 4 |
+
+The three extension files are rx03-cyclic-automorphisms.cas,
+rx03-complete-automorphism-arrows.cas and rx07-f9-transport.cas, where e is
+a selected isomorphism. They entered the archived repository on 2026-10-24
+(ed1a9ace, c34c27c1). At c34c27c1 the language specification itself
+prescribes the form `let e := presentation(...)`
+([SPEC line 151](https://github.com/dzackgarza/lean-cas-dsl/blob/c34c27c1c8d3799bb0f0e72453c599b1d0d49ea4/SPEC.md#L151)),
+and no Lean source or test of that repository contains the reservation.
+A reader cannot reject
+`let e := 5 in ℤ` and admit `let e := presentation(F9translation())`. The
+later required acceptance governs: e and i are registered constants with
+the stated denotations, and an admitted local binding shadows them, as it
+shadows d and π. The two negative controls are removed. The purpose of the
+reservation was that the first-spike document reads e^t after its
+set-comprehension section; the source met it by renaming the map of that
+section to m2.
+
+#### Errors in the historical text
+
+The present text is correct or silent on each of these. The record keeps
+the correct statement so that a later recovery does not restore the error.
+
+| Source statement | Correct statement |
+| --- | --- |
+| Equality of functions is equality of their polynomial bodies, on every source domain ([DESIGN lines 399–401](https://github.com/dzackgarza/lean-cas-dsl/blob/32e6872/DESIGN.md#L399-L401), [451–455](https://github.com/dzackgarza/lean-cas-dsl/blob/32e6872/DESIGN.md#L451-L455)). | Equality of maps is extensional. On ℤ/5 the maps t ↦ t⁵ and t ↦ t are equal, since a⁵ = a for each of the five residues, and the polynomials t⁵ and t in (ℤ/5)[t] differ. Control: `spike.H07.extensional`. |
+| The kernel of d/dx is the constants exactly where the integers are invertible in the coefficient ring ([DESIGN lines 516–519](https://github.com/dzackgarza/lean-cas-dsl/blob/32e6872/DESIGN.md#L516-L519)). | For a commutative ring R, the kernel of d/dx on R[x] is R exactly when multiplication by each positive integer is injective on R: the derivative of Σ aₖxᵏ is Σ k·aₖxᵏ⁻¹, and n·a = 0 with a ≠ 0 gives the nonconstant a·xⁿ in the kernel. ℤ satisfies the condition and has no invertible integer beyond ±1. |
+| A value of sin at 0, or of 1/t at 2, is an approximation, so a symbolic body has no value at a point ([DESIGN lines 605–613](https://github.com/dzackgarza/lean-cas-dsl/blob/32e6872/DESIGN.md#L605-L613)). | sin(0) = 0 and 1/2 are exact values. Present: `ceiling.X08.sine`, `ceiling.X08.reciprocal`. |
+| ℝ[[t]]/(t⁶) and ℤ[[t]]/O(t⁵) are one truncation request with no domain, membership, cardinality or inclusion ([DESIGN lines 707–711](https://github.com/dzackgarza/lean-cas-dsl/blob/32e6872/DESIGN.md#L707-L711)). | R[[t]]/(tⁿ) is the quotient ring by the ideal (tⁿ), free of rank n over R on the classes of 1, t, …, tⁿ⁻¹. Present: the quotient reading of the DSL contract. |
+| Between ℤ/m and ℤ/n the reported fact is the absence of a canonical map between different rings ([DESIGN lines 1401–1402](https://github.com/dzackgarza/lean-cas-dsl/blob/32e6872/DESIGN.md#L1401-L1402)). | A ring homomorphism ℤ/m → ℤ/n exists exactly when n divides m, and it is then unique: the image of 1 is 1, so m·1 = 0 in ℤ/n. For m = 4 and n = 5 no homomorphism exists in either direction. |
+| The chain ℕ ⊆ ℤ ⊆ ℚ ⊆ ℝ ⊆ ℂ consists of maps that are unique ([DESIGN lines 2012–2015](https://github.com/dzackgarza/lean-cas-dsl/blob/32e6872/DESIGN.md#L2012-L2015)). | The maps ℕ → ℤ, ℤ → ℚ and ℚ → ℝ are the unique homomorphisms of semirings or rings between their endpoints. A ring homomorphism ℝ → ℂ is not unique: with the axiom of choice, the nonreal embedding of ℚ(∛2) extends to ℝ, because ℝ is algebraic over a purely transcendental extension of ℚ and ℂ is algebraically closed. The standard inclusion is the unique continuous one. Present: the selected inclusions. |
+| FintypeCat is the variant of FinSet with chosen data, the same split as an enumeration ([#56 body §10.1, §11](https://github.com/dzackgarza/lean-categories/issues/56)). | A Fintype structure on a type is unique when it exists (Mathlib `Subsingleton (Fintype α)`), so it is property-like. An enumeration Fin n ≃ X has n! choices. |
+
+#### Decisions superseded by later binding text
+
+| Source decision | Later text |
+| --- | --- |
+| A method found by inclusion wins unconditionally over a method reached through a functor ([DESIGN line 1162](https://github.com/dzackgarza/lean-cas-dsl/blob/32e6872/DESIGN.md#L1162), [lines 1309–1310](https://github.com/dzackgarza/lean-cas-dsl/blob/32e6872/DESIGN.md#L1309-L1310)). | [Constitution III](../../.specify/memory/constitution.md): compute the complete first-binding candidate family and establish agreement for the whole family; priority does not replace a mathematical comparison. |
+| A single object is a declaration site as its one-object full subcategory ([#56 body §0, §2](https://github.com/dzackgarza/lean-categories/issues/56)). | lean-categories [FOUNDATIONS](https://github.com/dzackgarza/lean-categories/blob/7c03f29a1f799d0b40788e0bc38a7b9792c64ea9/FOUNDATIONS.md#L3643-L3648): a selected object is a point 1 → C, and its operations are fibres over that point. The one-object full subcategory keeps all endomorphisms and is a different construction. |
+| The coefficientwise coercion is a cartesian lift ([#56 body §4](https://github.com/dzackgarza/lean-categories/issues/56)). | [#56 correction, row 1](https://github.com/dzackgarza/lean-categories/issues/56#issuecomment-6474179905): the coercion along R → S is a cocartesian lift; restriction of scalars is cartesian. |
+| The Grothendieck construction of the matrix functor is its straightening ([#56 body §4](https://github.com/dzackgarza/lean-categories/issues/56)). | [#56 correction, row 2](https://github.com/dzackgarza/lean-categories/issues/56#issuecomment-6474179905): the Grothendieck construction is unstraightening. |
+| One generic assembly engine with cartesian structure serves every family ([#56 body §9, §13](https://github.com/dzackgarza/lean-categories/issues/56)). | [#56 correction, row 4](https://github.com/dzackgarza/lean-categories/issues/56#issuecomment-6474823452): each family declares its variance. |
+| Global dimension at most one makes the first framing stage sufficient ([#56 comment, the row for global dimension](https://github.com/dzackgarza/lean-categories/issues/56#issuecomment-5219205124)). | [#56 correction, row 5](https://github.com/dzackgarza/lean-categories/issues/56#issuecomment-6474823452): the relation module is then projective, and the second stage is still needed. |
+
+#### Formal-catalogue decisions absent at the formal owner
+
+Thirteen decisions of lean-categories #56 have no statement in
+FOUNDATIONS.md, the specifications or the catalogue of lean-categories at
+`7c03f29a`, nor in the leaves specifications at `3000c9d`. Each statement
+below is the smallest correct form of the decision. They are delivered to
+the formal owner in [lean-categories#262](https://github.com/dzackgarza/lean-categories/issues/262), together
+with the formal inputs of the readings restored above.
+
+| Decision | Statement |
+| --- | --- |
+| Subobject lattices (#56 §10.6, T-21) | Sets and R-modules are well-powered: subobjects of X are its subsets and subobjects of M its submodules. The subsets form a Boolean algebra. For submodules A ≤ C and any B, A+(B∩C) = (A+B)∩C. The submodule lattice is not distributive: for the three lines A, B, C of 𝔽₂², (A+B)∩C = C and (A∩C)+(B∩C) = 0. |
+| Fields as Euclidean domains (#56 §3, §10.3) | A field K is a Euclidean domain with a = (a/b)·b + 0 for b ≠ 0 (Mathlib `Field.toEuclideanDomain`). This gives a functor from fields to Euclidean domains that is the identity on maps. |
+| Polynomial, series, matrix and vector families (#56 §4, §9, §13) | Each of R ↦ R[x], R[x₀,…,xₙ], R[[t]], Mat_{m×n}(R) and R^N is a functor on commutative rings by coefficientwise or entrywise transport. Its category of elements is a discrete opfibration over commutative rings, and the opcartesian lift of f: R → S at (R,p) is (R,p) → (S,f_*p). This lift is the coercion `map p to S[x]`. The registered fibrations are those of modules, bilinear forms and quadratic forms. |
+| Structure on matrices (#56 §4) | Mat_{m×n}(R) is an R-module under entrywise operations. Mat_n(R) is an R-algebra through r ↦ rI, and rI is central. |
+| Naturality of det and tr (#56 §4, §6, §10.8) | For each ring map f: R → S and M in Mat_n(R), det(f(M)) = f(det M) and tr(f(M)) = f(tr M). |
+| Characteristic polynomial (#56 §4; §10.1 and §10.6, T-9) | charpoly maps Mat_n(R) to M_n(R) = {p ∈ R[t] : coeff_n p = 1, coeff_k p = 0 for k > n} and commutes with each ring map. M_n is represented by ℤ[a₀,…,aₙ₋₁]. The present subtype of monic polynomials of natural degree n is empty over the zero ring for n > 0, where M_n has one point. |
+| De Rham algebra (#56 §4, §10.1, §10.7) | Ω•_{S/R} = Λ•_S Ω¹_{S/R} with the unique differential that extends the universal derivation S → Ω¹_{S/R}, satisfies d∘d = 0 and the graded Leibniz rule. It is a differential graded R-algebra with Ω¹_{S/R} in degree one. |
+| Naturality of the derivative (#56 §10.5, §10.8) | For each ring map f: R → S and p in R[x], (f_*p)′ = f_*(p′) (Mathlib `Polynomial.derivative_map`), and the derivative is R-linear. |
+| Star rings (#56 §6, §10.1) | Conjugation is the star operation of the star ring ℂ, a ring automorphism of order two that fixes ℝ, and ℝ with the trivial star is a star ring. re z = (z+z̄)/2, im z = (z−z̄)/(2i) and |z|² = z·z̄. |
+| Schemes over Spec ℤ (#56 §12) | Spec ℤ is terminal in schemes, because a morphism X → Spec ℤ is a ring map ℤ → O_X(X) and exactly one exists. The forgetful functor from schemes over Spec ℤ to schemes is an isomorphism of categories. |
+| Projective space over a base (#56 §12) | ℙⁿ_S is the pullback of ℙⁿ_ℤ along S → Spec ℤ. |
+| Uncountable rings (#56 §10.4, §10.6 T-14) | ℂ[x] is uncountable, since it contains ℂ. R[[t]] is uncountable for each nonzero ring R, since ε ↦ Σ εₖtᵏ is an injection of {0,1}^ℕ. The leaves specification states the case of ℝ only. |
+| Polarization when 2 is injective ([#56 comment, the row for 2 injective](https://github.com/dzackgarza/lean-categories/issues/56#issuecomment-5219205124)) | If multiplication by 2 is injective on W, the polarization Q ↦ b_Q, b_Q(x,y) = Q(x+y)−Q(x)−Q(y), is injective on quadratic maps M → W. Its image is the symmetric forms with b(x,x) ∈ 2W for each x, and such a form has the one refinement Q(x) = b(x,x)/2. Proof: b_Q(x,x) = 2Q(x); conversely, for b(x,x) = 2q(x), 2q(rx) = 2r²q(x) and 2(q(x+y)−q(x)−q(y)) = 2b(x,y). FOUNDATIONS states the cases of 2 invertible and of W = ℤ. |
+
+#### Recovery from the operative sources
+
+A worker with no knowledge of the project answered seventeen questions on
+the historical failures. Its sources were the working tree of this
+repository and lean-categories at `382658d9`. HISTORY.md, the history
+evidence, the archived repository and GitHub were excluded. The questions
+were: radicals; polynomial roots; prime elements; the greatest common
+divisor; matrices and Hom; rank, cardinality and dimension; differentials
+and primitives; approximation; empty folds; enumeration; resolutions; an
+operation with no realization; modules with equal invariants; invariant
+factors and Smith form; the radicals of a bilinear form; quotient ring,
+residue field and fraction field; a classifier outcome that is unknown.
+
+Normative text determined 37 of the 38 parts, and each of these recovered
+statements agrees with the decision of its historical source. The exercise
+found three defects of the [literal DSL](contracts/dsl.md). They are
+corrected there.
+
+- **Indexing of the integers.** No source determined the
+  [original line](https://github.com/dzackgarza/lean-cas-dsl/blob/32e68723b7ee5938624f0108ebd249f279795cb0/tests/test_e2e.py#L542)
+  ℤ[3]. The two spikes indexed the integers in different orders
+  ([What recovery means](#what-recovery-means)), so the atom ℤ selects no
+  ranking. The line is rejected, and RankedIntegers()[3] is −2 in the
+  selected order 0, −1, 1, −2, 2, …. The control is
+  [unranked-integers-index.cas](../../tests/spike/negative/unranked-integers-index.cas).
+- **Dimension.** The contract admitted dim on every span. Dimension is the
+  name of the rank over a field only (formal row
+  028-subobjects-modules-r-A03). The ℤ-module ℤ/4 has rank 0, because 4
+  kills each element, and it has no dimension. The controls are the rank in
+  [modules.cas](../../tests/spike/modules.cas) and
+  [integer-module-dimension.cas](../../tests/spike/negative/integer-module-dimension.cas).
+- **Polynomial derivative.** The contract admitted
+  PolynomialDerivativeLinearMap(K) for a field K of characteristic zero
+  only, and the same passage states the kernel over 𝔽_p. The derivative is
+  K-linear on K[x] for each commutative ring K (formal FR-044). Its kernel
+  is the constants exactly when multiplication by each positive integer is
+  injective on K, because the derivative of Σ aₙxⁿ is Σ n·aₙxⁿ⁻¹.
+
+Three declarations of lean-categories at `382658d9` differ from the
+statements that its own obligations fix. Open tasks of the formal owner
+publish the corrections.
+
+| Declaration at the pin | Fixed statement | Formal task |
+| --- | --- | --- |
+| `mor.sets.real_sqrt` with surface name sqrt is the totalized Real.sqrt | Row 001-sets-A58: the radical is the inverse of squaring on ℝ≥0, and the totalized map has its own name | 001 T377–T379 |
+| `isPrime` on the points of a unique factorization domain | FR-037: the prime-element predicate on each commutative ring | 001 T069 |
+| `IsFiniteRank` and `FiniteRankModuleCat` name finite freeness | Row 059-finite-rank-modules-A01: the names IsFiniteFree and FiniteFreeModuleCat | 005 T150–T152 |
+
+#### Checks
+
+These instances were computed with Sage in the research container on
+2026-12-16: a⁵ = a for each a in ℤ/5 and t⁵ ≠ t in (ℤ/5)[t]; the two
+values of the affine map; dimension two and the two memberships of the
+plane; five classes for the integers 0,…,5; the dimensions 1 and 0 of
+(A+B)∩C and (A∩C)+(B∩C) for the lines of 𝔽₂²; one cyclic and one noncyclic
+group of order four; reduction of the characteristic polynomial, the
+determinant and the trace of a 2×2 integer matrix modulo 5; reduction of
+the derivative modulo 3; 3·{1,2} = {3,6}. The cardinal identities, the
+statements about homomorphisms and the general statements of the tables
+are proved in the text or are standard; Sage did not compute them.
+
+#### Limits
+
+No implementation exists, so every classification compares source text and
+expected values, not executed behaviour. An absence holds in the searched
+slice only: the feature directory, tests and constitution of cas-dsl;
+FOUNDATIONS.md, specs and the catalogue of lean-categories; the specs of
+lean-cas-dsl-leaves. lean-cas-dsl-leaf-contracts was not searched. The
+original conversations of 2026-07-29 to 2026-08-02 are not in the
+transcript store, whose records begin in September 2026; the rulings of
+those days are known through DESIGN.md, the issue #31 record and the
+source tests. A search of the later owner messages in the stored sessions
+found no decision on inclusion or on equality across categories. Three
+clauses of #56 were not established and are not in the statements above:
+that an even form is integral for a general value module, the topological
+module structure on matrices, and the scope of the genus hypothesis.
+
 ### The dependency relation
 
 For a selected mathematical question and its required continuations,

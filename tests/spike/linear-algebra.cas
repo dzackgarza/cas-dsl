@@ -71,3 +71,14 @@ let vq := (1, 0, 1) in QQ^3
 let φq: QQ^3 -> QQ := (a, b, c) |-> a + b - c
 test spike.W08.original_ascii "The original ASCII binder and vector spelling, and the vector lies in the kernel":
   assert φq(vq) = 0
+
+let w₁ := (1, 0, 1) in ℚ³
+let w₂ := (0, 1, 1) in ℚ³
+let Wsub := span_QQ{w₁, w₂} \leq ℚ³ in Mod(QQ)
+test spike.W01.subobject_ascription "The original spelling ascribes the span of two independent vectors as a subobject of ℚ³; (1,1,2) is their sum and (1,1,0) violates c=a+b":
+  assert Wsub.dim() = 2
+  assert (1, 1, 2) ∈ Wsub
+  assert (1, 1, 0) ∉ Wsub
+let Walias := span_QQ{w₁, w₂} \leq ℚ³ in QQ-Mod
+test spike.W01.module_alias "QQ-Mod is an alias of Mod(QQ), so both lines declare one subobject":
+  assert Walias = Wsub

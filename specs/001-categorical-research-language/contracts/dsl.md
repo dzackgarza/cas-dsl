@@ -494,10 +494,19 @@ before implementing their corresponding leaf ports.
   ranking by Fin 1 of the extent of an admitted singleton S; its singleton
   evidence must come from the mathematical authority. A computed cardinal
   alone is not that formal evidence. An unranked set has no nth reading.
+  The atoms ℤ and ℚ denote the number systems, which carry no selected
+  ranking; their ranked objects are RankedIntegers() and RankedRationals().
+  The [original source line](https://github.com/dzackgarza/lean-cas-dsl/blob/32e68723b7ee5938624f0108ebd249f279795cb0/tests/test_e2e.py#L542)
+  ℤ[3] is therefore rejected at mathematical admission: the numeral 3 is
+  no indeterminate, so the line has no polynomial reading either.
+  RankedIntegers()[3] is −2.
 - A bounded progression {a,b,...,c} in an admitted arithmetic domain uses
   the selected nonzero step b-a and the compatible endpoint; the extent
-  consists of the terms up to that endpoint. An unbounded progression
-  uses its selected index domain and is lazy. Comprehensions with a guard
+  consists of the terms up to that endpoint. One leading term selects the
+  step 1: {a,...} has the terms a+k for k in ℕ, and {a,...,c} has those
+  terms up to the compatible endpoint c. Further leading terms must
+  continue the selected progression; {0,2,5,...} is rejected. An unbounded
+  progression uses its selected index domain and is lazy. Comprehensions with a guard
   use the actual selected subset and image maps; the comma guard restricts
   the stated binder domain. An image of a constant on a nonempty domain
   is its singleton, not an enumeration of the domain.
@@ -642,8 +651,11 @@ before implementing their corresponding leaf ports.
   Its annihilator is an ideal point in the same ideal category;
   its current discrete target compares with the core of that category.
   For a matrix A, A.rank() is the rank of the domain of the image
-  mono of its selected linear map; for a span W, W.dim() is the
-  rank of its actual generated submodule. These are cardinal objects.
+  mono of its selected linear map. For a module or span W over a field K,
+  W.dim() is its vector-space dimension, the rank of that K-module.
+  dim is admitted only on a field coefficient source; over another ring
+  the invariant is rank(). The ℤ-module ℤ/2 has rank 0 and no dim, while
+  ℤ/2⊗𝔽₂ has 𝔽₂-dimension 1. These are cardinal objects.
   A displayed finite numeral on the other side of a rank equality
   denotes its finite cardinal (as for cardinality). The named morphism-family call «mor.modules.matrix_linear_map»(n,R,A) denotes the actual registered matrix-linear-map constructor at the selected commutative coefficient ring R and matrix A. The explicit
   finrank() operation is the natural observation when the cardinal
@@ -656,8 +668,9 @@ before implementing their corresponding leaf ports.
   only by its actual linearity evidence; support the coordinate-linear
   formulas in the recovered source. A matrix acting on a tuple is a
   single application to that vector. PolynomialDerivativeLinearMap(K)
-  for the selected characteristic-zero field K denotes the K-linear
-  polynomial derivative on the polynomial module, a K-linear map distinct
+  for the selected commutative ring K denotes the K-linear polynomial
+  derivative on the polynomial module K[x] (the source questions use
+  K=ℚ), a K-linear map distinct
   from the universal K-derivation d:P→Ω¹_{P/K}. The universal derivation
   is K-linear with the Leibniz rule and is generally not P-linear; for
   univariate P=K[x], the selected P-linear comparison P≅Ω¹_{P/K},
@@ -687,14 +700,52 @@ before implementing their corresponding leaf ports.
   along an admitted ring inclusion retains that map. The Taylor and
   series constructors keep the actual callable coefficient descriptions
   and summability evidence rather than eager finite approximations.
+- For objects X and Y of Sets, X ⊆ Y is a proposition with a truth value.
+  It is true exactly when the canonical monomorphisms that lean-categories
+  selects at the pinned version contain an arrow m: X → Y; X is then the
+  subset m(X) of Y. The source questions use the inclusion of a subobject
+  in its ambient, the selected number-system inclusions, the maps that these
+  induce coefficientwise on polynomial and series objects, and their
+  composites. The arrows between two subobjects of one object Z are the
+  factorizations over Z, so on 𝒫(Z) the relation is the order of the power
+  object. When the family has no arrow X → Y the proposition is false, not
+  rejected: ℤ ⊆ ℤ/5 is false, since every map ℤ → ℤ/5 sends two of the
+  integers 0,…,5 to one class. The value false is a statement about the
+  selected family. A missing leaf implementation or an interrupted
+  resolution is reported as such and is not this value. The unique map from
+  the empty set gives a true inclusion, displayed with a note that it is
+  vacuous. Reject the sentence only when a side has no reading as an object
+  of Sets, as for ℝ/O(ε).
+- Bare = inserts no functor. Between objects of different categories it is
+  the proposition false, not a rejected sentence: for the ℤ-module F on ℤ/4,
+  F = {0,1,2,3} is false and F ≠ {0,1,2,3} is true, because a four-element
+  set carries the non-isomorphic group structures of ℤ/4 and (ℤ/2)² and so
+  determines no module. Compare in a common category by an explicit
+  operation: for the underlying-set functor U, F.set_eq(S) compares U(F)
+  with S, and x ∈ F reads membership in U(F).
+- S ≤ X in C, also spelled \leq, ascribes S as a subobject of the object X
+  of the category C, and the ambient is checked. The original source line
+  let W := span_QQ{u₁, u₂} \leq ℚ³ in Mod(QQ) binds W to the ℚ-submodule of
+  ℚ³ generated by u₁ and u₂, with its selected inclusion; span_K{v₁,…,vₙ}
+  is span({v₁,…,vₙ}) with the scalar ring K stated, and its generators must
+  be points of X. QQ-Mod is an alias of Mod(QQ). Between two points of an
+  ordered object ≤ is the order relation; the operands select the reading.
+- For a scalar k acting on an admitted arithmetic domain D and a subset S
+  of D, the juxtaposition kS denotes the direct image of S under the map
+  x ↦ kx of D. Hence 2ℕ = {2n | n ∈ ℕ}, a finite subset scales elementwise,
+  and for k ≠ 0 the progression with first term a and step d scales to the
+  progression with first term ka and step kd. 2ℝ = ℝ because x ↦ 2x has
+  the inverse x ↦ x/2.
 
 The spelling aliases NN, ZZ, QQ, RR, CC and their backslash variants,
 ->, |->, and the historical relation aliases resolve to the same declared
 mathematical notation. Bare assignment is checked binding syntax.
 A bare expression displays its result; a bare proposition may display
-true, false or unknown without being an assertion. Reserved e and i
-cannot be rebound; ordinary registered constants such as d and π can
-be shadowed by an admitted local binding. Parenthesized receivers, explicit
+true, false or unknown without being an assertion. An admitted local
+binding can shadow a registered constant: e (Euler's number exp(1) in ℝ),
+i (the imaginary unit of ℂ), d and π. The unchanged
+[extension questions](../../../tests/acceptance/extensions/rx07-f9-transport.cas)
+bind e to a selected ring isomorphism. Parenthesized receivers, explicit
 ascriptions and local names use the same typed reader. The generic
 contributed syntax extension must preserve the formal selection boundary.
 
@@ -840,14 +891,14 @@ the first ordinary category computation.
 
 The 38 behavior families in the [archived spike inventory](https://github.com/dzackgarza/lean-cas-dsl/blob/db211fb/specs/001-categorical-research-language/research/spike-inventory.md#features) remain independent requirements, including these concrete source continuations and observations. Preserve the mathematical/user-facing behavior, not the retired native value tags or kernel implementation.
 
-- **Scope and spelling:** preserve original let ascriptions, function/indeterminate binders, bare assignments, tuple-pattern binders, Mod(QQ) / QQ-Mod, and braced exponents. A local binder must not leak after a comprehension, map or finite sum. Local bindings shadow ordinary constants, notation aliases such as R, and prefix-method names; e and i remain reserved. The original pin(x) substitution and ASCII φq source are recovered in the spike corpus. An independently contributed production such as tripleof x denotes the actual checked multiplication map with scalar three through its declared translator; evaluate it without edits to the core parser or old providers.
+- **Scope and spelling:** preserve original let ascriptions, function/indeterminate binders, bare assignments, tuple-pattern binders, Mod(QQ) / QQ-Mod, and braced exponents. A local binder must not leak after a comprehension, map or finite sum. Local bindings shadow registered constants, including e and i, notation aliases such as R, and prefix-method names. The original pin(x) substitution and ASCII φq source are recovered in the spike corpus. An independently contributed production such as tripleof x denotes the actual checked multiplication map with scalar three through its declared translator; evaluate it without edits to the core parser or old providers.
 - **Exactness and display:** map x to ℝ/O(ε) selects the same rational-approximation fibre as approximate(x,ε), not a quotient ring. Retain the exact source, tolerance, achieved positive bound and rational coordinate data. Bare arithmetic on an approximate-result object and bare numeric equality between approximations do not coerce it into the exact field. Access its selected value projection explicitly; the exact source remains usable. A valid but unrealized tolerance (a provider refusing the requested precision) reports the tolerance and inability, not invalid mathematical input. A real approximation of a nonreal complex point is rejected. See the source cases and the original [exact-value and tolerance tests](https://github.com/dzackgarza/lean-cas-dsl/blob/32e6872/tests/test_e2e.py#L1504-L1668).
 - **Mathematical output:** on the live notebook protocol produce one display bundle for each requested result, with plain text and LaTeX where the value has an actual natural mathematical rendering. Keep the existing public mathematical-value MIME type application/vnd.casdsl.value+json for complete represented data (e.g. a multiset, selected progression or approximation); derive its value layout from the public typed interface, not the old private tags. A merely denoted set may have no materialized value payload. Do not compute or enumerate a lazy object to display it. A root or factor census states the selected coefficient ring and actual multiplicities; the degree-deficit non-splitting advisory for a nonzero polynomial is justified on the integral-domain locus, where the sum of root multiplicities equals its degree exactly when it splits into linear factors up to its nonzero leading coefficient. Do not use that criterion on arbitrary rings with zero divisors or on a mere subset or incomplete enumeration of roots. A selected branch or embedding is displayed with the result it qualifies; a rational square root with its unique nonnegative value needs no artificial warning. Display a span by its actual chosen basis and ambient, a vector as a tuple, a series by its rule, and a truncation by its quotient precision. Display the relative universal differential and its coordinate comparison to the one-form dx; the primitive fibre is the affine coset of the derivative kernel, not a selected antiderivative with an arbitrary omitted constant.
-- **Diagnostics and failure:** #explain_route, #capabilities, #capability_gaps and #canonical_maps expose the complete actual mathematical route, declaration, selected comparison and eligible computation with native provenance. Missing implementations do not erase mathematically available operations. A defective or ambiguous canonical inclusion is not silently selected. Conjunction identifies the failed conjunct and commits once, while a bare false or unknown proposition can be displayed without asserting it. Report actual domain/type failures, including the recovered mixed-category equality, nonreal approximation, scalar Krull dimension and mixed-ambient union controls. A valid affine or nonlinear map of Sets is not automatically a module hom; an arrow is not an object of its source category. Never drop a constant or nonlinear term to make a linear map.
+- **Diagnostics and failure:** #explain_route, #capabilities, #capability_gaps and #canonical_maps expose the complete actual mathematical route, declaration, selected comparison and eligible computation with native provenance. Missing implementations do not erase mathematically available operations. A defective or ambiguous canonical inclusion is not silently selected. Conjunction identifies the failed conjunct and commits once, while a bare false or unknown proposition can be displayed without asserting it. Report actual domain/type failures, including the recovered nonreal approximation, scalar Krull dimension and mixed-ambient union controls. A valid affine or nonlinear map of Sets is not automatically a module hom; an arrow is not an object of its source category. Never drop a constant or nonlinear term to make a linear map.
 - **Independent reply correctness:** on the actual selected factors multiply back with their unit and multiplicities; evaluate returned roots in the selected polynomial and coefficient ring; compare actual characteristic polynomial, determinant and companion-matrix maps with the independent expected relations. These are independent mathematical assertions or admitted formal proof procedures, not a kernel CAS implementation. Malformed number, denominator, graph, shape, reference and result layouts are rejected by the typed contract. Unknown operations cannot gain meaning from a provider advertisement.
 - **Document execution:** use the real installed Jupyter protocol and the existing lean-jupyter-kernel integration, with a plain Python control notebook unaffected by the CAS kernel. Ordinary Lean commands in a CAS notebook remain ordinary Lean. Re-execute the original demo in document order through its selected live session, compare stored mathematical outputs to the live outputs, retain timing observations locally, and stop the dependent suffix after an upstream cell failure. An edited cell reruns the visible suffix against its correct prefix, not surviving hidden state; a failed cell publishes neither checked context nor native handles. Retain explicit interpreter selection, missing-engine error and restart of stale kernels. The old installer command and adapter process spelling are historical deployment choices, not another required runtime.
 
-The held affine-space notation AA^n(K) denotes the selected relative spectrum of the polynomial K-algebra on the specified finite variable set. The actual structure map is induced by the coefficient homomorphism; use the existing scheme/algebra interface. CC[x_0, x_1] and the original ellipsis spelling select the actual multivariate polynomial ring. dimension() is Krull dimension of an admitted ring, not of its point 3. The original is_prime spelling on a nonzero polynomial in a UFD uses the actual prime-element predicate (equivalent to irreducibility there); no unconditional equivalence of these predicates on arbitrary rings.
+The held affine-space notation AA^n(K) denotes the selected relative spectrum of the polynomial K-algebra on the specified finite variable set. The actual structure map is induced by the coefficient homomorphism; use the existing scheme/algebra interface. A tuple-pattern map AA^n(K) -> AA^m(K) with components f_1,…,f_m in the polynomial K-algebra on its n binders denotes the morphism over Spec K whose K-algebra map sends the j-th coordinate of the target to f_j. Applied to a K-point (a_1,…,a_n) it returns (f_1(a),…,f_m(a)): the original example (x,y,z) ↦ (3x², y³−z², x²+3y²+z²) on AA^3(QQ) sends (1,1,1) to (3,0,5). CC[x_0, x_1] and the original ellipsis spelling select the actual multivariate polynomial ring. dimension() is Krull dimension of an admitted ring, not of its point 3. The original is_prime spelling on a nonzero polynomial in a UFD uses the actual prime-element predicate (equivalent to irreducibility there); no unconditional equivalence of these predicates on arbitrary rings.
 
 ## Reading and execution
 
