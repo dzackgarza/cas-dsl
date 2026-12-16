@@ -740,13 +740,14 @@ before implementing their corresponding leaf ports.
   ([Proposition 1.1](https://github.com/dzackgarza/lean-categories/blob/a0b01d9fb2048cd8141ecf1c71cf192fc234a26a/FOUNDATIONS.md?plain=1#L9701-L9709)
   of the formal owner): W = phi.ker() compares two submodules of V.
   Between two other objects of one category the value is false. In the
-  first two cases the value is true, or false with a point of one side
-  that the other side does not contain, or unknown when the context
-  decides neither. ℕ = ℤ is false because no arrow ℤ → ℕ is selected,
-  and as for ⊆ this value is a statement about the selected family.
-  ℤ/2 = ℤ/4 is false in CyclicModules(ℤ): the two modules are not
-  subobjects of one object. An isomorphism does not make the proposition
-  true: ℤ/6 and the product of ℤ/2 and ℤ/3 are isomorphic ℤ-modules, and
+  first two cases the value is true, false, or unknown when the context
+  decides neither; for sets and for modules the value false has a point
+  of one side that the other side does not contain. ℕ = ℤ is false
+  because no arrow ℤ → ℕ is selected, and as for ⊆ this value is a
+  statement about the selected family. ℤ/2 = ℤ/4 is false in
+  CyclicModules(ℤ): neither side is ascribed as a subobject of a common
+  object, and bare = selects no monomorphism. An isomorphism does not
+  make the proposition true: ℤ/6 and the product of ℤ/2 and ℤ/3 are isomorphic ℤ-modules, and
   their equality is false. Between objects of different categories the
   proposition is false, not a rejected sentence: for the ℤ-module F on
   ℤ/4, F = {0,1,2,3} is false and F ≠ {0,1,2,3} is true, because a
