@@ -33,6 +33,8 @@ already executed behavior.
   {1,...,4} is {1,2,3,4}, and {5,...} consists of the naturals from five
   upward. A scalar before a set denotes the image of the set under
   multiplication by the scalar, so 3·{1,2} is {3,6} and 2ℕ omits one.
+  Equality of two sets needs the selected inclusion in each direction:
+  −1 is an integer and not a natural number, so ℕ = ℤ is false.
   For a finite set of n distinct elements
   a subset is uniquely its n Boolean membership choices. Empty finite
   sums/products use the identities of the *selected* additive/multiplicative
@@ -93,7 +95,9 @@ already executed behavior.
   inserts no functor. A four-element set carries the non-isomorphic group
   structures of ℤ/4 and (ℤ/2)², so it determines no module: the bare
   equality of the module with its set of residues is false, its negation
-  is true, and the explicit set comparison is true.
+  is true, and the explicit set comparison is true. Equal objects of one
+  category have equal cardinals: ℤ/2 has two elements and ℤ/4 has four,
+  so their equality in the cyclic modules is false.
 - Linear algebra: the plane W is exactly c=a+b, since its displayed
   generators are independent and span those triples. This proves the
   kernel equality, changed-basis equality, the strict non-equality and

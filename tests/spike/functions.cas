@@ -62,6 +62,9 @@ test spike.E05.composite_fifteen "Fifteen is three times five":
   assert 15 ∉ {n ∈ ℕ | n.is_prime()}
 test spike.E03.not_multiples "One is a natural and is not twice a natural":
   assert (X = 2ℕ) = false
+test spike.E03.no_reverse_inclusion "Minus one is an integer and is not a natural, so the integers are not included in the naturals":
+  assert (ℕ = ℤ) = false
+  assert ℕ ≠ ℤ
 let T := {1, 2} in 𝒫(ℤ)
 test spike.E03.scaled_finite "The image of {1, 2} under multiplication by three":
   assert 3T = {3, 6} in 𝒫(ℤ)

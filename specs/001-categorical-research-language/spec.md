@@ -4,7 +4,7 @@
 
 **Input**: [Successor roadmap #1](https://github.com/dzackgarza/cas-dsl/issues/1), issues #2–#6, the approved mathematical execution model and unchanged [acceptance corpus](../../tests/acceptance/). [Historical source](https://github.com/dzackgarza/lean-cas-dsl/blob/db211fb/specs/001-categorical-research-language/spec.md) defines the original complete questions, independent trials and later delivery scopes; its original mathematical requirements remain binding; the current order is fixed below.
 
-Authority: [#1](https://github.com/dzackgarza/cas-dsl/issues/1) (roadmap); work units [#2](https://github.com/dzackgarza/cas-dsl/issues/2), [#3](https://github.com/dzackgarza/cas-dsl/issues/3), [#4](https://github.com/dzackgarza/cas-dsl/issues/4), [#5](https://github.com/dzackgarza/cas-dsl/issues/5), [#6](https://github.com/dzackgarza/cas-dsl/issues/6), [#7](https://github.com/dzackgarza/cas-dsl/issues/7), [#8](https://github.com/dzackgarza/cas-dsl/issues/8), [#9](https://github.com/dzackgarza/cas-dsl/issues/9), [#10](https://github.com/dzackgarza/cas-dsl/issues/10), [#16](https://github.com/dzackgarza/cas-dsl/issues/16), [#20](https://github.com/dzackgarza/cas-dsl/issues/20), [#21](https://github.com/dzackgarza/cas-dsl/issues/21), [#22](https://github.com/dzackgarza/cas-dsl/issues/22), [#23](https://github.com/dzackgarza/cas-dsl/issues/23).
+Authority: [#1](https://github.com/dzackgarza/cas-dsl/issues/1) (roadmap); work units [#2](https://github.com/dzackgarza/cas-dsl/issues/2), [#3](https://github.com/dzackgarza/cas-dsl/issues/3), [#4](https://github.com/dzackgarza/cas-dsl/issues/4), [#5](https://github.com/dzackgarza/cas-dsl/issues/5), [#6](https://github.com/dzackgarza/cas-dsl/issues/6), [#7](https://github.com/dzackgarza/cas-dsl/issues/7), [#8](https://github.com/dzackgarza/cas-dsl/issues/8), [#9](https://github.com/dzackgarza/cas-dsl/issues/9), [#10](https://github.com/dzackgarza/cas-dsl/issues/10), [#16](https://github.com/dzackgarza/cas-dsl/issues/16), [#17](https://github.com/dzackgarza/cas-dsl/issues/17), [#20](https://github.com/dzackgarza/cas-dsl/issues/20), [#21](https://github.com/dzackgarza/cas-dsl/issues/21), [#22](https://github.com/dzackgarza/cas-dsl/issues/22), [#23](https://github.com/dzackgarza/cas-dsl/issues/23), [#24](https://github.com/dzackgarza/cas-dsl/issues/24), [#25](https://github.com/dzackgarza/cas-dsl/issues/25), [#26](https://github.com/dzackgarza/cas-dsl/issues/26), [#27](https://github.com/dzackgarza/cas-dsl/issues/27).
 
 ## Purpose and responsibility boundary
 
@@ -200,7 +200,7 @@ requests. An absent or changed leaf does not redefine any mathematical question.
   cone maps and the actual free augmentation; freeness and quasi-isomorphism
   are separate admission conditions; acyclicity does not imply contractibility.
   The stable/derived ∞-category is the semantic object, not an ordinary-category substitute.
-  This restores the full [original higher-mathematics requirement](https://github.com/dzackgarza/lean-cas-dsl/blob/main/specs/001-categorical-research-language/spec.md)
+  This restores the full [original higher-mathematics requirement](https://github.com/dzackgarza/lean-cas-dsl/blob/db211fb85443cbc6f7b63d6cc4a3ff00f1d5fe43/specs/001-categorical-research-language/spec.md)
   and constitutional C7; it does not require general higher-cell execution
   before an ordinary mathematical workload can be implemented.
 - **FR-013 — Coherent arity and presentation operations**: Use the admitted

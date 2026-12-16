@@ -4,7 +4,7 @@ digraph CoreTransport {
   edge [color="#596579"];
 
   ai_core_timing [label="ai 000 T001\nShared timing contract"];
-  ai_evaluator_boundary [label="ai#119 and ai#102\nEvaluator boundary of constitution VII"];
+  ai_evaluator_boundary [label="ai 024 T006 and ai 025 T007\nEvaluator boundary of constitution VII"];
   qc_core_timing [label="ai-review-ci 000 T009\nCore profile recording and publication\nT001/T002/T003/T006/T008 prerequisites"];
   f_initial [label="lean-categories 010\nT001–T008: checked APIs and laws"];
   f_publish [label="lean-categories 010\nT011: initial publication"];
