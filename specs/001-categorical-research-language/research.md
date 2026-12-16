@@ -1152,8 +1152,8 @@ decision in four historical sources, as the
 [recovery requirement of #28](https://github.com/dzackgarza/cas-dsl/issues/28#issuecomment-7709955782)
 asks. The present text was read at cas-dsl `90fd12c`, lean-categories
 `7c03f29a` and lean-cas-dsl-leaves `3000c9d`. The later revisions that
-this repository pins, lean-categories `05c0edfe` and lean-cas-dsl-leaves
-`2e47e1c`, change no passage that this subsection cites. A decision that
+this repository pins, lean-categories `f0e24af0` and lean-cas-dsl-leaves
+`7fb723b`, change no passage that this subsection cites. A decision that
 occurs in several sources is counted in each source.
 
 | Source | Decisions | Preserved | In the thirteen earlier topics | Lost | Error in the source | Superseded | Implementation detail |

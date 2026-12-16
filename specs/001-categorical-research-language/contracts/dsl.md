@@ -679,7 +679,7 @@ before implementing their corresponding leaf ports.
   the declared forgetful functor, not separate native conversion
   primitives. The derivative's kernel is the constants when multiplication
   by every positive integer is injective on K (for example a
-  characteristic-zero domain); over F_p it contains F_p[x^p].
+  characteristic-zero domain); over F_p it is F_p[x^p].
   ∫ω denotes the whole fibre {h:d h=ω}, an affine coset of the derivative
   kernel when nonempty and empty when ω is not in the image, never one
   arbitrary primitive with an omitted constant; a further normalization
