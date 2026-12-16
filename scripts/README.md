@@ -3,7 +3,11 @@
 - `check_version_links.py`: validates the 149 category-version links against
   the committed derived `specs/001-categorical-research-language/formal-version-projection.json`
   and, with `--formal-checkout`, against the exact pinned `lean-categories`
-  `downstream-owners.md`. `--write-projection` regenerates the derived view;
+  version authority, by running that owner's
+  `scripts/category_version_projection.py` (version sections and receiving-task
+  table in `downstream-owners.md`, rows projected from `api-obligations.md`);
+  it does not re-parse the owner's documents. `--write-projection` regenerates
+  the derived view;
   `--self-test` runs retained negative controls.
 - `check_core_dependencies.py`: validates `core-dependencies.dot`, its
   SVG rendering and task-prerequisite reachability, including retained

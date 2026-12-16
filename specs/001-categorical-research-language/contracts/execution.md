@@ -51,7 +51,7 @@ No seals, separate approval service or bookkeeping gate.
 
 ## Category versions and mathematical interface composition
 
-The [category-owned mathematical API specifications](https://github.com/dzackgarza/lean-cas-dsl-leaves/tree/6eb36e2d4eb75e015dd6c33ca55e2802ab768f22/specs)
+The [category-owned mathematical API specifications](https://github.com/dzackgarza/lean-cas-dsl-leaves/tree/3000c9d5dd69acfc49ffaeab75a66c71edc51b0d/specs)
 identify the actual categorical signatures and introduction versions.
 The mathematical universe is the (∞,2)-categorical foundation of
 lean-categories. The selected ordinary realization interprets a point
@@ -198,7 +198,7 @@ implemented ports together. Existing leaf code and compatible external
 providers are reused in the same way. Generic wire and lifecycle handling
 belongs to the reusable binding, not to each category handler.
 
-For a concrete example, see the [Sets implementation specification](https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/6eb36e2d4eb75e015dd6c33ca55e2802ab768f22/specs/001-sets/spec.md)
+For a concrete example, see the [Sets implementation specification](https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/3000c9d5dd69acfc49ffaeab75a66c71edc51b0d/specs/001-sets/spec.md)
 and its category-local engine research. Native API choices and data conversion
 details are owned there; the common contract carries their declared inputs,
 outputs and lifetime behavior.
@@ -369,4 +369,4 @@ these obligations.
 
 ## Owner-local implementation tasks
 
-The contract changes are [feature 002 T001–T007](https://github.com/dzackgarza/lean-cas-dsl-leaf-contracts/blob/01d9b76fc29102b190defccb104893fbb43543b3/specs/002-core-functorial-transport/tasks.md), and the actual minimal native bindings are [leaves feature 089 T001–T006](https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/6eb36e2d4eb75e015dd6c33ca55e2802ab768f22/specs/089-core-transport-witnesses/tasks.md). Each has a separate implementing worker. cas-dsl consumes candidate interfaces for joint checks, then pins the published compatible tuple at T172. Creating these task links is not implementation or release evidence. Later full-version tasks remain independently due at their owners.
+The contract changes are [feature 002 T001–T007](https://github.com/dzackgarza/lean-cas-dsl-leaf-contracts/blob/326ed8cb2bb536a99a62fdb043395b92d616e581/specs/002-core-functorial-transport/tasks.md), and the actual minimal native bindings are [leaves feature 089 T001–T006](https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/3000c9d5dd69acfc49ffaeab75a66c71edc51b0d/specs/089-core-transport-witnesses/tasks.md). Each has a separate implementing worker. cas-dsl consumes candidate interfaces for joint checks, then pins the published compatible tuple at T172. Creating these task links is not implementation or release evidence. Later full-version tasks remain independently due at their owners.

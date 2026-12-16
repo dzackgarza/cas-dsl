@@ -166,7 +166,7 @@ binary sum. The canonical checked pointed constructor accepts `(X,h : 1 → X)`.
 Its element presentation `(X,x : X)` uses the checked public composite
 `const_X(x) : 1 → X`. The inverse public operation is
 `ev_X(h) = app(h,unitElt)`, with both inverse laws and naturality fixed in the
-formal owner's [core obligations](https://github.com/dzackgarza/lean-categories/blob/ec1ca96e921ab09dd678e451b683c8420451768f/specs/010-public-api-functorial-transport/core-obligations.md).
+formal owner's [core obligations](https://github.com/dzackgarza/lean-categories/blob/7c03f29a1f799d0b40788e0bc38a7b9792c64ea9/specs/010-public-api-functorial-transport/core-obligations.md).
 Here `unitElt : 1` is the unique carrier element and `star : 1 → 1` with `star = id_1` is
 the global point arrow; they have distinct types. Check both presentations and
 their public equivalence, without another constructor ID, primitive or private
