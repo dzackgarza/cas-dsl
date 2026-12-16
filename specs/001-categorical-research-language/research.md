@@ -1152,8 +1152,10 @@ decision in four historical sources, as the
 [recovery requirement of #28](https://github.com/dzackgarza/cas-dsl/issues/28#issuecomment-7709955782)
 asks. The present text was read at cas-dsl `90fd12c`, lean-categories
 `7c03f29a` and lean-cas-dsl-leaves `3000c9d`. The later revisions that
-this repository pins, lean-categories `f0e24af0` and lean-cas-dsl-leaves
-`7fb723b`, change no passage that this subsection cites. A decision that
+this repository pins, lean-categories `a0b01d9f` and lean-cas-dsl-leaves
+`c754eab`, change no passage that this subsection cites; lean-categories
+`a0b01d9f` adds the addendum that the last part of this subsection cites.
+A decision that
 occurs in several sources is counted in each source.
 
 | Source | Decisions | Preserved | In the thirteen earlier topics | Lost | Error in the source | Superseded | Implementation detail |
@@ -1216,6 +1218,22 @@ four-element set carries the non-isomorphic group structures of ℤ/4 and
 changes the value was found in the record described under Limits. Restored
 in the DSL contract and in `spike.R03.category_bound`; the negative control
 is removed.
+
+**Equality in one category.** The contract gave bare = a value between
+objects of different categories only. Between two objects X and Y of one
+category, bare = is the proposition that the selected monomorphisms contain
+an arrow X → Y and an arrow Y → X. For sets this is X ⊆ Y together with
+Y ⊆ X, and two such arrows are inverse to each other (Lemma 12.4 of the
+addendum that the [concordance](#formal-catalogue-decisions-stated-at-the-formal-owner)
+cites). For two subobjects of one object it is their equality in the
+subobject order. Two other readings do not apply. Isomorphism is not the
+reading: ℤ/6 and ℤ/2 × ℤ/3 are isomorphic ℤ-modules, an isomorphism is a
+choice of a map, and bare = inserts no map. Identity of the two written
+expressions is not the reading: for a linear map phi with source V and a
+submodule W of V, the sentence W = phi.ker() compares two submodules of V
+that different expressions denote. Stated in the DSL contract, with the
+controls `spike.E03.no_reverse_inclusion` (ℕ = ℤ is false) and
+`spike.R03.distinct_cyclic` (ℤ/2 = ℤ/4 is false in CyclicModules(ℤ)).
 
 **Subobject ascription.** The source line
 `let W := span_QQ{u₁, u₂} \leq ℚ³ in Mod(QQ)` declares W as a subobject of
@@ -1334,30 +1352,45 @@ the correct statement so that a later recovery does not restore the error.
 | One generic assembly engine with cartesian structure serves every family ([#56 body §9, §13](https://github.com/dzackgarza/lean-categories/issues/56)). | [#56 correction, row 4](https://github.com/dzackgarza/lean-categories/issues/56#issuecomment-6474823452): each family declares its variance. |
 | Global dimension at most one makes the first framing stage sufficient ([#56 comment, the row for global dimension](https://github.com/dzackgarza/lean-categories/issues/56#issuecomment-5219205124)). | [#56 correction, row 5](https://github.com/dzackgarza/lean-categories/issues/56#issuecomment-6474823452): the relation module is then projective, and the second stage is still needed. |
 
-#### Formal-catalogue decisions absent at the formal owner
+#### Formal-catalogue decisions stated at the formal owner
 
-Thirteen decisions of lean-categories #56 have no statement in
+Thirteen decisions of lean-categories #56 had no statement in
 FOUNDATIONS.md, the specifications or the catalogue of lean-categories at
-`7c03f29a`, nor in the leaves specifications at `3000c9d`. Each statement
-below is the smallest correct form of the decision. They are delivered to
-the formal owner in [lean-categories#262](https://github.com/dzackgarza/lean-categories/issues/262), together
-with the formal inputs of the readings restored above.
+`7c03f29a`, nor in the leaves specifications at `3000c9d`. The formal
+owner now states them, with their proofs or sources, in the
+[catalogue-decision addendum of FOUNDATIONS.md](https://github.com/dzackgarza/lean-categories/blob/a0b01d9fb2048cd8141ecf1c71cf192fc234a26a/FOUNDATIONS.md?plain=1#L9683-L10042)
+at `a0b01d9f`. Each statement below is the smallest correct form of the
+decision, and the last column gives its place in the addendum. The formal
+declarations are the work of
+[lean-categories#262](https://github.com/dzackgarza/lean-categories/issues/262).
 
-| Decision | Statement |
+| Decision | Statement | Addendum |
+| --- | --- | --- |
+| Subobject lattices (#56 §10.6, T-21) | Sets and R-modules are well-powered: subobjects of X are its subsets and subobjects of M its submodules. The subsets form a Boolean algebra. For submodules A ≤ C and any B, A+(B∩C) = (A+B)∩C. The submodule lattice is not distributive: for the three lines A, B, C of 𝔽₂², (A+B)∩C = C and (A∩C)+(B∩C) = 0. | [§1](https://github.com/dzackgarza/lean-categories/blob/a0b01d9fb2048cd8141ecf1c71cf192fc234a26a/FOUNDATIONS.md?plain=1#L9699-L9722) |
+| Fields as Euclidean domains (#56 §3, §10.3) | A field K is a Euclidean domain with a = (a/b)·b + 0 for b ≠ 0 (Mathlib `Field.toEuclideanDomain`). This gives a functor from fields to Euclidean domains that is the identity on maps. | [§2](https://github.com/dzackgarza/lean-categories/blob/a0b01d9fb2048cd8141ecf1c71cf192fc234a26a/FOUNDATIONS.md?plain=1#L9724-L9734) |
+| Polynomial, series, matrix and vector families (#56 §4, §9, §13) | Each of R ↦ R[x], R[x₀,…,xₙ], R[[t]], Mat_{m×n}(R) and R^N is a functor on commutative rings by coefficientwise or entrywise transport. Its category of elements is a discrete opfibration over commutative rings, and the opcartesian lift of f: R → S at (R,p) is (R,p) → (S,f_*p). This lift is the coercion `map p to S[x]`. The registered fibrations are those of modules, bilinear forms and quadratic forms. | [§5](https://github.com/dzackgarza/lean-categories/blob/a0b01d9fb2048cd8141ecf1c71cf192fc234a26a/FOUNDATIONS.md?plain=1#L9767-L9789) |
+| Structure on matrices (#56 §4) | Mat_{m×n}(R) is an R-module under entrywise operations. Mat_n(R) is an R-algebra through r ↦ rI, and rI is central. | [§3](https://github.com/dzackgarza/lean-categories/blob/a0b01d9fb2048cd8141ecf1c71cf192fc234a26a/FOUNDATIONS.md?plain=1#L9736-L9742) |
+| Naturality of det and tr (#56 §4, §6, §10.8) | For each ring map f: R → S and M in Mat_n(R), det(f(M)) = f(det M) and tr(f(M)) = f(tr M). | [Proposition 6.1](https://github.com/dzackgarza/lean-categories/blob/a0b01d9fb2048cd8141ecf1c71cf192fc234a26a/FOUNDATIONS.md?plain=1#L9793-L9803) |
+| Characteristic polynomial (#56 §4; §10.1 and §10.6, T-9) | charpoly maps Mat_n(R) to M_n(R) = {p ∈ R[t] : coeff_n p = 1, coeff_k p = 0 for k > n} and commutes with each ring map. M_n is represented by ℤ[a₀,…,aₙ₋₁]. The present subtype of monic polynomials of natural degree n is empty over the zero ring for n > 0, where M_n has one point. | [§7](https://github.com/dzackgarza/lean-categories/blob/a0b01d9fb2048cd8141ecf1c71cf192fc234a26a/FOUNDATIONS.md?plain=1#L9815-L9837) |
+| De Rham algebra (#56 §4, §10.1, §10.7) | Ω•_{S/R} = Λ•_S Ω¹_{S/R} with the unique differential that extends the universal derivation S → Ω¹_{S/R}, satisfies d∘d = 0 and the graded Leibniz rule. It is a differential graded R-algebra with Ω¹_{S/R} in degree one. | [§8](https://github.com/dzackgarza/lean-categories/blob/a0b01d9fb2048cd8141ecf1c71cf192fc234a26a/FOUNDATIONS.md?plain=1#L9839-L9862) |
+| Naturality of the derivative (#56 §10.5, §10.8) | For each ring map f: R → S and p in R[x], (f_*p)′ = f_*(p′) (Mathlib `Polynomial.derivative_map`), and the derivative is R-linear. | [Proposition 6.2](https://github.com/dzackgarza/lean-categories/blob/a0b01d9fb2048cd8141ecf1c71cf192fc234a26a/FOUNDATIONS.md?plain=1#L9805-L9813) |
+| Star rings (#56 §6, §10.1) | Conjugation is the star operation of the star ring ℂ, a ring automorphism of order two that fixes ℝ, and ℝ with the trivial star is a star ring. re z = (z+z̄)/2, im z = (z−z̄)/(2i) and |z|² = z·z̄. | [§4](https://github.com/dzackgarza/lean-categories/blob/a0b01d9fb2048cd8141ecf1c71cf192fc234a26a/FOUNDATIONS.md?plain=1#L9744-L9763) |
+| Schemes over Spec ℤ (#56 §12) | Spec ℤ is terminal in schemes, because a morphism X → Spec ℤ is a ring map ℤ → O_X(X) and exactly one exists. The forgetful functor from schemes over Spec ℤ to schemes is an isomorphism of categories. | [Proposition 9.1](https://github.com/dzackgarza/lean-categories/blob/a0b01d9fb2048cd8141ecf1c71cf192fc234a26a/FOUNDATIONS.md?plain=1#L9868-L9876) |
+| Projective space over a base (#56 §12) | ℙⁿ_S is the pullback of ℙⁿ_ℤ along S → Spec ℤ. | [Definition 9.2 and Proposition 9.3](https://github.com/dzackgarza/lean-categories/blob/a0b01d9fb2048cd8141ecf1c71cf192fc234a26a/FOUNDATIONS.md?plain=1#L9878-L9892) |
+| Uncountable rings (#56 §10.4, §10.6 T-14) | ℂ[x] is uncountable, since it contains ℂ. R[[t]] is uncountable for each nonzero ring R, since ε ↦ Σ εₖtᵏ is an injection of {0,1}^ℕ. The leaves specification states the case of ℝ only. | [Corollary 10.2](https://github.com/dzackgarza/lean-categories/blob/a0b01d9fb2048cd8141ecf1c71cf192fc234a26a/FOUNDATIONS.md?plain=1#L9904-L9910) |
+| Polarization when 2 is injective ([#56 comment, the row for 2 injective](https://github.com/dzackgarza/lean-categories/issues/56#issuecomment-5219205124)) | If multiplication by 2 is injective on W, the polarization Q ↦ b_Q, b_Q(x,y) = Q(x+y)−Q(x)−Q(y), is injective on quadratic maps M → W. Its image is the symmetric forms with b(x,x) ∈ 2W for each x, and such a form has the one refinement Q(x) = b(x,x)/2. Proof: b_Q(x,x) = 2Q(x); conversely, for b(x,x) = 2q(x), 2q(rx) = 2r²q(x) and 2(q(x+y)−q(x)−q(y)) = 2b(x,y). FOUNDATIONS states the cases of 2 invertible and of W = ℤ. | [§11](https://github.com/dzackgarza/lean-categories/blob/a0b01d9fb2048cd8141ecf1c71cf192fc234a26a/FOUNDATIONS.md?plain=1#L9914-L9940) |
+
+The addendum also states the formal inputs of the readings restored above.
+
+| Reading | Formal input in the addendum |
 | --- | --- |
-| Subobject lattices (#56 §10.6, T-21) | Sets and R-modules are well-powered: subobjects of X are its subsets and subobjects of M its submodules. The subsets form a Boolean algebra. For submodules A ≤ C and any B, A+(B∩C) = (A+B)∩C. The submodule lattice is not distributive: for the three lines A, B, C of 𝔽₂², (A+B)∩C = C and (A∩C)+(B∩C) = 0. |
-| Fields as Euclidean domains (#56 §3, §10.3) | A field K is a Euclidean domain with a = (a/b)·b + 0 for b ≠ 0 (Mathlib `Field.toEuclideanDomain`). This gives a functor from fields to Euclidean domains that is the identity on maps. |
-| Polynomial, series, matrix and vector families (#56 §4, §9, §13) | Each of R ↦ R[x], R[x₀,…,xₙ], R[[t]], Mat_{m×n}(R) and R^N is a functor on commutative rings by coefficientwise or entrywise transport. Its category of elements is a discrete opfibration over commutative rings, and the opcartesian lift of f: R → S at (R,p) is (R,p) → (S,f_*p). This lift is the coercion `map p to S[x]`. The registered fibrations are those of modules, bilinear forms and quadratic forms. |
-| Structure on matrices (#56 §4) | Mat_{m×n}(R) is an R-module under entrywise operations. Mat_n(R) is an R-algebra through r ↦ rI, and rI is central. |
-| Naturality of det and tr (#56 §4, §6, §10.8) | For each ring map f: R → S and M in Mat_n(R), det(f(M)) = f(det M) and tr(f(M)) = f(tr M). |
-| Characteristic polynomial (#56 §4; §10.1 and §10.6, T-9) | charpoly maps Mat_n(R) to M_n(R) = {p ∈ R[t] : coeff_n p = 1, coeff_k p = 0 for k > n} and commutes with each ring map. M_n is represented by ℤ[a₀,…,aₙ₋₁]. The present subtype of monic polynomials of natural degree n is empty over the zero ring for n > 0, where M_n has one point. |
-| De Rham algebra (#56 §4, §10.1, §10.7) | Ω•_{S/R} = Λ•_S Ω¹_{S/R} with the unique differential that extends the universal derivation S → Ω¹_{S/R}, satisfies d∘d = 0 and the graded Leibniz rule. It is a differential graded R-algebra with Ω¹_{S/R} in degree one. |
-| Naturality of the derivative (#56 §10.5, §10.8) | For each ring map f: R → S and p in R[x], (f_*p)′ = f_*(p′) (Mathlib `Polynomial.derivative_map`), and the derivative is R-linear. |
-| Star rings (#56 §6, §10.1) | Conjugation is the star operation of the star ring ℂ, a ring automorphism of order two that fixes ℝ, and ℝ with the trivial star is a star ring. re z = (z+z̄)/2, im z = (z−z̄)/(2i) and |z|² = z·z̄. |
-| Schemes over Spec ℤ (#56 §12) | Spec ℤ is terminal in schemes, because a morphism X → Spec ℤ is a ring map ℤ → O_X(X) and exactly one exists. The forgetful functor from schemes over Spec ℤ to schemes is an isomorphism of categories. |
-| Projective space over a base (#56 §12) | ℙⁿ_S is the pullback of ℙⁿ_ℤ along S → Spec ℤ. |
-| Uncountable rings (#56 §10.4, §10.6 T-14) | ℂ[x] is uncountable, since it contains ℂ. R[[t]] is uncountable for each nonzero ring R, since ε ↦ Σ εₖtᵏ is an injection of {0,1}^ℕ. The leaves specification states the case of ℝ only. |
-| Polarization when 2 is injective ([#56 comment, the row for 2 injective](https://github.com/dzackgarza/lean-categories/issues/56#issuecomment-5219205124)) | If multiplication by 2 is injective on W, the polarization Q ↦ b_Q, b_Q(x,y) = Q(x+y)−Q(x)−Q(y), is injective on quadratic maps M → W. Its image is the symmetric forms with b(x,x) ∈ 2W for each x, and such a form has the one refinement Q(x) = b(x,x)/2. Proof: b_Q(x,x) = 2Q(x); conversely, for b(x,x) = 2q(x), 2q(rx) = 2r²q(x) and 2(q(x+y)−q(x)−q(y)) = 2b(x,y). FOUNDATIONS states the cases of 2 invertible and of W = ℤ. |
+| Inclusion between sets | [§12](https://github.com/dzackgarza/lean-categories/blob/a0b01d9fb2048cd8141ecf1c71cf192fc234a26a/FOUNDATIONS.md?plain=1#L9944-L9978): Definition 12.1, Convention 12.2, Remark 12.3 and Example 12.5. The two proof obligations of Convention 12.2 are open at lean-categories#262. |
+| Equality in one category, for two sets | [Lemma 12.4](https://github.com/dzackgarza/lean-categories/blob/a0b01d9fb2048cd8141ecf1c71cf192fc234a26a/FOUNDATIONS.md?plain=1#L9970-L9974) |
+| Ellipses | [§13](https://github.com/dzackgarza/lean-categories/blob/a0b01d9fb2048cd8141ecf1c71cf192fc234a26a/FOUNDATIONS.md?plain=1#L9980-L9996): Definition 13.1, Remark 13.2 and Example 13.3 |
+| A scalar before a set | [§14](https://github.com/dzackgarza/lean-categories/blob/a0b01d9fb2048cd8141ecf1c71cf192fc234a26a/FOUNDATIONS.md?plain=1#L9998-L10016): Definition 14.1, Proposition 14.2 and Example 14.3 |
+| Subobject ascription | [§15](https://github.com/dzackgarza/lean-categories/blob/a0b01d9fb2048cd8141ecf1c71cf192fc234a26a/FOUNDATIONS.md?plain=1#L10018-L10026): Definition 15.1 and Example 15.2 |
+| Polynomial map of affine space | [§16](https://github.com/dzackgarza/lean-categories/blob/a0b01d9fb2048cd8141ecf1c71cf192fc234a26a/FOUNDATIONS.md?plain=1#L10028-L10042): Proposition 16.1 and Example 16.2 |
+| Cardinal of a power-series ring | [Proposition 10.1](https://github.com/dzackgarza/lean-categories/blob/a0b01d9fb2048cd8141ecf1c71cf192fc234a26a/FOUNDATIONS.md?plain=1#L9898-L9902) |
 
 #### Recovery from the operative sources
 

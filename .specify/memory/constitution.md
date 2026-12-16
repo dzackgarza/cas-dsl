@@ -29,7 +29,7 @@ categories must not import later specializations or their implementations.
 A leaf need only know its own mathematical interface and the shared
 binding, not the full ancestry, other native representations or the
 mechanism that composes applicable public operations. See the formal owner's
-[inheritance proposition and generated-diagram calculus](https://github.com/dzackgarza/lean-categories/blob/main/FOUNDATIONS.md#proposition-471-inheritance-by-composition-prop-inheritance-composition).
+[inheritance proposition and generated-diagram calculus](https://github.com/dzackgarza/lean-categories/blob/a0b01d9fb2048cd8141ecf1c71cf192fc234a26a/FOUNDATIONS.md#proposition-471-inheritance-by-composition-prop-inheritance-composition).
 
 **Construct through public mathematical interfaces.** For F:C→D, the
 declared source domain includes the mathematical parameters and selected
@@ -99,8 +99,8 @@ requirements remain binding.
 ### II. Mathematical meaning has one independent authority
 
 The mathematical universe is the one fixed in the research programme's
-[mathematical foundations](https://github.com/dzackgarza/research/blob/main/references/mathematical-theory-foundations.md)
-and formal owner's [FOUNDATIONS.md](https://github.com/dzackgarza/lean-categories/blob/main/FOUNDATIONS.md):
+[mathematical foundations](https://github.com/dzackgarza/research/blob/06cc28e5a7007acbd54b70033956b319e4ddf562/references/mathematical-theory-foundations.md)
+and formal owner's [FOUNDATIONS.md](https://github.com/dzackgarza/lean-categories/blob/a0b01d9fb2048cd8141ecf1c71cf192fc234a26a/FOUNDATIONS.md):
 the universe-stratified (∞,2)-category of ∞-categories, including functor
 categories, mapping objects, natural transformations and their higher cells.
 This is the original semantic interface, within the more general external
@@ -734,4 +734,4 @@ semantic versioning and reconciling affected requirements. When the owner
 corrects an assumption, change the operative source documents and affected
 decisions; do not leave the correction in conversation.
 
-**Version**: 3.16.0 | **Ratified**: 2026-11-28 | **Last Amended**: 2026-12-16
+**Version**: 3.16.1 | **Ratified**: 2026-11-28 | **Last Amended**: 2026-12-17

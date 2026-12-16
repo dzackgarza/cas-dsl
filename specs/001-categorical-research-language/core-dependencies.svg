@@ -39,7 +39,7 @@
 <g id="node2" class="node">
 <title>ai_evaluator_boundary</title>
 <path fill="none" stroke="black" d="M2189.64,-3516.5C2189.64,-3516.5 2022.14,-3516.5 2022.14,-3516.5 2016.14,-3516.5 2010.14,-3510.5 2010.14,-3504.5 2010.14,-3504.5 2010.14,-3492 2010.14,-3492 2010.14,-3486 2016.14,-3480 2022.14,-3480 2022.14,-3480 2189.64,-3480 2189.64,-3480 2195.64,-3480 2201.64,-3486 2201.64,-3492 2201.64,-3492 2201.64,-3504.5 2201.64,-3504.5 2201.64,-3510.5 2195.64,-3516.5 2189.64,-3516.5"/>
-<text xml:space="preserve" text-anchor="middle" x="2105.89" y="-3503" font-family="sans-serif" font-size="10.00">ai#119 and ai#102</text>
+<text xml:space="preserve" text-anchor="middle" x="2105.89" y="-3503" font-family="sans-serif" font-size="10.00">ai 024 T006 and ai 025 T007</text>
 <text xml:space="preserve" text-anchor="middle" x="2105.89" y="-3488.75" font-family="sans-serif" font-size="10.00">Evaluator boundary of constitution VII</text>
 </g>
 <g id="node6" class="node">
@@ -2128,5 +2128,5 @@
 <polygon fill="#596579" stroke="#596579" points="1674.5,-36.29 1663.96,-37.35 1672.86,-43.09 1674.5,-36.29"/>
 </g>
 </g>
-<metadata>specs/001-categorical-research-language/core-dependencies.dot sha256 95cf615a9f60114b4d984ea423d259d56c20f3b7bcdc404ec2a085723635a9c7</metadata>
+<metadata>specs/001-categorical-research-language/core-dependencies.dot sha256 2cc4009753aa7b4d3212969e89cd049943bf2003ea4ed8bcedf37c71334250ff</metadata>
 </svg>

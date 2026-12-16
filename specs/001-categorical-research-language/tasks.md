@@ -12,7 +12,7 @@ The [checked dependency graph](core-dependencies.dot) ([rendering](core-dependen
 
 Each unit's private commit and milestone-push recipes are the existing `just test-commit` and `just test-push`. The task's complete stated mathematical/public acceptance is required in addition; a syntax/source-cap gate cannot replace it. All commands named here identify evaluator-owned checks, never implementer commands or permissions. Preparation, focused, commit, push, broader and final checks execute only through the authorized workflow; the independent evaluator retains exclusive source, selection, execution and verdict authority. Missing generic behavior is repaired in the kernel; mathematical declarations and native algorithms stay at their named owners.
 
-This file is an [itree v1 task document](https://github.com/dzackgarza/itree/blob/e32c566/src/itree/tasks.py). The `prerequisites` of each record are the task's local prerequisites: the local tasks that its description names as prerequisites, the T172 gate, and the local edges of the checked dependency graph. Prerequisites at other repositories stay in the description and in [owner-tasks.md](owner-tasks.md). `speckit-flow assign dzackgarza/cas-dsl` gives the first ready unit and its start command. The title names the owning issue of that unit, which is the first open slice in the order of the [roadmap](https://github.com/dzackgarza/cas-dsl/issues/1). When that issue closes, the planner changes the title to the next open slice; task IDs, order and records stay the same.
+This file is an [itree v1 task document](https://github.com/dzackgarza/itree/blob/e32c566/src/itree/tasks.py). The `prerequisites` of each record are the task's local prerequisites: the local tasks that its description names as prerequisites, the T172 gate, and the local edges of the checked dependency graph. Prerequisites at other repositories stay in the description and in [owner-tasks.md](owner-tasks.md). `speckit-flow assign dzackgarza/cas-dsl` gives the first ready unit and its start command. The title names the owning issue of that unit, which is the first open slice in the order of the [roadmap](https://github.com/dzackgarza/cas-dsl/issues/1). When that issue closes, the planner changes the title to the next open slice; task IDs, order and records stay the same. A task whose description names another owning issue (T185–T189) keeps its acceptance evidence on that issue.
 
 <!-- itree-task-document:v1:start -->
 ## Core transport gate
@@ -33,7 +33,7 @@ Commit check: `just test-commit`. Milestone push check: `just test-push`. Accept
     requirements = ["FR-003","FR-005","FR-009","FR-015","SC-007"]
     evidence = {"pending":"Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
     goals = []
-    description = "**Workflow-owned focused semantic check:** `lake env lean tests/checked/CoreInterfaces.lean`; the fixed validation requirements and the complete acceptance below are cumulative. Consume the initial checked public finite and pointed interfaces in the kernel's existing typed catalogue dependency. **External work:** lean-categories feature010 T001–T003 and T011, by its own formal implementer; contracts002 T001 consumes the same declarations. **Local work:** before this task's own first preparation/build/check, adopt the already published QC000 T009 command/event/context interface at the first native Lean test-file delegation and exact CoreInterfaces check, reusing its reader and ordinary finite-cut publication; run that initial preparation through the released outer-command interface. Include the existing authorized records/timing path in the source guard before its first publication, retain later hook observations as durable pending records, and verify this actual local adoption rather than merely recording an external prerequisite. T171 retains the complete later hook/current-core CI and feedback qualification. Establish the compatible Lean/Mathlib tuple at a lean-categories revision that contains [`LimitEntry.objectNames` and `LimitEntry.objectName?`](https://github.com/dzackgarza/lean-categories/blob/f0e24af08fb2462906ea78861874d52e92677e26/LeanCategories/Catalogue/Registry/Entry.lean), consume the existing ComputationRef with formal010's exact ObjectId extension, and load the actual category/object/map/constructor declarations and their finite-domain hypotheses (including C14's fixed two-point coslice), including finite Core(Sets) isomorphisms with inverse laws and finite cardinal action for the retained regression, and expose them to the direct checked client. Resolve each leg of a loaded registered limit or colimit to its declared shape object by written label through `LimitEntry.objectName?`, never from Lean constructor order or provider return order. **Acceptance:** the client checks the exact source/target types and every constructor argument against its public producer, including the empty-source case. Use the formal010 fixed core obligations: the canonical point is h:1→X, star=id_1 is an arrow and unitElt is its unique carrier element; the element presentation uses the checked public equivalence ev_X(h)=app(h,unitElt) and const_X(x), including both inverse laws and naturality. No private conversion, second constructor ID or additional primitive supplies that correspondence. The initial publication also exposes the existing generic Arrow constructor and source/target/defining-map/square-component APIs, or checked derived bodies grounded in the initial primitives; T010 cannot add a hidden post-freeze primitive. The FinPointed-specific new source publication remains separate until the trial. No hand-authored category/port signature table or native representation is semantic input. **Paths:** lakefile.lean, lake-manifest.json, lean-toolchain, CasElaborator/Catalogue.lean and the focused checked-interface acceptance. **After:** the named formal declarations."
+    description = "**Workflow-owned focused semantic check:** `lake env lean tests/checked/CoreInterfaces.lean`; the fixed validation requirements and the complete acceptance below are cumulative. Consume the initial checked public finite and pointed interfaces in the kernel's existing typed catalogue dependency. **External work:** lean-categories feature010 T001–T003 and T011, by its own formal implementer; contracts002 T001 consumes the same declarations. **Local work:** before this task's own first preparation/build/check, adopt the already published QC000 T009 command/event/context interface at the first native Lean test-file delegation and exact CoreInterfaces check, reusing its reader and ordinary finite-cut publication; run that initial preparation through the released outer-command interface. Include the existing authorized records/timing path in the source guard before its first publication, retain later hook observations as durable pending records, and verify this actual local adoption rather than merely recording an external prerequisite. T171 retains the complete later hook/current-core CI and feedback qualification. Establish the compatible Lean/Mathlib tuple at a lean-categories revision that contains [`LimitEntry.objectNames` and `LimitEntry.objectName?`](https://github.com/dzackgarza/lean-categories/blob/a0b01d9fb2048cd8141ecf1c71cf192fc234a26a/LeanCategories/Catalogue/Registry/Entry.lean), consume the existing ComputationRef with formal010's exact ObjectId extension, and load the actual category/object/map/constructor declarations and their finite-domain hypotheses (including C14's fixed two-point coslice), including finite Core(Sets) isomorphisms with inverse laws and finite cardinal action for the retained regression, and expose them to the direct checked client. Resolve each leg of a loaded registered limit or colimit to its declared shape object by written label through `LimitEntry.objectName?`, never from Lean constructor order or provider return order. **Acceptance:** the client checks the exact source/target types and every constructor argument against its public producer, including the empty-source case. Use the formal010 fixed core obligations: the canonical point is h:1→X, star=id_1 is an arrow and unitElt is its unique carrier element; the element presentation uses the checked public equivalence ev_X(h)=app(h,unitElt) and const_X(x), including both inverse laws and naturality. No private conversion, second constructor ID or additional primitive supplies that correspondence. The initial publication also exposes the existing generic Arrow constructor and source/target/defining-map/square-component APIs, or checked derived bodies grounded in the initial primitives; T010 cannot add a hidden post-freeze primitive. The FinPointed-specific new source publication remains separate until the trial. No hand-authored category/port signature table or native representation is semantic input. **Paths:** lakefile.lean, lake-manifest.json, lean-toolchain, CasElaborator/Catalogue.lean and the focused checked-interface acceptance. **After:** the named formal declarations."
     acceptance = "The complete requirement in the description."
 
 ### Unit 2: T161
@@ -249,7 +249,7 @@ Commit check: `just test-commit`. Milestone push check: `just test-push`. Accept
     requirements = ["FR-003","FR-005","FR-009","FR-015","SC-007"]
     evidence = {"pending":"Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
     goals = []
-    description = "**Workflow-owned focused semantic check:** `lake env lean --run tests/checked/CoreTransport.lean C15` on the final released base; check actual core proofs via `lake env lean tests/checked/CoreCorrectness.lean`. **After:** T169/T170/T171 including T179/T180, formal010 T012, [contract002 T008 at `0d32bab`](https://github.com/dzackgarza/lean-cas-dsl-leaf-contracts/blob/0d32bab853220e08b6dcceec589f0dde65ef2231/specs/002-core-functorial-transport/tasks.md) and the final-core receiving map in [owner-tasks.md](owner-tasks.md#final-core-qualification-receiving-tasks), contract001 T019/contract002 T006, and leaves089 T006 in their existing release order. **Acceptance:** pin and execute the actual compatible B, including every fixed C01–C15 on both required forms/representations where prescribed, the initial cardinal regression, lifecycle, feedback and theorem obligations. Record the exact immutable mathematical, executable, compiler, provider and consumer tuple and independently fixed source/relations as specified in the transport contract. The subsequent separate formal mathematical authors receive B only after this freeze; no preselected C16/C17 mathematics. This task does not close T172; it supplies the final base for new independent trials. Use the existing release/freeze records, not a second service."
+    description = "**Workflow-owned focused semantic check:** `lake env lean --run tests/checked/CoreTransport.lean C15` on the final released base; check actual core proofs via `lake env lean tests/checked/CoreCorrectness.lean`. **After:** T169/T170/T171 including T179/T180, formal010 T012, [contract002 T008 at `c3b1dfc`](https://github.com/dzackgarza/lean-cas-dsl-leaf-contracts/blob/c3b1dfce5795f34a017f38fa40c5f62904389f60/specs/002-core-functorial-transport/tasks.md) and the final-core receiving map in [owner-tasks.md](owner-tasks.md#final-core-qualification-receiving-tasks), contract001 T019/contract002 T006, and leaves089 T006 in their existing release order. **Acceptance:** pin and execute the actual compatible B, including every fixed C01–C15 on both required forms/representations where prescribed, the initial cardinal regression, lifecycle, feedback and theorem obligations. Record the exact immutable mathematical, executable, compiler, provider and consumer tuple and independently fixed source/relations as specified in the transport contract. The subsequent separate formal mathematical authors receive B only after this freeze; no preselected C16/C17 mathematics. This task does not close T172; it supplies the final base for new independent trials. Use the existing release/freeze records, not a second service."
     acceptance = "The complete requirement in the description."
 
 ### Unit independent-final-core-source: T183
@@ -264,7 +264,7 @@ Commit check: `just test-commit`. Milestone push check: `just test-push`. Accept
     requirements = ["FR-003","FR-005","FR-009","FR-015","SC-007"]
     evidence = {"pending":"Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
     goals = []
-    description = "**Workflow-owned focused semantic check:** `lake env lean --run tests/checked/CoreTransport.lean source-check C16`, and complete source-check C16 and C17 before delivery. **Independent author:** a separately allocated protected-source author, not the formal-choice, kernel, contract, old-consumer or native implementer, consumes completed T182 and [formal010 T016 at `f0e24af0`](https://github.com/dzackgarza/lean-categories/blob/f0e24af08fb2462906ea78861874d52e92677e26/specs/010-public-api-functorial-transport/tasks.md)'s separately chosen/published definitions and exact propositions, as mapped in [owner-tasks.md](owner-tasks.md#final-core-qualification-receiving-tasks). Fix the full literal questions, independently justified expected object and nonidentity-arrow relations, all required defining-map/continuation comparisons, exact inputs and author/choice chronology according to C16/C17. Source-check elaborates the real chosen declarations and independently justified relations at their actual types; reject absent choices, wrong endpoints, missing continuation or mismatch to the declared mathematics. No native answers or affected provider implementation determine expectations. Publish only the additive protected source inputs consumed by the already frozen generic driver, never edit the old driver, old fixtures or baseline consumers. Freeze the protected sources; hand off public interface and conformance, not protected answers, before affected native implementation. The formal law proofs and additive public interface/native publication remain required for T184."
+    description = "**Workflow-owned focused semantic check:** `lake env lean --run tests/checked/CoreTransport.lean source-check C16`, and complete source-check C16 and C17 before delivery. **Independent author:** a separately allocated protected-source author, not the formal-choice, kernel, contract, old-consumer or native implementer, consumes completed T182 and [formal010 T016 at `a0b01d9f`](https://github.com/dzackgarza/lean-categories/blob/a0b01d9fb2048cd8141ecf1c71cf192fc234a26a/specs/010-public-api-functorial-transport/tasks.md)'s separately chosen/published definitions and exact propositions, as mapped in [owner-tasks.md](owner-tasks.md#final-core-qualification-receiving-tasks). Fix the full literal questions, independently justified expected object and nonidentity-arrow relations, all required defining-map/continuation comparisons, exact inputs and author/choice chronology according to C16/C17. Source-check elaborates the real chosen declarations and independently justified relations at their actual types; reject absent choices, wrong endpoints, missing continuation or mismatch to the declared mathematics. No native answers or affected provider implementation determine expectations. Publish only the additive protected source inputs consumed by the already frozen generic driver, never edit the old driver, old fixtures or baseline consumers. Freeze the protected sources; hand off public interface and conformance, not protected answers, before affected native implementation. The formal law proofs and additive public interface/native publication remain required for T184."
     acceptance = "The complete requirement in the description."
 
 ### Unit independently-chosen-final-core-integration: T184
@@ -279,7 +279,7 @@ Commit check: `just test-commit`. Milestone push check: `just test-push`. Accept
     requirements = ["FR-003","FR-005","FR-009","FR-015","SC-007"]
     evidence = {"pending":"Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
     goals = []
-    description = "**Workflow-owned focused semantic check:** `lake env lean --run tests/checked/CoreTransport.lean C16`; complete both C16/C17 through the same real checked runtime and public session. **After:** T182, T183, [formal010 T017 at `f0e24af0`](https://github.com/dzackgarza/lean-categories/blob/f0e24af08fb2462906ea78861874d52e92677e26/specs/010-public-api-functorial-transport/tasks.md)'s complete checked additive publication for both independently selected additions, [contract002 T009 at `0d32bab`](https://github.com/dzackgarza/lean-cas-dsl-leaf-contracts/blob/0d32bab853220e08b6dcceec589f0dde65ef2231/specs/002-core-functorial-transport/tasks.md) (frozen-interface extension conformance through the unchanged contract), and [leaves089 T007 at `7fb723b`](https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/7fb723b955d30674a4e7b844740c1d03fb78ecc9/specs/089-core-transport-witnesses/tasks.md)'s genuine required new-source native primitives with conformance/publication, as required in [owner-tasks.md](owner-tasks.md#final-core-qualification-receiving-tasks). Workflow-owned independent trial integration: do not modify the protected question/expected relation, old driver or old fixture files. Consume the exact frozen B and its allowed additive extension inputs, unchanged protected questions and actual selected returned maps/continuations; execute C16 without any new primitive and C17 through public structural transport. Check all independently fixed equations and prove no old declarations, kernel/binding, old providers or consumers were accommodated. Verify exact input and publication identity and freeze chronology; if relevant base changes, requalify fixed cases and refreeze B, then commission fresh independent choices and source fixation using the same existing tasks and receiving order. Do not count disclosed regressions as independent evidence. This is separate from C11/C12 and the later T056 trials."
+    description = "**Workflow-owned focused semantic check:** `lake env lean --run tests/checked/CoreTransport.lean C16`; complete both C16/C17 through the same real checked runtime and public session. **After:** T182, T183, [formal010 T017 at `a0b01d9f`](https://github.com/dzackgarza/lean-categories/blob/a0b01d9fb2048cd8141ecf1c71cf192fc234a26a/specs/010-public-api-functorial-transport/tasks.md)'s complete checked additive publication for both independently selected additions, [contract002 T009 at `c3b1dfc`](https://github.com/dzackgarza/lean-cas-dsl-leaf-contracts/blob/c3b1dfce5795f34a017f38fa40c5f62904389f60/specs/002-core-functorial-transport/tasks.md) (frozen-interface extension conformance through the unchanged contract), and [leaves089 T007 at `c754eab`](https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/c754eab63d4ffb783703c3be9e4fe86e844c1caa/specs/089-core-transport-witnesses/tasks.md)'s genuine required new-source native primitives with conformance/publication, as required in [owner-tasks.md](owner-tasks.md#final-core-qualification-receiving-tasks). Workflow-owned independent trial integration: do not modify the protected question/expected relation, old driver or old fixture files. Consume the exact frozen B and its allowed additive extension inputs, unchanged protected questions and actual selected returned maps/continuations; execute C16 without any new primitive and C17 through public structural transport. Check all independently fixed equations and prove no old declarations, kernel/binding, old providers or consumers were accommodated. Verify exact input and publication identity and freeze chronology; if relevant base changes, requalify fixed cases and refreeze B, then commission fresh independent choices and source fixation using the same existing tasks and receiving order. Do not count disclosed regressions as independent evidence. This is separate from C11/C12 and the later T056 trials."
     acceptance = "The complete requirement in the description."
 
 ### Unit 13: T172
@@ -294,8 +294,42 @@ Commit check: `just test-commit`. Milestone push check: `just test-push`. Accept
     requirements = ["FR-003","FR-005","FR-009","FR-015","SC-007"]
     evidence = {"pending":"Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
     goals = []
-    description = "**Workflow-owned focused semantic check:** `lake env lean --run tests/checked/CoreTransport.lean C05`; the fixed validation requirements and the complete acceptance below are cumulative. Complete the mandatory core transport gate. **External work:** formal010 T012, contract002 T008 at `0d32bab`, the one contract001 T019/contracts002 T006 unit for candidate validation and contract publication, then leaves089 T006, in that release order after successful candidate execution. The final-core receiving order is contract002 T008 -> contract001 T019/contract002 T006 -> leaves089 T006 -> T182 -> formal010 T016 at `f0e24af0` -> (formal010 T017 at `f0e24af0`, T183) -> (contract002 T009 at `0d32bab`, leaves089 T007 at `7fb723b`) -> T184 -> leaves089 T008 at `7fb723b` -> T172, as mapped in [owner-tasks.md](owner-tasks.md#final-core-qualification-receiving-tasks). **Local work:** consume the exact `cas-computation/3` base frozen at T182 and T184's permitted additive trial inputs. Execute all fixed C01–C15 and both C16/C17 independent extensions and the existing initial Core(Sets) cardinal transport through the direct runtime and public session; reuse valid evidence only for identical relevant inputs. Check the actual implementation-linked core theorem declarations via tests/checked/CoreCorrectness.lean. Review the actual constructor dependencies for public-only inputs and the actual runtime for forbidden inheritance/packets/replay. **Acceptance:** T160–T171, T179/T180 and T182–T184 and their receiving implementation tasks are complete, general laws are kernel checked at the formal owner, both fixed extension trials, native substitution, C10/C15 cross-engine continuations and genuinely independently chosen C16/C17 trials on the actual final base are valid; the complete checked core runtime proofs and all required real behavior pass. Source caps, empty implementations, unexecuted files, handles-only checks or a list of future owner work cannot close this task. Record the tested release tuple and independent evidence at the existing feature owner. **After:** every preceding core task, explicitly T182–T184, formal010 T012 and [formal010 T016/T017 at `f0e24af0`](https://github.com/dzackgarza/lean-categories/blob/f0e24af08fb2462906ea78861874d52e92677e26/specs/010-public-api-functorial-transport/tasks.md), [contract002 T008/T009 at `0d32bab`](https://github.com/dzackgarza/lean-cas-dsl-leaf-contracts/blob/0d32bab853220e08b6dcceec589f0dde65ef2231/specs/002-core-functorial-transport/tasks.md), [leaves089 T007/T008 at `7fb723b`](https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/7fb723b955d30674a4e7b844740c1d03fb78ecc9/specs/089-core-transport-witnesses/tasks.md), and the complete final-core receiving map in [owner-tasks.md](owner-tasks.md#final-core-qualification-receiving-tasks). **Effect:** only this completed exit unlocks the downstream frontiers below."
+    description = "**Workflow-owned focused semantic check:** `lake env lean --run tests/checked/CoreTransport.lean C05`; the fixed validation requirements and the complete acceptance below are cumulative. Complete the mandatory core transport gate. **External work:** formal010 T012, contract002 T008 at `c3b1dfc`, the one contract001 T019/contracts002 T006 unit for candidate validation and contract publication, then leaves089 T006, in that release order after successful candidate execution. The final-core receiving order is contract002 T008 -> contract001 T019/contract002 T006 -> leaves089 T006 -> T182 -> formal010 T016 at `a0b01d9f` -> (formal010 T017 at `a0b01d9f`, T183) -> (contract002 T009 at `c3b1dfc`, leaves089 T007 at `c754eab`) -> T184 -> leaves089 T008 at `c754eab` -> T172, as mapped in [owner-tasks.md](owner-tasks.md#final-core-qualification-receiving-tasks). **Local work:** consume the exact `cas-computation/3` base frozen at T182 and T184's permitted additive trial inputs. Execute all fixed C01–C15 and both C16/C17 independent extensions and the existing initial Core(Sets) cardinal transport through the direct runtime and public session; reuse valid evidence only for identical relevant inputs. Check the actual implementation-linked core theorem declarations via tests/checked/CoreCorrectness.lean. Review the actual constructor dependencies for public-only inputs and the actual runtime for forbidden inheritance/packets/replay. **Acceptance:** T160–T171, T179/T180 and T182–T184 and their receiving implementation tasks are complete, general laws are kernel checked at the formal owner, both fixed extension trials, native substitution, C10/C15 cross-engine continuations and genuinely independently chosen C16/C17 trials on the actual final base are valid; the complete checked core runtime proofs and all required real behavior pass. Source caps, empty implementations, unexecuted files, handles-only checks or a list of future owner work cannot close this task. Record the tested release tuple and independent evidence at the existing feature owner. **After:** every preceding core task, explicitly T182–T184, formal010 T012 and [formal010 T016/T017 at `a0b01d9f`](https://github.com/dzackgarza/lean-categories/blob/a0b01d9fb2048cd8141ecf1c71cf192fc234a26a/specs/010-public-api-functorial-transport/tasks.md), [contract002 T008/T009 at `c3b1dfc`](https://github.com/dzackgarza/lean-cas-dsl-leaf-contracts/blob/c3b1dfce5795f34a017f38fa40c5f62904389f60/specs/002-core-functorial-transport/tasks.md), [leaves089 T007/T008 at `c754eab`](https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/c754eab63d4ffb783703c3be9e4fe86e844c1caa/specs/089-core-transport-witnesses/tasks.md), and the complete final-core receiving map in [owner-tasks.md](owner-tasks.md#final-core-qualification-receiving-tasks). **Effect:** only this completed exit unlocks the downstream frontiers below."
     acceptance = "The complete requirement in the description."
+
+## Decisions after the core gate
+
+T189 is a planning decision and T188 is a source comparison. Each can change the requirements of later tasks, so both come before M4. Neither is a core task.
+
+### Unit generative-interface-decisions: T189
+
+Paths: .specify/memory/constitution.md, :(glob)specs/001-categorical-research-language/**, docs/generative-interface-research.md, docs/history-index.md
+
+Commit check: `just test-commit`. Milestone push check: `just test-push`. Acceptance: the complete requirement below.
+
+- [ ] T189 id = "T189"
+    order = 18
+    prerequisites = ["T172"]
+    requirements = ["FR-004","FR-005","FR-006","FR-009"]
+    evidence = {"pending":"Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
+    goals = []
+    description = "**Planning assignment for the separately authorized planner.** Owning issue: [#27](https://github.com/dzackgarza/cas-dsl/issues/27); its [correction of 2026-12-11](https://github.com/dzackgarza/cas-dsl/issues/27#issuecomment-7620863213) states the done condition. **Decide:** for each of the seven rows of the table in §9 of #27, record one decision at the authority that the row names. An adopted row links, on #27, the revision of that specification, contract, plan or task list and its independent planning review. A rejected row records, on #27, the mathematical or architectural reason. The rows name constitution VI and the leaf-specs README; category-versions.md; the category-local specs; FR-004/FR-006 and T003; FR-005/FR-009 and contracts/execution.md; contracts/dsl.md; the plan and T057, T067, the structural part of T005, T127–T130 and T140. The planner of lean-cas-dsl-leaves makes the adopted revision of a row whose authority is in that repository. Under each decision every named required instance, original question, protected negative case and independent source workload stays binding, as §9 states. **Preserve the research:** move §1–§8 and §10–§12 of #27 to the Git-tracked note docs/generative-interface-research.md and link it from docs/history-index.md. The algorithm inventory of §10 keeps the computational owners that it names. **After:** T172, the gate before the downstream categories. **Before in list order:** T057, T067, T005, T127–T130 and T140, which the last row names; §9 names their finite core, arrow, functor, slice and base-change workloads at Sets@0/1 as the evidence of an adopted change."
+    acceptance = "Each of the seven rows of §9 of #27 has its decision on #27: the linked revision and independent planning review, or the reason. docs/generative-interface-research.md holds §1–§8 and §10–§12 of #27, and docs/history-index.md links it."
+
+### Unit prior-sage-dsl-comparison: T188
+
+Paths: docs/history-evidence.md, docs/history-index.md, specs/001-categorical-research-language/research.md
+
+Commit check: `just test-commit`. Milestone push check: `just test-push`. Acceptance: the complete requirement below.
+
+- [ ] T188 id = "T188"
+    order = 19
+    prerequisites = ["T172"]
+    requirements = []
+    evidence = {"pending":"Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
+    goals = []
+    description = "Owning issue: [#17](https://github.com/dzackgarza/cas-dsl/issues/17); its section Scope and acceptance is the complete requirement. Compare every contract, fixture and open obligation of the two pinned prototype trees with the current owners. The trees are `dzackgarza/category-specs` at `115f3ffc8e046f9a58f58adb171e0ce28b3136c8` and `dzackgarza/lattice-impl` at `fb6ad96d561f5440a846143cbcd2c2ab8a5dcc89`, with their issue discussions (category-specs #1 with the absorbed #2; lattice-impl #1). The current owners are [#7](https://github.com/dzackgarza/cas-dsl/issues/7)–[#10](https://github.com/dzackgarza/cas-dsl/issues/10) for the transferred consumer acceptance and the constructor and obligation query, lean-categories#252 for formal obligations, sage-extensions#664 for native computational obligations and sage-extensions#109 for the FGP and PID-native decomposition contract. **Record:** (a) the coverage, as paths at the pinned revisions; (b) each item that no current owner covers, with its original statement, hypotheses, witnesses and acceptance evidence, routed to its owner: a formal obligation to lean-categories, an executable contract to the CAS or leaf-contract owner, a reusable native Sage computation to its leaf or to sage-extensions. Link an item that an owner already covers. The record is on #17 and in [docs/history-evidence.md](../../docs/history-evidence.md). The sources are access-controlled: private source stays at an authorized destination. The blob counts 341/340/296 of lean-categories#252 are a byte-level comparison and are not this comparison. Locators: [HISTORY.md](../../HISTORY.md), [docs/history-index.md](../../docs/history-index.md) and Supplement III of [#18](https://github.com/dzackgarza/cas-dsl/issues/18). **After:** T172."
+    acceptance = "#17 and docs/history-evidence.md record the coverage as paths at the two pinned revisions. Each item that no current owner covers is at its owner with its original statement, hypotheses, witnesses and acceptance evidence, and #17 links it."
 
 ## M4 prerequisite interfaces
 
@@ -306,7 +340,7 @@ Paths: lakefile.lean, lake-manifest.json, tests/checked/FiniteMonoInterfaces.lea
 Commit check: `just test-commit`. Milestone push check: `just test-push`.
 
 - [ ] T174 id = "T174"
-    order = 18
+    order = 20
     prerequisites = ["T172"]
     requirements = []
     evidence = {"pending":"Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -321,7 +355,7 @@ Paths: lakefile.lean, lake-manifest.json, tests/checked/FiniteFactorInterfaces.l
 Commit check: `just test-commit`. Milestone push check: `just test-push`.
 
 - [ ] T175 id = "T175"
-    order = 19
+    order = 21
     prerequisites = ["T172","T174"]
     requirements = []
     evidence = {"pending":"Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -335,12 +369,12 @@ Every publication below requires T172 and its own exact inputs. Schedule it when
 
 | Public input family | Formal children | Native children | First consumer in this plan |
 |---|---|---|---|
-| [Selected finite extents, core squares and predicate evaluation](https://github.com/dzackgarza/lean-categories/blob/f0e24af08fb2462906ea78861874d52e92677e26/specs/010-public-api-functorial-transport/declaration-producers.md#selected-predicate-inputs) | [005-catalogue-foundation-and-release T195, T196, T197](https://github.com/dzackgarza/lean-categories/blob/f0e24af08fb2462906ea78861874d52e92677e26/specs/005-catalogue-foundation-and-release/tasks.md) | [001-sets T025, T026, T027](https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/7fb723b955d30674a4e7b844740c1d03fb78ecc9/specs/001-sets/tasks.md) | [T004 cat.sets@0](owner-tasks.md#t004) |
-| [Elementary scalar, module and supplied-map inputs](https://github.com/dzackgarza/lean-categories/blob/f0e24af08fb2462906ea78861874d52e92677e26/specs/010-public-api-functorial-transport/declaration-producers.md#selected-linear-inputs) | [009-algebraic-category-catalogue T174, T175, T176](https://github.com/dzackgarza/lean-categories/blob/f0e24af08fb2462906ea78861874d52e92677e26/specs/009-algebraic-category-catalogue/tasks.md) | [025-modules-r T010, T011, T012](https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/7fb723b955d30674a4e7b844740c1d03fb78ecc9/specs/025-modules-r/tasks.md) | [T032 cat.sets@3](owner-tasks.md#t032) |
-| [Selected kernels, images, spans and rank comparisons](https://github.com/dzackgarza/lean-categories/blob/f0e24af08fb2462906ea78861874d52e92677e26/specs/010-public-api-functorial-transport/declaration-producers.md#selected-module-constructions) | [009-algebraic-category-catalogue T177, T178, T179](https://github.com/dzackgarza/lean-categories/blob/f0e24af08fb2462906ea78861874d52e92677e26/specs/009-algebraic-category-catalogue/tasks.md) | [025-modules-r T013, T014, T015](https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/7fb723b955d30674a4e7b844740c1d03fb78ecc9/specs/025-modules-r/tasks.md) | [T032 cat.sets@3](owner-tasks.md#t032) |
-| [Basic fixed-value and variable-value formed inputs](https://github.com/dzackgarza/lean-categories/blob/f0e24af08fb2462906ea78861874d52e92677e26/specs/010-public-api-functorial-transport/declaration-producers.md#selected-bilinear-inputs) | [003-arithmetic-lattice-foundations T102, T103, T104](https://github.com/dzackgarza/lean-categories/blob/f0e24af08fb2462906ea78861874d52e92677e26/specs/003-arithmetic-lattice-foundations/tasks.md) | [031-bil-wform T010, T011, T012](https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/7fb723b955d30674a4e7b844740c1d03fb78ecc9/specs/031-bil-wform/tasks.md) | [T032 cat.sets@3](owner-tasks.md#t032) |
-| [Finite ordered folds, commutative folds and powers](https://github.com/dzackgarza/lean-categories/blob/f0e24af08fb2462906ea78861874d52e92677e26/specs/010-public-api-functorial-transport/declaration-producers.md#selected-folds) | [005-catalogue-foundation-and-release T198, T199, T200](https://github.com/dzackgarza/lean-categories/blob/f0e24af08fb2462906ea78861874d52e92677e26/specs/005-catalogue-foundation-and-release/tasks.md) | [021-commutative-monoids T004, T005, T006](https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/7fb723b955d30674a4e7b844740c1d03fb78ecc9/specs/021-commutative-monoids/tasks.md) | [T019 cat.monoids@0](owner-tasks.md#t019) |
-| [Normalized gcd on exact scalar and polynomial inputs](https://github.com/dzackgarza/lean-categories/blob/f0e24af08fb2462906ea78861874d52e92677e26/specs/010-public-api-functorial-transport/declaration-producers.md#selected-divisibility) | [005-catalogue-foundation-and-release T201, T202, T203](https://github.com/dzackgarza/lean-categories/blob/f0e24af08fb2462906ea78861874d52e92677e26/specs/005-catalogue-foundation-and-release/tasks.md) | [021-commutative-monoids T007, T008, T009](https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/7fb723b955d30674a4e7b844740c1d03fb78ecc9/specs/021-commutative-monoids/tasks.md) | [T028 cat.commutative_monoids@0](owner-tasks.md#t028) |
+| [Selected finite extents, core squares and predicate evaluation](https://github.com/dzackgarza/lean-categories/blob/a0b01d9fb2048cd8141ecf1c71cf192fc234a26a/specs/010-public-api-functorial-transport/declaration-producers.md#selected-predicate-inputs) | [005-catalogue-foundation-and-release T195, T196, T197](https://github.com/dzackgarza/lean-categories/blob/a0b01d9fb2048cd8141ecf1c71cf192fc234a26a/specs/005-catalogue-foundation-and-release/tasks.md) | [001-sets T025, T026, T027](https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/c754eab63d4ffb783703c3be9e4fe86e844c1caa/specs/001-sets/tasks.md) | [T004 cat.sets@0](owner-tasks.md#t004) |
+| [Elementary scalar, module and supplied-map inputs](https://github.com/dzackgarza/lean-categories/blob/a0b01d9fb2048cd8141ecf1c71cf192fc234a26a/specs/010-public-api-functorial-transport/declaration-producers.md#selected-linear-inputs) | [009-algebraic-category-catalogue T174, T175, T176](https://github.com/dzackgarza/lean-categories/blob/a0b01d9fb2048cd8141ecf1c71cf192fc234a26a/specs/009-algebraic-category-catalogue/tasks.md) | [025-modules-r T010, T011, T012](https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/c754eab63d4ffb783703c3be9e4fe86e844c1caa/specs/025-modules-r/tasks.md) | [T032 cat.sets@3](owner-tasks.md#t032) |
+| [Selected kernels, images, spans and rank comparisons](https://github.com/dzackgarza/lean-categories/blob/a0b01d9fb2048cd8141ecf1c71cf192fc234a26a/specs/010-public-api-functorial-transport/declaration-producers.md#selected-module-constructions) | [009-algebraic-category-catalogue T177, T178, T179](https://github.com/dzackgarza/lean-categories/blob/a0b01d9fb2048cd8141ecf1c71cf192fc234a26a/specs/009-algebraic-category-catalogue/tasks.md) | [025-modules-r T013, T014, T015](https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/c754eab63d4ffb783703c3be9e4fe86e844c1caa/specs/025-modules-r/tasks.md) | [T032 cat.sets@3](owner-tasks.md#t032) |
+| [Basic fixed-value and variable-value formed inputs](https://github.com/dzackgarza/lean-categories/blob/a0b01d9fb2048cd8141ecf1c71cf192fc234a26a/specs/010-public-api-functorial-transport/declaration-producers.md#selected-bilinear-inputs) | [003-arithmetic-lattice-foundations T102, T103, T104](https://github.com/dzackgarza/lean-categories/blob/a0b01d9fb2048cd8141ecf1c71cf192fc234a26a/specs/003-arithmetic-lattice-foundations/tasks.md) | [031-bil-wform T010, T011, T012](https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/c754eab63d4ffb783703c3be9e4fe86e844c1caa/specs/031-bil-wform/tasks.md) | [T032 cat.sets@3](owner-tasks.md#t032) |
+| [Finite ordered folds, commutative folds and powers](https://github.com/dzackgarza/lean-categories/blob/a0b01d9fb2048cd8141ecf1c71cf192fc234a26a/specs/010-public-api-functorial-transport/declaration-producers.md#selected-folds) | [005-catalogue-foundation-and-release T198, T199, T200](https://github.com/dzackgarza/lean-categories/blob/a0b01d9fb2048cd8141ecf1c71cf192fc234a26a/specs/005-catalogue-foundation-and-release/tasks.md) | [021-commutative-monoids T004, T005, T006](https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/c754eab63d4ffb783703c3be9e4fe86e844c1caa/specs/021-commutative-monoids/tasks.md) | [T019 cat.monoids@0](owner-tasks.md#t019) |
+| [Normalized gcd on exact scalar and polynomial inputs](https://github.com/dzackgarza/lean-categories/blob/a0b01d9fb2048cd8141ecf1c71cf192fc234a26a/specs/010-public-api-functorial-transport/declaration-producers.md#selected-divisibility) | [005-catalogue-foundation-and-release T201, T202, T203](https://github.com/dzackgarza/lean-categories/blob/a0b01d9fb2048cd8141ecf1c71cf192fc234a26a/specs/005-catalogue-foundation-and-release/tasks.md) | [021-commutative-monoids T007, T008, T009](https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/c754eab63d4ffb783703c3be9e4fe86e844c1caa/specs/021-commutative-monoids/tasks.md) | [T028 cat.commutative_monoids@0](owner-tasks.md#t028) |
 
 The row-specific declarations, prerequisites and fixed propositions are in [owner-tasks.md](owner-tasks.md). These complete narrow public interfaces do not close their surrounding category versions.
 
@@ -357,7 +391,7 @@ Paths: lakefile.lean, lake-manifest.json, lean-toolchain, :(glob)CasElaborator/*
 Commit check: `just test-commit`. Milestone push check: `just test-push`. Acceptance: the complete requirement below.
 
 - [ ] T004 id = "T004"
-    order = 20
+    order = 22
     prerequisites = ["T172"]
     requirements = []
     evidence = {"pending":"Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -372,7 +406,7 @@ Paths: lakefile.lean, lake-manifest.json, lean-toolchain, :(glob)CasElaborator/*
 Commit check: `just test-commit`. Milestone push check: `just test-push`. Acceptance: the complete requirement below.
 
 - [ ] T057 id = "T057"
-    order = 21
+    order = 23
     prerequisites = ["T172"]
     requirements = []
     evidence = {"pending":"Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -387,7 +421,7 @@ Paths: lakefile.lean, lake-manifest.json, lean-toolchain, :(glob)CasElaborator/*
 Commit check: `just test-commit`. Milestone push check: `just test-push`. Acceptance: the complete requirement below.
 
 - [ ] T013 id = "T013"
-    order = 22
+    order = 24
     prerequisites = ["T172","T174","T175"]
     requirements = ["FR-003","FR-004","FR-007"]
     evidence = {"pending":"Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -402,7 +436,7 @@ Paths: lakefile.lean, lake-manifest.json, lean-toolchain, :(glob)CasElaborator/*
 Commit check: `just test-commit`. Milestone push check: `just test-push`. Acceptance: the complete requirement below.
 
 - [ ] T058 id = "T058"
-    order = 23
+    order = 25
     prerequisites = ["T172"]
     requirements = []
     evidence = {"pending":"Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -417,7 +451,7 @@ Paths: lakefile.lean, lake-manifest.json, lean-toolchain, :(glob)CasElaborator/*
 Commit check: `just test-commit`. Milestone push check: `just test-push`. Acceptance: the complete requirement below.
 
 - [ ] T059 id = "T059"
-    order = 24
+    order = 26
     prerequisites = ["T172"]
     requirements = []
     evidence = {"pending":"Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -432,7 +466,7 @@ Paths: lakefile.lean, lake-manifest.json, lean-toolchain, :(glob)CasElaborator/*
 Commit check: `just test-commit`. Milestone push check: `just test-push`. Acceptance: the complete requirement below.
 
 - [ ] T060 id = "T060"
-    order = 25
+    order = 27
     prerequisites = ["T172"]
     requirements = []
     evidence = {"pending":"Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -447,7 +481,7 @@ Paths: lakefile.lean, lake-manifest.json, lean-toolchain, :(glob)CasElaborator/*
 Commit check: `just test-commit`. Milestone push check: `just test-push`. Acceptance: the complete requirement below.
 
 - [ ] T005 id = "T005"
-    order = 26
+    order = 28
     prerequisites = ["T172"]
     requirements = []
     evidence = {"pending":"Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -462,7 +496,7 @@ Paths: lakefile.lean, lake-manifest.json, lean-toolchain, :(glob)CasElaborator/*
 Commit check: `just test-commit`. Milestone push check: `just test-push`. Acceptance: the complete requirement below.
 
 - [ ] T006 id = "T006"
-    order = 27
+    order = 29
     prerequisites = ["T172"]
     requirements = []
     evidence = {"pending":"Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -477,7 +511,7 @@ Paths: lakefile.lean, lake-manifest.json, lean-toolchain, :(glob)CasElaborator/*
 Commit check: `just test-commit`. Milestone push check: `just test-push`. Acceptance: the complete requirement below.
 
 - [ ] T007 id = "T007"
-    order = 28
+    order = 30
     prerequisites = ["T172","T174","T175","T004","T057","T013"]
     requirements = []
     evidence = {"pending":"Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -492,7 +526,7 @@ Paths: lakefile.lean, lake-manifest.json, lean-toolchain, :(glob)CasElaborator/*
 Commit check: `just test-commit`. Milestone push check: `just test-push`. Acceptance: the complete requirement below.
 
 - [ ] T011 id = "T011"
-    order = 29
+    order = 31
     prerequisites = ["T172"]
     requirements = []
     evidence = {"pending":"Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -507,7 +541,7 @@ Paths: lakefile.lean, lake-manifest.json, lean-toolchain, :(glob)CasElaborator/*
 Commit check: `just test-commit`. Milestone push check: `just test-push`. Acceptance: the complete requirement below.
 
 - [ ] T014 id = "T014"
-    order = 30
+    order = 32
     prerequisites = ["T172"]
     requirements = ["FR-003","FR-004","FR-007"]
     evidence = {"pending":"Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -522,7 +556,7 @@ Paths: lakefile.lean, lake-manifest.json, lean-toolchain, :(glob)CasElaborator/*
 Commit check: `just test-commit`. Milestone push check: `just test-push`. Acceptance: the complete requirement below.
 
 - [ ] T127 id = "T127"
-    order = 31
+    order = 33
     prerequisites = ["T172","T174","T175"]
     requirements = ["FR-003","FR-004","FR-007"]
     evidence = {"pending":"Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -537,7 +571,7 @@ Paths: lakefile.lean, lake-manifest.json, lean-toolchain, :(glob)CasElaborator/*
 Commit check: `just test-commit`. Milestone push check: `just test-push`. Acceptance: the complete requirement below.
 
 - [ ] T128 id = "T128"
-    order = 32
+    order = 34
     prerequisites = ["T172"]
     requirements = ["FR-003","FR-004","FR-007"]
     evidence = {"pending":"Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -552,7 +586,7 @@ Paths: lakefile.lean, lake-manifest.json, lean-toolchain, :(glob)CasElaborator/*
 Commit check: `just test-commit`. Milestone push check: `just test-push`. Acceptance: the complete requirement below.
 
 - [ ] T129 id = "T129"
-    order = 33
+    order = 35
     prerequisites = ["T172"]
     requirements = ["FR-003","FR-004","FR-007"]
     evidence = {"pending":"Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -567,7 +601,7 @@ Paths: lakefile.lean, lake-manifest.json, lean-toolchain, :(glob)CasElaborator/*
 Commit check: `just test-commit`. Milestone push check: `just test-push`. Acceptance: the complete requirement below.
 
 - [ ] T130 id = "T130"
-    order = 34
+    order = 36
     prerequisites = ["T172"]
     requirements = ["FR-003","FR-004","FR-005","FR-010"]
     evidence = {"pending":"Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -582,7 +616,7 @@ Paths: lakefile.lean, lake-manifest.json, lean-toolchain, :(glob)CasElaborator/*
 Commit check: `just test-commit`. Milestone push check: `just test-push`. Acceptance: the complete requirement below.
 
 - [ ] T156 id = "T156"
-    order = 35
+    order = 37
     prerequisites = ["T172"]
     requirements = ["FR-003","FR-004","FR-005","FR-007"]
     evidence = {"pending":"Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -597,7 +631,7 @@ Paths: lakefile.lean, lake-manifest.json, lean-toolchain, :(glob)CasElaborator/*
 Commit check: `just test-commit`. Milestone push check: `just test-push`. Acceptance: the complete requirement below.
 
 - [ ] T131 id = "T131"
-    order = 36
+    order = 38
     prerequisites = ["T172"]
     requirements = ["FR-003","FR-004","FR-007"]
     evidence = {"pending":"Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -612,7 +646,7 @@ Paths: lakefile.lean, lake-manifest.json, lean-toolchain, :(glob)CasElaborator/*
 Commit check: `just test-commit`. Milestone push check: `just test-push`. Acceptance: the complete requirement below.
 
 - [ ] T132 id = "T132"
-    order = 37
+    order = 39
     prerequisites = ["T172"]
     requirements = ["FR-003","FR-004","FR-007"]
     evidence = {"pending":"Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -627,7 +661,7 @@ Paths: lakefile.lean, lake-manifest.json, lean-toolchain, :(glob)CasElaborator/*
 Commit check: `just test-commit`. Milestone push check: `just test-push`. Acceptance: the complete requirement below.
 
 - [ ] T133 id = "T133"
-    order = 38
+    order = 40
     prerequisites = ["T172"]
     requirements = ["FR-003","FR-004","FR-007"]
     evidence = {"pending":"Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -642,7 +676,7 @@ Paths: lakefile.lean, lake-manifest.json, lean-toolchain, :(glob)CasElaborator/*
 Commit check: `just test-commit`. Milestone push check: `just test-push`. Acceptance: the complete requirement below.
 
 - [ ] T134 id = "T134"
-    order = 39
+    order = 41
     prerequisites = ["T172"]
     requirements = ["FR-003","FR-004","FR-007"]
     evidence = {"pending":"Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -657,7 +691,7 @@ Paths: lakefile.lean, lake-manifest.json, lean-toolchain, :(glob)CasElaborator/*
 Commit check: `just test-commit`. Milestone push check: `just test-push`. Acceptance: the complete requirement below.
 
 - [ ] T135 id = "T135"
-    order = 40
+    order = 42
     prerequisites = ["T172","T174","T175"]
     requirements = ["FR-003","FR-004","FR-007"]
     evidence = {"pending":"Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -672,7 +706,7 @@ Paths: lakefile.lean, lake-manifest.json, lean-toolchain, :(glob)CasElaborator/*
 Commit check: `just test-commit`. Milestone push check: `just test-push`. Acceptance: the complete requirement below.
 
 - [ ] T136 id = "T136"
-    order = 41
+    order = 43
     prerequisites = ["T172"]
     requirements = ["FR-003","FR-004","FR-005","FR-006","FR-007"]
     evidence = {"pending":"Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -689,7 +723,7 @@ Paths: lakefile.lean, lake-manifest.json, lean-toolchain, :(glob)CasElaborator/*
 Commit check: `just test-commit`. Milestone push check: `just test-push`. Acceptance: the complete requirement below.
 
 - [ ] T010 id = "T010"
-    order = 42
+    order = 44
     prerequisites = ["T172"]
     requirements = []
     evidence = {"pending":"Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -704,7 +738,7 @@ Paths: lakefile.lean, lake-manifest.json, lean-toolchain, :(glob)CasElaborator/*
 Commit check: `just test-commit`. Milestone push check: `just test-push`. Acceptance: the complete requirement below.
 
 - [ ] T159 id = "T159"
-    order = 43
+    order = 45
     prerequisites = ["T172"]
     requirements = ["FR-003","FR-004","FR-005","FR-010"]
     evidence = {"pending":"Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -719,7 +753,7 @@ Paths: lakefile.lean, lake-manifest.json, lean-toolchain, :(glob)CasElaborator/*
 Commit check: `just test-commit`. Milestone push check: `just test-push`. Acceptance: the complete requirement below.
 
 - [ ] T008 id = "T008"
-    order = 44
+    order = 46
     prerequisites = ["T172"]
     requirements = []
     evidence = {"pending":"Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -734,7 +768,7 @@ Paths: lakefile.lean, lake-manifest.json, lean-toolchain, :(glob)CasElaborator/*
 Commit check: `just test-commit`. Milestone push check: `just test-push`. Acceptance: the complete requirement below.
 
 - [ ] T009 id = "T009"
-    order = 45
+    order = 47
     prerequisites = ["T172"]
     requirements = ["FR-004","FR-005"]
     evidence = {"pending":"Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -749,7 +783,7 @@ Paths: lakefile.lean, lake-manifest.json, lean-toolchain, :(glob)CasElaborator/*
 Commit check: `just test-commit`. Milestone push check: `just test-push`. Acceptance: the complete requirement below.
 
 - [ ] T061 id = "T061"
-    order = 46
+    order = 48
     prerequisites = ["T172"]
     requirements = ["FR-003","FR-004","FR-007"]
     evidence = {"pending":"Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -764,7 +798,7 @@ Paths: lakefile.lean, lake-manifest.json, lean-toolchain, :(glob)CasElaborator/*
 Commit check: `just test-commit`. Milestone push check: `just test-push`. Acceptance: the complete requirement below.
 
 - [ ] T158 id = "T158"
-    order = 47
+    order = 49
     prerequisites = ["T172"]
     requirements = []
     evidence = {"pending":"Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -779,7 +813,7 @@ Paths: lakefile.lean, lake-manifest.json, lean-toolchain, :(glob)CasElaborator/*
 Commit check: `just test-commit`. Milestone push check: `just test-push`. Acceptance: the complete requirement below.
 
 - [ ] T062 id = "T062"
-    order = 48
+    order = 50
     prerequisites = ["T172"]
     requirements = ["FR-003","FR-004","FR-007"]
     evidence = {"pending":"Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -794,7 +828,7 @@ Paths: lakefile.lean, lake-manifest.json, lean-toolchain, :(glob)CasElaborator/*
 Commit check: `just test-commit`. Milestone push check: `just test-push`. Acceptance: the complete requirement below.
 
 - [ ] T015 id = "T015"
-    order = 49
+    order = 51
     prerequisites = ["T172"]
     requirements = ["FR-003","FR-004","FR-007"]
     evidence = {"pending":"Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -809,7 +843,7 @@ Paths: lakefile.lean, lake-manifest.json, lean-toolchain, :(glob)CasElaborator/*
 Commit check: `just test-commit`. Milestone push check: `just test-push`. Acceptance: the complete requirement below.
 
 - [ ] T016 id = "T016"
-    order = 50
+    order = 52
     prerequisites = ["T172"]
     requirements = ["FR-003","FR-004","FR-007"]
     evidence = {"pending":"Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -824,7 +858,7 @@ Paths: lakefile.lean, lake-manifest.json, lean-toolchain, :(glob)CasElaborator/*
 Commit check: `just test-commit`. Milestone push check: `just test-push`. Acceptance: the complete requirement below.
 
 - [ ] T070 id = "T070"
-    order = 51
+    order = 53
     prerequisites = ["T172"]
     requirements = []
     evidence = {"pending":"Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -839,7 +873,7 @@ Paths: lakefile.lean, lake-manifest.json, lean-toolchain, :(glob)CasElaborator/*
 Commit check: `just test-commit`. Milestone push check: `just test-push`. Acceptance: the complete requirement below.
 
 - [ ] T012 id = "T012"
-    order = 52
+    order = 54
     prerequisites = ["T172"]
     requirements = []
     evidence = {"pending":"Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -854,7 +888,7 @@ Paths: lakefile.lean, lake-manifest.json, lean-toolchain, :(glob)CasElaborator/*
 Commit check: `just test-commit`. Milestone push check: `just test-push`. Acceptance: the complete requirement below.
 
 - [ ] T069 id = "T069"
-    order = 53
+    order = 55
     prerequisites = ["T172"]
     requirements = []
     evidence = {"pending":"Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -869,7 +903,7 @@ Paths: lakefile.lean, lake-manifest.json, lean-toolchain, :(glob)CasElaborator/*
 Commit check: `just test-commit`. Milestone push check: `just test-push`. Acceptance: the complete requirement below.
 
 - [ ] T017 id = "T017"
-    order = 54
+    order = 56
     prerequisites = ["T172"]
     requirements = []
     evidence = {"pending":"Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -884,7 +918,7 @@ Paths: lakefile.lean, lake-manifest.json, lean-toolchain, :(glob)CasElaborator/*
 Commit check: `just test-commit`. Milestone push check: `just test-push`. Acceptance: the complete requirement below.
 
 - [ ] T018 id = "T018"
-    order = 55
+    order = 57
     prerequisites = ["T172"]
     requirements = []
     evidence = {"pending":"Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -899,7 +933,7 @@ Paths: lakefile.lean, lake-manifest.json, lean-toolchain, :(glob)CasElaborator/*
 Commit check: `just test-commit`. Milestone push check: `just test-push`. Acceptance: the complete requirement below.
 
 - [ ] T019 id = "T019"
-    order = 56
+    order = 58
     prerequisites = ["T172"]
     requirements = []
     evidence = {"pending":"Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -914,7 +948,7 @@ Paths: lakefile.lean, lake-manifest.json, lean-toolchain, :(glob)CasElaborator/*
 Commit check: `just test-commit`. Milestone push check: `just test-push`. Acceptance: the complete requirement below.
 
 - [ ] T020 id = "T020"
-    order = 57
+    order = 59
     prerequisites = ["T172"]
     requirements = ["FR-003","FR-004","FR-005","FR-007"]
     evidence = {"pending":"Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -929,7 +963,7 @@ Paths: lakefile.lean, lake-manifest.json, lean-toolchain, :(glob)CasElaborator/*
 Commit check: `just test-commit`. Milestone push check: `just test-push`. Acceptance: the complete requirement below.
 
 - [ ] T157 id = "T157"
-    order = 58
+    order = 60
     prerequisites = ["T172"]
     requirements = []
     evidence = {"pending":"Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -944,7 +978,7 @@ Paths: lakefile.lean, lake-manifest.json, lean-toolchain, :(glob)CasElaborator/*
 Commit check: `just test-commit`. Milestone push check: `just test-push`. Acceptance: the complete requirement below.
 
 - [ ] T021 id = "T021"
-    order = 59
+    order = 61
     prerequisites = ["T172"]
     requirements = []
     evidence = {"pending":"Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -959,7 +993,7 @@ Paths: lakefile.lean, lake-manifest.json, lean-toolchain, :(glob)CasElaborator/*
 Commit check: `just test-commit`. Milestone push check: `just test-push`. Acceptance: the complete requirement below.
 
 - [ ] T022 id = "T022"
-    order = 60
+    order = 62
     prerequisites = ["T172"]
     requirements = []
     evidence = {"pending":"Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -974,7 +1008,7 @@ Paths: lakefile.lean, lake-manifest.json, lean-toolchain, :(glob)CasElaborator/*
 Commit check: `just test-commit`. Milestone push check: `just test-push`. Acceptance: the complete requirement below.
 
 - [ ] T023 id = "T023"
-    order = 61
+    order = 63
     prerequisites = ["T172"]
     requirements = []
     evidence = {"pending":"Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -989,7 +1023,7 @@ Paths: lakefile.lean, lake-manifest.json, lean-toolchain, :(glob)CasElaborator/*
 Commit check: `just test-commit`. Milestone push check: `just test-push`. Acceptance: the complete requirement below.
 
 - [ ] T024 id = "T024"
-    order = 62
+    order = 64
     prerequisites = ["T172"]
     requirements = []
     evidence = {"pending":"Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -1004,7 +1038,7 @@ Paths: lakefile.lean, lake-manifest.json, lean-toolchain, :(glob)CasElaborator/*
 Commit check: `just test-commit`. Milestone push check: `just test-push`. Acceptance: the complete requirement below.
 
 - [ ] T025 id = "T025"
-    order = 63
+    order = 65
     prerequisites = ["T172"]
     requirements = []
     evidence = {"pending":"Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -1019,7 +1053,7 @@ Paths: lakefile.lean, lake-manifest.json, lean-toolchain, :(glob)CasElaborator/*
 Commit check: `just test-commit`. Milestone push check: `just test-push`. Acceptance: the complete requirement below.
 
 - [ ] T026 id = "T026"
-    order = 64
+    order = 66
     prerequisites = ["T172"]
     requirements = []
     evidence = {"pending":"Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -1034,7 +1068,7 @@ Paths: lakefile.lean, lake-manifest.json, lean-toolchain, :(glob)CasElaborator/*
 Commit check: `just test-commit`. Milestone push check: `just test-push`. Acceptance: the complete requirement below.
 
 - [ ] T027 id = "T027"
-    order = 65
+    order = 67
     prerequisites = ["T172"]
     requirements = []
     evidence = {"pending":"Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -1049,7 +1083,7 @@ Paths: lakefile.lean, lake-manifest.json, lean-toolchain, :(glob)CasElaborator/*
 Commit check: `just test-commit`. Milestone push check: `just test-push`. Acceptance: the complete requirement below.
 
 - [ ] T028 id = "T028"
-    order = 66
+    order = 68
     prerequisites = ["T172"]
     requirements = []
     evidence = {"pending":"Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -1064,7 +1098,7 @@ Paths: lakefile.lean, lake-manifest.json, lean-toolchain, :(glob)CasElaborator/*
 Commit check: `just test-commit`. Milestone push check: `just test-push`. Acceptance: the complete requirement below.
 
 - [ ] T029 id = "T029"
-    order = 67
+    order = 69
     prerequisites = ["T172"]
     requirements = ["FR-003","FR-004","FR-007"]
     evidence = {"pending":"Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -1079,7 +1113,7 @@ Paths: lakefile.lean, lake-manifest.json, lean-toolchain, :(glob)CasElaborator/*
 Commit check: `just test-commit`. Milestone push check: `just test-push`. Acceptance: the complete requirement below.
 
 - [ ] T030 id = "T030"
-    order = 68
+    order = 70
     prerequisites = ["T172"]
     requirements = []
     evidence = {"pending":"Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -1094,7 +1128,7 @@ Paths: lakefile.lean, lake-manifest.json, lean-toolchain, :(glob)CasElaborator/*
 Commit check: `just test-commit`. Milestone push check: `just test-push`. Acceptance: the complete requirement below.
 
 - [ ] T043 id = "T043"
-    order = 69
+    order = 71
     prerequisites = ["T172"]
     requirements = []
     evidence = {"pending":"Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -1109,7 +1143,7 @@ Paths: lakefile.lean, lake-manifest.json, lean-toolchain, :(glob)CasElaborator/*
 Commit check: `just test-commit`. Milestone push check: `just test-push`. Acceptance: the complete requirement below.
 
 - [ ] T044 id = "T044"
-    order = 70
+    order = 72
     prerequisites = ["T172"]
     requirements = []
     evidence = {"pending":"Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -1124,7 +1158,7 @@ Paths: lakefile.lean, lake-manifest.json, lean-toolchain, :(glob)CasElaborator/*
 Commit check: `just test-commit`. Milestone push check: `just test-push`. Acceptance: the complete requirement below.
 
 - [ ] T032 id = "T032"
-    order = 71
+    order = 73
     prerequisites = ["T172"]
     requirements = []
     evidence = {"pending":"Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -1139,7 +1173,7 @@ Paths: lakefile.lean, lake-manifest.json, lean-toolchain, :(glob)CasElaborator/*
 Commit check: `just test-commit`. Milestone push check: `just test-push`. Acceptance: the complete requirement below.
 
 - [ ] T045 id = "T045"
-    order = 72
+    order = 74
     prerequisites = ["T172"]
     requirements = []
     evidence = {"pending":"Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -1154,7 +1188,7 @@ Paths: lakefile.lean, lake-manifest.json, lean-toolchain, :(glob)CasElaborator/*
 Commit check: `just test-commit`. Milestone push check: `just test-push`. Acceptance: the complete requirement below.
 
 - [ ] T071 id = "T071"
-    order = 73
+    order = 75
     prerequisites = ["T172"]
     requirements = []
     evidence = {"pending":"Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -1169,7 +1203,7 @@ Paths: lakefile.lean, lake-manifest.json, lean-toolchain, :(glob)CasElaborator/*
 Commit check: `just test-commit`. Milestone push check: `just test-push`. Acceptance: the complete requirement below.
 
 - [ ] T033 id = "T033"
-    order = 74
+    order = 76
     prerequisites = ["T172"]
     requirements = []
     evidence = {"pending":"Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -1184,7 +1218,7 @@ Paths: lakefile.lean, lake-manifest.json, lean-toolchain, :(glob)CasElaborator/*
 Commit check: `just test-commit`. Milestone push check: `just test-push`. Acceptance: the complete requirement below.
 
 - [ ] T034 id = "T034"
-    order = 75
+    order = 77
     prerequisites = ["T172"]
     requirements = []
     evidence = {"pending":"Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -1199,7 +1233,7 @@ Paths: lakefile.lean, lake-manifest.json, lean-toolchain, :(glob)CasElaborator/*
 Commit check: `just test-commit`. Milestone push check: `just test-push`. Acceptance: the complete requirement below.
 
 - [ ] T065 id = "T065"
-    order = 76
+    order = 78
     prerequisites = ["T172"]
     requirements = []
     evidence = {"pending":"Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -1214,7 +1248,7 @@ Paths: lakefile.lean, lake-manifest.json, lean-toolchain, :(glob)CasElaborator/*
 Commit check: `just test-commit`. Milestone push check: `just test-push`. Acceptance: the complete requirement below.
 
 - [ ] T038 id = "T038"
-    order = 77
+    order = 79
     prerequisites = ["T172"]
     requirements = []
     evidence = {"pending":"Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -1229,7 +1263,7 @@ Paths: lakefile.lean, lake-manifest.json, lean-toolchain, :(glob)CasElaborator/*
 Commit check: `just test-commit`. Milestone push check: `just test-push`. Acceptance: the complete requirement below.
 
 - [ ] T063 id = "T063"
-    order = 78
+    order = 80
     prerequisites = ["T172"]
     requirements = []
     evidence = {"pending":"Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -1244,7 +1278,7 @@ Paths: lakefile.lean, lake-manifest.json, lean-toolchain, :(glob)CasElaborator/*
 Commit check: `just test-commit`. Milestone push check: `just test-push`. Acceptance: the complete requirement below.
 
 - [ ] T097 id = "T097"
-    order = 79
+    order = 81
     prerequisites = ["T172"]
     requirements = []
     evidence = {"pending":"Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -1259,7 +1293,7 @@ Paths: lakefile.lean, lake-manifest.json, lean-toolchain, :(glob)CasElaborator/*
 Commit check: `just test-commit`. Milestone push check: `just test-push`. Acceptance: the complete requirement below.
 
 - [ ] T098 id = "T098"
-    order = 80
+    order = 82
     prerequisites = ["T172"]
     requirements = []
     evidence = {"pending":"Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -1274,7 +1308,7 @@ Paths: lakefile.lean, lake-manifest.json, lean-toolchain, :(glob)CasElaborator/*
 Commit check: `just test-commit`. Milestone push check: `just test-push`. Acceptance: the complete requirement below.
 
 - [ ] T035 id = "T035"
-    order = 81
+    order = 83
     prerequisites = ["T172"]
     requirements = []
     evidence = {"pending":"Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -1289,7 +1323,7 @@ Paths: lakefile.lean, lake-manifest.json, lean-toolchain, :(glob)CasElaborator/*
 Commit check: `just test-commit`. Milestone push check: `just test-push`. Acceptance: the complete requirement below.
 
 - [ ] T036 id = "T036"
-    order = 82
+    order = 84
     prerequisites = ["T172"]
     requirements = []
     evidence = {"pending":"Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -1304,7 +1338,7 @@ Paths: lakefile.lean, lake-manifest.json, lean-toolchain, :(glob)CasElaborator/*
 Commit check: `just test-commit`. Milestone push check: `just test-push`. Acceptance: the complete requirement below.
 
 - [ ] T037 id = "T037"
-    order = 83
+    order = 85
     prerequisites = ["T172"]
     requirements = []
     evidence = {"pending":"Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -1319,7 +1353,7 @@ Paths: lakefile.lean, lake-manifest.json, lean-toolchain, :(glob)CasElaborator/*
 Commit check: `just test-commit`. Milestone push check: `just test-push`. Acceptance: the complete requirement below.
 
 - [ ] T064 id = "T064"
-    order = 84
+    order = 86
     prerequisites = ["T172"]
     requirements = []
     evidence = {"pending":"Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -1334,7 +1368,7 @@ Paths: lakefile.lean, lake-manifest.json, lean-toolchain, :(glob)CasElaborator/*
 Commit check: `just test-commit`. Milestone push check: `just test-push`. Acceptance: the complete requirement below.
 
 - [ ] T154 id = "T154"
-    order = 85
+    order = 87
     prerequisites = ["T172"]
     requirements = ["FR-003","FR-004","FR-005"]
     evidence = {"pending":"Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -1349,7 +1383,7 @@ Paths: lakefile.lean, lake-manifest.json, lean-toolchain, :(glob)CasElaborator/*
 Commit check: `just test-commit`. Milestone push check: `just test-push`. Acceptance: the complete requirement below.
 
 - [ ] T031 id = "T031"
-    order = 86
+    order = 88
     prerequisites = ["T172"]
     requirements = []
     evidence = {"pending":"Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -1364,7 +1398,7 @@ Paths: lakefile.lean, lake-manifest.json, lean-toolchain, :(glob)CasElaborator/*
 Commit check: `just test-commit`. Milestone push check: `just test-push`. Acceptance: the complete requirement below.
 
 - [ ] T067 id = "T067"
-    order = 87
+    order = 89
     prerequisites = ["T172"]
     requirements = []
     evidence = {"pending":"Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -1379,7 +1413,7 @@ Paths: lakefile.lean, lake-manifest.json, lean-toolchain, :(glob)CasElaborator/*
 Commit check: `just test-commit`. Milestone push check: `just test-push`. Acceptance: the complete requirement below.
 
 - [ ] T068 id = "T068"
-    order = 88
+    order = 90
     prerequisites = ["T172"]
     requirements = ["FR-004","FR-005","FR-006"]
     evidence = {"pending":"Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -1394,7 +1428,7 @@ Paths: lakefile.lean, lake-manifest.json, lean-toolchain, :(glob)CasElaborator/*
 Commit check: `just test-commit`. Milestone push check: `just test-push`. Acceptance: the complete requirement below.
 
 - [ ] T079 id = "T079"
-    order = 89
+    order = 91
     prerequisites = ["T172"]
     requirements = []
     evidence = {"pending":"Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -1409,7 +1443,7 @@ Paths: lakefile.lean, lake-manifest.json, lean-toolchain, :(glob)CasElaborator/*
 Commit check: `just test-commit`. Milestone push check: `just test-push`. Acceptance: the complete requirement below.
 
 - [ ] T088 id = "T088"
-    order = 90
+    order = 92
     prerequisites = ["T172"]
     requirements = []
     evidence = {"pending":"Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -1424,7 +1458,7 @@ Paths: lakefile.lean, lake-manifest.json, lean-toolchain, :(glob)CasElaborator/*
 Commit check: `just test-commit`. Milestone push check: `just test-push`. Acceptance: the complete requirement below.
 
 - [ ] T085 id = "T085"
-    order = 91
+    order = 93
     prerequisites = ["T172"]
     requirements = []
     evidence = {"pending":"Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -1439,7 +1473,7 @@ Paths: lakefile.lean, lake-manifest.json, lean-toolchain, :(glob)CasElaborator/*
 Commit check: `just test-commit`. Milestone push check: `just test-push`. Acceptance: the complete requirement below.
 
 - [ ] T073 id = "T073"
-    order = 92
+    order = 94
     prerequisites = ["T172"]
     requirements = []
     evidence = {"pending":"Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -1454,7 +1488,7 @@ Paths: lakefile.lean, lake-manifest.json, lean-toolchain, :(glob)CasElaborator/*
 Commit check: `just test-commit`. Milestone push check: `just test-push`. Acceptance: the complete requirement below.
 
 - [ ] T100 id = "T100"
-    order = 93
+    order = 95
     prerequisites = ["T172"]
     requirements = []
     evidence = {"pending":"Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -1469,7 +1503,7 @@ Paths: lakefile.lean, lake-manifest.json, lean-toolchain, :(glob)CasElaborator/*
 Commit check: `just test-commit`. Milestone push check: `just test-push`. Acceptance: the complete requirement below.
 
 - [ ] T099 id = "T099"
-    order = 94
+    order = 96
     prerequisites = ["T172"]
     requirements = []
     evidence = {"pending":"Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -1484,7 +1518,7 @@ Paths: lakefile.lean, lake-manifest.json, lean-toolchain, :(glob)CasElaborator/*
 Commit check: `just test-commit`. Milestone push check: `just test-push`. Acceptance: the complete requirement below.
 
 - [ ] T102 id = "T102"
-    order = 95
+    order = 97
     prerequisites = ["T172"]
     requirements = []
     evidence = {"pending":"Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -1499,7 +1533,7 @@ Paths: lakefile.lean, lake-manifest.json, lean-toolchain, :(glob)CasElaborator/*
 Commit check: `just test-commit`. Milestone push check: `just test-push`. Acceptance: the complete requirement below.
 
 - [ ] T101 id = "T101"
-    order = 96
+    order = 98
     prerequisites = ["T172"]
     requirements = []
     evidence = {"pending":"Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -1514,7 +1548,7 @@ Paths: lakefile.lean, lake-manifest.json, lean-toolchain, :(glob)CasElaborator/*
 Commit check: `just test-commit`. Milestone push check: `just test-push`. Acceptance: the complete requirement below.
 
 - [ ] T078 id = "T078"
-    order = 97
+    order = 99
     prerequisites = ["T172"]
     requirements = ["FR-004","FR-005","FR-006"]
     evidence = {"pending":"Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -1529,7 +1563,7 @@ Paths: lakefile.lean, lake-manifest.json, lean-toolchain, :(glob)CasElaborator/*
 Commit check: `just test-commit`. Milestone push check: `just test-push`. Acceptance: the complete requirement below.
 
 - [ ] T104 id = "T104"
-    order = 98
+    order = 100
     prerequisites = ["T172"]
     requirements = []
     evidence = {"pending":"Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -1544,7 +1578,7 @@ Paths: lakefile.lean, lake-manifest.json, lean-toolchain, :(glob)CasElaborator/*
 Commit check: `just test-commit`. Milestone push check: `just test-push`. Acceptance: the complete requirement below.
 
 - [ ] T105 id = "T105"
-    order = 99
+    order = 101
     prerequisites = ["T172"]
     requirements = []
     evidence = {"pending":"Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -1559,7 +1593,7 @@ Paths: lakefile.lean, lake-manifest.json, lean-toolchain, :(glob)CasElaborator/*
 Commit check: `just test-commit`. Milestone push check: `just test-push`. Acceptance: the complete requirement below.
 
 - [ ] T111 id = "T111"
-    order = 100
+    order = 102
     prerequisites = ["T172"]
     requirements = []
     evidence = {"pending":"Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -1574,7 +1608,7 @@ Paths: lakefile.lean, lake-manifest.json, lean-toolchain, :(glob)CasElaborator/*
 Commit check: `just test-commit`. Milestone push check: `just test-push`. Acceptance: the complete requirement below.
 
 - [ ] T110 id = "T110"
-    order = 101
+    order = 103
     prerequisites = ["T172"]
     requirements = []
     evidence = {"pending":"Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -1589,7 +1623,7 @@ Paths: lakefile.lean, lake-manifest.json, lean-toolchain, :(glob)CasElaborator/*
 Commit check: `just test-commit`. Milestone push check: `just test-push`. Acceptance: the complete requirement below.
 
 - [ ] T103 id = "T103"
-    order = 102
+    order = 104
     prerequisites = ["T172"]
     requirements = []
     evidence = {"pending":"Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -1604,7 +1638,7 @@ Paths: lakefile.lean, lake-manifest.json, lean-toolchain, :(glob)CasElaborator/*
 Commit check: `just test-commit`. Milestone push check: `just test-push`. Acceptance: the complete requirement below.
 
 - [ ] T087 id = "T087"
-    order = 103
+    order = 105
     prerequisites = ["T172"]
     requirements = []
     evidence = {"pending":"Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -1619,7 +1653,7 @@ Paths: lakefile.lean, lake-manifest.json, lean-toolchain, :(glob)CasElaborator/*
 Commit check: `just test-commit`. Milestone push check: `just test-push`. Acceptance: the complete requirement below.
 
 - [ ] T118 id = "T118"
-    order = 104
+    order = 106
     prerequisites = ["T172"]
     requirements = []
     evidence = {"pending":"Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -1634,7 +1668,7 @@ Paths: lakefile.lean, lake-manifest.json, lean-toolchain, :(glob)CasElaborator/*
 Commit check: `just test-commit`. Milestone push check: `just test-push`. Acceptance: the complete requirement below.
 
 - [ ] T089 id = "T089"
-    order = 105
+    order = 107
     prerequisites = ["T172"]
     requirements = []
     evidence = {"pending":"Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -1649,7 +1683,7 @@ Paths: lakefile.lean, lake-manifest.json, lean-toolchain, :(glob)CasElaborator/*
 Commit check: `just test-commit`. Milestone push check: `just test-push`. Acceptance: the complete requirement below.
 
 - [ ] T093 id = "T093"
-    order = 106
+    order = 108
     prerequisites = ["T172"]
     requirements = []
     evidence = {"pending":"Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -1664,7 +1698,7 @@ Paths: lakefile.lean, lake-manifest.json, lean-toolchain, :(glob)CasElaborator/*
 Commit check: `just test-commit`. Milestone push check: `just test-push`. Acceptance: the complete requirement below.
 
 - [ ] T137 id = "T137"
-    order = 107
+    order = 109
     prerequisites = ["T172"]
     requirements = []
     evidence = {"pending":"Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -1679,7 +1713,7 @@ Paths: lakefile.lean, lake-manifest.json, lean-toolchain, :(glob)CasElaborator/*
 Commit check: `just test-commit`. Milestone push check: `just test-push`. Acceptance: the complete requirement below.
 
 - [ ] T138 id = "T138"
-    order = 108
+    order = 110
     prerequisites = ["T172"]
     requirements = []
     evidence = {"pending":"Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -1694,7 +1728,7 @@ Paths: lakefile.lean, lake-manifest.json, lean-toolchain, :(glob)CasElaborator/*
 Commit check: `just test-commit`. Milestone push check: `just test-push`. Acceptance: the complete requirement below.
 
 - [ ] T139 id = "T139"
-    order = 109
+    order = 111
     prerequisites = ["T172"]
     requirements = []
     evidence = {"pending":"Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -1709,7 +1743,7 @@ Paths: lakefile.lean, lake-manifest.json, lean-toolchain, :(glob)CasElaborator/*
 Commit check: `just test-commit`. Milestone push check: `just test-push`. Acceptance: the complete requirement below.
 
 - [ ] T140 id = "T140"
-    order = 110
+    order = 112
     prerequisites = ["T172"]
     requirements = []
     evidence = {"pending":"Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -1724,7 +1758,7 @@ Paths: lakefile.lean, lake-manifest.json, lean-toolchain, :(glob)CasElaborator/*
 Commit check: `just test-commit`. Milestone push check: `just test-push`. Acceptance: the complete requirement below.
 
 - [ ] T141 id = "T141"
-    order = 111
+    order = 113
     prerequisites = ["T172"]
     requirements = []
     evidence = {"pending":"Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -1739,7 +1773,7 @@ Paths: lakefile.lean, lake-manifest.json, lean-toolchain, :(glob)CasElaborator/*
 Commit check: `just test-commit`. Milestone push check: `just test-push`. Acceptance: the complete requirement below.
 
 - [ ] T142 id = "T142"
-    order = 112
+    order = 114
     prerequisites = ["T172"]
     requirements = ["FR-003","FR-004","FR-005","FR-007"]
     evidence = {"pending":"Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -1754,7 +1788,7 @@ Paths: lakefile.lean, lake-manifest.json, lean-toolchain, :(glob)CasElaborator/*
 Commit check: `just test-commit`. Milestone push check: `just test-push`. Acceptance: the complete requirement below.
 
 - [ ] T155 id = "T155"
-    order = 113
+    order = 115
     prerequisites = ["T172"]
     requirements = []
     evidence = {"pending":"Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -1769,7 +1803,7 @@ Paths: lakefile.lean, lake-manifest.json, lean-toolchain, :(glob)CasElaborator/*
 Commit check: `just test-commit`. Milestone push check: `just test-push`. Acceptance: the complete requirement below.
 
 - [ ] T143 id = "T143"
-    order = 114
+    order = 116
     prerequisites = ["T172"]
     requirements = ["FR-003","FR-004","FR-005","FR-007"]
     evidence = {"pending":"Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -1784,7 +1818,7 @@ Paths: lakefile.lean, lake-manifest.json, lean-toolchain, :(glob)CasElaborator/*
 Commit check: `just test-commit`. Milestone push check: `just test-push`. Acceptance: the complete requirement below.
 
 - [ ] T144 id = "T144"
-    order = 115
+    order = 117
     prerequisites = ["T172"]
     requirements = ["FR-003","FR-004","FR-005","FR-007"]
     evidence = {"pending":"Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -1799,7 +1833,7 @@ Paths: lakefile.lean, lake-manifest.json, lean-toolchain, :(glob)CasElaborator/*
 Commit check: `just test-commit`. Milestone push check: `just test-push`. Acceptance: the complete requirement below.
 
 - [ ] T145 id = "T145"
-    order = 116
+    order = 118
     prerequisites = ["T172"]
     requirements = ["FR-003","FR-004","FR-005","FR-007"]
     evidence = {"pending":"Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -1814,7 +1848,7 @@ Paths: lakefile.lean, lake-manifest.json, lean-toolchain, :(glob)CasElaborator/*
 Commit check: `just test-commit`. Milestone push check: `just test-push`. Acceptance: the complete requirement below.
 
 - [ ] T146 id = "T146"
-    order = 117
+    order = 119
     prerequisites = ["T172"]
     requirements = ["FR-003","FR-004"]
     evidence = {"pending":"Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -1829,7 +1863,7 @@ Paths: lakefile.lean, lake-manifest.json, lean-toolchain, :(glob)CasElaborator/*
 Commit check: `just test-commit`. Milestone push check: `just test-push`. Acceptance: the complete requirement below.
 
 - [ ] T147 id = "T147"
-    order = 118
+    order = 120
     prerequisites = ["T172"]
     requirements = ["FR-003","FR-004","FR-005","FR-007"]
     evidence = {"pending":"Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -1844,7 +1878,7 @@ Paths: lakefile.lean, lake-manifest.json, lean-toolchain, :(glob)CasElaborator/*
 Commit check: `just test-commit`. Milestone push check: `just test-push`. Acceptance: the complete requirement below.
 
 - [ ] T148 id = "T148"
-    order = 119
+    order = 121
     prerequisites = ["T172"]
     requirements = ["FR-003","FR-004","FR-005","FR-007"]
     evidence = {"pending":"Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -1859,12 +1893,12 @@ Paths: lakefile.lean, lake-manifest.json, lean-toolchain, :(glob)CasElaborator/*
 Commit check: `just test-commit`. Milestone push check: `just test-push`. Acceptance: the complete requirement below.
 
 - [ ] T149 id = "T149"
-    order = 120
+    order = 122
     prerequisites = ["T172"]
     requirements = ["FR-003","FR-004","FR-005","FR-007","FR-012"]
     evidence = {"pending":"Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
     goals = []
-    description = "**Fixed formal acceptance:** [Complete pinned formal version, exact row obligations, and checked release](owner-tasks.md#t149). The local checked file consumes those exact propositions and the actual publication; a compiling name, unrelated theorem or arbitrary group cannot satisfy them. **Workflow-owned focused semantic check:** `lake env lean tests/checked/CategoryVersions/ComplexesModulesV0.lean`; the fixed validation requirements and the complete acceptance below are cumulative. **Receiving work:** [formal and native children](owner-tasks.md#t149); requires T172. **Higher comparison prerequisite:** formal009 T159/T160 first supplies the ordinary complex inputs/actions; [formal005 T208](https://github.com/dzackgarza/lean-categories/blob/f0e24af08fb2462906ea78861874d52e92677e26/specs/005-catalogue-foundation-and-release/tasks.md) then supplies the exact stable/derived comparison before formal009 T161 and this complete integration. It requires no new native port. **Integration:** Deliver `Ch(Mod_R)@0` through its actual formal construction and specified native interface. Co-develop the finite grading, Modules@0–1, actual module arrow/subobject/quotient calculus and finite-free scalar extension at ModulesTotal@0. Exercise complexes-v0.cas on free and presented integral terms: admit differential and map laws, retain selected cycles/boundaries and quotient descent, distinguish induced maps, verify composition and the supplied homotopy, then extend terms and differential along ℤ→ℤ/2. Reject invalid-cochain-differential.cas, noncommuting-cochain-map.cas and noncycle-class.cas at admission. Reuse actual native module maps, not a group-invariant-only homology or free-coordinate reconstruction. Complete the specified tensor/cofiber model and selected free resolution with its actual augmentation and adequacy comparison. Execute complex-cones-v0.cas: form the cone with the native signed shift and biproduct maps, distinguish its two summand actions, retain the free model and augmentation, and extend the model degreewise; reject nonfree-resolution.cas, non-quasi-isomorphic-resolution.cas and noncontractible-acyclic-complex.cas at their respective admissions. Do not identify an acyclic presented cone with a contractible complex or reconstruct its maps from its homology. Use the actual formal cofiber comparison and existing module maps; no new cone engine or general derived-category equality procedure (FR-003, FR-004, FR-005, FR-007, FR-012)."
+    description = "**Fixed formal acceptance:** [Complete pinned formal version, exact row obligations, and checked release](owner-tasks.md#t149). The local checked file consumes those exact propositions and the actual publication; a compiling name, unrelated theorem or arbitrary group cannot satisfy them. **Workflow-owned focused semantic check:** `lake env lean tests/checked/CategoryVersions/ComplexesModulesV0.lean`; the fixed validation requirements and the complete acceptance below are cumulative. **Receiving work:** [formal and native children](owner-tasks.md#t149); requires T172. **Higher comparison prerequisite:** formal009 T159/T160 first supplies the ordinary complex inputs/actions; [formal005 T208](https://github.com/dzackgarza/lean-categories/blob/a0b01d9fb2048cd8141ecf1c71cf192fc234a26a/specs/005-catalogue-foundation-and-release/tasks.md) then supplies the exact stable/derived comparison before formal009 T161 and this complete integration. It requires no new native port. **Integration:** Deliver `Ch(Mod_R)@0` through its actual formal construction and specified native interface. Co-develop the finite grading, Modules@0–1, actual module arrow/subobject/quotient calculus and finite-free scalar extension at ModulesTotal@0. Exercise complexes-v0.cas on free and presented integral terms: admit differential and map laws, retain selected cycles/boundaries and quotient descent, distinguish induced maps, verify composition and the supplied homotopy, then extend terms and differential along ℤ→ℤ/2. Reject invalid-cochain-differential.cas, noncommuting-cochain-map.cas and noncycle-class.cas at admission. Reuse actual native module maps, not a group-invariant-only homology or free-coordinate reconstruction. Complete the specified tensor/cofiber model and selected free resolution with its actual augmentation and adequacy comparison. Execute complex-cones-v0.cas: form the cone with the native signed shift and biproduct maps, distinguish its two summand actions, retain the free model and augmentation, and extend the model degreewise; reject nonfree-resolution.cas, non-quasi-isomorphic-resolution.cas and noncontractible-acyclic-complex.cas at their respective admissions. Do not identify an acyclic presented cone with a contractible complex or reconstruct its maps from its homology. Use the actual formal cofiber comparison and existing module maps; no new cone engine or general derived-category equality procedure (FR-003, FR-004, FR-005, FR-007, FR-012)."
     acceptance = "The complete requirement in the description."
 
 ### Unit 115: T150
@@ -1874,7 +1908,7 @@ Paths: lakefile.lean, lake-manifest.json, lean-toolchain, :(glob)CasElaborator/*
 Commit check: `just test-commit`. Milestone push check: `just test-push`. Acceptance: the complete requirement below.
 
 - [ ] T150 id = "T150"
-    order = 121
+    order = 123
     prerequisites = ["T172"]
     requirements = ["FR-003","FR-004","FR-005","FR-007"]
     evidence = {"pending":"Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -1891,7 +1925,7 @@ Paths: lakefile.lean, lake-manifest.json, lean-toolchain, :(glob)CasElaborator/*
 Commit check: `just test-commit`. Milestone push check: `just test-push`. Acceptance: the complete requirement below.
 
 - [ ] T046 id = "T046"
-    order = 122
+    order = 124
     prerequisites = ["T172"]
     requirements = []
     evidence = {"pending":"Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -1906,7 +1940,7 @@ Paths: lakefile.lean, lake-manifest.json, lean-toolchain, :(glob)CasElaborator/*
 Commit check: `just test-commit`. Milestone push check: `just test-push`. Acceptance: the complete requirement below.
 
 - [ ] T047 id = "T047"
-    order = 123
+    order = 125
     prerequisites = ["T172"]
     requirements = []
     evidence = {"pending":"Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -1921,7 +1955,7 @@ Paths: lakefile.lean, lake-manifest.json, lean-toolchain, :(glob)CasElaborator/*
 Commit check: `just test-commit`. Milestone push check: `just test-push`. Acceptance: the complete requirement below.
 
 - [ ] T048 id = "T048"
-    order = 124
+    order = 126
     prerequisites = ["T172"]
     requirements = ["FR-003","FR-004","FR-005","FR-007","FR-010"]
     evidence = {"pending":"Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -1936,7 +1970,7 @@ Paths: lakefile.lean, lake-manifest.json, lean-toolchain, :(glob)CasElaborator/*
 Commit check: `just test-commit`. Milestone push check: `just test-push`. Acceptance: the complete requirement below.
 
 - [ ] T049 id = "T049"
-    order = 125
+    order = 127
     prerequisites = ["T172"]
     requirements = []
     evidence = {"pending":"Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -1951,7 +1985,7 @@ Paths: lakefile.lean, lake-manifest.json, lean-toolchain, :(glob)CasElaborator/*
 Commit check: `just test-commit`. Milestone push check: `just test-push`. Acceptance: the complete requirement below.
 
 - [ ] T090 id = "T090"
-    order = 126
+    order = 128
     prerequisites = ["T172"]
     requirements = []
     evidence = {"pending":"Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -1966,7 +2000,7 @@ Paths: lakefile.lean, lake-manifest.json, lean-toolchain, :(glob)CasElaborator/*
 Commit check: `just test-commit`. Milestone push check: `just test-push`. Acceptance: the complete requirement below.
 
 - [ ] T091 id = "T091"
-    order = 127
+    order = 129
     prerequisites = ["T172"]
     requirements = []
     evidence = {"pending":"Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -1981,12 +2015,12 @@ Paths: lakefile.lean, lake-manifest.json, lean-toolchain, :(glob)CasElaborator/*
 Commit check: `just test-commit`. Milestone push check: `just test-push`. Acceptance: the complete requirement below.
 
 - [ ] T076 id = "T076"
-    order = 128
+    order = 130
     prerequisites = ["T172"]
     requirements = []
     evidence = {"pending":"Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
     goals = []
-    description = "**Fixed formal acceptance:** [Complete pinned formal version, exact row obligations, and checked release](owner-tasks.md#t076). The local checked file consumes those exact propositions and the actual publication; a compiling name, unrelated theorem or arbitrary group cannot satisfy them. **Workflow-owned focused semantic check:** `lake env lean tests/checked/CategoryVersions/BooleanAlgebrasV1.lean`; the fixed validation requirements and the complete acceptance below are cumulative. **Receiving work:** [formal and native children](owner-tasks.md#t076); requires T172. **Integration:** Extend `cat.boolean_algebras@1` to the original named-ambient and admitted symbolic workloads; co-develop the explicit named subset cases with Sets@2/Subobjects(Sets)@1, and the symbolic cases with Sets@4/Subobjects(Sets)@2. Execute the unchanged original finite_sets.cas, spike/finite-sets.cas, spike/functions.cas and ellipses.cas obligations at their actual dependency closure. Use exact admitted predicates; a finite subset of an infinite ambient does not give a finite Boolean algebra."
+    description = "**Fixed formal acceptance:** [Complete pinned formal version, exact row obligations, and checked release](owner-tasks.md#t076). The local checked file consumes those exact propositions and the actual publication; a compiling name, unrelated theorem or arbitrary group cannot satisfy them. **Workflow-owned focused semantic check:** `lake env lean tests/checked/CategoryVersions/BooleanAlgebrasV1.lean`; the fixed validation requirements and the complete acceptance below are cumulative. **Receiving work:** [formal and native children](owner-tasks.md#t076); requires T172. **Integration:** Extend `cat.boolean_algebras@1` to the original named-ambient and admitted symbolic workloads; co-develop the explicit named subset cases with Sets@2/Subobjects(Sets)@1, and the symbolic cases with Sets@4/Subobjects(Sets)@2. Execute the unchanged original finite_sets.cas, spike/finite-sets.cas, spike/functions.cas and ellipses.cas obligations at their actual dependency closure. Use exact admitted predicates; a finite subset of an infinite ambient does not give a finite Boolean algebra. The formal inputs of the restored inclusion, progression and scalar-multiple readings of these files are [§12–§14 of the catalogue-decision addendum](https://github.com/dzackgarza/lean-categories/blob/a0b01d9fb2048cd8141ecf1c71cf192fc234a26a/FOUNDATIONS.md?plain=1#L9944-L10016) of the formal owner; their formal declarations belong to [lean-categories#262](https://github.com/dzackgarza/lean-categories/issues/262)."
     acceptance = "The complete requirement in the description."
 
 ### Unit 123: T077
@@ -1996,7 +2030,7 @@ Paths: lakefile.lean, lake-manifest.json, lean-toolchain, :(glob)CasElaborator/*
 Commit check: `just test-commit`. Milestone push check: `just test-push`. Acceptance: the complete requirement below.
 
 - [ ] T077 id = "T077"
-    order = 129
+    order = 131
     prerequisites = ["T172"]
     requirements = []
     evidence = {"pending":"Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -2011,7 +2045,7 @@ Paths: lakefile.lean, lake-manifest.json, lean-toolchain, :(glob)CasElaborator/*
 Commit check: `just test-commit`. Milestone push check: `just test-push`. Acceptance: the complete requirement below.
 
 - [ ] T080 id = "T080"
-    order = 130
+    order = 132
     prerequisites = ["T172"]
     requirements = []
     evidence = {"pending":"Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -2026,7 +2060,7 @@ Paths: lakefile.lean, lake-manifest.json, lean-toolchain, :(glob)CasElaborator/*
 Commit check: `just test-commit`. Milestone push check: `just test-push`. Acceptance: the complete requirement below.
 
 - [ ] T081 id = "T081"
-    order = 131
+    order = 133
     prerequisites = ["T172"]
     requirements = []
     evidence = {"pending":"Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -2041,7 +2075,7 @@ Paths: lakefile.lean, lake-manifest.json, lean-toolchain, :(glob)CasElaborator/*
 Commit check: `just test-commit`. Milestone push check: `just test-push`. Acceptance: the complete requirement below.
 
 - [ ] T082 id = "T082"
-    order = 132
+    order = 134
     prerequisites = ["T172"]
     requirements = []
     evidence = {"pending":"Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -2056,7 +2090,7 @@ Paths: lakefile.lean, lake-manifest.json, lean-toolchain, :(glob)CasElaborator/*
 Commit check: `just test-commit`. Milestone push check: `just test-push`. Acceptance: the complete requirement below.
 
 - [ ] T083 id = "T083"
-    order = 133
+    order = 135
     prerequisites = ["T172"]
     requirements = []
     evidence = {"pending":"Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -2071,7 +2105,7 @@ Paths: lakefile.lean, lake-manifest.json, lean-toolchain, :(glob)CasElaborator/*
 Commit check: `just test-commit`. Milestone push check: `just test-push`. Acceptance: the complete requirement below.
 
 - [ ] T086 id = "T086"
-    order = 134
+    order = 136
     prerequisites = ["T172"]
     requirements = []
     evidence = {"pending":"Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -2086,7 +2120,7 @@ Paths: lakefile.lean, lake-manifest.json, lean-toolchain, :(glob)CasElaborator/*
 Commit check: `just test-commit`. Milestone push check: `just test-push`. Acceptance: the complete requirement below.
 
 - [ ] T050 id = "T050"
-    order = 135
+    order = 137
     prerequisites = ["T172"]
     requirements = []
     evidence = {"pending":"Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -2101,7 +2135,7 @@ Paths: lakefile.lean, lake-manifest.json, lean-toolchain, :(glob)CasElaborator/*
 Commit check: `just test-commit`. Milestone push check: `just test-push`. Acceptance: the complete requirement below.
 
 - [ ] T051 id = "T051"
-    order = 136
+    order = 138
     prerequisites = ["T172"]
     requirements = []
     evidence = {"pending":"Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -2116,7 +2150,7 @@ Paths: lakefile.lean, lake-manifest.json, lean-toolchain, :(glob)CasElaborator/*
 Commit check: `just test-commit`. Milestone push check: `just test-push`. Acceptance: the complete requirement below.
 
 - [ ] T094 id = "T094"
-    order = 137
+    order = 139
     prerequisites = ["T172"]
     requirements = []
     evidence = {"pending":"Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -2131,7 +2165,7 @@ Paths: lakefile.lean, lake-manifest.json, lean-toolchain, :(glob)CasElaborator/*
 Commit check: `just test-commit`. Milestone push check: `just test-push`. Acceptance: the complete requirement below.
 
 - [ ] T095 id = "T095"
-    order = 138
+    order = 140
     prerequisites = ["T172"]
     requirements = []
     evidence = {"pending":"Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -2146,7 +2180,7 @@ Paths: lakefile.lean, lake-manifest.json, lean-toolchain, :(glob)CasElaborator/*
 Commit check: `just test-commit`. Milestone push check: `just test-push`. Acceptance: the complete requirement below.
 
 - [ ] T096 id = "T096"
-    order = 139
+    order = 141
     prerequisites = ["T172"]
     requirements = []
     evidence = {"pending":"Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -2161,7 +2195,7 @@ Paths: lakefile.lean, lake-manifest.json, lean-toolchain, :(glob)CasElaborator/*
 Commit check: `just test-commit`. Milestone push check: `just test-push`. Acceptance: the complete requirement below.
 
 - [ ] T151 id = "T151"
-    order = 140
+    order = 142
     prerequisites = ["T172"]
     requirements = ["FR-003","FR-004","FR-005","FR-007"]
     evidence = {"pending":"Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -2178,7 +2212,7 @@ Paths: lakefile.lean, lake-manifest.json, lean-toolchain, :(glob)CasElaborator/*
 Commit check: `just test-commit`. Milestone push check: `just test-push`. Acceptance: the complete requirement below.
 
 - [ ] T039 id = "T039"
-    order = 141
+    order = 143
     prerequisites = ["T172"]
     requirements = []
     evidence = {"pending":"Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -2193,7 +2227,7 @@ Paths: lakefile.lean, lake-manifest.json, lean-toolchain, :(glob)CasElaborator/*
 Commit check: `just test-commit`. Milestone push check: `just test-push`. Acceptance: the complete requirement below.
 
 - [ ] T040 id = "T040"
-    order = 142
+    order = 144
     prerequisites = ["T172"]
     requirements = ["FR-003","FR-004","FR-005","FR-007"]
     evidence = {"pending":"Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -2208,7 +2242,7 @@ Paths: lakefile.lean, lake-manifest.json, lean-toolchain, :(glob)CasElaborator/*
 Commit check: `just test-commit`. Milestone push check: `just test-push`. Acceptance: the complete requirement below.
 
 - [ ] T041 id = "T041"
-    order = 143
+    order = 145
     prerequisites = ["T172"]
     requirements = []
     evidence = {"pending":"Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -2223,7 +2257,7 @@ Paths: lakefile.lean, lake-manifest.json, lean-toolchain, :(glob)CasElaborator/*
 Commit check: `just test-commit`. Milestone push check: `just test-push`. Acceptance: the complete requirement below.
 
 - [ ] T066 id = "T066"
-    order = 144
+    order = 146
     prerequisites = ["T172"]
     requirements = []
     evidence = {"pending":"Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -2238,7 +2272,7 @@ Paths: lakefile.lean, lake-manifest.json, lean-toolchain, :(glob)CasElaborator/*
 Commit check: `just test-commit`. Milestone push check: `just test-push`. Acceptance: the complete requirement below.
 
 - [ ] T042 id = "T042"
-    order = 145
+    order = 147
     prerequisites = ["T172"]
     requirements = []
     evidence = {"pending":"Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -2253,7 +2287,7 @@ Paths: lakefile.lean, lake-manifest.json, lean-toolchain, :(glob)CasElaborator/*
 Commit check: `just test-commit`. Milestone push check: `just test-push`. Acceptance: the complete requirement below.
 
 - [ ] T074 id = "T074"
-    order = 146
+    order = 148
     prerequisites = ["T172"]
     requirements = ["FR-003","FR-004","FR-005","FR-007"]
     evidence = {"pending":"Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -2268,7 +2302,7 @@ Paths: lakefile.lean, lake-manifest.json, lean-toolchain, :(glob)CasElaborator/*
 Commit check: `just test-commit`. Milestone push check: `just test-push`. Acceptance: the complete requirement below.
 
 - [ ] T075 id = "T075"
-    order = 147
+    order = 149
     prerequisites = ["T172"]
     requirements = []
     evidence = {"pending":"Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -2283,7 +2317,7 @@ Paths: lakefile.lean, lake-manifest.json, lean-toolchain, :(glob)CasElaborator/*
 Commit check: `just test-commit`. Milestone push check: `just test-push`. Acceptance: the complete requirement below.
 
 - [ ] T072 id = "T072"
-    order = 148
+    order = 150
     prerequisites = ["T172"]
     requirements = []
     evidence = {"pending":"Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -2298,7 +2332,7 @@ Paths: lakefile.lean, lake-manifest.json, lean-toolchain, :(glob)CasElaborator/*
 Commit check: `just test-commit`. Milestone push check: `just test-push`. Acceptance: the complete requirement below.
 
 - [ ] T092 id = "T092"
-    order = 149
+    order = 151
     prerequisites = ["T172"]
     requirements = []
     evidence = {"pending":"Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -2313,7 +2347,7 @@ Paths: lakefile.lean, lake-manifest.json, lean-toolchain, :(glob)CasElaborator/*
 Commit check: `just test-commit`. Milestone push check: `just test-push`. Acceptance: the complete requirement below.
 
 - [ ] T084 id = "T084"
-    order = 150
+    order = 152
     prerequisites = ["T172"]
     requirements = []
     evidence = {"pending":"Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -2332,7 +2366,7 @@ Paths: lakefile.lean, lake-manifest.json, lean-toolchain, :(glob)CasElaborator/*
 Commit check: `just test-commit`. Milestone push check: `just test-push`. Acceptance: the complete requirement below.
 
 - [ ] T106 id = "T106"
-    order = 151
+    order = 153
     prerequisites = ["T172"]
     requirements = []
     evidence = {"pending":"Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -2347,7 +2381,7 @@ Paths: lakefile.lean, lake-manifest.json, lean-toolchain, :(glob)CasElaborator/*
 Commit check: `just test-commit`. Milestone push check: `just test-push`. Acceptance: the complete requirement below.
 
 - [ ] T107 id = "T107"
-    order = 152
+    order = 154
     prerequisites = ["T172"]
     requirements = []
     evidence = {"pending":"Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -2362,7 +2396,7 @@ Paths: lakefile.lean, lake-manifest.json, lean-toolchain, :(glob)CasElaborator/*
 Commit check: `just test-commit`. Milestone push check: `just test-push`. Acceptance: the complete requirement below.
 
 - [ ] T108 id = "T108"
-    order = 153
+    order = 155
     prerequisites = ["T172"]
     requirements = []
     evidence = {"pending":"Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -2377,7 +2411,7 @@ Paths: lakefile.lean, lake-manifest.json, lean-toolchain, :(glob)CasElaborator/*
 Commit check: `just test-commit`. Milestone push check: `just test-push`. Acceptance: the complete requirement below.
 
 - [ ] T109 id = "T109"
-    order = 154
+    order = 156
     prerequisites = ["T172"]
     requirements = []
     evidence = {"pending":"Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -2392,7 +2426,7 @@ Paths: lakefile.lean, lake-manifest.json, lean-toolchain, :(glob)CasElaborator/*
 Commit check: `just test-commit`. Milestone push check: `just test-push`. Acceptance: the complete requirement below.
 
 - [ ] T112 id = "T112"
-    order = 155
+    order = 157
     prerequisites = ["T172"]
     requirements = ["FR-003","FR-004","FR-005"]
     evidence = {"pending":"Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -2407,7 +2441,7 @@ Paths: lakefile.lean, lake-manifest.json, lean-toolchain, :(glob)CasElaborator/*
 Commit check: `just test-commit`. Milestone push check: `just test-push`. Acceptance: the complete requirement below.
 
 - [ ] T113 id = "T113"
-    order = 156
+    order = 158
     prerequisites = ["T172"]
     requirements = ["FR-003","FR-004","FR-005","FR-007"]
     evidence = {"pending":"Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -2422,7 +2456,7 @@ Paths: lakefile.lean, lake-manifest.json, lean-toolchain, :(glob)CasElaborator/*
 Commit check: `just test-commit`. Milestone push check: `just test-push`. Acceptance: the complete requirement below.
 
 - [ ] T114 id = "T114"
-    order = 157
+    order = 159
     prerequisites = ["T172"]
     requirements = ["FR-003","FR-004","FR-005","FR-007"]
     evidence = {"pending":"Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -2437,7 +2471,7 @@ Paths: lakefile.lean, lake-manifest.json, lean-toolchain, :(glob)CasElaborator/*
 Commit check: `just test-commit`. Milestone push check: `just test-push`. Acceptance: the complete requirement below.
 
 - [ ] T115 id = "T115"
-    order = 158
+    order = 160
     prerequisites = ["T172"]
     requirements = ["FR-003","FR-004","FR-005","FR-007","FR-010"]
     evidence = {"pending":"Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -2452,7 +2486,7 @@ Paths: lakefile.lean, lake-manifest.json, lean-toolchain, :(glob)CasElaborator/*
 Commit check: `just test-commit`. Milestone push check: `just test-push`. Acceptance: the complete requirement below.
 
 - [ ] T116 id = "T116"
-    order = 159
+    order = 161
     prerequisites = ["T172"]
     requirements = ["FR-003","FR-004","FR-005","FR-007"]
     evidence = {"pending":"Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -2467,7 +2501,7 @@ Paths: lakefile.lean, lake-manifest.json, lean-toolchain, :(glob)CasElaborator/*
 Commit check: `just test-commit`. Milestone push check: `just test-push`. Acceptance: the complete requirement below.
 
 - [ ] T117 id = "T117"
-    order = 160
+    order = 162
     prerequisites = ["T172"]
     requirements = []
     evidence = {"pending":"Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -2482,7 +2516,7 @@ Paths: lakefile.lean, lake-manifest.json, lean-toolchain, :(glob)CasElaborator/*
 Commit check: `just test-commit`. Milestone push check: `just test-push`. Acceptance: the complete requirement below.
 
 - [ ] T119 id = "T119"
-    order = 161
+    order = 163
     prerequisites = ["T172"]
     requirements = []
     evidence = {"pending":"Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -2497,7 +2531,7 @@ Paths: lakefile.lean, lake-manifest.json, lean-toolchain, :(glob)CasElaborator/*
 Commit check: `just test-commit`. Milestone push check: `just test-push`. Acceptance: the complete requirement below.
 
 - [ ] T120 id = "T120"
-    order = 162
+    order = 164
     prerequisites = ["T172"]
     requirements = []
     evidence = {"pending":"Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -2512,7 +2546,7 @@ Paths: lakefile.lean, lake-manifest.json, lean-toolchain, :(glob)CasElaborator/*
 Commit check: `just test-commit`. Milestone push check: `just test-push`. Acceptance: the complete requirement below.
 
 - [ ] T121 id = "T121"
-    order = 163
+    order = 165
     prerequisites = ["T172"]
     requirements = ["FR-003","FR-004","FR-005","FR-006","FR-007"]
     evidence = {"pending":"Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -2527,7 +2561,7 @@ Paths: lakefile.lean, lake-manifest.json, lean-toolchain, :(glob)CasElaborator/*
 Commit check: `just test-commit`. Milestone push check: `just test-push`. Acceptance: the complete requirement below.
 
 - [ ] T122 id = "T122"
-    order = 164
+    order = 166
     prerequisites = ["T172"]
     requirements = ["FR-003","FR-004","FR-005","FR-007"]
     evidence = {"pending":"Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -2542,7 +2576,7 @@ Paths: lakefile.lean, lake-manifest.json, lean-toolchain, :(glob)CasElaborator/*
 Commit check: `just test-commit`. Milestone push check: `just test-push`. Acceptance: the complete requirement below.
 
 - [ ] T123 id = "T123"
-    order = 165
+    order = 167
     prerequisites = ["T172"]
     requirements = []
     evidence = {"pending":"Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -2557,7 +2591,7 @@ Paths: lakefile.lean, lake-manifest.json, lean-toolchain, :(glob)CasElaborator/*
 Commit check: `just test-commit`. Milestone push check: `just test-push`. Acceptance: the complete requirement below.
 
 - [ ] T124 id = "T124"
-    order = 166
+    order = 168
     prerequisites = ["T172"]
     requirements = []
     evidence = {"pending":"Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -2572,7 +2606,7 @@ Paths: lakefile.lean, lake-manifest.json, lean-toolchain, :(glob)CasElaborator/*
 Commit check: `just test-commit`. Milestone push check: `just test-push`. Acceptance: the complete requirement below.
 
 - [ ] T125 id = "T125"
-    order = 167
+    order = 169
     prerequisites = ["T172"]
     requirements = []
     evidence = {"pending":"Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -2587,7 +2621,7 @@ Paths: lakefile.lean, lake-manifest.json, lean-toolchain, :(glob)CasElaborator/*
 Commit check: `just test-commit`. Milestone push check: `just test-push`. Acceptance: the complete requirement below.
 
 - [ ] T126 id = "T126"
-    order = 168
+    order = 170
     prerequisites = ["T172"]
     requirements = []
     evidence = {"pending":"Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -2606,7 +2640,7 @@ Paths: lakefile.lean, lake-manifest.json, lean-toolchain, :(glob)CasElaborator/*
 Commit check: `just test-commit`. Milestone push check: `just test-push`. Acceptance: the complete requirement below.
 
 - [ ] T052 id = "T052"
-    order = 169
+    order = 171
     prerequisites = ["T172"]
     requirements = ["SC-001"]
     evidence = {"pending":"Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -2621,7 +2655,7 @@ Paths: lakefile.lean, lake-manifest.json, lean-toolchain, :(glob)CasElaborator/*
 Commit check: `just test-commit`. Milestone push check: `just test-push`. Acceptance: the complete requirement below.
 
 - [ ] T053 id = "T053"
-    order = 170
+    order = 172
     prerequisites = ["T172"]
     requirements = ["SC-002"]
     evidence = {"pending":"Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -2636,12 +2670,12 @@ Paths: lakefile.lean, lake-manifest.json, lean-toolchain, :(glob)CasElaborator/*
 Commit check: `just test-commit`. Milestone push check: `just test-push`. Acceptance: the complete requirement below.
 
 - [ ] T054 id = "T054"
-    order = 171
+    order = 173
     prerequisites = ["T172"]
     requirements = ["SC-003"]
     evidence = {"pending":"Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
     goals = []
-    description = "**Workflow-owned focused semantic check:** `just test-file tests/acceptance/extensions/rx10-fixed-execution-question.cas`; the fixed validation requirements and the complete acceptance below are cumulative. Run all 153 permanent assertions and 134 positive extension assertions in 14 files, with all prescribed negative/control outcomes across all 15 RX files. Recover the full mathematically valid spike inventory and required language features using the supplemental tests/spike source files and their prescribed outcomes. Keep every original statement, expected relation and same-question condition (SC-003)."
+    description = "**Workflow-owned focused semantic check:** `just test-file tests/acceptance/extensions/rx10-fixed-execution-question.cas`; the fixed validation requirements and the complete acceptance below are cumulative. Run all 153 permanent assertions and 134 positive extension assertions in 14 files, with all prescribed negative/control outcomes across all 15 RX files. Recover the full mathematically valid spike inventory and required language features using the supplemental tests/spike source files and their prescribed outcomes. Keep every original statement, expected relation and same-question condition (SC-003). **Formal inputs of the restored readings:** the [catalogue-decision addendum](https://github.com/dzackgarza/lean-categories/blob/a0b01d9fb2048cd8141ecf1c71cf192fc234a26a/FOUNDATIONS.md?plain=1#L9942-L10042) of the formal owner states them (selected inclusions, progressions with one written leading term, a scalar before a set, subobject ascription, polynomial maps of affine space) with the [cardinal of a power-series ring](https://github.com/dzackgarza/lean-categories/blob/a0b01d9fb2048cd8141ecf1c71cf192fc234a26a/FOUNDATIONS.md?plain=1#L9898-L9902); their formal declarations belong to [lean-categories#262](https://github.com/dzackgarza/lean-categories/issues/262), and the [concordance](research.md#formal-catalogue-decisions-stated-at-the-formal-owner) gives the place of each."
     acceptance = "The complete requirement in the description."
 
 ### Unit 166: T153
@@ -2651,7 +2685,7 @@ Paths: CasElaborator/Inspection.lean, CasElaborator/Session.lean, tests/checked/
 Commit check: `just test-commit`. Milestone push check: `just test-push`. Acceptance: the complete requirement below.
 
 - [ ] T153 id = "T153"
-    order = 172
+    order = 174
     prerequisites = ["T172"]
     requirements = ["FR-014"]
     evidence = {"pending":"Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -2666,7 +2700,7 @@ Paths: lakefile.lean, lake-manifest.json, lean-toolchain, :(glob)CasElaborator/*
 Commit check: `just test-commit`. Milestone push check: `just test-push`. Acceptance: the complete requirement below.
 
 - [ ] T176 id = "T176"
-    order = 173
+    order = 175
     prerequisites = ["T172"]
     requirements = []
     evidence = {"pending":"Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -2681,7 +2715,7 @@ Paths: CasElaborator/Notebook.lean, lakefile.lean, lake-manifest.json, README.md
 Commit check: `just test-commit`. Milestone push check: `just test-push`. Acceptance: the complete requirement below.
 
 - [ ] T173 id = "T173"
-    order = 174
+    order = 176
     prerequisites = ["T172","T153"]
     requirements = []
     evidence = {"pending":"Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -2696,7 +2730,7 @@ Paths: lakefile.lean, lake-manifest.json, lean-toolchain, :(glob)CasElaborator/*
 Commit check: `just test-commit`. Milestone push check: `just test-push`. Acceptance: the complete requirement below.
 
 - [ ] T178 id = "T178"
-    order = 175
+    order = 177
     prerequisites = ["T172","T052","T053","T054","T176"]
     requirements = ["FR-015","SC-005"]
     evidence = {"pending":"Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -2711,7 +2745,7 @@ Paths: tests/checked/FullExtensionAcceptance.lean, :(glob)records/timing/**
 Commit check: `just test-commit`. Milestone push check: `just test-push`. Acceptance: the complete requirement below.
 
 - [ ] T181 id = "T181"
-    order = 176
+    order = 178
     prerequisites = ["T172","T178"]
     requirements = []
     evidence = {"pending":"Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -2728,12 +2762,12 @@ Paths: lakefile.lean, lake-manifest.json, lean-toolchain, :(glob)CasElaborator/*
 Commit check: `just test-commit`. Milestone push check: `just test-push`. Acceptance: the complete requirement below.
 
 - [ ] T177 id = "T177"
-    order = 177
+    order = 179
     prerequisites = ["T172","T178","T181"]
     requirements = []
     evidence = {"pending":"Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
     goals = []
-    description = "**Workflow-owned focused semantic check:** `lake env lean --run tests/checked/FullExtensionAcceptance.lean new-construction` executes the single independently fixed composed old operation on the independently chosen new construction supplied by formal005 T373/T374 and native090 T001/T003. Completed T181 fixes that exact complete question, dependent input and expected mathematical judgement after B and the independent mathematical choices, before affected contribution implementation; execute its immutable protected source unchanged, and the old kernel/consumer implementer cannot choose it. Full acceptance remains every prescribed original trial and control. **After:** completed T178's actual full applicable baseline freeze and T181's complete independent source fixation, [formal005 T373–T391](https://github.com/dzackgarza/lean-categories/blob/f0e24af08fb2462906ea78861874d52e92677e26/specs/005-catalogue-foundation-and-release/tasks.md), and [native090 T001–T003](https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/7fb723b955d30674a4e7b844740c1d03fb78ecc9/specs/090-independent-extension-trials/tasks.md). Assign separate receiving implementers: fresh construction and generic-operation authors at the formal owner, actual new-primitive and independently selected replacement-provider authors at the native owner, and an independent CAS acceptance author/assessor. **Formal delivery:** T373/T374 supplies the new construction and old-operation interface/laws; T375/T376 the independently chosen generic operation on old eligible objects; T377/T378 group-valued results; T379/T380 classifier/refinement; T381/T382 competing routes and selected comparisons; T383/T384 reindexing; T385/T386 nonidentity presentations; T387/T388 binders/admission; T389/T390 complete structured results/lifts. Each pair has its own definitions/action-interface child and complete proof/publication child; T391 publishes their full checked conjunction. Actual definitions stay at their mathematical generating owners, with universally quantified declared domains, dependent public inputs and real action/continuation laws. **Native delivery:** native090 T001 implements only the new category's actual primitive obligations against that released interface; T002 independently implements an existing frozen B interface in a replacement provider; T003 completes native conformance and publication, explicit replacement selection and the two-provider ambiguity controls. Derived-operation/classifier/reindexing/binder/lift cases gain no new native ports or special-case registrations. Neither receiving owner waits for this consumer or notebook002 T007."
+    description = "**Workflow-owned focused semantic check:** `lake env lean --run tests/checked/FullExtensionAcceptance.lean new-construction` executes the single independently fixed composed old operation on the independently chosen new construction supplied by formal005 T373/T374 and native090 T001/T003. Completed T181 fixes that exact complete question, dependent input and expected mathematical judgement after B and the independent mathematical choices, before affected contribution implementation; execute its immutable protected source unchanged, and the old kernel/consumer implementer cannot choose it. Full acceptance remains every prescribed original trial and control. **After:** completed T178's actual full applicable baseline freeze and T181's complete independent source fixation, [formal005 T373–T391](https://github.com/dzackgarza/lean-categories/blob/a0b01d9fb2048cd8141ecf1c71cf192fc234a26a/specs/005-catalogue-foundation-and-release/tasks.md), and [native090 T001–T003](https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/c754eab63d4ffb783703c3be9e4fe86e844c1caa/specs/090-independent-extension-trials/tasks.md). Assign separate receiving implementers: fresh construction and generic-operation authors at the formal owner, actual new-primitive and independently selected replacement-provider authors at the native owner, and an independent CAS acceptance author/assessor. **Formal delivery:** T373/T374 supplies the new construction and old-operation interface/laws; T375/T376 the independently chosen generic operation on old eligible objects; T377/T378 group-valued results; T379/T380 classifier/refinement; T381/T382 competing routes and selected comparisons; T383/T384 reindexing; T385/T386 nonidentity presentations; T387/T388 binders/admission; T389/T390 complete structured results/lifts. Each pair has its own definitions/action-interface child and complete proof/publication child; T391 publishes their full checked conjunction. Actual definitions stay at their mathematical generating owners, with universally quantified declared domains, dependent public inputs and real action/continuation laws. **Native delivery:** native090 T001 implements only the new category's actual primitive obligations against that released interface; T002 independently implements an existing frozen B interface in a replacement provider; T003 completes native conformance and publication, explicit replacement selection and the two-provider ambiguity controls. Derived-operation/classifier/reindexing/binder/lift cases gain no new native ports or special-case registrations. Neither receiving owner waits for this consumer or notebook002 T007."
     acceptance = "The complete requirement in the description."
 
   **Complete original acceptance:** `lake env lean --run tests/checked/FullExtensionAcceptance.lean trials` runs the entire original trial inventory below, including all nine mechanisms and provider replacement/removal/ambiguity controls. Implement this explicit complete mode at the existing `tests/checked/FullExtensionAcceptance.lean` check owner, using the original db211fb FR-012/014/015/023/024/031/032, SC-005/008 and T076/T078–T082/T108 rules and [the independent-author clarification](https://github.com/dzackgarza/lean-cas-dsl/issues/24#issuecomment-6574992901). Execute every original mechanism above, both directions of growth, complete selected questions and old-meaning/reading invariance, actual provider replacement/removal/ambiguity controls, protected negatives and full returned-map/structured-result/lift continuations through the genuine checked/public session. A terminal value or protocol peer cannot substitute for the complete mathematical operation. Preserve all original source identities/selection rules, domains, expected relations, admission/failure strata and applicable budgets; finite C10–C12 do not close this task.
@@ -2749,7 +2783,7 @@ Paths: CasElaborator/Notebook.lean, lakefile.lean, lake-manifest.json, README.md
 Commit check: `just test-commit`. Milestone push check: `just test-push`. Acceptance: the complete requirement below.
 
 - [ ] T055 id = "T055"
-    order = 178
+    order = 180
     prerequisites = ["T172","T176","T173","T178","T177"]
     requirements = ["FR-008","FR-009","SC-004"]
     evidence = {"pending":"Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -2764,12 +2798,12 @@ Paths: lakefile.lean, lake-manifest.json, lean-toolchain, :(glob)CasElaborator/*
 Commit check: `just test-commit`. Milestone push check: `just test-push`. Acceptance: the complete requirement below.
 
 - [ ] T056 id = "T056"
-    order = 179
+    order = 181
     prerequisites = ["T172","T055"]
     requirements = ["FR-001","FR-002","FR-012","SC-005","SC-006"]
     evidence = {"pending":"Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
     goals = []
-    description = "**Workflow-owned focused semantic check:** `lake env lean --run tests/checked/FullExtensionAcceptance.lean`; the fixed validation requirements and the complete acceptance below are cumulative. Covers FR-001 and FR-002. **Additional receiving work:** [leaves000 T002–T003](https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/7fb723b955d30674a4e7b844740c1d03fb78ecc9/specs/000-feedback-loop/tasks.md) delivers the specified hook and CI/timing integration using its named shared owners. Engineering starts when its actual prerequisites permit, alongside core work; the full T056 mathematical trial and product closure remain after T172. [contract001 T035](https://github.com/dzackgarza/lean-cas-dsl-leaf-contracts/blob/0d32bab853220e08b6dcceec589f0dde65ef2231/specs/001-released-contract-v2/tasks.md) separately adopts that shared normalized durable timing history for the actual protocol harness after its T003 and the AI/QC releases; raw local diagnostics are not its retained history. This contract child does not block T172. Complete T056 requires the actual completed leaves000 T003 and contract001 T035 integration results after AI000 T003 independently qualifies and publishes their complete prerequisite tuple. **Higher receiving work:** A separate lean-categories implementer completes [formal005 T204–T209 and T213–T372](https://github.com/dzackgarza/lean-categories/blob/f0e24af08fb2462906ea78861874d52e92677e26/specs/005-catalogue-foundation-and-release/tasks.md) under [the fixed higher statements](https://github.com/dzackgarza/lean-categories/blob/f0e24af08fb2462906ea78861874d52e92677e26/specs/005-catalogue-foundation-and-release/higher-obligations.md) after T172; consume T209 and check `CasCatalogue.HigherChecks.fullFR012Publication` through the local checked client. T217 proves the generic comparison independently; T220–T368 prove every exact version-specific reduction, and T209 consumes the complete conjunction. These later comparisons do not block the ordinary version releases. The exact model, classifier, ordinary-realization, compositional-adequacy and derived-comparison requirements remain cumulative. **Original acceptance:** Establish the original independent complete-reading/meaning invariance, the FR-012 higher-universe realization/adequacy requirements, primitive correctness assessment, generic composition/continuation preservation and actual whole-product delivery obligations separately (SC-005). Run the complete original 99-root 3×3 kernel workload within 60s and the full RX-LIFT 22-binding workload within the original shared 200000 heartbeats budget. Publish one reproducible compatible tuple and run full baseline acceptance and normal tests at the owners; maintain the original focused-feedback budget (SC-006). All original later full-B0/parity/client/deployment and recovered research-consumer obligations remain due as stated in spec.md and #7–#10."
+    description = "**Workflow-owned focused semantic check:** `lake env lean --run tests/checked/FullExtensionAcceptance.lean`; the fixed validation requirements and the complete acceptance below are cumulative. Covers FR-001 and FR-002. **Additional receiving work:** [leaves000 T002–T003](https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/c754eab63d4ffb783703c3be9e4fe86e844c1caa/specs/000-feedback-loop/tasks.md) delivers the specified hook and CI/timing integration using its named shared owners. Engineering starts when its actual prerequisites permit, alongside core work; the full T056 mathematical trial and product closure remain after T172. [contract001 T035](https://github.com/dzackgarza/lean-cas-dsl-leaf-contracts/blob/c3b1dfce5795f34a017f38fa40c5f62904389f60/specs/001-released-contract-v2/tasks.md) separately adopts that shared normalized durable timing history for the actual protocol harness after its T003 and the AI/QC releases; raw local diagnostics are not its retained history. This contract child does not block T172. Complete T056 requires the actual completed leaves000 T003 and contract001 T035 integration results after AI000 T003 independently qualifies and publishes their complete prerequisite tuple. **Higher receiving work:** A separate lean-categories implementer completes [formal005 T204–T209 and T213–T372](https://github.com/dzackgarza/lean-categories/blob/a0b01d9fb2048cd8141ecf1c71cf192fc234a26a/specs/005-catalogue-foundation-and-release/tasks.md) under [the fixed higher statements](https://github.com/dzackgarza/lean-categories/blob/a0b01d9fb2048cd8141ecf1c71cf192fc234a26a/specs/005-catalogue-foundation-and-release/higher-obligations.md) after T172; consume T209 and check `CasCatalogue.HigherChecks.fullFR012Publication` through the local checked client. T217 proves the generic comparison independently; T220–T368 prove every exact version-specific reduction, and T209 consumes the complete conjunction. These later comparisons do not block the ordinary version releases. The exact model, classifier, ordinary-realization, compositional-adequacy and derived-comparison requirements remain cumulative. **Original acceptance:** Establish the original independent complete-reading/meaning invariance, the FR-012 higher-universe realization/adequacy requirements, primitive correctness assessment, generic composition/continuation preservation and actual whole-product delivery obligations separately (SC-005). Run the complete original 99-root 3×3 kernel workload within 60s and the full RX-LIFT 22-binding workload within the original shared 200000 heartbeats budget. Publish one reproducible compatible tuple and run full baseline acceptance and normal tests at the owners; maintain the original focused-feedback budget (SC-006). All original later full-B0/parity/client/deployment and recovered research-consumer obligations remain due as stated in spec.md and #7–#10."
     acceptance = "The complete requirement in the description."
 
   **Implementation-linked proof and parity closure:** Check the actual safety/evaluator/session-preservation theorems at their implemented definitions and complete coverage of the demanded checked expressions, dependent intermediates and grounded derivations across every required version under the execution contract. Run the checked core proof imports on the full compatible tuple and the complete FullExtensionAcceptance; the conditional theorem is independent of formal T217 and of native correctness evidence. Complete the existing full-B0/Sage parity source inventory and classification under #19 and its receiving obligations as specified in category-versions.md, preserving all actual original parity questions and downstream scope.
@@ -2788,12 +2822,12 @@ Paths: lakefile.lean, lake-manifest.json, lean-toolchain, :(glob)CasElaborator/*
 Commit check: `just test-commit`. Milestone push check: `just test-push`. Acceptance: the complete requirement below.
 
 - [ ] T001 id = "T001"
-    order = 180
+    order = 182
     prerequisites = ["T172"]
     requirements = ["FR-012","FR-013","FR-005"]
     evidence = {"pending":"Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
     goals = []
-    description = "**Workflow-owned focused semantic check:** `lake env lean tests/checked/CompleteCatalogue.lean`; the fixed validation requirements and the complete acceptance below are cumulative. **Higher receiving work:** A separate lean-categories implementer completes [formal005 T204–T209 and T213–T372](https://github.com/dzackgarza/lean-categories/blob/f0e24af08fb2462906ea78861874d52e92677e26/specs/005-catalogue-foundation-and-release/tasks.md) under [the fixed higher statements](https://github.com/dzackgarza/lean-categories/blob/f0e24af08fb2462906ea78861874d52e92677e26/specs/005-catalogue-foundation-and-release/higher-obligations.md) after T172; consume T209 and check `CasCatalogue.HigherChecks.fullFR012Publication` through the local checked client. T217 proves the generic comparison independently; T220–T368 prove every exact version-specific reduction, and T209 consumes the complete conjunction. These later comparisons do not block the ordinary version releases. The exact model, classifier, ordinary-realization, compositional-adequacy and derived-comparison requirements remain cumulative. **Closure:** T160–T161 establish the initial core declarations; the exact formal children linked for each later category establish its full remaining domain. Verify their completion and the independent acceptance contract for the whole original obligation below. Fix the literal DSL and independent acceptance inputs before implementation. Use contracts/dsl.md, the unchanged 32 original files, the retained session cases and the category-version source cases. Check the syntax and mathematical meaning against all originals; preserve the expected relations and negative strata. Establish one shared compatible Lean/Mathlib tuple. Complete the exact initial formal prerequisites of the finite interface in frontier A at lean-categories (including the selected subobject/predicate routes and actual finite graph maps). Use tests/spike and its independent mathematical requirements; complete their formal declarations and actual admissions before implementing the affected ports. Preserve all original questions and the actual selected continuations. Correct false or ambiguous historical expectations mathematically, not by adapting the oracle to the implementation. Establish the actual higher interface and scoped ordinary realization of FR-012 at the formal owner; retain the original higher-mathematics adequacy obligations. Establish FR-013's ideal/presentation, finite-family arity and rank comparisons before the corresponding algebraic workloads use them. Establish derived constructions, structural routes, chosen-data classifiers and their dependent signatures at lean-categories; do not turn derived mathematical definitions into leaf obligations (FR-005/009)."
+    description = "**Workflow-owned focused semantic check:** `lake env lean tests/checked/CompleteCatalogue.lean`; the fixed validation requirements and the complete acceptance below are cumulative. **Higher receiving work:** A separate lean-categories implementer completes [formal005 T204–T209 and T213–T372](https://github.com/dzackgarza/lean-categories/blob/a0b01d9fb2048cd8141ecf1c71cf192fc234a26a/specs/005-catalogue-foundation-and-release/tasks.md) under [the fixed higher statements](https://github.com/dzackgarza/lean-categories/blob/a0b01d9fb2048cd8141ecf1c71cf192fc234a26a/specs/005-catalogue-foundation-and-release/higher-obligations.md) after T172; consume T209 and check `CasCatalogue.HigherChecks.fullFR012Publication` through the local checked client. T217 proves the generic comparison independently; T220–T368 prove every exact version-specific reduction, and T209 consumes the complete conjunction. These later comparisons do not block the ordinary version releases. The exact model, classifier, ordinary-realization, compositional-adequacy and derived-comparison requirements remain cumulative. **Closure:** T160–T161 establish the initial core declarations; the exact formal children linked for each later category establish its full remaining domain. Verify their completion and the independent acceptance contract for the whole original obligation below. Fix the literal DSL and independent acceptance inputs before implementation. Use contracts/dsl.md, the unchanged 32 original files, the retained session cases and the category-version source cases. Check the syntax and mathematical meaning against all originals; preserve the expected relations and negative strata. Establish one shared compatible Lean/Mathlib tuple. Complete the exact initial formal prerequisites of the finite interface in frontier A at lean-categories (including the selected subobject/predicate routes and actual finite graph maps). Use tests/spike and its independent mathematical requirements; complete their formal declarations and actual admissions before implementing the affected ports. Preserve all original questions and the actual selected continuations. Correct false or ambiguous historical expectations mathematically, not by adapting the oracle to the implementation. Establish the actual higher interface and scoped ordinary realization of FR-012 at the formal owner; retain the original higher-mathematics adequacy obligations. Establish FR-013's ideal/presentation, finite-family arity and rank comparisons before the corresponding algebraic workloads use them. Establish derived constructions, structural routes, chosen-data classifiers and their dependent signatures at lean-categories; do not turn derived mathematical definitions into leaf obligations (FR-005/009). The formal declarations of the restored readings and of the thirteen catalogue decisions in the [concordance](research.md#formal-catalogue-decisions-stated-at-the-formal-owner) belong to [lean-categories#262](https://github.com/dzackgarza/lean-categories/issues/262)."
     acceptance = "The complete requirement in the description."
 
 ### Unit 175: T002
@@ -2803,7 +2837,7 @@ Paths: lakefile.lean, lake-manifest.json, lean-toolchain, :(glob)CasElaborator/*
 Commit check: `just test-commit`. Milestone push check: `just test-push`. Acceptance: the complete requirement below.
 
 - [ ] T002 id = "T002"
-    order = 181
+    order = 183
     prerequisites = ["T172"]
     requirements = []
     evidence = {"pending":"Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -2827,11 +2861,60 @@ Paths: lakefile.lean, lake-manifest.json, lean-toolchain, :(glob)CasElaborator/*
 Commit check: `just test-commit`. Milestone push check: `just test-push`. Acceptance: the complete requirement below.
 
 - [ ] T003 id = "T003"
-    order = 182
+    order = 184
     prerequisites = ["T172"]
     requirements = ["FR-004","FR-007"]
     evidence = {"pending":"Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
     goals = []
-    description = "**Workflow-owned focused semantic check:** `lake env lean --run tests/checked/CompleteKernel.lean`; the fixed validation requirements and the complete acceptance below are cumulative. **Closure:** T163–T170 implement the generic core before broad mathematics. The later integration tasks exercise every remaining original typed form and continuation through that same mechanism. Verify the complete original requirement below; this is not permission to defer the core until those consumers. Implement the common Lean kernel in CasElaborator/ using the actual typed upstream declarations. Co-develop the first persistent checked Lean invocation/session API with T002 and the first finite category leaf, run their real computations, and freeze and pin the jointly tested contract before extending this same API to subsequent category versions. Implement complete generic reading, typed catalogue loading and source-dependent admission/registered proof discharge, exact first-binding structural resolution and whole-family comparison or permitted designation, generic execution of upstream checked derived definitions (no mandatory additional registration or name-specific execution case), constructor-functor object/map actions, numeral/literal maps, selected occurrence/refinement/choice context (data-model.md: Binding.Occurrence ID is unique within the session generation; Selected structure retains references to the actual occurrences), dependent endpoints, limits/colimits with actual legs and mediators, including the source/image diagram and apex/leg transport of a created limit in T007/T011, natural cells and fibration maps, prescribed lift sequences with all earlier outputs, parameterized constructors and binders (the binder operations `ComputationRef.binder` of [formal feature001 T027](https://github.com/dzackgarza/lean-categories/blob/f0e24af08fb2462906ea78861874d52e92677e26/specs/001-catalogue-inputs-for-the-cas/tasks.md) and the finite and analytic binder requests of [contracts001 T029/T030](https://github.com/dzackgarza/lean-cas-dsl-leaf-contracts/blob/0d32bab853220e08b6dcceec589f0dde65ef2231/specs/001-released-contract-v2/tasks.md), retaining the selected bound map, its domain and the formal admission), lazy/callable/indexed values, exact realization selection and typed reply admission. Keep contexts and live handles atomic, handle failure, cancellation, close/restart, capture ownership and deferred use without replay. Provide inert discovery/inspection and mathematical rendering. After the direct runtime path works, implement generic elaboration of the fixed DSL over that API and the selective public .cas acceptance driver and normal test recipes. Test the actual reading/dispatch/continuation mechanism separately from numerical correctness. Consume the contract's shared InterfacePort and Manifest.admit over the actual resolved typed port data. The contract's declaration-only reference already exports accepted formal signatures and structural owners without a kernel. Co-develop the concrete typed port descriptions and their publication probe with T002; export that very admission relation through InterfacePort.publication. The probe may live in the contract workspace or the direct Lean client; it does not depend on the surface kernel. Check exact category/version/pair mismatch, two competing registrations, domain restriction, preferred-route validation and atomic rejection before freezing the first real interface (T002). At the first finite core/diagram workload, exercise independent selections of the same checked construction, an alias and repeated projections with a controlled peer returning distinct handles; assert exact subsequent selected inputs and reuse for aliases/projections (FR-004, FR-007). Do not use expression equality or endpoints as occurrence keys. Use the real finite core regression in T005 for the mathematical composition and admission. No imported archived kernel. No mathematical category, port implementation, engine dependency, name table or duplicate contract belongs in the kernel. Establish their generic operation in T163–T170 before T172; every later category-version workload must use that same mechanism. Complete the additional original typed domains and continuations through their named downstream integration tasks."
+    description = "**Workflow-owned focused semantic check:** `lake env lean --run tests/checked/CompleteKernel.lean`; the fixed validation requirements and the complete acceptance below are cumulative. **Closure:** T163–T170 implement the generic core before broad mathematics. The later integration tasks exercise every remaining original typed form and continuation through that same mechanism. Verify the complete original requirement below; this is not permission to defer the core until those consumers. Implement the common Lean kernel in CasElaborator/ using the actual typed upstream declarations. Co-develop the first persistent checked Lean invocation/session API with T002 and the first finite category leaf, run their real computations, and freeze and pin the jointly tested contract before extending this same API to subsequent category versions. Implement complete generic reading, typed catalogue loading and source-dependent admission/registered proof discharge, exact first-binding structural resolution and whole-family comparison or permitted designation, generic execution of upstream checked derived definitions (no mandatory additional registration or name-specific execution case), constructor-functor object/map actions, numeral/literal maps, selected occurrence/refinement/choice context (data-model.md: Binding.Occurrence ID is unique within the session generation; Selected structure retains references to the actual occurrences), dependent endpoints, limits/colimits with actual legs and mediators, including the source/image diagram and apex/leg transport of a created limit in T007/T011, natural cells and fibration maps, prescribed lift sequences with all earlier outputs, parameterized constructors and binders (the binder operations `ComputationRef.binder` of [formal feature001 T027](https://github.com/dzackgarza/lean-categories/blob/a0b01d9fb2048cd8141ecf1c71cf192fc234a26a/specs/001-catalogue-inputs-for-the-cas/tasks.md) and the finite and analytic binder requests of [contracts001 T029/T030](https://github.com/dzackgarza/lean-cas-dsl-leaf-contracts/blob/c3b1dfce5795f34a017f38fa40c5f62904389f60/specs/001-released-contract-v2/tasks.md), retaining the selected bound map, its domain and the formal admission), lazy/callable/indexed values, exact realization selection and typed reply admission. Keep contexts and live handles atomic, handle failure, cancellation, close/restart, capture ownership and deferred use without replay. Provide inert discovery/inspection and mathematical rendering. After the direct runtime path works, implement generic elaboration of the fixed DSL over that API and the selective public .cas acceptance driver and normal test recipes. Test the actual reading/dispatch/continuation mechanism separately from numerical correctness. Consume the contract's shared InterfacePort and Manifest.admit over the actual resolved typed port data. The contract's declaration-only reference already exports accepted formal signatures and structural owners without a kernel. Co-develop the concrete typed port descriptions and their publication probe with T002; export that very admission relation through InterfacePort.publication. The probe may live in the contract workspace or the direct Lean client; it does not depend on the surface kernel. Check exact category/version/pair mismatch, two competing registrations, domain restriction, preferred-route validation and atomic rejection before freezing the first real interface (T002). At the first finite core/diagram workload, exercise independent selections of the same checked construction, an alias and repeated projections with a controlled peer returning distinct handles; assert exact subsequent selected inputs and reuse for aliases/projections (FR-004, FR-007). Do not use expression equality or endpoints as occurrence keys. Use the real finite core regression in T005 for the mathematical composition and admission. No imported archived kernel. No mathematical category, port implementation, engine dependency, name table or duplicate contract belongs in the kernel. Establish their generic operation in T163–T170 before T172; every later category-version workload must use that same mechanism. Complete the additional original typed domains and continuations through their named downstream integration tasks."
     acceptance = "The complete requirement in the description."
+
+## Retained logging, client and research-session scope
+
+T185, T186 and T187 deliver the original issues lean-cas-dsl#8, #68 and #13, which the [specification](spec.md#assumptions) keeps outside the first slices. They follow the complete product acceptance. T187 is last because it waits for a research session.
+
+### Unit execution-trace: T185
+
+Paths: lakefile.lean, lake-manifest.json, :(glob)CasElaborator/**, README.md, tests/checked/NotebookExecutionTrace.lean, :(glob)records/timing/**
+
+Commit check: `just test-commit`. Milestone push check: `just test-push`. Acceptance: the complete requirement below.
+
+- [ ] T185 id = "T185"
+    order = 185
+    prerequisites = ["T172","T055","T056"]
+    requirements = ["FR-008"]
+    evidence = {"pending":"Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
+    goals = []
+    description = "**Workflow-owned focused semantic check:** `lake env lean --run tests/checked/NotebookExecutionTrace.lean summary` evaluates T176's fixed statement `let arithmetic_integer := 17 - 29 in ℤ` with the summary trace option enabled for that one command. It checks the unchanged result −12 in ℤ, one summary record with the request and occurrence identity of that statement, and no detail record. The complete acceptance below is cumulative. Owning issue: [#24](https://github.com/dzackgarza/cas-dsl/issues/24); its Requirements section is the complete requirement. **Local work:** register the two trace classes in the kernel's command layer with Lean's `registerTraceClass`, with inheritance disabled. Emit each record from the actual completed request and execution occurrence, at the stage where its fact becomes known. Scope with `set_option` and `set_option … in`. Display through the `execute` diagnostics of lean-jupyter-kernel. Document the four option states and the cell and notebook scope controls in README.md. **After:** T055's delivered live notebook and T056. The trace classes are kernel source: T177 compares the frozen sources of T178 before and after its trials, and T055 reuses that evidence only while the relevant source is unchanged. **Acceptance:** each box of the Acceptance section of #24 through a real notebook: all four option combinations, a lexical per-cell override, a persistent setting followed by disable, a failing or cancelled cell that changes a persistent option, the unchanged retained binding and dispatch count with logging enabled, and zero CAS dispatch and zero recovery from native inspect and completion."
+    acceptance = "Each box of the Acceptance section of #24 is met through a real notebook, with its evidence linked on #24."
+
+### Unit typed-python-client: T186
+
+Paths: :(glob)python/cas_client/**, pyproject.toml, uv.lock, README.md, :(glob)records/timing/**
+
+Commit check: `just test-commit`. Milestone push check: `just test-push`. Acceptance: the complete requirement below.
+
+- [ ] T186 id = "T186"
+    order = 186
+    prerequisites = ["T172","T055"]
+    requirements = ["FR-007"]
+    evidence = {"pending":"Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
+    goals = []
+    description = "**Workflow-owned focused semantic check:** `just test-file python/cas_client/tests/test_direct_image.py`: one finite-subset direct image f[S] through the real worker and engine, with a later use of the returned reference. The independent acceptance author fixes f, S and the expected image from the accepted construction before implementation. The complete acceptance below is cumulative. Owning issue: [#26](https://github.com/dzackgarza/cas-dsl/issues/26); its Requirements section is the complete requirement. **First:** record on #26 which research consumers still need the client, as its caveat requires: research#606 is closed as not planned, and the named current consumer is `_FinitePowerSetFunctor` in sage-extensions `set_constructions.py`. **Local work:** a thin typed client in python/cas_client/ over the `WorkerClient` of lean-jupyter-kernel (`start`, non-ledgered `execute_at`, `restart_fresh`, `shutdown`) and the released public contract. Requests use the operation, argument and reference records of the contract, and the codecs come from the contract. The kernel is the one state owner; the client holds transport IDs, the snapshot and opaque references. Snapshot-mutating calls are serialized through the live worker session. **After:** T055's delivered public session; the live notebook and the client consume the same session. **Acceptance:** each box of the Acceptance section of #26, on the delivered worker and a real engine."
+    acceptance = "Each box of the Acceptance section of #26 is met on the delivered worker and a real engine, with its evidence linked on #26."
+
+### Unit research-session-harvest: T187
+
+Paths: specs/001-categorical-research-language/research.md, :(glob)docs/**
+
+Commit check: `just test-commit`. Milestone push check: `just test-push`. Acceptance: the complete requirement below.
+
+- [ ] T187 id = "T187"
+    order = 187
+    prerequisites = ["T172","T055"]
+    requirements = []
+    evidence = {"pending":"Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
+    goals = []
+    description = "Owning issue: [#25](https://github.com/dzackgarza/cas-dsl/issues/25); its Requirements section is the complete requirement. **Input:** the first completed genuine researcher-led session through the delivered research-facing path. **First:** record on #25 which delivered path counts, the live notebook of T055 or the typed client of T186: the archived issue named the consumer path of lean-cas-dsl#68, and its driver research#606 is closed as not planned. With no such session, record that one time on #25 and wait. A repeated empty harvest, a synthetic harness, a transcription of the specification and an implementation-authored demonstration do not supply the session. **Record,** for each demand of the session, with refusals and failures: the verbatim question or cell locator, the selected inputs and structures, the intended next use, the actual result or refusal, its mathematical statement (diagram, morphisms, selected structures and the universal or higher-coherent construction that it needs), and a disposition that names its existing owner: absent accepted mathematics to lean-categories, a failure to express or compose a declared construction to the kernel, an unavailable computation on the supplied presentation to the leaves, a transport defect to lean-jupyter-kernel. The record is on #25 and in [research.md](research.md). **After:** T055. This unit is last in the list: it waits for a session and comes before no other unit."
+    acceptance = "Each box of the Acceptance section of #25 is met: the session artifact is identified by revision, origin, runtime tuple and complete cell or question order; each demand has its mathematical statement, its observed result or refusal and its owner-assigned disposition; each gap that needs implementation is filed or linked at its owner."
 <!-- itree-task-document:v1:end -->

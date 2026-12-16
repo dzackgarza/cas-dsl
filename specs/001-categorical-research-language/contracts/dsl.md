@@ -479,6 +479,17 @@ action, annihilator ideal and underlying set. A cyclicity witness is not a
 choice of generator unless the actual cover is selected.
 
 
+The formal owner states the formal inputs of the restored readings in the
+[catalogue-decision addendum of FOUNDATIONS.md](https://github.com/dzackgarza/lean-categories/blob/a0b01d9fb2048cd8141ecf1c71cf192fc234a26a/FOUNDATIONS.md?plain=1#L9683-L10042):
+selected inclusions for ⊆ and, by its Lemma 12.4, for bare = between two
+sets; progressions with one written leading term; a scalar before a set;
+S ≤ X in C; polynomial maps of affine space; the cardinal of a
+power-series ring. Their formal declarations and the two proof obligations
+of its Convention 12.2 belong to
+[lean-categories#262](https://github.com/dzackgarza/lean-categories/issues/262).
+The [concordance](../research.md#formal-catalogue-decisions-stated-at-the-formal-owner)
+gives the place of each.
+
 Use the historical [language requirements](https://github.com/dzackgarza/lean-cas-dsl/blob/db211fb/specs/001-categorical-research-language/research/spike-inventory.md#features)
 and the independent [recovery source questions](../../../tests/spike/README.md).
 (The latter are under tests/spike at the repository root.) The following
@@ -716,13 +727,30 @@ before implementing their corresponding leaf ports.
   the empty set gives a true inclusion, displayed with a note that it is
   vacuous. Reject the sentence only when a side has no reading as an object
   of Sets, as for ℝ/O(ε).
-- Bare = inserts no functor. Between objects of different categories it is
-  the proposition false, not a rejected sentence: for the ℤ-module F on ℤ/4,
-  F = {0,1,2,3} is false and F ≠ {0,1,2,3} is true, because a four-element
-  set carries the non-isomorphic group structures of ℤ/4 and (ℤ/2)² and so
-  determines no module. Compare in a common category by an explicit
-  operation: for the underlying-set functor U, F.set_eq(S) compares U(F)
-  with S, and x ∈ F reads membership in U(F).
+- Bare = inserts no functor. Between two objects X and Y of one category
+  C it is the proposition that the selected monomorphisms of C contain an
+  arrow X → Y and an arrow Y → X. In Sets these are the arrows of ⊆ above.
+  In another category they are the identities and the factorizations
+  between two subobjects of one object, such as kernels, images, spans
+  and ideals. The family has at most one arrow between two objects and
+  contains each identity, so the two arrows are inverse to each other.
+  For two subobjects of one object Z the proposition is their equality in
+  the subobject order of Z: in Sets it is the registered predicate
+  set_eq, and W = phi.ker() compares two submodules of V. Its value is
+  true, or false with a point of one side that the other side does not
+  contain, or unknown when the context decides neither. When the family
+  has no arrow in one of the two directions the value is false, and as
+  for ⊆ this value is a statement about the selected family: ℕ = ℤ is
+  false because no arrow ℤ → ℕ is selected, and ℤ/2 = ℤ/4 is false in
+  CyclicModules(ℤ). An isomorphism does not make the proposition true:
+  ℤ/6 and the product of ℤ/2 and ℤ/3 are isomorphic ℤ-modules, and their
+  equality is false. Between objects of different categories the
+  proposition is false, not a rejected sentence: for the ℤ-module F on
+  ℤ/4, F = {0,1,2,3} is false and F ≠ {0,1,2,3} is true, because a
+  four-element set carries the non-isomorphic group structures of ℤ/4
+  and (ℤ/2)² and so determines no module. Compare in a common category
+  by an explicit operation: for the underlying-set functor U,
+  F.set_eq(S) compares U(F) with S, and x ∈ F reads membership in U(F).
 - S ≤ X in C, also spelled \leq, ascribes S as a subobject of the object X
   of the category C, and the ambient is checked. The original source line
   let W := span_QQ{u₁, u₂} \leq ℚ³ in Mod(QQ) binds W to the ℚ-submodule of
