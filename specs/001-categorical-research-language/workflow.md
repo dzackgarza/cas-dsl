@@ -272,10 +272,10 @@ Generated from tasks.md; do not edit by hand. *#* is the `order` of the record. 
 
 | # | Task | Unit | Scope | After | Requirements | Focused check |
 |---:|---|---|---|---|---|---|
-| 185 | T190 | sage-functionality-inventory | [#20](https://github.com/dzackgarza/cas-dsl/issues/20) | — | spec.md#assumptions | `python3 scripts/sage_inventory_consolidate.py check` |
+| 185 | T190 | sage-functionality-inventory | [#20](https://github.com/dzackgarza/cas-dsl/issues/20) | — | spec.md#assumptions | `uv run --script scripts/sage_inventory_consolidate.py check` |
 | 186 | T194 | sage-runtime-reconciliation | [#20](https://github.com/dzackgarza/cas-dsl/issues/20) | T190 | spec.md#assumptions | the acceptance |
-| 187 | T191 | sage-operation-classification | [#21](https://github.com/dzackgarza/cas-dsl/issues/21) | T172, T178, T190 | FR-001, FR-009, spec.md#assumptions | the acceptance |
-| 188 | T192 | sage-construction-classification | [#23](https://github.com/dzackgarza/cas-dsl/issues/23) | T172, T178, T190 | FR-001, FR-004, FR-009, spec.md#assumptions | the acceptance |
+| 187 | T191 | sage-operation-classification | [#21](https://github.com/dzackgarza/cas-dsl/issues/21) | T172, T178, T190, T194 | FR-001, FR-009, spec.md#assumptions | the acceptance |
+| 188 | T192 | sage-construction-classification | [#23](https://github.com/dzackgarza/cas-dsl/issues/23) | T172, T178, T190, T194 | FR-001, FR-004, FR-009, spec.md#assumptions | the acceptance |
 | 189 | T193 | b0-and-sage-execution | [#22](https://github.com/dzackgarza/cas-dsl/issues/22) | T172, T178, T191, T192 | FR-001, FR-002, FR-005, FR-006, spec.md#assumptions | the acceptance |
 
 ### Retained logging, client and research-session scope

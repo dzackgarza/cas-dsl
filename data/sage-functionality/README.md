@@ -93,8 +93,8 @@ paths:
 YAML
 (cd lean-sage-port/tools/inventory && uv run --locked sage-inventory index "$OLDPWD/baseline.yaml" "$OLDPWD/lsp-index")
 
-# 3. Consolidate (from the cas-dsl root), in the lean-sage-port environment, which has the Cython parser
-lean-sage-port/tools/inventory/.venv/bin/python scripts/sage_inventory_consolidate.py build \
+# 3. Consolidate (from the cas-dsl root); uv provides the pinned Cython and Cyclopts named in the script metadata
+uv run --script scripts/sage_inventory_consolidate.py build \
   --lsp-index lsp-index --lsp-repo lean-sage-port --sage-source sage-src \
   --stubs sage-stubs --stubs-sage-version 11.0.rc0 \
   --census research/writing/data/sage-source-audit-10.9/sagemath-10.9-category-inventory.json \
@@ -106,17 +106,17 @@ the build is then deterministic and reproduces these files byte for byte.
 
 ## Fixtures
 
-`python3 scripts/sage_inventory_consolidate.py check` (standard library only, part of
+`uv run --script scripts/sage_inventory_consolidate.py check` (part of
 `just test-commit`) checks the #20 fixtures against the committed files: a method, a
 free function and their collision (`FreeModule_generic.rank` and
 `sage.misc.functional:rank`), a constructor, an alias, a lazy import, an overload
 collision (`sage.arith.misc:CRT_list`), every 10.9 census construction class among the
 current candidates, the 10.9 anchors (17 constructions, 193 declaration rows, 148
 attachments, 74 categories), both spellings of `functorial construction`, a version
-change (added, removed, signature- and owner-changed rows), the completeness rule (a claim
-only with no unknown file, no unknown row and a reconciled runtime, also checked against a
-synthetic false claim), and the absence of any
-classification field.
+change (added, removed, signature- and owner-changed rows), the completeness rule
+(`complete` and `completeness_blocked_by` in `sources.json` follow from the snapshot's
+unknown files, unknown rows and runtime status by the same function the build uses), and
+the absence of any classification field.
 
 ## Drift
 

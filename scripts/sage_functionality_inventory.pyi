@@ -1,0 +1,13 @@
+"""Declared interface of the vendored raw observer, for the functions that
+`sage_inventory_consolidate.py` calls. Results are `object`: the caller checks
+them as JSON data at its boundary."""
+
+from pathlib import Path
+
+class FileRows:
+    rows: object
+    def __init__(self, root: Path, path: str) -> None: ...
+
+def py_scan(path: Path, collector: FileRows) -> object: ...
+def source_observations(root: Path, dest: Path) -> object: ...
+def constructions(rows: object, probe: object) -> object: ...

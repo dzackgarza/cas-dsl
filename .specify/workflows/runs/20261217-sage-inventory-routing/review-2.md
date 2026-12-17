@@ -4,7 +4,7 @@ Reviewer: fresh independent subagent `a3c980723d4701437` (reviewer-invocation fa
 rack service is not available in this session), with the contribution-alignment reviewer
 prompt and review-1.md listed as the earlier report. Verdict: tasks_appended.
 
-## Findings (as returned)
+## Findings table (transcribed; the complete returned report is review-2-report.md)
 
 | ID | Source | Location | Finding | Outcome | Consequence | Class | Correction |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -17,7 +17,7 @@ prompt and review-1.md listed as the earlier report. Verdict: tasks_appended.
 The reviewer also judged review-1.md an incomplete review (skills unread; author's summary).
 It read the automated-reviews skills from a public clone.
 
-## Resolutions
+## Author's resolutions
 
 - H1: `plan.md` line 98 names the reviewer invocation: a rack one-shot, or a fresh independent subagent when rack is unavailable.
 - H2: two rebuilds from the recorded revisions, run with the corrected script, are byte-identical to each other and to the committed snapshot (SHA-256 below).
@@ -39,3 +39,5 @@ e7798aede941c61ce3cf4aa3e3fbdd9695b7d360cc2b4ac805fc34e7803b574f  files.jsonl.gz
 ```
 
 A, B and the committed files have the same digest for every file.
+
+Later changes after review 3: `check` no longer uses a synthetic claim (review 3, D2); see review-3.md.
