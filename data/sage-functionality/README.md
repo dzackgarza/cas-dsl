@@ -113,8 +113,9 @@ free function and their collision (`FreeModule_generic.rank` and
 collision (`sage.arith.misc:CRT_list`), every 10.9 census construction class among the
 current candidates, the 10.9 anchors (17 constructions, 193 declaration rows, 148
 attachments, 74 categories), both spellings of `functorial construction`, a version
-change (added, removed, signature- and owner-changed rows), the absence of a
-completeness claim while files or bindings are unreconciled, and the absence of any
+change (added, removed, signature- and owner-changed rows), the completeness rule (a claim
+only with no unknown file, no unknown row and a reconciled runtime, also checked against a
+synthetic false claim), and the absence of any
 classification field.
 
 ## Drift
