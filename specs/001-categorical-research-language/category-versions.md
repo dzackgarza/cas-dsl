@@ -452,23 +452,30 @@ children: [#20](https://github.com/dzackgarza/cas-dsl/issues/20) inventory,
 [#21](https://github.com/dzackgarza/cas-dsl/issues/21) and
 [#23](https://github.com/dzackgarza/cas-dsl/issues/23) classification, and
 [#22](https://github.com/dzackgarza/cas-dsl/issues/22) execution (including
-every required K13 binding). Complete
-that inventory at its existing owners after baseline qualification,
-not as a T172 prerequisite. For each source-backed public binding,
+every required K13 binding). Build
+that inventory first, by consolidating the existing Sage enumerations
+(the lean-sage-port source index, the sage-stubs stubs, the research
+`sage.categories` census and the research lattice method checklist); it
+depends on no earlier task. Each source keeps its Sage version as
+provenance; reconciliation against the running registered engine is a
+later verification diff of renames, deprecations and removals, not a
+precondition. For each source-backed public binding,
 classify the actual mathematical operation, owner, domain/hypotheses,
 parameters, selected maps/results, continuations, formal correspondence,
 native obligations and independently fixed acceptance; justify explicit
 exclusions or compatibility-only names and retain unresolved entries
 until corrected. Use the existing many-to-many correspondence, not a
 parallel registry or a claim that an existing provider's capabilities
-define the scope. The [#20](https://github.com/dzackgarza/cas-dsl/issues/20) raw observer implementation remains available as
+define the scope. The [#20](https://github.com/dzackgarza/cas-dsl/issues/20) inventory is
+[data/sage-functionality/](../../data/sage-functionality/README.md), built by
+[scripts/sage_inventory_consolidate.py](../../scripts/sage_inventory_consolidate.py).
+The raw observer
 [scripts/sage_functionality_inventory.py](../../scripts/sage_functionality_inventory.py)
-(with its raw helper and source-identity scripts); it records source/runtime
-facts only, without mathematical classification. No dirty or unresolved raw
-snapshot is committed here as a parity deliverable. The clean versioned
-inventory, mathematical classification and execution remain due at the
-existing #19/#20–#23 owners; the historical B0 K1–K14 denominator below is
-the complete classified B0 portion. Reconcile the complete inventory with the category
+(with its raw helper and source-identity scripts) records source/runtime
+facts only, without mathematical classification, and performs the later
+reconciliation against the running engine. Mathematical classification and
+execution remain due at the existing #21–#23 owners; the historical B0
+K1–K14 denominator below is the complete classified B0 portion. Reconcile the complete inventory with the category
 versions and exact owner-local work, and assess actual execution
 separately; a classification alone is not parity. The archived
 analysis does not establish that inventory.

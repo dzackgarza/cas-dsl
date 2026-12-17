@@ -25,11 +25,18 @@
   runs retained negative controls for an empty and an undefined requirement,
   a late prerequisite, a wrong order, a repeated unit, a stray checkbox line,
   CRLF line endings and a stale view.
+- `sage_inventory_consolidate.py`: builds the T190 (#20) Sage functionality
+  inventory in `data/sage-functionality/` by consolidating the existing
+  enumerations (the lean-sage-port `sage-inventory index` output, the
+  sage-stubs stubs, the research `sage.categories` 10.9 census and the
+  research lattice method checklist), joined by `<module>:<qualified name>`,
+  each source keeping its Sage version as provenance. `diff` lists added,
+  removed and changed rows between two snapshots. Schema, ID rule and
+  regeneration are in `data/sage-functionality/README.md`.
 - `sage_functionality_inventory.py`, `sage_inventory_raw.py` and
-  `sage_source_identity.py`: the owned raw observer implementation for the
-  existing #20 Sage functionality inventory programme. They record source
+  `sage_source_identity.py`: the raw runtime observer. It records source
   and runtime facts only, without mathematical classification or route
-  assignment. No dirty/unresolved raw snapshot is committed here as parity
-  evidence; a clean versioned inventory, mathematical classification and
-  execution remain due at the existing #19/#20–#23 owners, as T190–T193 of
-  `tasks.md`.
+  assignment, and is the later verification step: run against the
+  registered engine, its bindings are reconciled with the consolidated
+  inventory by module and qualified name. Mathematical classification and
+  execution remain due at #21–#23, as T191–T193 of `tasks.md`.

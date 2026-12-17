@@ -1,0 +1,66 @@
+{
+ "schema": 1,
+ "sources": {
+  "lean-sage-port": {
+   "repository": "dzackgarza/lean-sage-port",
+   "revision": "22821f818482e6592e2025bb055e0dcee7babee5",
+   "rows": 66424,
+   "sage_commit": "c00171e47d6e68d8148d7ee10c4dd77b71a97662",
+   "sage_version": "11.0.beta5",
+   "scope": "classes, module-level functions and methods of src/sage .py/.pyx (ast, Cython parser)",
+   "tool": "tools/inventory `sage-inventory index`"
+  },
+  "research-categories-10.9": {
+   "aliases": 6,
+   "axioms": 51,
+   "categories": 222,
+   "categories_matched_to_rows": 222,
+   "functorial_constructions": 17,
+   "path": "writing/data/sage-source-audit-10.9/sagemath-10.9-category-inventory.json",
+   "repository": "dzackgarza/research",
+   "revision": "06cc28e5a7007acbd54b70033956b319e4ddf562",
+   "sage_commit": "686dc1a8d420c2e0aabadd4f602d9a0aa4690c50",
+   "sage_version": "10.9",
+   "scope": "Named category classes and category-valued wrapper constructors in src/sage/categories, including sage.categories.examples, plus source-declared axioms and functorial constructions.",
+   "sha256": "49c82b62f9de410a516a3777d54f3b723750de7f97c78b276d303636ab9ffaf3"
+  },
+  "research-lattice-checklist": {
+   "items_unmatched": 85,
+   "path": "references/lattice-engines/method-inventories/sage_methods_checklist.md",
+   "repository": "dzackgarza/research",
+   "revision": "06cc28e5a7007acbd54b70033956b319e4ddf562",
+   "sage_version": null,
+   "scope": "hand-curated lattice and quadratic-form methods from the Sage documentation",
+   "sha256": "12f8f88d9257a92ce37b5c559867e2d073a8b0423c8635238f34b5af21b70668"
+  },
+  "sage-stubs": {
+   "repository": "dzackgarza/sage-stubs",
+   "revision": "b61d0b7ab9db47558f238d78f602e86476aeefec",
+   "rows": 53178,
+   "rows_not_in_lean_sage_port": 4752,
+   "sage_version": "11.0.rc0",
+   "scope": "sage-stubs/**/*.pyi classes, functions and methods with signatures"
+  }
+ },
+ "totals": {
+  "kinds": {
+   "class": 8943,
+   "function": 6784,
+   "method": 55449
+  },
+  "modules": 2796,
+  "public_rows": 43768,
+  "rows": 71176,
+  "rows_by_sources": {
+   "lean-sage-port": 17968,
+   "lean-sage-port+research-categories-10.9": 3,
+   "lean-sage-port+research-lattice-checklist": 27,
+   "lean-sage-port+sage-stubs": 48112,
+   "lean-sage-port+sage-stubs+research-categories-10.9": 219,
+   "lean-sage-port+sage-stubs+research-lattice-checklist": 95,
+   "sage-stubs": 4670,
+   "sage-stubs+research-lattice-checklist": 82
+  },
+  "schema": 1
+ }
+}
