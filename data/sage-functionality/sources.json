@@ -62,8 +62,9 @@
   "classification": "none: the inventory asserts no category correspondence or classification",
   "complete": false,
   "completeness_blocked_by": [
-   "source files whose parse status is unknown (files.jsonl.gz)",
-   "runtime reconciliation against the registered engine has not run"
+   "9 source files whose parse status is unknown (files.jsonl.gz)",
+   "3790 rows without a source binding in the Sage source (status unknown)",
+   "runtime reconciliation against the registered engine has not run (T194)"
   ],
   "files_unknown": 9,
   "kinds": {

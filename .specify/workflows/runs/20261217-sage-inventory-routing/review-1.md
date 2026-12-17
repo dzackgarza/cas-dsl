@@ -1,5 +1,8 @@
 # Review 1
 
+The reviewer's complete returned text was not retained; this file is the author's record of
+its findings and their resolutions.
+
 Reviewer: fresh independent subagent `a505f401339bd3c05` (reviewer-invocation fallback;
 the rack service is not available in this session). Starting revision c1d85cb.
 Verdict: tasks_appended.

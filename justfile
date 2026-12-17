@@ -58,7 +58,7 @@ _check-projections:
     python3 scripts/check_core_dependencies.py --self-test
     python3 scripts/check_task_document.py
     python3 scripts/check_task_document.py --self-test
-    python3 scripts/sage_inventory_consolidate.py check
+    uv run --script scripts/sage_inventory_consolidate.py check
     if [ -n "${FORMAL_CATEGORIES_CHECKOUT:-}" ]; then
         python3 scripts/check_version_links.py --formal-checkout "$FORMAL_CATEGORIES_CHECKOUT"
     fi

@@ -1,4 +1,11 @@
-#!/usr/bin/env python3
+#!/usr/bin/env -S uv run --script
+# /// script
+# requires-python = ">=3.12"
+# dependencies = [
+#   "cyclopts>=3,<4",
+#   "cython==3.3.1",
+# ]
+# ///
 """Consolidate the existing Sage enumerations into one functionality inventory.
 
 The inputs are enumerations that already exist in the owner's repositories:
@@ -25,31 +32,33 @@ engine (`scripts/sage_functionality_inventory.py`), not a reason to drop a
 source. This script interprets nothing mathematically; it only joins rows by
 `<module>:<qualified name>` and records which sources assert each row.
 
-The observer's source pass parses Cython, so `build` runs in an environment that
-has the Cython compiler (the lean-sage-port `tools/inventory` environment);
-`diff` and `check` need the standard library only. Output is deterministic for
-fixed inputs.
+The observer's source pass parses Cython with the pinned Cython compiler named in
+the script metadata. Output is deterministic for fixed inputs.
 """
 
 from __future__ import annotations
 
-import argparse
 import gzip
 import hashlib
-import importlib
 import json
 import re
 import subprocess
-import sys
 import tempfile
 from collections import Counter
-from collections.abc import Callable
 from pathlib import Path
-from types import ModuleType
-from typing import NotRequired, Protocol, TypedDict, cast
+from typing import Annotated, NotRequired, TypedDict, cast
+
+from cyclopts import App, Parameter
+from sage_functionality_inventory import (
+    FileRows,
+    constructions,
+    py_scan,
+    source_observations,
+)
 
 SCHEMA = 2
 SCRIPTS = Path(__file__).resolve().parent
+DATA = Path("data/sage-functionality")
 RUNTIME_PENDING = "unknown: runtime reconciliation pending"
 
 type Json = None | bool | int | float | str | list[Json] | dict[str, Json]
@@ -199,28 +208,15 @@ def revision(summary: JsonObject, key: str) -> str:
 # --- the vendored raw observer ----------------------------------------------------------------
 
 
-class Collector(Protocol):
-    @property
-    def rows(self) -> object: ...
-
-
-def observer_module() -> ModuleType:
-    # scripts/ is not a package; the observer is loaded from beside this script.
-    sys.path.insert(0, str(SCRIPTS))
-    return importlib.import_module("sage_functionality_inventory")
-
-
 def observer_constructions(bindings: list[JsonObject]) -> JsonObject:
     """The observer's construction candidates for `bindings`, with no runtime probe."""
-    run = cast(Callable[[object, object], object], observer_module().constructions)
-    return obj(as_json(run(bindings, {"constructions": RUNTIME_PENDING})))
+    return obj(as_json(constructions(bindings, {"constructions": RUNTIME_PENDING})))
 
 
 def read_source_observer(source: Path) -> tuple[list[JsonObject], list[JsonObject], JsonObject]:
     """Manifest, bindings and construction candidates of the observer's source pass over `source`."""
-    run = cast(Callable[[Path, Path], object], observer_module().source_observations)
     with tempfile.TemporaryDirectory() as scratch:
-        result = as_json(run(source, Path(scratch)))
+        result = as_json(source_observations(source, Path(scratch)))
     if not isinstance(result, list) or len(result) != 2:
         raise TypeError("source_observations did not return (manifest, bindings)")
     manifest, bindings = objs(result[0]), objs(result[1])
@@ -239,12 +235,9 @@ def read_stubs(root: Path) -> dict[str, Stub]:
     The stubs are read by the vendored raw observer's Python pass (`py_scan`), the same
     parser that reads the `.py` source, at the path the stub stands for under `sage/`.
     """
-    observer = observer_module()
-    file_rows = cast(Callable[[Path, str], Collector], observer.FileRows)
-    py_scan = cast(Callable[[Path, Collector], object], observer.py_scan)
     found: dict[str, Stub] = {}
     for path in sorted(root.rglob("*.pyi")):
-        collector = file_rows(root, f"sage/{path.relative_to(root).as_posix()}")
+        collector = FileRows(root, f"sage/{path.relative_to(root).as_posix()}")
         _ = py_scan(path, collector)
         for binding in objs(as_json(collector.rows)):
             kind = text(binding, "kind")
@@ -388,29 +381,22 @@ def seal(row: Row) -> None:
     ).hexdigest()
 
 
-def completeness_claim_holds(totals: JsonObject) -> bool:
-    """A snapshot may claim completeness only when no file, binding or runtime fact is unreconciled."""
-    if totals.get("complete") is not True:
-        return True
-    return (
-        integer(totals, "files_unknown") == 0
-        and integer(obj(totals["rows_by_status"]), "unknown") == 0
-        and text(totals, "runtime") != RUNTIME_PENDING
-    )
+def completeness_blockers(files_unknown: int, rows_unknown: int, runtime: str) -> list[str]:
+    """What blocks a completeness claim: unknown files, rows without a source binding, a pending runtime."""
+    blockers: list[str] = []
+    if files_unknown:
+        blockers.append(f"{files_unknown} source files whose parse status is unknown (files.jsonl.gz)")
+    if rows_unknown:
+        blockers.append(f"{rows_unknown} rows without a source binding in the Sage source (status unknown)")
+    if runtime == RUNTIME_PENDING:
+        blockers.append("runtime reconciliation against the registered engine has not run (T194)")
+    return blockers
 
 
 # --- consolidation --------------------------------------------------------------------------
 
 
-class BuildArgs(TypedDict):
-    lsp_index: Path
-    lsp_repo: Path
-    sage_source: Path
-    stubs: Path
-    stubs_sage_version: str
-    census: Path
-    checklist: Path
-    output: Path
+app = App(help="Consolidate the existing Sage enumerations into one functionality inventory.")
 
 
 def write_jsonl(path: Path, records: list[Row] | list[JsonObject]) -> None:
@@ -419,22 +405,34 @@ def write_jsonl(path: Path, records: list[Row] | list[JsonObject]) -> None:
             _ = handle.write((json.dumps(record, sort_keys=True, ensure_ascii=False) + "\n").encode())
 
 
-def consolidate(args: BuildArgs) -> None:
-    out = args["output"]
+@app.command(name="build")
+def consolidate(
+    *,
+    lsp_index: Annotated[Path, Parameter(help="output directory of `sage-inventory index`")],
+    lsp_repo: Annotated[Path, Parameter(help="lean-sage-port checkout that produced it")],
+    sage_source: Annotated[Path, Parameter(help="the Sage checkout that the index scanned")],
+    stubs: Annotated[Path, Parameter(help="sage-stubs checkout")],
+    stubs_sage_version: Annotated[str, Parameter(help="Sage version the stubs cover")],
+    census_path: Annotated[Path, Parameter(name="--census", help="sagemath-10.9-category-inventory.json")],
+    checklist: Annotated[Path, Parameter(help="sage_methods_checklist.md")],
+    output: Path = DATA,
+) -> None:
+    """Consolidate the sources into the snapshot."""
+    out = output
     out.mkdir(parents=True, exist_ok=True)
 
-    summary, rows = read_index(args["lsp_index"])
-    source_root = args["sage_source"]
+    summary, rows = read_index(lsp_index)
+    source_root = sage_source
     source_commit = git_head(source_root)
     if source_commit != revision(summary, "commit"):
         raise SystemExit(
             f"--sage-source is at {source_commit}; the lean-sage-port index is of {revision(summary, 'commit')}"
         )
-    manifest, bindings, constructions = read_source_observer(source_root / "src")
+    manifest, bindings, candidates = read_source_observer(source_root / "src")
 
-    stubs = read_stubs(args["stubs"] / "sage-stubs")
+    stub_rows = read_stubs(stubs / "sage-stubs")
     stub_only = 0
-    for key, stub in stubs.items():
+    for key, stub in stub_rows.items():
         row = rows.get(key)
         if row is None:
             module, _, qualname = key.partition(":")
@@ -451,7 +449,7 @@ def consolidate(args: BuildArgs) -> None:
         row["sources"].append("sage-stubs")
         row["stub_signatures"] = stub["signatures"]
 
-    census = obj(load_json(args["census"].read_text()))
+    census = obj(load_json(census_path.read_text()))
     categories = objs(census["categories"])
     census_matched = 0
     for category in categories:
@@ -477,7 +475,7 @@ def consolidate(args: BuildArgs) -> None:
         }
 
     checklist_unmatched: list[ChecklistItem] = []
-    for item in read_checklist(args["checklist"]):
+    for item in read_checklist(checklist):
         prefix = f"{item['module']}:"
         if item["class"]:
             wanted = {f"{prefix}{item['class']}.{item['name']}", f"{prefix}{item['name']}"}
@@ -509,7 +507,7 @@ def consolidate(args: BuildArgs) -> None:
     )
     write_jsonl(out / "files.jsonl.gz", sorted(manifest, key=lambda entry: text(entry, "path")))
     _ = (out / "constructions.json").write_text(
-        json.dumps(constructions, indent=1, sort_keys=True, ensure_ascii=False) + "\n"
+        json.dumps(candidates, indent=1, sort_keys=True, ensure_ascii=False) + "\n"
     )
     _ = (out / "checklist-unmatched.json").write_text(
         json.dumps(checklist_unmatched, indent=1, sort_keys=True) + "\n"
@@ -520,7 +518,7 @@ def consolidate(args: BuildArgs) -> None:
     sources: JsonObject = {
         "lean-sage-port": {
             "repository": "dzackgarza/lean-sage-port",
-            "revision": git_head(args["lsp_repo"]),
+            "revision": git_head(lsp_repo),
             "tool": "tools/inventory `sage-inventory index`",
             "sage_version": revision(summary, "version"),
             "sage_commit": revision(summary, "commit"),
@@ -529,17 +527,17 @@ def consolidate(args: BuildArgs) -> None:
         },
         "sage-stubs": {
             "repository": "dzackgarza/sage-stubs",
-            "revision": git_head(args["stubs"]),
-            "sage_version": args["stubs_sage_version"],
+            "revision": git_head(stubs),
+            "sage_version": stubs_sage_version,
             "scope": "sage-stubs/**/*.pyi classes, functions and methods with signatures",
-            "rows": len(stubs),
+            "rows": len(stub_rows),
             "rows_not_in_lean_sage_port": stub_only,
         },
         "research-categories-10.9": {
             "repository": "dzackgarza/research",
-            "revision": git_head(args["census"].parent),
+            "revision": git_head(census_path.parent),
             "path": "writing/data/sage-source-audit-10.9/sagemath-10.9-category-inventory.json",
-            "sha256": sha256(args["census"]),
+            "sha256": sha256(census_path),
             "sage_version": metadata["sage_version"],
             "sage_commit": metadata["sage_commit"],
             "scope": metadata["scope"],
@@ -559,21 +557,22 @@ def consolidate(args: BuildArgs) -> None:
             "files": dict(sorted(Counter(text(e, "status") for e in manifest).items())),
             "bindings": len(bindings),
             "rows_not_in_other_sources": observer_only,
-            "construction_class_candidates": len(texts(constructions["source_class_candidates"])),
+            "construction_class_candidates": len(texts(candidates["source_class_candidates"])),
         },
         "research-lattice-checklist": {
             "repository": "dzackgarza/research",
-            "revision": git_head(args["checklist"].parent),
+            "revision": git_head(checklist.parent),
             "path": "references/lattice-engines/method-inventories/sage_methods_checklist.md",
-            "sha256": sha256(args["checklist"]),
+            "sha256": sha256(checklist),
             "sage_version": None,
             "scope": "hand-curated lattice and quadratic-form methods from the Sage documentation",
             "items_unmatched": len(checklist_unmatched),
         },
     }
-    rows_by_status: dict[str, Json] = dict(sorted(Counter(row.get("status", "unknown") for row in ordered).items()))
+    status_counts = Counter(row.get("status", "unknown") for row in ordered)
+    rows_by_status: dict[str, Json] = dict(sorted(status_counts.items()))
     files_unknown = sum(text(e, "status") == "unknown" for e in manifest)
-    runtime = RUNTIME_PENDING
+    blockers = completeness_blockers(files_unknown, status_counts["unknown"], RUNTIME_PENDING)
     totals: JsonObject = {
         "schema": SCHEMA,
         "rows": len(ordered),
@@ -583,12 +582,9 @@ def consolidate(args: BuildArgs) -> None:
         "modules": len({row["module"] for row in ordered}),
         "rows_by_status": rows_by_status,
         "files_unknown": files_unknown,
-        "runtime": runtime,
-        "complete": files_unknown == 0 and rows_by_status.get("unknown", 0) == 0 and runtime != RUNTIME_PENDING,
-        "completeness_blocked_by": [
-            "source files whose parse status is unknown (files.jsonl.gz)",
-            "runtime reconciliation against the registered engine has not run",
-        ],
+        "runtime": RUNTIME_PENDING,
+        "complete": not blockers,
+        "completeness_blocked_by": list[Json](blockers),
         "classification": "none: the inventory asserts no category correspondence or classification",
     }
     _ = (out / "sources.json").write_text(
@@ -638,8 +634,9 @@ def diff_rows(old: dict[str, JsonObject], new: dict[str, JsonObject]) -> Diff:
     }
 
 
-def diff(old: Path, new: Path) -> None:
-    """Report the difference between two snapshots."""
+@app.command
+def diff(old: Path, new: Path, /) -> None:
+    """Added, removed and changed rows between two snapshots."""
     print(json.dumps(diff_rows(read_inventory(old), read_inventory(new)), indent=1, sort_keys=True))
 
 
@@ -677,7 +674,8 @@ def require(condition: bool, message: str, failures: list[str]) -> None:
         failures.append(message)
 
 
-def check(data: Path, overload_fixture: str) -> None:
+@app.command
+def check(*, data: Path = DATA, overload_fixture: str = OVERLOAD_FIXTURE) -> None:
     """The fixtures of #20 against the committed snapshot; exit 1 if any fails."""
     rows = read_inventory(data / "inventory.jsonl.gz")
     failures: list[str] = []
@@ -759,15 +757,12 @@ def check(data: Path, overload_fixture: str) -> None:
             and "signatures" in change["changed"]["m:f"] and "dispatch_owners" in change["changed"]["m:g"],
             "the version-change fixture is not reported", failures)
 
-    # No completeness claim while files, bindings or the runtime are unreconciled; no classification.
+    # The completeness claim follows the rule from the snapshot's own counts; no classification.
     totals = obj(obj(load_json((data / "sources.json").read_text()))["totals"])
-    require(completeness_claim_holds(totals),
-            "the snapshot claims completeness with unreconciled files, bindings or runtime", failures)
-    unreconciled: JsonObject = {
-        "complete": True, "files_unknown": 1, "rows_by_status": {"unknown": 0}, "runtime": RUNTIME_PENDING,
-    }
-    require(not completeness_claim_holds(unreconciled),
-            "a completeness claim with an unknown file and a pending runtime is accepted", failures)
+    rows_unknown = sum(r.get("status") == "unknown" for r in rows.values())
+    blockers = completeness_blockers(integer(totals, "files_unknown"), rows_unknown, text(totals, "runtime"))
+    require(totals.get("complete") is (not blockers) and texts(totals["completeness_blocked_by"]) == blockers,
+            f"the completeness claim does not follow from the snapshot: blocked by {blockers}", failures)
     forbidden = {"category_correspondence", "classification", "route", "semantic_id"}
     require(not any(forbidden & r.keys() for r in rows.values()), "a row asserts a classification", failures)
 
@@ -777,33 +772,5 @@ def check(data: Path, overload_fixture: str) -> None:
     print(f"sage inventory fixtures: ok ({len(rows)} rows)")
 
 
-def main() -> None:
-    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    commands = parser.add_subparsers(dest="command", required=True)
-    build = commands.add_parser("build", help="consolidate the sources into the snapshot")
-    _ = build.add_argument("--lsp-index", type=Path, required=True, help="output directory of `sage-inventory index`")
-    _ = build.add_argument("--lsp-repo", type=Path, required=True, help="lean-sage-port checkout that produced it")
-    _ = build.add_argument("--sage-source", type=Path, required=True, help="the Sage checkout that the index scanned")
-    _ = build.add_argument("--stubs", type=Path, required=True, help="sage-stubs checkout")
-    _ = build.add_argument("--stubs-sage-version", required=True, help="Sage version the stubs cover")
-    _ = build.add_argument("--census", type=Path, required=True, help="sagemath-10.9-category-inventory.json")
-    _ = build.add_argument("--checklist", type=Path, required=True, help="sage_methods_checklist.md")
-    _ = build.add_argument("--output", type=Path, default=Path("data/sage-functionality"))
-    compare = commands.add_parser("diff", help="added, removed and changed rows between two snapshots")
-    _ = compare.add_argument("old", type=Path)
-    _ = compare.add_argument("new", type=Path)
-    fixtures = commands.add_parser("check", help="the #20 fixtures against the committed snapshot")
-    _ = fixtures.add_argument("--data", type=Path, default=Path("data/sage-functionality"))
-    _ = fixtures.add_argument("--overload-fixture", default=OVERLOAD_FIXTURE)
-    parsed = cast(dict[str, object], vars(parser.parse_args()))
-    command = parsed.pop("command")
-    if command == "build":
-        consolidate(cast(BuildArgs, cast(object, parsed)))
-    elif command == "diff":
-        diff(cast(Path, parsed["old"]), cast(Path, parsed["new"]))
-    else:
-        check(cast(Path, parsed["data"]), cast(str, parsed["overload_fixture"]))
-
-
 if __name__ == "__main__":
-    main()
+    app()
