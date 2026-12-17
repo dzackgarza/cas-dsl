@@ -11,7 +11,7 @@ default:
 [private]
 check-caps: _check-caps
 
-[doc("Validate version links, dependency projection and retained negative controls.")]
+[doc("Validate version links, dependency projection, task records, the derived task view and retained negative controls.")]
 [private]
 check-projections: _check-projections
 
@@ -56,6 +56,8 @@ _check-projections:
     python3 scripts/check_version_links.py --self-test
     python3 scripts/check_core_dependencies.py --check-svg
     python3 scripts/check_core_dependencies.py --self-test
+    python3 scripts/check_task_document.py
+    python3 scripts/check_task_document.py --self-test
     if [ -n "${FORMAL_CATEGORIES_CHECKOUT:-}" ]; then
         python3 scripts/check_version_links.py --formal-checkout "$FORMAL_CATEGORIES_CHECKOUT"
     fi

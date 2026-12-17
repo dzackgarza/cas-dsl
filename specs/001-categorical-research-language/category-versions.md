@@ -376,11 +376,13 @@ native ports for every mathematically defined operation. The requirements
 are the actual [#7 module and set](https://github.com/dzackgarza/cas-dsl/issues/7),
 [#8 lattice](https://github.com/dzackgarza/cas-dsl/issues/8) and
 [#9 geometry](https://github.com/dzackgarza/cas-dsl/issues/9) sources.
-Where a #7, #8 or #9 source assertion cited by any row of this file is
-false, the acceptance is its replacement in
-[#7 module sources](research.md#issue-7-module-sources),
-[#8 lattice sources](research.md#issue-8-lattice-sources) or
-[#9 geometry sources](research.md#issue-9-geometry-sources), never the
+Where a #7, #8 or #9 source assertion is false, the acceptance is its
+replacement in [False research-consumer source assertions and their
+replacements](research.md#false-research-consumer-source-assertions-and-their-replacements),
+which includes the linked owner comments and the
+[#7 module](research.md#issue-7-module-sources),
+[#8 lattice](research.md#issue-8-lattice-sources) and
+[#9 geometry](research.md#issue-9-geometry-sources) entries, never the
 original assertion.
 The formal and native choices live in each linked specification and research
 document. Co-develop actual mutually dependent operations; in particular

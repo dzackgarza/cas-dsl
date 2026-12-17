@@ -71,6 +71,7 @@ Implementation remains open. The [validation guide](specs/001-categorical-resear
 [Execution contract](specs/001-categorical-research-language/contracts/execution.md) ·
 [Literal DSL](specs/001-categorical-research-language/contracts/dsl.md) ·
 [Tasks](specs/001-categorical-research-language/tasks.md) ·
+[Task-by-task workflow](specs/001-categorical-research-language/workflow.md) ·
 [Validation guide](specs/001-categorical-research-language/quickstart.md)
 
 Each category has its own [specification and engine research](https://github.com/dzackgarza/lean-cas-dsl-leaves/tree/main/specs).
