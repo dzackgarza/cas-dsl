@@ -243,7 +243,7 @@ requests. An absent or changed leaf does not redefine any mathematical question.
   generic composition/continuation preservation and actual delivery hold separately. The implementation-linked checked safety, evaluation and session-preservation proofs cover the required executable fragment, with the exact assumptions and conclusions in the execution contract; no general correctness claim is inferred from native answer shape, upstream term equality or finite specimens. All original applicable fixed and independent controls hold; no test-only
   semantic authority, skipped prerequisites or proxy completion.
 - **SC-006**: One published compatible implementation tuple passes the baseline, including
-  final full 99-root 3×3 kernel <60 s on the measured host and full RX-LIFT shared 200000
+  final full 99-root 3×3 kernel <60 s on the [measured host](plan.md#technical-context) and full RX-LIFT shared 200000
   heartbeats/22 bindings; no shortened specimen or higher-limit substitute.
   Ordinary focused development feedback stays within the existing 300 s bound.
   The final performance phase does not block unrelated functionality.

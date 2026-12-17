@@ -307,7 +307,7 @@ and the evaluator treats each constructor:
 | `bvar` | The variable of an enclosing `lam`, `forallE` or `letE`; dependent substitution. |
 | `fvar`, `mvar` | Absent from a published plan. In a session term an `fvar` is a checked local value; an unresolved `mvar` rejects the term. |
 | `sort`, `forallE` | Types. They fix admission and dependent typing and are no computational prerequisite. |
-| `const` | An exact tagged reference is an external head. A transparent definition unfolds. A constructor, recursor, projection function or quotient primitive (`Quot.mk`, `Quot.lift`, `Quot.ind`) follows its kernel rule. `Classical.choice` has no native operation. `propext` and `Quot.sound` occur in proof positions only. Each other constant without a body is an unregistered opaque head. |
+| `const` | An exact tagged reference is an external head. A transparent definition unfolds, except that a definition compiled by well-founded recursion follows the recursion rule below. A constructor, recursor, projection function or quotient primitive (`Quot.mk`, `Quot.lift`, `Quot.ind`) follows its kernel rule. `Classical.choice` has no native operation. `propext` and `Quot.sound` occur in proof positions only. An `opaque` constant, including the constant of a `partial def`, has no unfoldable body. The compiler attributes `implemented_by`, `extern` and `csimp` have no kernel meaning: the evaluator uses the checked body and never the compiler's substitute. Each other constant without an unfoldable body is an unregistered opaque head unless an exact tagged reference names it. |
 | `app` | Beta reduction, or the rule of the head constant. |
 | `lam` | A function value with its checked body and typed captures. |
 | `letE` | Substitution of the checked value. |
@@ -323,9 +323,40 @@ later version cannot need an expression form outside this table. The
 four derivations published at that revision have bodies of `lam`,
 `app`, `const` and bound variables; they are controls of the table and
 do not bound it. The admission controls of T161 and the case proof of
-T163 range over each row and each reduction, and T056 runs the plans of
-every version through the same definitions. An uncovered row is a
-defect of the generic mechanism.
+T163 range over each row, each reduction and each rule below, and T056
+runs the plans of every version through the same definitions. The
+admission control computes the executable closure of each published
+derivation and of each demanded session term, that is, the constants
+that unfolding reaches in computational positions, and assigns each
+constant to exactly one row or rule; an unassigned constant is an
+uncovered form. An uncovered row is a defect of the generic mechanism.
+
+Three rules fix the reductions to which admitted definitions compile:
+- **Recursion.** A definition by structural recursion compiles to the
+  recursor of its inductive type, through `brecOn`, and reduces by
+  recursor reduction on evaluated constructor data. A definition by
+  well-founded recursion compiles to `WellFounded.fix`, whose kernel
+  reduction needs the accessibility proof in constructor form; the
+  evaluator does not reduce it. It evaluates `f a` through the
+  unfolding equation `f x = F x (fun y _ => f y)` that the equation
+  compiler proves, at the evaluated argument `a`. Each recursive call
+  is at an argument `b` with a checked proof of `r b a` for the
+  well-founded relation `r`. The tree of recursive calls is finitely
+  branching and has no infinite path, so it is finite by König's
+  lemma: evaluation of `f a` terminates when its nonrecursive parts
+  terminate. The correctness proof uses the unfolding equation at this
+  boundary, as it uses the checked equality of a derived plan.
+- **Transport.** `Eq.rec`, `Eq.ndrec`, `Eq.mpr`, `cast` and the
+  eliminations of `HEq` reduce by the kernel's K-like rule once the
+  evaluated endpoints are definitionally equal, for example two
+  numerals of equal value. A transport whose evaluated endpoints are
+  not definitionally equal is an unsupported expression form, reported
+  with its equation.
+- **Decidability.** `ite`, `dite`, `decide` and `Decidable.rec` reduce
+  on the `isTrue` or `isFalse` constructor of the evaluated instance.
+  An instance through `Classical.propDecidable` reaches
+  `Classical.choice` and has no native operation; an instance that an
+  exact tagged reference realizes is an external head.
 
 At each version, inspect its complete demanded checked definitions and
 all required dependent intermediate computations; their executable
@@ -333,13 +364,35 @@ closures must be expressible in these rules, with any necessary further
 generic rule specified and proved before admitting that version.
 Report exact uncovered expression/dependency and repair the generic
 mechanism at its owner, not a special case or a narrower mathematical
-domain. For a finite published alternative family and a finite grounded
-derivation (including checked well-founded unfoldings), prerequisite
-discovery terminates and finds an admitted available derivation or the
-actual unsatisfied/ambiguous obligation. This is conditional on the
-specified finite search/grounding witnesses and completed primitive
-calls, not a decision procedure for arbitrary Lean terms or termination
-of arbitrary native software.
+domain.
+
+Prerequisite discovery is a least fixed point. Let R be the finite set
+of exact references that the demanded term reaches through admitted
+published derivations, P ⊆ R the references with an installed
+primitive realization, and D(r) the admitted derivations of r ∈ R,
+each with the finite set S(d) ⊆ R of its slot references. The
+available set A is the least subset of R that contains P and contains
+r whenever some d ∈ D(r) has S(d) ⊆ A. From P, at most |R| rounds of
+this monotone step reach A, so discovery terminates. A demanded r ∈ A
+has a finite grounded derivation, possibly through another published
+alternative; an alternative with a slot outside A is no reason to
+reject it. For r ∉ A, let C(r) be the closure of {r} under the slots
+of admitted derivations, and let G be the graph on C(r) \ A with an
+edge u → s for each slot s ∉ A of an admitted derivation of u. The
+explanation of r names each member of C(r) \ A that has neither an
+installed realization nor an admitted derivation, as a missing
+primitive realization or, where admission refused its published
+derivations for a form outside the rules above, as an unsupported
+expression form, and it names each cycle of G that r reaches as an
+ungrounded cycle. It is never empty: if no member is named, each
+vertex of the finite graph G has an outgoing edge, so r reaches a
+cycle of G. Two installed realizations of one exact reference are an
+ambiguous realization. These four explanations, an unregistered
+opaque head and an available derivation are distinct outcomes.
+Discovery and evaluation are conditional on these finite witnesses and
+on returning primitive calls; they are no decision procedure for
+arbitrary Lean terms and no termination claim for arbitrary native
+software.
 
 Let E be the fixed checked mathematical environment and Γ the actual
 checked context, including the selected mathematical inputs and their
@@ -377,8 +430,11 @@ invocation, evaluation and session transition definitions:
    actual dependent type, with its actual choices and maps, so the
    next step's hypothesis applies to that same selected value.
    Nonunique selected results need not be equal to a different valid
-   choice. Prove completeness/progress under the finite grounded
-   derivation and returning-correct-primitives hypotheses above.
+   choice. Prove completeness/progress: if each form and reduction of
+   the executable closure of e is in the table or the three rules
+   above, each exact reference of that closure is in A, and each
+   primitive call returns a correct result, then evaluation of e
+   terminates and returns a value.
 3. **Session preservation.** Under the same realization hypotheses,
    a successful actual session step preserves the realizing context
    and all live selected dependent results, and its later calls
