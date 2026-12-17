@@ -2871,21 +2871,21 @@ Commit check: `just test-commit`. Milestone push check: `just test-push`. Accept
 
 ## Full B0 and Sage parity
 
-[#19](https://github.com/dzackgarza/cas-dsl/issues/19) keeps the full-B0 and Sage-parity scope that the [spec Assumptions](spec.md#assumptions) retain. Its programme runs inventory → classification → execution after the baseline qualification of T178 and gates no earlier task.
+[#19](https://github.com/dzackgarza/cas-dsl/issues/19) keeps the full-B0 and Sage-parity scope that the [spec Assumptions](spec.md#assumptions) retain. Its programme runs inventory → classification → execution. The inventory (T190) consolidates the existing Sage enumerations and depends on no earlier task; the classification and execution tasks keep their stated prerequisites. The programme gates no earlier task.
 
 ### Unit sage-functionality-inventory: T190
 
-Paths: scripts/sage_functionality_inventory.py, scripts/sage_inventory_raw.py, scripts/sage_source_identity.py, scripts/README.md, :(glob)data/sage-functionality/**
+Paths: scripts/sage_inventory_consolidate.py, scripts/sage_functionality_inventory.py, scripts/sage_inventory_raw.py, scripts/sage_source_identity.py, scripts/README.md, :(glob)data/sage-functionality/**
 
 Commit check: `just test-commit`. Milestone push check: `just test-push`. Acceptance: the complete requirement below.
 
 - [ ] T190 id = "T190"
     order = 185
-    prerequisites = ["T172","T178"]
+    prerequisites = []
     requirements = ["spec.md#assumptions"]
     evidence = {"pending":"Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
     goals = []
-    description = "Owning issue: [#20](https://github.com/dzackgarza/cas-dsl/issues/20); its Requirements and Acceptance sections are the complete requirement, under the parent [#19](https://github.com/dzackgarza/cas-dsl/issues/19). **Focused check:** the one regeneration command of the first Acceptance item of #20 reproduces the committed snapshot in a clean pinned environment. **Order:** #19 orders its programme inventory → classification → execution, so this inventory precedes T191, T192 and T193. [category-versions.md](category-versions.md#recovery-and-completion-target) places it after baseline qualification (T178), not as a T172 prerequisite. **Local work:** complete the existing raw observer `scripts/sage_functionality_inventory.py`, with `scripts/sage_inventory_raw.py` and `scripts/sage_source_identity.py`, to the tuple, boundary, rows, constructions, parameters and drift of #20. Commit the clean versioned snapshot and its documented schema and ID rules under `data/sage-functionality/`. Record source and runtime facts only. Mathematical meaning, routes and category correspondence belong to T191 and T192."
+    description = "Owning issue: [#20](https://github.com/dzackgarza/cas-dsl/issues/20); its Requirements and Acceptance sections are the complete requirement, under the parent [#19](https://github.com/dzackgarza/cas-dsl/issues/19). **Focused check:** the regeneration command of `data/sage-functionality/README.md` reproduces the committed snapshot byte for byte from the source revisions in `sources.json`. **Order:** #19 orders its programme inventory → classification → execution, so this inventory precedes T191, T192 and T193. It depends on no earlier task: it starts from the existing enumerations, not from the engine baseline. **Local work:** consolidate the existing enumerations with the thin adapter `scripts/sage_inventory_consolidate.py`: the lean-sage-port `sage-inventory index` output (base rows from the `.py`/`.pyx` source), the sage-stubs stubs (signatures), the research `sage.categories` 10.9 census (categories, axioms, aliases, functorial constructions) and the research lattice method checklist. Each source keeps its Sage version as provenance; rows from different versions are joined by `<module>:<qualified name>`. Commit the snapshot and its documented schema and ID rules under `data/sage-functionality/`. Reconciliation against the running registered engine, with the existing raw observer `scripts/sage_functionality_inventory.py` (and `scripts/sage_inventory_raw.py`, `scripts/sage_source_identity.py`), is a later verification diff of renames, deprecations and removals, not a precondition. Record source and runtime facts only. Mathematical meaning, routes and category correspondence belong to T191 and T192."
     acceptance = "Each box of the Acceptance section of #20 is met, with its evidence linked on #20."
 
 ### Unit sage-operation-classification: T191
