@@ -28,4 +28,4 @@
 - [x] All 158 original task IDs and their original requirements remain accounted for; all original acceptance sources and budgets remain binding.
 - [x] Every external implementation dependency resolves to a receiving spec and concrete task decomposition with a separate implementing worker.
 - [x] Release prerequisites have no circular dependency; candidate checks and final publication are distinct.
-- [ ] Native cross-artifact analysis and independent rack one-shot review cover the actual complete changed planning contribution.
+- [ ] Native cross-artifact analysis and an independent review, invoked as the [reviewer invocation](https://github.com/dzackgarza/ai/blob/236651a/spec-kit/workflows/README.md#reviewer-invocation) says, cover the actual complete changed planning contribution.

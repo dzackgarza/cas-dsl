@@ -1,5 +1,5 @@
 {
- "schema": 1,
+ "schema": 2,
  "sources": {
   "lean-sage-port": {
    "repository": "dzackgarza/lean-sage-port",
@@ -40,27 +40,75 @@
    "rows_not_in_lean_sage_port": 4752,
    "sage_version": "11.0.rc0",
    "scope": "sage-stubs/**/*.pyi classes, functions and methods with signatures"
+  },
+  "source-observer": {
+   "bindings": 132937,
+   "construction_class_candidates": 31,
+   "files": {
+    "excluded": 129,
+    "parsed": 3642,
+    "unknown": 9
+   },
+   "repository": "dzackgarza/cas-dsl",
+   "rows_not_in_other_sources": 59769,
+   "sage_commit": "c00171e47d6e68d8148d7ee10c4dd77b71a97662",
+   "sage_version": "11.0.beta5",
+   "scope": "every .py/.pyx/.pxd/.pxi file of src/sage: manifest, exclusions, diagnostics and bindings",
+   "tool": "scripts/sage_functionality_inventory.py `source_observations` (vendored from research PR 278 at 6d3c445)",
+   "tool_sha256": "95ee96ab4d39892dec785a0fdc79e72ee61f8b2faa319fb2fd1a3cca95dbff79"
   }
  },
  "totals": {
+  "classification": "none: the inventory asserts no category correspondence or classification",
+  "complete": false,
+  "completeness_blocked_by": [
+   "source files whose parse status is unknown (files.jsonl.gz)",
+   "runtime reconciliation against the registered engine has not run"
+  ],
+  "files_unknown": 9,
   "kinds": {
-   "class": 8943,
-   "function": 6784,
-   "method": 55449
+   "alias": 1736,
+   "attribute-attachment": 123,
+   "c-function": 1937,
+   "c-function-declaration": 16884,
+   "c-method": 1093,
+   "c-variable-declaration": 5055,
+   "class": 7205,
+   "constructor": 1809,
+   "constructor-method": 87,
+   "cython-binding": 5871,
+   "dynamic-binding": 7,
+   "function": 6908,
+   "import-binding": 20802,
+   "lazy-binding": 1662,
+   "local-definition": 1820,
+   "method": 55527,
+   "value-binding": 2419
   },
-  "modules": 2796,
-  "public_rows": 43768,
-  "rows": 71176,
+  "modules": 3282,
+  "public_rows": 96851,
+  "rows": 130945,
   "rows_by_sources": {
-   "lean-sage-port": 17968,
-   "lean-sage-port+research-categories-10.9": 3,
-   "lean-sage-port+research-lattice-checklist": 27,
-   "lean-sage-port+sage-stubs": 48112,
-   "lean-sage-port+sage-stubs+research-categories-10.9": 219,
-   "lean-sage-port+sage-stubs+research-lattice-checklist": 95,
-   "sage-stubs": 4670,
-   "sage-stubs+research-lattice-checklist": 82
+   "lean-sage-port": 95,
+   "lean-sage-port+research-categories-10.9+source-observer": 3,
+   "lean-sage-port+research-lattice-checklist+source-observer": 27,
+   "lean-sage-port+sage-stubs": 355,
+   "lean-sage-port+sage-stubs+research-categories-10.9+source-observer": 219,
+   "lean-sage-port+sage-stubs+research-lattice-checklist+source-observer": 95,
+   "lean-sage-port+sage-stubs+source-observer": 47757,
+   "lean-sage-port+source-observer": 17873,
+   "sage-stubs": 3339,
+   "sage-stubs+research-lattice-checklist": 1,
+   "sage-stubs+research-lattice-checklist+source-observer": 81,
+   "sage-stubs+source-observer": 1331,
+   "source-observer": 59769
   },
-  "schema": 1
+  "rows_by_status": {
+   "excluded": 45588,
+   "source-observed": 81567,
+   "unknown": 3790
+  },
+  "runtime": "unknown: runtime reconciliation pending",
+  "schema": 2
  }
 }
