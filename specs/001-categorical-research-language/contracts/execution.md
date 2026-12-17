@@ -288,6 +288,45 @@ names:
   not grounds to reject an available finite grounded derivation.
   Unknown admission or unavailable result is not a negative theorem.
 
+### Required coverage
+
+The required fragment follows from the publication rule of the formal
+owner, not from the published specimens. At the pinned revision,
+[`validateComputationDerivation`](https://github.com/dzackgarza/lean-categories/blob/a0b01d9fb2048cd8141ecf1c71cf192fc234a26a/LeanCategories/Catalogue/Registry/Computation.lean)
+admits a plan only when it is a transparent definition that is not
+unsafe, is closed, uses each prerequisite slot outside type and proof
+positions, and depends on no axiom other than `propext`,
+`Classical.choice` and `Quot.sound`. Each derived body of each category
+version is published through that rule, and the term of a session
+expression is a checked Lean term. Thus each expression that an admitted
+definition can need is a term of the twelve constructors of `Lean.Expr`,
+and the evaluator treats each constructor:
+
+| Constructor | Treatment |
+| --- | --- |
+| `bvar` | The variable of an enclosing `lam`, `forallE` or `letE`; dependent substitution. |
+| `fvar`, `mvar` | Absent from a published plan. In a session term an `fvar` is a checked local value; an unresolved `mvar` rejects the term. |
+| `sort`, `forallE` | Types. They fix admission and dependent typing and are no computational prerequisite. |
+| `const` | An exact tagged reference is an external head. A transparent definition unfolds. A constructor, recursor, projection function or quotient primitive (`Quot.mk`, `Quot.lift`, `Quot.ind`) follows its kernel rule. `Classical.choice` has no native operation. `propext` and `Quot.sound` occur in proof positions only. Each other constant without a body is an unregistered opaque head. |
+| `app` | Beta reduction, or the rule of the head constant. |
+| `lam` | A function value with its checked body and typed captures. |
+| `letE` | Substitution of the checked value. |
+| `lit` | A natural-number or string literal, with the kernel literal rules. |
+| `mdata` | The enclosed term. |
+| `proj` | The field of formal constructor data, or the declared public operation of a native object. |
+
+The definitional reductions are those of the kernel: beta, delta, zeta,
+eta for functions and structures, recursor and projection reduction on
+constructor data, quotient reduction and literal arithmetic. A
+definition that the publication rule admits has no other form, so a
+later version cannot need an expression form outside this table. The
+four derivations published at that revision have bodies of `lam`,
+`app`, `const` and bound variables; they are controls of the table and
+do not bound it. The admission controls of T161 and the case proof of
+T163 range over each row and each reduction, and T056 runs the plans of
+every version through the same definitions. An uncovered row is a
+defect of the generic mechanism.
+
 At each version, inspect its complete demanded checked definitions and
 all required dependent intermediate computations; their executable
 closures must be expressible in these rules, with any necessary further
