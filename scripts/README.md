@@ -30,8 +30,11 @@
   enumerations (the lean-sage-port `sage-inventory index` output, the
   sage-stubs stubs, the research `sage.categories` 10.9 census and the
   research lattice method checklist), joined by `<module>:<qualified name>`,
-  each source keeping its Sage version as provenance. `diff` lists added,
-  removed and changed rows between two snapshots. Schema, ID rule and
+  each source keeping its Sage version as provenance, with the bindings, file
+  manifest and construction candidates of the raw observer's source pass over
+  the same Sage checkout. It parses nothing itself. `diff` lists added,
+  removed and changed rows between two snapshots; `check` runs the #20
+  fixtures against the committed files. Schema, ID rule and
   regeneration are in `data/sage-functionality/README.md`.
 - `sage_functionality_inventory.py`, `sage_inventory_raw.py` and
   `sage_source_identity.py`: the raw runtime observer. It records source

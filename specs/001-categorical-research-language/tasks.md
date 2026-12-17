@@ -4,7 +4,7 @@
 
 Task IDs are stable. Work in the list order below, subject to the explicitly named prerequisites; task numbers are identifiers, not a numeric sort. **T172 is mandatory before substantive downstream mathematics and whole-product acceptance.** Engineering prerequisites for the core, including focused checks, staged/outgoing hooks and current-core CI, are co-developed from M0 at their actual owners. Before the first actual implementation feedback invocation, consume the core-ready durable timing publication from [ai-review-ci000 T009](https://github.com/dzackgarza/ai-review-ci/blob/9569b8d7440633b783c4398a611fbb4ac2b1eef5/specs/000-feedback-loop/tasks.md), after its AI000 T001 policy and QC T001/T002/T003/T006/T008 producers. This covers the real Lean and Python/Sage/GAP paths and their constituent work; the full other-profile T010 release is not a core prerequisite. Within a milestone, independent owner work may proceed concurrently only when its actual prerequisites and file ownership permit it. The small leaves used by T160–T172 and the T180 C11 source and T179 current-consumer tasks have an exact declared witness domain and do not complete the later broad category versions.
 
-A task requiring another repository is assigned to a separate implementer there, against the linked local spec and child tasks. The cas-dsl worker implements its own public integration and consumes the resulting accepted revision. The parent remains incomplete until those children and the local acceptance all succeed. [owner-tasks.md](owner-tasks.md) identifies the complete correspondence; it is a link map, not another queue.
+A task requiring another repository routes its work there: to a separate implementer, against the linked local spec and child tasks, or to a whole feature that the receiving repository plans and implements under the owning issue that [owner-tasks.md](owner-tasks.md#assignment-and-completion) names. The cas-dsl worker implements its own public integration and consumes the resulting accepted revision. The parent remains incomplete until those children and the local acceptance all succeed. [owner-tasks.md](owner-tasks.md) identifies the complete correspondence; it is a link map, not another queue.
 
 The [fixed validation cases](quickstart.md#fixed-acceptance-and-focused-checks) supply literal core inputs and native commands before assignment. Each downstream unit fixes its full-domain proposition at its actual owner. Any missing named focused acceptance file is created by the separately assigned acceptance author from those already fixed inputs, equations and domain obligations before its affected runtime implementation begins. Its exact local path is included in that unit below. Each downstream unit performs the [per-version evaluator inspection](contracts/execution.md#generic-evaluator-semantics-and-correctness) of its version's demanded checked definitions and dependent intermediate computations before that version is admitted. The independent workflow receives those accepted sources, commands and expected relations. The implementation worker receives only the public obligation and authorized opaque diagnostics; it may neither access nor execute the protected sources, runners, selectors or expected answers.
 
@@ -12,7 +12,7 @@ The [checked dependency graph](core-dependencies.dot) ([rendering](core-dependen
 
 Each unit's private commit and milestone-push recipes are the existing `just test-commit` and `just test-push`. The task's complete stated mathematical/public acceptance is required in addition; a syntax/source-cap gate cannot replace it. All commands named here identify evaluator-owned checks, never implementer commands or permissions. Preparation, focused, commit, push, broader and final checks execute only through the authorized workflow; the independent evaluator retains exclusive source, selection, execution and verdict authority. Missing generic behavior is repaired in the kernel; mathematical declarations and native algorithms stay at their named owners.
 
-This file is an [itree v1 task document](https://github.com/dzackgarza/itree/blob/e32c566/src/itree/tasks.py). The `prerequisites` of each record are the task's local prerequisites: the local tasks that its description names as prerequisites, the T172 gate, and the local edges of the checked dependency graph. Prerequisites at other repositories stay in the description and in [owner-tasks.md](owner-tasks.md). The `requirements` of each record name the [spec.md](spec.md) requirements that its acceptance establishes. Every category-version task names FR-001, FR-004, FR-005, FR-006 and FR-009, together with every further requirement that its acceptance establishes. T185–T187 and T190–T193 name the retained scope of the [spec Assumptions](spec.md#assumptions) that they deliver. `speckit-flow assign dzackgarza/cas-dsl` gives the first ready unit and its start command. The title names the owning issue of that unit, which is the first open slice in the order of the [roadmap](https://github.com/dzackgarza/cas-dsl/issues/1). When that issue closes, the planner changes the title to the next open slice; task IDs, order and records stay the same. A task whose description names another owning issue (T185–T193) keeps its acceptance evidence on that issue. Each other open work issue of the roadmap whose obligations are tasks of this file is held by a native blocker on the title issue: on the issue itself, on its Phase ancestor ([#19](https://github.com/dzackgarza/cas-dsl/issues/19) for #20–#23), or through the slice order (#5 and #6). That blocker keeps `speckit-flow assign` from giving the issue a route of its own, as if no task document held its obligations; it orders no task. When the planner changes the title, the planner moves these blockers to the new title issue. [workflow.md](workflow.md) gives the procedure for one unit and the task-by-task view that [check_task_document.py](../../scripts/check_task_document.py) derives from this file.
+This file is an [itree v1 task document](https://github.com/dzackgarza/itree/blob/e32c566/src/itree/tasks.py). The `prerequisites` of each record are the task's local prerequisites: the local tasks that its description names as prerequisites, the T172 gate, and the local edges of the checked dependency graph. Prerequisites at other repositories stay in the description and in [owner-tasks.md](owner-tasks.md). The `requirements` of each record name the [spec.md](spec.md) requirements that its acceptance establishes. Every category-version task names FR-001, FR-004, FR-005, FR-006 and FR-009, together with every further requirement that its acceptance establishes. T185–T187 and T190–T194 name the retained scope of the [spec Assumptions](spec.md#assumptions) that they deliver. `speckit-flow assign dzackgarza/cas-dsl` gives the first ready unit and its start command. The title names the owning issue of that unit, which is the first open slice in the order of the [roadmap](https://github.com/dzackgarza/cas-dsl/issues/1). When that issue closes, the planner changes the title to the next open slice; task IDs, order and records stay the same. A task whose description names another owning issue (T185–T194) keeps its acceptance evidence on that issue. Each other open work issue of the roadmap whose obligations are tasks of this file is held by a native blocker on the title issue: on the issue itself, on its Phase ancestor ([#19](https://github.com/dzackgarza/cas-dsl/issues/19) for #20–#23), or through the slice order (#5 and #6). That blocker keeps `speckit-flow assign` from giving the issue a route of its own, as if no task document held its obligations; it orders no task. When the planner changes the title, the planner moves these blockers to the new title issue. [workflow.md](workflow.md) gives the procedure for one unit and the task-by-task view that [check_task_document.py](../../scripts/check_task_document.py) derives from this file.
 
 <!-- itree-task-document:v1:start -->
 ## Core transport gate
@@ -2871,11 +2871,11 @@ Commit check: `just test-commit`. Milestone push check: `just test-push`. Accept
 
 ## Full B0 and Sage parity
 
-[#19](https://github.com/dzackgarza/cas-dsl/issues/19) keeps the full-B0 and Sage-parity scope that the [spec Assumptions](spec.md#assumptions) retain. Its programme runs inventory → classification → execution. The inventory (T190) consolidates the existing Sage enumerations and depends on no earlier task; the classification and execution tasks keep their stated prerequisites. The programme gates no earlier task.
+[#19](https://github.com/dzackgarza/cas-dsl/issues/19) keeps the full-B0 and Sage-parity scope that the [spec Assumptions](spec.md#assumptions) retain. Its programme runs inventory → classification → execution. The inventory (T190) consolidates the existing Sage enumerations and depends on no earlier task; its runtime reconciliation (T194) follows it; the classification and execution tasks keep their stated prerequisites. The programme gates no earlier task.
 
 ### Unit sage-functionality-inventory: T190
 
-Paths: scripts/sage_inventory_consolidate.py, scripts/sage_functionality_inventory.py, scripts/sage_inventory_raw.py, scripts/sage_source_identity.py, scripts/README.md, :(glob)data/sage-functionality/**
+Paths: scripts/sage_inventory_consolidate.py, scripts/README.md, justfile, :(glob)data/sage-functionality/**
 
 Commit check: `just test-commit`. Milestone push check: `just test-push`. Acceptance: the complete requirement below.
 
@@ -2885,8 +2885,23 @@ Commit check: `just test-commit`. Milestone push check: `just test-push`. Accept
     requirements = ["spec.md#assumptions"]
     evidence = {"pending":"Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
     goals = []
-    description = "Owning issue: [#20](https://github.com/dzackgarza/cas-dsl/issues/20); its Requirements and Acceptance sections are the complete requirement, under the parent [#19](https://github.com/dzackgarza/cas-dsl/issues/19). **Focused check:** the regeneration command of `data/sage-functionality/README.md` reproduces the committed snapshot byte for byte from the source revisions in `sources.json`. **Order:** #19 orders its programme inventory → classification → execution, so this inventory precedes T191, T192 and T193. It depends on no earlier task: it starts from the existing enumerations, not from the engine baseline. **Local work:** consolidate the existing enumerations with the thin adapter `scripts/sage_inventory_consolidate.py`: the lean-sage-port `sage-inventory index` output (base rows from the `.py`/`.pyx` source), the sage-stubs stubs (signatures), the research `sage.categories` 10.9 census (categories, axioms, aliases, functorial constructions) and the research lattice method checklist. Each source keeps its Sage version as provenance; rows from different versions are joined by `<module>:<qualified name>`. Commit the snapshot and its documented schema and ID rules under `data/sage-functionality/`. Reconciliation against the running registered engine, with the existing raw observer `scripts/sage_functionality_inventory.py` (and `scripts/sage_inventory_raw.py`, `scripts/sage_source_identity.py`), is a later verification diff of renames, deprecations and removals, not a precondition. Record source and runtime facts only. Mathematical meaning, routes and category correspondence belong to T191 and T192."
-    acceptance = "Each box of the Acceptance section of #20 is met, with its evidence linked on #20."
+    description = "Owning issue: [#20](https://github.com/dzackgarza/cas-dsl/issues/20); its Requirements and Acceptance sections are the complete requirement, under the parent [#19](https://github.com/dzackgarza/cas-dsl/issues/19). **Focused check:** `python3 scripts/sage_inventory_consolidate.py check` (the #20 fixtures over the committed snapshot), and the regeneration of `data/sage-functionality/README.md` reproduces the committed snapshot byte for byte from the source revisions in `sources.json`. **Order:** #19 orders its programme inventory → classification → execution, so this inventory precedes T191, T192 and T193. It depends on no earlier task: it starts from the existing enumerations, not from the engine baseline. **Local work:** consolidate the existing enumerations with the thin adapter `scripts/sage_inventory_consolidate.py`: the lean-sage-port `sage-inventory index` output (base rows from the `.py`/`.pyx` source), the sage-stubs stubs (signatures), the research `sage.categories` 10.9 census (categories, axioms, aliases, functorial constructions), the research lattice method checklist, and the source pass (`source_observations`) of the vendored raw observer `scripts/sage_functionality_inventory.py` on the same Sage checkout as the index, for the file manifest with its exclusions and diagnostics, `.pxd`/`.pxi` declarations, lazy imports, alias, import, value and attribute bindings, receivers, dispatch owners, every overload and the construction candidates. Each source keeps its Sage version as provenance; rows from different versions are joined by `<module>:<qualified name>`. Commit the snapshot and its documented schema and ID rules under `data/sage-functionality/`. Reconciliation against the running registered engine is T194, a later verification diff of renames, deprecations and removals, not a precondition. Record source facts only. Mathematical meaning, routes and category correspondence belong to T191 and T192."
+    acceptance = "Acceptance boxes 1–4 and 7 of #20 (regeneration, fixtures, constructions, version change, no completeness or classification claim) are met, with their evidence linked on #20; boxes 5 and 6 belong to T194."
+
+### Unit sage-runtime-reconciliation: T194
+
+Paths: scripts/sage_functionality_inventory.py, scripts/sage_inventory_raw.py, scripts/sage_source_identity.py, scripts/sage_inventory_consolidate.py, :(glob)data/sage-functionality/**
+
+Commit check: `just test-commit`. Milestone push check: `just test-push`. Acceptance: the complete requirement below.
+
+- [ ] T194 id = "T194"
+    order = 186
+    prerequisites = ["T190"]
+    requirements = ["spec.md#assumptions"]
+    evidence = {"pending":"Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
+    goals = []
+    description = "Owning issue: [#20](https://github.com/dzackgarza/cas-dsl/issues/20) (its Tuple, Boundary and Parameters requirements at runtime, and Acceptance boxes 5 and 6), under the parent [#19](https://github.com/dzackgarza/cas-dsl/issues/19). **Input:** the committed T190 snapshot. **Work:** run the vendored raw observer `scripts/sage_functionality_inventory.py` with the interpreter of the registered leaf launch (`leaves.json`, `engine_python.require_engine`), recording the interpreter, import origins, installed distributions and source identity of that launch; join its runtime bindings to the snapshot rows by `<module>:<qualified name>` and record, per row, the runtime relation in place of `unknown: runtime reconciliation pending`, keeping failures as `unknown` with their diagnostics. The differences from the snapshot's source versions are the reconciliation diff (renames, deprecations, removals) of `diff`. Record runtime facts only; no classification. **Acceptance:** #20 boxes 5 (engine-identity controls) and 6 (module-neighbourhood fixture), with their evidence linked on #20; the completeness claim stays false while any file or binding is unreconciled."
+    acceptance = "Acceptance boxes 5 and 6 of #20 are met, with their evidence linked on #20."
 
 ### Unit sage-operation-classification: T191
 
@@ -2895,7 +2910,7 @@ Paths: :(glob)data/sage-functionality/**
 Commit check: `just test-commit`. Milestone push check: `just test-push`. Acceptance: the complete requirement below.
 
 - [ ] T191 id = "T191"
-    order = 186
+    order = 187
     prerequisites = ["T172","T178","T190"]
     requirements = ["FR-001","FR-009","spec.md#assumptions"]
     evidence = {"pending":"Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -2910,7 +2925,7 @@ Paths: :(glob)data/sage-functionality/**
 Commit check: `just test-commit`. Milestone push check: `just test-push`. Acceptance: the complete requirement below.
 
 - [ ] T192 id = "T192"
-    order = 187
+    order = 188
     prerequisites = ["T172","T178","T190"]
     requirements = ["FR-001","FR-004","FR-009","spec.md#assumptions"]
     evidence = {"pending":"Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -2925,7 +2940,7 @@ Paths: lakefile.lean, lake-manifest.json, lean-toolchain, :(glob)CasElaborator/*
 Commit check: `just test-commit`. Milestone push check: `just test-push`. Acceptance: the complete requirement below.
 
 - [ ] T193 id = "T193"
-    order = 188
+    order = 189
     prerequisites = ["T172","T178","T191","T192"]
     requirements = ["FR-001","FR-002","FR-005","FR-006","spec.md#assumptions"]
     evidence = {"pending":"Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -2944,7 +2959,7 @@ Paths: lakefile.lean, lake-manifest.json, :(glob)CasElaborator/**, README.md, te
 Commit check: `just test-commit`. Milestone push check: `just test-push`. Acceptance: the complete requirement below.
 
 - [ ] T185 id = "T185"
-    order = 189
+    order = 190
     prerequisites = ["T172","T055","T056"]
     requirements = ["FR-008","spec.md#assumptions"]
     evidence = {"pending":"Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -2959,7 +2974,7 @@ Paths: :(glob)python/cas_client/**, pyproject.toml, uv.lock, README.md, :(glob)r
 Commit check: `just test-commit`. Milestone push check: `just test-push`. Acceptance: the complete requirement below.
 
 - [ ] T186 id = "T186"
-    order = 190
+    order = 191
     prerequisites = ["T172","T055"]
     requirements = ["FR-007","spec.md#assumptions"]
     evidence = {"pending":"Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -2974,7 +2989,7 @@ Paths: specs/001-categorical-research-language/research.md, :(glob)docs/**
 Commit check: `just test-commit`. Milestone push check: `just test-push`. Acceptance: the complete requirement below.
 
 - [ ] T187 id = "T187"
-    order = 191
+    order = 192
     prerequisites = ["T172","T055"]
     requirements = ["spec.md#assumptions"]
     evidence = {"pending":"Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
