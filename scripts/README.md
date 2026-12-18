@@ -39,6 +39,13 @@
   removed and changed rows between two snapshots; `check` runs the #20
   fixtures against the committed files. Schema, ID rule and
   regeneration are in `data/sage-functionality/README.md`.
+- `sage_classification_consolidate.py`: classifies every row of the T190
+  snapshot (T191/T192, #21, #23) by the lean-sage-port correspondence
+  (capability, category and operation records, exclusions, per-entity ledger)
+  joined by `<module>:<qualified name>`, follows the snapshot's own relations
+  for rows the ledger lacks, and records every remaining input with its owner
+  (lean-sage-port#1, lean-categories, #20). `check` runs the fixtures. Details
+  in `data/sage-functionality/README.md`, section *Classification*.
 - `sage_functionality_inventory.py`, `sage_inventory_raw.py` and
   `sage_source_identity.py`: the raw observer, vendored from research PR 278.
   Its source pass (`source_observations`) supplies the consolidated
@@ -46,5 +53,7 @@
   without mathematical classification or route assignment. ~~Its runtime
   pass is the later verification step against the registered engine.~~
   Its runtime pass is not used: the inventory is static analysis of the
-  pinned source (correction 2026-12-18, #20). Mathematical classification and
-  execution remain due at #21–#23, as T191–T193 of `tasks.md`.
+  pinned source (correction 2026-12-18, #20). ~~Mathematical classification and
+  execution remain due at #21–#23, as T191–T193 of `tasks.md`.~~ The classification
+  is `sage_classification_consolidate.py` (T191/T192, #21, #23); execution remains
+  due at #22, as T193 of `tasks.md`.

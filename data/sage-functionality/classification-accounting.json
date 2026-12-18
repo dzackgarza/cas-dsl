@@ -1,0 +1,1008 @@
+{
+ "by_disposition": {
+  "public:category": 775,
+  "public:category-operation": 1606,
+  "public:exclusion": 33504,
+  "public:follows": 23498,
+  "public:missing-input": 1456,
+  "public:operation": 36918,
+  "underscore:exclusion": 11289,
+  "underscore:follows": 787,
+  "underscore:missing-input": 1747,
+  "underscore:operation": 20324
+ },
+ "catalogue_gap_records": {
+  "capabilities": 299,
+  "categories": 507,
+  "constructions": 17,
+  "operations": 1524
+ },
+ "catalogue_ids_not_in_catalogue": [],
+ "constructions": {
+  "added_since_10_9": [],
+  "attachment_dispositions": {
+   "category": 4,
+   "category-operation": 31,
+   "exclusion": 14,
+   "missing-input": 5,
+   "operation": 35
+  },
+  "attachment_rows": [
+   {
+    "construction": null,
+    "disposition": "operation",
+    "row": "sage.algebras.affine_nil_temperley_lieb:AffineNilTemperleyLiebTypeA._element_constructor_"
+   },
+   {
+    "construction": null,
+    "disposition": "operation",
+    "row": "sage.algebras.orlik_solomon:OrlikSolomonInvariantAlgebra.construction"
+   },
+   {
+    "construction": null,
+    "disposition": "operation",
+    "row": "sage.algebras.orlik_terao:OrlikTeraoInvariantAlgebra.construction"
+   },
+   {
+    "construction": null,
+    "disposition": "operation",
+    "row": "sage.algebras.schur_algebra:SchurTensorModule.construction"
+   },
+   {
+    "construction": null,
+    "disposition": "operation",
+    "row": "sage.algebras.tensor_algebra:TensorAlgebra.construction"
+   },
+   {
+    "construction": "Algebras",
+    "disposition": "exclusion",
+    "row": "sage.categories.algebra_functor:AlgebraFunctor"
+   },
+   {
+    "construction": null,
+    "disposition": "missing-input",
+    "row": "sage.categories.algebra_functor:AlgebraFunctor.__init__"
+   },
+   {
+    "construction": "Algebras",
+    "disposition": "exclusion",
+    "row": "sage.categories.algebra_functor:AlgebrasCategory"
+   },
+   {
+    "construction": "CartesianProducts",
+    "disposition": "exclusion",
+    "row": "sage.categories.cartesian_product:CartesianProductFunctor"
+   },
+   {
+    "construction": null,
+    "disposition": "missing-input",
+    "row": "sage.categories.cartesian_product:CartesianProductFunctor.__init__"
+   },
+   {
+    "construction": null,
+    "disposition": "category-operation",
+    "row": "sage.categories.category:Category.additional_structure"
+   },
+   {
+    "construction": null,
+    "disposition": "category",
+    "row": "sage.categories.commutative_additive_groups:CommutativeAdditiveGroups"
+   },
+   {
+    "construction": null,
+    "disposition": "exclusion",
+    "row": "sage.categories.covariant_functorial_construction:CovariantConstructionCategory"
+   },
+   {
+    "construction": null,
+    "disposition": "category-operation",
+    "row": "sage.categories.covariant_functorial_construction:CovariantConstructionCategory.additional_structure"
+   },
+   {
+    "construction": null,
+    "disposition": "category-operation",
+    "row": "sage.categories.covariant_functorial_construction:CovariantConstructionCategory.is_construction_defined_by_base"
+   },
+   {
+    "construction": null,
+    "disposition": "exclusion",
+    "row": "sage.categories.covariant_functorial_construction:CovariantFunctorialConstruction"
+   },
+   {
+    "construction": null,
+    "disposition": "missing-input",
+    "row": "sage.categories.covariant_functorial_construction:CovariantFunctorialConstruction.__call__"
+   },
+   {
+    "construction": null,
+    "disposition": "exclusion",
+    "row": "sage.categories.covariant_functorial_construction:CovariantFunctorialConstruction._repr_"
+   },
+   {
+    "construction": null,
+    "disposition": "exclusion",
+    "row": "sage.categories.covariant_functorial_construction:FunctorialConstructionCategory"
+   },
+   {
+    "construction": null,
+    "disposition": "missing-input",
+    "row": "sage.categories.covariant_functorial_construction:FunctorialConstructionCategory.__init__"
+   },
+   {
+    "construction": null,
+    "disposition": "exclusion",
+    "row": "sage.categories.covariant_functorial_construction:FunctorialConstructionCategory._base_category_class"
+   },
+   {
+    "construction": null,
+    "disposition": "category-operation",
+    "row": "sage.categories.covariant_functorial_construction:FunctorialConstructionCategory.category_of"
+   },
+   {
+    "construction": null,
+    "disposition": "exclusion",
+    "row": "sage.categories.covariant_functorial_construction:RegressiveCovariantConstructionCategory"
+   },
+   {
+    "construction": "TensorProducts",
+    "disposition": "category-operation",
+    "row": "sage.categories.crystals:Crystals.SubcategoryMethods.TensorProducts"
+   },
+   {
+    "construction": "SignedTensorProducts",
+    "disposition": "category-operation",
+    "row": "sage.categories.graded_algebras:GradedAlgebras.SubcategoryMethods.SignedTensorProducts"
+   },
+   {
+    "construction": "SignedTensorProducts",
+    "disposition": "category-operation",
+    "row": "sage.categories.graded_coalgebras:GradedCoalgebras.SubcategoryMethods.SignedTensorProducts"
+   },
+   {
+    "construction": null,
+    "disposition": "category-operation",
+    "row": "sage.categories.graded_modules:GradedModulesCategory.default_super_categories"
+   },
+   {
+    "construction": null,
+    "disposition": "category-operation",
+    "row": "sage.categories.homsets:HomsetsCategory.default_super_categories"
+   },
+   {
+    "construction": null,
+    "disposition": "exclusion",
+    "row": "sage.categories.homsets:HomsetsOf"
+   },
+   {
+    "construction": null,
+    "disposition": "category-operation",
+    "row": "sage.categories.isomorphic_objects:IsomorphicObjectsCategory.default_super_categories"
+   },
+   {
+    "construction": null,
+    "disposition": "category",
+    "row": "sage.categories.lie_conformal_algebras:LieConformalAlgebras"
+   },
+   {
+    "construction": null,
+    "disposition": "category-operation",
+    "row": "sage.categories.metric_spaces:MetricSpacesCategory.default_super_categories"
+   },
+   {
+    "construction": "DualObjects",
+    "disposition": "category-operation",
+    "row": "sage.categories.modules:Modules.SubcategoryMethods.DualObjects"
+   },
+   {
+    "construction": "TensorProducts",
+    "disposition": "category-operation",
+    "row": "sage.categories.modules:Modules.SubcategoryMethods.TensorProducts"
+   },
+   {
+    "construction": null,
+    "disposition": "category-operation",
+    "row": "sage.categories.modules:Modules.TensorProducts.ParentMethods.construction"
+   },
+   {
+    "construction": null,
+    "disposition": "missing-input",
+    "row": "sage.categories.modules:Modules.__classcall_private__"
+   },
+   {
+    "construction": "Homsets",
+    "disposition": "category-operation",
+    "row": "sage.categories.objects:Objects.SubcategoryMethods.Homsets"
+   },
+   {
+    "construction": null,
+    "disposition": "exclusion",
+    "row": "sage.categories.pushout:ConstructionFunctor._raise_common_base_exception_"
+   },
+   {
+    "construction": null,
+    "disposition": "category-operation",
+    "row": "sage.categories.pushout:ConstructionFunctor.common_base"
+   },
+   {
+    "construction": null,
+    "disposition": "exclusion",
+    "row": "sage.categories.pushout:MultivariateConstructionFunctor"
+   },
+   {
+    "construction": null,
+    "disposition": "category-operation",
+    "row": "sage.categories.pushout:MultivariateConstructionFunctor.common_base"
+   },
+   {
+    "construction": null,
+    "disposition": "category-operation",
+    "row": "sage.categories.pushout:pushout"
+   },
+   {
+    "construction": null,
+    "disposition": "category-operation",
+    "row": "sage.categories.quotients:QuotientsCategory.default_super_categories"
+   },
+   {
+    "construction": "Realizations",
+    "disposition": "exclusion",
+    "row": "sage.categories.realizations:RealizationsCategory"
+   },
+   {
+    "construction": null,
+    "disposition": "category-operation",
+    "row": "sage.categories.sets_cat:Sets.Algebras.ParentMethods.construction"
+   },
+   {
+    "construction": null,
+    "disposition": "category-operation",
+    "row": "sage.categories.sets_cat:Sets.CartesianProducts.ParentMethods.construction"
+   },
+   {
+    "construction": null,
+    "disposition": "category-operation",
+    "row": "sage.categories.sets_cat:Sets.ParentMethods.cartesian_product"
+   },
+   {
+    "construction": null,
+    "disposition": "category-operation",
+    "row": "sage.categories.sets_cat:Sets.ParentMethods.construction"
+   },
+   {
+    "construction": "Algebras",
+    "disposition": "category-operation",
+    "row": "sage.categories.sets_cat:Sets.SubcategoryMethods.Algebras"
+   },
+   {
+    "construction": "CartesianProducts",
+    "disposition": "category-operation",
+    "row": "sage.categories.sets_cat:Sets.SubcategoryMethods.CartesianProducts"
+   },
+   {
+    "construction": "IsomorphicObjects",
+    "disposition": "category-operation",
+    "row": "sage.categories.sets_cat:Sets.SubcategoryMethods.IsomorphicObjects"
+   },
+   {
+    "construction": "Quotients",
+    "disposition": "category-operation",
+    "row": "sage.categories.sets_cat:Sets.SubcategoryMethods.Quotients"
+   },
+   {
+    "construction": "Subobjects",
+    "disposition": "category-operation",
+    "row": "sage.categories.sets_cat:Sets.SubcategoryMethods.Subobjects"
+   },
+   {
+    "construction": "Subquotients",
+    "disposition": "category-operation",
+    "row": "sage.categories.sets_cat:Sets.SubcategoryMethods.Subquotients"
+   },
+   {
+    "construction": "SignedTensorProducts",
+    "disposition": "category",
+    "row": "sage.categories.signed_tensor:SignedTensorProductFunctor"
+   },
+   {
+    "construction": null,
+    "disposition": "exclusion",
+    "row": "sage.categories.signed_tensor:SignedTensorProductFunctor._repr_"
+   },
+   {
+    "construction": null,
+    "disposition": "category-operation",
+    "row": "sage.categories.subobjects:SubobjectsCategory.default_super_categories"
+   },
+   {
+    "construction": "TensorProducts",
+    "disposition": "category",
+    "row": "sage.categories.tensor:TensorProductFunctor"
+   },
+   {
+    "construction": "WithRealizations",
+    "disposition": "category-operation",
+    "row": "sage.categories.with_realizations:WithRealizations"
+   },
+   {
+    "construction": null,
+    "disposition": "operation",
+    "row": "sage.combinat.cartesian_product:CartesianProduct_iters"
+   },
+   {
+    "construction": null,
+    "disposition": "operation",
+    "row": "sage.geometry.toric_lattice:ToricLattice_generic.construction"
+   },
+   {
+    "construction": null,
+    "disposition": "operation",
+    "row": "sage.misc.c3_controlled:CmpKey"
+   },
+   {
+    "construction": null,
+    "disposition": "operation",
+    "row": "sage.modules.free_module:FreeModule_submodule_with_basis_pid.construction"
+   },
+   {
+    "construction": null,
+    "disposition": "operation",
+    "row": "sage.modules.with_basis.invariant:FiniteDimensionalInvariantModule.construction"
+   },
+   {
+    "construction": null,
+    "disposition": "operation",
+    "row": "sage.rings.complex_double:ComplexDoubleField_class.construction"
+   },
+   {
+    "construction": null,
+    "disposition": "operation",
+    "row": "sage.rings.complex_interval_field:ComplexIntervalField_class.construction"
+   },
+   {
+    "construction": null,
+    "disposition": "operation",
+    "row": "sage.rings.complex_mpfr:ComplexField_class.construction"
+   },
+   {
+    "construction": null,
+    "disposition": "operation",
+    "row": "sage.rings.function_field.jacobian_base:JacobianGroup_base.construction"
+   },
+   {
+    "construction": null,
+    "disposition": "operation",
+    "row": "sage.rings.laurent_series_ring:LaurentSeriesRing.construction"
+   },
+   {
+    "construction": null,
+    "disposition": "operation",
+    "row": "sage.rings.morphism:RingHomomorphism_from_base.__init__"
+   },
+   {
+    "construction": null,
+    "disposition": "operation",
+    "row": "sage.rings.number_field.number_field:NumberField_cyclotomic.construction"
+   },
+   {
+    "construction": null,
+    "disposition": "operation",
+    "row": "sage.rings.padics.generic_nodes:pAdicFieldBaseGeneric.construction"
+   },
+   {
+    "construction": null,
+    "disposition": "operation",
+    "row": "sage.rings.padics.generic_nodes:pAdicRingBaseGeneric.construction"
+   },
+   {
+    "construction": null,
+    "disposition": "operation",
+    "row": "sage.rings.padics.padic_extension_generic:pAdicExtensionGeneric.construction"
+   },
+   {
+    "construction": null,
+    "disposition": "operation",
+    "row": "sage.rings.power_series_ring:PowerSeriesRing_generic.construction"
+   },
+   {
+    "construction": null,
+    "disposition": "operation",
+    "row": "sage.rings.quotient_ring:QuotientRing_nc.construction"
+   },
+   {
+    "construction": null,
+    "disposition": "operation",
+    "row": "sage.rings.real_double:RealDoubleField_class.construction"
+   },
+   {
+    "construction": null,
+    "disposition": "operation",
+    "row": "sage.rings.real_lazy:ComplexLazyField_class.construction"
+   },
+   {
+    "construction": null,
+    "disposition": "operation",
+    "row": "sage.rings.real_lazy:RealLazyField_class.construction"
+   },
+   {
+    "construction": null,
+    "disposition": "operation",
+    "row": "sage.rings.real_mpfi:RealIntervalField_class.construction"
+   },
+   {
+    "construction": null,
+    "disposition": "operation",
+    "row": "sage.rings.real_mpfr:RealField_class.construction"
+   },
+   {
+    "construction": null,
+    "disposition": "operation",
+    "row": "sage.rings.ring_extension:RingExtension_generic.construction"
+   },
+   {
+    "construction": null,
+    "disposition": "operation",
+    "row": "sage.sets.cartesian_product:CartesianProduct.construction"
+   },
+   {
+    "construction": null,
+    "disposition": "operation",
+    "row": "sage.symbolic.subring:SymbolicSubringAcceptingVars.construction"
+   },
+   {
+    "construction": null,
+    "disposition": "operation",
+    "row": "sage.symbolic.subring:SymbolicSubringRejectingVars.construction"
+   },
+   {
+    "construction": null,
+    "disposition": "operation",
+    "row": "sage.tensor.modules.ext_pow_free_module:ExtPowerDualFreeModule.construction"
+   },
+   {
+    "construction": null,
+    "disposition": "operation",
+    "row": "sage.tensor.modules.ext_pow_free_module:ExtPowerFreeModule.construction"
+   },
+   {
+    "construction": null,
+    "disposition": "operation",
+    "row": "sage.tensor.modules.reflexive_module:ReflexiveModule_dual.construction"
+   },
+   {
+    "construction": null,
+    "disposition": "operation",
+    "row": "sage.tensor.modules.tensor_free_submodule:TensorFreeSubmodule_sym.construction"
+   }
+  ],
+  "attachments": 89,
+  "candidates_without_tag": [
+   {
+    "class": "sage.categories.commutative_additive_groups:CommutativeAdditiveGroups",
+    "disposition": "category",
+    "reason": "sage-narrower"
+   },
+   {
+    "class": "sage.categories.covariant_functorial_construction:CovariantConstructionCategory",
+    "disposition": "exclusion",
+    "reason": "not-a-category"
+   },
+   {
+    "class": "sage.categories.covariant_functorial_construction:CovariantFunctorialConstruction",
+    "disposition": "exclusion",
+    "reason": "not-a-category"
+   },
+   {
+    "class": "sage.categories.covariant_functorial_construction:FunctorialConstructionCategory",
+    "disposition": "exclusion",
+    "reason": "not-a-category"
+   },
+   {
+    "class": "sage.categories.covariant_functorial_construction:RegressiveCovariantConstructionCategory",
+    "disposition": "exclusion",
+    "reason": "not-a-category"
+   },
+   {
+    "class": "sage.categories.homsets:HomsetsOf",
+    "disposition": "exclusion",
+    "reason": "not-a-category"
+   },
+   {
+    "class": "sage.categories.lie_conformal_algebras:LieConformalAlgebras",
+    "disposition": "category",
+    "reason": "absent"
+   },
+   {
+    "class": "sage.categories.pushout:MultivariateConstructionFunctor",
+    "disposition": "exclusion",
+    "reason": "not-a-category"
+   },
+   {
+    "class": "sage.combinat.cartesian_product:CartesianProduct_iters",
+    "disposition": "operation",
+    "reason": null
+   },
+   {
+    "class": "sage.misc.c3_controlled:CmpKey",
+    "disposition": "operation",
+    "reason": null
+   }
+  ],
+  "census_10_9": [
+   "Algebras",
+   "CartesianProducts",
+   "DualObjects",
+   "Filtered",
+   "Graded",
+   "Homsets",
+   "IsomorphicObjects",
+   "Metric",
+   "Quotients",
+   "Realizations",
+   "SignedTensorProducts",
+   "Subobjects",
+   "Subquotients",
+   "Super",
+   "TensorProducts",
+   "Topological",
+   "WithRealizations"
+  ],
+  "class_candidates": 31,
+  "constructions": [
+   {
+    "attachment_dispositions": {
+     "category-operation": 1
+    },
+    "attachments": 1,
+    "class_dispositions": {
+     "sage.categories.algebra_functor:AlgebraFunctor": "exclusion",
+     "sage.categories.algebra_functor:AlgebrasCategory": "exclusion"
+    },
+    "classes": [
+     "sage.categories.algebra_functor:AlgebraFunctor",
+     "sage.categories.algebra_functor:AlgebrasCategory"
+    ],
+    "construction": "Algebras",
+    "flavor": "covariant",
+    "gaps": [
+     {
+      "input": "a construction record for Algebras: source and target, parameters, structures, variance, defining maps and next use, with the Sage classes and attachments it selects",
+      "owner": "dzackgarza/lean-sage-port#1"
+     },
+     {
+      "input": "catalogue declaration of the functorial construction Algebras",
+      "owner": "dzackgarza/lean-categories"
+     }
+    ]
+   },
+   {
+    "attachment_dispositions": {
+     "category-operation": 1
+    },
+    "attachments": 1,
+    "class_dispositions": {
+     "sage.categories.cartesian_product:CartesianProductFunctor": "exclusion",
+     "sage.categories.cartesian_product:CartesianProductsCategory": "exclusion"
+    },
+    "classes": [
+     "sage.categories.cartesian_product:CartesianProductFunctor",
+     "sage.categories.cartesian_product:CartesianProductsCategory"
+    ],
+    "construction": "CartesianProducts",
+    "flavor": "covariant",
+    "gaps": [
+     {
+      "input": "a construction record for CartesianProducts: source and target, parameters, structures, variance, defining maps and next use, with the Sage classes and attachments it selects",
+      "owner": "dzackgarza/lean-sage-port#1"
+     },
+     {
+      "input": "catalogue declaration of the functorial construction CartesianProducts",
+      "owner": "dzackgarza/lean-categories"
+     }
+    ]
+   },
+   {
+    "attachment_dispositions": {
+     "category-operation": 1
+    },
+    "attachments": 1,
+    "class_dispositions": {
+     "sage.categories.dual:DualFunctor": "exclusion",
+     "sage.categories.dual:DualObjectsCategory": "exclusion"
+    },
+    "classes": [
+     "sage.categories.dual:DualFunctor",
+     "sage.categories.dual:DualObjectsCategory"
+    ],
+    "construction": "DualObjects",
+    "flavor": "covariant",
+    "gaps": [
+     {
+      "input": "a construction record for DualObjects: source and target, parameters, structures, variance, defining maps and next use, with the Sage classes and attachments it selects",
+      "owner": "dzackgarza/lean-sage-port#1"
+     },
+     {
+      "input": "catalogue declaration of the functorial construction DualObjects",
+      "owner": "dzackgarza/lean-categories"
+     }
+    ]
+   },
+   {
+    "attachment_dispositions": {},
+    "attachments": 0,
+    "class_dispositions": {
+     "sage.categories.filtered_modules:FilteredModulesCategory": "exclusion"
+    },
+    "classes": [
+     "sage.categories.filtered_modules:FilteredModulesCategory"
+    ],
+    "construction": "Filtered",
+    "flavor": "regressive covariant",
+    "gaps": [
+     {
+      "input": "a construction record for Filtered: source and target, parameters, structures, variance, defining maps and next use, with the Sage classes and attachments it selects",
+      "owner": "dzackgarza/lean-sage-port#1"
+     },
+     {
+      "input": "catalogue declaration of the functorial construction Filtered",
+      "owner": "dzackgarza/lean-categories"
+     }
+    ]
+   },
+   {
+    "attachment_dispositions": {},
+    "attachments": 0,
+    "class_dispositions": {
+     "sage.categories.graded_modules:GradedModulesCategory": "exclusion"
+    },
+    "classes": [
+     "sage.categories.graded_modules:GradedModulesCategory"
+    ],
+    "construction": "Graded",
+    "flavor": "regressive covariant",
+    "gaps": [
+     {
+      "input": "a construction record for Graded: source and target, parameters, structures, variance, defining maps and next use, with the Sage classes and attachments it selects",
+      "owner": "dzackgarza/lean-sage-port#1"
+     },
+     {
+      "input": "catalogue declaration of the functorial construction Graded",
+      "owner": "dzackgarza/lean-categories"
+     }
+    ]
+   },
+   {
+    "attachment_dispositions": {
+     "category-operation": 1
+    },
+    "attachments": 1,
+    "class_dispositions": {
+     "sage.categories.homsets:HomsetsCategory": "exclusion"
+    },
+    "classes": [
+     "sage.categories.homsets:HomsetsCategory"
+    ],
+    "construction": "Homsets",
+    "flavor": "general/specialized functorial",
+    "gaps": [
+     {
+      "input": "a construction record for Homsets: source and target, parameters, structures, variance, defining maps and next use, with the Sage classes and attachments it selects",
+      "owner": "dzackgarza/lean-sage-port#1"
+     },
+     {
+      "input": "catalogue declaration of the functorial construction Homsets",
+      "owner": "dzackgarza/lean-categories"
+     }
+    ]
+   },
+   {
+    "attachment_dispositions": {
+     "category-operation": 1
+    },
+    "attachments": 1,
+    "class_dispositions": {
+     "sage.categories.isomorphic_objects:IsomorphicObjectsCategory": "exclusion"
+    },
+    "classes": [
+     "sage.categories.isomorphic_objects:IsomorphicObjectsCategory"
+    ],
+    "construction": "IsomorphicObjects",
+    "flavor": "regressive covariant",
+    "gaps": [
+     {
+      "input": "a construction record for IsomorphicObjects: source and target, parameters, structures, variance, defining maps and next use, with the Sage classes and attachments it selects",
+      "owner": "dzackgarza/lean-sage-port#1"
+     },
+     {
+      "input": "catalogue declaration of the functorial construction IsomorphicObjects",
+      "owner": "dzackgarza/lean-categories"
+     }
+    ]
+   },
+   {
+    "attachment_dispositions": {},
+    "attachments": 0,
+    "class_dispositions": {
+     "sage.categories.metric_spaces:MetricSpacesCategory": "exclusion"
+    },
+    "classes": [
+     "sage.categories.metric_spaces:MetricSpacesCategory"
+    ],
+    "construction": "Metric",
+    "flavor": "regressive covariant",
+    "gaps": [
+     {
+      "input": "a construction record for Metric: source and target, parameters, structures, variance, defining maps and next use, with the Sage classes and attachments it selects",
+      "owner": "dzackgarza/lean-sage-port#1"
+     },
+     {
+      "input": "catalogue declaration of the functorial construction Metric",
+      "owner": "dzackgarza/lean-categories"
+     }
+    ]
+   },
+   {
+    "attachment_dispositions": {
+     "category-operation": 1
+    },
+    "attachments": 1,
+    "class_dispositions": {
+     "sage.categories.quotients:QuotientsCategory": "exclusion"
+    },
+    "classes": [
+     "sage.categories.quotients:QuotientsCategory"
+    ],
+    "construction": "Quotients",
+    "flavor": "regressive covariant",
+    "gaps": [
+     {
+      "input": "a construction record for Quotients: source and target, parameters, structures, variance, defining maps and next use, with the Sage classes and attachments it selects",
+      "owner": "dzackgarza/lean-sage-port#1"
+     },
+     {
+      "input": "catalogue declaration of the functorial construction Quotients",
+      "owner": "dzackgarza/lean-categories"
+     }
+    ]
+   },
+   {
+    "attachment_dispositions": {},
+    "attachments": 0,
+    "class_dispositions": {
+     "sage.categories.realizations:RealizationsCategory": "exclusion"
+    },
+    "classes": [
+     "sage.categories.realizations:RealizationsCategory"
+    ],
+    "construction": "Realizations",
+    "flavor": "regressive covariant",
+    "gaps": [
+     {
+      "input": "a construction record for Realizations: source and target, parameters, structures, variance, defining maps and next use, with the Sage classes and attachments it selects",
+      "owner": "dzackgarza/lean-sage-port#1"
+     },
+     {
+      "input": "catalogue declaration of the functorial construction Realizations",
+      "owner": "dzackgarza/lean-categories"
+     }
+    ]
+   },
+   {
+    "attachment_dispositions": {
+     "category-operation": 2
+    },
+    "attachments": 2,
+    "class_dispositions": {
+     "sage.categories.signed_tensor:SignedTensorProductFunctor": "category",
+     "sage.categories.signed_tensor:SignedTensorProductsCategory": "exclusion"
+    },
+    "classes": [
+     "sage.categories.signed_tensor:SignedTensorProductFunctor",
+     "sage.categories.signed_tensor:SignedTensorProductsCategory"
+    ],
+    "construction": "SignedTensorProducts",
+    "flavor": "covariant",
+    "gaps": [
+     {
+      "input": "a construction record for SignedTensorProducts: source and target, parameters, structures, variance, defining maps and next use, with the Sage classes and attachments it selects",
+      "owner": "dzackgarza/lean-sage-port#1"
+     },
+     {
+      "input": "catalogue declaration of the functorial construction SignedTensorProducts",
+      "owner": "dzackgarza/lean-categories"
+     }
+    ]
+   },
+   {
+    "attachment_dispositions": {
+     "category-operation": 1
+    },
+    "attachments": 1,
+    "class_dispositions": {
+     "sage.categories.subobjects:SubobjectsCategory": "exclusion"
+    },
+    "classes": [
+     "sage.categories.subobjects:SubobjectsCategory"
+    ],
+    "construction": "Subobjects",
+    "flavor": "regressive covariant",
+    "gaps": [
+     {
+      "input": "a construction record for Subobjects: source and target, parameters, structures, variance, defining maps and next use, with the Sage classes and attachments it selects",
+      "owner": "dzackgarza/lean-sage-port#1"
+     },
+     {
+      "input": "catalogue declaration of the functorial construction Subobjects",
+      "owner": "dzackgarza/lean-categories"
+     }
+    ]
+   },
+   {
+    "attachment_dispositions": {
+     "category-operation": 1
+    },
+    "attachments": 1,
+    "class_dispositions": {
+     "sage.categories.subquotients:SubquotientsCategory": "exclusion"
+    },
+    "classes": [
+     "sage.categories.subquotients:SubquotientsCategory"
+    ],
+    "construction": "Subquotients",
+    "flavor": "regressive covariant",
+    "gaps": [
+     {
+      "input": "a construction record for Subquotients: source and target, parameters, structures, variance, defining maps and next use, with the Sage classes and attachments it selects",
+      "owner": "dzackgarza/lean-sage-port#1"
+     },
+     {
+      "input": "catalogue declaration of the functorial construction Subquotients",
+      "owner": "dzackgarza/lean-categories"
+     }
+    ]
+   },
+   {
+    "attachment_dispositions": {},
+    "attachments": 0,
+    "class_dispositions": {
+     "sage.categories.super_modules:SuperModulesCategory": "exclusion"
+    },
+    "classes": [
+     "sage.categories.super_modules:SuperModulesCategory"
+    ],
+    "construction": "Super",
+    "flavor": "covariant",
+    "gaps": [
+     {
+      "input": "a construction record for Super: source and target, parameters, structures, variance, defining maps and next use, with the Sage classes and attachments it selects",
+      "owner": "dzackgarza/lean-sage-port#1"
+     },
+     {
+      "input": "catalogue declaration of the functorial construction Super",
+      "owner": "dzackgarza/lean-categories"
+     }
+    ]
+   },
+   {
+    "attachment_dispositions": {
+     "category-operation": 2
+    },
+    "attachments": 2,
+    "class_dispositions": {
+     "sage.categories.tensor:TensorProductFunctor": "category",
+     "sage.categories.tensor:TensorProductsCategory": "exclusion"
+    },
+    "classes": [
+     "sage.categories.tensor:TensorProductFunctor",
+     "sage.categories.tensor:TensorProductsCategory"
+    ],
+    "construction": "TensorProducts",
+    "flavor": "covariant",
+    "gaps": [
+     {
+      "input": "a construction record for TensorProducts: source and target, parameters, structures, variance, defining maps and next use, with the Sage classes and attachments it selects",
+      "owner": "dzackgarza/lean-sage-port#1"
+     },
+     {
+      "input": "catalogue declaration of the functorial construction TensorProducts",
+      "owner": "dzackgarza/lean-categories"
+     }
+    ]
+   },
+   {
+    "attachment_dispositions": {},
+    "attachments": 0,
+    "class_dispositions": {
+     "sage.categories.topological_spaces:TopologicalSpacesCategory": "exclusion"
+    },
+    "classes": [
+     "sage.categories.topological_spaces:TopologicalSpacesCategory"
+    ],
+    "construction": "Topological",
+    "flavor": "regressive covariant",
+    "gaps": [
+     {
+      "input": "a construction record for Topological: source and target, parameters, structures, variance, defining maps and next use, with the Sage classes and attachments it selects",
+      "owner": "dzackgarza/lean-sage-port#1"
+     },
+     {
+      "input": "catalogue declaration of the functorial construction Topological",
+      "owner": "dzackgarza/lean-categories"
+     }
+    ]
+   },
+   {
+    "attachment_dispositions": {
+     "category-operation": 1
+    },
+    "attachments": 1,
+    "class_dispositions": {
+     "sage.categories.with_realizations:WithRealizationsCategory": "exclusion"
+    },
+    "classes": [
+     "sage.categories.with_realizations:WithRealizationsCategory"
+    ],
+    "construction": "WithRealizations",
+    "flavor": "regressive covariant",
+    "gaps": [
+     {
+      "input": "a construction record for WithRealizations: source and target, parameters, structures, variance, defining maps and next use, with the Sage classes and attachments it selects",
+      "owner": "dzackgarza/lean-sage-port#1"
+     },
+     {
+      "input": "catalogue declaration of the functorial construction WithRealizations",
+      "owner": "dzackgarza/lean-categories"
+     }
+    ]
+   }
+  ],
+  "removed_since_10_9": [],
+  "source": [
+   "Algebras",
+   "CartesianProducts",
+   "DualObjects",
+   "Filtered",
+   "Graded",
+   "Homsets",
+   "IsomorphicObjects",
+   "Metric",
+   "Quotients",
+   "Realizations",
+   "SignedTensorProducts",
+   "Subobjects",
+   "Subquotients",
+   "Super",
+   "TensorProducts",
+   "Topological",
+   "WithRealizations"
+  ]
+ },
+ "follows_resolve_to": {
+  "category": 1464,
+  "category-operation": 454,
+  "exclusion": 2196,
+  "missing-input": 866,
+  "operation": 19305
+ },
+ "gaps_by_owner": {
+  "dzackgarza/cas-dsl#20": 7,
+  "dzackgarza/lean-categories": 54651,
+  "dzackgarza/lean-sage-port#1": 48491
+ },
+ "inputs": {
+  "catalogue": {
+   "lean-cas-dsl": "dd7ea613495e18772e367798c983b1fdd00c6de1",
+   "lean-cas-dsl-leaf-contracts": "ef3771ddf94a1fcf4d694ae577abb6069b0258e5",
+   "lean-categories": "3b0167052f3c12424bd9038e88e97f97dcc459b1"
+  },
+  "inventory": {
+   "sage_commit": "c00171e47d6e68d8148d7ee10c4dd77b71a97662",
+   "sha256": "8d3359ee8069d34d923f4c70cf483274f79f432b3588e081bc28e3e596b0c789"
+  },
+  "lean-sage-port": {
+   "revision": "22821f818482e6592e2025bb055e0dcee7babee5",
+   "url": "https://github.com/dzackgarza/lean-sage-port"
+  }
+ },
+ "rows": 131904,
+ "schema": 1
+}
