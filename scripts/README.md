@@ -43,7 +43,8 @@
   snapshot (T191/T192, #21, #23) by the lean-sage-port correspondence
   (capability, category and operation records, exclusions, per-entity ledger)
   joined by `<module>:<qualified name>`, follows the snapshot's own relations
-  for rows the ledger lacks, and records every remaining input with its owner
+  and the target modules' Sage source (sha256-checked) for rows the ledger
+  lacks, and records every remaining input with its owner
   (lean-sage-port#1, lean-categories, #20). `check` runs the fixtures. Details
   in `data/sage-functionality/README.md`, section *Classification*.
 - `sage_functionality_inventory.py`, `sage_inventory_raw.py` and

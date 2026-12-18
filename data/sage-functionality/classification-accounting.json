@@ -2,9 +2,9 @@
  "by_disposition": {
   "public:category": 775,
   "public:category-operation": 1606,
-  "public:exclusion": 33504,
-  "public:follows": 23498,
-  "public:missing-input": 1456,
+  "public:exclusion": 33510,
+  "public:follows": 23499,
+  "public:missing-input": 1449,
   "public:operation": 36918,
   "underscore:exclusion": 11289,
   "underscore:follows": 787,
@@ -979,12 +979,11 @@
  "follows_resolve_to": {
   "category": 1464,
   "category-operation": 454,
-  "exclusion": 2196,
+  "exclusion": 2197,
   "missing-input": 866,
   "operation": 19305
  },
  "gaps_by_owner": {
-  "dzackgarza/cas-dsl#20": 7,
   "dzackgarza/lean-categories": 54651,
   "dzackgarza/lean-sage-port#1": 48491
  },
