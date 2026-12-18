@@ -63,6 +63,8 @@ commit, file hash and row counts of every source, and the totals.
   and class. Most are methods a class inherits (for example `IntegerLattice.LLL`),
   or that its category attaches through `ParentMethods`/`ElementMethods`.
 - `sources.json`: provenance and totals.
+- `classification.jsonl.gz`, `classification-accounting.json`, `catalogue-gaps.json`: the T191/T192
+  classification of every row (#21, #23), described under *Classification* below.
 
 ## Row schema and ID rule
 
@@ -153,6 +155,68 @@ field parameter `K`; the `MatrixSpace` constructor, whose square case takes the 
 `sources.json` follow from the snapshot's unknown files and unknown rows by the same
 function the build uses), and
 the absence of any classification field.
+
+## Classification (T191/T192, #21, #23)
+
+`scripts/sage_classification_consolidate.py build --lsp-repo <lean-sage-port checkout>` classifies
+every row of this snapshot by the existing many-to-many correspondence in
+[dzackgarza/lean-sage-port](https://github.com/dzackgarza/lean-sage-port), at the revision this
+snapshot joined (`sources.json`; the build refuses another). It adds no record and matches no names:
+
+- A row that the lean-sage-port ledger (`inventory/reconnaissance-entities.jsonl.gz`) holds takes
+  that record. `reconciled` and `scoped` entities are `operation` rows carrying the capability
+  records that select them (`inventory/capabilities/*.toml`: statement, domain, contract, catalogue
+  ids) and the union of their lean-categories catalogue ids; a `scoped` one also carries the gap
+  "source-reconciled batch for module M" to lean-sage-port#1. `category-record` entities are
+  `category` or `category-operation` rows with the record's relation to the catalogue
+  (`same`, `sage-narrower`, `sage-wider`, `specialization-of`, `generalization-of`), statement and
+  evidence (`inventory/categories/sage-categories.toml`); `not-a-category` is an exclusion and
+  `absent` carries the gap "catalogue declaration" to dzackgarza/lean-categories. `excluded`
+  entities are exclusions with their lean-sage-port exclusion ids and reason.
+- A row the ledger does not hold, or holds as `unaccounted` while this snapshot excludes it, is
+  decided by the snapshot itself: a category-provided member, import, lazy import, alias,
+  re-export, attached value or inherited member `follows` its resolved target row
+  (`resolves_to` gives the terminal disposition); an import that binds a module is a
+  `module-binding` (Sage) or `external-module` exclusion; an attribute alias (`C.n`, `x.n`)
+  follows `n` in the lineage of the class `C` (or of the class that built the instance `x`),
+  through `C`'s import; an attribute of an imported non-Sage module (`pdb.set_trace`) is an
+  `external-interface`, as is a name imported from one; an attribute that the class inherits
+  from Python is `inherited-from-python`; a literal (`4`, `'.ogv'`, `True`, `None`) or a computed
+  value is `data`; an alias of a Python builtin, an import
+  from an excluded file, `sage.config` (build configuration), a registration call and the
+  snapshot's own exclusions are exclusions. An unaccounted entity decided this way keeps
+  `ledger_state: unaccounted` and the gap "the ledger record of this inventory exclusion" to
+  lean-sage-port#1.
+- Everything else is `missing-input` with the exact input and its owner: a capability record or
+  exclusion for an unaccounted entity, an index entity for a definition lean-sage-port's index
+  lacks, the member answered by a dynamic `__getattr__`, all to lean-sage-port#1; a row for an
+  import target the snapshot does not define (an observer gap or a dangling import in the Sage
+  source) to #20.
+
+`catalogue-gaps.json` lists, for dzackgarza/lean-categories, the capability records with no
+catalogue declaration (with the number of entities each selects), the category and operation
+records whose relation is `absent`, and the 17 functorial constructions. The `constructions`
+section of `classification-accounting.json` names each construction by its classes'
+`_functor_category` tag, compares them with the 17 of the 10.9 census (no construction added or
+removed), lists the class candidates without a tag with their dispositions, and lists every
+attachment row with its disposition; each construction carries two inputs, its construction record
+(lean-sage-port#1) and its catalogue declaration (lean-categories). The accounting also gives the
+counts by disposition, the terminal dispositions of `follows` rows, the gaps by owner and the
+input digests. Nothing reads the historical research manifests or PR branches: the inputs are this
+snapshot, the lean-sage-port checkout and the catalogue revisions it records.
+
+`check` verifies that the classification holds exactly this snapshot's rows and was built from it
+and from the snapshot's lean-sage-port revision, that every row has a known disposition with its
+evidence (records for an operation, statement and evidence for a category claim, a reason for an
+exclusion, owner and input for every gap, a resolved target for `follows`), that the counts match
+the accounting, and the fixtures: cardinality of finite groups as `specialization-of`
+`meth.cardinality`; `sage.arith.misc:gcd` and `sage.rings.integer:GCD_list` selected by the one
+record `euclidean.gcd` (catalogue `mor.sets.gcd`), with `GCD` and `sage.arith.all:gcd` following
+`gcd`; a lazy-imported category; a module binding; an external module; a literal and a
+constant as data; an attribute of an imported standard-library module as an external interface; a
+class-attribute alias that follows its definition through the class's import; a star re-export
+followed to its row; an unaccounted helper the
+snapshot excludes; a `__getattr__` member left as missing input.
 
 ## Drift
 

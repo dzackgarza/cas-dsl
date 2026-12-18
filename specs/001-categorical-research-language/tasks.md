@@ -2890,7 +2890,7 @@ Commit check: `just test-commit`. Milestone push check: `just test-push`. Accept
 
 ### Unit sage-operation-classification: T191
 
-Paths: :(glob)data/sage-functionality/**
+Paths: scripts/sage_classification_consolidate.py, scripts/README.md, justfile, :(glob)data/sage-functionality/**
 
 Commit check: `just test-commit`. Milestone push check: `just test-push`. Acceptance: the complete requirement below.
 
@@ -2905,7 +2905,7 @@ Commit check: `just test-commit`. Milestone push check: `just test-push`. Accept
 
 ### Unit sage-construction-classification: T192
 
-Paths: :(glob)data/sage-functionality/**
+Paths: scripts/sage_classification_consolidate.py, scripts/README.md, justfile, :(glob)data/sage-functionality/**
 
 Commit check: `just test-commit`. Milestone push check: `just test-push`. Acceptance: the complete requirement below.
 

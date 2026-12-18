@@ -457,9 +457,11 @@ that inventory first, by consolidating the existing Sage enumerations
 (the lean-sage-port source index, the sage-stubs stubs, the research
 `sage.categories` census and the research lattice method checklist); it
 depends on no earlier task. Each source keeps its Sage version as
-provenance; reconciliation against the running registered engine is a
+provenance; ~~reconciliation against the running registered engine is a
 later verification diff of renames, deprecations and removals, not a
-precondition. For each source-backed public binding,
+precondition.~~ renames, deprecations and removals between Sage versions are a
+static diff of two source snapshots; no running engine is consulted
+(correction 2026-12-18, #20). For each source-backed public binding,
 classify the actual mathematical operation, owner, domain/hypotheses,
 parameters, selected maps/results, continuations, formal correspondence,
 native obligations and independently fixed acceptance; justify explicit
