@@ -33,6 +33,8 @@ SPECIAL = {
     "__call__",
     "__new__",
     "__init__",
+    "__classcall__",
+    "__classcall_private__",
     "__getitem__",
     "__iter__",
     "__len__",
@@ -174,7 +176,7 @@ def py_scan(path, collector):
             elif isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef)):
                 name = q(scope, n.name)
                 kind = "method" if receiver else "function"
-                if receiver and n.name in {"__init__", "__new__"}:
+                if receiver and n.name in {"__init__", "__new__", "__classcall__", "__classcall_private__"}:
                     kind = "constructor-method"
                 collector.add(
                     name,
@@ -446,7 +448,7 @@ def cy_scan(path, collector):
             if not name:
                 raise ValueError(f"unresolved {t} name at {line}")
             kind = "method" if receiver else "function"
-            if receiver and name in {"__init__", "__new__", "__cinit__"}:
+            if receiver and name in {"__init__", "__new__", "__cinit__", "__classcall__", "__classcall_private__"}:
                 kind = "constructor-method"
             c_only = t == "CFuncDefNode" and not getattr(n, "overridable", False)
             if c_only:

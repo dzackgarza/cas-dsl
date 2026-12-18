@@ -56,10 +56,10 @@ from sage_functionality_inventory import (
     source_observations,
 )
 
-SCHEMA = 2
+SCHEMA = 3
+NO_RUNTIME_PROBE = "none: static source analysis, no runtime probe"
 SCRIPTS = Path(__file__).resolve().parent
 DATA = Path("data/sage-functionality")
-RUNTIME_PENDING = "unknown: runtime reconciliation pending"
 
 type Json = None | bool | int | float | str | list[Json] | dict[str, Json]
 type JsonObject = dict[str, Json]
@@ -155,7 +155,6 @@ class Row(TypedDict):
     status: NotRequired[str]
     exclusions: NotRequired[list[str]]
     diagnostics: NotRequired[list[str]]
-    runtime: NotRequired[str]
     content_sha256: NotRequired[str]
 
 
@@ -209,8 +208,8 @@ def revision(summary: JsonObject, key: str) -> str:
 
 
 def observer_constructions(bindings: list[JsonObject]) -> JsonObject:
-    """The observer's construction candidates for `bindings`, with no runtime probe."""
-    return obj(as_json(constructions(bindings, {"constructions": RUNTIME_PENDING})))
+    """The observer's construction candidates for `bindings`; the inventory is static, so no runtime probe."""
+    return obj(as_json(constructions(bindings, {"constructions": NO_RUNTIME_PROBE})))
 
 
 def read_source_observer(source: Path) -> tuple[list[JsonObject], list[JsonObject], JsonObject]:
@@ -369,8 +368,94 @@ def join_observer(rows: dict[str, Row], bindings: list[JsonObject], commit: str)
         else:
             row["status"] = "unknown"
             row["diagnostics"] = [f"no source binding in the Sage source at {commit[:12]}"]
-        row["runtime"] = RUNTIME_PENDING
     return added
+
+
+NAME_LINKS = {"import-of", "lazy-import-of", "alias-of", "value-of"}
+CLASS_KINDS = {"class", "constructor"}
+DEFINED = {"source-observed", "excluded"}
+
+
+def resolve_class(rows: dict[str, Row], module: str, name: str, depth: int = 0) -> str | None:
+    """The row ID of the class that `name` denotes in `module`, following import, alias and value bindings."""
+    if depth > 12:
+        return None
+    head, dot, rest = name.partition(".")
+    if dot:
+        outer = resolve_class(rows, module, head, depth + 1)
+        if outer is not None and f"{outer}.{rest}" in rows:
+            return f"{outer}.{rest}"
+        holder = rows.get(f"{module}:{head}")
+        modules = [
+            r["target"] for r in (holder.get("relations", []) if holder else [])
+            if r["type"] in {"import-of", "lazy-import-of"} and ":" not in r["target"]
+        ]
+        return resolve_class(rows, modules[0], rest, depth + 1) if modules else None
+    row = rows.get(f"{module}:{name}")
+    if row is None:
+        return None
+    if row["kind"] in CLASS_KINDS and row.get("status") in DEFINED:
+        return row["id"]
+    for relation in row.get("relations", []):
+        if relation["type"] in NAME_LINKS:
+            target_module, colon, target = relation["target"].partition(":")
+            found = (
+                resolve_class(rows, target_module, target, depth + 1) if colon
+                else resolve_class(rows, module, relation["target"], depth + 1)
+            )
+            if found is not None:
+                return found
+    return row["id"] if row["kind"] in CLASS_KINDS else None
+
+
+def class_bases(rows: dict[str, Row], class_id: str) -> list[str]:
+    """The row IDs of a class's bases, as its source, index and stub signatures name them."""
+    row = rows.get(class_id)
+    if row is None:
+        return []
+    named = list(row.get("bases", []))
+    signatures: list[Json] = [b.get("signature") for b in row.get("bindings", [])]
+    signatures.extend(row.get("stub_signatures", []))
+    for signature in signatures:
+        bases = signature.get("bases") if isinstance(signature, dict) else None
+        if isinstance(bases, list):
+            named.extend(base for base in bases if isinstance(base, str))
+    module = row["module"]
+    found = (resolve_class(rows, module, base.partition("[")[0]) for base in dict.fromkeys(named))
+    return [base for base in dict.fromkeys(found) if base is not None and base != class_id]
+
+
+def resolve_inherited(rows: dict[str, Row]) -> int:
+    """Statically resolve unknown members to the definition their class's bases provide; return the count."""
+    resolved = 0
+    for row in rows.values():
+        if row.get("status") != "unknown" or "." not in row["qualname"]:
+            continue
+        owner, _, member = row["qualname"].rpartition(".")
+        start = f"{row['module']}:{owner}"
+        if start not in rows:
+            continue
+        seen: set[str] = set()
+        queue = class_bases(rows, start)
+        target: str | None = None
+        while queue and target is None:
+            current = queue.pop(0)
+            if current in seen:
+                continue
+            seen.add(current)
+            candidate = rows.get(f"{current}.{member}")
+            if candidate is not None and candidate.get("status") in DEFINED:
+                target = candidate["id"]
+            queue.extend(class_bases(rows, current))
+        if target is None:
+            row["diagnostics"] = [*row.get("diagnostics", []), "no definition in its class or the class's source bases"]
+            continue
+        relations = [*row.get("relations", []), {"type": "inherited-from", "target": target}]
+        row["relations"] = sorted(relations, key=lambda r: json.dumps(r, sort_keys=True))
+        row["status"] = "inherited"
+        row["diagnostics"] = []
+        resolved += 1
+    return resolved
 
 
 def seal(row: Row) -> None:
@@ -381,15 +466,13 @@ def seal(row: Row) -> None:
     ).hexdigest()
 
 
-def completeness_blockers(files_unknown: int, rows_unknown: int, runtime: str) -> list[str]:
-    """What blocks a completeness claim: unknown files, rows without a source binding, a pending runtime."""
+def completeness_blockers(files_unknown: int, rows_unknown: int) -> list[str]:
+    """What blocks a completeness claim: unknown files and rows without a source or inherited definition."""
     blockers: list[str] = []
     if files_unknown:
         blockers.append(f"{files_unknown} source files whose parse status is unknown (files.jsonl.gz)")
     if rows_unknown:
-        blockers.append(f"{rows_unknown} rows without a source binding in the Sage source (status unknown)")
-    if runtime == RUNTIME_PENDING:
-        blockers.append("runtime reconciliation against the registered engine has not run (T194)")
+        blockers.append(f"{rows_unknown} rows without a source binding or inherited definition (status unknown)")
     return blockers
 
 
@@ -495,6 +578,7 @@ def consolidate(
             row["lattice_checklist"] = {"tested": item["tested"]}
 
     observer_only = join_observer(rows, bindings, source_commit)
+    _ = resolve_inherited(rows)
     ordered = [rows[key] for key in sorted(rows)]
     for row in ordered:
         seal(row)
@@ -572,7 +656,7 @@ def consolidate(
     status_counts = Counter(row.get("status", "unknown") for row in ordered)
     rows_by_status: dict[str, Json] = dict(sorted(status_counts.items()))
     files_unknown = sum(text(e, "status") == "unknown" for e in manifest)
-    blockers = completeness_blockers(files_unknown, status_counts["unknown"], RUNTIME_PENDING)
+    blockers = completeness_blockers(files_unknown, status_counts["unknown"])
     totals: JsonObject = {
         "schema": SCHEMA,
         "rows": len(ordered),
@@ -582,7 +666,6 @@ def consolidate(
         "modules": len({row["module"] for row in ordered}),
         "rows_by_status": rows_by_status,
         "files_unknown": files_unknown,
-        "runtime": RUNTIME_PENDING,
         "complete": not blockers,
         "completeness_blocked_by": list[Json](blockers),
         "classification": "none: the inventory asserts no category correspondence or classification",
@@ -710,6 +793,24 @@ def check(*, data: Path = DATA, overload_fixture: str = OVERLOAD_FIXTURE) -> Non
     # An overload collision: repeated definitions of one qualified name stay one row with every binding.
     require(max((integer(b, "overload") for b in bindings(overload_fixture)), default=0) >= 1,
             f"{overload_fixture} does not keep its repeated definitions", failures)
+    # Static inheritance: a member that its class only inherits names the base definition.
+    require(relation("sage.algebras.askey_wilson:AskeyWilsonAlgebra.monomial", "inherited-from",
+                     "sage.combinat.free_module:CombinatorialFreeModule.monomial"),
+            "AskeyWilsonAlgebra.monomial is not resolved to CombinatorialFreeModule.monomial", failures)
+    # The module neighbourhood, from the source: both super_categories methods, the Modules(K) -> VectorSpaces(K)
+    # dispatch entry point, the field parameter K of VectorSpaces(K) and the MatrixSpace constructor, whose
+    # square case takes the category Algebras(base) (a noncommutative provider).
+    for key in ("sage.categories.modules:Modules.super_categories",
+                "sage.categories.vector_spaces:VectorSpaces.super_categories"):
+        require(row(key).get("status") == "source-observed", f"{key} is not source-observed", failures)
+    for key, arguments in (
+        ("sage.categories.modules:Modules.__classcall_private__", "cls, base_ring, dispatch=True"),
+        ("sage.categories.vector_spaces:VectorSpaces.__classcall_private__", "cls, K, check=True"),
+        ("sage.matrix.matrix_space:MatrixSpace.__init__", "self, base_ring, nrows, ncols, sparse, implementation"),
+    ):
+        require(row(key).get("status") == "source-observed" and any(
+            text(b, "kind") == "constructor-method" and obj(b["signature"]).get("arguments") == arguments
+            for b in bindings(key)), f"{key} is not a source-observed constructor entry point", failures)
     # Every row is sealed by its content hash.
     require(all("content_sha256" in r for r in rows.values()), "a row has no content_sha256", failures)
 
@@ -760,7 +861,7 @@ def check(*, data: Path = DATA, overload_fixture: str = OVERLOAD_FIXTURE) -> Non
     # The completeness claim follows the rule from the snapshot's own counts; no classification.
     totals = obj(obj(load_json((data / "sources.json").read_text()))["totals"])
     rows_unknown = sum(r.get("status") == "unknown" for r in rows.values())
-    blockers = completeness_blockers(integer(totals, "files_unknown"), rows_unknown, text(totals, "runtime"))
+    blockers = completeness_blockers(integer(totals, "files_unknown"), rows_unknown)
     require(totals.get("complete") is (not blockers) and texts(totals["completeness_blocked_by"]) == blockers,
             f"the completeness claim does not follow from the snapshot: blocked by {blockers}", failures)
     forbidden = {"category_correspondence", "classification", "route", "semantic_id"}

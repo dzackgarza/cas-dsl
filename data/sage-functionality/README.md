@@ -9,13 +9,15 @@ or category correspondence (those belong to T191 and T192).
 ## Sources and their Sage versions
 
 Each source keeps the Sage version it enumerates, as provenance. Rows from
-sources at different versions are joined by ID. Reconciliation against the
-running registered engine is a later verification step (T194): run
-`scripts/sage_functionality_inventory.py` there and reconcile its bindings
-with these rows by module and qualified name, which yields the small set of
-renames, deprecations and removals. It is not a precondition of this inventory;
-until it runs, each row's `runtime` is `unknown: runtime reconciliation pending`
-and `sources.json` makes no completeness claim.
+sources at different versions are joined by ID. The inventory is static
+analysis of the pinned source, its docstrings and the stubs; it launches no
+Sage. A member that its class only inherits is resolved statically: the
+build walks the class's bases, as the source, the index and the stubs name them
+(through the module's import, alias and value bindings), and records the first
+base definition as an `inherited-from` relation with status `inherited`.
+`__classcall__` and `__classcall_private__`, the construction entry points of
+Sage's `ClasscallMetaclass` (`Modules(K)` calls `Modules.__classcall_private__`),
+are recorded as constructor methods, like `__init__`, not as private helpers.
 
 | Source | Repository | Sage version | Contribution |
 | --- | --- | --- | --- |
@@ -37,8 +39,8 @@ commit, file hash and row counts of every source, and the totals.
 - `constructions.json`: the observer's functorial-construction class candidates, functor tags
   and attachments with their raw and normalized spellings, at 11.0.beta5.
 - `checklist-unmatched.json`: checklist items with no row at their module
-  and class. Most are methods a class inherits or receives at runtime
-  (for example `IntegerLattice.LLL`); the runtime reconciliation resolves them.
+  and class. Most are methods a class inherits (for example `IntegerLattice.LLL`),
+  or that its category attaches through `ParentMethods`/`ElementMethods`.
 - `sources.json`: provenance and totals.
 
 ## Row schema and ID rule
@@ -64,9 +66,8 @@ row; every definition is kept in `bindings` and every stub signature in
 | `lattice_checklist` | `tested`, from the lattice checklist |
 | `bindings` | each definition the raw observer found: kind, overload, source path, line, column, signature, receiver, dispatch owner, status, exclusion, details, observer ID |
 | `paths`, `receivers`, `dispatch_owners`, `exclusions` | the distinct values over `bindings` |
-| `relations` | explicit `inherits`, `alias-of`, `lazy-import-of`, `import-of`, `value-of` and `attached-value` relations |
-| `status`, `diagnostics` | `source-observed`, `excluded` (all definitions excluded) or `unknown` (no definition in the 11.0.beta5 source, with the reason) |
-| `runtime` | `unknown: runtime reconciliation pending` until T194 |
+| `relations` | explicit `inherits`, `inherited-from`, `alias-of`, `lazy-import-of`, `import-of`, `value-of` and `attached-value` relations |
+| `status`, `diagnostics` | `source-observed`, `excluded` (all definitions excluded), `inherited` (no definition of its own; its class's source bases define it, named by `inherited-from`) or `unknown` (no definition in the 11.0.beta5 source or the class's source bases, with the reason; typically category-attached or stub-only names) |
 | `content_sha256` | SHA-256 of the row's canonical JSON without this field |
 
 ## Regeneration
@@ -113,9 +114,15 @@ free function and their collision (`FreeModule_generic.rank` and
 collision (`sage.arith.misc:CRT_list`), every 10.9 census construction class among the
 current candidates, the 10.9 anchors (17 constructions, 193 declaration rows, 148
 attachments, 74 categories), both spellings of `functorial construction`, a version
-change (added, removed, signature- and owner-changed rows), the completeness rule
-(`complete` and `completeness_blocked_by` in `sources.json` follow from the snapshot's
-unknown files, unknown rows and runtime status by the same function the build uses), and
+change (added, removed, signature- and owner-changed rows), a statically inherited
+member (`AskeyWilsonAlgebra.monomial` from `CombinatorialFreeModule.monomial`), the
+module neighbourhood from the source (`Modules.super_categories` and
+`VectorSpaces.super_categories`; `Modules.__classcall_private__`, the `Modules(K)` →
+`VectorSpaces(K)` dispatch entry point; `VectorSpaces.__classcall_private__` with its
+field parameter `K`; the `MatrixSpace` constructor, whose square case takes the category
+`Algebras(base)`), the completeness rule (`complete` and `completeness_blocked_by` in
+`sources.json` follow from the snapshot's unknown files and unknown rows by the same
+function the build uses), and
 the absence of any classification field.
 
 ## Drift
