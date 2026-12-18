@@ -12,7 +12,7 @@ The [checked dependency graph](core-dependencies.dot) ([rendering](core-dependen
 
 Each unit's private commit and milestone-push recipes are the existing `just test-commit` and `just test-push`. The task's complete stated mathematical/public acceptance is required in addition; a syntax/source-cap gate cannot replace it. All commands named here identify evaluator-owned checks, never implementer commands or permissions. Preparation, focused, commit, push, broader and final checks execute only through the authorized workflow; the independent evaluator retains exclusive source, selection, execution and verdict authority. Missing generic behavior is repaired in the kernel; mathematical declarations and native algorithms stay at their named owners.
 
-This file is an [itree v1 task document](https://github.com/dzackgarza/itree/blob/e32c566/src/itree/tasks.py). The `prerequisites` of each record are the task's local prerequisites: the local tasks that its description names as prerequisites, the T172 gate, and the local edges of the checked dependency graph. Prerequisites at other repositories stay in the description and in [owner-tasks.md](owner-tasks.md). The `requirements` of each record name the [spec.md](spec.md) requirements that its acceptance establishes. Every category-version task names FR-001, FR-004, FR-005, FR-006 and FR-009, together with every further requirement that its acceptance establishes. T185–T187 and T190–T193 name the retained scope of the [spec Assumptions](spec.md#assumptions) that they deliver. `speckit-flow assign dzackgarza/cas-dsl` gives the first ready unit and its start command. The title names the owning issue of that unit, which is the first open slice in the order of the [roadmap](https://github.com/dzackgarza/cas-dsl/issues/1). When that issue closes, the planner changes the title to the next open slice; task IDs, order and records stay the same. A task whose description names another owning issue (T185–T193) keeps its acceptance evidence on that issue. Each other open work issue of the roadmap whose obligations are tasks of this file is held by a native blocker on the title issue: on the issue itself, on its Phase ancestor ([#19](https://github.com/dzackgarza/cas-dsl/issues/19) for #20–#23), or through the slice order (#5 and #6). That blocker keeps `speckit-flow assign` from giving the issue a route of its own, as if no task document held its obligations; it orders no task. When the planner changes the title, the planner moves these blockers to the new title issue. [workflow.md](workflow.md) gives the procedure for one unit and the task-by-task view that [check_task_document.py](../../scripts/check_task_document.py) derives from this file.
+This file is an [itree v1 task document](https://github.com/dzackgarza/itree/blob/e32c566/src/itree/tasks.py). The `prerequisites` of each record are the task's local prerequisites: the local tasks that its description names as prerequisites, the T172 gate for each task that uses the core, and the local edges of the checked dependency graph. Each prerequisite supplies something the task uses; T190–T192 use nothing from the core runtime and do not list T172. Prerequisites at other repositories stay in the description and in [owner-tasks.md](owner-tasks.md). The `requirements` of each record name the [spec.md](spec.md) requirements that its acceptance establishes. Every category-version task names FR-001, FR-004, FR-005, FR-006 and FR-009, together with every further requirement that its acceptance establishes. T185–T187 and T190–T193 name the retained scope of the [spec Assumptions](spec.md#assumptions) that they deliver. `speckit-flow assign dzackgarza/cas-dsl` gives the first ready unit and its start command. The title names the owning issue of that unit, which is the first open slice in the order of the [roadmap](https://github.com/dzackgarza/cas-dsl/issues/1). When that issue closes, the planner changes the title to the next open slice; task IDs, order and records stay the same. A task whose description names another owning issue (T185–T193) keeps its acceptance evidence on that issue. Each other open work issue of the roadmap whose obligations are tasks of this file is held by a native blocker on the title issue: on the issue itself, on its Phase ancestor ([#19](https://github.com/dzackgarza/cas-dsl/issues/19) for #20–#23), or through the slice order (#5 and #6). That blocker keeps `speckit-flow assign` from giving the issue a route of its own, as if no task document held its obligations; it orders no task. When the planner changes the title, the planner moves these blockers to the new title issue. [workflow.md](workflow.md) gives the procedure for one unit and the task-by-task view that [check_task_document.py](../../scripts/check_task_document.py) derives from this file.
 
 <!-- itree-task-document:v1:start -->
 ## Core transport gate
@@ -2871,7 +2871,7 @@ Commit check: `just test-commit`. Milestone push check: `just test-push`. Accept
 
 ## Full B0 and Sage parity
 
-[#19](https://github.com/dzackgarza/cas-dsl/issues/19) keeps the full-B0 and Sage-parity scope that the [spec Assumptions](spec.md#assumptions) retain. Its programme runs inventory → classification → execution. The inventory (T190) consolidates the existing Sage enumerations by static analysis of the pinned source, docstrings and stubs, launches no Sage, and depends on no earlier task; the classification and execution tasks keep their stated prerequisites. The programme gates no earlier task.
+[#19](https://github.com/dzackgarza/cas-dsl/issues/19) keeps the full-B0 and Sage-parity scope that the [spec Assumptions](spec.md#assumptions) retain. Its programme runs inventory → classification → execution. The inventory (T190) consolidates the existing Sage enumerations by static analysis of the pinned source, docstrings and stubs, launches no Sage, and depends on no earlier task; the classifications (T191, T192) take only its snapshot and the lean-categories catalogue and follow it alone; the execution (T193) follows the baseline qualification T178. The programme gates no earlier task.
 
 ### Unit sage-functionality-inventory: T190
 
@@ -2896,7 +2896,7 @@ Commit check: `just test-commit`. Milestone push check: `just test-push`. Accept
 
 - [ ] T191 id = "T191"
     order = 186
-    prerequisites = ["T172","T178","T190"]
+    prerequisites = ["T190"]
     requirements = ["FR-001","FR-009","spec.md#assumptions"]
     evidence = {"pending":"Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
     goals = []
@@ -2911,7 +2911,7 @@ Commit check: `just test-commit`. Milestone push check: `just test-push`. Accept
 
 - [ ] T192 id = "T192"
     order = 187
-    prerequisites = ["T172","T178","T190"]
+    prerequisites = ["T190"]
     requirements = ["FR-001","FR-004","FR-009","spec.md#assumptions"]
     evidence = {"pending":"Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
     goals = []

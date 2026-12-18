@@ -22,3 +22,31 @@ e7798aede941c61ce3cf4aa3e3fbdd9695b7d360cc2b4ac805fc34e7803b574f  files.jsonl.gz
 735f54ad982b60a7acbef277894174fff21472f0ebad1fd7f6ac44466e1aa099  inventory.jsonl.gz
 445dd38f38a2b0c641112ad3b087ee834c8b5642a5edba522d7ca5c569f60f09  sources.json
 ```
+
+## Static resolution of the unknown rows (2026-12-18)
+
+The coordinator's note of 2026-12-18 07:35 asked that every unknown row the Sage source decides
+be resolved statically. The 3,344 unknown rows above came from three causes: files the observer
+did not parse (template `.pxi` files, a C extern `.pxd`), `cimport` names that bound
+nothing (so Cython bases such as `pAdicExtElement` did not resolve, and 4,847 rows were named
+after cimported module paths), and members that the category framework supplies
+(`CategoryObject.__getattr__` and `Element.__getattr__` look them up in the category's
+`ParentMethods`/`ElementMethods`). The build now records cimports as excluded bindings with a
+`cimport-of` relation, marks templates as parsed in their includers, resolves fully qualified and
+relative base names, and decides each remaining row from the source (data README, Row schema).
+0 files and 8 rows stay unknown; the 8 are members that a class's own `__getattr__` or
+`__getattribute__` answers (`LazyFieldElement`, `Sandpile`, `Sequence_generic`), which the
+source does not decide. Rows by status: 77,095 source-observed, 51,593 excluded, 719 inherited,
+237 category-provided, 1 reexported, 2,251 absent, 8 unknown (131,904 rows). Spot checks of
+absent rows against the source: `NefPartition.projection`, `BlockDesign.arc` (defined only
+on `BalancedIncompleteBlockDesign`), `hilbert_polynomial`, `BQFClassElement`, the cdef enum
+`expansion_mode`. Three builds are byte-identical to each other and to the committed files:
+
+```
+5b576805d1fe8817b7e4bc35969bf456ea778cb4c6c67404c988e688132e2b1e  categories-10.9.json
+3718cd2c72db4e283aa2841882da046668b3aa224951d24d2eff4f231f3e67f6  checklist-unmatched.json
+fddfd28c0a702aab2fac18035ee5ebc03733f63ae5585ffa5dfa08a75d9c063b  constructions.json
+68fcfe9014cce2b20e710d5ac563f917469ae9ddc4718c5ca05e66f28d5b3cd7  files.jsonl.gz
+8d3359ee8069d34d923f4c70cf483274f79f432b3588e081bc28e3e596b0c789  inventory.jsonl.gz
+1a70628b4c9e63b321b2fa110aa2ca880387e447a70004a95300a8cb5f1b608d  sources.json
+```

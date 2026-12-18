@@ -42,52 +42,52 @@
    "scope": "sage-stubs/**/*.pyi classes, functions and methods with signatures"
   },
   "source-observer": {
-   "bindings": 132937,
+   "bindings": 135047,
    "construction_class_candidates": 31,
    "files": {
-    "excluded": 129,
+    "excluded": 130,
     "parsed": 3642,
-    "unknown": 9
+    "parsed-in-includers": 8
    },
    "repository": "dzackgarza/cas-dsl",
-   "rows_not_in_other_sources": 59769,
+   "rows_not_in_other_sources": 60728,
    "sage_commit": "c00171e47d6e68d8148d7ee10c4dd77b71a97662",
    "sage_version": "11.0.beta5",
    "scope": "every .py/.pyx/.pxd/.pxi file of src/sage: manifest, exclusions, diagnostics and bindings",
    "tool": "scripts/sage_functionality_inventory.py `source_observations` (vendored from research PR 278 at 6d3c445)",
-   "tool_sha256": "8b39c1264733674840d6a6c96ce460e873e6ecb224e8dac7269e56785cb51a44"
+   "tool_sha256": "74952a826e0b41babb8fdd9cd21cad51799d231d5353c413ed55bb03c1ef6e66"
   }
  },
  "totals": {
   "classification": "none: the inventory asserts no category correspondence or classification",
   "complete": false,
   "completeness_blocked_by": [
-   "9 source files whose parse status is unknown (files.jsonl.gz)",
-   "3344 rows without a source binding or inherited definition (status unknown)"
+   "8 rows that the source leaves undecided: no binding, inherited or category-provided definition, and a dynamic __getattr__ or __getattribute__ or an unresolved base (status unknown)"
   ],
-  "files_unknown": 9,
+  "files_unknown": 0,
   "kinds": {
    "alias": 1736,
    "attribute-attachment": 123,
    "c-function": 1937,
-   "c-function-declaration": 16884,
+   "c-function-declaration": 16882,
    "c-method": 1093,
-   "c-variable-declaration": 5055,
+   "c-variable-declaration": 5054,
+   "cimport-binding": 6002,
    "class": 7205,
    "constructor": 1809,
    "constructor-method": 90,
-   "cython-binding": 5871,
+   "cython-binding": 852,
    "dynamic-binding": 7,
    "function": 6908,
-   "import-binding": 20802,
+   "import-binding": 20781,
    "lazy-binding": 1662,
    "local-definition": 1820,
    "method": 55524,
    "value-binding": 2419
   },
   "modules": 3282,
-  "public_rows": 96851,
-  "rows": 130945,
+  "public_rows": 97757,
+  "rows": 131904,
   "rows_by_sources": {
    "lean-sage-port": 95,
    "lean-sage-port+research-categories-10.9+source-observer": 3,
@@ -97,18 +97,32 @@
    "lean-sage-port+sage-stubs+research-lattice-checklist+source-observer": 95,
    "lean-sage-port+sage-stubs+source-observer": 47757,
    "lean-sage-port+source-observer": 17873,
-   "sage-stubs": 3339,
+   "sage-stubs": 3310,
    "sage-stubs+research-lattice-checklist": 1,
    "sage-stubs+research-lattice-checklist+source-observer": 81,
-   "sage-stubs+source-observer": 1331,
-   "source-observer": 59769
+   "sage-stubs+source-observer": 1360,
+   "source-observer": 60728
   },
   "rows_by_status": {
-   "excluded": 45063,
-   "inherited": 446,
-   "source-observed": 82092,
-   "unknown": 3344
+   "absent": 2251,
+   "category-provided": 237,
+   "excluded": 51593,
+   "inherited": 719,
+   "reexported": 1,
+   "source-observed": 77095,
+   "unknown": 8
   },
-  "schema": 3
+  "schema": 3,
+  "static_resolution": {
+   "absent: member": 451,
+   "absent: module name": 1369,
+   "absent: no such class": 344,
+   "absent: no such module": 87,
+   "category-provided": 237,
+   "excluded file": 545,
+   "inherited from Python": 38,
+   "star re-export": 1,
+   "unknown: dynamic lookup": 8
+  }
  }
 }

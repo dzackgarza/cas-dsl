@@ -32,14 +32,19 @@
   research lattice method checklist), joined by `<module>:<qualified name>`,
   each source keeping its Sage version as provenance, with the bindings, file
   manifest and construction candidates of the raw observer's source pass over
-  the same Sage checkout. It parses nothing itself. `diff` lists added,
+  the same Sage checkout. It parses nothing itself; it decides from that
+  source every row that no binding defines (exclusions, star re-exports,
+  inherited and category-provided members, names the source does not
+  define), and launches no Sage. `diff` lists added,
   removed and changed rows between two snapshots; `check` runs the #20
   fixtures against the committed files. Schema, ID rule and
   regeneration are in `data/sage-functionality/README.md`.
 - `sage_functionality_inventory.py`, `sage_inventory_raw.py` and
-  `sage_source_identity.py`: the raw runtime observer. It records source
-  and runtime facts only, without mathematical classification or route
-  assignment, and is the later verification step: run against the
-  registered engine, its bindings are reconciled with the consolidated
-  inventory by module and qualified name. Mathematical classification and
+  `sage_source_identity.py`: the raw observer, vendored from research PR 278.
+  Its source pass (`source_observations`) supplies the consolidated
+  inventory's bindings and file manifest; it records source facts only,
+  without mathematical classification or route assignment. ~~Its runtime
+  pass is the later verification step against the registered engine.~~
+  Its runtime pass is not used: the inventory is static analysis of the
+  pinned source (correction 2026-12-18, #20). Mathematical classification and
   execution remain due at #21–#23, as T191–T193 of `tasks.md`.

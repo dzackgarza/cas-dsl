@@ -104,6 +104,7 @@ class FileRows:
         self.module = module_name(path)
         self.rows = []
         self.discriminators = Counter()
+        self.included = set()
 
     def add(
         self,
@@ -117,10 +118,11 @@ class FileRows:
         private=False,
         details=None,
         doc=None,
+        exclusion=None,
     ):
         ordinal = self.discriminators[name, kind]
         self.discriminators[name, kind] += 1
-        excluded = file_scope(self.path) or (
+        excluded = file_scope(self.path) or exclusion or (
             "non-public-helper" if private or not public_path(name) else None
         )
         item = {
@@ -144,6 +146,33 @@ class FileRows:
         if doc:
             item["doc"] = doc
         self.rows.append(item)
+
+
+def extern_only(path):
+    """Whether every top-level statement of a Cython declaration file is `cdef extern from`.
+
+    Python's tokenizer reads the statement structure of Cython declaration files; an
+    extern block declares C names and binds no Python attribute."""
+    import tokenize
+
+    starts, depth, line_start = [], 0, True
+    with path.open("rb") as f:
+        for token in tokenize.tokenize(f.readline):
+            if token.type == tokenize.INDENT:
+                depth += 1
+            elif token.type == tokenize.DEDENT:
+                depth -= 1
+            elif token.type in {tokenize.NEWLINE, tokenize.NL}:
+                line_start = True
+                continue
+            elif token.type in {tokenize.COMMENT, tokenize.ENCODING, tokenize.ENDMARKER}:
+                continue
+            elif line_start and depth == 0:
+                starts.append([token.string])
+            elif starts and depth == 0 and len(starts[-1]) < 3:
+                starts[-1].append(token.string)
+            line_start = False
+    return bool(starts) and all(s == ["cdef", "extern", "from"] for s in starts)
 
 
 def py_scan(path, collector):
@@ -417,6 +446,10 @@ def cy_scan(path, collector):
         pos = getattr(n, "pos", None)
         if not pos:
             pos = (None, 0, 0)
+        descriptor = pos[0]
+        filename = getattr(descriptor, "filename", None)
+        if isinstance(filename, str) and Path(filename).resolve() != path.resolve():
+            collector.included.add(Path(filename).resolve())
         line, col = pos[1:]
         doc = getattr(n, "doc", None)
         if not isinstance(doc, str):
@@ -492,6 +525,38 @@ def cy_scan(path, collector):
                         "visibility": getattr(n, "visibility", None),
                         "python_callable": bool(getattr(n, "overridable", False)),
                     },
+                )
+            return
+        if t == "CImportStatNode":
+            module_name = getattr(n, "module_name", None)
+            as_name = getattr(n, "as_name", None)
+            if isinstance(module_name, str):
+                collector.add(
+                    q(scopes, as_name if isinstance(as_name, str) else module_name.split(".")[0]),
+                    "cimport-binding",
+                    line,
+                    col,
+                    receiver=receiver,
+                    private=local,
+                    details={"target": module_name if isinstance(as_name, str) else module_name.split(".")[0]},
+                    exclusion="compile-time-cimport",
+                )
+            return
+        if t == "FromCImportStatNode":
+            module_name = getattr(n, "module_name", None)
+            for entry in getattr(n, "imported_names", None) or []:
+                bits = [x for x in entry if isinstance(x, str)] if isinstance(entry, tuple) else []
+                if not bits or not isinstance(module_name, str):
+                    continue
+                collector.add(
+                    q(scopes, bits[-1]),
+                    "cimport-binding",
+                    line,
+                    col,
+                    receiver=receiver,
+                    private=local,
+                    details={"target": f"{module_name}:{bits[0]}"},
+                    exclusion="compile-time-cimport",
                 )
             return
         if t in {
@@ -572,6 +637,7 @@ def read_jsonl(path):
 
 def source_observations(root, dest):
     manifest, all_rows = [], []
+    includers = {}
     for path in sorted(root.joinpath("sage").rglob("*")):
         if not path.is_file() or path.suffix not in SUFFIXES:
             continue
@@ -593,11 +659,24 @@ def source_observations(root, dest):
             except BaseException as e:
                 if isinstance(e, (KeyboardInterrupt, SystemExit)):
                     raise
-                row["status"] = "unknown"
-                row["diagnostic"] = f"{type(e).__name__}: {e}"
+                if path.suffix == ".pxd" and extern_only(path):
+                    row["status"] = "excluded"
+                    row["exclusion"] = "c-extern-declarations"
+                    row["diagnostic"] = f"{type(e).__name__}: {e}"
+                else:
+                    row["status"] = "unknown"
+                    row["diagnostic"] = f"{type(e).__name__}: {e}"
+        for included in collector.included:
+            if included.is_relative_to(root):
+                includers.setdefault(included.relative_to(root).as_posix(), set()).add(rel)
         row["declarations"] = len(collector.rows)
         manifest.append(row)
         all_rows.extend(collector.rows)
+    # A template that its includers parse in place is observed as part of each includer.
+    for row in manifest:
+        if row["status"] == "unknown" and row["path"] in includers:
+            row["status"] = "parsed-in-includers"
+            row["included_by"] = sorted(includers[row["path"]])
     write_jsonl(dest / "source-files.jsonl.gz", manifest)
     write_jsonl(dest / "source-bindings.jsonl.gz", all_rows)
     print(
