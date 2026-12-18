@@ -1,5 +1,5 @@
 {
- "schema": 2,
+ "schema": 3,
  "sources": {
   "lean-sage-port": {
    "repository": "dzackgarza/lean-sage-port",
@@ -55,7 +55,7 @@
    "sage_version": "11.0.beta5",
    "scope": "every .py/.pyx/.pxd/.pxi file of src/sage: manifest, exclusions, diagnostics and bindings",
    "tool": "scripts/sage_functionality_inventory.py `source_observations` (vendored from research PR 278 at 6d3c445)",
-   "tool_sha256": "95ee96ab4d39892dec785a0fdc79e72ee61f8b2faa319fb2fd1a3cca95dbff79"
+   "tool_sha256": "8b39c1264733674840d6a6c96ce460e873e6ecb224e8dac7269e56785cb51a44"
   }
  },
  "totals": {
@@ -63,8 +63,7 @@
   "complete": false,
   "completeness_blocked_by": [
    "9 source files whose parse status is unknown (files.jsonl.gz)",
-   "3790 rows without a source binding in the Sage source (status unknown)",
-   "runtime reconciliation against the registered engine has not run (T194)"
+   "3344 rows without a source binding or inherited definition (status unknown)"
   ],
   "files_unknown": 9,
   "kinds": {
@@ -76,14 +75,14 @@
    "c-variable-declaration": 5055,
    "class": 7205,
    "constructor": 1809,
-   "constructor-method": 87,
+   "constructor-method": 90,
    "cython-binding": 5871,
    "dynamic-binding": 7,
    "function": 6908,
    "import-binding": 20802,
    "lazy-binding": 1662,
    "local-definition": 1820,
-   "method": 55527,
+   "method": 55524,
    "value-binding": 2419
   },
   "modules": 3282,
@@ -105,11 +104,11 @@
    "source-observer": 59769
   },
   "rows_by_status": {
-   "excluded": 45588,
-   "source-observed": 81567,
-   "unknown": 3790
+   "excluded": 45063,
+   "inherited": 446,
+   "source-observed": 82092,
+   "unknown": 3344
   },
-  "runtime": "unknown: runtime reconciliation pending",
-  "schema": 2
+  "schema": 3
  }
 }

@@ -1,5 +1,5 @@
 {
- "loaded_construction_classes": "unknown: runtime reconciliation pending",
+ "loaded_construction_classes": "none: static source analysis, no runtime probe",
  "source_attachments": [
   {
    "normalized": "functorial_construction",
@@ -232,7 +232,7 @@
    "raw_spellings": [
     "functorial construction"
    ],
-   "source_id": "5388a6b8a943881591178e9e629cb45711f9a9feb16b92f25df73f2b80593f21"
+   "source_id": "79bf7e8cd7c93f6ea1a2d2fbe70bd76931fe888fef91078b2c0b2880ee2fc43e"
   },
   {
    "normalized": "functorial_construction",

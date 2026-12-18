@@ -5,7 +5,7 @@ so no fourth review is started; review-not-converged.md gives the owner of the o
 
 | ID | Resolution |
 | --- | --- |
-| H1 | Not converged; owner in review-not-converged.md. In place: T191 and T192 now list T194 as a prerequisite, so classification again waits on the runtime facts; T194 names where it runs. |
+| H1 | ~~Not converged; owner in review-not-converged.md. In place: T191 and T192 now list T194 as a prerequisite, so classification again waits on the runtime facts; T194 names where it runs.~~ Closed on 2026-12-18 by the owner's message 12: the inventory is static analysis; box 6 is met by a static source fixture, box 5 is struck as unfounded, and T194 is removed (review-not-converged.md). |
 | H2 | Corrected. The CLI is typed Cyclopts commands (PEP 723 metadata, run through `uv run --script`); the observer's four functions have a declared interface in `scripts/sage_functionality_inventory.pyi` and are imported directly. `vars()`, `BuildArgs`, the `Callable` casts and the argument casts are deleted. The remaining casts follow an `isinstance` guard. basedpyright in the script's own environment: 0 errors, 0 warnings. ruff: clean. |
 | D1 | Corrected. `completeness_blockers` computes `completeness_blocked_by` from the unknown files (9), unknown rows (3,790) and runtime status; `complete` is its emptiness. |
 | D2 | Corrected. The build and `check` use the same `completeness_blockers`; `check` asserts that the recorded claim and blockers follow from the snapshot's own counts. The synthetic dictionary is deleted. |
