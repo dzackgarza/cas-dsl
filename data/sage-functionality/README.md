@@ -19,6 +19,23 @@ base definition as an `inherited-from` relation with status `inherited`.
 Sage's `ClasscallMetaclass` (`Modules(K)` calls `Modules.__classcall_private__`),
 are recorded as constructor methods, like `__init__`, not as private helpers.
 
+Every row that no source binding defines is then decided from the source
+alone, in this order: a row in an excluded file is `excluded`; a module the
+checkout does not contain, or a module-level name its parsed source does not
+bind, is `absent` (asserted only by the sources that list it, usually
+sage-stubs); a name bound by a `from M import *` is `reexported` (relation
+`reexport-of`); a member that a base class defines is `inherited`, including
+a Python built-in base (`builtins:object.__init__`); a member of a class under
+`CategoryObject`, `Element`, `Map` or `Category` that a category's
+`ParentMethods`, `ElementMethods`, `MorphismMethods` or `SubcategoryMethods`
+defines is `category-provided`, with each defining category class as a
+`category-candidate` relation (the source decides that the attribute lookup
+goes through the category; which candidate a given parent's category chain
+reaches depends on that parent's category); a member that the class and its
+bases do not define is `absent`. A row stays `unknown` only where the source
+does not decide it: the class answers attribute lookup with its own
+`__getattr__` or `__getattribute__`, or a base does not resolve.
+
 | Source | Repository | Sage version | Contribution |
 | --- | --- | --- | --- |
 | `lean-sage-port` | dzackgarza/lean-sage-port, `tools/inventory` (`sage-inventory index`) | 11.0.beta5 (`c00171e`) | base rows: every class, module-level function and method of `src/sage` `.py` (ast) and `.pyx` (Cython parser), with line, bases and doctest count |
@@ -35,7 +52,11 @@ commit, file hash and row counts of every source, and the totals.
 - `inventory.jsonl.gz`: one JSON object per row, sorted by `id`.
 - `categories-10.9.json`: census metadata, functorial constructions, axioms and aliases.
 - `files.jsonl.gz`: the manifest of `src/sage` (`.py`, `.pyx`, `.pxd`, `.pxi`):
-  path, SHA-256, `parsed`/`excluded`/`unknown`, the exclusion reason and the parse diagnostic.
+  path, SHA-256, status, the exclusion reason and the parse diagnostic. The status is
+  `parsed`, `excluded` (with the reason; `c-extern-declarations` for a `.pxd` made only of
+  `cdef extern from` blocks) or `parsed-in-includers` (a template `.pxi` that does not parse
+  alone; `included_by` names the files that include it, whose parse covers it); `unknown`
+  would mark a file that none of these decides.
 - `constructions.json`: the observer's functorial-construction class candidates, functor tags
   and attachments with their raw and normalized spellings, at 11.0.beta5.
 - `checklist-unmatched.json`: checklist items with no row at their module
@@ -66,8 +87,8 @@ row; every definition is kept in `bindings` and every stub signature in
 | `lattice_checklist` | `tested`, from the lattice checklist |
 | `bindings` | each definition the raw observer found: kind, overload, source path, line, column, signature, receiver, dispatch owner, status, exclusion, details, observer ID |
 | `paths`, `receivers`, `dispatch_owners`, `exclusions` | the distinct values over `bindings` |
-| `relations` | explicit `inherits`, `inherited-from`, `alias-of`, `lazy-import-of`, `import-of`, `value-of` and `attached-value` relations |
-| `status`, `diagnostics` | `source-observed`, `excluded` (all definitions excluded), `inherited` (no definition of its own; its class's source bases define it, named by `inherited-from`) or `unknown` (no definition in the 11.0.beta5 source or the class's source bases, with the reason; typically category-attached or stub-only names) |
+| `relations` | explicit `inherits`, `inherited-from`, `alias-of`, `lazy-import-of`, `import-of`, `cimport-of` (a compile-time `cimport`, excluded as `compile-time-cimport`), `reexport-of`, `category-candidate`, `value-of` and `attached-value` relations |
+| `status`, `diagnostics` | `source-observed`, `excluded` (all definitions excluded, or the file excluded), `inherited` (no definition of its own; its class's bases define it, named by `inherited-from`), `category-provided` (no definition in the class or its bases; the category framework supplies it, candidates named by `category-candidate`), `reexported` (bound by a star import, named by `reexport-of`), `absent` (the 11.0.beta5 source does not define it; the diagnostic names who asserts it) or `unknown` (the source leaves it to a dynamic `__getattr__`/`__getattribute__` or an unresolved base, with the reason). `sources.json` counts each static decision under `static_resolution` |
 | `content_sha256` | SHA-256 of the row's canonical JSON without this field |
 
 ## Regeneration
@@ -116,6 +137,14 @@ current candidates, the 10.9 anchors (17 constructions, 193 declaration rows, 14
 attachments, 74 categories), both spellings of `functorial construction`, a version
 change (added, removed, signature- and owner-changed rows), a statically inherited
 member (`AskeyWilsonAlgebra.monomial` from `CombinatorialFreeModule.monomial`), the
+static resolution (the excluded cimport `sage.matrix.matrix_dense:matrix`,
+`ode_system.__init__` inherited from `builtins:object.__init__`,
+`pAdicZZpXElement.lift_to_precision` provided by
+`CompleteDiscreteValuationRings.ElementMethods`, the star re-export
+`sage.all_cmdline:RealNumber`, the stub-only `BlockDesign.arc` as absent,
+`Sequence_generic.__getslice__` left unknown by its `__getattr__`), the manifest
+(`CA_template.pxi` parsed in its includers, `triangulation/data.pxd` excluded as C
+extern declarations, no file unknown), the
 module neighbourhood from the source (`Modules.super_categories` and
 `VectorSpaces.super_categories`; `Modules.__classcall_private__`, the `Modules(K)` →
 `VectorSpaces(K)` dispatch entry point; `VectorSpaces.__classcall_private__` with its

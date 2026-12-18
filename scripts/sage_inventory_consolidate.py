@@ -27,10 +27,13 @@ The inputs are enumerations that already exist in the owner's repositories:
   functorial-construction candidates.
 
 Each input keeps its own Sage version as provenance. A difference between
-versions is a reconciliation item for the later check against the running
-engine (`scripts/sage_functionality_inventory.py`), not a reason to drop a
-source. This script interprets nothing mathematically; it only joins rows by
-`<module>:<qualified name>` and records which sources assert each row.
+versions shows in the diff of source snapshots, not as a reason to drop a source.
+This script interprets nothing mathematically; it joins rows by
+`<module>:<qualified name>`, records which sources assert each row, and resolves
+each row that no binding defines from the source alone: excluded files, star
+re-exports, inherited members, Python built-in bases, members that the
+category framework supplies (`CategoryObject.__getattr__`, `Element.__getattr__`)
+and names that the parsed source does not bind. No Sage is launched.
 
 The observer's source pass parses Cython with the pinned Cython compiler named in
 the script metadata. Output is deterministic for fixed inputs.
@@ -304,6 +307,8 @@ def relations_of(binding: JsonObject) -> list[dict[str, str]]:
             target = f"{text(details, 'target_module')}:{text(details, 'target_name')}"
             return [{"type": "lazy-import-of", "target": target}]
         return [{"type": "lazy-import-of", "target": text(details, "expression")}]
+    if kind == "cimport-binding":
+        return [{"type": "cimport-of", "target": text(details, "target")}]
     if kind == "import-binding":
         if "target" in details:
             return [{"type": "import-of", "target": text(details, "target")}]
@@ -371,9 +376,39 @@ def join_observer(rows: dict[str, Row], bindings: list[JsonObject], commit: str)
     return added
 
 
-NAME_LINKS = {"import-of", "lazy-import-of", "alias-of", "value-of"}
+NAME_LINKS = {"import-of", "lazy-import-of", "alias-of", "value-of", "cimport-of", "reexport-of"}
 CLASS_KINDS = {"class", "constructor"}
 DEFINED = {"source-observed", "excluded"}
+
+
+_MODULES: dict[int, set[str]] = {}
+
+
+def modules_of(rows: dict[str, Row]) -> set[str]:
+    """The modules that have rows, computed once per row table."""
+    key = id(rows)
+    if key not in _MODULES:
+        _MODULES[key] = {row["module"] for row in rows.values()}
+    return _MODULES[key]
+
+
+def absolute(module: str, target: str) -> str:
+    """`target` as an absolute module name, if it is relative (`.x`, `..x`) to `module`'s package."""
+    if not target.startswith("."):
+        return target
+    dots = len(target) - len(target.lstrip("."))
+    package = module.split(".")[:-dots]
+    rest = target[dots:]
+    return ".".join([*package, rest] if rest else package)
+
+
+def module_target(rows: dict[str, Row], module: str, target: str) -> str | None:
+    """The module that an import binding names: `M` for `import M`, `M.n` for `from M import n`."""
+    target_module, colon, name = target.partition(":")
+    target_module = absolute(module, target_module)
+    if not colon:
+        return target_module
+    return f"{target_module}.{name}" if f"{target_module}.{name}" in modules_of(rows) else None
 
 
 def resolve_class(rows: dict[str, Row], module: str, name: str, depth: int = 0) -> str | None:
@@ -381,14 +416,23 @@ def resolve_class(rows: dict[str, Row], module: str, name: str, depth: int = 0) 
     if depth > 12:
         return None
     head, dot, rest = name.partition(".")
+    if dot and head == "sage":
+        # A fully qualified name: the longest module prefix that has rows.
+        parts = name.split(".")
+        for cut in range(len(parts) - 1, 0, -1):
+            prefix = ".".join(parts[:cut])
+            if prefix in modules_of(rows):
+                return resolve_class(rows, prefix, ".".join(parts[cut:]), depth + 1)
+        return None
     if dot:
         outer = resolve_class(rows, module, head, depth + 1)
         if outer is not None and f"{outer}.{rest}" in rows:
             return f"{outer}.{rest}"
         holder = rows.get(f"{module}:{head}")
         modules = [
-            r["target"] for r in (holder.get("relations", []) if holder else [])
-            if r["type"] in {"import-of", "lazy-import-of"} and ":" not in r["target"]
+            found for r in (holder.get("relations", []) if holder else [])
+            if r["type"] in {"import-of", "lazy-import-of", "cimport-of"}
+            and (found := module_target(rows, module, r["target"])) is not None
         ]
         return resolve_class(rows, modules[0], rest, depth + 1) if modules else None
     row = rows.get(f"{module}:{name}")
@@ -399,6 +443,7 @@ def resolve_class(rows: dict[str, Row], module: str, name: str, depth: int = 0) 
     for relation in row.get("relations", []):
         if relation["type"] in NAME_LINKS:
             target_module, colon, target = relation["target"].partition(":")
+            target_module = absolute(module, target_module)
             found = (
                 resolve_class(rows, target_module, target, depth + 1) if colon
                 else resolve_class(rows, module, relation["target"], depth + 1)
@@ -448,7 +493,6 @@ def resolve_inherited(rows: dict[str, Row]) -> int:
                 target = candidate["id"]
             queue.extend(class_bases(rows, current))
         if target is None:
-            row["diagnostics"] = [*row.get("diagnostics", []), "no definition in its class or the class's source bases"]
             continue
         relations = [*row.get("relations", []), {"type": "inherited-from", "target": target}]
         row["relations"] = sorted(relations, key=lambda r: json.dumps(r, sort_keys=True))
@@ -456,6 +500,227 @@ def resolve_inherited(rows: dict[str, Row]) -> int:
         row["diagnostics"] = []
         resolved += 1
     return resolved
+
+
+# The category framework's attribute hooks: a member that the class and its bases do not
+# define is looked up in the category's nested classes of these names.
+CATEGORY_ROOTS = {
+    "sage.structure.category_object:CategoryObject": ("ParentMethods",),
+    "sage.structure.element:Element": ("ElementMethods",),
+    "sage.categories.map:Map": ("MorphismMethods", "ElementMethods"),
+    "sage.categories.category:Category": ("SubcategoryMethods",),
+}
+CATEGORY_HOOKS = {
+    "sage.structure.category_object:CategoryObject.__getattr__",
+    "sage.structure.element:Element.__getattr__",
+}
+TYPING_BASES = {"Generic", "Protocol", "ABC"}
+DYNAMIC = {"__getattr__", "__getattribute__"}
+RESOLVED = {"source-observed", "excluded", "inherited", "reexported", "category-provided"}
+
+
+def module_files(manifest: list[JsonObject]) -> dict[str, list[JsonObject]]:
+    """The manifest entries of each module (`.py`, `.pyx`, `.pxd`, `.pxi` share a module name)."""
+    found: dict[str, list[JsonObject]] = {}
+    for entry in manifest:
+        path = text(entry, "path")
+        stem = path.rsplit(".", 1)[0]
+        module = stem.removesuffix("/__init__")
+        found.setdefault(module.replace("/", "."), []).append(entry)
+    return found
+
+
+def named_bases(row: Row) -> list[str]:
+    """The base names that a class row states: from its source and index, or from its stubs
+    when the source has no binding of it (stub base names follow the stubs' own imports)."""
+    named = list(row.get("bases", []))
+    signatures: list[Json] = [b.get("signature") for b in row.get("bindings", [])]
+    if not named and not row.get("bindings"):
+        signatures.extend(row.get("stub_signatures", []))
+    for signature in signatures:
+        bases = signature.get("bases") if isinstance(signature, dict) else None
+        if isinstance(bases, list):
+            named.extend(base for base in bases if isinstance(base, str))
+    return [base.partition("[")[0] for base in dict.fromkeys(named)]
+
+
+def external_base(rows: dict[str, Row], module: str, name: str) -> type | None:
+    """A Python built-in or standard-library class that `name` denotes in `module`."""
+    import builtins
+    import importlib
+    import sys
+
+    found = getattr(builtins, name, None)
+    if isinstance(found, type):
+        return found
+    head, dot, attribute = name.partition(".")
+    holder = rows.get(f"{module}:{head}")
+    if dot:
+        for relation in holder.get("relations", []) if holder else []:
+            target = relation["target"]
+            if relation["type"] == "import-of" and ":" not in target and target.split(".")[0] in sys.stdlib_module_names:
+                found = getattr(importlib.import_module(target), attribute, None)
+                if isinstance(found, type):
+                    return found
+        return None
+    for relation in holder.get("relations", []) if holder else []:
+        target_module, colon, target = relation["target"].partition(":")
+        if relation["type"] == "import-of" and colon and target_module.split(".")[0] in sys.stdlib_module_names:
+            found = getattr(importlib.import_module(target_module), target, None)
+            if isinstance(found, type):
+                return found
+    return None
+
+
+def class_lineage(rows: dict[str, Row], class_id: str) -> tuple[list[str], list[type], list[str]]:
+    """The class and its source bases, transitively; the external classes; the unresolved base names."""
+    order: list[str] = []
+    external: list[type] = [object]
+    unresolved: list[str] = []
+    queue = [class_id]
+    while queue:
+        current = queue.pop(0)
+        if current in order:
+            continue
+        order.append(current)
+        row = rows[current]
+        for name in named_bases(row):
+            found = resolve_class(rows, row["module"], name)
+            if found is not None and found in rows:
+                queue.append(found)
+            elif (cls := external_base(rows, row["module"], name)) is not None:
+                external.append(cls)
+            elif name.rpartition(".")[2] not in TYPING_BASES:
+                unresolved.append(f"{row['id']}: {name}")
+    return order, external, unresolved
+
+
+def category_index(rows: dict[str, Row]) -> dict[tuple[str, str], list[str]]:
+    """(nested class name, member) -> the category rows that define it under that nested class."""
+    index: dict[tuple[str, str], list[str]] = {}
+    for row in rows.values():
+        parts = row["qualname"].split(".")
+        if (
+            row["module"].startswith("sage.categories.") and len(parts) >= 3
+            and parts[-2] in {"ParentMethods", "ElementMethods", "MorphismMethods", "SubcategoryMethods"}
+            and row.get("status") in {"source-observed", "excluded"}
+        ):
+            index.setdefault((parts[-2], parts[-1]), []).append(row["id"])
+    return {key: sorted(value) for key, value in index.items()}
+
+
+def settle(row: Row, status: str, relations: list[dict[str, str]], diagnostics: list[str]) -> None:
+    row["status"] = status
+    merged = {json.dumps(r, sort_keys=True): r for r in [*row.get("relations", []), *relations]}
+    row["relations"] = [merged[k] for k in sorted(merged)]
+    row["diagnostics"] = diagnostics
+
+
+def resolve_static(rows: dict[str, Row], manifest: list[JsonObject], commit: str) -> Counter[str]:
+    """Resolve each row that no binding defines from the source alone; return the outcomes."""
+    files = module_files(manifest)
+    categories = category_index(rows)
+    outcomes: Counter[str] = Counter()
+    asserted = "asserted only by " + "{}"
+    for key in sorted(rows):
+        row = rows[key]
+        if row.get("status") != "unknown":
+            continue
+        module, qualname = row["module"], row["qualname"]
+        entries = files.get(module, [])
+        by = asserted.format(", ".join(row["sources"]))
+        statuses = {text(e, "status") for e in entries}
+        if entries and statuses == {"excluded"}:
+            reasons = sorted({e for x in entries if (e := optional_text(x, "exclusion"))})
+            settle(row, "excluded", [], [])
+            row["exclusions"] = reasons
+            outcomes["excluded file"] += 1
+            continue
+        if not entries:
+            settle(row, "absent", [], [f"module {module} has no file in the Sage source at {commit[:12]}; {by}"])
+            outcomes["absent: no such module"] += 1
+            continue
+        owner_name, dot, member = qualname.rpartition(".")
+        if not dot:
+            target = reexport(rows, module, qualname, set())
+            if target is not None:
+                settle(row, "reexported", [{"type": "reexport-of", "target": target}], [])
+                outcomes["star re-export"] += 1
+            elif f"{module}:__getattr__" in rows:
+                row["diagnostics"] = [f"{module} defines a module __getattr__; {by}"]
+                outcomes["unknown: module __getattr__"] += 1
+            elif "unknown" in statuses:
+                row["diagnostics"] = [f"a file of {module} is not parsed; {by}"]
+                outcomes["unknown: unparsed file"] += 1
+            else:
+                settle(row, "absent", [], [f"the parsed source of {module} at {commit[:12]} binds no Python name {qualname}; {by}"])
+                outcomes["absent: module name"] += 1
+            continue
+        owner = resolve_class(rows, module, owner_name)
+        if owner is None or rows[owner].get("status") not in RESOLVED:
+            if owner is not None and rows[owner].get("status") == "unknown":
+                row["diagnostics"] = [f"its class {owner} is not resolved; {by}"]
+                outcomes["unknown: class unresolved"] += 1
+            else:
+                settle(row, "absent", [], [f"the parsed source of {module} at {commit[:12]} defines no class {owner_name}; {by}"])
+                outcomes["absent: no such class"] += 1
+            continue
+        lineage, external, unresolved = class_lineage(rows, owner)
+        hits = [
+            f"{c}.{member}" for c in lineage
+            if (base := rows.get(f"{c}.{member}")) is not None and base.get("status") in {"source-observed", "excluded"}
+        ]
+        if hits:
+            settle(row, "inherited", [{"type": "inherited-from", "target": hits[0]}], [])
+            outcomes["inherited"] += 1
+            continue
+        builtin = next((k for cls in external for k in cls.__mro__ if member in vars(k)), None)
+        if builtin is not None:
+            target = f"{builtin.__module__}:{builtin.__qualname__}.{member}"
+            settle(row, "inherited", [{"type": "inherited-from", "target": target}], [])
+            outcomes["inherited from Python"] += 1
+            continue
+        hooks = [c for c in lineage if c in CATEGORY_ROOTS]
+        nested = sorted({n for c in hooks for n in CATEGORY_ROOTS[c]})
+        candidates = sorted({c for n in nested for c in categories.get((n, member), [])})
+        if candidates:
+            settle(row, "category-provided", [{"type": "category-candidate", "target": c} for c in candidates], [])
+            outcomes["category-provided"] += 1
+            continue
+        dynamic = [
+            f"{c}.{d}" for c in lineage for d in DYNAMIC
+            if f"{c}.{d}" in rows and f"{c}.{d}" not in CATEGORY_HOOKS
+        ]
+        if dynamic:
+            row["diagnostics"] = [f"attribute lookup is dynamic in {', '.join(dynamic)}; {by}"]
+            outcomes["unknown: dynamic lookup"] += 1
+        elif unresolved:
+            row["diagnostics"] = [f"unresolved base {'; '.join(unresolved)}; {by}"]
+            outcomes["unknown: unresolved base"] += 1
+        else:
+            where = "its class, its bases" + (" and its categories" if hooks else "")
+            settle(row, "absent", [], [f"{where} define no {member} in the source at {commit[:12]}; {by}"])
+            outcomes["absent: member"] += 1
+    return outcomes
+
+
+def reexport(rows: dict[str, Row], module: str, name: str, seen: set[str]) -> str | None:
+    """The definition that `module` re-exports as `name` through its star imports."""
+    if module in seen:
+        return None
+    seen.add(module)
+    star = rows.get(f"{module}:*")
+    for relation in star.get("relations", []) if star else []:
+        target_module, _, rest = relation["target"].partition(":")
+        if relation["type"] != "import-of" or rest != "*":
+            continue
+        found = rows.get(f"{target_module}:{name}")
+        if found is not None and found.get("status") in RESOLVED:
+            return found["id"]
+        deeper = reexport(rows, target_module, name, seen)
+        if deeper is not None:
+            return deeper
+    return None
 
 
 def seal(row: Row) -> None:
@@ -472,7 +737,10 @@ def completeness_blockers(files_unknown: int, rows_unknown: int) -> list[str]:
     if files_unknown:
         blockers.append(f"{files_unknown} source files whose parse status is unknown (files.jsonl.gz)")
     if rows_unknown:
-        blockers.append(f"{rows_unknown} rows without a source binding or inherited definition (status unknown)")
+        blockers.append(
+            f"{rows_unknown} rows that the source leaves undecided: no binding, inherited or category-provided"
+            + " definition, and a dynamic __getattr__ or __getattribute__ or an unresolved base (status unknown)"
+        )
     return blockers
 
 
@@ -579,6 +847,15 @@ def consolidate(
 
     observer_only = join_observer(rows, bindings, source_commit)
     _ = resolve_inherited(rows)
+    # A row's class may be resolved by a later row of the same pass: repeat to a fixed point.
+    outcomes: Counter[str] = Counter()
+    while True:
+        step = resolve_static(rows, manifest, source_commit)
+        settled = sum(n for k, n in step.items() if not k.startswith("unknown"))
+        outcomes.update({k: n for k, n in step.items() if not k.startswith("unknown")})
+        if not settled:
+            outcomes.update(step)
+            break
     ordered = [rows[key] for key in sorted(rows)]
     for row in ordered:
         seal(row)
@@ -666,6 +943,7 @@ def consolidate(
         "modules": len({row["module"] for row in ordered}),
         "rows_by_status": rows_by_status,
         "files_unknown": files_unknown,
+        "static_resolution": dict(sorted(outcomes.items())),
         "complete": not blockers,
         "completeness_blocked_by": list[Json](blockers),
         "classification": "none: the inventory asserts no category correspondence or classification",
@@ -680,6 +958,11 @@ def read_inventory(path: Path) -> dict[str, JsonObject]:
     with gzip.open(path, "rt") as handle:
         rows = [obj(load_json(line)) for line in handle]
     return {text(row, "id"): row for row in rows}
+
+
+def read_files(path: Path) -> list[JsonObject]:
+    with gzip.open(path, "rt") as handle:
+        return [obj(load_json(line)) for line in handle]
 
 
 DIFF_FIELDS = ("kind", "bases", "stub_signatures", "signatures", "dispatch_owners", "receivers", "status")
@@ -797,6 +1080,35 @@ def check(*, data: Path = DATA, overload_fixture: str = OVERLOAD_FIXTURE) -> Non
     require(relation("sage.algebras.askey_wilson:AskeyWilsonAlgebra.monomial", "inherited-from",
                      "sage.combinat.free_module:CombinatorialFreeModule.monomial"),
             "AskeyWilsonAlgebra.monomial is not resolved to CombinatorialFreeModule.monomial", failures)
+    # Static resolution: a compile-time cimport, a member inherited from a Python built-in, a member the
+    # category framework provides (with its ParentMethods/ElementMethods candidates), a re-export through a
+    # star import, a stub-only name the source does not define, and a member left to a dynamic __getattr__.
+    require(row("sage.matrix.matrix_dense:matrix").get("status") == "excluded"
+            and relation("sage.matrix.matrix_dense:matrix", "cimport-of", "sage.matrix.matrix"),
+            "sage.matrix.matrix_dense:matrix is not an excluded cimport of sage.matrix.matrix", failures)
+    require(relation("sage.calculus.ode:ode_system.__init__", "inherited-from", "builtins:object.__init__"),
+            "ode_system.__init__ is not inherited from builtins:object.__init__", failures)
+    lift = "sage.rings.padics.padic_ZZ_pX_element:pAdicZZpXElement.lift_to_precision"
+    require(row(lift).get("status") == "category-provided" and relation(
+        lift, "category-candidate",
+        "sage.categories.complete_discrete_valuation:CompleteDiscreteValuationRings.ElementMethods.lift_to_precision"),
+        f"{lift} is not category-provided by CompleteDiscreteValuationRings.ElementMethods", failures)
+    require(row("sage.all_cmdline:RealNumber").get("status") == "reexported"
+            and relation("sage.all_cmdline:RealNumber", "reexport-of", "sage.rings.all:RealNumber"),
+            "sage.all_cmdline:RealNumber is not a re-export of sage.rings.all:RealNumber", failures)
+    require(row("sage.combinat.designs.block_design:BlockDesign.arc").get("status") == "absent",
+            "BlockDesign.arc, which only sage-stubs asserts, is not absent", failures)
+    require(row("sage.structure.sequence:Sequence_generic.__getslice__").get("status") == "unknown",
+            "Sequence_generic.__getslice__, left to __getattr__, is not unknown", failures)
+    # The manifest: a template included by other files is parsed in its includers; a C extern block is excluded.
+    manifest = {text(f, "path"): f for f in read_files(data / "files.jsonl.gz")}
+    no_file: JsonObject = {}
+    require(manifest.get("sage/rings/padics/CA_template.pxi", no_file).get("status") == "parsed-in-includers",
+            "CA_template.pxi is not parsed in its includers", failures)
+    require(manifest.get("sage/geometry/triangulation/data.pxd", no_file).get("exclusion") == "c-extern-declarations",
+            "data.pxd is not excluded as C extern declarations", failures)
+    require(not any(f.get("status") == "unknown" for f in manifest.values()), "a file's parse status is unknown",
+            failures)
     # The module neighbourhood, from the source: both super_categories methods, the Modules(K) -> VectorSpaces(K)
     # dispatch entry point, the field parameter K of VectorSpaces(K) and the MatrixSpace constructor, whose
     # square case takes the category Algebras(base) (a noncommutative provider).
