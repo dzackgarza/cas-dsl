@@ -75,10 +75,17 @@ PACKAGES: set[str] = set()
 INVENTORY_OWNER = "dzackgarza/cas-dsl#20"
 
 
+MODULE_FILES: dict[str, list[tuple[str, str]]] = {}
+"""Every module of the Sage source tree with its files (path, sha256) in the snapshot."""
+SAGE_SOURCE: list[Path] = []
+"""The Sage `src` directory read for source decisions, when the build was given one."""
+
+
 def load_modules(data: Path) -> None:
     for record in inventory.read_files(data / "files.jsonl.gz"):
         path = record["path"]
         stem = re.sub(r"\.(py|pyx|pxd|pxi|py\.in)$", "", path).replace("/", ".")
+        MODULE_FILES.setdefault(stem.removesuffix(".__init__"), []).append((path, record["sha256"]))
         if stem.endswith(".__init__"):
             stem = stem.removesuffix(".__init__")
             PACKAGES.add(stem)
@@ -280,6 +287,50 @@ def chase_imports(rows: dict[str, Record], row_id: str | None) -> str | None:
     return row_id
 
 
+def module_source(module: str) -> str | None:
+    """The source text of `module` at the snapshot (its files' sha256 checked), or None without a source tree."""
+    if not SAGE_SOURCE or module not in MODULE_FILES:
+        return None
+    texts = []
+    for path, digest in sorted(MODULE_FILES[module]):
+        data = (SAGE_SOURCE[0] / path).read_bytes()
+        if hashlib.sha256(data).hexdigest() != digest:
+            raise SystemExit(f"{path} differs from the snapshot; give the Sage source at the snapshot's revision")
+        texts.append(data.decode())
+    return "\n".join(texts)
+
+
+def source_decision(module: str, target: str) -> Record | None:
+    """What the target module's own source makes of a name the snapshot has no row for."""
+    target_module, _, name = target.partition(":")
+    if not name or name == "*" or target_module.split(".")[0] != "sage" or not IDENTIFIER.match(name):
+        return None
+    text = module_source(target_module)
+    if text is None:
+        return None
+    word = re.escape(name)
+    if re.search(rf"^[ \t]+global\b[^\n]*\b{word}\b", text, re.MULTILINE):
+        late = re.search(rf"^[ \t]+from[ \t]+([\w.]+)[ \t]+import[ \t][^\n]*\b{word}\b", text, re.MULTILINE)
+        if late is not None:
+            return {"disposition": "follows", "via": "global-import-of", "targets": [f"{absolute(target_module, late.group(1))}:{name}"]}
+        return {"disposition": "exclusion", "by": "source", "reason": "data", "targets": [target],
+                "evidence": f"a module global of {target_module} that its functions assign"}
+    defined = re.search(rf"^[ \t]*(?:(?:cp?def|async[ \t]+def|def|class|cdef[ \t]+class)[ \t]+(?:[\w.]+[ \t]+)*{word}\b"
+                        rf"|{word}[ \t]*(?:[:=]|,[^\n]*=)|[^\n]*=[ \t]*{word}[ \t]*=)"
+                        rf"|^(?:from|import|cimport)[^\n]*\b{word}\b|lazy_import\([^)]*\b{word}\b", text, re.MULTILINE)
+    if defined is not None:
+        return None
+    stars = [m.group(1) for m in re.finditer(r"^from[ \t]+([\w.]+)[ \t]+c?import[ \t]+\*", text, re.MULTILINE)]
+    outside = [m for m in stars if m.split(".")[0] not in {"sage", ""} and not m.startswith(".")]
+    if stars and stars == outside:
+        return {"disposition": "exclusion", "by": "source", "reason": "external-interface",
+                "targets": [f"{m}.{name}" for m in outside], "evidence": f"{target_module} star-imports {', '.join(outside)}"}
+    if not stars:
+        return {"disposition": "exclusion", "by": "source", "reason": "dangling-import", "targets": [target],
+                "evidence": f"{target_module} defines and imports no {name}"}
+    return None
+
+
 def instance_class(rows: dict[str, Record], module: str, name: str) -> str | None:
     """The class of a module-level instance `name = C(...)`, resolved in `module`."""
     row = rows.get(f"{module}:{name}") or {}
@@ -381,6 +432,16 @@ def snapshot_disposition(row: Record, rows: dict[str, Record]) -> Record:
             return {"disposition": "exclusion", "by": "inventory", "reason": "external-interface", "targets": targets}
         if "value-of" in linked or "attached-value" in linked:
             return {"disposition": "exclusion", "by": "inventory", "reason": "data", "targets": targets}
+        missing = [t for t in absolute if t.split(".")[0] == "sage" and t.partition(":")[0] not in sage_modules(rows)]
+        remaining = [t for t in absolute if t not in missing]
+        if missing and remaining and all(IDENTIFIER.match(t) and "." not in t and hasattr(builtins, t) for t in remaining):
+            return {"disposition": "exclusion", "by": "source", "reason": "python-builtin", "targets": remaining,
+                    "evidence": f"the guarded import from {', '.join(missing)} is absent from this source tree"}
+        decided = [source_decision(module, t) for t in absolute]
+        if decided and all(d is not None for d in decided) and len({json.dumps(d, sort_keys=True) for d in decided}) == 1:
+            decision = cast(Record, decided[0])
+            if decision["disposition"] != "follows" or decision["targets"][0] in rows:
+                return decision
         return {"disposition": "missing-input", "gaps": [
             {"owner": INVENTORY_OWNER, "input": f"a row for the binding target {absolute[0]}: an observer gap, "
              "or a binding that the target module does not define"}]}
@@ -472,11 +533,13 @@ app = App(help="Classify the T190 Sage inventory by the lean-sage-port correspon
 def build(
     *,
     lsp_repo: Annotated[Path, Parameter(help="lean-sage-port checkout")],
+    sage_src: Annotated[Path, Parameter(help="the Sage `src` directory at the snapshot's revision")],
     data: Path = DATA,
 ) -> None:
     """Write classification.jsonl.gz, classification-accounting.json and catalogue-gaps.json beside the snapshot."""
     rows = {r["id"]: r for r in read_jsonl(data / "inventory.jsonl.gz")}
     load_modules(data)
+    SAGE_SOURCE[:] = [sage_src]
     corr = Correspondence(lsp_repo)
     snapshot = json.loads((data / "sources.json").read_text())
     if snapshot["sources"]["lean-sage-port"]["revision"] != corr.revision:
@@ -576,6 +639,14 @@ FIXTURES: dict[str, Record] = {
         "disposition": "follows", "via": "alias-of", "targets": ["sage.topology.cell_complex:GenericCellComplex.n_cells"]},
     # A name a star import re-exports follows the re-exported row.
     "sage.all:oo": {"disposition": "follows", "targets": ["sage.rings.all:infinity"]},
+    # The target module's own source decides a name the snapshot has no row for.
+    "sage.schemes.riemann_surfaces.riemann_surface:CDF": {
+        "disposition": "follows", "via": "global-import-of", "targets": ["sage.rings.complex_double:CDF"]},
+    "sage.interfaces.all:SnapPyHP": {"disposition": "exclusion", "reason": "dangling-import"},
+    "sage.libs.all:libgiac": {"disposition": "exclusion", "reason": "external-interface",
+                              "targets": ["sagemath_giac.giac.libgiac"]},
+    "sage.crypto.ed25519:DigitalSignatureBase": {"disposition": "exclusion", "reason": "python-builtin",
+                                                 "targets": ["object"]},
     # The source decides an entity that the ledger has yet to record.
     "sage.arith.misc:__GCD_sequence": {"disposition": "exclusion", "reason": "non-public-helper",
                                        "ledger_state": "unaccounted"},

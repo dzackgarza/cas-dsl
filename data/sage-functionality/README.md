@@ -158,7 +158,7 @@ the absence of any classification field.
 
 ## Classification (T191/T192, #21, #23)
 
-`scripts/sage_classification_consolidate.py build --lsp-repo <lean-sage-port checkout>` classifies
+`scripts/sage_classification_consolidate.py build --lsp-repo <lean-sage-port checkout> --sage-src <Sage src at the snapshot's commit>` classifies
 every row of this snapshot by the existing many-to-many correspondence in
 [dzackgarza/lean-sage-port](https://github.com/dzackgarza/lean-sage-port), at the revision this
 snapshot joined (`sources.json`; the build refuses another). It adds no record and matches no names:
@@ -182,7 +182,12 @@ snapshot joined (`sources.json`; the build refuses another). It adds no record a
   through `C`'s import; an attribute of an imported non-Sage module (`pdb.set_trace`) is an
   `external-interface`, as is a name imported from one; an attribute that the class inherits
   from Python is `inherited-from-python`; a literal (`4`, `'.ogv'`, `True`, `None`) or a computed
-  value is `data`; an alias of a Python builtin, an import
+  value is `data`; an import whose target has no row is decided by the target module's own
+  source (each file checked against the snapshot's sha256): a module global that the module's
+  functions assign is `data`, or follows the name they import (`global-import-of`); a name the
+  module only star-imports from a non-Sage package is an `external-interface`; a name the module
+  neither defines nor imports is a `dangling-import` (the Sage import fails); a guarded import
+  from a module absent from the tree takes its fallback; an alias of a Python builtin, an import
   from an excluded file, `sage.config` (build configuration), a registration call and the
   snapshot's own exclusions are exclusions. An unaccounted entity decided this way keeps
   `ledger_state: unaccounted` and the gap "the ledger record of this inventory exclusion" to
@@ -190,8 +195,8 @@ snapshot joined (`sources.json`; the build refuses another). It adds no record a
 - Everything else is `missing-input` with the exact input and its owner: a capability record or
   exclusion for an unaccounted entity, an index entity for a definition lean-sage-port's index
   lacks, the member answered by a dynamic `__getattr__`, all to lean-sage-port#1; a row for an
-  import target the snapshot does not define (an observer gap or a dangling import in the Sage
-  source) to #20.
+  import target that neither the snapshot nor the target module's source decides, to #20 (none
+  at this snapshot).
 
 `catalogue-gaps.json` lists, for dzackgarza/lean-categories, the capability records with no
 catalogue declaration (with the number of entities each selects), the category and operation
@@ -215,7 +220,8 @@ record `euclidean.gcd` (catalogue `mor.sets.gcd`), with `GCD` and `sage.arith.al
 `gcd`; a lazy-imported category; a module binding; an external module; a literal and a
 constant as data; an attribute of an imported standard-library module as an external interface; a
 class-attribute alias that follows its definition through the class's import; a star re-export
-followed to its row; an unaccounted helper the
+followed to its row; a late `global` import, a dangling lazy import, a star-imported external
+name and a guarded-import fallback decided by the target module's source; an unaccounted helper the
 snapshot excludes; a `__getattr__` member left as missing input.
 
 ## Drift
