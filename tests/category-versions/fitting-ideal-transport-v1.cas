@@ -9,3 +9,32 @@ test fitting.integral "The diagonal relation has zero determinant and entry idea
   assert FittingIdeal(A,1) = PrincipalIdeal(R,6)
   assert FittingIdeal(A,2) = PrincipalIdeal(R,1)
   assert Q.leg(1) ∘ relation = Q.leg(1) ∘ zero
+
+let C6 := ℤ/6 in Modules(R)
+test fitting.residue "The restricted regular module has Fitting ideals without a supplied presentation":
+  assert FittingIdeal(C6,0) = PrincipalIdeal(R,6)
+  assert FittingIdeal(C6,1) = PrincipalIdeal(R,1)
+let C2 := ℤ/2 in Modules(R)
+let C3 := ℤ/3 in Modules(R)
+let N := Product(C2,C3).obj()
+let c := InvariantFactorDecomposition(N)
+let T := target(c)
+test fitting.intrinsic_product "An actual product of residue modules has one invariant factor and retains both comparison maps":
+  assert c.free_rank() = 0
+  assert c.invariant_factors() = {0 ↦ PrincipalIdeal(R,6)}
+  assert inverse_presentation(c) ∘ presentation(c) = id(N)
+  assert presentation(c) ∘ inverse_presentation(c) = id(T)
+  assert |T| = 6
+  assert FittingIdeal(N,0) = PrincipalIdeal(R,6)
+  assert FittingIdeal(T,0) = PrincipalIdeal(R,6)
+  assert FittingIdeal(T,1) = PrincipalIdeal(R,1)
+let a := InvariantFactorDecomposition(A)
+let B := target(a)
+test fitting.intrinsic_mixed "The module with a free summand has the same nonunit factor but different free rank and Fitting ideals":
+  assert a.free_rank() = 1
+  assert a.invariant_factors() = c.invariant_factors()
+  assert inverse_presentation(a) ∘ presentation(a) = id(A)
+  assert presentation(a) ∘ inverse_presentation(a) = id(B)
+  assert FittingIdeal(B,0) = PrincipalIdeal(R,0)
+  assert FittingIdeal(B,1) = PrincipalIdeal(R,6)
+  assert FittingIdeal(B,2) = PrincipalIdeal(R,1)

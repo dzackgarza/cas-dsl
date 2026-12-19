@@ -366,32 +366,42 @@ Report exact uncovered expression/dependency and repair the generic
 mechanism at its owner, not a special case or a narrower mathematical
 domain.
 
-Prerequisite discovery is a least fixed point. Let R be the finite set
-of exact references that the demanded term reaches through admitted
-published derivations, P ⊆ R the references with an installed
-primitive realization, and D(r) the admitted derivations of r ∈ R,
-each with the finite set S(d) ⊆ R of its slot references. The
-available set A is the least subset of R that contains P and contains
-r whenever some d ∈ D(r) has S(d) ⊆ A. From P, at most |R| rounds of
-this monotone step reach A, so discovery terminates. A demanded r ∈ A
-has a finite grounded derivation, possibly through another published
-alternative; an alternative with a slot outside A is no reason to
-reject it. For r ∉ A, let C(r) be the closure of {r} under the slots
-of admitted derivations, and let G be the graph on C(r) \ A with an
-edge u → s for each slot s ∉ A of an admitted derivation of u. The
-explanation of r names each member of C(r) \ A that has neither an
-installed realization nor an admitted derivation, as a missing
-primitive realization or, where admission refused its published
-derivations for a form outside the rules above, as an unsupported
-expression form, and it names each cycle of G that r reaches as an
-ungrounded cycle. It is never empty: if no member is named, each
-vertex of the finite graph G has an outgoing edge, so r reaches a
-cycle of G. Two installed realizations of one exact reference are an
-ambiguous realization. These four explanations, an unregistered
-opaque head and an available derivation are distinct outcomes.
-Discovery and evaluation are conditional on these finite witnesses and
-on returning primitive calls; they are no decision procedure for
-arbitrary Lean terms and no termination claim for arbitrary native
+Prerequisite discovery is a least fixed point on the finite reference
+closure, not a proof that a particular invocation is executable. Let R
+be the exact references reached through admitted published derivations,
+P ⊆ R the references with a candidate installed primitive registration,
+and D(r) the admitted derivations of r, with finite slot-reference sets
+S(d) ⊆ R. The candidate-grounded set A is the least subset containing P
+and containing r whenever some d ∈ D(r) has S(d) ⊆ A. Iteration from P
+stabilizes after at most |R| strict increases. A membership witness is
+finite: at each nonprimitive step use a derivation whose slots entered A
+at earlier stages. An alternative with an ungrounded slot does not
+invalidate a grounded alternative.
+
+For r ∉ A, traverse from r only along slots outside A of admitted
+derivations. A reachable terminal reference lacks both a candidate
+registration and an admitted derivation; distinguish a missing primitive
+from an unsupported expression in its published derivation or an
+unregistered opaque head. Report every reachable terminal and every reachable ungrounded cycle,
+including when both occur. A finite nonempty reachable graph with no
+terminal has a directed cycle: follow outgoing edges until a vertex
+repeats. The explanation is therefore nonempty. Do not traverse
+irrelevant alternatives of already grounded references.
+
+At each demanded instantiated occurrence, use the exact checked input
+form, domain evidence, parameters and selected data to establish eligible
+registrations under the existing selection rule. A candidate in P can
+be ineligible; multiple installed registrations need not overlap on the
+actual input. Multiple eligible registrations are ambiguous unless a
+licensed designation resolves them. Groundability alone does not resolve
+that ambiguity, establish eligibility, or license fallback. Before
+invocation, establish the selected finite grounded derivation and its
+actual primitive realization at each demanded call; dependent inputs are
+checked as they become available. Missing eligibility, unresolved
+ambiguity, unsupported expressions, unregistered opaque heads and
+ungrounded cycles retain distinct diagnostics. A provider refusal or
+failure never selects a different realization. Neither discovery nor
+evaluation decides arbitrary Lean terms or terminates arbitrary native
 software.
 
 Let E be the fixed checked mathematical environment and Γ the actual
@@ -430,11 +440,16 @@ invocation, evaluation and session transition definitions:
    actual dependent type, with its actual choices and maps, so the
    next step's hypothesis applies to that same selected value.
    Nonunique selected results need not be equal to a different valid
-   choice. Prove completeness/progress: if each form and reduction of
-   the executable closure of e is in the table or the three rules
-   above, each exact reference of that closure is in A, and each
-   primitive call returns a correct result, then evaluation of e
-   terminates and returns a value.
+   choice. Prove completeness/progress: if each demanded form and
+   reduction is covered by the executable rules, each required
+   occurrence admits the selected finite grounded derivation at its
+   actual dependent inputs, every demanded primitive has a uniquely
+   eligible or licensed selected realization, and every such call
+   terminates with a correct admitted result, then evaluation of e
+   terminates and returns a value. Prove this using the finite grounding
+   witnesses and the stated terminating reduction/recursion rules.
+   Candidate membership in A or correctness of only the calls that
+   happened to execute cannot substitute for these hypotheses.
 3. **Session preservation.** Under the same realization hypotheses,
    a successful actual session step preserves the realizing context
    and all live selected dependent results, and its later calls

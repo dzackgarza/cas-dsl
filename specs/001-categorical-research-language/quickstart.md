@@ -339,7 +339,7 @@ continuation follows full Subobjects@0. None is marked complete by these childre
 
 ### T163
 
-Run C04 using the actual checked evaluator; retain exact typed slots, execute every admitted witness body, reject unresolved private heads, and execute an independently added derived composite without consumer edits. The exact native invocation is written in this task in [tasks.md](tasks.md). Planned file names identify required delivery targets and are not claims of existing implementation.
+Run C04 using the actual checked evaluator; retain exact typed slots, execute every admitted witness body, reject unresolved private heads, check the grounded and ungrounded alternative controls specified in T163, and execute an independently added derived composite without consumer edits. The exact native invocation is written in this task in [tasks.md](tasks.md). Planned file names identify required delivery targets and are not claims of existing implementation.
 
 ### T164
 
@@ -351,7 +351,7 @@ Execute all C01–C04 through both direct object and arrow actions and all speci
 
 ### T166
 
-Execute C06–C09 and C14, including every first-binding route, incompatible-arity stop, exact references, wrong marked identity, missing source method, absent provider and pre-dispatch ambiguity. The exact native invocation is written in this task in [tasks.md](tasks.md). Planned file names identify required delivery targets and are not claims of existing implementation.
+Execute C06–C09 and C14, including every first-binding route, incompatible-arity stop, exact references, wrong marked identity, missing source method, absent provider and pre-dispatch ambiguity, including T166's instantiated eligibility, licensed designation and no-fallback controls. The exact native invocation is written in this task in [tasks.md](tasks.md). Planned file names identify required delivery targets and are not claims of existing implementation.
 
 ### T167
 
