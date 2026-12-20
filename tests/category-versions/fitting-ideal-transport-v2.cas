@@ -45,6 +45,7 @@ let p0 := PrimePoint(R,PrincipalIdeal(R,0))
 test fitting.free_zero "The generic localization kills the module":
   assert FibreDimension(M,p0) = 0
   assert IsLocallyFreeAt(M,p0)
+  assert p0 in FibreDimensionStratum(M,0)
 let H := Coequalizer(inc ∘ z,inc ∘ f)
 let L := H.obj()
 let t := LocalFreeTrivialization(L,p0)
