@@ -1,5 +1,10 @@
 let R := ℤ in CommutativeRings
 let M := FreeModule(R, Fin(2))
+test fitting.free_rank_two "An intrinsic free rank-two module has no relations and every index at least two gives the unit ideal":
+  assert FittingIdeal(M,0) = PrincipalIdeal(R,0)
+  assert FittingIdeal(M,1) = PrincipalIdeal(R,0)
+  assert FittingIdeal(M,2) = PrincipalIdeal(R,1)
+  assert FittingIdeal(M,3) = PrincipalIdeal(R,1)
 let zero := (a,b) ↦ (0,0) in Hom(M,M)
 let relation := (a,b) ↦ (0,6*b) in Hom(M,M)
 let Q := Coequalizer(zero,relation)
