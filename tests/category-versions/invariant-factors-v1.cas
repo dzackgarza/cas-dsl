@@ -62,7 +62,7 @@ let SB := SmithForm(dB)
 let PB := SB.target_change()
 let VB := SB.source_change()
 let DB := SB.diagonal()
-test invariant_factors_v1.unit_boundary "The Smith diagonal (1,6,0) has two nonzero pivots, a single nonunit ideal and one free coordinate":
+test invariant_factors_v1.unit_boundary "The Smith diagonal (1,6,0) has two nonzero pivots, a single nonzero proper invariant ideal (6) and one free coordinate":
   assert PB ∘ dB ∘ VB = DB
   assert DB((1,0,0) in F) = (1,0,0) in F
   assert DB((0,1,0) in F) = (0,6,0) in F
