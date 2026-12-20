@@ -53,3 +53,31 @@ test invariant_factors_v1.smith_cokernel "P maps im(d) onto im(D), so it descend
   assert l ∘ QD.leg(1) = Q.leg(1) ∘ P⁻¹
   assert l ∘ k = id(M)
   assert k ∘ l = id(QD.obj())
+let zB := (a,b,c) ↦ (0,0,0) in Hom(F,F)
+let dB := (a,b,c) ↦ (a,6*b,0) in Hom(F,F)
+let QB := Coequalizer(zB,dB)
+let MB := QB.obj()
+let cB := InvariantFactorDecomposition(MB)
+let SB := SmithForm(dB)
+let PB := SB.target_change()
+let VB := SB.source_change()
+let DB := SB.diagonal()
+test invariant_factors_v1.unit_boundary "The Smith diagonal (1,6,0) has two nonzero pivots, a single nonunit ideal and one free coordinate":
+  assert PB ∘ dB ∘ VB = DB
+  assert DB((1,0,0) in F) = (1,0,0) in F
+  assert DB((0,1,0) in F) = (0,6,0) in F
+  assert DB((0,0,1) in F) = (0,0,0) in F
+  assert PB⁻¹ ∘ PB = id(F)
+  assert VB⁻¹ ∘ VB = id(F)
+  assert cB.free_rank() = 1
+  assert cB.invariant_factors() = {0 ↦ PrincipalIdeal(R,6)}
+  assert inverse_presentation(cB) ∘ presentation(cB) = id(MB)
+  assert presentation(cB) ∘ inverse_presentation(cB) = id(target(cB))
+let QDB := Coequalizer(zB,DB)
+let kB := QB.factor(QDB.leg(1) ∘ PB)
+let lB := QDB.factor(QB.leg(1) ∘ PB⁻¹)
+test invariant_factors_v1.unit_cokernel "The selected target change and its inverse descend to the actual cokernels even at unit and zero diagonal entries":
+  assert kB ∘ QB.leg(1) = QDB.leg(1) ∘ PB
+  assert lB ∘ QDB.leg(1) = QB.leg(1) ∘ PB⁻¹
+  assert lB ∘ kB = id(MB)
+  assert kB ∘ lB = id(QDB.obj())
