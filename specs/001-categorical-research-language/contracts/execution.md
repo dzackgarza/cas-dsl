@@ -378,15 +378,20 @@ finite: at each nonprimitive step use a derivation whose slots entered A
 at earlier stages. An alternative with an ungrounded slot does not
 invalidate a grounded alternative.
 
-For r ∉ A, traverse from r only along slots outside A of admitted
-derivations. A reachable terminal reference lacks both a candidate
-registration and an admitted derivation; distinguish a missing primitive
-from an unsupported expression in its published derivation or an
-unregistered opaque head. Report every reachable terminal and every reachable ungrounded cycle,
-including when both occur. A finite nonempty reachable graph with no
-terminal has a directed cycle: follow outgoing edges until a vertex
-repeats. The explanation is therefore nonempty. Do not traverse
-irrelevant alternatives of already grounded references.
+For r ∉ A, let C(r) be the full closure of {r} under the slots
+of all admitted derivations. Report every member of C(r) outside A
+that lacks both a candidate registration and an admitted derivation;
+distinguish a missing primitive from an unsupported expression in its
+published derivation or an unregistered opaque head. Also report every
+cycle reachable from r in the graph induced by C(r) outside A, with
+edges given by admitted slot dependencies, including when both terminal
+and cycle obstructions occur. Distinguish terminals reachable only
+through grounded references (unavailable alternatives) from obstructions
+along paths outside A: a reported unused alternative never invalidates
+a selected grounded derivation. The explanation is nonempty: if the
+reachable ungrounded subgraph has no terminal, every vertex has an
+outgoing ungrounded edge (otherwise a derivation would ground it).
+Finiteness then gives a reachable cycle.
 
 At each demanded instantiated occurrence, use the exact checked input
 form, domain evidence, parameters and selected data to establish eligible
