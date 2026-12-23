@@ -16,6 +16,10 @@ For a software assignment that the owner gives directly in this repository:
 
 [workflow.md](specs/001-categorical-research-language/workflow.md) lists every unit in order with its scope, local prerequisites, requirements and focused check.
 
+## Owner requirements
+
+[docs/owner-requirements.md](docs/owner-requirements.md) is the register of what the project owner requires of this repository and of lean-categories, lean-cas-dsl-leaf-contracts and lean-cas-dsl-leaves. Read it before you plan, specify or review work in any of the four. An owner requirement ranks above a specification clause, and a clause that contradicts one is corrected. A new owner requirement is recorded there first, paraphrased, under the next free number.
+
 ## What this project builds
 
 Make existing computer algebra systems compose through a single categorical
