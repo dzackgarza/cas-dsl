@@ -9,3 +9,57 @@ test fitting.integral "The diagonal relation has zero determinant and entry idea
   assert FittingIdeal(A,1) = PrincipalIdeal(R,6)
   assert FittingIdeal(A,2) = PrincipalIdeal(R,1)
   assert Q.leg(1) ∘ relation = Q.leg(1) ∘ zero
+
+-- Intrinsic Fitting ideals: no selected relation matrix is supplied.
+-- Stacks Project, Lemmas 15.8.2 and 15.8.4 (https://stacks.math.columbia.edu/tag/07Z6).
+let C6 := ℤ/6 in Modules(R)
+test fitting.intrinsic_residue "Fitting ideals of the admitted residue module require no selected presentation":
+  assert FittingIdeal(C6,0) = PrincipalIdeal(R,6)
+  assert FittingIdeal(C6,1) = PrincipalIdeal(R,1)
+
+-- A08: the intrinsic operation takes the admitted module, not a matrix.
+-- The actual product of the admitted residue modules Z/2 and Z/3 has
+-- free rank zero and a single invariant-factor ideal (6), by CRT:
+-- (a,b) maps to 3*a+4*b mod 6 with inverse reduction modulo 2 and 3.
+-- These give an independent oracle for the invariants, not a required
+-- choice of the engine's decomposition isomorphism.
+let C2 := ℤ/2 in Modules(R)
+let C3 := ℤ/3 in Modules(R)
+let P := Product(C2,C3)
+let N := P.obj()
+let D := InvariantFactorDecomposition(N)
+let e := D.comparison()
+let f := e.forward()
+let g := e.backward()
+let L := target(f)
+test decomposition.intrinsic_residue "Retain the actual invariant factors, selected target and inverse maps without a presentation argument":
+  assert D.rank() = 0
+  assert D.factorIndex() = Fin(1)
+  assert D.factor(0) = PrincipalIdeal(R,6)
+  assert source(f) = N
+  assert source(g) = L
+  assert target(g) = N
+  assert g ∘ f = id(N)
+  assert f ∘ g = id(L)
+  assert |L| = 6
+  assert FittingIdeal(L,0) = PrincipalIdeal(R,6)
+
+-- The original diagonal relation gives Z ⊕ Z/6: free rank one and
+-- the same single torsion factor (6), by projection to the first
+-- coordinate and reduction of the second modulo 6.
+-- The query receives A, never the displayed relation or Q.
+let E := InvariantFactorDecomposition(A)
+let h := E.comparison().forward()
+let k := E.comparison().backward()
+let B := target(h)
+test decomposition.intrinsic_mixed "Free rank is not the number of nonunit factors; retain both maps of the selected mixed decomposition":
+  assert E.rank() = 1
+  assert E.factorIndex() = Fin(1)
+  assert E.factor(0) = PrincipalIdeal(R,6)
+  assert source(h) = A
+  assert source(k) = B
+  assert target(k) = A
+  assert k ∘ h = id(A)
+  assert h ∘ k = id(B)
+  assert FittingIdeal(B,0) = PrincipalIdeal(R,0)
+  assert FittingIdeal(B,1) = PrincipalIdeal(R,6)
