@@ -1,0 +1,103 @@
+-- Finite group limits retain the selected maps, not just their orders.
+let G := Sym(3) in Groups
+let B := ZMod(4) in Groups
+let K := ZMod(2) in Groups
+let I := Fin(3) in Sets
+let s := {0 ↦ 1, 1 ↦ 0, 2 ↦ 2} : I → I
+let a := PermutationPoint(G,s)
+let unitG := a · a in G
+let f := sign(3) in Hom(G,K)
+let UB := UnderlyingSet(B)
+let UK := UnderlyingSet(K)
+let UG := UnderlyingSet(G)
+let gr := {0 ↦ 0, 1 ↦ 1, 2 ↦ 0, 3 ↦ 1} : UB → UK
+let g := GroupMap(B,K,gr)
+let hr := {0 ↦ unitG, 1 ↦ a, 2 ↦ unitG, 3 ↦ a} : UB → UG
+let h := GroupMap(B,G,hr)
+let P := Pullback(f,g)
+let p := P.leg(0)
+let q := P.leg(2)
+let w := P.factor(h,id(B))
+test groups.pullback.actual "The parity-matched group has twelve elements and both projections determine the paired map":
+  assert |P.obj()| = 12
+  assert f ∘ p = g ∘ q
+  assert p ∘ w = h
+  assert q ∘ w = id(B)
+  assert p(w(1)) = a
+  assert q(w(1)) = 1
+  assert P.factor(p,q) = id(P.obj())
+
+-- A pullback of arbitrary arrows is not always a subdirect product.
+let z := trivial(B,K)
+let N := Pullback(f,z)
+let n := N.leg(0)
+let m := N.leg(2)
+let v := N.factor(trivial(B,G),id(B))
+let kn := Equalizer(f,trivial(G,K))
+let D := Product(kn.obj(),B)
+let dp := D.leg(0)
+let dq := D.leg(1)
+let j := kn.leg(0)
+let toN := N.factor(j ∘ dp,dq)
+let toKer := kn.factor(n)
+let toD := D.factor(toKer,m)
+test groups.pullback.nonsurjective "The trivial second arrow restricts the first projection to the sign kernel":
+  assert f ∘ n = z ∘ m
+  assert |N.obj()| = 12
+  assert |kn.obj()| = 3
+  assert n ∘ v = trivial(B,G)
+  assert m ∘ v = id(B)
+  assert n ∘ toN = j ∘ dp
+  assert m ∘ toN = dq
+  assert toD ∘ toN = id(D.obj())
+  assert toN ∘ toD = id(N.obj())
+
+-- Parallel homomorphisms need not include the trivial map.
+let negGraph := {0 ↦ 0, 1 ↦ 3, 2 ↦ 2, 3 ↦ 1} : UB → UB
+let neg := GroupMap(B,B,negGraph)
+let E := Equalizer(id(B),neg)
+let inc := E.leg(0)
+let smallGraph := {0 ↦ 0, 1 ↦ 2} : UK → UB
+let small := GroupMap(K,B,smallGraph)
+let lifted := E.factor(small)
+test groups.equalizer.actual "Identity and inversion on C4 agree precisely on its order-two subgroup":
+  assert |E.obj()| = 2
+  assert inc = neg ∘ inc
+  assert inc ∘ lifted = small
+  assert inc(lifted(1)) = 2
+  assert lifted.is_isomorphism()
+  assert E.factor(inc) = id(E.obj())
+
+-- A nonabelian equalizer can be nonnormal, unlike a kernel.
+let t := {0 ↦ 0, 1 ↦ 2, 2 ↦ 1} : I → I
+let b := PermutationPoint(G,t)
+let c := (a · b) · a in G
+let ab := a · b in G
+let ba := b · a in G
+let conjGraph := {unitG ↦ unitG, a ↦ a, b ↦ c, c ↦ b, ab ↦ ba, ba ↦ ab} : UG → UG
+let conj := GroupMap(G,G,conjGraph)
+let CE := Equalizer(id(G),conj)
+let ci := CE.leg(0)
+let H := GeneratedSubgroup(G,{a})
+let hi := H.inclusion()
+let ch := CE.factor(hi)
+test groups.equalizer.nonnormal "The centralizer of a transposition is a nonnormal order-two equalizer":
+  assert |CE.obj()| = 2
+  assert ci = conj ∘ ci
+  assert ci ∘ ch = hi
+  assert ch.is_isomorphism()
+  assert conj(b) = c
+  assert conj(b) ≠ b
+
+let T := Product() in Groups
+let J := Coproduct() in Groups
+let tj := T.factor(J.obj())
+let jt := J.factor(T.obj())
+let bt := T.factor(B)
+let jb := J.factor(B)
+test groups.nullary.actual "The two selected trivial groups have inverse comparisons and factor the trivial homomorphism":
+  assert |T.obj()| = 1
+  assert |J.obj()| = 1
+  assert tj ∘ jt = id(T.obj())
+  assert jt ∘ tj = id(J.obj())
+  assert jb ∘ jt ∘ bt = trivial(B,B)

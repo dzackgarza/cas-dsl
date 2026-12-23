@@ -1,0 +1,27 @@
+let R := ℤ in CommutativeRings
+let K := ℚ in CommutativeRings
+let F := ZMod(2) in CommutativeRings
+let C := Localization(R,5 in R)
+let L := C.obj()
+let i := C.projection()
+let f := integerCoefficients(K)
+let g := integerCoefficients(F)
+let u := C.factor(f)
+let v := C.factor(g)
+test localization.integer.factors "Both factors retain the selected integer arrow":
+  assert u ∘ i = f
+  assert v ∘ i = g
+  assert u(i(5 in R)) = 5 in K
+  assert v(i(5 in R)) = 1 in F
+let a := ((i(5 in R) in Lˣ)⁻¹) in L
+test localization.integer.inverse "The same actual unit has two images":
+  assert i(5 in R)*a = 1 in L
+  assert u(a) = 1/5 in K
+  assert v(a) = 1 in F
+  assert i(2 in R) ≠ 0 in L
+  assert v(i(2 in R)) = 0 in F
+let Z := Localization(R,0 in R)
+let O := Z.obj()
+test localization.zero "Inverting zero forces the zero ring":
+  assert 0 = 1 in O
+  assert Z.projection()(1 in R) = 0 in O

@@ -1,0 +1,38 @@
+let S := {"a", "b"}
+let abFree := FreeAbelianGroup(S)
+let C2 := ZMod(2) in AbelianGroups
+let U2 := UnderlyingSet(C2)
+-- The mixed coequalizer uses actual free generators, not a finite group enumeration.
+let abOneIndex := {"t"}
+let abOne := FreeAbelianGroup(abOneIndex)
+let abX := FreeUnit(abFree)("a")
+let abY := FreeUnit(abFree)("b")
+let abRelIndex := {"t" ↦ abX · ((abX · abY) · (abX · abY))} : abOneIndex → UnderlyingSet(abFree)
+let abOtherIndex := {"t" ↦ abX} : abOneIndex → UnderlyingSet(abFree)
+let abRel := FreeTranspose(abOne,abFree,abRelIndex)
+let abOther := FreeTranspose(abOne,abFree,abOtherIndex)
+let abQ := Coequalizer(abRel,abOther)
+let abq := abQ.leg(1)
+let abMixed := Coproduct(C2,abOne)
+let abJ2 := abMixed.leg(0)
+let abK1 := abMixed.leg(1)
+let abT := FreeUnit(abOne)("t")
+let abHIndex := {"a" ↦ abJ2(1) · abK1(abT), "b" ↦ abK1(abT)⁻¹} : S → UnderlyingSet(abMixed.obj())
+let abH := FreeTranspose(abFree,abMixed.obj(),abHIndex)
+let abD2 := abQ.factor(abH)
+let abTorsIndex := {0 ↦ abq(abX · abX⁻¹), 1 ↦ abq(abX · abY)} : U2 → UnderlyingSet(abQ.obj())
+let abTors := GroupMap(C2,abQ.obj(),abTorsIndex) in Hom(C2,abQ.obj())
+let abInvIndex := {"t" ↦ abq(abY)⁻¹} : abOneIndex → UnderlyingSet(abQ.obj())
+let abFreeLeg := FreeTranspose(abOne,abQ.obj(),abInvIndex)
+let abBack := abMixed.factor(abTors,abFreeLeg)
+test abelian_coequalizer.mixed "The actual mixed quotient retains its torsion relation and both comparison maps":
+  assert abRel ≠ abOther
+  assert abq ∘ abRel = abq ∘ abOther
+  assert abq(abX) ≠ abq(abX · abX⁻¹)
+  assert abq(abX · abY) ≠ abq(abX · abX⁻¹)
+  assert abq((abX · abY) · (abX · abY)) = abq(abX · abX⁻¹)
+  assert abD2 ∘ abq = abH
+  assert abBack ∘ abJ2 = abTors
+  assert abBack ∘ abK1 = abFreeLeg
+  assert abBack ∘ abD2 = id(abQ.obj())
+  assert abD2 ∘ abBack = id(abMixed.obj())

@@ -1,0 +1,56 @@
+-- All subgroup and coset data are selected in the same S3.
+let G := Sym(3) in Groups
+let I := Fin(3) in Sets
+let s := {0 ↦ 1, 1 ↦ 0, 2 ↦ 2} : I → I
+let t := {0 ↦ 0, 1 ↦ 2, 2 ↦ 1} : I → I
+let a := PermutationPoint(G,s)
+let b := PermutationPoint(G,t)
+let unit := a · a in G
+let c := (a · b) · a in G
+let ab := a · b in G
+let ba := b · a in G
+let H := GeneratedSubgroup(G,{a})
+let K := GeneratedSubgroup(G,{b})
+let R := RightCosets(G,H)
+let L := LeftCosets(G,H)
+let r := R.projection()
+let l := L.projection()
+test cosets.orientation "Actual permutation composition and nonnormal coset projections distinguish the two sides":
+  assert PermutationMap(G,ab) = s ∘ t
+  assert |R.obj()| = 3
+  assert |L.obj()| = 3
+  assert r(ab) = r(b)
+  assert r(ba) ≠ r(b)
+  assert l(ba) = l(b)
+  assert l(ab) ≠ l(b)
+let A := DoubleCosetAction(G,H,K)
+let D := OrbitObject(A)
+let q := D.projection()
+let J := LeftCosets(G,K)
+let j := J.projection()
+let u := R.factor(q)
+let v := J.factor(q)
+test cosets.double_classes "The actual double-coset map has exactly the independently determined four- and two-element fibres":
+  assert |D.obj()| = 2
+  assert q(unit) = q(a)
+  assert q(unit) = q(b)
+  assert q(unit) = q(ab)
+  assert q(c) = q(ba)
+  assert q(c) ≠ q(unit)
+test cosets.double_factors "Both distinct one-sided quotients factor the same selected double-coset projection":
+  assert u ∘ r = q
+  assert v ∘ j = q
+  assert u(r(c)) ≠ u(r(unit))
+let E := Stabilizer(A,unit)
+let F := Stabilizer(A,c)
+let h := SubgroupPoint(H,a)
+let k := SubgroupPoint(K,b)
+let w := SubgroupPoint(F,(h,k))
+test cosets.stabilizers "The double-coset stabilizer depends on the selected point and its actual ambient product action":
+  assert |E| = 1
+  assert |F| = 2
+  assert H.inclusion()(h) = a in G
+  assert K.inclusion()(k) = b in G
+  assert F.inclusion()(w) = (h,k)
+  assert act(A,(h,k),c) = c in UnderlyingSet(G)
+  assert act(A,(h,k),unit) ≠ unit in UnderlyingSet(G)

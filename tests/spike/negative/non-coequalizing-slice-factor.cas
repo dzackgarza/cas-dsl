@@ -1,0 +1,11 @@
+let B := Fin(2) in Sets
+let X := Fin(3) in Sets
+let Y := Fin(4) in Sets
+let px := {0 ↦ 0, 1 ↦ 0, 2 ↦ 1} : X → B
+let py := {0 ↦ 0, 1 ↦ 0, 2 ↦ 0, 3 ↦ 1} : Y → B
+let F := SliceObject(B,px)
+let G := SliceObject(B,py)
+let f := {0 ↦ 0, 1 ↦ 1, 2 ↦ 3} : X → Y
+let g := {0 ↦ 1, 1 ↦ 2, 2 ↦ 3} : X → Y
+let Q := Coequalizer(SliceMap(F,G,f),SliceMap(F,G,g))
+let bad := Q.factor(id(G))

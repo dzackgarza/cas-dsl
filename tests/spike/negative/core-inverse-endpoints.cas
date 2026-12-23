@@ -1,0 +1,6 @@
+let A := {"a", "b"}
+let B := {"c", "d"}
+let C := {"e", "f"}
+let f := {"a" ↦ "c", "b" ↦ "d"} : A → B
+let g := {"e" ↦ "a", "f" ↦ "b"} : C → A
+let invalidCore := CoreMap(A, B, f, g)

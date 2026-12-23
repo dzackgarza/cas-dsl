@@ -1,0 +1,18 @@
+let X := Fin(2) in Sets
+let N := ℕ in Sets
+let e := {0 ↦ 5, 1 ↦ 2} : X → N
+let E := EncodedFinite(X,e)
+let P := RealizedPositions(E)
+test encoded_positions.image "The actual image is sparse, not a rank interval":
+  assert |P| = 2
+  assert 2 ∈ P
+  assert 5 ∈ P
+  assert 0 ∉ P
+  assert 3 ∉ P
+test encoded_positions.inverse "Retain both inverse equations at the exact positions":
+  assert E[2] = 1 in X
+  assert E[5] = 0 in X
+  assert E.indexOf(E[2]) = 2
+  assert E.indexOf(E[5]) = 5
+  assert E[E.indexOf(0)] = 0 in X
+  assert E[E.indexOf(1)] = 1 in X

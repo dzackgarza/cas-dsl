@@ -1,0 +1,7 @@
+let R := ℤ in CommutativeRings
+let A := ℤ/4 in Modules(R)
+let P := ℤ/2 in Modules(R)
+let g := LinearMapByGenerator(A,P,1 in A,1 in P)
+let H := InternalHom(A,A)
+let J := InternalHom(P,A)
+let bad := InternalHomMap(H,J,g,id(A))

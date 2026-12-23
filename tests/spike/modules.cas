@@ -7,10 +7,15 @@ test spike.R01.annihilator "An integer kills the module exactly when it kills th
   assert F.annihilator() = PrincipalIdeal(R, 4)
 test spike.R02.cardinality "The underlying set has four residue classes":
   assert F.cardinality() = 4
+test spike.R02.rank "Four kills every element, so no element is linearly independent over ℤ":
+  assert F.rank() = 0
 test spike.R02.member "Two denotes a residue in the actual module carrier":
   assert 2 ∈ F
 test spike.R03.set_eq "The underlying carrier consists of the four residue classes":
   assert F.set_eq({0, 1, 2, 3} in 𝒫(ZMod(4) in Sets))
+test spike.R03.category_bound "Bare equality inserts no functor; a four-element set carries the non-isomorphic group structures of ℤ/4 and (ℤ/2)², so it determines no module":
+  assert (F = {0, 1, 2, 3}) = false
+  assert F ≠ {0, 1, 2, 3}
 let Tcomm := ZMod(12) in CommutativeRings
 let T := view Tcomm along «fun.commutative_rings.ring»()
 let q12 := map integerCoefficients(Tcomm) along «fun.commutative_rings.ring»()
@@ -30,3 +35,24 @@ test spike.R02.cyclic_cardinality "The cyclic property inclusion retains all fou
   assert |FC| = 4
 test spike.R03.cyclic_set_eq "The actual underlying-set comparison retains the residue carrier":
   assert FC.set_eq({0, 1, 2, 3} in 𝒫(ZMod(4) in Sets))
+
+-- The cyclic property is full, but its chosen generator is not arbitrary.
+let C2 := ℤ/2 in CyclicModules(ℤ)
+let flip := LinearMapByGenerator(FC, FC, 3 in FC, 1 in FC)
+let down := LinearMapByGenerator(FC, C2, 1 in FC, 1 in C2)
+let up := LinearMapByGenerator(C2, FC, 1 in C2, 2 in FC)
+test spike.cyclic.selected_generator "The map sending three to one sends one to three":
+  assert flip(1 in FC) = 3 in FC
+  assert (flip ∘ flip)(1 in FC) = 1 in FC
+test spike.cyclic.full_inclusion "Noninvertible arrows remain maps of the full cyclic subcategory":
+  assert down(3 in FC) = 1 in C2
+  assert up(1 in C2) = 2 in FC
+  assert (up ∘ down)(1 in FC) = 2 in FC
+  assert (down ∘ up)(1 in C2) = 0 in C2
+test spike.R03.distinct_cyclic "Equal objects have equal cardinals; ℤ/2 has two elements and ℤ/4 has four":
+  assert (C2 = FC) = false
+let C1 := ℤ/1 in CyclicModules(ℤ)
+let trivial := LinearMapByGenerator(C1, FC, 0 in C1, 0 in FC)
+test spike.cyclic.zero "The zero module has the rank-one zero cover and unique map to FC":
+  assert |C1| = 1
+  assert trivial(0 in C1) = 0 in FC

@@ -1,0 +1,7 @@
+let A := Fin(2) in Sets
+let X := Fin(3) in Sets
+let i := {0 ↦ 0, 1 ↦ 1} : A → X
+let j := {0 ↦ 0, 1 ↦ 2} : A → X
+let I := CosliceObject(A, i)
+let J := CosliceObject(A, j)
+let invalidTriangle := CosliceMap(I, J, id(X))

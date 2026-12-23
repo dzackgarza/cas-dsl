@@ -1,0 +1,4 @@
+let A := ℤ/2 in CyclicModules(ℤ)
+let B := ℤ/4 in CyclicModules(ℤ)
+-- The source relation 2 kills one in A but not one in B.
+let bad := LinearMapByGenerator(A, B, 1 in A, 1 in B)

@@ -1,0 +1,47 @@
+-- Fixed value Q: the two radicals of a nonsymmetric form need not agree.
+let R := RegularModule(ℚ)
+let M := Vec(ℚ,3)
+let b := ((a,b,c),(d,e,f)) ↦ a*e in BilinearMaps(ℚ,M,M,R)
+let B := BilinearForm(ℚ,M,R,b)
+let L := LeftRadical(B)
+let H := RightRadical(B)
+let j := L.inclusion()
+let k := H.inclusion()
+let N := Vec(ℚ,2)
+let l := (s,t) ↦ (0,s,t) in Hom(N,M)
+let r := (s,t) ↦ (s,0,t) in Hom(N,M)
+test formed.fixed.radicals "Different actual kernel inclusions, not a shared nullity":
+  assert L.obj().rank() = 2
+  assert H.obj().rank() = 2
+  assert j ∘ L.factor(l) = l
+  assert k ∘ H.factor(r) = r
+let z := (s,t) ↦ 0 in BilinearMaps(ℚ,R,R,R)
+let S := BilinearForm(ℚ,R,R,z)
+let i := t ↦ (0,0,t) in Hom(S,B)
+let o := t ↦ (0,0,0) in Hom(S,B)
+let Q := Coequalizer(i,o)
+let q := Q.leg(1)
+let U := FixedValue(Q.obj())
+let p := CarrierMap(FixedValueMap(q))
+let a := p((1,0,0))
+let c := p((0,1,0))
+let v := formed_pairing(ℚ,U)
+let h := ((a,b),(c,d)) ↦ a*d in BilinearMaps(ℚ,N,N,R)
+let T := BilinearForm(ℚ,N,R,h)
+let f := (a,b,c) ↦ (a,b) in Hom(B,T)
+let g := (a,b,c) ↦ (-a,-b) in Hom(B,T)
+let u := Q.factor(f)
+let w := Q.factor(g)
+test formed.fixed.descent "A fixed-value quotient retains Q and the ordered pairing, with distinct factors":
+  assert q ∘ i = q ∘ o
+  assert FormedCarrier(U).rank() = 2
+  assert ValueMap(FixedValueMap(q)) = id(R)
+  assert p((0,0,1)) = 0 in FormedCarrier(U)
+  assert v(a,c) = 1
+  assert v(c,a) = 0
+  assert u ∘ q = f
+  assert w ∘ q = g
+  assert u.is_isomorphism()
+  assert w.is_isomorphism()
+  assert u ≠ w
+  assert Q.factor(q) = id(Q.obj())

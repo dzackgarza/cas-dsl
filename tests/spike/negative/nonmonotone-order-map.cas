@@ -1,0 +1,5 @@
+-- Expected invalid mathematical admission: the identity reverses an ordered pair.
+let P := FinOrder(2) in PartialOrders
+let Q := ReverseFinOrder(2) in PartialOrders
+let X := Fin(2) in Sets
+let f := MonotoneMap(P,Q,id(X))

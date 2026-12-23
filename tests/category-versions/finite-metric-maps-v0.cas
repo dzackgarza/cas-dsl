@@ -1,0 +1,109 @@
+let X := Fin(2) in Sets
+let d := {(0,0) ↦ 0, (0,1) ↦ 1, (1,0) ↦ 1, (1,1) ↦ 0} : X × X → NonnegativeReals
+let dN := {(0,0) ↦ 0, (0,1) ↦ sqrt(2), (1,0) ↦ sqrt(2), (1,1) ↦ 0} : X × X → NonnegativeReals
+let M := MetricSpace(X,d)
+let N := MetricSpace(X,dN)
+let f := NonexpansiveMap(N,M,id(X))
+test metric_maps.direction "Distinct metrics on the same carrier admit only the contracting identity":
+  assert IsNonexpansive(N,M,id(X)) = true
+  assert IsNonexpansive(M,N,id(X)) = false
+  assert f.underlying() = id(X)
+  assert distance(M,0,1) = 1 in ℝ
+  assert distance(N,0,1) = sqrt(2) in ℝ
+let P := Product(N,M)
+let p := P.factor(id(N),f)
+test metric_maps.product "Max distance and the actual nonexpansive pairing":
+  assert distance(P.obj(),(0,0),(1,1)) = sqrt(2) in ℝ
+  assert P.leg(0) ∘ p = id(N)
+  assert P.leg(1) ∘ p = f
+  assert P.factor(P.leg(0),P.leg(1)) = id(P.obj())
+test metric_maps.strict_ball "The same exact radius distinguishes the selected distances":
+  assert OpenBall(N,0,sqrt(2)) = {0}
+  assert OpenBall(M,0,sqrt(2)) = {0,1}
+let T := InducedTopology(N)
+let S := InducedTopology(M)
+let g := InducedTopologyMap(f)
+test metric_maps.topology "Induced topology preserves the actual map but not distance data":
+  assert |OpenSubsets(T)| = 4
+  assert |OpenSubsets(S)| = 4
+  assert g.underlying() = id(X)
+  assert g = ContinuousMap(T,S,id(X))
+  assert IsContinuous(S,T,id(X)) = true
+
+let Y := Fin(3) in Sets
+let r := {(0,0) ↦ 0, (0,1) ↦ 1, (0,2) ↦ 3, (1,0) ↦ 1, (1,1) ↦ 0, (1,2) ↦ 2, (2,0) ↦ 3, (2,1) ↦ 2, (2,2) ↦ 0} : Y × Y → NonnegativeReals
+let L := MetricSpace(Y,r)
+let j0 := {0 ↦ 2, 1 ↦ 0} : X → Y
+let B := Subspace(L,j0)
+let j := B.inclusion()
+let s0 := {0 ↦ 1, 1 ↦ 0} : X → X
+let s := NonexpansiveMap(B.obj(),B.obj(),s0)
+let k := B.factor(j ∘ s)
+test metric_maps.subspace "Relabeled restriction preserves the actual metric and unique factor":
+  assert distance(B.obj(),0,1) = 3 in ℝ
+  assert j.underlying() = j0
+  assert IsNonexpansive(N,B.obj(),id(X)) = false
+  assert k.underlying() = s0
+  assert j ∘ k = j ∘ s
+  assert B.factor(j) = id(B.obj())
+let TL := InducedTopology(L)
+let TM := InducedTopology(B.obj())
+let Tj := InducedTopologyMap(j)
+let TB := Subspace(TL,j0)
+let v := TB.factor(Tj)
+let w := ContinuousMap(TB.obj(),TM,id(X))
+test metric_maps.subspace_topology "The topology action preserves the selected subspace inclusion via its actual comparison":
+  assert v.underlying() = id(X)
+  assert TB.inclusion() ∘ v = Tj
+  assert w ∘ v = id(TM)
+  assert v ∘ w = id(TB.obj())
+
+let K := Product() in MetricSpaces
+let z := K.factor(L)
+test metric_maps.empty_product "The terminal metric retains its unique map":
+  assert |K.obj().underlying()| = 1
+  assert distance(K.obj(),z.underlying()(0),z.underlying()(2)) = 0 in ℝ
+  assert z ∘ j = K.factor(B.obj())
+  assert K.factor(K.obj()) = id(K.obj())
+test metric_maps.isometry "Embedding, isomorphism and contraction are distinct properties of selected maps":
+  assert IsIsometricEmbedding(B.obj(),L,j0) = true
+  assert IsIsometry(B.obj(),L,j0) = false
+  assert IsIsometry(B.obj(),B.obj(),s0) = true
+  assert IsIsometricEmbedding(N,M,id(X)) = false
+  assert IsIsometry(N,M,id(X)) = false
+  assert s ∘ s = id(B.obj())
+
+-- The same restriction and max-product realize selected finite limits.
+let a0 := {0 ↦ 0, 1 ↦ 1, 2 ↦ 0} : Y → X
+let b0 := {0 ↦ 0, 1 ↦ 0, 2 ↦ 0} : Y → X
+let c0 := {0 ↦ 1, 1 ↦ 1, 2 ↦ 1} : Y → X
+let a := NonexpansiveMap(L,M,a0)
+let b := NonexpansiveMap(L,M,b0)
+let c := NonexpansiveMap(L,M,c0)
+let E := Equalizer(a,b)
+let eleg := E.leg(0)
+let u := E.factor(j)
+let vE := B.factor(eleg)
+test metric_maps.equalizer "Actual restricted distance and comparison of two selected inclusions":
+  assert |E.obj().underlying()| = 2
+  assert a ∘ eleg = b ∘ eleg
+  assert eleg ∘ u = j
+  assert j ∘ vE = eleg
+  assert distance(E.obj(),u.underlying()(0),u.underlying()(1)) = 3 in ℝ
+  assert vE ∘ u = id(B.obj())
+  assert u ∘ vE = id(E.obj())
+  assert E.factor(eleg) = id(E.obj())
+  assert |Equalizer(b,c).obj().underlying()| = 0
+
+let t0 := {0 ↦ 0, 1 ↦ 0} : X → X
+let t := NonexpansiveMap(N,M,t0)
+let kN := NonexpansiveMap(B.obj(),N,id(X))
+let C := Pullback(a,t)
+let pC := C.factor(j,kN)
+test metric_maps.pullback "Retain the actual two projections and restricted max metric":
+  assert |C.obj().underlying()| = 4
+  assert a ∘ C.leg(0) = t ∘ C.leg(2)
+  assert C.leg(0) ∘ pC = j
+  assert C.leg(2) ∘ pC = kN
+  assert distance(C.obj(),pC.underlying()(0),pC.underlying()(1)) = 3 in ℝ
+  assert C.factor(C.leg(0),C.leg(2)) = id(C.obj())

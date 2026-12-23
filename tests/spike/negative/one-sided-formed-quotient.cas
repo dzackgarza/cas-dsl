@@ -1,0 +1,10 @@
+-- The relation is isotropic and right-radical, but not left-radical.
+let R := RegularModule(ℚ)
+let M := Vec(ℚ,2)
+let b := ((a,b),(c,d)) ↦ a*d in BilinearMaps(ℚ,M,M,R)
+let B := BilinearForm(ℚ,M,R,b)
+let z := (s,t) ↦ 0 in BilinearMaps(ℚ,R,R,R)
+let S := BilinearForm(ℚ,R,R,z)
+let i := t ↦ (t,0) in Hom(S,B)
+let o := t ↦ (0,0) in Hom(S,B)
+let invalid := Coequalizer(i,o)

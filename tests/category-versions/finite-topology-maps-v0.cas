@@ -1,0 +1,182 @@
+-- Ordinary finite topology without a metric or scalar domain.
+let X := Fin(2) in Sets
+let S := TopologicalSpace(X, {({} in 𝒫(X)), ({1} in 𝒫(X)), ({0,1} in 𝒫(X))})
+let I := IndiscreteSpace(X)
+let D := DiscreteSpace(X)
+test finite_topology_maps.three_opens "The selected Sierpinski topology":
+  assert |OpenSubsets(S)| = 3
+test finite_topology_maps.indiscrete_opens "Only empty and whole are open":
+  assert |OpenSubsets(I)| = 2
+test finite_topology_maps.discrete_opens "Every subset is open":
+  assert |OpenSubsets(D)| = 4
+let f := ContinuousMap(S, I, id(X))
+test finite_topology_maps.actual_map "The selected continuous map has underlying identity":
+  assert f.underlying() = id(X)
+test finite_topology_maps.reverse_not_continuous "The preimage of the open singleton is not open in I":
+  assert IsContinuous(I, S, id(X)) = false
+test finite_topology_maps.interior "The singleton zero contains no nonempty open":
+  assert Interior(S, {0}) = ({} in 𝒫(X))
+test finite_topology_maps.closure "Every nonempty open meets singleton one":
+  assert Closure(S, {1}) = {0,1} in 𝒫(X)
+
+let ds := ContinuousMap(D,S,id(X))
+let c := {0 ↦ 1, 1 ↦ 1} : X → X
+let cs := ContinuousMap(S,S,c)
+test finite_topology_maps.carrier_identities "The actual continuous carrier identities compose":
+  assert (f ∘ ds).underlying() = id(X)
+let P := Product(S,S)
+let p := P.factor(id(S),cs)
+test finite_topology_maps.product "Product opens and the two actual continuous components":
+  assert |OpenSubsets(P.obj())| = 6
+  assert P.leg(0) ∘ p = id(S)
+  assert P.leg(1) ∘ p = cs
+  assert P.factor(P.leg(0),P.leg(1)) = id(P.obj())
+
+let Y := Fin(3) in Sets
+let T := TopologicalSpace(Y, {({} in 𝒫(Y)), ({0} in 𝒫(Y)), ({0,1} in 𝒫(Y)), ({0,1,2} in 𝒫(Y))})
+let U := Fin(1) in Sets
+let O := DiscreteSpace(U)
+let a := {0 ↦ 0} : U → Y
+let b := {0 ↦ 1} : U → Y
+let aa := ContinuousMap(O,T,a)
+let bb := ContinuousMap(O,T,b)
+let Q := Coequalizer(aa,bb)
+let q := Q.leg(1)
+let h0 := {0 ↦ 1, 1 ↦ 1, 2 ↦ 0} : Y → X
+let h := ContinuousMap(T,S,h0)
+let v := Q.factor(h)
+test finite_topology_maps.quotient "The actual quotient has the final topology and a continuous nontrivial factor":
+  assert |Q.obj()| = 2
+  assert |OpenSubsets(Q.obj())| = 3
+  assert q ∘ aa = q ∘ bb
+  assert q.underlying()(0) = q.underlying()(1)
+  assert q.underlying()(0) ≠ q.underlying()(2)
+  assert v ∘ q = h
+  assert Q.factor(q) = id(Q.obj())
+
+
+-- The selected set mono reverses labels: the ambient third point is omitted.
+let j0 := {0 ↦ 1, 1 ↦ 0} : X → Y
+let B := Subspace(T,j0)
+let j := B.inclusion()
+let k := B.factor(ContinuousMap(S,T,j0))
+test finite_topology_maps.subspace "Actual traces, not openness of the largest ambient extension":
+  assert OpenSubsets(B.obj()) = {({} in 𝒫(X)), ({1} in 𝒫(X)), ({0,1} in 𝒫(X))}
+  assert j.underlying() = j0
+  assert k.underlying() = id(X)
+  assert j ∘ k = ContinuousMap(S,T,j0)
+  assert B.factor(j) = id(B.obj())
+let l := B.factor(ContinuousMap(D,T,j0 ∘ c))
+test finite_topology_maps.subspace_factor "The initial topology admits the nonidentity factor":
+  assert l.underlying() = c
+  assert j ∘ l = ContinuousMap(D,T,j0 ∘ c)
+
+let C := Coproduct(S,I)
+let u0 := C.leg(0)
+let u1 := C.leg(1)
+let w := C.factor(f,id(I))
+test finite_topology_maps.coproduct "The actual disjoint union has six opens and both summand restrictions":
+  assert |C.obj()| = 4
+  assert |OpenSubsets(C.obj())| = 6
+  assert u0.underlying()(0) ≠ u1.underlying()(0)
+  assert w ∘ u0 = f
+  assert w ∘ u1 = id(I)
+  assert C.factor(u0,u1) = id(C.obj())
+
+let A := DiscreteAdjunction()
+let DL := A.left()
+let UF := A.right()
+let a1 := A.untranspose(X,S,c)
+test finite_topology_maps.discrete_adjunction "Discrete left transpose and actual counit":
+  assert a1 = ContinuousMap(D,S,c)
+  assert A.transpose(a1) = c
+  assert A.unit(X) = id(X)
+  assert A.counit(S) = ds
+  assert A.counit(I) ∘ DL(UF(f)) = f ∘ A.counit(S)
+  assert A.counit(DL(X)) ∘ DL(A.unit(X)) = id(DL(X))
+
+let H := IndiscreteAdjunction()
+let UL := H.left()
+let IR := H.right()
+let a2 := H.transpose(S,X,c)
+test finite_topology_maps.indiscrete_adjunction "Indiscrete right transpose and actual unit":
+  assert a2 = ContinuousMap(S,I,c)
+  assert H.untranspose(a2) = c
+  assert H.unit(S) = f
+  assert H.counit(X) = id(X)
+  assert IR(UL(f)) ∘ H.unit(S) = H.unit(I) ∘ f
+  assert IR(H.counit(X)) ∘ H.unit(IR(X)) = id(IR(X))
+
+-- Lift the actual selected finite set diagrams; topology is not inferred from cardinality.
+let a0 := {0 ↦ 1, 1 ↦ 1, 2 ↦ 0} : Y → X
+let b0 := {0 ↦ 1, 1 ↦ 0, 2 ↦ 0} : Y → X
+let aT := ContinuousMap(T,S,a0)
+let bT := ContinuousMap(T,S,b0)
+let E := Equalizer(aT,bT)
+let eT := E.leg(0)
+let jE0 := {0 ↦ 2, 1 ↦ 0} : X → Y
+let jE := ContinuousMap(S,T,jE0)
+let BE := Subspace(T,jE0)
+let mE := E.factor(jE)
+let nE := BE.factor(eT)
+let sE := ContinuousMap(BE.obj(),S,id(X))
+test finite_topology_maps.equalizer "Selected nondiscrete equalizer and relabeling comparison":
+  assert |E.obj()| = 2
+  assert |OpenSubsets(E.obj())| = 3
+  assert aT ∘ eT = bT ∘ eT
+  assert eT ∘ mE = jE
+  assert BE.inclusion() ∘ nE = eT
+  assert sE ∘ nE ∘ mE = id(S)
+  assert mE ∘ sE ∘ nE = id(E.obj())
+  assert E.factor(eT) = id(E.obj())
+let t0 := {0 ↦ 0, 1 ↦ 0} : X → X
+let t := ContinuousMap(S,S,t0)
+let EE := Equalizer(cs,t)
+test finite_topology_maps.empty_equalizer "The empty space has one open":
+  assert |EE.obj()| = 0
+  assert |OpenSubsets(EE.obj())| = 1
+let PB := Pullback(aT,cs)
+let mPB := PB.factor(j ∘ k,id(S))
+let kInv := ContinuousMap(B.obj(),S,id(X))
+let pPB := PB.factor(j ∘ k ∘ P.leg(0),P.leg(1))
+let qPB := P.factor(kInv ∘ B.factor(PB.leg(0)),PB.leg(2))
+test finite_topology_maps.pullback "Restricted product topology and both actual projections":
+  assert |PB.obj()| = 4
+  assert |OpenSubsets(PB.obj())| = 6
+  assert aT ∘ PB.leg(0) = cs ∘ PB.leg(2)
+  assert PB.leg(0) ∘ mPB = j ∘ k
+  assert PB.leg(2) ∘ mPB = id(S)
+  assert PB.factor(PB.leg(0),PB.leg(2)) = id(PB.obj())
+  assert qPB ∘ pPB = id(P.obj())
+  assert pPB ∘ qPB = id(PB.obj())
+
+-- A pushout is the coequalizer of the two legs into their coproduct.
+let o0 := {0 ↦ 0} : U → X
+let os := ContinuousMap(O,S,o0)
+let oi := ContinuousMap(O,I,o0)
+let PO := Coequalizer(u0 ∘ os,u1 ∘ oi)
+let po := PO.leg(1)
+let ps := po ∘ u0
+let pI := po ∘ u1
+let poF := PO.factor(w)
+test finite_topology_maps.pushout "Final topology retains both original injections and their common factor":
+  assert |PO.obj()| = 3
+  assert |OpenSubsets(PO.obj())| = 3
+  assert ps ∘ os = pI ∘ oi
+  assert poF ∘ ps = f
+  assert poF ∘ pI = id(I)
+  assert PO.factor(po) = id(PO.obj())
+
+let TT := Product() in Top
+let II := Coproduct() in Top
+let toTT := TT.factor(S)
+let fromII := II.factor(S)
+test finite_topology_maps.nullary "The terminal and initial spaces have their unique arrows":
+  assert |TT.obj()| = 1
+  assert |OpenSubsets(TT.obj())| = 2
+  assert |II.obj()| = 0
+  assert |OpenSubsets(II.obj())| = 1
+  assert toTT ∘ cs = toTT
+  assert cs ∘ fromII = fromII
+  assert TT.factor(TT.obj()) = id(TT.obj())
+  assert II.factor(II.obj()) = id(II.obj())

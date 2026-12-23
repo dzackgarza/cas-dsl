@@ -1,0 +1,45 @@
+let R := ℤ in CommutativeRings
+let M := FreeModule(R, Fin(2))
+test fitting.free_rank_two "An intrinsic free rank-two module has no relations and every index at least two gives the unit ideal":
+  assert FittingIdeal(M,0) = PrincipalIdeal(R,0)
+  assert FittingIdeal(M,1) = PrincipalIdeal(R,0)
+  assert FittingIdeal(M,2) = PrincipalIdeal(R,1)
+  assert FittingIdeal(M,3) = PrincipalIdeal(R,1)
+let zero := (a,b) ↦ (0,0) in Hom(M,M)
+let relation := (a,b) ↦ (0,6*b) in Hom(M,M)
+let Q := Coequalizer(zero,relation)
+let A := Q.obj()
+test fitting.integral "The diagonal relation has zero determinant and entry ideal (6)":
+  assert FittingIdeal(A,0) = PrincipalIdeal(R,0)
+  assert FittingIdeal(A,1) = PrincipalIdeal(R,6)
+  assert FittingIdeal(A,2) = PrincipalIdeal(R,1)
+  assert Q.leg(1) ∘ relation = Q.leg(1) ∘ zero
+
+let C6 := ℤ/6 in Modules(R)
+test fitting.residue "The restricted regular module has Fitting ideals without a supplied presentation":
+  assert FittingIdeal(C6,0) = PrincipalIdeal(R,6)
+  assert FittingIdeal(C6,1) = PrincipalIdeal(R,1)
+let C2 := ℤ/2 in Modules(R)
+let C3 := ℤ/3 in Modules(R)
+let N := Product(C2,C3).obj()
+let c := InvariantFactorDecomposition(N)
+let T := target(c)
+test fitting.intrinsic_product "An actual product of residue modules has one invariant factor and retains both comparison maps":
+  assert c.free_rank() = 0
+  assert c.invariant_factors() = {0 ↦ PrincipalIdeal(R,6)}
+  assert inverse_presentation(c) ∘ presentation(c) = id(N)
+  assert presentation(c) ∘ inverse_presentation(c) = id(T)
+  assert |T| = 6
+  assert FittingIdeal(N,0) = PrincipalIdeal(R,6)
+  assert FittingIdeal(T,0) = PrincipalIdeal(R,6)
+  assert FittingIdeal(T,1) = PrincipalIdeal(R,1)
+let a := InvariantFactorDecomposition(A)
+let B := target(a)
+test fitting.intrinsic_mixed "The module with a free summand has the same nonunit factor but different free rank and Fitting ideals":
+  assert a.free_rank() = 1
+  assert a.invariant_factors() = c.invariant_factors()
+  assert inverse_presentation(a) ∘ presentation(a) = id(A)
+  assert presentation(a) ∘ inverse_presentation(a) = id(B)
+  assert FittingIdeal(B,0) = PrincipalIdeal(R,0)
+  assert FittingIdeal(B,1) = PrincipalIdeal(R,6)
+  assert FittingIdeal(B,2) = PrincipalIdeal(R,1)

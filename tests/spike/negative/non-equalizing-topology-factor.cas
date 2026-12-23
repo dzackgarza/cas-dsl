@@ -1,0 +1,6 @@
+let X := Fin(2) in Sets
+let S := TopologicalSpace(X, {({} in 𝒫(X)), ({1} in 𝒫(X)), ({0,1} in 𝒫(X))})
+let b0 := {0 ↦ 1, 1 ↦ 1} : X → X
+let b := ContinuousMap(S,S,b0)
+let E := Equalizer(id(S),b)
+let k := E.factor(id(S))

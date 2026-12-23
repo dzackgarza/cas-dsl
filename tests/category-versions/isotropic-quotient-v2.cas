@@ -1,0 +1,53 @@
+-- Primitive and nonprimitive isotropic embeddings with the same perpendicular.
+let R := RegularModule(ℤ)
+let M := Vec(ℤ,3)
+let b := ((a,b,c),(d,e,f)) ↦ 2*a*e+2*b*d+2*c*f in BilinearMaps(ℤ,M,M,R)
+let B := BilinearForm(ℤ,M,R,b)
+let z := (s,t) ↦ 0 in BilinearMaps(ℤ,R,R,R)
+let S := BilinearForm(ℤ,R,R,z)
+let h := (s,t) ↦ 2*s*t in BilinearMaps(ℤ,R,R,R)
+let T := BilinearForm(ℤ,R,R,h)
+let i := t ↦ (t,0,0) in Hom(S,B)
+let n := t ↦ (2*t,0,0) in Hom(S,B)
+let g := t ↦ (0,0,t) in Hom(T,B)
+let p := (a,b,c) ↦ c in Hom(M,R)
+let D := IsotropicReduction(B,i)
+let W := D.perpendicular()
+let w := W.inclusion()
+let q := D.projection()
+let k := W.factor(g)
+let v := CarrierMap(FixedValueMap(q ∘ k))(1)
+let a := (x ↦ p(CarrierMap(FixedValueMap(w))(x))) in Hom(W.obj(),T)
+let u := D.factor(a)
+let F := ForgetForm(D.obj())
+test isotropic.primitive "A primitive line of divisibility two gives the actual free reduction":
+  assert w ∘ D.relation() = i
+  assert w ∘ k = g
+  assert CarrierMap(FixedValueMap(q ∘ D.relation()))(1) = 0 in FormedCarrier(FixedValue(F))
+  assert formed_pairing(ℤ,FixedValue(F))(v,v) = 2
+  assert u ∘ q = a
+  assert u ∘ q ∘ k = id(T)
+  assert u.is_isomorphism()
+
+let Q := IsotropicQuotient(B,n)
+let V := Q.perpendicular()
+let t := V.inclusion()
+let r := Q.projection()
+let l := V.factor(i)
+let m := V.factor(g)
+let c := CarrierMap(FixedValueMap(r ∘ l))(1)
+let d := CarrierMap(FixedValueMap(r ∘ m))(1)
+let a2 := (x ↦ p(CarrierMap(FixedValueMap(t))(x))) in Hom(V.obj(),T)
+let u2 := Q.factor(a2)
+test isotropic.literal "The nonsaturated relation retains the actual torsion class and fixed value":
+  assert t ∘ Q.relation() = n
+  assert t ∘ l = i
+  assert t ∘ m = g
+  assert c ≠ 0 in FormedCarrier(FixedValue(Q.obj()))
+  assert 2*c = 0 in FormedCarrier(FixedValue(Q.obj()))
+  assert formed_pairing(ℤ,FixedValue(Q.obj()))(c,d) = 0
+  assert formed_pairing(ℤ,FixedValue(Q.obj()))(d,d) = 2
+  assert ValueMap(FixedValueMap(r)) = id(R)
+  assert u2 ∘ r = a2
+  assert u2 ∘ r ∘ m = id(T)
+  assert u2.is_isomorphism() = false

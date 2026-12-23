@@ -1,0 +1,7 @@
+let X := Fin(2) in Sets
+let d := {(0,0) ↦ 0, (0,1) ↦ 1, (1,0) ↦ 1, (1,1) ↦ 0} : X × X → NonnegativeReals
+let M := MetricSpace(X,d)
+let b0 := {0 ↦ 0, 1 ↦ 0} : X → X
+let b := NonexpansiveMap(M,M,b0)
+let E := Equalizer(id(M),b)
+let k := E.factor(id(M))

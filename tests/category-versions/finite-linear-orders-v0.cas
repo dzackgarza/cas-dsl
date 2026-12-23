@@ -1,0 +1,70 @@
+-- The selected order is not a sort of its labels or a property of its carrier.
+let X := Fin(3) in Sets
+let Y := Fin(2) in Sets
+let L := LinearOrder(X,{(0,0),(1,1),(2,2),(2,0),(0,1),(2,1)})
+let M := FinOrder(2)
+let N := ReverseFinOrder(2)
+let f := {0 ↦ 0, 1 ↦ 1, 2 ↦ 0} : X → Y
+let g := {0 ↦ 1, 1 ↦ 0} : Y → Y
+let a := MonotoneMap(L,M,f)
+let b := MonotoneMap(M,N,g)
+let F := «fun.linear_orders.to_partial_orders»()
+let U := «fun.linear_orders.forget»()
+let V := «fun.partial_orders.forget»()
+let P := view L along F
+let af := map a along F
+let bf := map b along F
+let hf := map (b ∘ a) along F
+let cL := component(«cmp.linear_orders.carrier»(),L,[])
+let dL := inverse_component(«cmp.linear_orders.carrier»(),L,[])
+let cN := component(«cmp.linear_orders.carrier»(),N,[])
+let h := map (b ∘ a) along U
+let h2 := map hf along V
+let expected := {0 ↦ 1, 1 ↦ 0, 2 ↦ 1} : X → Y
+test finite_linear_orders.totality "The selected relabeled chain is 2<0<1, not the label order":
+  assert 2 < 0 in L
+  assert (0 < 2 in L) = false
+  assert 2 ≤ 1 in P
+  assert (1 ≤ 2 in P) = false
+test finite_linear_orders.non_strict "Monotone maps may identify a strictly ordered pair":
+  assert (map a along U) = f
+  assert a.underlying()(2) = a.underlying()(0)
+  assert (0 < 0 in M) = false
+test finite_linear_orders.comparison "The actual two forgetful routes and natural isomorphism commute":
+  assert hf = bf ∘ af
+  assert h = expected
+  assert h2 = expected
+  assert cL(0) = 0
+  assert cL(1) = 1
+  assert cL(2) = 2
+  assert cN(0) = 0
+  assert cN(1) = 1
+  assert dL ∘ cL = id(view P along V)
+  assert cL ∘ dL = id(view L along U)
+  assert cN ∘ h2 = h ∘ cL
+let A := OppositeOrder(L)
+let B := OppositeOrder(M)
+let da := OppositeOrderMap(a)
+let db := OppositeOrderMap(b)
+let dda := OppositeOrderMap(da)
+let uL := component(«cmp.linear_orders.double_dual»(),L,[])
+let vL := inverse_component(«cmp.linear_orders.double_dual»(),L,[])
+let uM := component(«cmp.linear_orders.double_dual»(),M,[])
+test finite_linear_orders.dual "Duality preserves the map direction and underlying function":
+  assert 0 < 2 in A
+  assert (2 < 0 in A) = false
+  assert source(da) = A
+  assert target(da) = B
+  assert (map da along U) = f
+  assert OppositeOrderMap(b ∘ a) = db ∘ da
+  assert dda ∘ uL = uM ∘ a
+  assert vL ∘ uL = id(L)
+  assert uL ∘ vL = id(source(dda))
+  assert (map uL along U)(0) = 0
+  assert (map uL along U)(1) = 1
+  assert (map uL along U)(2) = 2
+  assert (map uM along U)(0) = 0
+  assert (map uM along U)(1) = 1
+let E := LinearOrder(Fin(0) in Sets,{})
+test finite_linear_orders.empty "The empty order satisfies totality vacuously":
+  assert |E| = 0

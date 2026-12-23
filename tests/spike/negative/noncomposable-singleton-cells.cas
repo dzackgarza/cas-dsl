@@ -1,0 +1,3 @@
+-- Invalid at reading: both cells have source Id and target P, not composable.
+let S := SingletonTransformation()
+let bad := S ∘ S

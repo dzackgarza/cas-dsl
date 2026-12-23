@@ -1,0 +1,5 @@
+let R := ℤ in CommutativeRings
+let G := ZMod(2) in Groups
+let L := FreeModule(R,Fin(1))
+let dbl := t ↦ 2*t in Hom(L,L)
+let bad := GroupModule(G,L,{0 ↦ id(L),1 ↦ dbl})

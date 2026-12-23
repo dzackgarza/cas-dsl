@@ -15,3 +15,26 @@ test sets_maps_v0.left_inverse "Both points of A are fixed by g after f":
 
 test sets_maps_v0.right_inverse "Both points of B are fixed by f after g":
   assert f ∘ g = id(B)
+
+
+let e := CoreMap(A, B, f, g)
+let c := map e along «fun.sets.cardinality»()
+test sets_maps_v0.core_transport "The selected isomorphism has the supplied maps and its cardinal image has the declared endpoints":
+  assert e.forward() = f
+  assert e.backward() = g
+  assert |A| = 2
+  assert |B| = 2
+  assert c.source() = |A|
+  assert c.target() = |B|
+  assert c = id(|A| in Cardinals)
+
+let f2 := {"a" ↦ "d", "b" ↦ "c"} : A → B
+let g2 := {"c" ↦ "b", "d" ↦ "a"} : B → A
+let e2 := CoreMap(A, B, f2, g2)
+let c2 := map e2 along «fun.sets.cardinality»()
+test sets_maps_v0.parallel_core_transport "Cardinality forgets the selected bijection, not its retained occurrence":
+  assert e2.forward() = f2
+  assert e2.backward() = g2
+  assert e.forward() ≠ e2.forward()
+  assert e.backward() ≠ e2.backward()
+  assert c2 = c

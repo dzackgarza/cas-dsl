@@ -1,0 +1,54 @@
+-- Variable-value formed cokernel: retain the actual quotient maps and form.
+-- A(2) is the formal negative A2, not the native engine's default Cartan sign.
+let i := to_dual(2)
+let X := i.source()
+let Y := i.target()
+let zc := ((a,b) ↦ (0,0)) in Hom(FormedCarrier(X),FormedCarrier(Y))
+let zv := (a ↦ 0) in Hom(FormedValue(X),FormedValue(Y))
+let z := FormedMap(X,Y,zc,zv)
+let C := Coequalizer(i,z)
+let q := C.leg(1)
+let v := (-2/3,-1/3) in FormedCarrier(Y)
+let a := CarrierMap(q)(v)
+let t := ValueMap(q)
+let b := formed_pairing(ℤ,C.obj())
+test formed.cokernel.a2 "The actual negative A2 quotient and its nonzero pairing":
+  assert q ∘ i = q ∘ z
+  assert |FormedCarrier(C.obj())| = 3
+  assert a ≠ 0 in FormedCarrier(C.obj())
+  assert 3*a = 0 in FormedCarrier(C.obj())
+  assert t(1) = 0 in FormedValue(C.obj())
+  assert b(a,a) = t(-2/3)
+  assert b(a,a) ≠ 0 in FormedValue(C.obj())
+  assert b(a,a) ≠ t(2/3)
+let nc := ((a,b) ↦ (-a,-b)) in Hom(FormedCarrier(Y),FormedCarrier(Y))
+let n := FormedMap(Y,Y,nc,id(FormedValue(Y)))
+let u := C.factor(q)
+let w := C.factor(q ∘ n)
+test formed.cokernel.descent "The two actual compatible formed maps have different factors":
+  assert u = id(C.obj())
+  assert w ∘ q = q ∘ n
+  assert CarrierMap(w)(a) = -a
+  assert CarrierMap(w)(a) ≠ a
+  assert w ∘ w = id(C.obj())
+
+-- The cross relations, not just coker of the original value map, kill the value.
+let R := RegularModule(ℤ)
+let M := Vec(ℤ,2)
+let zeroForm := ((s,t) ↦ 0) in BilinearMaps(ℤ,R,R,R)
+let hyper := ((a,b),(c,d) ↦ a*d+b*c) in BilinearMaps(ℤ,M,M,R)
+let S := FormedModule(ℤ,R,R,zeroForm)
+let H := FormedModule(ℤ,M,R,hyper)
+let j := (s ↦ (s,0)) in Hom(R,M)
+let k := (s ↦ (0,0)) in Hom(R,M)
+let h := (s ↦ 0) in Hom(R,R)
+let F := FormedMap(S,H,j,h)
+let Z := FormedMap(S,H,k,h)
+let D := Coequalizer(F,Z)
+let p := D.leg(1)
+test formed.cokernel.mixed "The mixed pairing kills the value but not the second carrier coordinate":
+  assert p ∘ F = p ∘ Z
+  assert |FormedValue(D.obj())| = 1
+  assert ValueMap(p)(1) = 0 in FormedValue(D.obj())
+  assert CarrierMap(p)((1,0)) = 0 in FormedCarrier(D.obj())
+  assert CarrierMap(p)((0,1)) ≠ 0 in FormedCarrier(D.obj())

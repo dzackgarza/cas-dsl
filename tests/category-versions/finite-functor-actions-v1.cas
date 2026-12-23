@@ -30,3 +30,56 @@ test finite_functor.fixed_subsets "Direct image along the actual injection":
   assert a({0, 2} in FixedSubsets(X, 2)) = {1, 3} in FixedSubsets(L, 2)
 test finite_functor.power_composition "Two successive powers of a two-point set":
   assert |𝒫(𝒫(Y))| = 16
+
+let M := Fin(6) in Sets
+let j := {0 ↦ 1, 1 ↦ 2, 2 ↦ 3, 3 ↦ 4, 4 ↦ 5} : L → M
+let b := FixedSubsetsMap(2,j)
+let c := FixedSubsetsMap(2,j ∘ inc)
+let SX := FixedSubsets(X,2)
+let SL := FixedSubsets(L,2)
+let SM := FixedSubsets(M,2)
+let ix := FixedSubsetsInclusion(X,2)
+let il := FixedSubsetsInclusion(L,2)
+let im := FixedSubsetsInclusion(M,2)
+test finite_functor.fixed_subsets_composition "Actual injection action and natural inclusion":
+  assert |SX| = 3
+  assert |SL| = 10
+  assert |SM| = 15
+  assert c = b ∘ a
+  assert FixedSubsetsMap(2,id(X)) = id(SX)
+  assert c({0,2} in SX) = {2,4} in SM
+  assert il ∘ a = DirectImage(inc) ∘ ix
+  assert im ∘ b = DirectImage(j) ∘ il
+  assert im ∘ c = DirectImage(j ∘ inc) ∘ ix
+let E := Fin(0) in Sets
+let ez := {} : E → X
+let Z := FixedSubsets(E,0)
+let ZX := FixedSubsets(X,0)
+let ZL := FixedSubsets(L,0)
+let z := FixedSubsetsMap(0,ez)
+let za := FixedSubsetsMap(0,inc)
+let Q := FixedSubsets(X,4)
+let QL := FixedSubsets(L,4)
+test finite_functor.fixed_subsets_boundary "Zero-size subset is not the empty family":
+  assert |Z| = 1
+  assert |ZX| = 1
+  assert z({} in Z) = {} in ZX
+  assert za({} in ZX) = {} in ZL
+  assert |Q| = 0
+  assert |QL| = 5
+  assert FixedSubsetsMap(4,inc) = ({} : Q → QL)
+let r := {0 ↦ 2, 1 ↦ 1, 2 ↦ 0} : X → X
+test finite_functor.fixed_subsets_core "The same selected bijection restricts to the core two-subset action":
+  assert FixedSubsetsMap(2,r)({0,1} in SX) = {1,2} in SX
+  assert FixedSubsetsMap(2,r) ∘ FixedSubsetsMap(2,r) = id(SX)
+
+let CR := CoreMap(X,X,r,r)
+let CX := X in Core(Sets)
+let F2 := «fun.core_sets.two_subsets»()
+let C2 := view CX along F2
+let u2 := component(«cmp.mono_sets.two_subsets_core»(),CX,[])
+let v2 := inverse_component(«cmp.mono_sets.two_subsets_core»(),CX,[])
+test finite_functor.fixed_subsets_core_comparison "Compare both selected object presentations and the actual arrow":
+  assert v2 ∘ u2 = id(C2)
+  assert u2 ∘ v2 = id(SX)
+  assert u2 ∘ (map CR along F2) = FixedSubsetsMap(2,r) ∘ u2

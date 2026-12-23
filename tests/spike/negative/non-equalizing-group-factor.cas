@@ -1,0 +1,6 @@
+let B := ZMod(4) in Groups
+let UB := UnderlyingSet(B)
+let ng := {0 ↦ 0, 1 ↦ 3, 2 ↦ 2, 3 ↦ 1} : UB → UB
+let neg := GroupMap(B,B,ng)
+let E := Equalizer(id(B),neg)
+let bad := E.factor(id(B))

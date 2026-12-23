@@ -1,0 +1,7 @@
+let R := ℚ[t]
+let A := ℚ[x]
+let f := PolynomialMap(R,A,{"t" ↦ x^2 in A})
+let g := PolynomialMap(R,A,{"t" ↦ x in A})
+let F := SliceObject(Spec R,SpecMap(f))
+let G := SliceObject(Spec R,SpecMap(g))
+let invalidTriangle := SliceMap(F,G,id(Spec A))

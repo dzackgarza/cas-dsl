@@ -1,0 +1,12 @@
+let G := ZMod(4) in Groups
+let H := ZMod(2) in Groups
+let UG := UnderlyingSet(G)
+let UH := UnderlyingSet(H)
+let r := {0 ↦ 0, 1 ↦ 1, 2 ↦ 0, 3 ↦ 1} : UG → UH
+let q := GroupMap(G,H,r)
+let X := RegularAction(H)
+let Y := TrivialAction(H,UnderlyingSet(X))
+let R := ActionRestriction(q)
+let RX := R(X)
+let RY := R(Y)
+let invalidTorsor := RX in Torsors(G)

@@ -36,3 +36,24 @@ test finite_diagrams.coequalizer.descent "The actual descended map recovers k":
   assert v ∘ q = k
 test finite_diagrams.coequalizer.factor_unique "The factor of the defining projection is identity":
   assert Q.factor(q) = id(B)
+
+-- The original finite pullback, including the created cone.
+let Xf := Fin(3) in FiniteSets
+let Yf := Fin(2) in FiniteSets
+let cf := {0 ↦ 0, 1 ↦ 1, 2 ↦ 1} : Xf → Yf
+let cg := {0 ↦ 1, 1 ↦ 0} : Yf → Yf
+let C := Pullback(cf, cg)
+let p := C.leg(0)
+let r := C.leg(2)
+let b := {0 ↦ 1, 1 ↦ 0, 2 ↦ 0} : Xf → Yf
+let w := C.factor(id(Xf), b)
+test finite_diagrams.created_pullback.card "The created cone has the three actual compatible pairs":
+  assert |C.obj()| = 3
+test finite_diagrams.created_pullback.cone "The actual legs commute over the base":
+  assert cf ∘ p = cg ∘ r
+test finite_diagrams.created_pullback.first "The mediator retains its first component":
+  assert p ∘ w = id(Xf)
+test finite_diagrams.created_pullback.second "The mediator retains its second component":
+  assert r ∘ w = b
+test finite_diagrams.created_pullback.unique "The factor of the defining legs is identity":
+  assert C.factor(p, r) = id(C.obj())

@@ -1,0 +1,16 @@
+let G := Sym(3) in Groups
+let I := Fin(3) in Sets
+let s := {0 ↦ 1, 1 ↦ 0, 2 ↦ 2} : I → I
+let t := {0 ↦ 0, 1 ↦ 2, 2 ↦ 1} : I → I
+let a := PermutationPoint(G,s)
+let b := PermutationPoint(G,t)
+let unit := a · a in G
+let c := (a · b) · a in G
+let ab := a · b in G
+let ba := b · a in G
+let H := GeneratedSubgroup(G,{a})
+let R := RightCosets(G,H)
+let U := UnderlyingSet(G)
+let B := Fin(2) in Sets
+let f := {unit ↦ 1, a ↦ 0, b ↦ 0, c ↦ 0, ab ↦ 0, ba ↦ 0} : U → B
+let bad := R.factor(f)

@@ -1,0 +1,3 @@
+let z := OrderArrow(0 in Cardinalities,0 in Cardinalities)
+let e := OrderArrow(0 in Cardinalities,1 in Cardinalities)
+CardinalPowerMap(z,e)
