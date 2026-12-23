@@ -1,0 +1,23 @@
+{
+  "bindings": {
+    "excluded": 48643,
+    "source-observed": 84297
+  },
+  "classification": "owned by data/sage-functionality/classification-v1; not part of the raw observer",
+  "completeness": {
+    "blockers": [
+      "unknown-source-files:9"
+    ],
+    "claim_allowed": false,
+    "status": "incomplete"
+  },
+  "files": {
+    "excluded": 130,
+    "parsed": 3642,
+    "unknown": 9
+  },
+  "runtime_binding_relations": {},
+  "runtime_modules": {},
+  "runtime_only_bindings": 0,
+  "runtime_source_files": {}
+}

@@ -1,0 +1,168 @@
+{
+  "engine": {
+    "admitted": true,
+    "expected_sage_roots": [
+      "/sage/.venv/lib/python3.14/site-packages/sage"
+    ],
+    "reasons": [],
+    "source_installed_roots": [
+      "/sage/.venv/lib/python3.14/site-packages/sage"
+    ]
+  },
+  "registered_launch": {
+    "backend": {
+      "args": [
+        "backends/sage_backend.py"
+      ],
+      "command": "python3",
+      "name": "sage"
+    },
+    "base_prefix": "/opt/uv-python/cpython-3.14.10-linux-x86_64-gnu",
+    "command": [
+      "python3",
+      "<leaf-probe-temp>/driver.py",
+      "/home/dzack/.local/share/docker/volumes/sage-repos/_data/lean-cas-dsl-leaves/backends/engine_python.py",
+      "sage.all__sagemath_modules",
+      "sage.all"
+    ],
+    "engine_python_path": "/home/dzack/.local/share/docker/volumes/sage-repos/_data/lean-cas-dsl-leaves/backends/engine_python.py",
+    "engine_python_sha256": "f6fc4ca793f5c3d2ba7652d3ffababf7a1d136b0b3bef121695bcd9d16310a8a",
+    "env_CAS_SAGE_PYTHON": null,
+    "imported_module": "sage.all",
+    "imported_module_file": "/sage/.venv/lib/python3.14/site-packages/sage/all.py",
+    "imported_module_path": [],
+    "leaf_git_revision": "a53123125bff938218213b1e1803b0f90ff53660",
+    "leaf_root": "/home/dzack/.local/share/docker/volumes/sage-repos/_data/lean-cas-dsl-leaves",
+    "manifest_path": "/home/dzack/.local/share/docker/volumes/sage-repos/_data/lean-cas-dsl-leaves/leaves.json",
+    "manifest_sha256": "318403323bfd15af750ac0fc7a726bbb08d74487e4496c337a70b4cdef8c6ea7",
+    "modules": {
+      "sage": {
+        "file": "/sage/.venv/lib/python3.14/site-packages/sage/__init__.py",
+        "loader": "SourceFileLoader",
+        "module": "sage",
+        "origin": "/sage/.venv/lib/python3.14/site-packages/sage/__init__.py",
+        "package_paths": [
+          "/sage/.venv/lib/python3.14/site-packages/sage"
+        ],
+        "sha256": "d1937bb2009d68281a45944177a461ee545d28017339896f16fea880d73beca9",
+        "status": "observed"
+      },
+      "sage.all": {
+        "file": "/sage/.venv/lib/python3.14/site-packages/sage/all.py",
+        "loader": "SourceFileLoader",
+        "module": "sage.all",
+        "origin": "/sage/.venv/lib/python3.14/site-packages/sage/all.py",
+        "package_paths": [],
+        "sha256": "9b1e33d2af27141f54472a55c759a159b0b09aa8f1220bbf30f54dea79d7557e",
+        "status": "observed"
+      },
+      "sage.categories": {
+        "file": "/sage/.venv/lib/python3.14/site-packages/sage/categories/__init__.py",
+        "loader": "SourceFileLoader",
+        "module": "sage.categories",
+        "origin": "/sage/.venv/lib/python3.14/site-packages/sage/categories/__init__.py",
+        "package_paths": [
+          "/sage/.venv/lib/python3.14/site-packages/sage/categories"
+        ],
+        "sha256": "829fae8d794ba49574f1f1314535c1acd300aef0a2fd333f86098b26579c98af",
+        "status": "observed"
+      },
+      "sage.categories.category": {
+        "file": "/sage/.venv/lib/python3.14/site-packages/sage/categories/category.py",
+        "loader": "SourceFileLoader",
+        "module": "sage.categories.category",
+        "origin": "/sage/.venv/lib/python3.14/site-packages/sage/categories/category.py",
+        "package_paths": [],
+        "sha256": "8bb19ae67bd1d389a73aa8638d7b84889d3e64768957d4069d7349216fd88bbf",
+        "status": "observed"
+      },
+      "sage.version": {
+        "file": "/sage/.venv/lib/python3.14/site-packages/sage/version.py",
+        "loader": "SourceFileLoader",
+        "module": "sage.version",
+        "origin": "/sage/.venv/lib/python3.14/site-packages/sage/version.py",
+        "package_paths": [],
+        "sha256": "98125f8eda00ed14aeb94ab5abcaca2e42005f2bdf8cab7bd0169edd804b1c5e",
+        "status": "observed"
+      }
+    },
+    "python": "3.14.10",
+    "reexec_flag": null,
+    "requested_modules": [
+      "sage.all__sagemath_modules",
+      "sage.all"
+    ],
+    "required_modules": [
+      "sage.all__sagemath_modules",
+      "sage.all"
+    ],
+    "returncode": 0,
+    "status": "observed",
+    "stderr_tail": "",
+    "sys_executable": "/sage/.venv/bin/python3",
+    "sys_executable_realpath": "/opt/uv-python/cpython-3.14.10-linux-x86_64-gnu/bin/python3.14",
+    "sys_path": [
+      "/home/dzack/.local/share/docker/volumes/sage-repos/_data/lean-cas-dsl-leaves/backends",
+      "<leaf-probe-temp>",
+      "/home/dzack/.local/share/docker/volumes/sage-repos/_data/lean-cas-dsl-leaves/scripts",
+      "/opt/uv-python/cpython-3.14.10-linux-x86_64-gnu/lib/python314.zip",
+      "/opt/uv-python/cpython-3.14.10-linux-x86_64-gnu/lib/python3.14",
+      "/opt/uv-python/cpython-3.14.10-linux-x86_64-gnu/lib/python3.14/lib-dynload",
+      "/sage/.venv/lib/python3.14/site-packages",
+      "/repos/research/src",
+      "/repos/sage-categories/src",
+      "/repos/sage-extensions/src",
+      "/repos/sage-indefinite-port/src",
+      "/repos/sage-lsp-server/src",
+      "__editable__.sage_stubs-10.7.0.finder.__path_hook__",
+      "/repos/vinal/src/sage",
+      "/repos/jupyter-mcp-server",
+      "/repos/lattice-database/src",
+      "/repos/pandoc-config/src",
+      "/repos/sage-julia-bridge/src"
+    ],
+    "sys_prefix": "/sage/.venv"
+  },
+  "source": {
+    "consistent": true,
+    "installed_artifacts": {
+      "consistent": true,
+      "installed_extra_relations": {
+        "binary-or-data-artifact": 774,
+        "generated-build-artifact": 14,
+        "generated-build-config": 1,
+        "generated-namespace-initializer": 158,
+        "test-machinery-copy": 1
+      },
+      "installed_file_count": 4672,
+      "installed_manifest_digest_sha256": "0a2e09e8769e4f1ed2d3b5eb37f99593b2e6c669f04271203fe7b37388c119f8",
+      "installed_root": "/sage/.venv/lib/python3.14/site-packages/sage",
+      "installed_total_bytes": 265111759,
+      "reasons": [],
+      "source_artifact_relations": {
+        "byte-identical": 3724,
+        "excluded-machinery-not-installed": 16,
+        "source-template-not-installed": 41
+      }
+    },
+    "reasons": [],
+    "source": {
+      "consistent": true,
+      "excluded_source_files": 130,
+      "manifest_digest_sha256": "1e447f1076df9ec8e6da54ca2b3feed4f6bbaa0322b4ed6305f9ba8f13f130cb",
+      "manifest_scope": "sage",
+      "missing_tracked_source_files": 0,
+      "modified_tracked_source_files": 0,
+      "reasons": [],
+      "source_commit": "de9e0b233fe5abb0a4f885e28ea1f4dc2b3e1d08",
+      "source_git_path": "src/sage",
+      "source_git_repo": "/home/dzack/.local/share/docker/volumes/sage-tree/_data",
+      "source_root": "/tmp/sage-clean-de9/src",
+      "source_tree_object": "f4d85b60f14e6f9b31afa815675aaaba95dcc00a",
+      "source_version_file": "11.0.beta5",
+      "tracked_source_files": 3781,
+      "untracked_source_files": 0,
+      "version_matches_source": true
+    }
+  }
+}

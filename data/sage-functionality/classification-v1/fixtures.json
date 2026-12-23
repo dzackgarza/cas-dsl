@@ -1,0 +1,265 @@
+{
+  "assertions": [
+    {
+      "expected": true,
+      "path": "module_neighbourhood.Modules_QQ_is_VS"
+    },
+    {
+      "expected": "Rational Field",
+      "path": "module_neighbourhood.VectorSpaces_QQ_base_ring"
+    },
+    {
+      "expected": true,
+      "path": "module_neighbourhood.noncomm.FreeAlgebra.rs_ne_sr"
+    },
+    {
+      "expected": true,
+      "path": "module_neighbourhood.noncomm.MatrixSpace.rs_ne_sr"
+    },
+    {
+      "expected": true,
+      "path": "module_neighbourhood.nonsymmetric.not_symmetric"
+    },
+    {
+      "expected": true,
+      "path": "module_neighbourhood.nonsymmetric.Modules_K_is_VS"
+    },
+    {
+      "expected": 2,
+      "path": "cardinality.Set_GF2_card"
+    },
+    {
+      "expected": 8,
+      "path": "cardinality.Set_V_F2_3_card"
+    },
+    {
+      "expected": 8,
+      "path": "cardinality.nat_card_2_3"
+    },
+    {
+      "expected": 2,
+      "path": "cardinality.FiniteEnumeratedSet_card"
+    },
+    {
+      "expected": 36,
+      "path": "cardinality.FreeModule_Zmod6_2_card"
+    },
+    {
+      "expected": "12/7",
+      "path": "index.A2_in_A1"
+    },
+    {
+      "expected": "7/12",
+      "path": "index.A1_in_A2"
+    },
+    {
+      "expected": "1",
+      "path": "index.N_index_in_N"
+    },
+    {
+      "expected": "+Infinity",
+      "path": "index.W_in_V"
+    },
+    {
+      "expected": "6",
+      "path": "index.image_index_in_N"
+    },
+    {
+      "expected": "2",
+      "path": "index.enum_rank_3"
+    },
+    {
+      "expected": "None",
+      "path": "index.enum_rank_missing"
+    },
+    {
+      "expected": "1",
+      "path": "index.enum_presentation_ranks.E_rank_1"
+    },
+    {
+      "expected": "0",
+      "path": "index.enum_presentation_ranks.E2_rank_1"
+    },
+    {
+      "expected": "2",
+      "path": "index.module_rank_N"
+    },
+    {
+      "expected": true,
+      "path": "forms_lattices.Lunit_unimodular"
+    },
+    {
+      "expected": false,
+      "path": "forms_lattices.L2_unimodular"
+    },
+    {
+      "expected": true,
+      "path": "forms_lattices.ordered_basis_grams.different"
+    },
+    {
+      "expected": true,
+      "path": "forms_lattices.ordered_basis_grams.same_discriminant"
+    },
+    {
+      "expected": false,
+      "path": "forms_lattices.Q1_Q2_gram_equal"
+    },
+    {
+      "expected": "4",
+      "path": "forms_lattices.Q1_aut_order"
+    },
+    {
+      "expected": "0",
+      "path": "forms_lattices.Qzero_det"
+    },
+    {
+      "expected": "0",
+      "path": "forms_lattices.Qdeg_det"
+    },
+    {
+      "expected": true,
+      "path": "aut_isom_bitorsor.left_ne_right"
+    },
+    {
+      "expected": true,
+      "path": "aut_isom_bitorsor.commute_equation"
+    },
+    {
+      "expected": false,
+      "path": "constructions.UnitalAlgebras_is_sub_Algebras"
+    },
+    {
+      "expected": true,
+      "path": "constructions.Algebras_is_sub_UnitalAlgebras"
+    },
+    {
+      "expected": true,
+      "path": "constructions.MonoidAlgebras_alias_identity"
+    },
+    {
+      "expected": "Monoids.Algebras_with_category",
+      "path": "constructions.Monoids_Algebras_QQ.class"
+    },
+    {
+      "expected": false,
+      "path": "constructions.Monoids_dot_Algebras.is_category_instance"
+    },
+    {
+      "expected": "Category of set algebras over Rational Field",
+      "path": "constructions.Sets_Algebras_QQ.repr"
+    },
+    {
+      "expected": false,
+      "path": "constructions.set_example_algebra.in_Algebras_QQ"
+    },
+    {
+      "expected": "Category of algebras over Rational Field",
+      "path": "constructions.MatrixAlgebras_QQ.supers.0.repr"
+    },
+    {
+      "expected": true,
+      "path": "constructions.MatrixSpace_QQ_2.in_Algebras"
+    },
+    {
+      "expected": false,
+      "path": "constructions.MatrixSpace_QQ_2.in_MatrixAlgebras"
+    },
+    {
+      "expected": 4,
+      "path": "constructions.MatrixSpace_QQ_2.dimension"
+    },
+    {
+      "expected": "Rational Field",
+      "path": "constructions.FunctionField.constant_field"
+    },
+    {
+      "expected": "Category of function fields",
+      "path": "constructions.FunctionField.category.repr"
+    },
+    {
+      "expected": "Category of sets",
+      "path": "constructions.Groupoid.supers.0"
+    },
+    {
+      "expected": "Category of finite dimensional graded algebras with basis over Rational Field",
+      "path": "constructions.KahlerAlgebras_QQ.supers.0.repr"
+    },
+    {
+      "expected": true,
+      "path": "constructions.DivisionRings.eq_Rings_Division"
+    },
+    {
+      "expected": true,
+      "path": "constructions.DivisionRings.Finite_eq_Fields_Finite"
+    },
+    {
+      "expected": false,
+      "path": "constructions.FiniteDimensional.Module_QQ_is_finite_set"
+    },
+    {
+      "expected": "sage.categories.finite_dimensional_algebras_with_basis",
+      "path": "constructions.exact_hosts.Cellular.module"
+    },
+    {
+      "expected": "sage.categories.graded_lie_algebras",
+      "path": "constructions.exact_hosts.Stratified.module"
+    },
+    {
+      "expected": "sage.categories.coalgebras",
+      "path": "constructions.exact_hosts.Supercocommutative.module"
+    },
+    {
+      "expected": "sage.categories.supercommutative_algebras",
+      "path": "constructions.exact_hosts.Supercommutative.module"
+    },
+    {
+      "expected": "sage.categories.finite_complex_reflection_groups",
+      "path": "constructions.exact_hosts.WellGenerated.module"
+    },
+    {
+      "expected": "FiniteDimensionalAlgebrasWithBasis.Cellular_with_category",
+      "path": "constructions.exact_hosts.Cellular.class"
+    },
+    {
+      "expected": "GradedLieAlgebras.Stratified_with_category",
+      "path": "constructions.exact_hosts.Stratified.class"
+    },
+    {
+      "expected": "sage.categories.finite_sets",
+      "path": "constructions.same_spelling.Finite_on_Sets.module"
+    },
+    {
+      "expected": "sage.categories.finite_monoids",
+      "path": "constructions.same_spelling.Finite_on_Monoids.module"
+    },
+    {
+      "expected": "sage.categories.distributive_magmas_and_additive_magmas",
+      "path": "constructions.same_spelling.Distributive_on_MagmasAndAdditive.module"
+    },
+    {
+      "expected": "sage.categories.lattice_posets",
+      "path": "constructions.same_spelling.Distributive_on_LatticePosets.module"
+    }
+  ],
+  "mathematical_fixtures": {
+    "aut_isom_bitorsor": "left beta o f differs from right f o alpha on asymmetric labels; both actions commute and have trivial stabilizer on Isom(X,Y)",
+    "cardinality_underlying_set": "F_2 specimen: Set(GF(2)) = 2 and Set(VectorSpace(GF(2),3)) = 8 = 2^3 through the actual underlying-set projection",
+    "monoid_algebra_counterexample": {
+      "coefficient_ring": "F_2 x F_2",
+      "conclusion": "monoid algebra functor/adjunction exists but the evaluation counit is not an isomorphism over disconnected R",
+      "coproduct": "x tensor x",
+      "counit": "e + f = 1",
+      "kernel_element": "[x] - e[[1]] - f[[t]]",
+      "monoid": "C_2",
+      "x": "e[1] + f[t]"
+    }
+  },
+  "schema": 1,
+  "tuple": {
+    "installed_root": "/sage/.venv/lib/python3.14/site-packages/sage",
+    "interpreter": "/sage/.venv/bin/python3",
+    "python": "3.14.10",
+    "sage_version": "11.0.beta5",
+    "source_revision": "de9e0b233fe5abb0a4f885e28ea1f4dc2b3e1d08"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "comparison": "The 17-class anchor is preserved. The raw observer's row/attachment/category counts are not compared as equal to the historical research extraction: the pin moved to Sage 11.0.beta5, this observer counts AST/Cython source bindings and raw spelling/category_of attachments on its own explicit boundary, and it does not import the retired 10.9 research manifest. Every 11.0 construction class/attachment is dispositioned in constructions-classification.json.",
+  "historical_10_9_anchors": {
+    "attachments": 148,
+    "categories": 74,
+    "functorial_construction_classes": 17,
+    "related_rows": 193
+  },
+  "pinned_11_0_beta5": {
+    "category_sample_instances": 99,
+    "defined_constructions": 17,
+    "loaded_construction_classes": 17,
+    "source_attachments": 89,
+    "source_class_candidates": 31,
+    "source_tags": 22
+  },
+  "schema": 1,
+  "source_of_historical_anchors": "dzackgarza/cas-dsl#20 acceptance (historical Sage 10.9 census regression anchors)"
+}
