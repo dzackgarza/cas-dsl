@@ -128,8 +128,8 @@ mathematics fixes the expected results. Keep the initial feedback under the
 existing warm budget. No hand-authored mathematical ID tables, metadata parsing,
 truncated agreement search, host equality, alternate input fallback, stale
 context reconstruction or test-only endpoints. Reuse the typed upstream registry
-and its route/comparison APIs. Keep kernel source ≤6000 lines, any necessary
-mechanical bridge ≤2000, active spec+plan ≤400; no Expr.mdata side channels or
-tracked raw runtime logs. These limits are engineering choices, not evidence
-of correctness. Use existing Spec Kit implement/converge and Frontier Simplify
+and its route/comparison APIs. Keep the existing source-size checks (kernel source ≤6000 lines,
+mechanical bridge ≤2000, active spec+plan ≤400) as engineering constraints
+and simplification diagnostics, not evidence of mathematical correctness. No Expr.mdata side channels
+or tracked raw runtime logs. Use existing Spec Kit implement/converge and Frontier Simplify
 reviews; no additional administration.

@@ -43,8 +43,10 @@ cardinality transport are part of releasing the contract. All original mathemati
 The high-priority development-feedback obligation is owned by
 [#16](https://github.com/dzackgarza/cas-dsl/issues/16) and co-developed
 with the first real category slice and [lean-categories#248](https://github.com/dzackgarza/lean-categories/issues/248);
-see FR-011 and the quickstart. Make the actual agent edit/check/consumer
-loop work before substantial dependency growth; do not wait for the final
+FR-011 development-loop delivery and acceptance are tracked in #16, including
+the quickstart’s paired edit-to-diagnostics and edit-to-result measurements.
+T002/T003 and #2 retain their original <2 s warm-cell acceptance.
+Make the actual agent edit/check/consumer loop work before substantial dependency growth; do not wait for the final
 acceptance corpus or count an installed tool as delivery.
 
 ## Common kernel (develop with the category versions)
