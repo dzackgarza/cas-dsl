@@ -131,7 +131,8 @@ the build is then deterministic and reproduces these files byte for byte.
 ## Fixtures
 
 `uv run --script scripts/sage_inventory_consolidate.py check` (part of
-`just test-commit`) checks the #20 fixtures against the committed files: a method, a
+`just check-sage-inventory`, which runs at every push, and at a commit that changes
+the inventory or its scripts) checks the #20 fixtures against the committed files: a method, a
 free function and their collision (`FreeModule_generic.rank` and
 `sage.misc.functional:rank`), a constructor, an alias, a lazy import, an overload
 collision (`sage.arith.misc:CRT_list`), every 10.9 census construction class among the
