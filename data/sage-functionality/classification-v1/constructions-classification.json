@@ -1,0 +1,2397 @@
+{
+  "accounting": {
+    "attachment_dispositions": {
+      "classified": 5,
+      "classified-framework": 16,
+      "classified-framework-hook": 6,
+      "classified-receiver-variant": 13,
+      "compatibility-only": 39,
+      "excluded": 10
+    },
+    "every_construction_accounted": true,
+    "loaded_construction_count": 17,
+    "source_attachments": 89,
+    "source_class_candidates": 31,
+    "source_class_dispositions": {
+      "classified": 18,
+      "classified-framework": 9,
+      "excluded": 4
+    }
+  },
+  "attachments": [
+    {
+      "construction_family": null,
+      "disposition": "excluded",
+      "formal_questions": [],
+      "kind": "method",
+      "line": 67,
+      "normalized_spellings": [
+        "functorial_construction"
+      ],
+      "note": "Docstring mention of functorial construction; the method itself is generic structure/admission machinery, not a construction attachment.",
+      "qualified_binding": "AffineNilTemperleyLiebTypeA._element_constructor_",
+      "raw_spellings": [
+        "functorial construction"
+      ],
+      "source_id": "d3e46378448155f39fa47ddd6926eaa6c78ea6e3f2792f3135e6f15048bd99c8",
+      "source_path": "sage/algebras/affine_nil_temperley_lieb.py"
+    },
+    {
+      "construction_family": null,
+      "disposition": "compatibility-only",
+      "formal_questions": [],
+      "kind": "method",
+      "line": 799,
+      "normalized_spellings": [
+        "functorial_construction"
+      ],
+      "note": "Returns a Sage (functor, arguments) construction descriptor used by pushout/coercion; it is compatibility/data-serialization evidence, not the mathematical construction result or universal map.",
+      "qualified_binding": "OrlikSolomonInvariantAlgebra.construction",
+      "raw_spellings": [
+        "functorial construction"
+      ],
+      "source_id": "e989be35f76ed747cf50d86f4c7ccba88c7974ca0b693c61f19b6b7264ccd7fa",
+      "source_path": "sage/algebras/orlik_solomon.py"
+    },
+    {
+      "construction_family": null,
+      "disposition": "compatibility-only",
+      "formal_questions": [],
+      "kind": "method",
+      "line": 664,
+      "normalized_spellings": [
+        "functorial_construction"
+      ],
+      "note": "Returns a Sage (functor, arguments) construction descriptor used by pushout/coercion; it is compatibility/data-serialization evidence, not the mathematical construction result or universal map.",
+      "qualified_binding": "OrlikTeraoInvariantAlgebra.construction",
+      "raw_spellings": [
+        "functorial construction"
+      ],
+      "source_id": "d4bb388393bc5ba9e6f5041c3ec173c7c5496130bea2687593f6c881919f762c",
+      "source_path": "sage/algebras/orlik_terao.py"
+    },
+    {
+      "construction_family": null,
+      "disposition": "compatibility-only",
+      "formal_questions": [],
+      "kind": "method",
+      "line": 447,
+      "normalized_spellings": [
+        "functorial_construction"
+      ],
+      "note": "Returns a Sage (functor, arguments) construction descriptor used by pushout/coercion; it is compatibility/data-serialization evidence, not the mathematical construction result or universal map.",
+      "qualified_binding": "SchurTensorModule.construction",
+      "raw_spellings": [
+        "functorial construction"
+      ],
+      "source_id": "0e6a94411d7af65f2574f7ef25ccacb89e0665b6fb259580b3a0e2c344a35c1f",
+      "source_path": "sage/algebras/schur_algebra.py"
+    },
+    {
+      "construction_family": null,
+      "disposition": "compatibility-only",
+      "formal_questions": [],
+      "kind": "method",
+      "line": 381,
+      "normalized_spellings": [
+        "functorial_construction"
+      ],
+      "note": "Returns a Sage (functor, arguments) construction descriptor used by pushout/coercion; it is compatibility/data-serialization evidence, not the mathematical construction result or universal map.",
+      "qualified_binding": "TensorAlgebra.construction",
+      "raw_spellings": [
+        "functorial construction"
+      ],
+      "source_id": "bb67979a4a9afe525d681f388f3045f0fd0ebbe801cf4da065d1eee55941d363",
+      "source_path": "sage/algebras/tensor_algebra.py"
+    },
+    {
+      "construction_family": "Algebras",
+      "disposition": "classified",
+      "formal_questions": [],
+      "kind": "constructor-method",
+      "line": 484,
+      "normalized_spellings": [
+        "functorial_construction"
+      ],
+      "note": "Implementation detail of the Algebras functorial construction; receiver evidence.",
+      "qualified_binding": "AlgebraFunctor.__init__",
+      "raw_spellings": [
+        "functorial construction"
+      ],
+      "source_id": "155b5e11037fc3d2225b335e400485a021b23569d298e75e9152aa543a7a31b3",
+      "source_path": "sage/categories/algebra_functor.py"
+    },
+    {
+      "construction_family": "Algebras",
+      "disposition": "classified",
+      "formal_questions": [
+        "FQ-MONOID-ALGEBRA-RECOGNITION"
+      ],
+      "kind": "constructor",
+      "line": 640,
+      "normalized_spellings": [
+        "functorial_construction"
+      ],
+      "note": "Construction category class/receiver; see the named family classification for hypotheses, result data and next use.",
+      "qualified_binding": "AlgebrasCategory",
+      "raw_spellings": [
+        "functorial_construction"
+      ],
+      "source_id": "533bfc9c5070f316fa398bd547cdac4a2a668752b9c9ccc6b62cbbe3d27d1a22",
+      "source_path": "sage/categories/algebra_functor.py"
+    },
+    {
+      "construction_family": null,
+      "disposition": "classified-framework",
+      "formal_questions": [
+        "FQ-CLASSIFIER-LIFT"
+      ],
+      "kind": "constructor",
+      "line": 467,
+      "normalized_spellings": [
+        "functorial_construction"
+      ],
+      "note": "Framework implementation of functorial construction categories (category_of/enlargement/representation); see the classifier-lift obligation.",
+      "qualified_binding": "AlgebraFunctor",
+      "raw_spellings": [
+        "functorial construction"
+      ],
+      "source_id": "8fcbe1b4c2fcff5e0bb04bf5abc19e2964b57a4edac4d05588425bfbed890355",
+      "source_path": "sage/categories/algebra_functor.py"
+    },
+    {
+      "construction_family": "CartesianProducts",
+      "disposition": "classified",
+      "formal_questions": [],
+      "kind": "constructor-method",
+      "line": 117,
+      "normalized_spellings": [
+        "functorial_construction"
+      ],
+      "note": "Cartesian product construction/functor evidence; construction() methods remain compatibility-only descriptors.",
+      "qualified_binding": "CartesianProductFunctor.__init__",
+      "raw_spellings": [
+        "functorial construction"
+      ],
+      "source_id": "0d7197c1a3c63dba33c1b09d78aff59253bd6c8ea1504a1861c9c3cc6954731a",
+      "source_path": "sage/categories/cartesian_product.py"
+    },
+    {
+      "construction_family": null,
+      "disposition": "classified-framework",
+      "formal_questions": [
+        "FQ-CLASSIFIER-LIFT"
+      ],
+      "kind": "constructor",
+      "line": 27,
+      "normalized_spellings": [
+        "functorial_construction"
+      ],
+      "note": "Framework implementation of functorial construction categories (category_of/enlargement/representation); see the classifier-lift obligation.",
+      "qualified_binding": "CartesianProductFunctor",
+      "raw_spellings": [
+        "functorial construction",
+        "functorial_construction"
+      ],
+      "source_id": "5bb71e7c9213a0c0ef45e20f8c46881c7455fb28e84ace2b7ad21cf65f256ade",
+      "source_path": "sage/categories/cartesian_product.py"
+    },
+    {
+      "construction_family": null,
+      "disposition": "excluded",
+      "formal_questions": [],
+      "kind": "method",
+      "line": 1059,
+      "normalized_spellings": [
+        "functorial_construction"
+      ],
+      "note": "Docstring mention of functorial construction; the method itself is generic structure/admission machinery, not a construction attachment.",
+      "qualified_binding": "Category.additional_structure",
+      "raw_spellings": [
+        "functorial construction"
+      ],
+      "source_id": "5aa4cd67e1d587c2ceb8d6534ff0ee559cbac4e6d49af2a6659ca0c7205ec5be",
+      "source_path": "sage/categories/category.py"
+    },
+    {
+      "construction_family": null,
+      "disposition": "excluded",
+      "formal_questions": [],
+      "kind": "constructor",
+      "line": 18,
+      "normalized_spellings": [
+        "functorial_construction"
+      ],
+      "note": "Docstring mention of a construction-related concept; the class is not a functorial construction category or receiver variant.",
+      "qualified_binding": "CommutativeAdditiveGroups",
+      "raw_spellings": [
+        "functorial construction"
+      ],
+      "source_id": "abff9adf8a9c013426cd4e21149303654dfc013fee1e2bc3d93984ff44d492e8",
+      "source_path": "sage/categories/commutative_additive_groups.py"
+    },
+    {
+      "construction_family": null,
+      "disposition": "classified-framework",
+      "formal_questions": [
+        "FQ-CLASSIFIER-LIFT"
+      ],
+      "kind": "constructor",
+      "line": 517,
+      "normalized_spellings": [
+        "functorial_construction"
+      ],
+      "note": "Framework implementation of functorial construction categories (category_of/enlargement/representation); see the classifier-lift obligation.",
+      "qualified_binding": "CovariantConstructionCategory",
+      "raw_spellings": [
+        "functorial construction"
+      ],
+      "source_id": "00dace12eaa13d77b90ca07e1788edede9b454f5cf06894c44c061eccf6040fc",
+      "source_path": "sage/categories/covariant_functorial_construction.py"
+    },
+    {
+      "construction_family": null,
+      "disposition": "classified-framework",
+      "formal_questions": [
+        "FQ-CLASSIFIER-LIFT"
+      ],
+      "kind": "method",
+      "line": 241,
+      "normalized_spellings": [
+        "functorial_construction"
+      ],
+      "note": "Framework implementation of functorial construction categories (category_of/enlargement/representation); see the classifier-lift obligation.",
+      "qualified_binding": "FunctorialConstructionCategory._base_category_class",
+      "raw_spellings": [
+        "functorial construction"
+      ],
+      "source_id": "342662c1b4440e6b4e2c3dd26a007238f25a867add93b24cf8985bb2caa5d0ae",
+      "source_path": "sage/categories/covariant_functorial_construction.py"
+    },
+    {
+      "construction_family": null,
+      "disposition": "classified-framework",
+      "formal_questions": [
+        "FQ-CLASSIFIER-LIFT"
+      ],
+      "kind": "constructor-method",
+      "line": 424,
+      "normalized_spellings": [
+        "functorial_construction"
+      ],
+      "note": "Framework implementation of functorial construction categories (category_of/enlargement/representation); see the classifier-lift obligation.",
+      "qualified_binding": "FunctorialConstructionCategory.__init__",
+      "raw_spellings": [
+        "functorial_construction"
+      ],
+      "source_id": "34b46be5632ffafcaf1966b82c1fee3933bda5281ad35a621acbb11337febc9f",
+      "source_path": "sage/categories/covariant_functorial_construction.py"
+    },
+    {
+      "construction_family": null,
+      "disposition": "classified-framework",
+      "formal_questions": [
+        "FQ-CLASSIFIER-LIFT"
+      ],
+      "kind": "method",
+      "line": 211,
+      "normalized_spellings": [
+        "functorial_construction"
+      ],
+      "note": "Framework implementation of functorial construction categories (category_of/enlargement/representation); see the classifier-lift obligation.",
+      "qualified_binding": "CovariantFunctorialConstruction.__call__",
+      "raw_spellings": [
+        "functorial construction"
+      ],
+      "source_id": "5ff3cb3eebd92184aec5fa2afd2e1ef857665f7aa9cd570e3aa25781f2d3de5a",
+      "source_path": "sage/categories/covariant_functorial_construction.py"
+    },
+    {
+      "construction_family": null,
+      "disposition": "classified-framework",
+      "formal_questions": [
+        "FQ-CLASSIFIER-LIFT"
+      ],
+      "kind": "method",
+      "line": 391,
+      "normalized_spellings": [
+        "functorial_construction"
+      ],
+      "note": "Framework implementation of functorial construction categories (category_of/enlargement/representation); see the classifier-lift obligation.",
+      "qualified_binding": "FunctorialConstructionCategory.category_of",
+      "raw_spellings": [
+        "functorial construction"
+      ],
+      "source_id": "6eb26cb4fcf418b62de7bbb1fafe03fef53071f03ad11fa170ea917754edaab1",
+      "source_path": "sage/categories/covariant_functorial_construction.py"
+    },
+    {
+      "construction_family": null,
+      "disposition": "classified-framework",
+      "formal_questions": [
+        "FQ-CLASSIFIER-LIFT"
+      ],
+      "kind": "method",
+      "line": 630,
+      "normalized_spellings": [
+        "functorial_construction"
+      ],
+      "note": "Framework implementation of functorial construction categories (category_of/enlargement/representation); see the classifier-lift obligation.",
+      "qualified_binding": "CovariantConstructionCategory.additional_structure",
+      "raw_spellings": [
+        "functorial construction",
+        "functorial_construction"
+      ],
+      "source_id": "a8bb80b634462553a49957895977d541bd07634a3056b5bb53265d7c477bd30d",
+      "source_path": "sage/categories/covariant_functorial_construction.py"
+    },
+    {
+      "construction_family": null,
+      "disposition": "classified-framework",
+      "formal_questions": [
+        "FQ-CLASSIFIER-LIFT"
+      ],
+      "kind": "method",
+      "line": 202,
+      "normalized_spellings": [
+        "functorial_construction"
+      ],
+      "note": "Framework implementation of functorial construction categories (category_of/enlargement/representation); see the classifier-lift obligation.",
+      "qualified_binding": "CovariantFunctorialConstruction._repr_",
+      "raw_spellings": [
+        "functorial construction"
+      ],
+      "source_id": "c14d8457ae54afcb8461b6269e1765ff8888b03ee8beece4681fb562a98cdb0c",
+      "source_path": "sage/categories/covariant_functorial_construction.py"
+    },
+    {
+      "construction_family": null,
+      "disposition": "classified-framework",
+      "formal_questions": [
+        "FQ-CLASSIFIER-LIFT"
+      ],
+      "kind": "method",
+      "line": 593,
+      "normalized_spellings": [
+        "functorial_construction"
+      ],
+      "note": "Framework implementation of functorial construction categories (category_of/enlargement/representation); see the classifier-lift obligation.",
+      "qualified_binding": "CovariantConstructionCategory.is_construction_defined_by_base",
+      "raw_spellings": [
+        "functorial construction"
+      ],
+      "source_id": "c9587f92b363015bf798ab9af1d5ece008841cf6a19a9c3520fef535f85ea4e8",
+      "source_path": "sage/categories/covariant_functorial_construction.py"
+    },
+    {
+      "construction_family": null,
+      "disposition": "classified-framework",
+      "formal_questions": [
+        "FQ-CLASSIFIER-LIFT"
+      ],
+      "kind": "constructor",
+      "line": 59,
+      "normalized_spellings": [
+        "functorial_construction"
+      ],
+      "note": "Framework implementation of functorial construction categories (category_of/enlargement/representation); see the classifier-lift obligation.",
+      "qualified_binding": "CovariantFunctorialConstruction",
+      "raw_spellings": [
+        "functorial construction"
+      ],
+      "source_id": "d7e13adbad0473b9df43b21ba5795135f9cf97cca2d26bf38fc16d34ef08b667",
+      "source_path": "sage/categories/covariant_functorial_construction.py"
+    },
+    {
+      "construction_family": null,
+      "disposition": "classified-framework",
+      "formal_questions": [
+        "FQ-CLASSIFIER-LIFT"
+      ],
+      "kind": "constructor",
+      "line": 662,
+      "normalized_spellings": [
+        "functorial_construction"
+      ],
+      "note": "Framework implementation of functorial construction categories (category_of/enlargement/representation); see the classifier-lift obligation.",
+      "qualified_binding": "RegressiveCovariantConstructionCategory",
+      "raw_spellings": [
+        "functorial construction"
+      ],
+      "source_id": "f447bd3c268dc8751e4cf72abc85bdf030988e9d2ddf4559a87dc5e4671e644d",
+      "source_path": "sage/categories/covariant_functorial_construction.py"
+    },
+    {
+      "construction_family": null,
+      "disposition": "classified-framework",
+      "formal_questions": [
+        "FQ-CLASSIFIER-LIFT"
+      ],
+      "kind": "constructor",
+      "line": 234,
+      "normalized_spellings": [
+        "functorial_construction"
+      ],
+      "note": "Framework implementation of functorial construction categories (category_of/enlargement/representation); see the classifier-lift obligation.",
+      "qualified_binding": "FunctorialConstructionCategory",
+      "raw_spellings": [
+        "functorial construction"
+      ],
+      "source_id": "fb15c13c0e5a3415db05d6f9c0aa581b243999204742b572f6531b2816f7fa1d",
+      "source_path": "sage/categories/covariant_functorial_construction.py"
+    },
+    {
+      "construction_family": "TensorProducts",
+      "disposition": "classified-receiver-variant",
+      "formal_questions": [],
+      "kind": "method",
+      "line": 1792,
+      "normalized_spellings": [
+        "functorial_construction"
+      ],
+      "note": "Subcategory method exposing the named dotted construction/receiver on the category.",
+      "qualified_binding": "Crystals.SubcategoryMethods.TensorProducts",
+      "raw_spellings": [
+        "functorial_construction"
+      ],
+      "source_id": "f9a8e94475f2e92656970b1a3deea2c9b8408272560a9910dbf21b2f2440b47f",
+      "source_path": "sage/categories/crystals.py"
+    },
+    {
+      "construction_family": "SignedTensorProducts",
+      "disposition": "classified-receiver-variant",
+      "formal_questions": [],
+      "kind": "method",
+      "line": 53,
+      "normalized_spellings": [
+        "functorial_construction"
+      ],
+      "note": "Subcategory method exposing the named dotted construction/receiver on the category.",
+      "qualified_binding": "GradedAlgebras.SubcategoryMethods.SignedTensorProducts",
+      "raw_spellings": [
+        "functorial_construction"
+      ],
+      "source_id": "e0e5172435d69e53db82c2c200cf2858e0a1b622b824db48229dce6ada1de366",
+      "source_path": "sage/categories/graded_algebras.py"
+    },
+    {
+      "construction_family": "SignedTensorProducts",
+      "disposition": "classified-receiver-variant",
+      "formal_questions": [],
+      "kind": "method",
+      "line": 33,
+      "normalized_spellings": [
+        "functorial_construction"
+      ],
+      "note": "Subcategory method exposing the named dotted construction/receiver on the category.",
+      "qualified_binding": "GradedCoalgebras.SubcategoryMethods.SignedTensorProducts",
+      "raw_spellings": [
+        "functorial_construction"
+      ],
+      "source_id": "b3b0e48ea000634aba3087bc2ae20538d3bf6d020b726d55235b0d28066ab49c",
+      "source_path": "sage/categories/graded_coalgebras.py"
+    },
+    {
+      "construction_family": "Graded",
+      "disposition": "classified-framework-hook",
+      "formal_questions": [],
+      "kind": "method",
+      "line": 59,
+      "normalized_spellings": [
+        "functorial_construction"
+      ],
+      "note": "Defines super-category enlargement/specialization for the construction category; framework rule, not a separate mathematical operation.",
+      "qualified_binding": "GradedModulesCategory.default_super_categories",
+      "raw_spellings": [
+        "functorial_construction"
+      ],
+      "source_id": "42543a63ebe849e7d2c98c8aca4180b3aa1ba2047cbd8b5c57a357a6029d76a3",
+      "source_path": "sage/categories/graded_modules.py"
+    },
+    {
+      "construction_family": "Homsets",
+      "disposition": "classified",
+      "formal_questions": [
+        "FQ-CONSTRUCTIONS-CLASSIFIERS"
+      ],
+      "kind": "constructor",
+      "line": 174,
+      "normalized_spellings": [
+        "functorial_construction"
+      ],
+      "note": "Construction category class/receiver; see the named family classification for hypotheses, result data and next use.",
+      "qualified_binding": "HomsetsOf",
+      "raw_spellings": [
+        "functorial construction"
+      ],
+      "source_id": "3e2f9b6d600828cc7606f6e9bfe02a980c47346a0744a01d038b248a0b0e6528",
+      "source_path": "sage/categories/homsets.py"
+    },
+    {
+      "construction_family": "Homsets",
+      "disposition": "classified-framework-hook",
+      "formal_questions": [],
+      "kind": "method",
+      "line": 25,
+      "normalized_spellings": [
+        "functorial_construction"
+      ],
+      "note": "Defines super-category enlargement/specialization for the construction category; framework rule, not a separate mathematical operation.",
+      "qualified_binding": "HomsetsCategory.default_super_categories",
+      "raw_spellings": [
+        "functorial construction"
+      ],
+      "source_id": "7eb2a98cf0658bf1703c98e348171732f473d3b9ab4b3eb2c172b4f2d5cb2a40",
+      "source_path": "sage/categories/homsets.py"
+    },
+    {
+      "construction_family": "IsomorphicObjects",
+      "disposition": "classified-framework-hook",
+      "formal_questions": [],
+      "kind": "method",
+      "line": 24,
+      "normalized_spellings": [
+        "functorial_construction"
+      ],
+      "note": "Defines super-category enlargement/specialization for the construction category; framework rule, not a separate mathematical operation.",
+      "qualified_binding": "IsomorphicObjectsCategory.default_super_categories",
+      "raw_spellings": [
+        "functorial_construction"
+      ],
+      "source_id": "a1ab73dc5c39a8840476767772153700ef3962996ad9b964a0baed2826f176a8",
+      "source_path": "sage/categories/isomorphic_objects.py"
+    },
+    {
+      "construction_family": null,
+      "disposition": "excluded",
+      "formal_questions": [],
+      "kind": "constructor",
+      "line": 133,
+      "normalized_spellings": [
+        "functorial_construction"
+      ],
+      "note": "Docstring mention of a construction-related concept; the class is not a functorial construction category or receiver variant.",
+      "qualified_binding": "LieConformalAlgebras",
+      "raw_spellings": [
+        "functorial construction"
+      ],
+      "source_id": "3813265429c64d4bbaa36a643716fa0add946f41fd4de22a9f0880f3e75a8a1b",
+      "source_path": "sage/categories/lie_conformal_algebras.py"
+    },
+    {
+      "construction_family": "Metric",
+      "disposition": "classified-framework-hook",
+      "formal_questions": [],
+      "kind": "method",
+      "line": 25,
+      "normalized_spellings": [
+        "functorial_construction"
+      ],
+      "note": "Defines super-category enlargement/specialization for the construction category; framework rule, not a separate mathematical operation.",
+      "qualified_binding": "MetricSpacesCategory.default_super_categories",
+      "raw_spellings": [
+        "functorial_construction"
+      ],
+      "source_id": "0fe4a60e39e455fd5cf9df8f596f0f56439ab8e04614169ae008544fcea0e3b4",
+      "source_path": "sage/categories/metric_spaces.py"
+    },
+    {
+      "construction_family": null,
+      "disposition": "excluded",
+      "formal_questions": [],
+      "kind": "method",
+      "line": 120,
+      "normalized_spellings": [
+        "functorial_construction"
+      ],
+      "note": "Sage Modules field dispatch method; its docstring mentions a future functorial construction, but it dispatches Modules(field) to VectorSpaces(field).",
+      "qualified_binding": "Modules.__classcall_private__",
+      "raw_spellings": [
+        "functorial construction"
+      ],
+      "source_id": "5388a6b8a943881591178e9e629cb45711f9a9feb16b92f25df73f2b80593f21",
+      "source_path": "sage/categories/modules.py"
+    },
+    {
+      "construction_family": "TensorProducts",
+      "disposition": "classified-receiver-variant",
+      "formal_questions": [],
+      "kind": "method",
+      "line": 246,
+      "normalized_spellings": [
+        "functorial_construction"
+      ],
+      "note": "Subcategory method exposing the named dotted construction/receiver on the category.",
+      "qualified_binding": "Modules.SubcategoryMethods.TensorProducts",
+      "raw_spellings": [
+        "functorial_construction"
+      ],
+      "source_id": "89671944d14541f69697fc0c1659c5e4bdb8dbccdd544aa78b5687cfef1cece0",
+      "source_path": "sage/categories/modules.py"
+    },
+    {
+      "construction_family": "DualObjects",
+      "disposition": "classified-receiver-variant",
+      "formal_questions": [],
+      "kind": "method",
+      "line": 264,
+      "normalized_spellings": [
+        "functorial_construction"
+      ],
+      "note": "Subcategory method exposing the named dotted construction/receiver on the category.",
+      "qualified_binding": "Modules.SubcategoryMethods.DualObjects",
+      "raw_spellings": [
+        "functorial construction",
+        "functorial_construction"
+      ],
+      "source_id": "ee4a051d4683fa1037fef8d51aee0df5166917cea6f6f0586dca97f2fbe45709",
+      "source_path": "sage/categories/modules.py"
+    },
+    {
+      "construction_family": "TensorProducts",
+      "disposition": "compatibility-only",
+      "formal_questions": [],
+      "kind": "method",
+      "line": 954,
+      "normalized_spellings": [
+        "functorial_construction"
+      ],
+      "note": "Returns a Sage (functor, arguments) construction descriptor used by pushout/coercion; it is compatibility/data-serialization evidence, not the mathematical construction result or universal map.",
+      "qualified_binding": "Modules.TensorProducts.ParentMethods.construction",
+      "raw_spellings": [
+        "functorial construction"
+      ],
+      "source_id": "efe708ff91cd399267065629dddbbad09d19c78d9c7bf1f49c45163dca62a5f5",
+      "source_path": "sage/categories/modules.py"
+    },
+    {
+      "construction_family": "Homsets",
+      "disposition": "classified-receiver-variant",
+      "formal_questions": [],
+      "kind": "method",
+      "line": 82,
+      "normalized_spellings": [
+        "functorial_construction"
+      ],
+      "note": "Subcategory method exposing the named dotted construction/receiver on the category.",
+      "qualified_binding": "Objects.SubcategoryMethods.Homsets",
+      "raw_spellings": [
+        "functorial_construction"
+      ],
+      "source_id": "930b6c32e02e5a909d53de02fdb6115f2c94dc6ab606a1ed43631ead77076c17",
+      "source_path": "sage/categories/objects.py"
+    },
+    {
+      "construction_family": null,
+      "disposition": "classified-framework",
+      "formal_questions": [
+        "FQ-CLASSIFIER-LIFT"
+      ],
+      "kind": "constructor",
+      "line": 715,
+      "normalized_spellings": [
+        "functorial_construction"
+      ],
+      "note": "Framework implementation of functorial construction categories (category_of/enlargement/representation); see the classifier-lift obligation.",
+      "qualified_binding": "MultivariateConstructionFunctor",
+      "raw_spellings": [
+        "functorial construction"
+      ],
+      "source_id": "2979605912938761990cdf52ec6dea5b1a2664de53d52e0514c6b6bb0f804873",
+      "source_path": "sage/categories/pushout.py"
+    },
+    {
+      "construction_family": null,
+      "disposition": "compatibility-only",
+      "formal_questions": [],
+      "kind": "method",
+      "line": 735,
+      "normalized_spellings": [
+        "functorial_construction"
+      ],
+      "note": "Sage pushout/coercion ConstructionFunctor machinery; not a functorial construction category or mathematical universal construction.",
+      "qualified_binding": "MultivariateConstructionFunctor.common_base",
+      "raw_spellings": [
+        "functorial construction"
+      ],
+      "source_id": "384e48227c83f868741ab7642321580d96663eed1f560b9057063e3533915a5d",
+      "source_path": "sage/categories/pushout.py"
+    },
+    {
+      "construction_family": null,
+      "disposition": "compatibility-only",
+      "formal_questions": [],
+      "kind": "method",
+      "line": 375,
+      "normalized_spellings": [
+        "functorial_construction"
+      ],
+      "note": "Sage pushout/coercion ConstructionFunctor machinery; not a functorial construction category or mathematical universal construction.",
+      "qualified_binding": "ConstructionFunctor._raise_common_base_exception_",
+      "raw_spellings": [
+        "functorial construction"
+      ],
+      "source_id": "881d85887bc0b0458782280b0a7874a396cbe0aa92bfad4d841ff7260c5a2fe2",
+      "source_path": "sage/categories/pushout.py"
+    },
+    {
+      "construction_family": null,
+      "disposition": "excluded",
+      "formal_questions": [],
+      "kind": "function",
+      "line": 3982,
+      "normalized_spellings": [
+        "functorial_construction"
+      ],
+      "note": "Docstring mentions functorial constructions/pushout; the method is generic representation, coercion or pushout compatibility, not a mathematical construction declaration.",
+      "qualified_binding": "pushout",
+      "raw_spellings": [
+        "functorial construction"
+      ],
+      "source_id": "c2e18bc82f42d7ffbf423be43d2d528926983a8b5f336fa55dbfdb187fce7f5f",
+      "source_path": "sage/categories/pushout.py"
+    },
+    {
+      "construction_family": null,
+      "disposition": "compatibility-only",
+      "formal_questions": [],
+      "kind": "method",
+      "line": 332,
+      "normalized_spellings": [
+        "functorial_construction"
+      ],
+      "note": "Sage pushout/coercion ConstructionFunctor machinery; not a functorial construction category or mathematical universal construction.",
+      "qualified_binding": "ConstructionFunctor.common_base",
+      "raw_spellings": [
+        "functorial construction"
+      ],
+      "source_id": "e171d8533aff2ddec58748eb9edf7fa2ec45618cd0c298ccd4f9050d885ccdb7",
+      "source_path": "sage/categories/pushout.py"
+    },
+    {
+      "construction_family": "Quotients",
+      "disposition": "classified-framework-hook",
+      "formal_questions": [],
+      "kind": "method",
+      "line": 24,
+      "normalized_spellings": [
+        "functorial_construction"
+      ],
+      "note": "Defines super-category enlargement/specialization for the construction category; framework rule, not a separate mathematical operation.",
+      "qualified_binding": "QuotientsCategory.default_super_categories",
+      "raw_spellings": [
+        "functorial_construction"
+      ],
+      "source_id": "b78cbb218e8b138dd5d17d3e708096b2c268d62ee50641355e59ae6885e496f0",
+      "source_path": "sage/categories/quotients.py"
+    },
+    {
+      "construction_family": "Realizations",
+      "disposition": "classified",
+      "formal_questions": [
+        "FQ-CONSTRUCTIONS-CLASSIFIERS"
+      ],
+      "kind": "constructor",
+      "line": 25,
+      "normalized_spellings": [
+        "functorial_construction"
+      ],
+      "note": "Construction category class/receiver; see the named family classification for hypotheses, result data and next use.",
+      "qualified_binding": "RealizationsCategory",
+      "raw_spellings": [
+        "functorial_construction"
+      ],
+      "source_id": "1cc7ec0e9021fab0f62d659312ecdf4c22d69b3127e1742be1025cd1d2755184",
+      "source_path": "sage/categories/realizations.py"
+    },
+    {
+      "construction_family": "IsomorphicObjects",
+      "disposition": "classified-receiver-variant",
+      "formal_questions": [],
+      "kind": "method",
+      "line": 579,
+      "normalized_spellings": [
+        "functorial_construction"
+      ],
+      "note": "Subcategory method exposing the named dotted construction/receiver on the category.",
+      "qualified_binding": "Sets.SubcategoryMethods.IsomorphicObjects",
+      "raw_spellings": [
+        "functorial_construction"
+      ],
+      "source_id": "368a7cb6b3dbae664088f6282801c6c92f097858fbd599a09b0d34fe99a1069b",
+      "source_path": "sage/categories/sets_cat.py"
+    },
+    {
+      "construction_family": null,
+      "disposition": "compatibility-only",
+      "formal_questions": [],
+      "kind": "method",
+      "line": 1453,
+      "normalized_spellings": [
+        "functorial_construction"
+      ],
+      "note": "Returns a Sage (functor, arguments) construction descriptor used by pushout/coercion; it is compatibility/data-serialization evidence, not the mathematical construction result or universal map.",
+      "qualified_binding": "Sets.ParentMethods.construction",
+      "raw_spellings": [
+        "functorial construction"
+      ],
+      "source_id": "412c92d857f4d8cffdd96925a0e143bc4e8c9794af3624294980922ea2c9148b",
+      "source_path": "sage/categories/sets_cat.py"
+    },
+    {
+      "construction_family": "Subobjects",
+      "disposition": "classified-receiver-variant",
+      "formal_questions": [],
+      "kind": "method",
+      "line": 521,
+      "normalized_spellings": [
+        "functorial_construction"
+      ],
+      "note": "Subcategory method exposing the named dotted construction/receiver on the category.",
+      "qualified_binding": "Sets.SubcategoryMethods.Subobjects",
+      "raw_spellings": [
+        "functorial_construction"
+      ],
+      "source_id": "4dcc770807f3381dad97149e002a7500778df61f5acaadff7ad78fd4e574e3e0",
+      "source_path": "sage/categories/sets_cat.py"
+    },
+    {
+      "construction_family": "CartesianProducts",
+      "disposition": "compatibility-only",
+      "formal_questions": [],
+      "kind": "method",
+      "line": 2624,
+      "normalized_spellings": [
+        "functorial_construction"
+      ],
+      "note": "Returns a Sage (functor, arguments) construction descriptor used by pushout/coercion; it is compatibility/data-serialization evidence, not the mathematical construction result or universal map.",
+      "qualified_binding": "Sets.CartesianProducts.ParentMethods.construction",
+      "raw_spellings": [
+        "functorial construction"
+      ],
+      "source_id": "4fba230293960f42d00fd277d55f6b2c5aafff0c95aa2fe3d1748ddaf27d7cbb",
+      "source_path": "sage/categories/sets_cat.py"
+    },
+    {
+      "construction_family": "Subquotients",
+      "disposition": "classified-receiver-variant",
+      "formal_questions": [],
+      "kind": "method",
+      "line": 329,
+      "normalized_spellings": [
+        "functorial_construction"
+      ],
+      "note": "Subcategory method exposing the named dotted construction/receiver on the category.",
+      "qualified_binding": "Sets.SubcategoryMethods.Subquotients",
+      "raw_spellings": [
+        "functorial_construction"
+      ],
+      "source_id": "5b03d32a4280ffb16fda88e73860a0af43e14f9e5170a884841015fe4767aeef",
+      "source_path": "sage/categories/sets_cat.py"
+    },
+    {
+      "construction_family": "Algebras",
+      "disposition": "compatibility-only",
+      "formal_questions": [],
+      "kind": "method",
+      "line": 2754,
+      "normalized_spellings": [
+        "functorial_construction"
+      ],
+      "note": "Returns a Sage (functor, arguments) construction descriptor used by pushout/coercion; it is compatibility/data-serialization evidence, not the mathematical construction result or universal map.",
+      "qualified_binding": "Sets.Algebras.ParentMethods.construction",
+      "raw_spellings": [
+        "functorial construction"
+      ],
+      "source_id": "68bb7c45667634bfa079c6d9a3e9801b622e165788f02c66303714a28df1b24f",
+      "source_path": "sage/categories/sets_cat.py"
+    },
+    {
+      "construction_family": null,
+      "disposition": "compatibility-only",
+      "formal_questions": [],
+      "kind": "method",
+      "line": 1533,
+      "normalized_spellings": [
+        "functorial_construction"
+      ],
+      "note": "Sage Sets receiver variant; named family from method/attachment; pushout construction descriptors are compatibility-only.",
+      "qualified_binding": "Sets.ParentMethods.cartesian_product",
+      "raw_spellings": [
+        "functorial_construction"
+      ],
+      "source_id": "9697e072b46f951a2c0509f30c86013cb7df13088aa98d72e92c945f71930d09",
+      "source_path": "sage/categories/sets_cat.py"
+    },
+    {
+      "construction_family": "Algebras",
+      "disposition": "classified-receiver-variant",
+      "formal_questions": [],
+      "kind": "method",
+      "line": 699,
+      "normalized_spellings": [
+        "functorial_construction"
+      ],
+      "note": "Subcategory method exposing the named dotted construction/receiver on the category.",
+      "qualified_binding": "Sets.SubcategoryMethods.Algebras",
+      "raw_spellings": [
+        "functorial_construction"
+      ],
+      "source_id": "e5d2b5ca36a33d62a6f6673242d78249db1fd6cff6fe6d653f5a8d15e10f6570",
+      "source_path": "sage/categories/sets_cat.py"
+    },
+    {
+      "construction_family": "CartesianProducts",
+      "disposition": "classified-receiver-variant",
+      "formal_questions": [],
+      "kind": "method",
+      "line": 307,
+      "normalized_spellings": [
+        "functorial_construction"
+      ],
+      "note": "Subcategory method exposing the named dotted construction/receiver on the category.",
+      "qualified_binding": "Sets.SubcategoryMethods.CartesianProducts",
+      "raw_spellings": [
+        "functorial_construction"
+      ],
+      "source_id": "edea8ab95402a257c2256d67374846374cfd4ed2453bb8c3a30ac0f874794985",
+      "source_path": "sage/categories/sets_cat.py"
+    },
+    {
+      "construction_family": "Quotients",
+      "disposition": "classified-receiver-variant",
+      "formal_questions": [],
+      "kind": "method",
+      "line": 466,
+      "normalized_spellings": [
+        "functorial_construction"
+      ],
+      "note": "Subcategory method exposing the named dotted construction/receiver on the category.",
+      "qualified_binding": "Sets.SubcategoryMethods.Quotients",
+      "raw_spellings": [
+        "functorial_construction"
+      ],
+      "source_id": "f728e87836bf8ca23c5bf7442d85dd321219056920a160849dee9d619a5f72e1",
+      "source_path": "sage/categories/sets_cat.py"
+    },
+    {
+      "construction_family": null,
+      "disposition": "classified-framework",
+      "formal_questions": [
+        "FQ-CLASSIFIER-LIFT"
+      ],
+      "kind": "constructor",
+      "line": 19,
+      "normalized_spellings": [
+        "functorial_construction"
+      ],
+      "note": "Framework implementation of functorial construction categories (category_of/enlargement/representation); see the classifier-lift obligation.",
+      "qualified_binding": "SignedTensorProductFunctor",
+      "raw_spellings": [
+        "functorial construction",
+        "functorial_construction"
+      ],
+      "source_id": "4570bee7f9bb204ef31d94541125a647e3a7c662798786ea2c2c237119b22f96",
+      "source_path": "sage/categories/signed_tensor.py"
+    },
+    {
+      "construction_family": null,
+      "disposition": "excluded",
+      "formal_questions": [],
+      "kind": "method",
+      "line": 60,
+      "normalized_spellings": [
+        "functorial_construction"
+      ],
+      "note": "Docstring mentions functorial constructions/pushout; the method is generic representation, coercion or pushout compatibility, not a mathematical construction declaration.",
+      "qualified_binding": "SignedTensorProductFunctor._repr_",
+      "raw_spellings": [
+        "functorial construction"
+      ],
+      "source_id": "644a2f2ebd73a3b12b5925dd655040c5322041f80ddcc766ae07a455ecb5e9f6",
+      "source_path": "sage/categories/signed_tensor.py"
+    },
+    {
+      "construction_family": "Subobjects",
+      "disposition": "classified-framework-hook",
+      "formal_questions": [],
+      "kind": "method",
+      "line": 24,
+      "normalized_spellings": [
+        "functorial_construction"
+      ],
+      "note": "Defines super-category enlargement/specialization for the construction category; framework rule, not a separate mathematical operation.",
+      "qualified_binding": "SubobjectsCategory.default_super_categories",
+      "raw_spellings": [
+        "functorial_construction"
+      ],
+      "source_id": "449452e2230dfd7776d39a6800a40929af81c2291c704f18741aa16421e97683",
+      "source_path": "sage/categories/subobjects.py"
+    },
+    {
+      "construction_family": null,
+      "disposition": "classified-framework",
+      "formal_questions": [
+        "FQ-CLASSIFIER-LIFT"
+      ],
+      "kind": "constructor",
+      "line": 19,
+      "normalized_spellings": [
+        "functorial_construction"
+      ],
+      "note": "Framework implementation of functorial construction categories (category_of/enlargement/representation); see the classifier-lift obligation.",
+      "qualified_binding": "TensorProductFunctor",
+      "raw_spellings": [
+        "functorial_construction"
+      ],
+      "source_id": "760dbcad02cb502dd83fd3210c9fd499df80e7929e27ef96bb2a63f2a73ef8e3",
+      "source_path": "sage/categories/tensor.py"
+    },
+    {
+      "construction_family": "WithRealizations",
+      "disposition": "classified-receiver-variant",
+      "formal_questions": [],
+      "kind": "function",
+      "line": 22,
+      "normalized_spellings": [
+        "functorial_construction"
+      ],
+      "note": "Receiver/function named for the matched construction family; see family classification.",
+      "qualified_binding": "WithRealizations",
+      "raw_spellings": [
+        "functorial_construction"
+      ],
+      "source_id": "1f90ba8acc2fbe5f26b195a39628e917b7fdd3fe69ad11cccbb8cb690eec65d7",
+      "source_path": "sage/categories/with_realizations.py"
+    },
+    {
+      "construction_family": null,
+      "disposition": "excluded",
+      "formal_questions": [],
+      "kind": "constructor",
+      "line": 28,
+      "normalized_spellings": [
+        "functorial_construction"
+      ],
+      "note": "Docstring mention of a construction-related concept; the class is not a functorial construction category or receiver variant.",
+      "qualified_binding": "CartesianProduct_iters",
+      "raw_spellings": [
+        "functorial construction"
+      ],
+      "source_id": "3167c1f0e2c952c7a36b60a92d5094b24e9f5302a59206a5c56082ab1d6c7f63",
+      "source_path": "sage/combinat/cartesian_product.py"
+    },
+    {
+      "construction_family": null,
+      "disposition": "compatibility-only",
+      "formal_questions": [],
+      "kind": "method",
+      "line": 455,
+      "normalized_spellings": [
+        "functorial_construction"
+      ],
+      "note": "Returns a Sage (functor, arguments) construction descriptor used by pushout/coercion; it is compatibility/data-serialization evidence, not the mathematical construction result or universal map.",
+      "qualified_binding": "ToricLattice_generic.construction",
+      "raw_spellings": [
+        "functorial construction"
+      ],
+      "source_id": "2e4c6750a70c09882d6119e531d0902dfbf1c8d5b19688da67cb2e776f83bbeb",
+      "source_path": "sage/geometry/toric_lattice.py"
+    },
+    {
+      "construction_family": null,
+      "disposition": "excluded",
+      "formal_questions": [],
+      "kind": "constructor",
+      "line": 383,
+      "normalized_spellings": [
+        "functorial_construction"
+      ],
+      "note": "Docstring mention of a construction-related concept; the class is not a functorial construction category or receiver variant.",
+      "qualified_binding": "CmpKey",
+      "raw_spellings": [
+        "functorial construction"
+      ],
+      "source_id": "ba797f346129aebbc9415dc02acf80f87868867a81cccac6e47f3ad03070360f",
+      "source_path": "sage/misc/c3_controlled.pyx"
+    },
+    {
+      "construction_family": null,
+      "disposition": "compatibility-only",
+      "formal_questions": [],
+      "kind": "method",
+      "line": 6953,
+      "normalized_spellings": [
+        "functorial_construction"
+      ],
+      "note": "Returns a Sage (functor, arguments) construction descriptor used by pushout/coercion; it is compatibility/data-serialization evidence, not the mathematical construction result or universal map.",
+      "qualified_binding": "FreeModule_submodule_with_basis_pid.construction",
+      "raw_spellings": [
+        "functorial construction"
+      ],
+      "source_id": "6d021efdbe63169fda8bb92569cfc49da943d662a0aeb8a65f99780e63263639",
+      "source_path": "sage/modules/free_module.py"
+    },
+    {
+      "construction_family": null,
+      "disposition": "compatibility-only",
+      "formal_questions": [],
+      "kind": "method",
+      "line": 269,
+      "normalized_spellings": [
+        "functorial_construction"
+      ],
+      "note": "Returns a Sage (functor, arguments) construction descriptor used by pushout/coercion; it is compatibility/data-serialization evidence, not the mathematical construction result or universal map.",
+      "qualified_binding": "FiniteDimensionalInvariantModule.construction",
+      "raw_spellings": [
+        "functorial construction"
+      ],
+      "source_id": "aac41d5b6faa075e7827516d407395346ad62a63b50f4b5728312b4c864ef5e0",
+      "source_path": "sage/modules/with_basis/invariant.py"
+    },
+    {
+      "construction_family": null,
+      "disposition": "compatibility-only",
+      "formal_questions": [],
+      "kind": "method",
+      "line": 563,
+      "normalized_spellings": [
+        "functorial_construction"
+      ],
+      "note": "Returns a Sage (functor, arguments) construction descriptor used by pushout/coercion; it is compatibility/data-serialization evidence, not the mathematical construction result or universal map.",
+      "qualified_binding": "ComplexDoubleField_class.construction",
+      "raw_spellings": [
+        "functorial construction"
+      ],
+      "source_id": "41028a40ff1cee3afaa680344fbb659d9806c877d069bf5ca98999ad61fa54d5",
+      "source_path": "sage/rings/complex_double.pyx"
+    },
+    {
+      "construction_family": null,
+      "disposition": "compatibility-only",
+      "formal_questions": [],
+      "kind": "method",
+      "line": 216,
+      "normalized_spellings": [
+        "functorial_construction"
+      ],
+      "note": "Returns a Sage (functor, arguments) construction descriptor used by pushout/coercion; it is compatibility/data-serialization evidence, not the mathematical construction result or universal map.",
+      "qualified_binding": "ComplexIntervalField_class.construction",
+      "raw_spellings": [
+        "functorial construction"
+      ],
+      "source_id": "cf96a84a51cfce340afca9affa8bec6b6ba682201675fc5b6873df2e2847fd98",
+      "source_path": "sage/rings/complex_interval_field.py"
+    },
+    {
+      "construction_family": null,
+      "disposition": "compatibility-only",
+      "formal_questions": [],
+      "kind": "method",
+      "line": 662,
+      "normalized_spellings": [
+        "functorial_construction"
+      ],
+      "note": "Returns a Sage (functor, arguments) construction descriptor used by pushout/coercion; it is compatibility/data-serialization evidence, not the mathematical construction result or universal map.",
+      "qualified_binding": "ComplexField_class.construction",
+      "raw_spellings": [
+        "functorial construction"
+      ],
+      "source_id": "369c4b91ef17eea3fd97c7a3effa4a161801eedb3837d07a47e4f672f5b69948",
+      "source_path": "sage/rings/complex_mpfr.pyx"
+    },
+    {
+      "construction_family": null,
+      "disposition": "compatibility-only",
+      "formal_questions": [],
+      "kind": "method",
+      "line": 449,
+      "normalized_spellings": [
+        "functorial_construction"
+      ],
+      "note": "Returns a Sage (functor, arguments) construction descriptor used by pushout/coercion; it is compatibility/data-serialization evidence, not the mathematical construction result or universal map.",
+      "qualified_binding": "JacobianGroup_base.construction",
+      "raw_spellings": [
+        "functorial construction"
+      ],
+      "source_id": "2d25d414991f6ad2f0c33b2cc8b9b760edda64e7e78be61126af019002da06af",
+      "source_path": "sage/rings/function_field/jacobian_base.py"
+    },
+    {
+      "construction_family": null,
+      "disposition": "compatibility-only",
+      "formal_questions": [],
+      "kind": "method",
+      "line": 613,
+      "normalized_spellings": [
+        "functorial_construction"
+      ],
+      "note": "Returns a Sage (functor, arguments) construction descriptor used by pushout/coercion; it is compatibility/data-serialization evidence, not the mathematical construction result or universal map.",
+      "qualified_binding": "LaurentSeriesRing.construction",
+      "raw_spellings": [
+        "functorial construction"
+      ],
+      "source_id": "0a71ee93b803c37a9617e88483dbbe0b34e91cdb7a9a9fdc68e935d3b6d117a6",
+      "source_path": "sage/rings/laurent_series_ring.py"
+    },
+    {
+      "construction_family": null,
+      "disposition": "excluded",
+      "formal_questions": [],
+      "kind": "constructor-method",
+      "line": 2136,
+      "normalized_spellings": [
+        "functorial_construction"
+      ],
+      "note": "Docstring mention of functorial construction; the method itself is generic structure/admission machinery, not a construction attachment.",
+      "qualified_binding": "RingHomomorphism_from_base.__init__",
+      "raw_spellings": [
+        "functorial construction"
+      ],
+      "source_id": "1c7d7eedefc30e7e70df312426a8d12c55cbf7cc409e977425147f2ce343fa43",
+      "source_path": "sage/rings/morphism.pyx"
+    },
+    {
+      "construction_family": null,
+      "disposition": "compatibility-only",
+      "formal_questions": [],
+      "kind": "method",
+      "line": 10974,
+      "normalized_spellings": [
+        "functorial_construction"
+      ],
+      "note": "Returns a Sage (functor, arguments) construction descriptor used by pushout/coercion; it is compatibility/data-serialization evidence, not the mathematical construction result or universal map.",
+      "qualified_binding": "NumberField_cyclotomic.construction",
+      "raw_spellings": [
+        "functorial construction"
+      ],
+      "source_id": "32db75abb42a5309317f0b48688ea78b896c528b65acfcca62e6c94f3227043f",
+      "source_path": "sage/rings/number_field/number_field.py"
+    },
+    {
+      "construction_family": null,
+      "disposition": "compatibility-only",
+      "formal_questions": [],
+      "kind": "method",
+      "line": 1373,
+      "normalized_spellings": [
+        "functorial_construction"
+      ],
+      "note": "Returns a Sage (functor, arguments) construction descriptor used by pushout/coercion; it is compatibility/data-serialization evidence, not the mathematical construction result or universal map.",
+      "qualified_binding": "pAdicRingBaseGeneric.construction",
+      "raw_spellings": [
+        "functorial construction"
+      ],
+      "source_id": "148f350b410740894a7b77891a8f9650f2eb01abf91e624313a7114076619d5e",
+      "source_path": "sage/rings/padics/generic_nodes.py"
+    },
+    {
+      "construction_family": null,
+      "disposition": "compatibility-only",
+      "formal_questions": [],
+      "kind": "method",
+      "line": 1530,
+      "normalized_spellings": [
+        "functorial_construction"
+      ],
+      "note": "Returns a Sage (functor, arguments) construction descriptor used by pushout/coercion; it is compatibility/data-serialization evidence, not the mathematical construction result or universal map.",
+      "qualified_binding": "pAdicFieldBaseGeneric.construction",
+      "raw_spellings": [
+        "functorial construction"
+      ],
+      "source_id": "6b11248adf12d078e063056e5aab3bc47d98b7e6569a292bb993f18a7c89ed6f",
+      "source_path": "sage/rings/padics/generic_nodes.py"
+    },
+    {
+      "construction_family": null,
+      "disposition": "compatibility-only",
+      "formal_questions": [],
+      "kind": "method",
+      "line": 490,
+      "normalized_spellings": [
+        "functorial_construction"
+      ],
+      "note": "Returns a Sage (functor, arguments) construction descriptor used by pushout/coercion; it is compatibility/data-serialization evidence, not the mathematical construction result or universal map.",
+      "qualified_binding": "pAdicExtensionGeneric.construction",
+      "raw_spellings": [
+        "functorial construction"
+      ],
+      "source_id": "a2b66e1bc3cb1dc65b4b98b5ce8cbeb1d58e3dcebc4902269de9d68186afe7bc",
+      "source_path": "sage/rings/padics/padic_extension_generic.py"
+    },
+    {
+      "construction_family": null,
+      "disposition": "compatibility-only",
+      "formal_questions": [],
+      "kind": "method",
+      "line": 929,
+      "normalized_spellings": [
+        "functorial_construction"
+      ],
+      "note": "Returns a Sage (functor, arguments) construction descriptor used by pushout/coercion; it is compatibility/data-serialization evidence, not the mathematical construction result or universal map.",
+      "qualified_binding": "PowerSeriesRing_generic.construction",
+      "raw_spellings": [
+        "functorial construction"
+      ],
+      "source_id": "a482ae643b173a28b44d9039b54c10a5882e8e34898adede1cf76c402a0e311c",
+      "source_path": "sage/rings/power_series_ring.py"
+    },
+    {
+      "construction_family": null,
+      "disposition": "compatibility-only",
+      "formal_questions": [],
+      "kind": "method",
+      "line": 497,
+      "normalized_spellings": [
+        "functorial_construction"
+      ],
+      "note": "Returns a Sage (functor, arguments) construction descriptor used by pushout/coercion; it is compatibility/data-serialization evidence, not the mathematical construction result or universal map.",
+      "qualified_binding": "QuotientRing_nc.construction",
+      "raw_spellings": [
+        "functorial construction"
+      ],
+      "source_id": "4795a37e7b8822ad2d5f501f6e8c56c1e386cfd5627ba21fe429c540457e57eb",
+      "source_path": "sage/rings/quotient_ring.py"
+    },
+    {
+      "construction_family": null,
+      "disposition": "compatibility-only",
+      "formal_questions": [],
+      "kind": "method",
+      "line": 237,
+      "normalized_spellings": [
+        "functorial_construction"
+      ],
+      "note": "Returns a Sage (functor, arguments) construction descriptor used by pushout/coercion; it is compatibility/data-serialization evidence, not the mathematical construction result or universal map.",
+      "qualified_binding": "RealDoubleField_class.construction",
+      "raw_spellings": [
+        "functorial construction"
+      ],
+      "source_id": "10e7fa3bf26a29ec6a51174085d2a8a15246da4cab60fe32185f71a4b54f13c8",
+      "source_path": "sage/rings/real_double.pyx"
+    },
+    {
+      "construction_family": null,
+      "disposition": "compatibility-only",
+      "formal_questions": [],
+      "kind": "method",
+      "line": 446,
+      "normalized_spellings": [
+        "functorial_construction"
+      ],
+      "note": "Returns a Sage (functor, arguments) construction descriptor used by pushout/coercion; it is compatibility/data-serialization evidence, not the mathematical construction result or universal map.",
+      "qualified_binding": "ComplexLazyField_class.construction",
+      "raw_spellings": [
+        "functorial construction"
+      ],
+      "source_id": "1574155c2ef56c88917553ca603f3978ae1e54fcf51cbfb87f4298101fa6fde3",
+      "source_path": "sage/rings/real_lazy.pyx"
+    },
+    {
+      "construction_family": null,
+      "disposition": "compatibility-only",
+      "formal_questions": [],
+      "kind": "method",
+      "line": 275,
+      "normalized_spellings": [
+        "functorial_construction"
+      ],
+      "note": "Returns a Sage (functor, arguments) construction descriptor used by pushout/coercion; it is compatibility/data-serialization evidence, not the mathematical construction result or universal map.",
+      "qualified_binding": "RealLazyField_class.construction",
+      "raw_spellings": [
+        "functorial construction"
+      ],
+      "source_id": "6ce82b6feca5fbc30bac5c45274576d19d81eaeb0fa8b78231c6eaef7c7a8207",
+      "source_path": "sage/rings/real_lazy.pyx"
+    },
+    {
+      "construction_family": null,
+      "disposition": "compatibility-only",
+      "formal_questions": [],
+      "kind": "method",
+      "line": 754,
+      "normalized_spellings": [
+        "functorial_construction"
+      ],
+      "note": "Returns a Sage (functor, arguments) construction descriptor used by pushout/coercion; it is compatibility/data-serialization evidence, not the mathematical construction result or universal map.",
+      "qualified_binding": "RealIntervalField_class.construction",
+      "raw_spellings": [
+        "functorial construction"
+      ],
+      "source_id": "19f9e25cf7cb114a116b79c83958ac07d9d4df7ddd64a2bec11b949de82f8bff",
+      "source_path": "sage/rings/real_mpfi.pyx"
+    },
+    {
+      "construction_family": null,
+      "disposition": "compatibility-only",
+      "formal_questions": [],
+      "kind": "method",
+      "line": 835,
+      "normalized_spellings": [
+        "functorial_construction"
+      ],
+      "note": "Returns a Sage (functor, arguments) construction descriptor used by pushout/coercion; it is compatibility/data-serialization evidence, not the mathematical construction result or universal map.",
+      "qualified_binding": "RealField_class.construction",
+      "raw_spellings": [
+        "functorial construction"
+      ],
+      "source_id": "8e31fa2cb7049f0f13d8add840c79fea88992fdd452654ebcab1cb5bdabc677a",
+      "source_path": "sage/rings/real_mpfr.pyx"
+    },
+    {
+      "construction_family": null,
+      "disposition": "compatibility-only",
+      "formal_questions": [],
+      "kind": "method",
+      "line": 714,
+      "normalized_spellings": [
+        "functorial_construction"
+      ],
+      "note": "Returns a Sage (functor, arguments) construction descriptor used by pushout/coercion; it is compatibility/data-serialization evidence, not the mathematical construction result or universal map.",
+      "qualified_binding": "RingExtension_generic.construction",
+      "raw_spellings": [
+        "functorial construction"
+      ],
+      "source_id": "e8d16164189ff2c2552896f8404cd47bd8dff306096e562aaed69b3f622860ae",
+      "source_path": "sage/rings/ring_extension.pyx"
+    },
+    {
+      "construction_family": null,
+      "disposition": "compatibility-only",
+      "formal_questions": [],
+      "kind": "method",
+      "line": 271,
+      "normalized_spellings": [
+        "functorial_construction"
+      ],
+      "note": "Returns a Sage (functor, arguments) construction descriptor used by pushout/coercion; it is compatibility/data-serialization evidence, not the mathematical construction result or universal map.",
+      "qualified_binding": "CartesianProduct.construction",
+      "raw_spellings": [
+        "functorial construction"
+      ],
+      "source_id": "c5fb9f8514af0ba836b5d2a1f7543d1977f515be1484fb8169caf4d661173fcf",
+      "source_path": "sage/sets/cartesian_product.py"
+    },
+    {
+      "construction_family": null,
+      "disposition": "compatibility-only",
+      "formal_questions": [],
+      "kind": "method",
+      "line": 823,
+      "normalized_spellings": [
+        "functorial_construction"
+      ],
+      "note": "Returns a Sage (functor, arguments) construction descriptor used by pushout/coercion; it is compatibility/data-serialization evidence, not the mathematical construction result or universal map.",
+      "qualified_binding": "SymbolicSubringRejectingVars.construction",
+      "raw_spellings": [
+        "functorial construction"
+      ],
+      "source_id": "0c82e92480e847f3f1860214d8daa2508eb2e7e1a85a62a14e39c0d7b005095c",
+      "source_path": "sage/symbolic/subring.py"
+    },
+    {
+      "construction_family": null,
+      "disposition": "compatibility-only",
+      "formal_questions": [],
+      "kind": "method",
+      "line": 656,
+      "normalized_spellings": [
+        "functorial_construction"
+      ],
+      "note": "Returns a Sage (functor, arguments) construction descriptor used by pushout/coercion; it is compatibility/data-serialization evidence, not the mathematical construction result or universal map.",
+      "qualified_binding": "SymbolicSubringAcceptingVars.construction",
+      "raw_spellings": [
+        "functorial construction"
+      ],
+      "source_id": "c2291f3321c05b285d8e9569b900710036a65d30392c0219cc625e32f4ec2fe2",
+      "source_path": "sage/symbolic/subring.py"
+    },
+    {
+      "construction_family": null,
+      "disposition": "compatibility-only",
+      "formal_questions": [],
+      "kind": "method",
+      "line": 629,
+      "normalized_spellings": [
+        "functorial_construction"
+      ],
+      "note": "Returns a Sage (functor, arguments) construction descriptor used by pushout/coercion; it is compatibility/data-serialization evidence, not the mathematical construction result or universal map.",
+      "qualified_binding": "ExtPowerDualFreeModule.construction",
+      "raw_spellings": [
+        "functorial construction"
+      ],
+      "source_id": "5f65931c3fedd142fce69e8e7f8708cabbf7249e6c85ebb3f619ba3312d9e49d",
+      "source_path": "sage/tensor/modules/ext_pow_free_module.py"
+    },
+    {
+      "construction_family": null,
+      "disposition": "compatibility-only",
+      "formal_questions": [],
+      "kind": "method",
+      "line": 252,
+      "normalized_spellings": [
+        "functorial_construction"
+      ],
+      "note": "Returns a Sage (functor, arguments) construction descriptor used by pushout/coercion; it is compatibility/data-serialization evidence, not the mathematical construction result or universal map.",
+      "qualified_binding": "ExtPowerFreeModule.construction",
+      "raw_spellings": [
+        "functorial construction"
+      ],
+      "source_id": "aa229394c577c6393efb5bce914bb491a83739f0c9a06fb28e0d545ba2fc9007",
+      "source_path": "sage/tensor/modules/ext_pow_free_module.py"
+    },
+    {
+      "construction_family": null,
+      "disposition": "compatibility-only",
+      "formal_questions": [],
+      "kind": "method",
+      "line": 333,
+      "normalized_spellings": [
+        "functorial_construction"
+      ],
+      "note": "Returns a Sage (functor, arguments) construction descriptor used by pushout/coercion; it is compatibility/data-serialization evidence, not the mathematical construction result or universal map.",
+      "qualified_binding": "ReflexiveModule_dual.construction",
+      "raw_spellings": [
+        "functorial construction"
+      ],
+      "source_id": "bd8ef5b35cd53f9d918010cedc85408e26f73ea7f1a1e4397b87874b763133a6",
+      "source_path": "sage/tensor/modules/reflexive_module.py"
+    },
+    {
+      "construction_family": null,
+      "disposition": "compatibility-only",
+      "formal_questions": [],
+      "kind": "method",
+      "line": 178,
+      "normalized_spellings": [
+        "functorial_construction"
+      ],
+      "note": "Returns a Sage (functor, arguments) construction descriptor used by pushout/coercion; it is compatibility/data-serialization evidence, not the mathematical construction result or universal map.",
+      "qualified_binding": "TensorFreeSubmodule_sym.construction",
+      "raw_spellings": [
+        "functorial construction"
+      ],
+      "source_id": "8b4655ab791dded3b2057493d18482a8449b4b71fac89df84dd90939ac681ad9",
+      "source_path": "sage/tensor/modules/tensor_free_submodule.py"
+    }
+  ],
+  "construction_classes": [
+    {
+      "construction_family": null,
+      "disposition": "classified-framework",
+      "formal_questions": [
+        "FQ-CLASSIFIER-LIFT"
+      ],
+      "kind": "constructor",
+      "line": 467,
+      "note": "Framework base/functor class for functorial construction categories (classifier/lift/transport machinery), not a separate mathematical operation.",
+      "qualified_binding": "AlgebraFunctor",
+      "source_id": "8fcbe1b4c2fcff5e0bb04bf5abc19e2964b57a4edac4d05588425bfbed890355",
+      "source_path": "sage/categories/algebra_functor.py"
+    },
+    {
+      "construction_family": "Algebras",
+      "disposition": "classified",
+      "formal_questions": [
+        "FQ-MONOID-ALGEBRA-RECOGNITION"
+      ],
+      "kind": "constructor",
+      "line": 640,
+      "note": "Classifies the construction-family receiver/class; see construction_families for hypotheses/result/next use.",
+      "qualified_binding": "AlgebrasCategory",
+      "source_id": "533bfc9c5070f316fa398bd547cdac4a2a668752b9c9ccc6b62cbbe3d27d1a22",
+      "source_path": "sage/categories/algebra_functor.py"
+    },
+    {
+      "construction_family": null,
+      "disposition": "classified-framework",
+      "formal_questions": [
+        "FQ-CLASSIFIER-LIFT"
+      ],
+      "kind": "constructor",
+      "line": 27,
+      "note": "Framework base/functor class for functorial construction categories (classifier/lift/transport machinery), not a separate mathematical operation.",
+      "qualified_binding": "CartesianProductFunctor",
+      "source_id": "5bb71e7c9213a0c0ef45e20f8c46881c7455fb28e84ace2b7ad21cf65f256ade",
+      "source_path": "sage/categories/cartesian_product.py"
+    },
+    {
+      "construction_family": "CartesianProducts",
+      "disposition": "classified",
+      "formal_questions": [
+        "FQ-CONSTRUCTIONS-CLASSIFIERS"
+      ],
+      "kind": "constructor",
+      "line": 225,
+      "note": "Classifies the construction-family receiver/class; see construction_families for hypotheses/result/next use.",
+      "qualified_binding": "CartesianProductsCategory",
+      "source_id": "ceabfad52342aa11455638ed4b00d2911cbab87361bd6599b64498126406caf1",
+      "source_path": "sage/categories/cartesian_product.py"
+    },
+    {
+      "construction_family": null,
+      "disposition": "excluded",
+      "formal_questions": [],
+      "kind": "constructor",
+      "line": 18,
+      "note": "documentation mention of a construction-related concept; the class is not a functorial construction category",
+      "qualified_binding": "CommutativeAdditiveGroups",
+      "source_id": "abff9adf8a9c013426cd4e21149303654dfc013fee1e2bc3d93984ff44d492e8",
+      "source_path": "sage/categories/commutative_additive_groups.py"
+    },
+    {
+      "construction_family": null,
+      "disposition": "classified-framework",
+      "formal_questions": [
+        "FQ-CLASSIFIER-LIFT"
+      ],
+      "kind": "constructor",
+      "line": 59,
+      "note": "Framework base/functor class for functorial construction categories (classifier/lift/transport machinery), not a separate mathematical operation.",
+      "qualified_binding": "CovariantFunctorialConstruction",
+      "source_id": "d7e13adbad0473b9df43b21ba5795135f9cf97cca2d26bf38fc16d34ef08b667",
+      "source_path": "sage/categories/covariant_functorial_construction.py"
+    },
+    {
+      "construction_family": null,
+      "disposition": "classified-framework",
+      "formal_questions": [
+        "FQ-CLASSIFIER-LIFT"
+      ],
+      "kind": "constructor",
+      "line": 234,
+      "note": "Framework base/functor class for functorial construction categories (classifier/lift/transport machinery), not a separate mathematical operation.",
+      "qualified_binding": "FunctorialConstructionCategory",
+      "source_id": "fb15c13c0e5a3415db05d6f9c0aa581b243999204742b572f6531b2816f7fa1d",
+      "source_path": "sage/categories/covariant_functorial_construction.py"
+    },
+    {
+      "construction_family": null,
+      "disposition": "classified-framework",
+      "formal_questions": [
+        "FQ-CLASSIFIER-LIFT"
+      ],
+      "kind": "constructor",
+      "line": 517,
+      "note": "Framework base/functor class for functorial construction categories (classifier/lift/transport machinery), not a separate mathematical operation.",
+      "qualified_binding": "CovariantConstructionCategory",
+      "source_id": "00dace12eaa13d77b90ca07e1788edede9b454f5cf06894c44c061eccf6040fc",
+      "source_path": "sage/categories/covariant_functorial_construction.py"
+    },
+    {
+      "construction_family": null,
+      "disposition": "classified-framework",
+      "formal_questions": [
+        "FQ-CLASSIFIER-LIFT"
+      ],
+      "kind": "constructor",
+      "line": 662,
+      "note": "Framework base/functor class for functorial construction categories (classifier/lift/transport machinery), not a separate mathematical operation.",
+      "qualified_binding": "RegressiveCovariantConstructionCategory",
+      "source_id": "f447bd3c268dc8751e4cf72abc85bdf030988e9d2ddf4559a87dc5e4671e644d",
+      "source_path": "sage/categories/covariant_functorial_construction.py"
+    },
+    {
+      "construction_family": "DualObjects",
+      "disposition": "classified",
+      "formal_questions": [
+        "FQ-CONSTRUCTIONS-CLASSIFIERS"
+      ],
+      "kind": "constructor",
+      "line": 29,
+      "note": "Classifies the construction-family receiver/class; see construction_families for hypotheses/result/next use.",
+      "qualified_binding": "DualObjectsCategory",
+      "source_id": "26a09cda8fbe0246d5ea456da35f6e24f4021b592d5e6e2b18c0d24c3c90c4a0",
+      "source_path": "sage/categories/dual.py"
+    },
+    {
+      "construction_family": "Filtered",
+      "disposition": "classified",
+      "formal_questions": [
+        "FQ-CONSTRUCTIONS-CLASSIFIERS",
+        "FQ-CLASSIFIER-LIFT"
+      ],
+      "kind": "constructor",
+      "line": 37,
+      "note": "Classifies the construction-family receiver/class; see construction_families for hypotheses/result/next use.",
+      "qualified_binding": "FilteredModulesCategory",
+      "source_id": "cd0955aa0b347a8ce0af58b80be81ef0e4014bdad8a55db6e48336c85498da26",
+      "source_path": "sage/categories/filtered_modules.py"
+    },
+    {
+      "construction_family": "Graded",
+      "disposition": "classified",
+      "formal_questions": [
+        "FQ-CONSTRUCTIONS-CLASSIFIERS"
+      ],
+      "kind": "constructor",
+      "line": 17,
+      "note": "Classifies the construction-family receiver/class; see construction_families for hypotheses/result/next use.",
+      "qualified_binding": "GradedModulesCategory",
+      "source_id": "4e380ebf28b665a028533c0b858d3bbb6237ed5d8fbb468f040cd53811174cb9",
+      "source_path": "sage/categories/graded_modules.py"
+    },
+    {
+      "construction_family": "Homsets",
+      "disposition": "classified",
+      "formal_questions": [
+        "FQ-CONSTRUCTIONS-CLASSIFIERS"
+      ],
+      "kind": "constructor",
+      "line": 20,
+      "note": "Classifies the construction-family receiver/class; see construction_families for hypotheses/result/next use.",
+      "qualified_binding": "HomsetsCategory",
+      "source_id": "eeb1775e72bce867342dfbd58f36ac60f2425ac0418a01f20ed39df4d5da213c",
+      "source_path": "sage/categories/homsets.py"
+    },
+    {
+      "construction_family": "Homsets",
+      "disposition": "classified",
+      "formal_questions": [
+        "FQ-CONSTRUCTIONS-CLASSIFIERS"
+      ],
+      "kind": "constructor",
+      "line": 174,
+      "note": "Classifies the construction-family receiver/class; see construction_families for hypotheses/result/next use.",
+      "qualified_binding": "HomsetsOf",
+      "source_id": "3e2f9b6d600828cc7606f6e9bfe02a980c47346a0744a01d038b248a0b0e6528",
+      "source_path": "sage/categories/homsets.py"
+    },
+    {
+      "construction_family": "IsomorphicObjects",
+      "disposition": "classified",
+      "formal_questions": [
+        "FQ-CONSTRUCTIONS-CLASSIFIERS",
+        "FQ-CLASSIFIER-LIFT"
+      ],
+      "kind": "constructor",
+      "line": 19,
+      "note": "Classifies the construction-family receiver/class; see construction_families for hypotheses/result/next use.",
+      "qualified_binding": "IsomorphicObjectsCategory",
+      "source_id": "37945cbe49c04d320f5b6330a9cfc8d3dc2dbcb8e83825ae77014fecb5117abe",
+      "source_path": "sage/categories/isomorphic_objects.py"
+    },
+    {
+      "construction_family": null,
+      "disposition": "excluded",
+      "formal_questions": [],
+      "kind": "constructor",
+      "line": 133,
+      "note": "documentation mention of a construction-related concept; the class is not a functorial construction category",
+      "qualified_binding": "LieConformalAlgebras",
+      "source_id": "3813265429c64d4bbaa36a643716fa0add946f41fd4de22a9f0880f3e75a8a1b",
+      "source_path": "sage/categories/lie_conformal_algebras.py"
+    },
+    {
+      "construction_family": "Metric",
+      "disposition": "classified",
+      "formal_questions": [
+        "FQ-CONSTRUCTIONS-CLASSIFIERS"
+      ],
+      "kind": "constructor",
+      "line": 20,
+      "note": "Classifies the construction-family receiver/class; see construction_families for hypotheses/result/next use.",
+      "qualified_binding": "MetricSpacesCategory",
+      "source_id": "2bdb5e7ef45b596bb0fa087080677876f454a174a4503c87068d34ab7745b1c8",
+      "source_path": "sage/categories/metric_spaces.py"
+    },
+    {
+      "construction_family": null,
+      "disposition": "classified-framework",
+      "formal_questions": [
+        "FQ-CLASSIFIER-LIFT"
+      ],
+      "kind": "constructor",
+      "line": 715,
+      "note": "Framework base/functor class for functorial construction categories (classifier/lift/transport machinery), not a separate mathematical operation.",
+      "qualified_binding": "MultivariateConstructionFunctor",
+      "source_id": "2979605912938761990cdf52ec6dea5b1a2664de53d52e0514c6b6bb0f804873",
+      "source_path": "sage/categories/pushout.py"
+    },
+    {
+      "construction_family": "Quotients",
+      "disposition": "classified",
+      "formal_questions": [
+        "FQ-CONSTRUCTIONS-CLASSIFIERS"
+      ],
+      "kind": "constructor",
+      "line": 19,
+      "note": "Classifies the construction-family receiver/class; see construction_families for hypotheses/result/next use.",
+      "qualified_binding": "QuotientsCategory",
+      "source_id": "a4988f4b1ac694c4556957ebacc20d4884da453031c65fa2d65ca3e778bfa138",
+      "source_path": "sage/categories/quotients.py"
+    },
+    {
+      "construction_family": "Realizations",
+      "disposition": "classified",
+      "formal_questions": [
+        "FQ-CONSTRUCTIONS-CLASSIFIERS"
+      ],
+      "kind": "constructor",
+      "line": 25,
+      "note": "Classifies the construction-family receiver/class; see construction_families for hypotheses/result/next use.",
+      "qualified_binding": "RealizationsCategory",
+      "source_id": "1cc7ec0e9021fab0f62d659312ecdf4c22d69b3127e1742be1025cd1d2755184",
+      "source_path": "sage/categories/realizations.py"
+    },
+    {
+      "construction_family": null,
+      "disposition": "classified-framework",
+      "formal_questions": [
+        "FQ-CLASSIFIER-LIFT"
+      ],
+      "kind": "constructor",
+      "line": 19,
+      "note": "Framework base/functor class for functorial construction categories (classifier/lift/transport machinery), not a separate mathematical operation.",
+      "qualified_binding": "SignedTensorProductFunctor",
+      "source_id": "4570bee7f9bb204ef31d94541125a647e3a7c662798786ea2c2c237119b22f96",
+      "source_path": "sage/categories/signed_tensor.py"
+    },
+    {
+      "construction_family": "SignedTensorProducts",
+      "disposition": "classified",
+      "formal_questions": [
+        "FQ-CONSTRUCTIONS-CLASSIFIERS"
+      ],
+      "kind": "constructor",
+      "line": 76,
+      "note": "Classifies the construction-family receiver/class; see construction_families for hypotheses/result/next use.",
+      "qualified_binding": "SignedTensorProductsCategory",
+      "source_id": "c50da35da70e9db9fae944291b13e5c5f2b1c78263fd0aaf71a6cafa7a6d1803",
+      "source_path": "sage/categories/signed_tensor.py"
+    },
+    {
+      "construction_family": "Subobjects",
+      "disposition": "classified",
+      "formal_questions": [
+        "FQ-CONSTRUCTIONS-CLASSIFIERS"
+      ],
+      "kind": "constructor",
+      "line": 19,
+      "note": "Classifies the construction-family receiver/class; see construction_families for hypotheses/result/next use.",
+      "qualified_binding": "SubobjectsCategory",
+      "source_id": "b88ec50e4c954b07a78035a37266c410db04b9c7ba378adef563f706f1e5bd6c",
+      "source_path": "sage/categories/subobjects.py"
+    },
+    {
+      "construction_family": "Subquotients",
+      "disposition": "classified",
+      "formal_questions": [
+        "FQ-CONSTRUCTIONS-CLASSIFIERS"
+      ],
+      "kind": "constructor",
+      "line": 18,
+      "note": "Classifies the construction-family receiver/class; see construction_families for hypotheses/result/next use.",
+      "qualified_binding": "SubquotientsCategory",
+      "source_id": "10d3f763015382ae91211352ba2baf3c6a1b8df8ea321f84a35ab69b8fee92f2",
+      "source_path": "sage/categories/subquotients.py"
+    },
+    {
+      "construction_family": "Super",
+      "disposition": "classified",
+      "formal_questions": [
+        "FQ-CONSTRUCTIONS-CLASSIFIERS"
+      ],
+      "kind": "constructor",
+      "line": 27,
+      "note": "Classifies the construction-family receiver/class; see construction_families for hypotheses/result/next use.",
+      "qualified_binding": "SuperModulesCategory",
+      "source_id": "b72329528840ebf2139877a2c53d0ac04212cfc3281330e58562f40bdee2aa91",
+      "source_path": "sage/categories/super_modules.py"
+    },
+    {
+      "construction_family": null,
+      "disposition": "classified-framework",
+      "formal_questions": [
+        "FQ-CLASSIFIER-LIFT"
+      ],
+      "kind": "constructor",
+      "line": 19,
+      "note": "Framework base/functor class for functorial construction categories (classifier/lift/transport machinery), not a separate mathematical operation.",
+      "qualified_binding": "TensorProductFunctor",
+      "source_id": "760dbcad02cb502dd83fd3210c9fd499df80e7929e27ef96bb2a63f2a73ef8e3",
+      "source_path": "sage/categories/tensor.py"
+    },
+    {
+      "construction_family": "TensorProducts",
+      "disposition": "classified",
+      "formal_questions": [
+        "FQ-CONSTRUCTIONS-CLASSIFIERS"
+      ],
+      "kind": "constructor",
+      "line": 69,
+      "note": "Classifies the construction-family receiver/class; see construction_families for hypotheses/result/next use.",
+      "qualified_binding": "TensorProductsCategory",
+      "source_id": "8a9805cdd2f20b5d430b1d49d14eb7597cbe37187e60d07b35c506391b50e54a",
+      "source_path": "sage/categories/tensor.py"
+    },
+    {
+      "construction_family": "Topological",
+      "disposition": "classified",
+      "formal_questions": [
+        "FQ-CONSTRUCTIONS-CLASSIFIERS"
+      ],
+      "kind": "constructor",
+      "line": 18,
+      "note": "Classifies the construction-family receiver/class; see construction_families for hypotheses/result/next use.",
+      "qualified_binding": "TopologicalSpacesCategory",
+      "source_id": "50b376f502ec85ff533650bb7b72955af2fa3426de587f20cabfac7699094726",
+      "source_path": "sage/categories/topological_spaces.py"
+    },
+    {
+      "construction_family": "WithRealizations",
+      "disposition": "classified",
+      "formal_questions": [
+        "FQ-CONSTRUCTIONS-CLASSIFIERS"
+      ],
+      "kind": "constructor",
+      "line": 287,
+      "note": "Classifies the construction-family receiver/class; see construction_families for hypotheses/result/next use.",
+      "qualified_binding": "WithRealizationsCategory",
+      "source_id": "d338cf3305000975349864959931a4cee452a18ba326739fd0cd9c9e05d4430d",
+      "source_path": "sage/categories/with_realizations.py"
+    },
+    {
+      "construction_family": null,
+      "disposition": "excluded",
+      "formal_questions": [],
+      "kind": "constructor",
+      "line": 28,
+      "note": "documentation mention of a construction-related concept; the class is not a functorial construction category",
+      "qualified_binding": "CartesianProduct_iters",
+      "source_id": "3167c1f0e2c952c7a36b60a92d5094b24e9f5302a59206a5c56082ab1d6c7f63",
+      "source_path": "sage/combinat/cartesian_product.py"
+    },
+    {
+      "construction_family": null,
+      "disposition": "excluded",
+      "formal_questions": [],
+      "kind": "constructor",
+      "line": 383,
+      "note": "C3 comparison key helper in sage.misc.c3_controlled; docstring mentions functorial construction machinery only",
+      "qualified_binding": "CmpKey",
+      "source_id": "ba797f346129aebbc9415dc02acf80f87868867a81cccac6e47f3ad03070360f",
+      "source_path": "sage/misc/c3_controlled.pyx"
+    }
+  ],
+  "construction_families": [
+    {
+      "accepted_declarations": [
+        {
+          "lines": "26-57",
+          "path": "LeanCategories/Algebra/MonoidAlgebra.lean",
+          "repository": "dzackgarza/lean-categories",
+          "revision": "ec1ca96e921ab09dd678e451b683c8420451768f",
+          "symbol": "augmentation, augmentationIdeal"
+        },
+        {
+          "lines": "61-84",
+          "path": "LeanCategories/Catalogue/Semantics/Algebra/Algebras.lean",
+          "repository": "dzackgarza/lean-categories",
+          "revision": "ec1ca96e921ab09dd678e451b683c8420451768f",
+          "symbol": "algebrasCategory/algebrasForget"
+        }
+      ],
+      "disposition": "classified",
+      "formal_questions": [
+        "FQ-MONOID-ALGEBRA-RECOGNITION"
+      ],
+      "hypotheses": "C has the chosen additive or multiplicative structure; R is a ring (commutative where the algebra/bialgebra structure requires it). Monoid-algebra recognition additionally requires actual connected/no-nontrivial-idempotent nonzero coefficient hypotheses, not arbitrary R.",
+      "loaded_classes": [
+        "sage.categories.algebra_functor.AlgebrasCategory"
+      ],
+      "name": "Algebras",
+      "next_use": "monoid/group algebra operations, coproduct/antipode tests, transposes, basis-linear maps, group-like elements; recognition only under the stated hypotheses",
+      "parameters": "base ring R retained, base category/port selection (additive versus multiplicative), optional category argument when both ports exist",
+      "reobservations": [
+        "constructions.Algebras_QQ",
+        "constructions.UnitalAlgebras_QQ",
+        "constructions.Monoids_Algebras_QQ",
+        "constructions.Sets_Algebras_QQ",
+        "constructions.MonoidAlgebras_alias_identity"
+      ],
+      "result_data": "free R-module with basis C, induced multiplication, unit, bialgebra coproduct/counit on monoid elements, augmentation, coefficient inclusion, transpose maps; C.Algebras(R) is not Alg(C) and not the ordinary associative-unital Algebras(R) category",
+      "source": "algebraic/multiplicative or additive base category C with base ring R (e.g. Monoids, Sets, Groups, AdditiveSemigroups)",
+      "target": "C-algebras over R (free R-linearization); for Monoids the monoid algebra Bialg_R",
+      "variance": "covariant functorial construction; also a functor class on objects and morphisms"
+    },
+    {
+      "accepted_declarations": [],
+      "disposition": "classified",
+      "formal_questions": [
+        "FQ-CONSTRUCTIONS-CLASSIFIERS"
+      ],
+      "hypotheses": "C admits the required (finite/family) products; index/arity and factor objects are declared; for modules/rings the base and operations are componentwise",
+      "loaded_classes": [
+        "sage.categories.cartesian_product.CartesianProductsCategory"
+      ],
+      "name": "CartesianProducts",
+      "next_use": "projection equations, product mediator, componentwise equality/cardinality; retains factor projections",
+      "parameters": "index set/family J and base category C; component parameters retained",
+      "reobservations": [],
+      "result_data": "product object, canonical projections, universal pairing/mediator, componentwise structure and morphism action",
+      "source": "category C with products/families over an index object or finite set",
+      "target": "category C^J (Cartesian products) with projections and pairing",
+      "variance": "covariant t-structure construction"
+    },
+    {
+      "accepted_declarations": [],
+      "disposition": "classified",
+      "formal_questions": [
+        "FQ-CONSTRUCTIONS-CLASSIFIERS"
+      ],
+      "hypotheses": "At least the monoidal/closed/rigid structure needed for evaluation/coevaluation and triangle identities; a bare category name does not supply duality",
+      "loaded_classes": [
+        "sage.categories.dual.DualObjectsCategory"
+      ],
+      "name": "DualObjects",
+      "next_use": "closed-category transposes, dual morphisms, reflexivity comparisons; no primitive dual node by name",
+      "parameters": "base category and monoidal structure; chosen dual object and pairing maps",
+      "reobservations": [],
+      "result_data": "dual object, evaluation/coevaluation or pairing, transposes and duality isomorphisms",
+      "source": "monoidal/closed category C with declared dual/rigidity data",
+      "target": "category of objects equipped with a chosen dual, evaluation and coevaluation",
+      "variance": "covariant category construction; dual operation on objects is constrained by the chosen dual structure"
+    },
+    {
+      "accepted_declarations": [],
+      "disposition": "classified",
+      "formal_questions": [
+        "FQ-CONSTRUCTIONS-CLASSIFIERS",
+        "FQ-CLASSIFIER-LIFT"
+      ],
+      "hypotheses": "Actual filtration structure (monotone/indexed subobjects or filtration maps) is part of the object; property/name does not supply it",
+      "loaded_classes": [
+        "sage.categories.filtered_modules.FilteredModulesCategory"
+      ],
+      "name": "Filtered",
+      "next_use": "associated graded, filtered morphisms/limits; only when the filtration lift exists",
+      "parameters": "filtration index/order, filtered components/subobjects, base category and coefficient parameters",
+      "reobservations": [],
+      "result_data": "classified fibre lift together with selected filtration and inclusion/transition maps, filtered morphisms",
+      "source": "base category C with selected filtration (indexed family of subobjects/associated graded)",
+      "target": "filtered objects of C (regressive construction changing base to filtered objects)",
+      "variance": "regressive covariant construction"
+    },
+    {
+      "accepted_declarations": [
+        {
+          "note": "Existing graded module formal owner for the module case.",
+          "path": "LeanCategories/Modules/Graded.lean",
+          "repository": "dzackgarza/lean-categories",
+          "revision": "ec1ca96e921ab09dd678e451b683c8420451768f",
+          "symbol": "graded module structures"
+        },
+        {
+          "lines": "20",
+          "path": "LeanCategories/Catalogue/Semantics/Foundation/Catalogue.lean",
+          "repository": "dzackgarza/lean-categories",
+          "revision": "ec1ca96e921ab09dd678e451b683c8420451768f",
+          "symbol": "ClassifierId.setsGraded"
+        }
+      ],
+      "disposition": "classified",
+      "formal_questions": [
+        "FQ-CONSTRUCTIONS-CLASSIFIERS"
+      ],
+      "hypotheses": "Chosen graded decomposition / degree action compatible with C structure; not inferred from object name",
+      "loaded_classes": [
+        "sage.categories.graded_modules.GradedModulesCategory"
+      ],
+      "name": "Graded",
+      "next_use": "graded multiplication, degree shifts, signed symmetry and graded morphisms",
+      "parameters": "grading index monoid/group and grading degree data; base category",
+      "reobservations": [],
+      "result_data": "graded object with degree pieces/projections, grading-compatible morphisms, graded tensor/product laws where declared",
+      "source": "base category C with grading by a declared group/monoid index",
+      "target": "graded objects of C (regressive construction)",
+      "variance": "regressive covariant construction"
+    },
+    {
+      "accepted_declarations": [],
+      "disposition": "classified",
+      "formal_questions": [
+        "FQ-CONSTRUCTIONS-CLASSIFIERS"
+      ],
+      "hypotheses": "Actual internal-hom/mapping-object structure or declared Hom category; import convention and enrichment hypotheses must be stated",
+      "loaded_classes": [
+        "sage.categories.homsets.HomsetsCategory"
+      ],
+      "name": "Homsets",
+      "next_use": "mapping-space objects, adjunction transposes, functor category/action; no bare Hom naming",
+      "parameters": "source/target objects or Hom parameters; base category and coefficient parameters",
+      "reobservations": [],
+      "result_data": "Hom object/space, evaluation/composition maps, currying/uncurrying where closed; morphisms between Hom objects",
+      "source": "category C with declared Hom objects/internal hom or homsets category",
+      "target": "Homsets(C) category whose objects are morphism objects/homsets",
+      "variance": "constructs a category of morphism/hom objects, respecting variance in source/target"
+    },
+    {
+      "accepted_declarations": [
+        {
+          "lines": "42-68",
+          "path": "LeanCategories/Catalogue/Semantics/Foundation/CoreIsomorphisms.lean",
+          "repository": "dzackgarza/lean-categories",
+          "revision": "ec1ca96e921ab09dd678e451b683c8420451768f",
+          "symbol": "setsIso, finRevIso, finRevCore"
+        }
+      ],
+      "disposition": "classified",
+      "formal_questions": [
+        "FQ-CONSTRUCTIONS-CLASSIFIERS",
+        "FQ-CLASSIFIER-LIFT"
+      ],
+      "hypotheses": "An actual chosen isomorphism witness/presentation or declared class; existence of an isomorphism not silently replaced by a same-name tag",
+      "loaded_classes": [
+        "sage.categories.isomorphic_objects.IsomorphicObjectsCategory"
+      ],
+      "name": "IsomorphicObjects",
+      "next_use": "transport of operations along the chosen isomorphism and comparisons; preserve witness data",
+      "parameters": "selected isomorphism/witness object or base object; base category parameters",
+      "reobservations": [],
+      "result_data": "object with selected isomorphism(s) to base object and compatible morphisms; classifier lift/comparison",
+      "source": "base category C and a choice of isomorphism class/object",
+      "target": "category of objects isomorphic to the chosen/base object (regressive construction)",
+      "variance": "regressive covariant construction"
+    },
+    {
+      "accepted_declarations": [],
+      "disposition": "classified",
+      "formal_questions": [
+        "FQ-CONSTRUCTIONS-CLASSIFIERS"
+      ],
+      "hypotheses": "Actual distance map with identity of indiscernibles/symmetry/triangle (or declared pseudometric variants) and compatibility with C structure; metric is structure on underlying object, not topology by name",
+      "loaded_classes": [
+        "sage.categories.metric_spaces.MetricSpacesCategory"
+      ],
+      "name": "Metric",
+      "next_use": "distances, completeness/limits, isometry groups (as Aut), metric lifting only with the structure lift",
+      "parameters": "base category/underlying structure, metric values/rings, distance function parameters",
+      "reobservations": [],
+      "result_data": "selected distance map and metric axioms/lift, compatible morphisms (isometries/nonexpansive maps per host)",
+      "source": "underlying object X in C with selected metric/distance structure",
+      "target": "metric objects of C (regressive construction)",
+      "variance": "regressive covariant construction"
+    },
+    {
+      "accepted_declarations": [
+        {
+          "lines": "66-67,565-590",
+          "path": "LeanCategories/Catalogue/Semantics/Modules/Operations.lean",
+          "repository": "dzackgarza/lean-categories",
+          "revision": "ec1ca96e921ab09dd678e451b683c8420451768f",
+          "symbol": "quotientsModulesProjection, quotientsModulesCodomain"
+        }
+      ],
+      "disposition": "classified",
+      "formal_questions": [
+        "FQ-CONSTRUCTIONS-CLASSIFIERS"
+      ],
+      "hypotheses": "Actual relation/congruence or quotient map with kernel/descent conditions; quotient object is defined with its projection",
+      "loaded_classes": [
+        "sage.categories.quotients.QuotientsCategory"
+      ],
+      "name": "Quotients",
+      "next_use": "quotient computations, descent of morphisms, exactness/cokernels; preserve projection map",
+      "parameters": "base category/object, relation/congruence or subobject, quotient presentation parameters",
+      "reobservations": [],
+      "result_data": "quotient object, projection map, universal descent/factorization and congruence compatibility",
+      "source": "base category C object with an equivalence relation/congruence/quotient data",
+      "target": "quotient objects of C (regressive construction)",
+      "variance": "regressive covariant construction"
+    },
+    {
+      "accepted_declarations": [],
+      "disposition": "classified",
+      "formal_questions": [
+        "FQ-CONSTRUCTIONS-CLASSIFIERS"
+      ],
+      "hypotheses": "Actual realization maps/comparisons between presentation and intrinsic object; no ontology identification by label",
+      "loaded_classes": [
+        "sage.categories.realizations.RealizationsCategory"
+      ],
+      "name": "Realizations",
+      "next_use": "use presentation-specific computation, then transport result via selected comparisons",
+      "parameters": "intrinsic object/category, presentation data, canonical comparison maps",
+      "reobservations": [],
+      "result_data": "realization object, canonical maps/isomorphisms to intrinsic object, compatibility laws",
+      "source": "intrinsic object/category with one or more selected realization presentations",
+      "target": "category of realizations of a base object/category",
+      "variance": "regressive covariant construction"
+    },
+    {
+      "accepted_declarations": [],
+      "disposition": "classified",
+      "formal_questions": [
+        "FQ-CONSTRUCTIONS-CLASSIFIERS"
+      ],
+      "hypotheses": "Graded/super structure and parity data with the specified Koszul sign convention; not an unsigned ordinary tensor fallback",
+      "loaded_classes": [
+        "sage.categories.signed_tensor.SignedTensorProductsCategory"
+      ],
+      "name": "SignedTensorProducts",
+      "next_use": "super/graded multiplication, exterior/tensor relations, characteristic-two boundaries; preserves sign law",
+      "parameters": "grading/parity, sign character, base category and tensor parameters",
+      "reobservations": [],
+      "result_data": "signed tensor object, bilinear/multilinear map, symmetry/braiding with parity sign, induced morphism action",
+      "source": "graded/super category C with declared parity/grading and sign rule",
+      "target": "signed tensor products/sign-twisted symmetric monoidal structure",
+      "variance": "covariant monoidal construction"
+    },
+    {
+      "accepted_declarations": [
+        {
+          "lines": "61-63,611",
+          "path": "LeanCategories/Catalogue/Semantics/Modules/Operations.lean",
+          "repository": "dzackgarza/lean-categories",
+          "revision": "ec1ca96e921ab09dd678e451b683c8420451768f",
+          "symbol": "subobjectsModulesForget, subobjectsModulesDomain"
+        }
+      ],
+      "disposition": "classified",
+      "formal_questions": [
+        "FQ-CONSTRUCTIONS-CLASSIFIERS"
+      ],
+      "hypotheses": "Actual monomorphism/inclusion with subobject structure; Sets().Facade() is realization evidence for Subobjects(Sets) compatibility, not an ontology identification",
+      "loaded_classes": [
+        "sage.categories.subobjects.SubobjectsCategory"
+      ],
+      "name": "Subobjects",
+      "next_use": "membership/containment of subobjects, image/kernel subobjects, subobject transport; preserve inclusion",
+      "parameters": "ambient object B, inclusion/mono map or subobject presentation",
+      "reobservations": [
+        "constructions.Sets_Facade",
+        "constructions.Subobjects_Sets"
+      ],
+      "result_data": "subobject object, mono inclusion into ambient, factorizations, pullback restrictions",
+      "source": "base category C object B and a monomorphism/subobject datum",
+      "target": "category of subobjects of C (regressive construction)",
+      "variance": "regressive covariant construction"
+    },
+    {
+      "accepted_declarations": [],
+      "disposition": "classified",
+      "formal_questions": [
+        "FQ-CONSTRUCTIONS-CLASSIFIERS"
+      ],
+      "hypotheses": "Actual subobject/quotient pair with compatible maps; subquotient is not merely a subset label",
+      "loaded_classes": [
+        "sage.categories.subquotients.SubquotientsCategory"
+      ],
+      "name": "Subquotients",
+      "next_use": "filtration/series, descent and induction; preserve both maps",
+      "parameters": "ambient object, subobject and quotient/congruence data, maps",
+      "reobservations": [
+        "constructions.Subobjects_Sets_supers"
+      ],
+      "result_data": "subquotient object and inclusion/projection/factorization maps",
+      "source": "base category C object with subobject/quotient data",
+      "target": "category of subquotients of C (regressive construction)",
+      "variance": "regressive covariant construction"
+    },
+    {
+      "accepted_declarations": [],
+      "disposition": "classified",
+      "formal_questions": [
+        "FQ-CONSTRUCTIONS-CLASSIFIERS"
+      ],
+      "hypotheses": "Actual Z/2 grading and compatible parity/symmetry structure; Supercommutative/Supercocommutative live on their exact hosts and are not generic aliases",
+      "loaded_classes": [
+        "sage.categories.super_modules.SuperModulesCategory"
+      ],
+      "name": "Super",
+      "next_use": "super algebras/coalgebras/modules, parity computations, exact-host properties; same-spelled properties elsewhere distinct",
+      "parameters": "base category, parity/grading, super tensor/commutativity data",
+      "reobservations": [
+        "constructions.exact_hosts.Supercommutative",
+        "constructions.exact_hosts.Supercocommutative"
+      ],
+      "result_data": "super object (even/odd pieces), parity projections, signed multiplication/braiding and compatible morphisms",
+      "source": "base category C with parity/grading by Z/2 and super symmetry structure",
+      "target": "super objects of C (covariant construction), with parity decomposition and super signs",
+      "variance": "covariant construction"
+    },
+    {
+      "accepted_declarations": [
+        {
+          "lines": "23-44,565-590",
+          "path": "LeanCategories/Catalogue/Semantics/Modules/Operations.lean",
+          "repository": "dzackgarza/lean-categories",
+          "revision": "ec1ca96e921ab09dd678e451b683c8420451768f",
+          "symbol": "module tensor/quotient interfaces"
+        }
+      ],
+      "disposition": "classified",
+      "formal_questions": [
+        "FQ-CONSTRUCTIONS-CLASSIFIERS"
+      ],
+      "hypotheses": "Actual monoidal structure (or relative tensor over a base ring with balanced actions); universal multilinear map is part of the structure",
+      "loaded_classes": [
+        "sage.categories.tensor.TensorProductsCategory"
+      ],
+      "name": "TensorProducts",
+      "next_use": "tensor-map continuations, base change, algebras/modules tensor; retain universal map and comparisons",
+      "parameters": "base ring/module parameters, tensor factors/arity, symmetry/braiding hypotheses",
+      "reobservations": [],
+      "result_data": "tensor object, universal bilinear/multilinear map, induced morphisms, associativity/symmetry/unit comparisons where declared",
+      "source": "monoidal/symmetric category or module category with base ring/actions",
+      "target": "tensor product objects of C (covariant construction)",
+      "variance": "covariant monoidal construction, functorial in factors (with symmetry for unordered factors)"
+    },
+    {
+      "accepted_declarations": [
+        {
+          "lines": "75-150,444-455",
+          "path": "LeanCategories/Catalogue/Semantics/Algebra/Series.lean",
+          "repository": "dzackgarza/lean-categories",
+          "revision": "ec1ca96e921ab09dd678e451b683c8420451768f",
+          "symbol": "HausdorffTopologicalMonoids and forgetful functor"
+        }
+      ],
+      "disposition": "classified",
+      "formal_questions": [
+        "FQ-CONSTRUCTIONS-CLASSIFIERS"
+      ],
+      "hypotheses": "Actual topology (open sets/closure/interior axioms) compatible with C structure; topological space structure is not a metric or scheme by name",
+      "loaded_classes": [
+        "sage.categories.topological_spaces.TopologicalSpacesCategory"
+      ],
+      "name": "Topological",
+      "next_use": "continuity, limits/products/final topology; algorithm requires topology lift; metric and topology distinct structures",
+      "parameters": "base category/underlying structure, topology/open sets or neighborhood basis parameters",
+      "reobservations": [],
+      "result_data": "selected topology lift, continuous morphisms, constructions/limits respecting topology where declared",
+      "source": "underlying object X in C with selected topology/open-set structure",
+      "target": "topological objects of C (regressive construction)",
+      "variance": "regressive covariant construction"
+    },
+    {
+      "accepted_declarations": [],
+      "disposition": "classified",
+      "formal_questions": [
+        "FQ-CONSTRUCTIONS-CLASSIFIERS"
+      ],
+      "hypotheses": "Actual realization maps and comparison coherence; realizations are not identified with the intrinsic object by name",
+      "loaded_classes": [
+        "sage.categories.with_realizations.WithRealizationsCategory"
+      ],
+      "name": "WithRealizations",
+      "next_use": "compute in a realization and transport via comparison; retain selected maps",
+      "parameters": "intrinsic object, realization family/presentations, comparison maps",
+      "reobservations": [],
+      "result_data": "realization category/object with selected comparisons between realizations",
+      "source": "intrinsic object/category with multiple selected realizations/presentations",
+      "target": "category carrying its realizations and comparisons",
+      "variance": "regressive covariant construction"
+    }
+  ],
+  "schema": 1,
+  "source_snapshot": "sage-11.0.beta5-de9e0b233fe5",
+  "tuple": {
+    "installed_root": "/sage/.venv/lib/python3.14/site-packages/sage",
+    "interpreter": "/sage/.venv/bin/python3",
+    "python": "3.14.10",
+    "sage_version": "11.0.beta5",
+    "source_revision": "de9e0b233fe5abb0a4f885e28ea1f4dc2b3e1d08"
+  }
+}

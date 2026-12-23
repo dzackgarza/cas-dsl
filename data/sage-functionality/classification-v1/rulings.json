@@ -1,0 +1,678 @@
+{
+  "inventory_snapshot": "sage-11.0.beta5-de9e0b233fe5",
+  "lean_categories_revision": "ec1ca96e921ab09dd678e451b683c8420451768f",
+  "rulings": [
+    {
+      "accepted_declarations": [
+        {
+          "lines": "28-34",
+          "note": "The underlying Core(Type) cardinality functor",
+          "path": "LeanCategories/Foundation/Cardinality.lean",
+          "repository": "dzackgarza/lean-categories",
+          "revision": "ec1ca96e921ab09dd678e451b683c8420451768f",
+          "symbol": "LeanCategories.Foundation.cardinality"
+        },
+        {
+          "lines": "81-87",
+          "path": "LeanCategories/Catalogue/Semantics/Foundation/Cardinality.lean",
+          "repository": "dzackgarza/lean-categories",
+          "revision": "ec1ca96e921ab09dd678e451b683c8420451768f",
+          "symbol": "CasCatalogue.Foundation.Cardinality.setsCardinality"
+        },
+        {
+          "lines": "155-174",
+          "path": "LeanCategories/Catalogue/Semantics/Foundation/Cardinality.lean",
+          "repository": "dzackgarza/lean-categories",
+          "revision": "ec1ca96e921ab09dd678e451b683c8420451768f",
+          "symbol": "normalized_registry .functor FunctorId.setsCardinality; normalized_registry .method meth.cardinality"
+        },
+        {
+          "lines": "529-536",
+          "note": "Only named underlying/forgetful routes inherit methods; parameter projections do not.",
+          "path": "LeanCategories/Catalogue/Registry/Entry.lean",
+          "repository": "dzackgarza/lean-categories",
+          "revision": "ec1ca96e921ab09dd678e451b683c8420451768f",
+          "symbol": "FunctorEntry.structural"
+        }
+      ],
+      "classification": {
+        "many_to_many": "Many Sage .cardinality entry points realize this one operation on their supported fragments; no per-category primitive owner is created.",
+        "next_use": "Cardinal arithmetic/comparison and finite/countable admission; does not supply a ranking",
+        "owner_operation": "fun.sets.cardinality / meth.cardinality",
+        "result_data": "A cardinal object; no chosen enumeration",
+        "source_target": "Core(Set) -> Discrete(Card)"
+      },
+      "correspondence_operations": [
+        "op.core_set_cardinality"
+      ],
+      "evidence": [
+        {
+          "description": "Pinned Sage 11.0.beta5: Set(GF(2)) -> 2, VectorSpace(GF(2),3) -> 8 and Set(VectorSpace(...)) -> 8; finite Z/6 module rank 2 -> 36; free ZZ module -> +Infinity; FiniteEnumeratedSet -> 2.",
+          "kind": "sage_observation",
+          "locator": "data/sage-functionality/classification-v1/observations.json#cardinality"
+        },
+        {
+          "description": "Multiple source entry points with one mathematical operation; each row is retained under its stable inventory ID in callable-correspondences.json.",
+          "kind": "sage_source",
+          "locator": "sage/sets/set.py:666; sage/modules/free_module.py:2655; sage/categories/finite_groups.py:81; sage/categories/modules_with_basis.py:1192"
+        }
+      ],
+      "formal_questions": [
+        {
+          "claim": "Record explicit underlying-set functor routes for each structured category listed above so inheritance is checked at the owner rather than by name.",
+          "id": "FQ-UNDERLYING-OBJECT-FUNCTORS"
+        }
+      ],
+      "hypotheses": "A structured object X with its selected underlying-set functor U_C : C -> Sets. A Sage .cardinality() row is classified only for the input fragment where it actually computes the cardinality of U_C(X) (finite or selected infinite family).",
+      "id": "R21-CARDINALITY",
+      "issue": 21,
+      "statement": "Cardinality is the single mathematical operation card : Core(Sets) -> Disc(Card). Groups, modules, lattices and formed modules inherit this operation through their named underlying-set functor U; a Sage method .cardinality() is a fused realization of card o U on its supported fragment, never a new mathematical owner. The finite field F_2 specimen uses the actual object and its underlying-set projection: Set(GF(2)).cardinality() = 2, VectorSpace(GF(2), 3) cardinality = 2^3 = 8, and the same composite applies to finite modules and formed/lattice objects on the same object.",
+      "title": "Cardinality is one Core(Set) -> Disc(Card) operation inherited through the selected underlying-set functor"
+    },
+    {
+      "accepted_declarations": [
+        {
+          "lines": "65,565",
+          "path": "LeanCategories/Catalogue/Semantics/Modules/Operations.lean",
+          "repository": "dzackgarza/lean-categories",
+          "revision": "ec1ca96e921ab09dd678e451b683c8420451768f",
+          "symbol": "FunctorId.arrowsModulesCokernel; FunctorId.arrowsModulesCokernel registration"
+        },
+        {
+          "lines": "533",
+          "path": "LeanCategories/Catalogue/Semantics/Modules/Operations.lean",
+          "repository": "dzackgarza/lean-categories",
+          "revision": "ec1ca96e921ab09dd678e451b683c8420451768f",
+          "symbol": "CasCatalogue.Modules.Operations.cokernel_codomain_cardinality"
+        },
+        {
+          "lines": "28-40,82-103",
+          "note": "Selected enumeration index rows, distinct from morphism index.",
+          "path": "LeanCategories/Catalogue/Semantics/Foundation/Rankings.lean",
+          "repository": "dzackgarza/lean-categories",
+          "revision": "ec1ca96e921ab09dd678e451b683c8420451768f",
+          "symbol": "CasCatalogue.Foundation.Rankings.rankedFin / indexMap / nthMap"
+        },
+        {
+          "lines": "127-170",
+          "path": "LeanCategories/Foundation/Sets.lean",
+          "repository": "dzackgarza/lean-categories",
+          "revision": "ec1ca96e921ab09dd678e451b683c8420451768f",
+          "symbol": "RankingData (rank, unrank, indexOf, nth, le)"
+        }
+      ],
+      "classification": {
+        "next_use": "index of identity is 1, zero map has |N| when finite, nontrivial finite cokernel; relative index cannot be used as morphism index off its fragment",
+        "owner_operation": "morphism-index composite (coker, U, cardinality)",
+        "result_data": "cardinal of coker f; separate from a selected enumeration index",
+        "source_target": "admissible module maps -> Card when finite"
+      },
+      "correspondence_operations": [
+        "op.morphism_index",
+        "op.enumeration_lookup_index",
+        "op.module_and_matrix_rank"
+      ],
+      "evidence": [
+        {
+          "description": "Pinned Sage: N.index_in(N)=1; diag(2,3) image index 6; A2_in_A1=12/7 and A1_in_A2=7/12 with discriminants 4 and 49/36; proper subspace of QQ^2 has index +Infinity; FiniteEnumeratedSets example rank(3)=2, rank(99)=None, unrank(99) raises ValueError; different enumerations of {1,2,3} give different ranks.",
+          "kind": "sage_observation",
+          "locator": "data/sage-functionality/classification-v1/observations.json#index"
+        },
+        {
+          "description": "Name collision rank: enumeration lookup alias, FreeModule_generic.rank method and free function rank(matrix/module) are distinct rows/operations.",
+          "kind": "sage_source",
+          "locator": "sage/categories/enumerated_sets.py:762,793; sage/modules/free_module.py:4005,3557; sage/misc/functional.py:1661"
+        },
+        {
+          "description": "The finite-cokernel index formulas are mathematically justified; the formal owner comparison is recorded as missing input rather than claimed as an accepted declaration.",
+          "kind": "formal_boundary",
+          "locator": "Mathlib Submodule.index/AddSubgroup.index convention comparison requested in FQ-MORPHISM-INDEX"
+        }
+      ],
+      "formal_questions": [
+        {
+          "claim": "Define the finite cokernel cardinality index operation and prove Mathlib-convention comparisons and identity/zero/nontrivial-cokernel equations.",
+          "id": "FQ-MORPHISM-INDEX"
+        }
+      ],
+      "hypotheses": "Morphism index requires a module map with finite cokernel (or handles infinite/undefined cases distinctly); enumeration index requires a chosen enumeration/presentation; relative index requires the same ambient vector space and base ring/containment hypotheses.",
+      "id": "R21-INDEX",
+      "issue": 21,
+      "statement": "For an admissible module map f : M -> N, morphism index is |coker f| when finite, obtained from the cokernel object, its underlying-set functor and cardinality. Enumeration lookup index is the rank/unrank supplied by a chosen enumeration (EnumeratedSets.ParentMethods.rank/unrank; default rank may return None). Sage FreeModule_generic_pid.index_in is a relative index of embedded free modules/PID lattices: it equals the morphism index only for contained equal-rank integral lattices, can return a non-integer ratio 12/7 for non-contained equal-rank lattices, and returns +Infinity for a proper subspace over a field. These are not interchangeable operations.",
+      "title": "Morphism index is finite cokernel cardinality; enumeration lookup and relative index are different operations"
+    },
+    {
+      "accepted_declarations": [
+        {
+          "lines": "82-100,336-370,549",
+          "path": "LeanCategories/Catalogue/Semantics/Algebra/Automorphisms.lean",
+          "repository": "dzackgarza/lean-categories",
+          "revision": "ec1ca96e921ab09dd678e451b683c8420451768f",
+          "symbol": "CasCatalogue.Algebra.Automorphisms.automorphisms (Aut : Core(C) -> Grp)"
+        },
+        {
+          "lines": "44-82",
+          "path": "LeanCategories/Catalogue/Semantics/Algebra/AutomorphismArrows.lean",
+          "repository": "dzackgarza/lean-categories",
+          "revision": "ec1ca96e921ab09dd678e451b683c8420451768f",
+          "symbol": "forward, backward, forward_conjugate, backward_conjugate"
+        },
+        {
+          "lines": "42-45",
+          "path": "LeanCategories/Catalogue/Semantics/Foundation/CoreIsomorphisms.lean",
+          "repository": "dzackgarza/lean-categories",
+          "revision": "ec1ca96e921ab09dd678e451b683c8420451768f",
+          "symbol": "CasCatalogue.Foundation.CoreIsomorphisms.setsIso"
+        }
+      ],
+      "classification": {
+        "next_use": "conjugation, stabilizers, isometry group as Aut of the formed object",
+        "owner_operation": "Aut : Core(C) -> Grp and Isom(X,Y) bitorsor actions",
+        "result_data": "automorphism group, left/right actions, transporter classified by codomain side"
+      },
+      "correspondence_operations": [
+        "op.automorphism_group"
+      ],
+      "evidence": [
+        {
+          "description": "Asymmetric fixture X={0,1,2}, Y={a,b,c}, f:0->a,1->b,2->c, alpha=(1 2) in Aut(X), beta=(a b) in Aut(Y): left beta o f = {0->b,1->a,2->c} differs from right f o alpha = {0->a,1->c,2->b}; the actions commute, each has trivial stabilizer of f and orbit size 6.",
+          "kind": "fixture",
+          "locator": "data/sage-functionality/classification-v1/observations.json#aut_isom_bitorsor"
+        },
+        {
+          "description": "Sage QuadraticForm.automorphism_group is an automorphism/isometry group realization on the form presentation.",
+          "kind": "sage_source",
+          "locator": "sage/quadratic_forms/quadratic_form__automorphisms.py:288; sage/quadratic_forms/quadratic_form.py:465"
+        }
+      ],
+      "formal_questions": [
+        {
+          "claim": "Formalize the two commuting free/transitive Aut actions on Isom(X,Y) and distinguish the codomain-side transporter; O(L) is not a primitive node.",
+          "id": "FQ-ISOM-BITORSOR"
+        }
+      ],
+      "hypotheses": "X and Y are objects of a fixed category C; Isom(X,Y) is the set/object of isomorphisms; Aut(X) = Isom(X,X). The actions are on the actual isomorphism data, not on carriers or names.",
+      "id": "R21-AUT-ISOM",
+      "issue": 21,
+      "statement": "Aut(X) is the core automorphism-group functor and Isom(X,Y) (when inhabited) carries distinct left Aut(Y) postcomposition and right Aut(X) precomposition actions. The actions commute, each is free and transitive, and are not identified with one another; the historical Sage transporter was classified as codomain-side. O(L) is an automorphism group of a formed/lattice object, not a primitive node.",
+      "title": "Aut/Isom bitorsor actions and codomain-side transporter"
+    },
+    {
+      "accepted_declarations": [
+        {
+          "lines": "529-536",
+          "path": "LeanCategories/Catalogue/Registry/Entry.lean",
+          "repository": "dzackgarza/lean-categories",
+          "revision": "ec1ca96e921ab09dd678e451b683c8420451768f",
+          "symbol": "FunctorEntry.structural and its docstring distinguishing underlying/forgetful functors from parameter projections"
+        },
+        {
+          "lines": "59-61,401-414",
+          "path": "LeanCategories/Catalogue/Semantics/Foundation/PowerSets.lean",
+          "repository": "dzackgarza/lean-categories",
+          "revision": "ec1ca96e921ab09dd678e451b683c8420451768f",
+          "symbol": "FunctorId.booleanAlgebrasForget / linearOrdersForget / partialOrdersForget and registrations"
+        },
+        {
+          "lines": "45-48",
+          "path": "LeanCategories/Catalogue/Semantics/Lattices/Valued/Catalogue.lean",
+          "repository": "dzackgarza/lean-categories",
+          "revision": "ec1ca96e921ab09dd678e451b683c8420451768f",
+          "symbol": "FunctorId.latticeFormForget / integralLatticeForget"
+        },
+        {
+          "lines": "61",
+          "path": "LeanCategories/Catalogue/Semantics/Modules/Operations.lean",
+          "repository": "dzackgarza/lean-categories",
+          "revision": "ec1ca96e921ab09dd678e451b683c8420451768f",
+          "symbol": "FunctorId.subobjectsModulesForget"
+        }
+      ],
+      "classification": {
+        "next_use": "inherited cardinality, membership, morphism transport and comparison cells",
+        "owner_operation": "named structural forgetful functors and their laws",
+        "result_data": "selected functor, object/morphism action, faithfulness/lifting status where established"
+      },
+      "correspondence_operations": [
+        "op.core_set_cardinality"
+      ],
+      "evidence": [
+        {
+          "description": "F_2 specimen checks the actual object via Set(GF(2)) and Set(VectorSpace(GF(2),3)), not a category name or test-side replacement.",
+          "kind": "formal_boundary",
+          "locator": "data/sage-functionality/classification-v1/observations.json#cardinality"
+        }
+      ],
+      "formal_questions": [
+        {
+          "claim": "Register the remaining named underlying-set routes and keep transport, lifting and faithfulness as separate claims.",
+          "id": "FQ-UNDERLYING-OBJECT-FUNCTORS"
+        }
+      ],
+      "hypotheses": "A structured category C with a declared structural functor U : C -> D; claims are checked at that declaration and its laws.",
+      "id": "R21-UNDERLYING-OBJECTS",
+      "issue": 21,
+      "statement": "Each structured category's underlying object is read through a specifically named forgetful functor. Transport along an isomorphism, (co)cartesian lifting along a structure map, and faithfulness of the forgetful functor are distinct mathematical claims; none is inferred from a same-named method, a class hierarchy edge, or an equal carrier. Parameter projections (fibre to base/value) are not underlying-set routes.",
+      "title": "Underlying objects are named forgetful functors; transport, lifting and faithfulness are distinct claims"
+    },
+    {
+      "accepted_declarations": [
+        {
+          "lines": "388-398",
+          "path": "LeanCategories/Modules/Bilinear/Valued/Fixed.lean",
+          "repository": "dzackgarza/lean-categories",
+          "revision": "ec1ca96e921ab09dd678e451b683c8420451768f",
+          "symbol": "IsLeftNondegenerate, IsRightNondegenerate, IsNondegenerate"
+        },
+        {
+          "lines": "109-118",
+          "path": "LeanCategories/Modules/Quadratic/Valued/Fixed.lean",
+          "repository": "dzackgarza/lean-categories",
+          "revision": "ec1ca96e921ab09dd678e451b683c8420451768f",
+          "symbol": "IsNondegenerate"
+        },
+        {
+          "lines": "32-38,91-120",
+          "path": "LeanCategories/Catalogue/Semantics/LatticeRefinements.lean",
+          "repository": "dzackgarza/lean-categories",
+          "revision": "ec1ca96e921ab09dd678e451b683c8420451768f",
+          "symbol": "Classifiers bilUnimodular / bilEven / bilFinite / bilFree and unimodularClassifierDeclaration"
+        },
+        {
+          "lines": "86-138",
+          "note": "Gram matrix is defined from the selected ordered basis/coordinate presentation.",
+          "path": "LeanCategories/Modules/Bilinear/Valued/Based.lean",
+          "repository": "dzackgarza/lean-categories",
+          "revision": "ec1ca96e921ab09dd678e451b683c8420451768f",
+          "symbol": "standardIso, standardForm, gramMatrix, gramMatrixFunctor"
+        },
+        {
+          "lines": "15-75",
+          "path": "LeanCategories/Catalogue/Semantics/Lattices/Valued/Expressions.lean",
+          "repository": "dzackgarza/lean-categories",
+          "revision": "ec1ca96e921ab09dd678e451b683c8420451768f",
+          "symbol": "UnimodularLattice, IntegralLattice, LatticeFormForget"
+        }
+      ],
+      "classification": {
+        "next_use": "isometries as automorphisms; discriminant/dual/quotient computations; no correctness from a bare numerical scalar",
+        "owner_operation": "intrinsic formed/lattice object; coordinate Gram matrix is presentation data; IsometryGroup = Aut of formed object",
+        "result_data": "intrinsic form/module plus selected ordered basis and Gram matrix; nondegeneracy/unimodularity classifiers"
+      },
+      "correspondence_operations": [
+        "op.form_gram_matrix",
+        "op.unimodular_lattice",
+        "op.automorphism_group"
+      ],
+      "evidence": [
+        {
+          "description": "Pinned Sage: IntegerLattice([[1,0],[0,1]]).is_unimodular() True, [[2,0],[0,3]] False with Gram [4 0;0 9]; same lattice with B and BU (det U=1) yields Gram [1 0;0 1] vs [2 1;1 1], same volume/discriminant; zero Gram form has det 0; Q1/Q2 diagonal quadratic forms have different ordered Gram matrices and automorphism group order 4.",
+          "kind": "sage_observation",
+          "locator": "data/sage-functionality/classification-v1/observations.json#forms_lattices"
+        },
+        {
+          "description": "Sage is_unimodular uses volume==1 on an integer lattice; Gram_matrix is basis-dependent; automorphism_group returns matrix automorphisms of the form.",
+          "kind": "sage_source",
+          "locator": "sage/modules/free_module_integer.py:527; sage/quadratic_forms/quadratic_form.py:1187; sage/quadratic_forms/quadratic_form__automorphisms.py:288"
+        }
+      ],
+      "formal_questions": [
+        {
+          "claim": "General standard(R,n) with ordered coordinates replaces rank-two fixtures; coordinate order is tested at the constructor.",
+          "id": "FQ-STANDARD-R-N"
+        }
+      ],
+      "hypotheses": "Base ring/field, module/lattice carrier, bilinear or quadratic form, chosen ordered basis for a coordinate Gram matrix; symmetries/nondegeneracy declared per side where relevant.",
+      "id": "R21-FORMS-LATTICES",
+      "issue": 21,
+      "statement": "Nondegeneracy (trivial left/right radical or bijective adjoint on the declared side) and unimodularity (perfectness/integral duality degree) are distinct properties. A Gram matrix requires an explicitly ordered basis/presentation; changing the ordered basis changes the matrix by congruence and does not change the intrinsic object or its discriminant. An isometry group is the automorphism group of the formed/lattice object, not a separate primitive node.",
+      "title": "Forms and lattices: nondegenerate is not unimodular; Gram matrices require an ordered basis; isometry group is Aut"
+    },
+    {
+      "accepted_declarations": [
+        {
+          "lines": "53-89",
+          "path": "LeanCategories/CategoryTheory/OneCat/Classifier.lean",
+          "repository": "dzackgarza/lean-categories",
+          "revision": "ec1ca96e921ab09dd678e451b683c8420451768f",
+          "symbol": "Classifier, Classifier.ofProperty, IsProperty, IsStructure"
+        },
+        {
+          "lines": "16-39",
+          "path": "LeanCategories/Catalogue/Semantics/Foundation/Finiteness.lean",
+          "repository": "dzackgarza/lean-categories",
+          "revision": "ec1ca96e921ab09dd678e451b683c8420451768f",
+          "symbol": "ClassifierId.setsFinite / prop.is_finite"
+        },
+        {
+          "lines": "35-65,127-309",
+          "path": "LeanCategories/Foundation/Sets.lean",
+          "repository": "dzackgarza/lean-categories",
+          "revision": "ec1ca96e921ab09dd678e451b683c8420451768f",
+          "symbol": "CountableSetCat, EnumeratedSetCat, RankingData, toEncodableFin/Nat"
+        },
+        {
+          "lines": "13-14",
+          "path": "LeanCategories/Catalogue/Semantics/Foundation/Expressions.lean",
+          "repository": "dzackgarza/lean-categories",
+          "revision": "ec1ca96e921ab09dd678e451b683c8420451768f",
+          "symbol": "CountableSets = .classifierTotal setsCountable; EnumeratedSets = .classifierTotal setsEnumerated"
+        },
+        {
+          "lines": "26-41,109-186",
+          "path": "LeanCategories/Catalogue/Semantics/Foundation/CatalogueRegistration.lean",
+          "repository": "dzackgarza/lean-categories",
+          "revision": "ec1ca96e921ab09dd678e451b683c8420451768f",
+          "symbol": "classifier registrations for setsFinite / setsCountable / setsEnumerated and finite/enumerated-to-countable functors"
+        }
+      ],
+      "classification": {
+        "next_use": "ranking/nth only where presentation selected; cardinality/property do not choose a ranking; standard(R,n) constructor carries ordered parameters",
+        "owner_operation": "clf.sets.finite, clf.sets.countable (properties); EnumeratedSets / RankingData / Encodable (selected presentations)",
+        "result_data": "property witness vs chosen encoding/ranking with index/nth/order maps"
+      },
+      "correspondence_operations": [
+        "op.enumeration_lookup_index",
+        "op.properties_finite"
+      ],
+      "evidence": [
+        {
+          "description": "FiniteEnumeratedSet([3,1,2]) and FiniteEnumeratedSet([1,2,3]) have different lists and different rank values for the same elements; rank can be None; unrank out of range raises ValueError.",
+          "kind": "sage_observation",
+          "locator": "data/sage-functionality/classification-v1/observations.json#index.enum_presentation_ranks"
+        },
+        {
+          "description": "Sage pinned source has Sets().Finite() and Sets().Enumerated() as distinct axioms/categories, Finite is not a subcategory of Enumerated, and has no Sets().Countable() method (recorded Sage discrepancy; formal owner has the countability classifier).",
+          "kind": "sage_observation",
+          "locator": "data/sage-functionality/classification-v1/observations.json#module_neighbourhood.categories_basic"
+        },
+        {
+          "description": "Ordered basis changes Gram matrix while preserving intrinsic lattice/discriminant.",
+          "kind": "sage_observation",
+          "locator": "data/sage-functionality/classification-v1/observations.json#forms_lattices.ordered_basis_grams"
+        }
+      ],
+      "formal_questions": [
+        {
+          "claim": "General standard(R,n) replaces rankTwo; coordinate order tested at the constructor.",
+          "id": "FQ-STANDARD-R-N"
+        }
+      ],
+      "hypotheses": "Property classifiers use the full-subcategory/subobject property shadow; presentations carry their chosen encoding/ranking data and actual inverse law (decode2/realized positions where needed).",
+      "id": "R21-PROPERTIES-PRESENTATIONS",
+      "issue": 21,
+      "statement": "Finiteness and countability are property classifiers on sets (fibres are proposition-valued up to isomorphism). An enumerated set/FinEnum, an Encodable/AAC encoding, or a ranking are chosen presentations: they select an encoding/index map with actual data and laws. A chosen enumeration is not required to construct a countable carrier, does not change cardinality, and different enumerations of the same carrier are different objects/structures. A general standard(R,n) replaces rankTwo and tests coordinate order at the constructor.",
+      "title": "Finite/Countable are properties; FinEnum/Encodable/ranking are chosen presentations"
+    },
+    {
+      "accepted_declarations": [
+        {
+          "lines": "533",
+          "note": "Example of a checked result relation that must be applied to the actual cokernel object.",
+          "path": "LeanCategories/Catalogue/Semantics/Modules/Operations.lean",
+          "repository": "dzackgarza/lean-categories",
+          "revision": "ec1ca96e921ab09dd678e451b683c8420451768f",
+          "symbol": "cokernel_codomain_cardinality"
+        },
+        {
+          "lines": "529-536",
+          "path": "LeanCategories/Catalogue/Registry/Entry.lean",
+          "repository": "dzackgarza/lean-categories",
+          "revision": "ec1ca96e921ab09dd678e451b683c8420451768f",
+          "symbol": "FunctorEntry.structural docstring rejecting parameter projection as method inheritance"
+        }
+      ],
+      "classification": {
+        "next_use": "defect attribution distinguishes missing definition, inexpressible operation, missing realization and wrong result",
+        "owner_operation": "operation identity plus supported input fragment",
+        "result_data": "typed result and continuations; scalar-only answers insufficient for stronger claims"
+      },
+      "correspondence_operations": [
+        "op.morphism_index"
+      ],
+      "evidence": [
+        {
+          "description": "Named negative controls: relative index 12/7 is not a cardinal; FiniteEnumeratedSet ranks differ under re-enumeration; Q1/Q2 Gram matrices differ under coordinate order; candidate source rows retain non-construction dispositions.",
+          "kind": "fixture",
+          "locator": "data/sage-functionality/classification-v1/fixtures.json#assertions"
+        }
+      ],
+      "formal_questions": [],
+      "hypotheses": "The fixed question/operation and admissible input fragment are known; compare via actual typed result and defining data, not printed names or scalar equality alone.",
+      "id": "R21-WRONG-OPERATION",
+      "issue": 21,
+      "statement": "Classification is by the selected mathematical operation, domain, parameters and result data. A numerically correct scalar obtained through a different operation or composite (e.g. relative index for cokernel cardinality off its contained-lattice fragment, a test-side cardinality call instead of the object's underlying-set projection, or class-name search instead of source evidence) is a defect. Alternative algorithms realizing the same fixed operation on the same fragment need no new operation/comparison; record the supported input fragment and result relation.",
+      "title": "A numerically right answer through the wrong operation is a defect; alternative algorithms need no new comparison"
+    },
+    {
+      "accepted_declarations": [
+        {
+          "lines": "26-57",
+          "note": "Defines coefficient-sum augmentation and ideal; does not by itself state the adjunction or recognition theorem.",
+          "path": "LeanCategories/Algebra/MonoidAlgebra.lean",
+          "repository": "dzackgarza/lean-categories",
+          "revision": "ec1ca96e921ab09dd678e451b683c8420451768f",
+          "symbol": "MonoidAlgebra.augmentation, augmentation_single, augmentationIdeal"
+        },
+        {
+          "lines": "16-84",
+          "note": "This is the commutative K-algebra category family, distinct from Sage C.Algebras(R) free linearization.",
+          "path": "LeanCategories/Catalogue/Semantics/Algebra/Algebras.lean",
+          "repository": "dzackgarza/lean-categories",
+          "revision": "ec1ca96e921ab09dd678e451b683c8420451768f",
+          "symbol": "AlgebrasExpr / algebrasCategory (coslice K \u2193 CommRing) and algebrasForget"
+        },
+        {
+          "lines": "349-371",
+          "note": "No monoid-algebra recognition theorem is in this file.",
+          "path": "LeanCategories/Catalogue/Semantics/Algebra/Automorphisms.lean",
+          "repository": "dzackgarza/lean-categories",
+          "revision": "ec1ca96e921ab09dd678e451b683c8420451768f",
+          "symbol": "Aut and units constructions only"
+        }
+      ],
+      "classification": {
+        "dotted_receiver": "Monoids.Algebras is a class receiver/functor-value constructor, not a parsed dotted string; Monoids().Algebras(QQ) is a category instance.",
+        "next_use": "coefficient inclusion, linear extension with colliding basis images, Hopf operations, transposes; recognition only under stated hypotheses",
+        "owner_operation": "free R-linearization functor R[-] (Algebras construction); monoid algebra R[-]: Mon -> Bialg_R; group-like adjunction/counit",
+        "parameters": "base ring R (preserved, not default ZZ); base category C and its multiplicative/additive port; monoid M",
+        "result_data": "free R-module with basis C, multiplication from C, unit, bialgebra coproduct/counit on monoid basis, augmentation, group-like unit/counit and transposes"
+      },
+      "correspondence_operations": [
+        "op.algebra_functor_value"
+      ],
+      "evidence": [
+        {
+          "description": "Sage defines AlgebraFunctor/AlgebrasCategory as the free algebra functorial construction; the source explicitly notes Sets().example().algebra(QQ) is in Sets.Algebras(QQ) but not in Algebras(QQ).",
+          "kind": "sage_source",
+          "locator": "sage/categories/algebra_functor.py:467-490,640-668; sage/categories/monoids.py:484-529; sage/categories/algebra_functor.py:92-110"
+        },
+        {
+          "description": "Pinned Sage: Monoids().Algebras(QQ) is a category with super categories BialgebrasWithBasis, Semigroups.Algebras, Magmas.Unital.Algebras; Sets().Algebras(QQ) has VectorSpaces.WithBasis super and its example is not in Algebras(QQ); MonoidAlgebras(QQ) is identical to Monoids().Algebras(QQ); Algebras(QQ) differs from UnitalAlgebras(QQ) and AssociativeAlgebras(QQ) (not a subcategory relation).",
+          "kind": "sage_observation",
+          "locator": "data/sage-functionality/classification-v1/observations.json#constructions"
+        },
+        {
+          "description": "Over R=F2xF2 with e=(1,0), f=(0,1) and C2={1,t}, x=e[1]+f[t] is group-like and not a basis element; [x]-e[[1]]-f[[t]] lies in ker c_B, so the evaluation counit is not an isomorphism. Over a nonzero commutative ring with no nontrivial idempotents, group-like coefficient equations force exactly one coefficient to be 1.",
+          "kind": "mathematical_proof",
+          "locator": "observations.constructions.monoid_algebra_counterexample"
+        }
+      ],
+      "formal_questions": [
+        {
+          "claim": "State existence of the monoid-algebra functor/adjunction separately from essential-image recognition with connected/no-extra-idempotent nonzero R hypotheses and the F2xF2 separating counterexample.",
+          "id": "FQ-MONOID-ALGEBRA-RECOGNITION"
+        }
+      ],
+      "hypotheses": "C a concrete category with multiplicative or additive structure and R a coefficient ring; object C.Algebras(R) is the free R-module on C with induced structure; monoid-algebra recognition needs nonzero connected R (no nontrivial idempotents) and M a monoid (or group specialization).",
+      "id": "R23-ALGEBRAS-FUNCTOR",
+      "issue": 23,
+      "statement": "C.Algebras(R) in Sage is the free R-linearization / algebra functorial construction on a multiplicative or additive base category C (e.g. Monoids -> Bialg_R for monoid algebras), not the category Alg(C) of algebra objects in C and not the ordinary associative unital algebra category Algebras(R) over R. For monoids, the monoid-algebra functor R[-] : Mon -> Bialg_R and its group-like adjacency/counit exist generally; the stronger recognition of the essential image by the group-like adjunction/counit requires actual connected-base hypotheses (nonzero commutative R with no nontrivial idempotents), with integral domains as a specialization. Over disconnected R the counit can fail to be an isomorphism even though R[M] is in the essential image. Record the exact formal input FQ-MONOID-ALGEBRA-RECOGNITION rather than conflating existence and recognition.",
+      "title": "C.Algebras(R) is free R-linearization; Monoids.Algebras recognition distinguishes functor/adjunction existence from connected-base recognition"
+    },
+    {
+      "accepted_declarations": [
+        {
+          "lines": "53-125",
+          "path": "LeanCategories/CategoryTheory/OneCat/Classifier.lean",
+          "repository": "dzackgarza/lean-categories",
+          "revision": "ec1ca96e921ab09dd678e451b683c8420451768f",
+          "symbol": "Classifier, Classifier.forgetFunctor, IsProperty, IsStructure, isoOfIsProperty, eq_of_isStructure"
+        },
+        {
+          "lines": "83-93",
+          "path": "LeanCategories/Catalogue/Registry/Entry.lean",
+          "repository": "dzackgarza/lean-categories",
+          "revision": "ec1ca96e921ab09dd678e451b683c8420451768f",
+          "symbol": "LiftEntry and Certification of lifts"
+        }
+      ],
+      "classification": {
+        "next_use": "transport/lifting only under declared cartesian hypotheses; no algorithm from bare tag",
+        "owner_operation": "classifier total/forget plus lift/comparison data",
+        "result_data": "lift x~ and comparison p o x~ ~ x; property vs chosen structure distinguished"
+      },
+      "correspondence_operations": [],
+      "evidence": [
+        {
+          "description": "Sage Finite and Enumerated are distinct classifier/full-subcategory-like categories; Facade is framework bookkeeping rather than a mathematical property.",
+          "kind": "sage_observation",
+          "locator": "data/sage-functionality/classification-v1/observations.json#module_neighbourhood.categories_basic"
+        }
+      ],
+      "formal_questions": [
+        {
+          "claim": "Define lift/comparison data for a structure on a point and cartesian transport/lifting hypotheses at the classifier owner.",
+          "id": "FQ-CLASSIFIER-LIFT"
+        }
+      ],
+      "hypotheses": "Classifier p : E -> C over the host category C; point/object x; for structured classifications, actual lift and comparison.",
+      "id": "R23-CLASSIFIER-LIFT",
+      "issue": 23,
+      "statement": "A structure on an object x : 1 -> C is a lift x~ : 1 -> E of x to a classifier p : E -> C together with comparison p o x~ ~ x. A property-valued classifier has proposition-valued (or full-subcategory) fibre; a chosen structure retains actual lift/comparison/coherence data. Cartesian transport or lifting is claimed only when the required cartesian condition is established. Structured algorithms are unavailable without the lift; a tag, class name, or same-spelled property on another host does not supply it.",
+      "title": "Structures and construction objects are selected classifier lifts, not names or tags"
+    },
+    {
+      "accepted_declarations": [
+        {
+          "lines": "55-118",
+          "path": "LeanCategories/Modules/Total.lean",
+          "repository": "dzackgarza/lean-categories",
+          "revision": "ec1ca96e921ab09dd678e451b683c8420451768f",
+          "symbol": "ModulesOverRings.reindex, underlying_obj_reindex"
+        },
+        {
+          "lines": "90-121",
+          "path": "LeanCategories/Catalogue/Semantics/Modules/Operations.lean",
+          "repository": "dzackgarza/lean-categories",
+          "revision": "ec1ca96e921ab09dd678e451b683c8420451768f",
+          "symbol": "scalarAction, scalarAction_natural, scalarAction_reindex"
+        },
+        {
+          "lines": "20-35",
+          "path": "LeanCategories/Catalogue/Semantics/Algebra/Ports.lean",
+          "repository": "dzackgarza/lean-categories",
+          "revision": "ec1ca96e921ab09dd678e451b683c8420451768f",
+          "symbol": "additive versus multiplicative port discipline"
+        }
+      ],
+      "classification": {
+        "next_use": "no inference from hierarchy edge; reject parent lacking two-sided interface; twisted action not symmetric",
+        "owner_operation": "module/bimodule structure with base, port and symmetry; vector-space transport via comparison",
+        "parameters": "base ring preserved: VectorSpaces(QQ) keeps QQ; LeftModules(R) one-sided; Modules(R) and Bimodules(R,R) distinct rows",
+        "result_data": "selected actions, morphisms preserving the declared actions, comparison map for rational bimodule <-> vector space transport"
+      },
+      "correspondence_operations": [
+        "op.module_neighbourhood"
+      ],
+      "evidence": [
+        {
+          "description": "Pinned Sage: Modules(QQ) is VectorSpaces(QQ) with base_ring QQ; Modules(QQ, dispatch=False) has super Bimodules(QQ,QQ); Modules(ZZ).super_categories() is [Bimodules(ZZ,ZZ)]; LeftModules(ZZ).super_categories() is [CommutativeAdditiveGroups()]; FreeAlgebra(QQ,2) has x*y != y*x and MatrixSpace(QQ,2) has E12*E21 != E21*E12, and modules over each are represented by Bimodules(R,R); quadratic field QQ(i) has nonsymmetric right action x\u00b7s=x sigma(s) with i\u00b71=i != 1\u00b7i=-i.",
+          "kind": "sage_observation",
+          "locator": "data/sage-functionality/classification-v1/observations.json#module_neighbourhood"
+        },
+        {
+          "description": "Sage source explicitly warns that Modules over noncommutative rings is fuzzy, dispatches Modules(field) to VectorSpaces(field), and has LeftModules super CommutativeAdditiveGroups.",
+          "kind": "sage_source",
+          "locator": "sage/categories/modules.py:33-180; sage/categories/left_modules.py:16-49; sage/categories/bimodules.py; sage/categories/algebra_functor.py:92-133"
+        }
+      ],
+      "formal_questions": [
+        {
+          "claim": "State per-operation base/actions/symmetry/morphisms with no Modules(R)=Bimodules(R,R) hierarchy identity, one-sided LeftModules, field preservation and comparison-carrying rational bimodule transport.",
+          "id": "FQ-MODULE-NEIGHBOURHOOD"
+        }
+      ],
+      "hypotheses": "Ring R (not assumed commutative), base module M, declared left/right actions (one-sided or commuting), symmetry condition rx=xr only where explicitly satisfied; fields for vector-space specialization.",
+      "id": "R23-MODULE-NEIGHBOURHOOD",
+      "issue": 23,
+      "statement": "For modules, state the base ring, left/right actions, symmetry hypotheses and morphism conditions per operation. No Sage hierarchy edge gives Modules(R) = Bimodules(R,R); LeftModules(R) stays one-sided; VectorSpaces(QQ) preserves its field parameter QQ. Modules(QQ) is in fact dispatched by Sage to VectorSpaces(QQ), while Modules(QQ, dispatch=False) still has super category Bimodules(QQ,QQ); Bimodules(R,R) has the two one-sided super categories. A noncommutative ring with rs != sr must be handled only on a provider with the two-sided interface; a twisted bimodule over QQ(i) with right action x\u00b7s = x sigma(s) (sigma conjugation) is not symmetric: i\u00b71=i while 1\u00b7i=1\u00b7sigma(i)=-i. Rational bimodules are equivalent to rational vector spaces with a comparison map, but the transport is allowed only with that actual comparison (not by name equality).",
+      "title": "Module neighbourhood: base, actions, symmetry and morphisms per operation, with dotted receiver evidence"
+    },
+    {
+      "accepted_declarations": [
+        {
+          "lines": "28-39",
+          "path": "LeanCategories/Catalogue/Semantics/Foundation/Finiteness.lean",
+          "repository": "dzackgarza/lean-categories",
+          "revision": "ec1ca96e921ab09dd678e451b683c8420451768f",
+          "symbol": "prop.is_finite classifier on Sets"
+        },
+        {
+          "lines": "38,242-255",
+          "path": "LeanCategories/Modules/Mathlib.lean",
+          "repository": "dzackgarza/lean-categories",
+          "revision": "ec1ca96e921ab09dd678e451b683c8420451768f",
+          "symbol": "finiteRank (free with finite basis index, not Module.Finite)"
+        },
+        {
+          "lines": "172-174",
+          "path": "LeanCategories/Catalogue/Semantics/Foundation/Cardinality.lean",
+          "repository": "dzackgarza/lean-categories",
+          "revision": "ec1ca96e921ab09dd678e451b683c8420451768f",
+          "symbol": "meth.cardinality owner Sets"
+        }
+      ],
+      "classification": {
+        "next_use": "fixtures assert exact host and property distinctions; no weaker rehosting or name parsing",
+        "owner_operation": "property classifiers and construction categories on their declared hosts",
+        "result_data": "exact host category call, class/module, parent/super categories, and re-observed object membership/properties"
+      },
+      "correspondence_operations": [
+        "op.properties_finite",
+        "op.algebra_functor_value"
+      ],
+      "evidence": [
+        {
+          "description": "Pinned runtime exact hosts: Cellular -> sage.categories.finite_dimensional_algebras_with_basis.FiniteDimensionalAlgebrasWithBasis.Cellular; Stratified -> sage.categories.graded_lie_algebras.GradedLieAlgebras.Stratified; Supercocommutative -> sage.categories.coalgebras.Coalgebras.Super.Supercocommutative; Supercommutative -> sage.categories.supercommutative_algebras.SupercommutativeAlgebras (alias to Algebras(QQ).Super().Supercommutative()); WellGenerated -> sage.categories.finite_complex_reflection_groups.FiniteComplexReflectionGroups.WellGenerated; plus all re-observations listed in observations.constructions.",
+          "kind": "sage_observation",
+          "locator": "data/sage-functionality/classification-v1/observations.json#constructions"
+        },
+        {
+          "description": "Source declaration sites and docstrings establish the exact hosts and receiver semantics.",
+          "kind": "sage_source",
+          "locator": "sage/categories/finite_dimensional_algebras_with_basis.py:1571,2020; sage/categories/graded_lie_algebras.py:33-60; sage/categories/coalgebras.py:262-286; sage/categories/supercommutative_algebras.py:17-45; sage/categories/finite_complex_reflection_groups.py:85-142; sage/categories/unital_algebras.py:24-53; sage/categories/function_fields.py:19-75; sage/categories/groupoid.py:18-79; sage/categories/kahler_algebras.py:24-85; sage/categories/matrix_algebras.py:17-39; sage/categories/division_rings.py:16-80; sage/categories/sets_cat.py:266-330,521-560,803-842; sage/categories/objects.py:24-63; sage/categories/lattice_posets.py:124-140"
+        },
+        {
+          "description": "Same-spelled Algebra vs Algebras and Functor/Recognition distinctions are separated by the disconnected-ring counterexample.",
+          "kind": "math_counterexample",
+          "locator": "observations.constructions.monoid_algebra_counterexample"
+        }
+      ],
+      "formal_questions": [],
+      "hypotheses": "Pinned Sage 11.0.beta5 source revision de9e0b233fe5; exact host paths and category calls are recorded from source and runtime; formal host names must not substitute for the Sage receiver evidence.",
+      "id": "R23-EXACT-HOSTS-AND-REOBSERVATIONS",
+      "issue": 23,
+      "statement": "Same-spelled properties on different hosts are distinct. Dotted Sage names are receiver evidence and are never parsed. Exact hosts in the pinned source: Cellular on finite dimensional algebras with basis (AssociativeUnitalAlgebras(R).WithBasis.FiniteRank in formal/host terminology; Sage call Algebras(R).FiniteDimensional().WithBasis().Cellular()); Stratified on graded Lie algebras (LieAlgebras(R).Graded().Stratified()); Supercocommutative on super coalgebras (Coalgebras(R).Super().Supercocommutative()); Supercommutative on super algebras (Algebras(R).Super().Supercommutative()); WellGenerated on finite complex reflection groups (ComplexReflectionGroups().Finite().WellGenerated()). Other re-observations: UnitalAlgebras(R) is nonassociative unital, not a subcategory of Algebras(R) (Algebras is a subcategory of UnitalAlgebras); FunctionFields has constant field QQ and no Sage transcendence_degree method although FunctionField(QQ,'t') is rational in one variable; Groupoid(G) is a parameterized category with underlying set G and super Sets, not a group category; KahlerAlgebras(R) is finite-dimensional graded algebras with basis plus Kahler package; MatrixAlgebras(R) is a plain category with super Algebras(R), and a MatrixSpace object is in Algebras(R) but not in MatrixAlgebras(R) (property vs presentation vs dimension distinction); DivisionRings() is Rings().Division() and Finite() equals Fields().Finite() by Wedderburn; order-distributivity on lattice posets is distinct from two-operation distributivity (Magmas & AdditiveMagmas).Distributive(); FiniteDimensional on modules is module-relative finite rank (not a property of the underlying set), and Monoids.Algebras is a functor value/class receiver, never parsed from a dotted name.",
+      "title": "Same-spelled properties on different hosts; exact hosts and dotted-name re-observations"
+    }
+  ],
+  "schema": 1,
+  "tuple": {
+    "installed_root": "/sage/.venv/lib/python3.14/site-packages/sage",
+    "interpreter": "/sage/.venv/bin/python3",
+    "python": "3.14.10",
+    "sage_version": "11.0.beta5",
+    "source_revision": "de9e0b233fe5abb0a4f885e28ea1f4dc2b3e1d08"
+  }
+}

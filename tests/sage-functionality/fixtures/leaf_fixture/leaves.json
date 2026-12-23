@@ -1,0 +1,9 @@
+{
+  "backends": [
+    {
+      "name": "sage",
+      "command": "python3",
+      "args": ["backends/sage_backend.py"]
+    }
+  ]
+}

@@ -1,0 +1,536 @@
+{
+  "inventory_snapshot": "sage-11.0.beta5-de9e0b233fe5",
+  "many_to_many": true,
+  "operation_identity_rule": "Relations use stable source IDs and explicit supported fragments; name equality never merges rows and no category bijection is asserted.",
+  "operations": {
+    "op.algebra_functor_value": {
+      "accepted_declarations": [
+        {
+          "lines": "26-57",
+          "path": "LeanCategories/Algebra/MonoidAlgebra.lean",
+          "repository": "dzackgarza/lean-categories",
+          "revision": "ec1ca96e921ab09dd678e451b683c8420451768f",
+          "symbol": "augmentation, augmentationIdeal"
+        }
+      ],
+      "callables": [
+        {
+          "disposition": "fused-realization",
+          "kind": "constructor",
+          "line": 640,
+          "module": "sage.categories.algebra_functor",
+          "note": "Functorial construction category C.Algebras(R); receiver class.",
+          "qualified_binding": "AlgebrasCategory",
+          "source_id": "533bfc9c5070f316fa398bd547cdac4a2a668752b9c9ccc6b62cbbe3d27d1a22",
+          "source_path": "sage/categories/algebra_functor.py",
+          "supported_input_fragment": "base category C with additive or multiplicative structure and coefficient ring R"
+        },
+        {
+          "disposition": "fused-realization",
+          "kind": "constructor",
+          "line": 467,
+          "module": "sage.categories.algebra_functor",
+          "note": "AlgebraFunctor creates the free R-linearization; receiver/functor value.",
+          "qualified_binding": "AlgebraFunctor",
+          "source_id": "8fcbe1b4c2fcff5e0bb04bf5abc19e2964b57a4edac4d05588425bfbed890355",
+          "source_path": "sage/categories/algebra_functor.py",
+          "supported_input_fragment": "fixed ring R; object G in C"
+        },
+        {
+          "disposition": "fused-realization",
+          "kind": "constructor",
+          "line": 484,
+          "module": "sage.categories.monoids",
+          "note": "Dotted name receiver evidence; class receiver / functor value, never parsed.",
+          "qualified_binding": "Monoids.Algebras",
+          "source_id": "8a07819f31323a568dc9993c4449b3e76475ac42a8751c6d6278c57574d880a6",
+          "source_path": "sage/categories/monoids.py",
+          "supported_input_fragment": "Monoids category and base ring R; monoid algebra bialgebra"
+        },
+        {
+          "disposition": "compatibility-only",
+          "kind": "method",
+          "line": 506,
+          "module": "sage.categories.monoids",
+          "note": "Convenience property test; not the algebra construction.",
+          "qualified_binding": "Monoids.Algebras.ParentMethods.is_field",
+          "source_id": "217796b46a3a0354e121450472d6f73cc5a71f15f821aff50cf85a5ad8796f18",
+          "source_path": "sage/categories/monoids.py",
+          "supported_input_fragment": "monoid algebra over a field with basis cardinality one"
+        }
+      ],
+      "evidence": [],
+      "formal_questions": [
+        "FQ-MONOID-ALGEBRA-RECOGNITION"
+      ],
+      "id": "op.algebra_functor_value",
+      "owner": "AlgebrasCategory / MonoidAlgebra formal owner",
+      "statement": "Free R-linearization / algebra functor value C.Algebras(R), including monoid algebra Bialg_R and its group-like adjunction; not Alg(C) and not ordinary Algebras(R)."
+    },
+    "op.automorphism_group": {
+      "accepted_declarations": [
+        {
+          "lines": "82-100,549",
+          "path": "LeanCategories/Catalogue/Semantics/Algebra/Automorphisms.lean",
+          "repository": "dzackgarza/lean-categories",
+          "revision": "ec1ca96e921ab09dd678e451b683c8420451768f",
+          "symbol": "automorphisms (Aut)"
+        }
+      ],
+      "callables": [
+        {
+          "disposition": "fused-realization",
+          "kind": "lazy-binding",
+          "line": 465,
+          "module": "sage.quadratic_forms.quadratic_form",
+          "note": "Lazy binding to quadratic_form__automorphisms.automorphism_group.",
+          "qualified_binding": "QuadraticForm.automorphism_group",
+          "source_id": "56fde928952e0386611f8ebfdbe6c7a251314bf481045981e048bcc8868bd45c",
+          "source_path": "sage/quadratic_forms/quadratic_form.py",
+          "supported_input_fragment": "quadratic form with base ring/integral Gram form"
+        },
+        {
+          "disposition": "fused-realization",
+          "kind": "function",
+          "line": 288,
+          "module": "sage.quadratic_forms.quadratic_form__automorphisms",
+          "note": "Isometry group realized as matrix automorphism group.",
+          "qualified_binding": "automorphism_group",
+          "source_id": "d90101f08acb17cfecf6a7869b4fca9fe5658fdc3bdcd6c9edcd5ad4d42f32b4",
+          "source_path": "sage/quadratic_forms/quadratic_form__automorphisms.py",
+          "supported_input_fragment": "quadratic form; returns matrix group preserving form"
+        }
+      ],
+      "evidence": [],
+      "formal_questions": [
+        "FQ-ISOM-BITORSOR"
+      ],
+      "id": "op.automorphism_group",
+      "owner": "CasCatalogue.Algebra.Automorphisms.Aut",
+      "statement": "Automorphism/isometry group of an object; an isometry group is Aut of the formed/lattice object, not a primitive node."
+    },
+    "op.core_set_cardinality": {
+      "accepted_declarations": [
+        {
+          "lines": "81-87,172-174",
+          "path": "LeanCategories/Catalogue/Semantics/Foundation/Cardinality.lean",
+          "repository": "dzackgarza/lean-categories",
+          "revision": "ec1ca96e921ab09dd678e451b683c8420451768f",
+          "symbol": "setsCardinality; meth.cardinality"
+        }
+      ],
+      "callables": [
+        {
+          "disposition": "fused-realization",
+          "kind": "method",
+          "line": 666,
+          "module": "sage.sets.set",
+          "note": "Composite with underlying-set functor of Set_object.",
+          "qualified_binding": "Set_object.cardinality",
+          "source_id": "a6518117fff0214cc1bca790f434a5401c9b9d7e06acbdbda7c7765fad39aa5f",
+          "source_path": "sage/sets/set.py",
+          "supported_input_fragment": "finite or selected infinite set parent; calls underlying object's cardinality"
+        },
+        {
+          "disposition": "fused-realization",
+          "kind": "method",
+          "line": 2655,
+          "module": "sage.modules.free_module",
+          "note": "Cardinality of underlying set of free module; +Infinity does not determine the infinite cardinal in general.",
+          "qualified_binding": "FreeModule_generic.cardinality",
+          "source_id": "5515df07000ba2abc52e2d0688c5c93f4ef9a0b2f4b32369dd7599d9412cb78a",
+          "source_path": "sage/modules/free_module.py",
+          "supported_input_fragment": "free module over a finite or selected infinite base ring; rank finite"
+        },
+        {
+          "disposition": "fused-realization",
+          "kind": "method",
+          "line": 81,
+          "module": "sage.categories.finite_groups",
+          "note": "Underlying set cardinality on finite groups.",
+          "qualified_binding": "FiniteGroups.ParentMethods.cardinality",
+          "source_id": "1a823586b158c8506d4d3f85adac27a12f30c6de5c1d7b9faad4f023a3cea991",
+          "source_path": "sage/categories/finite_groups.py",
+          "supported_input_fragment": "finite group parent"
+        },
+        {
+          "disposition": "fused-realization",
+          "kind": "method",
+          "line": 1192,
+          "module": "sage.categories.modules_with_basis",
+          "note": "Underlying set cardinality; presentation basis is not a separate cardinal operation.",
+          "qualified_binding": "ModulesWithBasis.ParentMethods.cardinality",
+          "source_id": "d79cdc61d60c995213268a799af152e3bb60595ed74c4785d192fe8eccef39c6",
+          "source_path": "sage/categories/modules_with_basis.py",
+          "supported_input_fragment": "module with basis over finite base ring"
+        },
+        {
+          "disposition": "fused-realization",
+          "kind": "alias",
+          "line": 169,
+          "module": "sage.categories.finite_enumerated_sets",
+          "note": "Alias of _cardinality_from_iterator; property cardinality, not presentation choice.",
+          "qualified_binding": "FiniteEnumeratedSets.ParentMethods.cardinality",
+          "source_id": "ee639bd828c4b78066af9e5180c8447ce7d58e79ea5668311f28398227316f96",
+          "source_path": "sage/categories/finite_enumerated_sets.py",
+          "supported_input_fragment": "finite enumerated set; chosen enumeration only helps compute count"
+        }
+      ],
+      "evidence": [],
+      "formal_questions": [],
+      "id": "op.core_set_cardinality",
+      "owner": "LeanCategories.Foundation.cardinality / CasCatalogue.Foundation.Cardinality.setsCardinality",
+      "statement": "Cardinality card : Core(Sets) -> Disc(Card); structured categories inherit via their underlying-set functor."
+    },
+    "op.enumeration_lookup_index": {
+      "accepted_declarations": [
+        {
+          "lines": "28-40,82-160",
+          "path": "LeanCategories/Catalogue/Semantics/Foundation/Rankings.lean",
+          "repository": "dzackgarza/lean-categories",
+          "revision": "ec1ca96e921ab09dd678e451b683c8420451768f",
+          "symbol": "rankedFin, rankedCountable, indexMap, nthMap, leMap"
+        }
+      ],
+      "callables": [
+        {
+          "disposition": "fused-realization",
+          "kind": "alias",
+          "line": 793,
+          "module": "sage.categories.enumerated_sets",
+          "note": "Alias of _rank_from_iterator; does not require finite/injective enumeration in all cases.",
+          "qualified_binding": "EnumeratedSets.ParentMethods.rank",
+          "source_id": "bfb09fbce4cd8a9c85158351b461670537022e26a51401588b708ccdb44e4080",
+          "source_path": "sage/categories/enumerated_sets.py",
+          "supported_input_fragment": "enumerated set with selected iterator/enumeration; missing element may return None"
+        },
+        {
+          "disposition": "fused-realization",
+          "kind": "alias",
+          "line": 762,
+          "module": "sage.categories.enumerated_sets",
+          "note": "Alias of _unrank_from_iterator; uses selected enumeration.",
+          "qualified_binding": "EnumeratedSets.ParentMethods.unrank",
+          "source_id": "fef9b1496cf3cc6b960f5b70909cf5a715c5cb3e1350d6be62c6d475c594d7d9",
+          "source_path": "sage/categories/enumerated_sets.py",
+          "supported_input_fragment": "selected enumeration; index in 0..n-1 for finite set"
+        },
+        {
+          "disposition": "fused-realization",
+          "kind": "method",
+          "line": 725,
+          "module": "sage.categories.finite_enumerated_sets",
+          "note": "Selected presentation of product; not module/morphism index.",
+          "qualified_binding": "FiniteEnumeratedSets.CartesianProducts.ParentMethods.rank",
+          "source_id": "9143a01f937f4e627679581fcba76ca19a7cd67457b1f5bb1e78486bcb5a322d",
+          "source_path": "sage/categories/finite_enumerated_sets.py",
+          "supported_input_fragment": "finite enumerated Cartesian product with selected factor enumerations"
+        },
+        {
+          "disposition": "fused-realization",
+          "kind": "method",
+          "line": 780,
+          "module": "sage.categories.finite_enumerated_sets",
+          "note": "Inverse of selected product ranking.",
+          "qualified_binding": "FiniteEnumeratedSets.CartesianProducts.ParentMethods.unrank",
+          "source_id": "b01bcb20156773c0f6451b5bd8910a36ed5ad813c1ed401c12eb2a11f44b60d7",
+          "source_path": "sage/categories/finite_enumerated_sets.py",
+          "supported_input_fragment": "finite enumerated Cartesian product"
+        },
+        {
+          "disposition": "fused-realization",
+          "kind": "method",
+          "line": 259,
+          "module": "sage.sets.finite_enumerated_set",
+          "note": "Explicit selected enumeration.",
+          "qualified_binding": "FiniteEnumeratedSet.rank",
+          "source_id": "7a090fb855ad6ded01df5fc3ac9b19c7c36cfced9b813b733fa7f062a249d7f4",
+          "source_path": "sage/sets/finite_enumerated_set.py",
+          "supported_input_fragment": "finite set with explicit ordered list / chosen enumeration"
+        }
+      ],
+      "evidence": [],
+      "formal_questions": [],
+      "id": "op.enumeration_lookup_index",
+      "owner": "RankingData / EnumeratedSetCat.indexMap/nthMap",
+      "statement": "Rank/unrank lookup index from a chosen enumeration/presentation, not morphism index and not module rank."
+    },
+    "op.form_gram_matrix": {
+      "accepted_declarations": [
+        {
+          "lines": "86-138",
+          "path": "LeanCategories/Modules/Bilinear/Valued/Based.lean",
+          "repository": "dzackgarza/lean-categories",
+          "revision": "ec1ca96e921ab09dd678e451b683c8420451768f",
+          "symbol": "standardIso, standardForm, gramMatrix"
+        }
+      ],
+      "callables": [
+        {
+          "disposition": "presentation-data",
+          "kind": "method",
+          "line": 1187,
+          "module": "sage.quadratic_forms.quadratic_form",
+          "note": "Gram matrix is basis/coordinate dependent.",
+          "qualified_binding": "QuadraticForm.Gram_matrix",
+          "source_id": "8491432c3bb1f969be73c7a597fabddec8e900f5c405bffae45f346f1b512b56",
+          "source_path": "sage/quadratic_forms/quadratic_form.py",
+          "supported_input_fragment": "quadratic form whose doubled Hessian is integral over base ring; uses default ordered variables"
+        },
+        {
+          "disposition": "presentation-data",
+          "kind": "method",
+          "line": 1137,
+          "module": "sage.quadratic_forms.quadratic_form",
+          "note": "Hessian is 2*Gram; not intrinsic form.",
+          "qualified_binding": "QuadraticForm.Hessian_matrix",
+          "source_id": "9ac5b99efc2937df859d499357654967a2ea33e961bb2d0c5a3fb8fac1652c89",
+          "source_path": "sage/quadratic_forms/quadratic_form.py",
+          "supported_input_fragment": "quadratic form with ordered variables"
+        },
+        {
+          "disposition": "presentation-data",
+          "kind": "method",
+          "line": 3161,
+          "module": "sage.modules.free_module",
+          "note": "Depends on selected basis.",
+          "qualified_binding": "FreeModule_generic.gram_matrix",
+          "source_id": "4880e633460e551814dfd8c37b648c7cb2f38cdc3aae9cc1860d313453bea3a2",
+          "source_path": "sage/modules/free_module.py",
+          "supported_input_fragment": "free module with bilinear form and selected basis"
+        }
+      ],
+      "evidence": [],
+      "formal_questions": [
+        "FQ-STANDARD-R-N"
+      ],
+      "id": "op.form_gram_matrix",
+      "owner": "LeanCategories.Modules.Bilinear.Valued.Based.gramMatrix + quadratic fixed-value interface",
+      "statement": "Coordinate Gram matrix of a bilinear/quadratic form with respect to an explicitly ordered basis/presentation."
+    },
+    "op.module_and_matrix_rank": {
+      "accepted_declarations": [],
+      "callables": [
+        {
+          "disposition": "distinct-operation",
+          "kind": "method",
+          "line": 3557,
+          "module": "sage.modules.free_module",
+          "note": "Not enumeration rank.",
+          "qualified_binding": "FreeModule_generic.rank",
+          "source_id": "1405c311e2b4a3c17a261d7cc5290fcbaf73bf0273c048a5f429378566908680",
+          "source_path": "sage/modules/free_module.py",
+          "supported_input_fragment": "free module/vector space with basis; returns module rank"
+        },
+        {
+          "disposition": "distinct-operation",
+          "kind": "function",
+          "line": 1661,
+          "module": "sage.misc.functional",
+          "note": "Global free function with same name as enumeration rank.",
+          "qualified_binding": "rank",
+          "source_id": "92068e3abfc9cd87779bbb212ee2c2bbfe1a0226209970d328440d863aa0d53d",
+          "source_path": "sage/misc/functional.py",
+          "supported_input_fragment": "matrix/module-like objects with a rank method; dispatches to receiver"
+        },
+        {
+          "disposition": "distinct-operation",
+          "kind": "method",
+          "line": 1479,
+          "module": "sage.categories.modules_with_basis",
+          "note": "Module rank, not enumeration lookup.",
+          "qualified_binding": "ModulesWithBasis.ParentMethods.rank",
+          "source_id": "983c576d1b90e459e84aa14bb58631b93a651890ec74e403e95ee023a78c8e20",
+          "source_path": "sage/categories/modules_with_basis.py",
+          "supported_input_fragment": "module with basis; rank via basis cardinality"
+        }
+      ],
+      "evidence": [],
+      "formal_questions": [
+        "FQ-UNDERLYING-OBJECT-FUNCTORS"
+      ],
+      "id": "op.module_and_matrix_rank",
+      "owner": "lean-categories Modules rank/cardinality interface",
+      "statement": "Rank of a module/basis or matrix; shares the name rank with enumeration lookup but is a distinct operation and receiver."
+    },
+    "op.module_neighbourhood": {
+      "accepted_declarations": [],
+      "callables": [
+        {
+          "disposition": "receiver-evidence",
+          "kind": "constructor",
+          "line": 33,
+          "module": "sage.categories.modules",
+          "note": "Parameter-preserving; Modules(field) dispatches to VectorSpaces(field).",
+          "qualified_binding": "Modules",
+          "source_id": "6128d0f97944abea5bc9c8278063ef2b0616388e0908d4fadf307902406290d3",
+          "source_path": "sage/categories/modules.py",
+          "supported_input_fragment": "base ring R (commutative or not), dispatch field to VectorSpaces; left/right action assumptions"
+        },
+        {
+          "disposition": "receiver-evidence",
+          "kind": "constructor",
+          "line": 16,
+          "module": "sage.categories.left_modules",
+          "note": "Do not equate with Bimodules(R,R) or Modules(R).",
+          "qualified_binding": "LeftModules",
+          "source_id": "4319d96e782dfabcb36afac4e2efc7dd9da501e620ecb931753ff73c4730929e",
+          "source_path": "sage/categories/left_modules.py",
+          "supported_input_fragment": "base ring, one-sided left action only"
+        },
+        {
+          "disposition": "receiver-evidence",
+          "kind": "constructor",
+          "line": 24,
+          "module": "sage.categories.bimodules",
+          "note": "No hierarchy edge gives Modules(R) = Bimodules(R,R).",
+          "qualified_binding": "Bimodules",
+          "source_id": "603065d802d9ada33ada7a19bf5bcb8585d759859d9cc8fdd911cadede2c8a78",
+          "source_path": "sage/categories/bimodules.py",
+          "supported_input_fragment": "left ring R and right ring S; two-sided actions"
+        },
+        {
+          "disposition": "receiver-evidence",
+          "kind": "constructor",
+          "line": 27,
+          "module": "sage.categories.vector_spaces",
+          "note": "VectorSpaces(QQ) keeps QQ.",
+          "qualified_binding": "VectorSpaces",
+          "source_id": "29f0b5b4fb18549d12b81be46da65cc65f35d81d8178f29e4b4ba3c25b8b0dd7",
+          "source_path": "sage/categories/vector_spaces.py",
+          "supported_input_fragment": "field base, preserves base field QQ"
+        }
+      ],
+      "evidence": [],
+      "formal_questions": [
+        "FQ-MODULE-NEIGHBOURHOOD"
+      ],
+      "id": "op.module_neighbourhood",
+      "owner": "lean-categories modules family + FQ-MODULE-NEIGHBOURHOOD",
+      "statement": "Module/vector-space/bimodule categories and operations with base, action side, symmetry and morphism conditions."
+    },
+    "op.morphism_index": {
+      "accepted_declarations": [
+        {
+          "lines": "65,533,565",
+          "path": "LeanCategories/Catalogue/Semantics/Modules/Operations.lean",
+          "repository": "dzackgarza/lean-categories",
+          "revision": "ec1ca96e921ab09dd678e451b683c8420451768f",
+          "symbol": "arrowsModulesCokernel; cokernel_codomain_cardinality"
+        }
+      ],
+      "callables": [
+        {
+          "disposition": "not-morphism-index-off-fragment",
+          "kind": "method",
+          "line": 4005,
+          "module": "sage.modules.free_module",
+          "note": "Relative lattice index; must not be used as morphism index for arbitrary module maps.",
+          "qualified_binding": "FreeModule_generic_pid.index_in",
+          "source_id": "2cc64c14177baf1c3458a4db6cd1410bdb3a2c681fb8121ed72c43ff7de04bb1",
+          "source_path": "sage/modules/free_module.py",
+          "supported_input_fragment": "embedded free modules/lattices over same PID; equals quotient cardinality only when self is a contained equal-rank integral sublattice of other; non-contained inputs return rational ratio; proper field subspace returns +Infinity"
+        }
+      ],
+      "evidence": [],
+      "formal_questions": [
+        "FQ-MORPHISM-INDEX"
+      ],
+      "id": "op.morphism_index",
+      "owner": "lean-categories modules catalogue (formal question FQ-MORPHISM-INDEX)",
+      "statement": "Morphism index |coker f| for admissible module maps with finite cokernel; geometrically the same operation on lattices where finite. Relative index and enumeration index are not this operation."
+    },
+    "op.properties_finite": {
+      "accepted_declarations": [
+        {
+          "lines": "16-39",
+          "path": "LeanCategories/Catalogue/Semantics/Foundation/Finiteness.lean",
+          "repository": "dzackgarza/lean-categories",
+          "revision": "ec1ca96e921ab09dd678e451b683c8420451768f",
+          "symbol": "setsFinite; prop.is_finite"
+        }
+      ],
+      "callables": [
+        {
+          "disposition": "fused-realization",
+          "kind": "method",
+          "line": 58,
+          "module": "sage.categories.finite_sets",
+          "note": "Property test, not presentation.",
+          "qualified_binding": "FiniteSets.ParentMethods.is_finite",
+          "source_id": "34426118ed8ac2f4f9c71c18ce36b2c01ae763622b39e14e1c40c4dfc268aace",
+          "source_path": "sage/categories/finite_sets.py",
+          "supported_input_fragment": "finite set category; property is_finite True"
+        },
+        {
+          "disposition": "fused-realization",
+          "kind": "method",
+          "line": 1912,
+          "module": "sage.categories.sets_cat",
+          "note": "Property test.",
+          "qualified_binding": "Sets.Infinite.ParentMethods.is_finite",
+          "source_id": "fee9fe78eafe620634f3bab0f46a98cf9c2ec3dba5364c30970e2beb95ce470c",
+          "source_path": "sage/categories/sets_cat.py",
+          "supported_input_fragment": "infinite set category; property is_finite False"
+        },
+        {
+          "disposition": "fused-realization",
+          "kind": "method",
+          "line": 1234,
+          "module": "sage.categories.modules_with_basis",
+          "note": "Property test of underlying set; does not select enumeration.",
+          "qualified_binding": "ModulesWithBasis.ParentMethods.is_finite",
+          "source_id": "25eaa6aca64dd5cd3ea22213c75670eab5e9787b710cea034d17a58842a36ba9",
+          "source_path": "sage/categories/modules_with_basis.py",
+          "supported_input_fragment": "module with basis; finiteness depends on basis/ring cardinality"
+        }
+      ],
+      "evidence": [],
+      "formal_questions": [
+        "FQ-UNDERLYING-OBJECT-FUNCTORS"
+      ],
+      "id": "op.properties_finite",
+      "owner": "ClassifierId.setsFinite / prop.is_finite",
+      "statement": "Finiteness property classifier on sets/objects; distinct from an enumerated/encodable/ranking presentation. is_finite methods are fused tests of the property."
+    },
+    "op.unimodular_lattice": {
+      "accepted_declarations": [
+        {
+          "lines": "38,115-120",
+          "path": "LeanCategories/Catalogue/Semantics/LatticeRefinements.lean",
+          "repository": "dzackgarza/lean-categories",
+          "revision": "ec1ca96e921ab09dd678e451b683c8420451768f",
+          "symbol": "bilUnimodular; unimodularClassifierDeclaration"
+        }
+      ],
+      "callables": [
+        {
+          "disposition": "fused-realization",
+          "kind": "method",
+          "line": 527,
+          "module": "sage.modules.free_module_integer",
+          "note": "Volume-one check is a special lattice realization of unimodularity; nondegenerate is a separate property.",
+          "qualified_binding": "FreeModule_submodule_with_basis_integer.is_unimodular",
+          "source_id": "f6923675bfe8993feb23e1ca80428fa8619183dd72abf9e205421b45a6f521e7",
+          "source_path": "sage/modules/free_module_integer.py",
+          "supported_input_fragment": "integer lattice with selected basis; volume()==1"
+        }
+      ],
+      "evidence": [],
+      "formal_questions": [
+        "FQ-STANDARD-R-N"
+      ],
+      "id": "op.unimodular_lattice",
+      "owner": "lean-categories unimodular classifier / bilUnimodular",
+      "statement": "Unimodularity property of an integral lattice/form (perfect pairing/unit volume), distinct from nondegeneracy."
+    }
+  },
+  "schema": 1,
+  "tuple": {
+    "installed_root": "/sage/.venv/lib/python3.14/site-packages/sage",
+    "interpreter": "/sage/.venv/bin/python3",
+    "python": "3.14.10",
+    "sage_version": "11.0.beta5",
+    "source_revision": "de9e0b233fe5abb0a4f885e28ea1f4dc2b3e1d08"
+  }
+}
