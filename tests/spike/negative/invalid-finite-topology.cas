@@ -1,0 +1,2 @@
+let Y := Fin(3) in Sets
+let invalid := TopologicalSpace(Y, {({} in 𝒫(Y)), ({0} in 𝒫(Y)), ({1} in 𝒫(Y)), ({0,1,2} in 𝒫(Y))})

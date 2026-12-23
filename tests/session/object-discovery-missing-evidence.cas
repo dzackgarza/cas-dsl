@@ -1,6 +1,8 @@
--- FR-014 / #10: a checked rational point has no nonzero evidence merely
--- because its mathematical category is a field.
 context do
   let a in ℚ
+  inspect a
+  #explain_route (1/a in ℚ)
+  assume ha : a ≠ 0
+  inspect a
   #explain_route (1/a in ℚ)
 end

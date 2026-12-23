@@ -1,0 +1,133 @@
+let X := Fin(3) in Sets
+let Y := Fin(2) in Sets
+let f := {0 ↦ 0, 1 ↦ 1, 2 ↦ 0} : X → Y
+let g := {0 ↦ 1, 1 ↦ 0} : Y → Y
+let I := id(Sets)
+let P := «fun.sets.power_set»()
+let PX := view X along P
+let PY := view Y along P
+let pf := map f along P
+let pg := map g along P
+let pgf := map (g ∘ f) along P
+let pid := map id(X) along P
+let S := SingletonTransformation()
+let sx := component(S,X,[])
+let sy := component(S,Y,[])
+test endofunctors.action "Actual finite power action and functor laws":
+  assert |PX| = 8
+  assert |PY| = 4
+  assert pf({0,2} in PX) = {0} in PY
+  assert pgf = pg ∘ pf
+  assert pid = id(PX)
+  assert sx(2) = {2} in PX
+  assert pf ∘ sx = sy ∘ f
+let PP := P ∘ P
+let ppx := view X along PP
+let ppy := view Y along PP
+let ppf := map f along PP
+let s2 := HorizontalCompose(S,S)
+let s2x := component(s2,X,[])
+let s2y := component(s2,Y,[])
+let psx := map sx along P
+let sPX := component(S,PX,[])
+let t := map pf along P
+test endofunctors.horizontal "Horizontal composition uses both selected functors":
+  assert ppf = t
+  assert s2x = psx ∘ sx
+  assert s2x = sPX ∘ sx
+  assert ppf ∘ s2x = s2y ∘ f
+  assert s2x(2) = {{2}} in ppx
+  assert ppf({{0},{2}} in ppx) = {{0}} in ppy
+
+let A := Product(I,P)
+let F := A.obj()
+let FX := view X along F
+let FY := view Y along F
+let af := map f along F
+let a := A.leg(0)
+let b := A.leg(1)
+let ax := component(a,X,[])
+let ay := component(a,Y,[])
+let bx := component(b,X,[])
+let by := component(b,Y,[])
+let m := A.factor(id(I),S)
+let mx := component(m,X,[])
+let my := component(m,Y,[])
+test endofunctors.product "Pointwise cone, naturality and actual universal factor":
+  assert |FX| = 24
+  assert |FY| = 8
+  assert ay ∘ af = f ∘ ax
+  assert by ∘ af = pf ∘ bx
+  assert ax ∘ mx = id(X)
+  assert bx ∘ mx = sx
+  assert af ∘ mx = my ∘ f
+  assert component(b ∘ m,X,[]) = sx
+  assert component(A.factor(a,b),X,[]) = id(FX)
+
+let C := Coproduct(I,P)
+let G := C.obj()
+let GX := view X along G
+let GY := view Y along G
+let gf := map f along G
+let c := C.leg(0)
+let d := C.leg(1)
+let cx := component(c,X,[])
+let cy := component(c,Y,[])
+let dx := component(d,X,[])
+let dy := component(d,Y,[])
+let n := C.factor(S,id(P))
+let nx := component(n,X,[])
+let ny := component(n,Y,[])
+test endofunctors.coproduct "Pointwise cocone, naturality and actual universal factor":
+  assert |GX| = 11
+  assert |GY| = 6
+  assert gf ∘ cx = cy ∘ f
+  assert gf ∘ dx = dy ∘ pf
+  assert nx ∘ cx = sx
+  assert nx ∘ dx = id(PX)
+  assert pf ∘ nx = ny ∘ gf
+  assert component(n ∘ c,X,[]) = sx
+  assert component(C.factor(c,d),X,[]) = id(GX)
+
+let K := ConstantFunctor(Y)
+let KX := view X along K
+let KY := view Y along K
+test endofunctors.constant "A constant functor acts by the identity of the selected value":
+  assert KX = Y
+  assert KY = Y
+  assert (map f along K) = id(Y)
+
+let J := ProductExponentialAdjunction(Y)
+let M := J.left()
+let E := J.right()
+let e0 := {0 ↦ 0, 1 ↦ 1} : Y → Y
+let e1 := {0 ↦ 1, 1 ↦ 0} : Y → Y
+let H := E(Y)
+let h := {0 ↦ (e0 in H), 1 ↦ (e1 in H), 2 ↦ (e0 in H)} : X → H
+let k := J.untranspose(h)
+let cY := J.counit(Y)
+test endofunctors.exponential_adjunction "Actual currying, evaluation and both triangles":
+  assert |H| = 4
+  assert (E(g)(h(1)))(0) = 0
+  assert (E(g)(h(1)))(1) = 1
+  assert k((1,0) in M(X)) = 1
+  assert k((1,1) in M(X)) = 0
+  assert J.transpose(k) = h
+  assert J.untranspose(J.transpose(k)) = k
+  assert cY(((e1 in H),0) in M(H)) = 1
+  assert cY(((e1 in H),1) in M(H)) = 0
+  assert J.counit(M(X)) ∘ M(J.unit(X)) = id(M(X))
+  assert E(cY) ∘ J.unit(H) = id(H)
+
+
+let O := Product() in Fun(Sets,Sets)
+let Z := Coproduct() in Fun(Sets,Sets)
+let OF := O.obj()
+let ZF := Z.obj()
+let OX := view X along OF
+let ZX := view X along ZF
+test endofunctors.nullary "Pointwise terminal and initial functors retain their universal components":
+  assert |OX| = 1
+  assert |ZX| = 0
+  assert component(O.factor(O.obj()),X,[]) = id(OX)
+  assert component(Z.factor(Z.obj()),X,[]) = id(ZX)

@@ -39,3 +39,5 @@ test spike.F08.power_literal "Three independent binary choices in the explicit p
   assert |2^{1, 2, 3}| = 8
 test spike.F01.not_subset "One belongs to A and does not belong to B":
   assert (A ⊆ B) = false
+test spike.F15.unit_step "One leading term selects step one":
+  assert {1, ..., 4} = {1, 2, 3, 4} in 𝒫(ℤ)

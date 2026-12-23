@@ -1,0 +1,42 @@
+let T := {"t"}
+let Z := FreeAbelianGroup(T)
+let C2 := ZMod(2) in AbelianGroups
+let C4 := ZMod(4) in AbelianGroups
+let B := Coproduct(C2,Z)
+let j := B.leg(0)
+let k := B.leg(1)
+let t := FreeUnit(Z)("t")
+let a := j(1)
+let v := k(t)
+let U2 := UnderlyingSet(C2)
+let U4 := UnderlyingSet(C4)
+let f2graph := {0 ↦ 0, 1 ↦ 2} : U2 → U4
+let g2graph := {0 ↦ 0, 1 ↦ 0} : U2 → U4
+let f2 := GroupMap(C2,C4,f2graph) in Hom(C2,C4)
+let g2 := GroupMap(C2,C4,g2graph) in Hom(C2,C4)
+let fzgraph := {"t" ↦ 3} : T → U4
+let gzgraph := {"t" ↦ 1} : T → U4
+let fz := FreeTranspose(Z,C4,fzgraph)
+let gz := FreeTranspose(Z,C4,gzgraph)
+let f := B.factor(f2,fz)
+let g := B.factor(g2,gz)
+let E := Equalizer(f,g)
+let i := E.leg(0)
+let UB := UnderlyingSet(B.obj())
+let UZ := UnderlyingSet(Z)
+let hgraph := {"t" ↦ a · v} : T → UB
+let h := FreeTranspose(Z,B.obj(),hgraph)
+let d := E.factor(h)
+let pgraph := {0 ↦ t · t⁻¹, 1 ↦ t · t⁻¹} : U2 → UZ
+let p2 := GroupMap(C2,Z,pgraph) in Hom(C2,Z)
+let p := B.factor(p2,id(Z))
+let e := p ∘ i
+test abelian_equalizer.mixed "The equalizer is the graph of reduction modulo two, not the free summand or either kernel":
+  assert f ≠ g
+  assert f(a) ≠ g(a)
+  assert f(h(t)) = 1
+  assert g(h(t)) = 1
+  assert f ∘ i = g ∘ i
+  assert i ∘ d = h
+  assert e ∘ d = id(Z)
+  assert d ∘ e = id(E.obj())

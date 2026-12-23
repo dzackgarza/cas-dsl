@@ -29,3 +29,100 @@ test torsor.forward "The comparison acts by the given action":
   assert presentation(torsorIso)(a) = y
 test torsor.backward "The inverse is the actual transporter":
   assert inverse_presentation(torsorIso)(y) = a
+
+-- The cofree action must use right translation of arguments, not left
+-- translation or an inverse. An abelian source cannot distinguish all these.
+let H := Sym(3) in Groups
+let I := Fin(3) in Sets
+let sa := {0 ↦ 1, 1 ↦ 0, 2 ↦ 2} : I → I
+let sb := {0 ↦ 0, 1 ↦ 2, 2 ↦ 1} : I → I
+let ha := PermutationPoint(H,sa)
+let hb := PermutationPoint(H,sb)
+let he := ha · ha in H
+let hab := ha · hb in H
+let hba := hb · ha in H
+let hc := hab · ha in H
+let HX := RegularAction(H)
+let S := Fin(2) in Sets
+let sw := {0 ↦ 1, 1 ↦ 0} : S → S
+let J := FreeActionAdjunction(H)
+let Fr := J.left()
+let U := J.right()
+let FS := Fr(S)
+let kf := {0 ↦ ha, 1 ↦ hb} : S → U(HX)
+let u := J.untranspose(kf)
+let j := J.unit(S)
+let z := act(FS,hb,j(0))
+test free_action.actual_extension "Retain the actual unit and equivariant extension on the noncommuting regular action":
+  assert |U(FS)| = 12
+  assert U(u) ∘ j = kf
+  assert u(z) = hba in HX
+  assert u(act(FS,hb,j(1))) = he in HX
+  assert J.transpose(u) = kf
+  assert J.counit(FS) ∘ Fr(j) = id(FS)
+  assert U(J.counit(HX)) ∘ J.unit(U(HX)) = id(U(HX))
+  assert Fr(sw)(z) = act(FS,hb,j(1))
+  assert U(Fr(sw)) ∘ j = j ∘ sw
+let K := CofreeActionAdjunction(H)
+let V := K.left()
+let Co := K.right()
+let CS := Co(S)
+let kc := {he ↦ 0, ha ↦ 0, hb ↦ 0, hab ↦ 1, hba ↦ 0, hc ↦ 0} : V(HX) → S
+let v := K.transpose(kc)
+let t := v(he)
+let ev := K.counit(S)
+test cofree_action.actual_transpose "Evaluation of the actual cofree map separates the two multiplication orders":
+  assert |V(CS)| = 64
+  assert ev ∘ V(v) = kc
+  assert ev(act(CS,ha,act(CS,hb,t))) = 1
+  assert ev(act(CS,hb,act(CS,ha,t))) = 0
+  assert act(CS,ha,act(CS,hb,t)) = act(CS,hab,t)
+  assert K.untranspose(v) = kc
+  assert K.counit(V(HX)) ∘ V(K.unit(HX)) = id(V(HX))
+  assert Co(ev) ∘ K.unit(CS) = id(CS)
+  assert Co(sw) ∘ v = K.transpose(sw ∘ kc)
+  assert ev(act(CS,hab,Co(sw)(t))) = 0
+  assert ev(act(CS,hba,Co(sw)(t))) = 1
+
+let OJ := OrbitTrivialAdjunction(H)
+let O := OJ.left()
+let Tr := OJ.right()
+let OS := O(FS)
+let op := OJ.unit(FS).underlying()
+let om := O(Fr(sw))
+test orbit_action.actual_descent "The induced orbit map interchanges the selected two classes":
+  assert |OS| = 2
+  assert op(j(0)) ≠ op(j(1))
+  assert op(z) = op(j(0))
+  assert om(op(j(0))) = op(j(1))
+  assert om ∘ op = op ∘ U(Fr(sw))
+  assert OJ.untranspose(OJ.unit(FS)) = id(OS)
+  assert OJ.counit(OS) ∘ O(OJ.unit(FS)) = id(OS)
+  assert Tr(OJ.counit(S)) ∘ OJ.unit(Tr(S)) = id(Tr(S))
+let RJ := TrivialFixedAdjunction(H)
+let Tr2 := RJ.left()
+let Fix := RJ.right()
+let TS := Tr2(S)
+let XS := Fix(TS)
+let inc := RJ.counit(TS).underlying()
+let m := Fix(Tr2(sw))
+let p0 := RJ.unit(S)(0)
+let p1 := RJ.unit(S)(1)
+test fixed_action.actual_restriction "The induced fixed map is not the identity on the selected fixed object":
+  assert |XS| = 2
+  assert inc(p0) = 0
+  assert inc(p1) = 1
+  assert m(p0) = p1
+  assert inc ∘ m = Tr2(sw).underlying() ∘ inc
+  assert RJ.transpose(RJ.counit(TS)) = id(XS)
+  assert Fix(RJ.counit(TS)) ∘ RJ.unit(XS) = id(XS)
+  assert RJ.counit(TS) ∘ Tr2(RJ.unit(S)) = id(TS)
+
+let FX := Fix(CS)
+let fi := RJ.counit(CS).underlying()
+let fm := Fix(Co(sw))
+test fixed_action.proper_restriction "Cofree functions fixed by every translation are exactly the two constant functions":
+  assert |FX| = 2
+  assert fm ≠ id(FX)
+  assert fi ∘ fm = V(Co(sw)) ∘ fi
+  assert ev ∘ fi ∘ fm = sw ∘ ev ∘ fi

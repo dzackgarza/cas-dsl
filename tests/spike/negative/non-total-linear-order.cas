@@ -1,0 +1,3 @@
+-- Expected invalid: a valid partial order need not be total.
+let X := Fin(3) in Sets
+let L := LinearOrder(X,{(0,0),(1,1),(2,2),(0,1),(0,2)})

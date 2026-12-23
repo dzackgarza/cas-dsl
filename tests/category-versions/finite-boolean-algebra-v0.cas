@@ -1,0 +1,54 @@
+-- A finite power algebra with a selected ambient larger than either operand.
+let X := Fin(4) in Sets
+let Y := Fin(2) in Sets
+let A := {0, 1} in 𝒫(X)
+let B := {1, 2} in 𝒫(X)
+let T := WholeSubset(X)
+test finite_boolean.top "Top is the classified identity subobject":
+  assert T = {0, 1, 2, 3} in 𝒫(X)
+let E := {} in 𝒫(X)
+test finite_boolean.union "Three members in the selected ambient":
+  assert A ∪ B = {0, 1, 2} in 𝒫(X)
+test finite_boolean.intersection "Exactly one shared member":
+  assert A ∩ B = {1} in 𝒫(X)
+test finite_boolean.difference "Zero belongs only to A":
+  assert A \ B = {0} in 𝒫(X)
+test finite_boolean.symmetric_difference "Exactly zero and two occur once":
+  assert A △ B = {0, 2} in 𝒫(X)
+let C := T \ A
+test finite_boolean.complement "Complement includes the point outside both operands":
+  assert C = {2, 3} in 𝒫(X)
+test finite_boolean.bounds "The retained complement joins to top and meets to bottom":
+  assert A ∪ C = T
+  assert A ∩ C = E
+test finite_boolean.order "One shared point gives neither inclusion":
+  assert (A ⊆ B) = false
+  assert A ⊆ A ∪ B
+test finite_boolean.empty_top "The complement of bottom is the whole selected ambient":
+  assert T \ E = T
+let q := {0 ↦ 0, 1 ↦ 1, 2 ↦ 0, 3 ↦ 1} : X → Y
+let p := InverseImage(q)
+let d := DirectImage(q)
+let bp := BooleanPreimage(q)
+test finite_boolean.forget_map "The Boolean arrow forgets to the actual inverse-image arrow":
+  assert bp.underlying() = p
+let U := {0} in 𝒫(Y)
+let V := {1} in 𝒫(Y)
+let W := WholeSubset(Y)
+test finite_boolean.inverse_complement "The inverse image of the complement is the odd fibre":
+  assert p(W \ U) = T \ p(U)
+test finite_boolean.inverse_complement_value "The actual odd fibre, not its cardinality":
+  assert p(V) = {1, 3} in 𝒫(X)
+let swap := {0 ↦ 1, 1 ↦ 0} : Y → Y
+let composite := BooleanPreimage(swap ∘ q)
+test finite_boolean.contravariance "The actual Boolean arrows compose in reverse order":
+  assert composite = bp ∘ BooleanPreimage(swap)
+  assert composite.underlying()(U) = {1, 3} in 𝒫(X)
+test finite_boolean.inverse_bounds "Both actual bounds are preserved":
+  assert p(W) = T
+  assert p({} in 𝒫(Y)) = E
+let P := {0} in 𝒫(X)
+let Q := {2} in 𝒫(X)
+test finite_boolean.direct_not_meet "Two disjoint points have equal direct images":
+  assert d(P ∩ Q) = {} in 𝒫(Y)
+  assert d(P) ∩ d(Q) = U

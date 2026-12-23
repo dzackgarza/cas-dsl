@@ -1,0 +1,512 @@
+[
+ {
+  "class": null,
+  "module": "sage.modules.free_quadratic_module",
+  "name": "FreeModule",
+  "tested": false
+ },
+ {
+  "class": null,
+  "module": "sage.modules.free_quadratic_module",
+  "name": "VectorSpace",
+  "tested": false
+ },
+ {
+  "class": "IntegerLattice",
+  "module": "sage.modules.free_module_integer",
+  "name": "LLL",
+  "tested": false
+ },
+ {
+  "class": "IntegerLattice",
+  "module": "sage.modules.free_module_integer",
+  "name": "BKZ",
+  "tested": false
+ },
+ {
+  "class": "IntegerLattice",
+  "module": "sage.modules.free_module_integer",
+  "name": "HKZ",
+  "tested": true
+ },
+ {
+  "class": "IntegerLattice",
+  "module": "sage.modules.free_module_integer",
+  "name": "shortest_vector",
+  "tested": true
+ },
+ {
+  "class": "IntegerLattice",
+  "module": "sage.modules.free_module_integer",
+  "name": "closest_vector",
+  "tested": true
+ },
+ {
+  "class": "IntegerLattice",
+  "module": "sage.modules.free_module_integer",
+  "name": "approximate_closest_vector",
+  "tested": true
+ },
+ {
+  "class": "IntegerLattice",
+  "module": "sage.modules.free_module_integer",
+  "name": "babai",
+  "tested": true
+ },
+ {
+  "class": "IntegerLattice",
+  "module": "sage.modules.free_module_integer",
+  "name": "volume",
+  "tested": true
+ },
+ {
+  "class": "IntegerLattice",
+  "module": "sage.modules.free_module_integer",
+  "name": "discriminant",
+  "tested": false
+ },
+ {
+  "class": "IntegerLattice",
+  "module": "sage.modules.free_module_integer",
+  "name": "is_unimodular",
+  "tested": true
+ },
+ {
+  "class": "IntegerLattice",
+  "module": "sage.modules.free_module_integer",
+  "name": "reduced_basis",
+  "tested": true
+ },
+ {
+  "class": "IntegerLattice",
+  "module": "sage.modules.free_module_integer",
+  "name": "update_reduced_basis",
+  "tested": true
+ },
+ {
+  "class": "IntegerLattice",
+  "module": "sage.modules.free_module_integer",
+  "name": "voronoi_cell",
+  "tested": true
+ },
+ {
+  "class": "IntegerLattice",
+  "module": "sage.modules.free_module_integer",
+  "name": "voronoi_relevant_vectors",
+  "tested": true
+ },
+ {
+  "class": "IntegralLattice",
+  "module": "sage.modules.free_quadratic_module_integer_symmetric",
+  "name": "gram_matrix",
+  "tested": true
+ },
+ {
+  "class": "IntegralLattice",
+  "module": "sage.modules.free_quadratic_module_integer_symmetric",
+  "name": "basis_matrix",
+  "tested": false
+ },
+ {
+  "class": "IntegralLattice",
+  "module": "sage.modules.free_quadratic_module_integer_symmetric",
+  "name": "inner_product_matrix",
+  "tested": true
+ },
+ {
+  "class": "IntegralLattice",
+  "module": "sage.modules.free_quadratic_module_integer_symmetric",
+  "name": "rank",
+  "tested": false
+ },
+ {
+  "class": "IntegralLattice",
+  "module": "sage.modules.free_quadratic_module_integer_symmetric",
+  "name": "degree",
+  "tested": true
+ },
+ {
+  "class": "IntegralLattice",
+  "module": "sage.modules.free_quadratic_module_integer_symmetric",
+  "name": "determinant",
+  "tested": false
+ },
+ {
+  "class": "IntegralLattice",
+  "module": "sage.modules.free_quadratic_module_integer_symmetric",
+  "name": "signature",
+  "tested": false
+ },
+ {
+  "class": "IntegralLattice",
+  "module": "sage.modules.free_quadratic_module_integer_symmetric",
+  "name": "signature_pair",
+  "tested": false
+ },
+ {
+  "class": "IntegralLattice",
+  "module": "sage.modules.free_quadratic_module_integer_symmetric",
+  "name": "is_even",
+  "tested": false
+ },
+ {
+  "class": "IntegralLattice",
+  "module": "sage.modules.free_quadratic_module_integer_symmetric",
+  "name": "is_positive_definite",
+  "tested": false
+ },
+ {
+  "class": "IntegralLattice",
+  "module": "sage.modules.free_quadratic_module_integer_symmetric",
+  "name": "is_negative_definite",
+  "tested": false
+ },
+ {
+  "class": "IntegralLattice",
+  "module": "sage.modules.free_quadratic_module_integer_symmetric",
+  "name": "is_definite",
+  "tested": false
+ },
+ {
+  "class": "IntegralLattice",
+  "module": "sage.modules.free_quadratic_module_integer_symmetric",
+  "name": "dual_lattice",
+  "tested": true
+ },
+ {
+  "class": "IntegralLattice",
+  "module": "sage.modules.free_quadratic_module_integer_symmetric",
+  "name": "discriminant_group",
+  "tested": true
+ },
+ {
+  "class": "IntegralLattice",
+  "module": "sage.modules.free_quadratic_module_integer_symmetric",
+  "name": "direct_sum",
+  "tested": false
+ },
+ {
+  "class": "IntegralLattice",
+  "module": "sage.modules.free_quadratic_module_integer_symmetric",
+  "name": "sublattice",
+  "tested": true
+ },
+ {
+  "class": "IntegralLattice",
+  "module": "sage.modules.free_quadratic_module_integer_symmetric",
+  "name": "overlattice",
+  "tested": true
+ },
+ {
+  "class": "IntegralLattice",
+  "module": "sage.modules.free_quadratic_module_integer_symmetric",
+  "name": "maximal_overlattice",
+  "tested": true
+ },
+ {
+  "class": "IntegralLattice",
+  "module": "sage.modules.free_quadratic_module_integer_symmetric",
+  "name": "orthogonal_complement",
+  "tested": true
+ },
+ {
+  "class": "IntegralLattice",
+  "module": "sage.modules.free_quadratic_module_integer_symmetric",
+  "name": "is_primitive",
+  "tested": false
+ },
+ {
+  "class": "IntegralLattice",
+  "module": "sage.modules.free_quadratic_module_integer_symmetric",
+  "name": "tensor_product",
+  "tested": true
+ },
+ {
+  "class": "IntegralLattice",
+  "module": "sage.modules.free_quadratic_module_integer_symmetric",
+  "name": "twist",
+  "tested": false
+ },
+ {
+  "class": "IntegralLattice",
+  "module": "sage.modules.free_quadratic_module_integer_symmetric",
+  "name": "LLL",
+  "tested": false
+ },
+ {
+  "class": "IntegralLattice",
+  "module": "sage.modules.free_quadratic_module_integer_symmetric",
+  "name": "lll",
+  "tested": false
+ },
+ {
+  "class": "IntegralLattice",
+  "module": "sage.modules.free_quadratic_module_integer_symmetric",
+  "name": "short_vectors",
+  "tested": true
+ },
+ {
+  "class": "IntegralLattice",
+  "module": "sage.modules.free_quadratic_module_integer_symmetric",
+  "name": "enumerate_short_vectors",
+  "tested": true
+ },
+ {
+  "class": "IntegralLattice",
+  "module": "sage.modules.free_quadratic_module_integer_symmetric",
+  "name": "enumerate_close_vectors",
+  "tested": true
+ },
+ {
+  "class": "IntegralLattice",
+  "module": "sage.modules.free_quadratic_module_integer_symmetric",
+  "name": "minimum",
+  "tested": true
+ },
+ {
+  "class": "IntegralLattice",
+  "module": "sage.modules.free_quadratic_module_integer_symmetric",
+  "name": "maximum",
+  "tested": true
+ },
+ {
+  "class": "IntegralLattice",
+  "module": "sage.modules.free_quadratic_module_integer_symmetric",
+  "name": "orthogonal_group",
+  "tested": false
+ },
+ {
+  "class": "IntegralLattice",
+  "module": "sage.modules.free_quadratic_module_integer_symmetric",
+  "name": "genus",
+  "tested": false
+ },
+ {
+  "class": "IntegralLattice",
+  "module": "sage.modules.free_quadratic_module_integer_symmetric",
+  "name": "quadratic_form",
+  "tested": false
+ },
+ {
+  "class": null,
+  "module": "sage.quadratic_forms.genera.genus",
+  "name": "det",
+  "tested": false
+ },
+ {
+  "class": null,
+  "module": "sage.quadratic_forms.genera.genus",
+  "name": "dim",
+  "tested": false
+ },
+ {
+  "class": null,
+  "module": "sage.quadratic_forms.genera.genus",
+  "name": "rank",
+  "tested": false
+ },
+ {
+  "class": null,
+  "module": "sage.modules.torsion_quadratic_module",
+  "name": "order",
+  "tested": true
+ },
+ {
+  "class": null,
+  "module": "sage.modules.torsion_quadratic_module",
+  "name": "invariants",
+  "tested": true
+ },
+ {
+  "class": null,
+  "module": "sage.modules.torsion_quadratic_module",
+  "name": "direct_sum",
+  "tested": false
+ },
+ {
+  "class": null,
+  "module": "sage.modules.torsion_quadratic_module",
+  "name": "submodule",
+  "tested": false
+ },
+ {
+  "class": null,
+  "module": "sage.modules.torsion_quadratic_module",
+  "name": "quotient",
+  "tested": false
+ },
+ {
+  "class": null,
+  "module": "sage.quadratic_forms.binary_qf",
+  "name": "det",
+  "tested": false
+ },
+ {
+  "class": null,
+  "module": "sage.quadratic_forms.ternary_qf",
+  "name": "level__Tornaria",
+  "tested": true
+ },
+ {
+  "class": null,
+  "module": "sage.quadratic_forms.ternary_qf",
+  "name": "is_reduced",
+  "tested": true
+ },
+ {
+  "class": null,
+  "module": "sage.quadratic_forms.ternary_qf",
+  "name": "reduced_ternary_form__Dickson",
+  "tested": true
+ },
+ {
+  "class": null,
+  "module": "sage.quadratic_forms.ternary_qf",
+  "name": "representation_number_list",
+  "tested": true
+ },
+ {
+  "class": null,
+  "module": "sage.quadratic_forms.ternary_qf",
+  "name": "representation_vector_list",
+  "tested": true
+ },
+ {
+  "class": null,
+  "module": "sage.quadratic_forms.ternary_qf",
+  "name": "theta_series",
+  "tested": true
+ },
+ {
+  "class": null,
+  "module": "sage.combinat.root_system",
+  "name": "RootSystem",
+  "tested": false
+ },
+ {
+  "class": null,
+  "module": "sage.combinat.root_system",
+  "name": "root_lattice",
+  "tested": true
+ },
+ {
+  "class": null,
+  "module": "sage.combinat.root_system",
+  "name": "weight_lattice",
+  "tested": false
+ },
+ {
+  "class": null,
+  "module": "sage.combinat.root_system",
+  "name": "root_space",
+  "tested": false
+ },
+ {
+  "class": null,
+  "module": "sage.combinat.root_system",
+  "name": "weight_space",
+  "tested": false
+ },
+ {
+  "class": null,
+  "module": "sage.combinat.root_system",
+  "name": "ambient_lattice",
+  "tested": false
+ },
+ {
+  "class": null,
+  "module": "sage.combinat.root_system",
+  "name": "ambient_space",
+  "tested": false
+ },
+ {
+  "class": null,
+  "module": "sage.combinat.root_system",
+  "name": "simple_roots",
+  "tested": false
+ },
+ {
+  "class": null,
+  "module": "sage.combinat.root_system",
+  "name": "simple_coroots",
+  "tested": false
+ },
+ {
+  "class": null,
+  "module": "sage.combinat.root_system",
+  "name": "positive_roots",
+  "tested": true
+ },
+ {
+  "class": null,
+  "module": "sage.combinat.root_system",
+  "name": "highest_root",
+  "tested": true
+ },
+ {
+  "class": null,
+  "module": "sage.combinat.root_system",
+  "name": "fundamental_weights",
+  "tested": false
+ },
+ {
+  "class": null,
+  "module": "sage.combinat.root_system",
+  "name": "rho",
+  "tested": false
+ },
+ {
+  "class": null,
+  "module": "sage.combinat.root_system",
+  "name": "scalar",
+  "tested": true
+ },
+ {
+  "class": null,
+  "module": "sage.combinat.root_system",
+  "name": "inner_product",
+  "tested": false
+ },
+ {
+  "class": null,
+  "module": "sage.rings.number_field",
+  "name": "integral_basis",
+  "tested": true
+ },
+ {
+  "class": null,
+  "module": "sage.rings.number_field",
+  "name": "basis",
+  "tested": false
+ },
+ {
+  "class": null,
+  "module": "sage.rings.number_field",
+  "name": "free_module",
+  "tested": true
+ },
+ {
+  "class": null,
+  "module": "sage.rings.number_field",
+  "name": "trace",
+  "tested": true
+ },
+ {
+  "class": null,
+  "module": "sage.rings.number_field",
+  "name": "minkowski_embedding",
+  "tested": true
+ },
+ {
+  "class": null,
+  "module": "sage.rings.number_field",
+  "name": "discriminant",
+  "tested": false
+ },
+ {
+  "class": null,
+  "module": "sage.rings.number_field",
+  "name": "signature",
+  "tested": false
+ }
+]

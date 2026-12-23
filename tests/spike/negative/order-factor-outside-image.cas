@@ -1,0 +1,10 @@
+-- Expected invalid mathematical admission: the constant monotone map lands outside the selected induced subposet.
+let X := Fin(3) in Sets
+let Y := Fin(2) in Sets
+let P := PartialOrder(X,{(0,0),(1,1),(2,2),(0,1),(0,2)})
+let Q := FinOrder(2) in PartialOrders
+let j := {0 ↦ 2, 1 ↦ 0} : Y → X
+let B := InducedSubposet(P,j)
+let c := {0 ↦ 1, 1 ↦ 1} : Y → X
+let h := MonotoneMap(Q,P,c)
+let k := B.factor(h)

@@ -1,0 +1,6 @@
+let X := Fin(4) in Sets
+let Y := Fin(3) in Sets
+let J := Fin(2) in Sets
+let f := {0 ↦ 1, 1 ↦ 1, 2 ↦ 2, 3 ↦ 1} : X → Y
+let j := {0 ↦ 0, 1 ↦ 1} : J → Y
+let bad := FactorThroughMono(j,f)

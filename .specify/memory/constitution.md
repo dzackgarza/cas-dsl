@@ -15,9 +15,9 @@ A researcher can construct objects and maps, state propositions, compute
 answers, and use the resulting objects and their selected structure in later
 mathematics. Mathematical growth comes from the formal categorical
 relationships. Computational growth comes from implementing their interfaces.
-**Functorial inheritance is the mechanism of mathematical growth.**
+**Functorial transport by public API composition is the mechanism of mathematical growth.**
 For an admitted structural functor F:C→D and construction T:D→E, the
-inherited construction is T∘F (on cores or other declared domains when
+transported construction is T∘F (on cores or other declared domains when
 required). The object and arrow actions are the actual composite actions,
 not forwarding methods or a linearized class hierarchy. A new category
 with its generating structural maps gains existing applicable operations;
@@ -28,8 +28,20 @@ its generating owner; the definitions of foundational objects and
 categories must not import later specializations or their implementations.
 A leaf need only know its own mathematical interface and the shared
 binding, not the full ancestry, other native representations or the
-mechanism that supplies inherited functionality. See the formal owner's
-[inheritance proposition and generated-diagram calculus](https://github.com/dzackgarza/lean-categories/blob/main/FOUNDATIONS.md#proposition-471-inheritance-by-composition-prop-inheritance-composition).
+mechanism that composes applicable public operations. See the formal owner's
+[inheritance proposition and generated-diagram calculus](https://github.com/dzackgarza/lean-categories/blob/a0b01d9fb2048cd8141ecf1c71cf192fc234a26a/FOUNDATIONS.md#proposition-471-inheritance-by-composition-prop-inheritance-composition).
+
+**Construct through public mathematical interfaces.** For F:C→D, the
+declared source domain includes the mathematical parameters and selected
+inputs that the construction requires. Produce the dependent arguments of
+public D constructors from those inputs and public operations guaranteed
+on that domain. Prove actual object and arrow actions and functor laws
+for a declared functor; a nonfunctorial choice is not thereby a functor.
+There is no class inheritance, forwarded parent implementation, transported
+constructor packet, remembered construction recipe or provenance-dependent
+source capability. A genuinely selected point, map or presentation is
+exposed by its own public interface; session resource retention is not a
+substitute for that interface.
 
 **Derived mathematics belongs to lean-categories, never to a leaf.** A new
 operation expressible by the accepted constructions is a checked definition
@@ -57,47 +69,65 @@ algorithms and conversions are private and interchangeable. The declared
 generality of an operation remains unchanged when its current computational
 domain is smaller.
 
-**Grow a usable graph of category implementations.** Develop modest but
-complete interfaces on concrete domains across the mathematical graph
-before investing in more general algorithms for individual categories.
-Choose those domains so their objects, operations and returned maps compose
-into real mathematics. Start with finite sets and maps, then their selected
-algebraic structures, scalar domains and modules. Extend these interfaces
-to the required exact algebraic, symbolic and formed mathematics. The
-original spike is the minimum recovery target; its valid mathematics and
-required language behavior, not its old representation, guide the choice of
-interfaces. Subsequent versions extend the computational domains to the full
-specified mathematical workloads and wider CAS coverage.
+**Qualify the generic core before dependent mathematical development.**
+Establish checked public interfaces, generic evaluation, actual object and
+arrow composition, continued use of defining maps, and real native execution
+on a minimal but sufficient declared mathematical domain before broad
+dependent category work. Require independent extension in both directions,
+including mathematical choices made independently after freezing the
+applicable baseline, and substitution of conforming implementations. The
+independent-choice evidence must apply to the actual qualified release.
+A change affecting the tested generic mechanism after disclosure invalidates
+that independence claim; repeat the affected experiment with fresh
+independent choices against the corrected frozen baseline. Fixed cases
+remain regression requirements, not substitutes for independent choice or
+general correctness proofs. Exact witness, freeze, publication and acceptance
+requirements belong to the feature. A restricted witness does not establish
+completion of a broader version. Every external prerequisite has concrete
+receiving-owner tasks and a separate implementer; the consuming repository
+verifies actual integration.
+
+**Grow a usable graph of category implementations.** Develop complete,
+dependency-closed interfaces on concrete mathematical domains, selecting
+them from actual research uses and ordinary mathematical constructions,
+including returned maps needed in later work. Preserve the independently
+specified product scope across implementations and successive versions.
+The particular category sequence, source-recovery scope and qualification
+milestones are fixed by the feature specifications, plan and tasks; their
+requirements remain binding.
 
 ### II. Mathematical meaning has one independent authority
 
 The mathematical universe is the one fixed in the research programme's
-[mathematical foundations](https://github.com/dzackgarza/research/blob/main/references/mathematical-theory-foundations.md)
-and formal owner's [FOUNDATIONS.md](https://github.com/dzackgarza/lean-categories/blob/main/FOUNDATIONS.md):
+[mathematical foundations](https://github.com/dzackgarza/research/blob/06cc28e5a7007acbd54b70033956b319e4ddf562/references/mathematical-theory-foundations.md)
+and formal owner's [FOUNDATIONS.md](https://github.com/dzackgarza/lean-categories/blob/a0b01d9fb2048cd8141ecf1c71cf192fc234a26a/FOUNDATIONS.md):
 the universe-stratified (∞,2)-category of ∞-categories, including functor
 categories, mapping objects, natural transformations and their higher cells.
 This is the original semantic interface, within the more general external
 higher universe and decoding/classification framework of the research
 foundations (Higher Categories and Universes).
-An object X of C is a point h_X:*→C; a morphism f:X→Y is a point of the
-actual mapping object Map_C(X,Y). Iteration gives the higher cells.
-Use the same point, classifier, pullback, diagram-extension, and
-operadic constructions throughout the mathematics. Membership in a
-classifier is a selected lift in its homotopy fibre. A property truncates
-the fibre; chosen structures retain the actual point and its coherences.
+Use the actual points of categories, mapping objects and their iterated
+higher mapping objects with the types and coherences fixed by the
+foundations. Use their point, classifier, pullback, diagram-extension and
+operadic constructions consistently. Distinguish a classifier's fibre over
+a specified object from the property that this fibre is inhabited, and from
+a selected point of that fibre. A property-valued classifier has the
+appropriate proposition-valued fibre in the declared model; a selected
+structure retains its actual lift and coherence data. Use the formal
+owner's precise truncation, universe and existence hypotheses.
 
-Sets are 0-truncated spaces; ordinary categories are locally
-0-truncated ∞-categories. The initial Lean implementation uses their
-ordinary categorical realizations. This is an execution model, not a
-restriction on the intended mathematical universe. The formal owner
-supplies the model-independent interface, universe/existence hypotheses
-and adequacy of each selected realization for its promised operations,
-comparisons and continuations. Homological constructions are understood
-in their appropriate stable/derived ∞-categories, with homotopy-coherent
-limits, colimits and scalar change. Ordinary objects, chain complexes,
-presentations and resolutions are actual models or explicit classical
-specializations, with their comparison theorems. A classical image or
-quotient is not automatically the corresponding derived object.
+Sets are understood as 0-truncated spaces and ordinary categories through
+their ordinary categorical realizations in the higher universe. A
+computational realization is not a restriction on that universe. The
+formal owner supplies the model-independent interface, universe and
+existence hypotheses, and adequacy of each selected realization for its
+promised operations, comparisons and continuations. Homological
+constructions have their appropriate stable/derived semantics, with
+homotopy-coherent limits, colimits and scalar change. A classical model or
+specialization requires its actual mathematical comparison; equivalence
+of models is not literal identification. The particular execution domains
+and required model comparisons are fixed in the feature and mathematical
+specifications.
 
 lean-categories supplies the definitions, domains, parameters, hypotheses,
 laws, notation, constructions, structural functors, comparison cells, proof
@@ -108,10 +138,56 @@ recognizes syntax; the accepted declarations give it mathematical meaning.
 Generated indexes and serialized exports publish information about the
 declarations; the checked declarations remain authoritative.
 
-A fully selected question has the same meaning, admissibility and expected
-result under every choice, absence, replacement, ordering or behavior of
-computational providers. Correct an erroneous mathematical statement by
-independent mathematical reasoning at its source.
+**Mathematical meaning precedes implementation and formal-library encoding.**
+Specify the actual mathematical construction, its domain, codomain,
+parameters, hypotheses, variance, defining equations or universal property,
+and required selected data at its mathematical owner. Justify mathematical
+claims by independent proof or precise authoritative sources. Establish the
+adequacy of reused formal definitions, including their hypotheses,
+conventions and totalizations, for the intended mathematics. Neither
+familiar CAS names, native algorithms, host types, a convenient formal
+encoding, successful elaboration, nor a passing implementation test fixes
+the mathematical question.
+
+**Precise mathematics belongs in the checked formal specification.** State
+definitions, dependent types, classifiers, source and target categories,
+selected objects and maps, defining equations, universal properties,
+functor actions, domain restrictions and theorems in Lean at the formal
+owner. A claim of equivalence, naturality, invariance, uniqueness,
+admissibility or a particular consequence requires its checked statement
+and proof, or the precise unresolved proof obligation retained at its
+owner. Resolve a substantive mathematical disagreement by a proof of the
+faithful formal statement or by a formal counterexample. A vacuous
+theorem, an added axiom, a sorry, a hidden strengthened premise or an
+altered statement resolves nothing.
+
+**Mathematical precision is a specification obligation.** Distinguish
+objects, points, morphisms, arrow objects, mapping objects, endomorphism
+objects, identities and monoidal units. Composition uses the actual
+dependent endpoints, diagram shape, variance and coherences. Distinguish
+families of generators from free objects on those indices, selected
+representatives from classes, equality from isomorphism and equivalence,
+and defining comparisons from numerical invariants. Specify every
+admission condition, including conditions for a subsequent construction on
+a returned value. General definitions, specialized theorems and supported
+computational domains are different: finiteness, freeness, projectivity,
+symmetry, flatness, or a selected presentation may not be inferred merely
+from availability of an algorithm. A finite observation does not imply a
+globally finite object. Distinct mathematical constructions have their
+actual typed identities even if informal or surface names coincide. A
+library convention is a valid operation only if independently intended and
+explicitly defined.
+
+For a fixed checked context and fully selected question, mathematical
+meaning, admission conditions and the independently specified
+correct-answer relation are invariant under the choice, absence,
+replacement, order or behavior of providers. Distinguish a unique
+invariant from a relation admitting distinct legitimate selected results;
+retain the actual selected result for subsequent questions. A wrong or
+malformed native reply cannot alter the question or supply mathematical
+authority. Correct an erroneous mathematical statement by independent
+mathematical reasoning at its source and reconcile its affected interfaces
+and acceptance.
 
 ### III. Composition preserves selected mathematical data
 
@@ -121,26 +197,24 @@ cells and universal data. A selected structure is more than its carrier or
 apex. Carry its defining maps and witnesses into the next operation. Use
 explicit occurrence identity, rather than expression metadata (Expr.mdata)
 or reconstruction from equal expressions, endpoints or printed names.
-Distinguish a property (existence of data) from a selected point of its
-classifier fibre. A module and a module with a chosen basis, relation
-presentation, Smith decomposition or comparison map are different
-mathematical interfaces. Such data are exposed only through their declared
-dependent constructions over the original object, not inferred from the
-engine's private representation. A choice-producing operation at the
-intrinsic domain must return the actual selected data, including comparison
-maps required by its interface; subsequent algorithms consume that data
-at its exact type. Different valid choices need not be equal or canonical.
-For a selected domain of finitely generated PID modules, a required Smith-decomposition
-operation must supply its declared data for every admitted module,
-irrespective of native storage. A consumer needing the decomposition
-takes that data at its exact type, not a particular implementation
-class. Do not infer a chosen structure from a proof of existence.
-Equal carrier/scalar types, dimensions or endpoint names also do not
-identify selected actions, bases or maps.
+Distinguish a property from a selected point of its classifier fibre,
+an abstract object or morphism from a selected presentation and frame,
+and its coordinate expressions, computational representations, invariants
+and comparison maps. A selected mathematical presentation has its own
+declared dependent interface; private implementation data may not be
+promoted to required public structure on an intrinsic object. State the
+actual comparison maps and equations, including changes of presentation,
+and justify any claimed invariance or naturality. For a choice-producing
+operation return the actual selected data and required defining and
+comparison maps for every admitted input irrespective of native storage.
+A consumer uses those data at their exact types. Distinct valid choices
+need not be equal or canonical. Do not infer chosen structure from
+existence, equality of mathematical invariants from equality of carriers,
+or equality of selected actions and maps from equal endpoints.
 
 Resolve applicable interfaces by the declared structural functors and their
 actual object and morphism actions. Compute the complete first-binding
-candidate family for an inherited operation or composite construction.
+candidate family for an operation available by transport or composite construction.
 Establish agreement for the whole relevant family through the admitted
 comparisons/equalities, or use an explicitly licensed designation of the
 surviving binding. Reuse the checked generating relations and their
@@ -150,7 +224,7 @@ mathematical comparison by equal endpoints, an arbitrary natural isomorphism,
 priority or import order. Report unresolved mathematical ambiguity before
 dispatch. If a resource limit interrupts discovery, report incomplete
 resolution rather than a successful judgment on a truncated family. Parameter projection,
-string equality and path ordering supply neither structural inheritance nor
+string equality and path ordering supply neither a structural action nor
 mathematical agreement.
 
 ### IV. The Lean kernel and the public typed contract
@@ -164,6 +238,43 @@ independently reusable.
 | cas-dsl | One generic Lean kernel: checked reading, structural selection, exact realization selection, generic composition, formal proof discharge, retained context, public session and independent acceptance. |
 | lean-cas-dsl-leaf-contracts | One published typed, language-neutral invocation/data contract; generated category-version signatures and reusable bindings, codecs, registration, dispatch, handles, failures and lifetime services. |
 | lean-cas-dsl-leaves | Actual category implementations, primarily wiring to existing CAS/library code, with native engine objects, algorithms and private representations. |
+
+**Specification ownership follows these boundaries.** This constitution
+governs the programme-wide architecture, purpose, mathematical independence
+and quality requirements. The kernel's feature specifications own the
+complete user-facing language, workload, generic execution behavior and
+independent consumer acceptance; its plan owns integration and the actual
+cross-owner dependencies. They request, but do not define, the mathematics
+or prescribe the provider's private realization. The formal owner's
+constitution governs its local formalization, source-fidelity, proof and
+publication standards. Its foundations, mathematical specifications and
+checked declarations alone fix mathematical definitions, dependent
+interfaces, laws, comparisons and derived constructions. The contract
+owner's constitution governs its reusable typed boundary; its specifications
+and public interface artifacts fix the actual protocol, encodings, bindings,
+lifetimes and conformance, projecting accepted mathematical declarations
+rather than inventing their meaning. The leaves adopt these common
+principles; their local guidance governs native contribution and the
+category specifications fix actual required computational domains, complete
+result and map obligations, and provider conformance. Their category-local
+research and plans choose native realizations and algorithms, not
+mathematical semantics. Each owner's actual tasks implement and publish
+its own approved work. Protected consumer acceptance remains independent
+of formal and native implementers' outputs. A leaf author consumes its
+public mathematical interface and binding, not the kernel source or
+protected expected answers.
+
+Local governing documents may add owner-local requirements consistent
+with the common boundaries. They do not amend another owner's mathematics,
+common architecture, or independent acceptance. A missing mathematical
+interface is specified and established at the formal owner, a missing
+protocol capability at the contract owner, and a missing primitive
+realization at its native owner; the kernel composes and independently
+qualifies their published results. Receiving specifications state the
+actual obligation and its complete acceptance, not just a link or a
+consumer demand. Resolve a cross-owner conflict at the owner of the
+affected requirement and reconcile its consumers before accepting the
+change.
 
 **Implement a leaf by binding existing mathematical software.** Choose an
 existing CAS or mathematical library that supplies the category's operations.
@@ -216,10 +327,14 @@ path has the following responsibilities:
    predicate, rather than serialized data, printed terms or raw host equality.
 4. Admit the complete declared result, retain its actual selected fields and
    owned handles, and pass them to subsequent operations. Keep context and
-   computational state consistent: publish both on success, roll back both on
-   failure or cancellation, and release owned resources according to the
-   contract. Inspection and implementation discovery read checked state and
-   registrations; computational work starts only when demanded.
+   managed computational state consistent: publish the checked context and
+   owned result/resource state atomically on success, restore the prior
+   valid session state on failure or cancellation, and release owned
+   resources according to the contract. Specify the applicable failure,
+   cancellation and lifetime guarantees at the contract; do not assume
+   arbitrary external effects can be undone. Inspection and implementation
+   discovery read checked state and registrations; computational work starts
+   only when demanded.
 
 The public contract carries exact selected calls, complete typed arguments
 and results, native-value handles and distinct outcomes. Mathematical
@@ -257,12 +372,16 @@ or private protocol.
 
 Establish three separate properties of the product:
 
-1. Semantic safety: for every accepted context and question, provider
-   behavior leaves meaning, applicability and independently fixed
-   expectations intact.
-2. Conditional correctness: assuming the primitive computations satisfy
-   their declared obligations, generic composition and later uses preserve
-   those obligations and the actual selected data.
+1. Semantic safety: for every fixed accepted context and question, arbitrary
+   provider behavior leaves meaning, mathematical admission and the
+   independently fixed correct-answer relation intact.
+2. Conditional correctness: assuming primitive realizations satisfy their
+   declared obligations and inputs realize the checked context, actual
+   generic evaluation and subsequent uses satisfy the corresponding
+   mathematical realization relation and preserve the actual selected data.
+   Specify and prove this on the required executable domain, with explicit
+   evaluation, grounding and termination hypotheses. Mathematical equality
+   of the upstream composite is not by itself correctness of the interpreter.
 3. Delivery: the published compatible implementation tuple and real leaves
    execute the entire required public workload, including its continuations,
    negative cases and independent extensions.
@@ -281,29 +400,28 @@ actually exercises. Assess delivery by completed mathematical behavior.
 
 Begin with literal mathematical DSL questions and independently justified
 expectations, including required negative outcomes and later uses of returned
-objects and maps. Preserve the complete intended mathematical scope; recover
-the actual valid computations and language features of the original spike
-as well as the independently fixed successor workloads.
+objects and maps. Preserve the complete intended mathematical scope and
+the independently fixed source requirements through every implementation
+and refinement.
 
 Use the actual typed mathematical interface to determine the work needed
 for a question. Distinguish three relationships:
 
 - Structural functors, classifier projections and their induced actions
-  determine mathematical interpretation and inheritance.
+  determine mathematical interpretation and compositional transport.
 - Typed input/output interfaces, parameters, hypotheses, selected maps,
   comparisons and dependent result fields determine which category versions
   are needed to execute the question.
 - Declared computation derivations determine which actual leaf calls can
   realize its selected mathematical operation.
 
-A structural route is not a build order. For example, Sets and
-Subobjects(Sets) have structural actions in both directions; develop the
-required finite interfaces together. An annihilator of a module uses the
-selected scalar ring and an ideal-valued output; it does not inherit ideal
-operations from the module's carrier. Recovering elementary ring arithmetic
-does not require a complete symbolic Sets implementation. Develop each
-closed family of required interfaces as soon as its actual inputs can be
-supplied. Grow the common kernel with these real consumers.
+A structural route is not a build order. Develop each dependency-closed
+family of required interfaces when its actual typed inputs can be supplied,
+after qualification of the generic mechanism where the family depends on
+it. A consumer needing a particular public construction does not thereby
+require completion of every operation in its owner's larger interface.
+Later consumers use the same generic core; primitive computations remain
+at their native owners and mathematical definitions at lean-categories.
 
 Each category has its own specification and research at the computational
 owner. Work backwards from the actual questions, constructions, and
@@ -317,33 +435,24 @@ Identify the accepted declarations or the precise mathematical interfaces
 to establish upstream. The version plan is a consequence of this work,
 not an independently invented list of desirable mathematics.
 
-Build the basic categorical construction calculus as a product
-requirement in its own right. The first broad ordinary domains provide
-actual mapping objects, structural functor actions and classifier lifts,
-finite diagram limits and colimits with mediators, subobjects and
-quotients, free and chosen presentations, tensor/dual and scalar change,
-actions, and elementary graded, filtered and complex objects.
-Work backwards from the actual mathematical computations in the fixed
-acceptance and spike sources and from concrete basic CAS construction
-interfaces, including their subsequent categorical uses. Derive the
-mathematical API at its generating owner by closing those requirements
-under actual parameter, output, selected comparison and map dependencies.
-An introduction version is the earliest concrete domain needed by that
-closure. An additional common-CAS construction must have its own native
-source and mathematical-use basis; its existence does not make it a
-dependency of an unrelated spike question. The first versions admit
-concrete ordinary domains; they do not require general algorithms on
-arbitrary higher or infinite objects.
+Build the basic categorical construction calculus as a product requirement
+in its own right, not merely as a collection of methods demanded by one
+application. Derive the mathematical API at its generating owner by closing
+the actual source requirements and ordinary mathematical construction
+requirements under their typed parameter, output, selected comparison
+and map dependencies. The introduction domain is the earliest concrete
+domain required by that closure. Each additional capability has a
+source-grounded mathematical-use basis; its existence does not make it
+a dependency of an unrelated question.
 
-Use the original literal acceptance, recovered spike and fixed B0 as
-independent requirements and to extend the basic domains. Later
-research consumers and full parity retain their entire obligations,
-but their specialized algorithms and full source accounting follow
-the foundational interfaces they consume. Do not make a deep
-research example the prerequisite for an ordinary construction or
-let its current absence remove elementary category machinery.
-Determine later computational domains from their actual mathematical
-use and the source-backed native capabilities.
+The governing feature specifications fix the exact mathematical coverage,
+including original source workloads, independent acceptance and parity;
+the plan and tasks fix dependency order and approved qualification
+boundaries. Develop ordinary foundational interfaces before the specialized
+consumers that need them. Do not turn specialized workloads into artificial
+prerequisites of ordinary constructions or use a computational limitation
+to change intended mathematics. Later computational domains follow
+actual mathematical use and source-backed native capabilities.
 
 Research precedes architectural, mathematical-API and backend decisions.
 Read the actual source requirements, authoritative mathematics, existing
@@ -368,7 +477,10 @@ a mathematical definition or evidence of execution correctness. During specifica
 and the actual available APIs; implementation tests are not a substitute
 for that work.
 
-A thin first version is the complete admitted ordinary construction interface on its concrete domain; later versions deepen it without narrowing the original delivery requirements.
+A published category version satisfies its complete admitted interface.
+A restricted core qualification cannot claim a broader version. Later
+versions extend the supported domains without narrowing any original
+delivery requirement.
 
 **Every computational input and result has its actual mathematical type.**
 Categories, their objects, maps, higher cells and generalized points are
@@ -379,27 +491,22 @@ generalized element. A representation never changes that type.
 
 Specify operation families, their mathematical parameter and arity
 objects, and their coherent substitution laws at the actual owner.
-A binary map is binary; an associative or unital algebra structure
-supplies its corresponding coherent finite-arity operations. In a
-0-truncated realization associativity and unit equations suffice for
-these operations. In a higher domain the selected operadic structure
-supplies the coherent cells. A commutative operation on finite unordered
-families uses its actual symmetric coherence; the syntax of a product
-alone supplies none of these properties.
+A binary map is binary; the appropriate associative and, where required,
+unital algebra structure in the stated monoidal model supplies finite
+arity operations through its actual laws and coherence. Higher operations
+use the declared operadic structure and coherent cells. Unordered
+families require the applicable symmetric coherence; neither a binary
+map alone, 0-truncation alone, nor the syntax of a product supplies these
+structures.
 
-Identify intrinsic constructions and their chosen presentations.
-For example, a finite generating family for a module or ideal determines
-its free cover and inclusion by the image factorization; selecting
-generators or a normalized principal generator is a lift in that
-presentation family. The ideal, its generating family and a chosen
-generator are not interchangeable. Integer gcd is the normalized
-generator of the ideal generated by the given finite family. Rank is
-the cardinal-valued invariant of the actual selected module, including
-the image of the linear map represented by a matrix. Finite rank can
-be expressed as a natural point by the explicit comparison with finite
-cardinals; this does not change the invariant's target. Establish the
-actual mathematical maps, hypotheses and comparisons at lean-categories,
-and derive the released interfaces from those declarations.
+Specify the intrinsic construction, every selected presentation needed by
+its mathematical interface, and their actual comparison maps and defining
+laws at the mathematical owner. Preserve the distinction between an
+invariant and its chosen representative, the comparison of an intrinsic
+object with a presentation, and a separate coordinate-level operation.
+A more specialized invariant or finite observation must use an explicitly
+declared comparison and its domain, not an implementation convention.
+The released interface is derived from the accepted declarations.
 
 An API operation is a mathematical computation or construction, not
 necessarily a computational port. The shared contract provides invocation
@@ -411,14 +518,16 @@ engine APIs, representations and conversions that realize those interfaces.
 Use the actual selected owner of a declaration; a parameter category or an
 engine library is not a substitute owner.
 
-Establish the typed, language-neutral public contract with the first real
-category implementations and the checked Lean runtime. Publish and pin its
-compatible interface and protocol version before dependent implementations
-rely on it. Extend the category interfaces through that same contract;
-correct necessary incompatible changes with ordinary versioning. The
-initial checked runtime may be called directly. Specify the literal DSL first
-and build surface elaboration over that working runtime, so every prescribed
-source question executes through the same mathematical path.
+Use the single typed, language-neutral public contract with the real
+category implementations and checked Lean runtime. Publish and pin
+compatible interfaces and protocol versions before dependent deliveries
+rely on them; qualify candidates in the approved dependency order.
+Extend through that same contract and use ordinary versioning for
+necessary incompatible changes. Specify the literal mathematical language
+and independent acceptance before implementing its interpretation. All
+surface and direct interfaces use the same mathematical execution path.
+The particular initial delivery and publication order belongs to the
+governing implementation plan.
 
 Develop breadth and depth together, choosing the next concrete mathematical
 workload from the actual prerequisite interfaces. A category version may be
@@ -428,8 +537,8 @@ completed layer. A formal-only construction uses its actual checked
 declarations and requires no manufactured computational implementation.
 At each mathematical version, execute the entire specified domain of
 acceptance, including the full continuations, with real implementations.
-The original spike recovery, full baseline, full B0 and later parity
-requirements are coverage obligations, not serial kernel work packages.
+The full independently specified product and parity requirements are
+coverage obligations, not serial kernel work packages.
 Keep the independent mathematical oracle at the kernel owner. Complete the
 missing formal definitions, contract capabilities and engine calls at their
 actual owners; reuse the same native mathematical implementations wherever
@@ -438,6 +547,21 @@ they already supply the computation.
 ## Engineering Principles
 
 ### VII. Simplicity and fast feedback serve mathematical correctness
+
+**The independent workflow owns every evaluation.** The authorized
+evaluator exclusively owns preparation and the execution of focused,
+commit, push, broader and independent acceptance checks, with isolated
+protected source, expectations, runners, selectors and scoring.
+Implementation workers receive public obligations and authorized opaque
+diagnostics; they must neither access nor execute protected evaluation
+machinery. A command printed in a plan is a description of a workflow
+obligation, not implementer permission. The existing shared feedback
+authority implements and qualifies that boundary before first use,
+including ordinary focused checks; no manual or pre-hook exception.
+Preserve all first-use and subsequent recording requirements and
+independent mathematical authority. The workflow infrastructure's
+specific implementation and release prerequisites live at its owner.
+
 
 Reuse existing CAS implementations, libraries, bindings and infrastructure.
 Prefer small native engine adapters and common reusable interfaces. Keep
@@ -451,30 +575,34 @@ mathematical milestones. In agent-driven work the limiting cost is often
 detecting wrong or incompatible work, invalidation across dependencies,
 coordination and repeated repair, not writing or reading source code.
 Optimize the rate of correct integrated mathematical capabilities, not
-generated lines, readability, language prestige or installed-tool counts.
-Abstraction and type-inference complexity matter when they impede convergence,
-correct implementation or long-term maintenance, not because humans find the
-source difficult to read. Transcription of existing algorithms and interactive
-ergonomics outside the development feedback loop are not the bottlenecks.
+generated lines, language prestige or installed-tool counts. Address
+abstraction, type-inference complexity and maintainability according to
+their actual effects on correctness and convergence; do not substitute
+cosmetic changes or assumed bottlenecks for measured costs and the required
+mathematical behavior.
 Use static types and checked declarations to reject invalid mathematical
 compositions at their origin; test well-typed results against independent
 mathematics. Keep genuinely independent compilation units and stable
 public interfaces; no unrelated specializations or test aggregates in
 the routine import closure.
 
-Front-load the actual fast feedback loop with the first mathematical
-slice ([#16](https://github.com/dzackgarza/cas-dsl/issues/16), coordinated
-with [lean-categories#248](https://github.com/dzackgarza/lean-categories/issues/248)).
-Measure the interval from a substantive edit to actionable current
-diagnostics and the required unchanged consumer result, including
-elaboration, imports, repeated setup, locks, rebuilds and runtime refresh.
-Reuse the compatible native Lean/Lake/Beam tools, preserve semantic
-dependencies, and keep a warm development context separate from
-independent batch verification and the live CAS runtime. Do not count
-an earlier artifact, mere checkpoint or compiler success as a current
-mathematical result. Retain compact durable measurements and useful logs.
-Improve the actual dominant cost; keep routine construction and inspection lazy. Final optimization and
-independent whole-product trials proceed alongside other required functionality.
+Establish the actual fast, rich development-feedback capability before
+the first dependent mathematical work. Record timing for every constituent
+activity of the feedback loop from its first invocation, including
+preparation, fixtures, elaboration, imports, locks, rebuilds, nested work
+and runtime refresh, with durable comparable input, environment and
+revision context. Use the existing shared compatible native tooling,
+preserve semantic dependencies, and separate the development context from
+independent batch verification and the live CAS runtime. Exercise the
+loop on real edits and their actual affected consumer, with freshness and
+failure controls; a stale artifact or compiler success alone is not the
+required consumer result. Keep routine construction and inspection lazy.
+Investigate a concrete bottleneck with the native diagnostics when it
+obstructs ordinary development. Final optimization and
+independent whole-product trials proceed alongside the required
+functionality. The feedback-loop specification and its owning plans and
+tasks state the precise tools, bounds, current implementations and release
+prerequisites.
 
 ### VIII. Mathematical delivery versus supporting work
 
@@ -500,6 +628,83 @@ on working mathematical category versions. Use its native extension and
 artifact mechanisms for Frontier Simplify, including remote or autonomous
 agents; use the normal CLI/skill workflow, not a second workflow router.
 Resolve substantive dependencies and defects in the owning artifacts.
+A requirement moved out of a governing artifact remains binding until
+its full valid obligation is present at its actual authoritative owner.
+Preserve exact mathematical scope, domains, required maps, acceptance
+and dependencies when correcting placement. An erroneous formulation
+must be replaced by the correct mathematics of the intended requirement
+at its owner, not merely deleted or copied elsewhere. Verify the previous
+and resulting operative artifacts against each other; history and generic
+principles alone cannot substitute for a concrete displaced requirement.
+
+**State each normative fact once at its authoritative owner.** Every
+normative fact, including a mathematical type, domain, hypothesis,
+requirement, version membership, dependency edge, completion state or
+acceptance relation, has one authoritative owner and artifact. Other
+documents cite that stable identity at its pinned revision or maintain an
+explicitly subordinate derived view that is checked against it; they do
+not independently redefine the same fact. A consumer owns its own
+dependencies and completion state, a category specification consumes its
+formal owner's exact version selection, and protected acceptance is never
+generated from the implementation under test. On a revision, update and
+verify every affected projection and consumer so stale or mismatched
+identities cannot pass as coherent planning. Use deterministic validation
+where the fact is mechanically checkable, and retain mathematical review
+for semantic consistency; do not invent a second registry or workflow.
+
+**Maintain the purpose and quality of every governing artifact.** Apply the
+upstream Spec Kit
+[evolving specifications](https://github.com/github/spec-kit/blob/v1.4.4/docs/how-to/evolving-specs.md)
+and [persistence guidance](https://github.com/github/spec-kit/blob/v1.4.4/docs/how-to/persisting-specs.md)
+to the maintained feature artifacts. Preserve and refine them in place
+with their stable identities and valid acceptance. Classify every material
+edit by what it actually changes, irrespective of the task, workflow
+stage, authoring tool, or size of the diff:
+
+- The constitution states project-wide principles, constraints and quality
+  requirements. A particular mathematical construction, algorithm,
+  acceptance fixture, task identifier, implementation sequence or
+  temporary engineering decision is not itself a principle. Any
+  mathematical example here is illustrative, not a privileged
+  construction. Use the native constitution amendment and validation
+  procedure for actual governing changes.
+- Feature and category specifications state intended mathematical behavior,
+  exact domains, hypotheses, constructions and acceptance. Mathematical
+  declarations remain at their independent formal owner. Use the existing
+  specify/clarify procedure to refine requirements. Evaluate the actual
+  built-in requirements-quality checklist against the revised text;
+  invalidate previously checked items when their criteria no longer hold.
+  Custom requirements checklists retain their independent reviewer
+  ownership. A consistent but mathematically incorrect specification fails.
+- Plans and research record the selected implementation and its rationale,
+  alternatives, actual prerequisites and work order; data models and
+  contracts specify the applicable interfaces, types and state; tasks fix
+  actionable units and their acceptance. Use the corresponding native
+  planning and task operations for the affected artifacts and the existing
+  analyze procedure to reconcile affected governing dependencies.
+- Apply the shared documentation and writing policies for the actual
+  document type, intended reader and task. Link canonical authorities,
+  preserve required information, and distinguish explanation from
+  normative requirements. Contributor lessons and operational instructions
+  belong to their appropriate maintained guidance.
+
+These authoring and quality obligations apply on every substantive
+refinement, not just initial feature creation. The applicable operation
+runs within the authorized existing workflow, including a bounded
+source-only correction; a document revision does not itself authorize
+product implementation or a new feature. Reuse unchanged valid evidence
+and reevaluate affected requirements and dependent artifacts. Perform
+the actual required authoring validation, independent review and
+cross-artifact analysis before accepting the changed governing contribution;
+review its mathematical accuracy, artifact purpose and authority, not just
+internal consistency. An earlier accepted version or a passing unrelated
+implementation check cannot certify a substantive new revision. Preserve
+the established trivial-task route for genuine non-substantive editorial
+corrections; diff size alone does not make an amendment of mathematical
+meaning, acceptance or governance trivial. Do not let a new claim in a
+changed governing document authorize its own deviation from pre-change
+authority. Do not add a second workflow, review system or requirements
+registry.
 
 Planning produces an implementable mathematical specification and concrete
 architecture/stack, not an implementation attempt or a speculative roadmap.
@@ -529,4 +734,4 @@ semantic versioning and reconciling affected requirements. When the owner
 corrects an assumption, change the operative source documents and affected
 decisions; do not leave the correction in conversation.
 
-**Version**: 3.12.0 | **Ratified**: 2026-11-28 | **Last Amended**: 2026-12-04
+**Version**: 3.16.1 | **Ratified**: 2026-11-28 | **Last Amended**: 2026-12-17

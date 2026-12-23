@@ -1,0 +1,7 @@
+let A := Fin(1) in Sets
+let X := Fin(2) in Sets
+let inc := {0 ↦ 0} : A → X
+let j := {0 ↦ 1} : A → X
+let S := inc in Subobjects(Sets)
+let T := j in Subobjects(Sets)
+let bad := ArrowMap(inc,j,id(A),id(X)) in Hom(S,T)

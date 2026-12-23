@@ -1,0 +1,46 @@
+-- The same polynomial carrier, two different selected maps to the base.
+let R := ℚ[t]
+let A := ℚ[x]
+let f := PolynomialMap(R,A,{"t" ↦ x^2 in A})
+let g := PolynomialMap(R,A,{"t" ↦ x in A})
+let q := PolynomialMap(R,ℚ,{"t" ↦ 0 in ℚ})
+let F := SliceObject(Spec R,SpecMap(f))
+let G := SliceObject(Spec R,SpecMap(g))
+test affine.structure.distinct "The same affine scheme has distinct maps to the same base":
+  assert F.structure() ≠ G.structure()
+let C := Pullback(F.structure(),SpecMap(q))
+let D := CoordinateRing(C.obj())
+let p := C.leg(0)
+let r := C.leg(2)
+let i := CoordinateMap(p)
+let j := CoordinateMap(r)
+let e := i(x in A)
+test affine.fibre.square "The selected scheme projections and their pullbacks commute":
+  assert F.structure() ∘ p = SpecMap(q) ∘ r
+  assert i ∘ f = j ∘ q
+test affine.fibre.nilpotent "The fibre over zero of squaring retains a nonzero square-zero class":
+  assert e ≠ 0 in D
+  assert e*e = 0 in D
+let E := Pullback(G.structure(),SpecMap(q))
+let H := CoordinateRing(E.obj())
+test affine.fibre.identity "The identity family has the reduced rational fibre":
+  assert CoordinateMap(E.leg(0))(x in A) = 0 in H
+let z := PolynomialMap(A,D,{"x" ↦ 0 in D})
+let zeroLeg := AffineMap(C.obj(),z)
+let u := C.factor(p,r)
+let v := C.factor(zeroLeg,r)
+test affine.fibre.factor "Two compatible cones have different actual factors":
+  assert u = id(C.obj())
+  assert p ∘ v = zeroLeg
+  assert r ∘ v = r
+  assert CoordinateMap(v)(e) = 0 in D
+  assert v ≠ u
+let s := PolynomialMap(A,A,{"x" ↦ -x in A})
+let m := SliceMap(F,F,SpecMap(s))
+let w := C.factor(m.underlying() ∘ p,r)
+test affine.fibre.action "The induced map of the selected pullback negates its nilpotent":
+  assert p ∘ w = m.underlying() ∘ p
+  assert r ∘ w = r
+  assert CoordinateMap(w)(e) = -e in D
+  assert w ∘ w = id(C.obj())
+  assert w ≠ id(C.obj())

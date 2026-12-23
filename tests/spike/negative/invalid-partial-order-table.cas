@@ -1,0 +1,3 @@
+-- Expected invalid mathematical admission: transitivity fails at (0,2).
+let X := Fin(3) in Sets
+let P := PartialOrder(X, {(0,0),(1,1),(2,2),(0,1),(1,2)})

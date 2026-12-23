@@ -1,0 +1,11 @@
+-- The identity is monotone, but cannot coequalize the distinct endpoints.
+let W := Fin(4) in Sets
+let L := FinOrder(4) in PartialOrders
+let U := Fin(1) in Sets
+let O := FinOrder(1) in PartialOrders
+let s0 := {0 ↦ 0} : U → W
+let t0 := {0 ↦ 2} : U → W
+let s := MonotoneMap(O,L,s0)
+let t := MonotoneMap(O,L,t0)
+let K := Coequalizer(s,t)
+let bad := K.factor(id(L))

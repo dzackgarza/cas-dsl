@@ -1,0 +1,7 @@
+let R := ℤ in CommutativeRings
+let G := ZMod(2) in Groups
+let L := FreeModule(R,Fin(1))
+let neg := t ↦ -t in Hom(L,L)
+let X := TrivialModuleAction(G,L)
+let Y := GroupModule(G,L,{0 ↦ id(L),1 ↦ neg})
+let bad := GroupModuleMap(X,Y,id(L))

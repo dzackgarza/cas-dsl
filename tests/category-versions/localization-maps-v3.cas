@@ -1,0 +1,58 @@
+let R := ℚ[x]
+let Q := RingQuotient(R,PrincipalIdeal(R,x^2-x in R))
+let A := Q.obj()
+let q := Q.projection()
+let e := q(x in R)
+let C := Localization(A,e)
+let L := C.obj()
+let i := C.projection()
+test localization.idempotent.zero_divisor "The localization kills a nonzero complementary idempotent":
+  assert e ≠ 0 in A
+  assert e ≠ 1 in A
+  assert e*e = e in A
+  assert i(e) = 1 in L
+  assert i(1-e in A) = 0 in L
+let f := Q.factor(PolynomialMap(R,ℚ,{"x" ↦ 1 in ℚ}))
+let u := C.factor(f)
+test localization.idempotent.factor "The actual factor exhibits a nonzero localization":
+  assert u ∘ i = f
+  assert 1 ≠ 0 in L
+  assert u(i(e)) = 1 in ℚ
+let D := RingQuotient(R,PrincipalIdeal(R,x^2 in R))
+let B := D.obj()
+let n := D.projection()(x in R)
+let N := Localization(B,n)
+test localization.nilpotent.zero "Inverting a nonzero nilpotent gives the zero ring":
+  assert n ≠ 0 in B
+  assert n*n = 0 in B
+  assert 1 = 0 in N.obj()
+
+let P := ℚ[x,z] in CommutativeRings
+let T := ℚ[y,w] in CommutativeRings
+let h := PolynomialMap(P,T,{"x" ↦ 1+y^2 in T,"z" ↦ w in T})
+let J := PrincipalIdeal(T,y in T)
+let I := ContractIdeal(h,J)
+let C1 := PrimeLocalization(P,I)
+let C2 := PrimeLocalization(T,J)
+let i1 := C1.projection()
+let i2 := C2.projection()
+let L1 := C1.obj()
+let L2 := C2.obj()
+let s := C1.factor(i2 ∘ h)
+let a := ((i1(x in P) in L1ˣ)⁻¹) in L1
+let b := ((i2(1+y^2 in T) in L2ˣ)⁻¹) in L2
+test localization.prime.contraction "The prime is the actual inverse image, not a coordinate label":
+  assert I = PrincipalIdeal(P,x-1 in P)
+  assert source(s) = L1
+  assert target(s) = L2
+  assert s ∘ i1 = i2 ∘ h
+  assert s(i1(z in P)) = i2(w in T)
+test localization.prime.denominator "The selected factor acts on inverted points":
+  assert i1(x in P)*a = 1 in L1
+  assert i2(1+y^2 in T)*b = 1 in L2
+  assert s(a) = b
+  assert s(i1(x-1 in P)*a) = i2(y^2 in T)*b
+  assert s(i1(x-1 in P)*a) ≠ 0 in L2
+  assert i1(x-1 in P) ≠ 0 in L1
+  assert i1(x-1 in P) ∉ L1ˣ
+  assert i2(y^2 in T) ∉ L2ˣ

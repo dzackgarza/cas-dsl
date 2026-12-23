@@ -1,0 +1,56 @@
+-- Actual cone of a map, not a reconstructed invariant; selected free model of Z/2.
+let R := ℤ in Rings
+let L := FreeModule(R, Fin(1))
+let d := t ↦ 2*t in Hom(L,L)
+let e := t ↦ 4*t in Hom(L,L)
+let C := CochainComplex(R, {0 ↦ L, 1 ↦ L}, {0 ↦ d})
+let D := CochainComplex(R, {0 ↦ L, 1 ↦ L}, {0 ↦ e})
+let f := CochainMap(C,D,{0 ↦ id(L),1 ↦ d})
+let Q := MappingCone(f)
+let K := Q.obj()
+let i0 := DegreeMap(Q.inclusion(),0)
+let i1 := DegreeMap(Q.inclusion(),1)
+let jminus := Q.sourceInclusion(-1)
+let j0 := Q.sourceInclusion(0)
+let p0 := DegreeMap(Q.projection(),0)
+let K0 := ComplexTerm(K,0)
+test cone.signed_off_diagonal "The selected source summand sees both f and the negative shifted differential":
+  assert ComplexDifferential(K,-1)(jminus(1 in L)) = i0(1 in L)+j0(-2 in L) in K0
+  assert ComplexDifferential(K,0)(j0(1 in L)) = i1(2 in L)
+test cone.retained_triangle_maps "The target arrow and projection use the same actual biproduct":
+  assert ComplexDifferential(K,0)(i0(1 in L)) = i1(4 in L)
+  assert p0(j0(1 in L)) = 1 in ComplexTerm(Q.shiftedSource(),0)
+  assert p0(i0(1 in L)) = 0 in ComplexTerm(Q.shiftedSource(),0)
+test cone.cohomology "The signed kernel is exactly the image, and the last quotient is Z/2":
+  assert |Cohomology(K,-1).obj()| = 1
+  assert |Cohomology(K,0).obj()| = 1
+  assert |Cohomology(K,1).obj()| = 2
+let B := ℤ/2 in Modules(R)
+let P := CochainComplex(R, {-1 ↦ L, 0 ↦ L}, {-1 ↦ d})
+let S := CochainComplex(R, {0 ↦ B}, {})
+let r := LinearMapByGenerator(L,B,1 in L,1 in B)
+let a := CochainMap(P,S,{0 ↦ r})
+let F := FreeResolution(B,P,a)
+let HP := Cohomology(F.obj(),0)
+let HS := Cohomology(S,0)
+let ha := CohomologyMap(F.augmentation(),HP,HS)
+let u := HP.classOfCycle(Cycle(F.obj(),0,1 in L))
+let v := HS.classOfCycle(Cycle(S,0,1 in B))
+test resolution.augmentation "The selected free augmentation realizes the actual nonzero quotient class":
+  assert ha(u) = v
+  assert v ≠ 0 in HS.obj()
+  assert ha.is_isomorphism()
+let A := MappingCone(F.augmentation()).obj()
+test resolution.acyclic_cone "The augmentation cone is exact on its actual presented terms":
+  assert |Cohomology(A,-2).obj()| = 1
+  assert |Cohomology(A,-1).obj()| = 1
+  assert |Cohomology(A,0).obj()| = 1
+let Scomm := ZMod(2) in CommutativeRings
+let q := map integerCoefficients(Scomm) along «fun.commutative_rings.ring»()
+let E := ExtendComplex(q,F.obj())
+let Hminus := Cohomology(E,-1)
+let Eminus := ComplexTerm(E,-1)
+test resolution.derived_extension "The selected free model retains the new degree-minus-one class":
+  assert |Hminus.obj()| = 2
+  assert Hminus.classOfCycle(Cycle(E,-1,1 in Eminus)) ≠ 0 in Hminus.obj()
+  assert |Cohomology(E,0).obj()| = 2

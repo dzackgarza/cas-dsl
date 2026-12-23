@@ -1,0 +1,9 @@
+let R := ℤ in Rings
+let L := FreeModule(R, Fin(1))
+let B := ℤ/2 in Modules(R)
+let d := t ↦ 2*t in Hom(L,L)
+let P := CochainComplex(R, {-1 ↦ L, 0 ↦ L}, {-1 ↦ d})
+let S := CochainComplex(R, {0 ↦ B}, {})
+let z := LinearMapByGenerator(L,B,1 in L,0 in B)
+let a := CochainMap(P,S,{0 ↦ z})
+let F := FreeResolution(B,P,a)

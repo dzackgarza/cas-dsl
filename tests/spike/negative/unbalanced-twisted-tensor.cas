@@ -1,0 +1,5 @@
+let K := QuadraticField(-1) in Fields
+let sigma := Conjugation(K)
+let B := TwistedRightBimodule(K,sigma)
+let T := RelativeTensor(B,B)
+let bad := RelativeTensorFactor(T,B,(x,y) ↦ ((x in K)*(y in K)) in B)

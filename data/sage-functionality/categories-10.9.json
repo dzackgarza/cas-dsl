@@ -1,0 +1,810 @@
+{
+ "aliases": [
+  {
+   "alias": "PartiallyOrderedSets",
+   "canonical": "Posets",
+   "module": "basic",
+   "source": "src/sage/categories/basic.py:17",
+   "source_line": 17,
+   "source_url": "https://github.com/sagemath/sage/blob/686dc1a8d420c2e0aabadd4f602d9a0aa4690c50/src/sage/categories/basic.py#L17",
+   "status": "backward compatibility"
+  },
+  {
+   "alias": "OrderedSets",
+   "canonical": "Posets",
+   "module": "basic",
+   "source": "src/sage/categories/basic.py:18",
+   "source_line": 18,
+   "source_url": "https://github.com/sagemath/sage/blob/686dc1a8d420c2e0aabadd4f602d9a0aa4690c50/src/sage/categories/basic.py#L18",
+   "status": "backward compatibility"
+  },
+  {
+   "alias": "OrderedMonoids",
+   "canonical": "PartiallyOrderedMonoids",
+   "module": "basic",
+   "source": "src/sage/categories/basic.py:34",
+   "source_line": 34,
+   "source_url": "https://github.com/sagemath/sage/blob/686dc1a8d420c2e0aabadd4f602d9a0aa4690c50/src/sage/categories/basic.py#L34",
+   "status": "backward compatibility"
+  },
+  {
+   "alias": "RingModules",
+   "canonical": "Modules",
+   "module": "all",
+   "source": "src/sage/categories/all.py:107",
+   "source_line": 107,
+   "source_url": "https://github.com/sagemath/sage/blob/686dc1a8d420c2e0aabadd4f602d9a0aa4690c50/src/sage/categories/all.py#L107",
+   "status": "alias"
+  },
+  {
+   "alias": "Ideals",
+   "canonical": "RingIdeals",
+   "module": "all",
+   "source": "src/sage/categories/all.py:125",
+   "source_line": 125,
+   "source_url": "https://github.com/sagemath/sage/blob/686dc1a8d420c2e0aabadd4f602d9a0aa4690c50/src/sage/categories/all.py#L125",
+   "status": "alias"
+  },
+  {
+   "alias": "FreeModules",
+   "canonical": "ModulesWithBasis",
+   "module": "all",
+   "source": "src/sage/categories/all.py:137",
+   "source_line": 137,
+   "source_url": "https://github.com/sagemath/sage/blob/686dc1a8d420c2e0aabadd4f602d9a0aa4690c50/src/sage/categories/all.py#L137",
+   "status": "alias"
+  }
+ ],
+ "axioms": [
+  {
+   "axiom": "Flying",
+   "defining_named_categories": "",
+   "implementation_or_binding_declarations": "category_with_axiom.Blahs:Flying [nested category class]",
+   "interface_declarations": "category_with_axiom.Blahs:Flying",
+   "method_expansions": "category_with_axiom.Blahs:Flying -> _with_axiom(Flying)",
+   "registry_source": "src/sage/categories/category_with_axiom.py:1676",
+   "registry_source_url": "https://github.com/sagemath/sage/blob/686dc1a8d420c2e0aabadd4f602d9a0aa4690c50/src/sage/categories/category_with_axiom.py#L1676",
+   "status": "test-only placeholder"
+  },
+  {
+   "axiom": "Blue",
+   "defining_named_categories": "",
+   "implementation_or_binding_declarations": "category_with_axiom.Blahs:Unital.Blue [nested category class]",
+   "interface_declarations": "category_with_axiom.Blahs:Blue",
+   "method_expansions": "category_with_axiom.Blahs:Blue -> _with_axiom(Blue)",
+   "registry_source": "src/sage/categories/category_with_axiom.py:1676",
+   "registry_source_url": "https://github.com/sagemath/sage/blob/686dc1a8d420c2e0aabadd4f602d9a0aa4690c50/src/sage/categories/category_with_axiom.py#L1676",
+   "status": "test-only placeholder"
+  },
+  {
+   "axiom": "Compact",
+   "defining_named_categories": "",
+   "implementation_or_binding_declarations": "topological_spaces.TopologicalSpaces:Compact [nested category class]",
+   "interface_declarations": "topological_spaces.TopologicalSpaces:Compact",
+   "method_expansions": "topological_spaces.TopologicalSpaces:Compact -> _with_axiom(Compact)",
+   "registry_source": "src/sage/categories/category_with_axiom.py:1676",
+   "registry_source_url": "https://github.com/sagemath/sage/blob/686dc1a8d420c2e0aabadd4f602d9a0aa4690c50/src/sage/categories/category_with_axiom.py#L1676",
+   "status": "production"
+  },
+  {
+   "axiom": "Differentiable",
+   "defining_named_categories": "",
+   "implementation_or_binding_declarations": "manifolds.Manifolds:Differentiable [nested category class]; vector_bundles.VectorBundles:Differentiable [nested category class]",
+   "interface_declarations": "manifolds.Manifolds:Differentiable; vector_bundles.VectorBundles:Differentiable",
+   "method_expansions": "manifolds.Manifolds:Differentiable -> _with_axiom(Differentiable); vector_bundles.VectorBundles:Differentiable -> _with_axiom(Differentiable)",
+   "registry_source": "src/sage/categories/category_with_axiom.py:1676",
+   "registry_source_url": "https://github.com/sagemath/sage/blob/686dc1a8d420c2e0aabadd4f602d9a0aa4690c50/src/sage/categories/category_with_axiom.py#L1676",
+   "status": "production"
+  },
+  {
+   "axiom": "Smooth",
+   "defining_named_categories": "",
+   "implementation_or_binding_declarations": "manifolds.Manifolds:Smooth [nested category class]; vector_bundles.VectorBundles:Smooth [nested category class]",
+   "interface_declarations": "manifolds.Manifolds:Smooth; vector_bundles.VectorBundles:Smooth",
+   "method_expansions": "manifolds.Manifolds:Smooth -> _with_axiom(Smooth); vector_bundles.VectorBundles:Smooth -> _with_axiom(Smooth)",
+   "registry_source": "src/sage/categories/category_with_axiom.py:1676",
+   "registry_source_url": "https://github.com/sagemath/sage/blob/686dc1a8d420c2e0aabadd4f602d9a0aa4690c50/src/sage/categories/category_with_axiom.py#L1676",
+   "status": "production"
+  },
+  {
+   "axiom": "Analytic",
+   "defining_named_categories": "",
+   "implementation_or_binding_declarations": "manifolds.Manifolds:Analytic [nested category class]",
+   "interface_declarations": "manifolds.Manifolds:Analytic",
+   "method_expansions": "manifolds.Manifolds:Analytic -> _with_axiom(Analytic)",
+   "registry_source": "src/sage/categories/category_with_axiom.py:1676",
+   "registry_source_url": "https://github.com/sagemath/sage/blob/686dc1a8d420c2e0aabadd4f602d9a0aa4690c50/src/sage/categories/category_with_axiom.py#L1676",
+   "status": "production"
+  },
+  {
+   "axiom": "AlmostComplex",
+   "defining_named_categories": "",
+   "implementation_or_binding_declarations": "manifolds.Manifolds:AlmostComplex [nested category class]",
+   "interface_declarations": "manifolds.Manifolds:AlmostComplex",
+   "method_expansions": "manifolds.Manifolds:AlmostComplex -> _with_axiom(AlmostComplex)",
+   "registry_source": "src/sage/categories/category_with_axiom.py:1676",
+   "registry_source_url": "https://github.com/sagemath/sage/blob/686dc1a8d420c2e0aabadd4f602d9a0aa4690c50/src/sage/categories/category_with_axiom.py#L1676",
+   "status": "production"
+  },
+  {
+   "axiom": "FinitelyGeneratedAsMagma",
+   "defining_named_categories": "finitely_generated_magmas.FinitelyGeneratedMagmas; finitely_generated_semigroups.FinitelyGeneratedSemigroups",
+   "implementation_or_binding_declarations": "magmas.Magmas:FinitelyGeneratedAsMagma [lazy-import binding]; semigroups.Semigroups:FinitelyGeneratedAsMagma [lazy-import binding]",
+   "interface_declarations": "magmas.Magmas:FinitelyGeneratedAsMagma",
+   "method_expansions": "magmas.Magmas:FinitelyGeneratedAsMagma -> _with_axiom(FinitelyGeneratedAsMagma)",
+   "registry_source": "src/sage/categories/category_with_axiom.py:1676",
+   "registry_source_url": "https://github.com/sagemath/sage/blob/686dc1a8d420c2e0aabadd4f602d9a0aa4690c50/src/sage/categories/category_with_axiom.py#L1676",
+   "status": "production"
+  },
+  {
+   "axiom": "WellGenerated",
+   "defining_named_categories": "",
+   "implementation_or_binding_declarations": "finite_complex_reflection_groups.FiniteComplexReflectionGroups:WellGenerated [nested category class]",
+   "interface_declarations": "finite_complex_reflection_groups.FiniteComplexReflectionGroups:WellGenerated",
+   "method_expansions": "finite_complex_reflection_groups.FiniteComplexReflectionGroups:WellGenerated -> _with_axiom(WellGenerated)",
+   "registry_source": "src/sage/categories/category_with_axiom.py:1676",
+   "registry_source_url": "https://github.com/sagemath/sage/blob/686dc1a8d420c2e0aabadd4f602d9a0aa4690c50/src/sage/categories/category_with_axiom.py#L1676",
+   "status": "production"
+  },
+  {
+   "axiom": "Bounded",
+   "defining_named_categories": "",
+   "implementation_or_binding_declarations": "posets.Posets:Bounded [nested category class]",
+   "interface_declarations": "posets.Posets:Bounded",
+   "method_expansions": "posets.Posets:Bounded -> _with_axiom(Bounded)",
+   "registry_source": "src/sage/categories/category_with_axiom.py:1676",
+   "registry_source_url": "https://github.com/sagemath/sage/blob/686dc1a8d420c2e0aabadd4f602d9a0aa4690c50/src/sage/categories/category_with_axiom.py#L1676",
+   "status": "production"
+  },
+  {
+   "axiom": "Facade",
+   "defining_named_categories": "facade_sets.FacadeSets",
+   "implementation_or_binding_declarations": "category_with_axiom.DummyObjectsOverBaseRing:Commutative.Facade [nested category class]; category_with_axiom.TestObjects:Commutative.Facade [nested category class]",
+   "interface_declarations": "sets_cat.Sets:Facade",
+   "method_expansions": "sets_cat.Sets:Facade -> _with_axiom(Facade)",
+   "registry_source": "src/sage/categories/category_with_axiom.py:1676",
+   "registry_source_url": "https://github.com/sagemath/sage/blob/686dc1a8d420c2e0aabadd4f602d9a0aa4690c50/src/sage/categories/category_with_axiom.py#L1676",
+   "status": "production"
+  },
+  {
+   "axiom": "Finite",
+   "defining_named_categories": "finite_complex_reflection_groups.FiniteComplexReflectionGroups; finite_coxeter_groups.FiniteCoxeterGroups; finite_crystals.FiniteCrystals; finite_enumerated_sets.FiniteEnumeratedSets; finite_fields.FiniteFields; finite_groups.FiniteGroups; finite_lattice_posets.FiniteLatticePosets; finite_monoids.FiniteMonoids; finite_permutation_groups.FinitePermutationGroups; finite_posets.FinitePosets; finite_semigroups.FiniteSemigroups; finite_sets.FiniteSets; finite_weyl_groups.FiniteWeylGroups",
+   "implementation_or_binding_declarations": "additive_groups.AdditiveGroups:Finite [nested category class]; category_with_axiom.DummyObjectsOverBaseRing:Commutative.Finite [nested category class]; category_with_axiom.DummyObjectsOverBaseRing:FiniteDimensional.Finite [nested category class]; category_with_axiom.TestObjects:Commutative.Finite [nested category class]; category_with_axiom.TestObjects:FiniteDimensional.Finite [nested category class]; commutative_rings.CommutativeRings:Finite [nested category class]; complex_reflection_groups.ComplexReflectionGroups:Finite [lazy-import binding]; coxeter_groups.CoxeterGroups:Finite [lazy-import binding]; crystals.Crystals:Finite [lazy-import binding]; cw_complexes.CWComplexes:Finite [nested category class]; enumerated_sets.EnumeratedSets:Finite [lazy-import binding]; fields.Fields:Finite [lazy-import binding]; finitely_generated_semigroups.FinitelyGeneratedSemigroups:Finite [nested category class]; generalized_coxeter_groups.GeneralizedCoxeterGroups:Finite [nested category class]; groups.Groups:Finite [lazy-import binding]; lattice_posets.DistributiveLattices:Finite [nested category class]; lattice_posets.LatticePosets:Finite [lazy-import binding]; monoids.Monoids:Finite [lazy-import binding]; permutation_groups.PermutationGroups:Finite [lazy-import binding]; posets.Posets:Finite [lazy-import binding]; semigroups.Semigroups:Finite [lazy-import binding]; sets_cat.Sets:Finite [lazy-import binding]; simplicial_complexes.SimplicialComplexes:Finite [nested category class]; simplicial_sets.SimplicialSets:Finite [nested category class]; simplicial_sets.SimplicialSets:Pointed.Finite [nested category class]; supercrystals.SuperCrystals:Finite [nested category class]; weyl_groups.WeylGroups:Finite [lazy-import binding]",
+   "interface_declarations": "sets_cat.Sets:Finite; sets_cat.Sets:Infinite.Finite",
+   "method_expansions": "sets_cat.Sets:Finite -> _with_axiom(Finite)",
+   "registry_source": "src/sage/categories/category_with_axiom.py:1676",
+   "registry_source_url": "https://github.com/sagemath/sage/blob/686dc1a8d420c2e0aabadd4f602d9a0aa4690c50/src/sage/categories/category_with_axiom.py#L1676",
+   "status": "production"
+  },
+  {
+   "axiom": "Infinite",
+   "defining_named_categories": "infinite_enumerated_sets.InfiniteEnumeratedSets",
+   "implementation_or_binding_declarations": "enumerated_sets.EnumeratedSets:Infinite [lazy-import binding]; sets_cat.Sets:Infinite [nested category class]",
+   "interface_declarations": "finite_sets.FiniteSets:Infinite; sets_cat.Sets:Infinite",
+   "method_expansions": "sets_cat.Sets:Infinite -> _with_axiom(Infinite)",
+   "registry_source": "src/sage/categories/category_with_axiom.py:1676",
+   "registry_source_url": "https://github.com/sagemath/sage/blob/686dc1a8d420c2e0aabadd4f602d9a0aa4690c50/src/sage/categories/category_with_axiom.py#L1676",
+   "status": "production"
+  },
+  {
+   "axiom": "Enumerated",
+   "defining_named_categories": "enumerated_sets.EnumeratedSets",
+   "implementation_or_binding_declarations": "sets_cat.Sets:Enumerated [lazy-import binding]",
+   "interface_declarations": "sets_cat.Sets:Enumerated",
+   "method_expansions": "sets_cat.Sets:Enumerated -> _with_axiom(Enumerated)",
+   "registry_source": "src/sage/categories/category_with_axiom.py:1676",
+   "registry_source_url": "https://github.com/sagemath/sage/blob/686dc1a8d420c2e0aabadd4f602d9a0aa4690c50/src/sage/categories/category_with_axiom.py#L1676",
+   "status": "production"
+  },
+  {
+   "axiom": "Complete",
+   "defining_named_categories": "",
+   "implementation_or_binding_declarations": "metric_spaces.MetricSpaces:Complete [nested category class]",
+   "interface_declarations": "metric_spaces.MetricSpaces:Complete",
+   "method_expansions": "metric_spaces.MetricSpaces:Complete -> _with_axiom(Complete)",
+   "registry_source": "src/sage/categories/category_with_axiom.py:1676",
+   "registry_source_url": "https://github.com/sagemath/sage/blob/686dc1a8d420c2e0aabadd4f602d9a0aa4690c50/src/sage/categories/category_with_axiom.py#L1676",
+   "status": "production"
+  },
+  {
+   "axiom": "Nilpotent",
+   "defining_named_categories": "finite_dimensional_nilpotent_lie_algebras_with_basis.FiniteDimensionalNilpotentLieAlgebrasWithBasis",
+   "implementation_or_binding_declarations": "finite_dimensional_lie_algebras_with_basis.FiniteDimensionalLieAlgebrasWithBasis:Nilpotent [lazy-import binding]; lie_algebras.LieAlgebras:Nilpotent [nested category class]",
+   "interface_declarations": "lie_algebras.LieAlgebras:Nilpotent",
+   "method_expansions": "lie_algebras.LieAlgebras:Nilpotent -> _with_axiom(Nilpotent)",
+   "registry_source": "src/sage/categories/category_with_axiom.py:1676",
+   "registry_source_url": "https://github.com/sagemath/sage/blob/686dc1a8d420c2e0aabadd4f602d9a0aa4690c50/src/sage/categories/category_with_axiom.py#L1676",
+   "status": "production"
+  },
+  {
+   "axiom": "FiniteDimensional",
+   "defining_named_categories": "finite_dimensional_algebras_with_basis.FiniteDimensionalAlgebrasWithBasis; finite_dimensional_bialgebras_with_basis.FiniteDimensionalBialgebrasWithBasis; finite_dimensional_coalgebras_with_basis.FiniteDimensionalCoalgebrasWithBasis; finite_dimensional_graded_lie_algebras_with_basis.FiniteDimensionalGradedLieAlgebrasWithBasis; finite_dimensional_hopf_algebras_with_basis.FiniteDimensionalHopfAlgebrasWithBasis; finite_dimensional_modules_with_basis.FiniteDimensionalModulesWithBasis",
+   "implementation_or_binding_declarations": "algebras_with_basis.AlgebrasWithBasis:FiniteDimensional [lazy-import binding]; category_with_axiom.Blahs:FiniteDimensional [nested category class]; category_with_axiom.DummyObjectsOverBaseRing:Commutative.FiniteDimensional [nested category class]; category_with_axiom.DummyObjectsOverBaseRing:FiniteDimensional [nested category class]; category_with_axiom.TestObjects:Commutative.FiniteDimensional [nested category class]; category_with_axiom.TestObjects:FiniteDimensional [nested category class]; cw_complexes.CWComplexes:FiniteDimensional [nested category class]; filtered_modules_with_basis.FilteredModulesWithBasis:FiniteDimensional [nested category class]; graded_algebras_with_basis.GradedAlgebrasWithBasis:FiniteDimensional [nested category class]; graded_lie_algebras.GradedLieAlgebras:Stratified.FiniteDimensional [nested category class]; graded_lie_algebras_with_basis.GradedLieAlgebrasWithBasis:FiniteDimensional [lazy-import binding]; hopf_algebras_with_basis.HopfAlgebrasWithBasis:FiniteDimensional [lazy-import binding]; lie_algebras.LieAlgebras:FiniteDimensional [nested category class]; magmatic_algebras.MagmaticAlgebras:WithBasis.FiniteDimensional [nested category class]; manifolds.Manifolds:FiniteDimensional [nested category class]; modules.Modules:FiniteDimensional [nested category class]; modules_with_basis.ModulesWithBasis:FiniteDimensional [lazy-import binding]; semisimple_algebras.SemisimpleAlgebras:FiniteDimensional [nested category class]; triangular_kac_moody_algebras.TriangularKacMoodyAlgebras:FiniteDimensional [nested category class]; vector_spaces.VectorSpaces:FiniteDimensional [nested category class]; vector_spaces.VectorSpaces:WithBasis.FiniteDimensional [nested category class]",
+   "interface_declarations": "category_with_axiom.Blahs:FiniteDimensional; cw_complexes.CWComplexes:FiniteDimensional; manifolds.Manifolds:FiniteDimensional; modules.Modules:FiniteDimensional",
+   "method_expansions": "category_with_axiom.Blahs:FiniteDimensional -> _with_axiom(FiniteDimensional); cw_complexes.CWComplexes:FiniteDimensional -> _with_axiom(FiniteDimensional); manifolds.Manifolds:FiniteDimensional -> _with_axiom(FiniteDimensional); modules.Modules:FiniteDimensional -> _with_axiom(FiniteDimensional)",
+   "registry_source": "src/sage/categories/category_with_axiom.py:1676",
+   "registry_source_url": "https://github.com/sagemath/sage/blob/686dc1a8d420c2e0aabadd4f602d9a0aa4690c50/src/sage/categories/category_with_axiom.py#L1676",
+   "status": "production"
+  },
+  {
+   "axiom": "FinitelyPresented",
+   "defining_named_categories": "",
+   "implementation_or_binding_declarations": "modules.Modules:FinitelyPresented [nested category class]",
+   "interface_declarations": "modules.Modules:FinitelyPresented",
+   "method_expansions": "modules.Modules:FinitelyPresented -> _with_axiom(FinitelyPresented)",
+   "registry_source": "src/sage/categories/category_with_axiom.py:1676",
+   "registry_source_url": "https://github.com/sagemath/sage/blob/686dc1a8d420c2e0aabadd4f602d9a0aa4690c50/src/sage/categories/category_with_axiom.py#L1676",
+   "status": "production"
+  },
+  {
+   "axiom": "Connected",
+   "defining_named_categories": "",
+   "implementation_or_binding_declarations": "category_with_axiom.Blahs:Connected [nested category class]; cw_complexes.CWComplexes:Connected [nested category class]; filtered_hopf_algebras_with_basis.FilteredHopfAlgebrasWithBasis:Connected [nested category class]; filtered_modules.FilteredModules:Connected [nested category class]; graded_hopf_algebras_with_basis.GradedHopfAlgebrasWithBasis:Connected [nested category class]; graphs.Graphs:Connected [nested category class]; manifolds.Manifolds:Connected [nested category class]; simplicial_complexes.SimplicialComplexes:Connected [nested category class]; topological_spaces.TopologicalSpaces:Connected [nested category class]",
+   "interface_declarations": "category_with_axiom.Blahs:Connected; cw_complexes.CWComplexes:Connected; filtered_modules.FilteredModules:Connected; manifolds.Manifolds:Connected; simplicial_complexes.SimplicialComplexes:Connected; topological_spaces.TopologicalSpaces:Connected",
+   "method_expansions": "category_with_axiom.Blahs:Connected -> _with_axiom(Connected); cw_complexes.CWComplexes:Connected -> _with_axiom(Connected); filtered_modules.FilteredModules:Connected -> _with_axiom(Connected); manifolds.Manifolds:Connected -> _with_axiom(Connected); simplicial_complexes.SimplicialComplexes:Connected -> _with_axiom(Connected); topological_spaces.TopologicalSpaces:Connected -> _with_axiom(Connected)",
+   "registry_source": "src/sage/categories/category_with_axiom.py:1676",
+   "registry_source_url": "https://github.com/sagemath/sage/blob/686dc1a8d420c2e0aabadd4f602d9a0aa4690c50/src/sage/categories/category_with_axiom.py#L1676",
+   "status": "production"
+  },
+  {
+   "axiom": "FinitelyGeneratedAsLambdaBracketAlgebra",
+   "defining_named_categories": "finitely_generated_lambda_bracket_algebras.FinitelyGeneratedLambdaBracketAlgebras; finitely_generated_lie_conformal_algebras.FinitelyGeneratedLieConformalAlgebras",
+   "implementation_or_binding_declarations": "lambda_bracket_algebras.LambdaBracketAlgebras:FinitelyGeneratedAsLambdaBracketAlgebra [lazy-import binding]; lambda_bracket_algebras_with_basis.LambdaBracketAlgebrasWithBasis:FinitelyGeneratedAsLambdaBracketAlgebra [nested category class]; lie_conformal_algebras.LieConformalAlgebras:FinitelyGeneratedAsLambdaBracketAlgebra [lazy-import binding]; lie_conformal_algebras_with_basis.LieConformalAlgebrasWithBasis:FinitelyGeneratedAsLambdaBracketAlgebra [nested category class]",
+   "interface_declarations": "lambda_bracket_algebras.LambdaBracketAlgebras:FinitelyGeneratedAsLambdaBracketAlgebra",
+   "method_expansions": "lambda_bracket_algebras.LambdaBracketAlgebras:FinitelyGeneratedAsLambdaBracketAlgebra -> _with_axiom(FinitelyGeneratedAsLambdaBracketAlgebra)",
+   "registry_source": "src/sage/categories/category_with_axiom.py:1676",
+   "registry_source_url": "https://github.com/sagemath/sage/blob/686dc1a8d420c2e0aabadd4f602d9a0aa4690c50/src/sage/categories/category_with_axiom.py#L1676",
+   "status": "production"
+  },
+  {
+   "axiom": "WithBasis",
+   "defining_named_categories": "algebras_with_basis.AlgebrasWithBasis; bialgebras_with_basis.BialgebrasWithBasis; coalgebras_with_basis.CoalgebrasWithBasis; finite_dimensional_lie_algebras_with_basis.FiniteDimensionalLieAlgebrasWithBasis; finite_dimensional_semisimple_algebras_with_basis.FiniteDimensionalSemisimpleAlgebrasWithBasis; hopf_algebras_with_basis.HopfAlgebrasWithBasis; lambda_bracket_algebras_with_basis.LambdaBracketAlgebrasWithBasis; lie_algebras_with_basis.LieAlgebrasWithBasis; lie_conformal_algebras_with_basis.LieConformalAlgebrasWithBasis; modules_with_basis.ModulesWithBasis",
+   "implementation_or_binding_declarations": "algebras.Algebras:WithBasis [lazy-import binding]; bialgebras.Bialgebras:WithBasis [lazy-import binding]; coalgebras.Coalgebras:WithBasis [lazy-import binding]; hopf_algebras.HopfAlgebras:WithBasis [lazy-import binding]; lambda_bracket_algebras.LambdaBracketAlgebras:WithBasis [lazy-import binding]; lie_algebras.LieAlgebras:FiniteDimensional.WithBasis [lazy-import binding]; lie_algebras.LieAlgebras:WithBasis [lazy-import binding]; lie_conformal_algebras.LieConformalAlgebras:WithBasis [lazy-import binding]; magmatic_algebras.MagmaticAlgebras:WithBasis [nested category class]; modules.Modules:WithBasis [lazy-import binding]; quantum_group_representations.QuantumGroupRepresentations:WithBasis [nested category class]; semisimple_algebras.SemisimpleAlgebras:FiniteDimensional.WithBasis [lazy-import binding]; supercommutative_algebras.SupercommutativeAlgebras:WithBasis [nested category class]; unital_algebras.UnitalAlgebras:WithBasis [nested category class]; vector_spaces.VectorSpaces:WithBasis [nested category class]",
+   "interface_declarations": "modules.Modules:WithBasis",
+   "method_expansions": "modules.Modules:WithBasis -> _with_axiom(WithBasis)",
+   "registry_source": "src/sage/categories/category_with_axiom.py:1676",
+   "registry_source_url": "https://github.com/sagemath/sage/blob/686dc1a8d420c2e0aabadd4f602d9a0aa4690c50/src/sage/categories/category_with_axiom.py#L1676",
+   "status": "production"
+  },
+  {
+   "axiom": "Irreducible",
+   "defining_named_categories": "",
+   "implementation_or_binding_declarations": "complex_reflection_or_generalized_coxeter_groups.ComplexReflectionOrGeneralizedCoxeterGroups:Irreducible [nested category class]; finite_complex_reflection_groups.FiniteComplexReflectionGroups:Irreducible [nested category class]; finite_complex_reflection_groups.FiniteComplexReflectionGroups:WellGenerated.Irreducible [nested category class]",
+   "interface_declarations": "complex_reflection_or_generalized_coxeter_groups.ComplexReflectionOrGeneralizedCoxeterGroups:Irreducible",
+   "method_expansions": "complex_reflection_or_generalized_coxeter_groups.ComplexReflectionOrGeneralizedCoxeterGroups:Irreducible -> _with_axiom(Irreducible)",
+   "registry_source": "src/sage/categories/category_with_axiom.py:1676",
+   "registry_source_url": "https://github.com/sagemath/sage/blob/686dc1a8d420c2e0aabadd4f602d9a0aa4690c50/src/sage/categories/category_with_axiom.py#L1676",
+   "status": "production"
+  },
+  {
+   "axiom": "Supercommutative",
+   "defining_named_categories": "supercommutative_algebras.SupercommutativeAlgebras",
+   "implementation_or_binding_declarations": "super_algebras.SuperAlgebras:Supercommutative [lazy-import binding]",
+   "interface_declarations": "algebras.Algebras:Supercommutative; super_algebras.SuperAlgebras:Supercommutative",
+   "method_expansions": "algebras.Algebras:Supercommutative -> calls Super(); super_algebras.SuperAlgebras:Supercommutative -> _with_axiom(Supercommutative)",
+   "registry_source": "src/sage/categories/category_with_axiom.py:1676",
+   "registry_source_url": "https://github.com/sagemath/sage/blob/686dc1a8d420c2e0aabadd4f602d9a0aa4690c50/src/sage/categories/category_with_axiom.py#L1676",
+   "status": "production"
+  },
+  {
+   "axiom": "Supercocommutative",
+   "defining_named_categories": "",
+   "implementation_or_binding_declarations": "coalgebras.Coalgebras:Super.Supercocommutative [nested category class]",
+   "interface_declarations": "coalgebras.Coalgebras:Super.Supercocommutative",
+   "method_expansions": "coalgebras.Coalgebras:Super.Supercocommutative -> _with_axiom(Supercocommutative)",
+   "registry_source": "src/sage/categories/category_with_axiom.py:1676",
+   "registry_source_url": "https://github.com/sagemath/sage/blob/686dc1a8d420c2e0aabadd4f602d9a0aa4690c50/src/sage/categories/category_with_axiom.py#L1676",
+   "status": "production"
+  },
+  {
+   "axiom": "Commutative",
+   "defining_named_categories": "commutative_algebras.CommutativeAlgebras; commutative_rings.CommutativeRings; fields.Fields; integral_domains.IntegralDomains",
+   "implementation_or_binding_declarations": "algebras.Algebras:Commutative [lazy-import binding]; category_with_axiom.Blahs:Commutative [nested category class]; category_with_axiom.DummyObjectsOverBaseRing:Commutative [nested category class]; category_with_axiom.DummyObjectsOverBaseRing:FiniteDimensional.Unital.Commutative [nested category class]; category_with_axiom.TestObjects:Commutative [nested category class]; category_with_axiom.TestObjects:FiniteDimensional.Unital.Commutative [nested category class]; division_rings.DivisionRings:Commutative [lazy-import binding]; domains.Domains:Commutative [lazy-import binding]; finite_dimensional_semisimple_algebras_with_basis.FiniteDimensionalSemisimpleAlgebrasWithBasis:Commutative [nested category class]; groups.Groups:Commutative [nested category class]; magmas.Magmas:Commutative [nested category class]; monoids.Monoids:Commutative [nested category class]; rings.Rings:Commutative [lazy-import binding]",
+   "interface_declarations": "category_with_axiom.Blahs:Commutative; magmas.Magmas:Commutative",
+   "method_expansions": "category_with_axiom.Blahs:Commutative -> _with_axiom(Commutative); magmas.Magmas:Commutative -> _with_axiom(Commutative)",
+   "registry_source": "src/sage/categories/category_with_axiom.py:1676",
+   "registry_source_url": "https://github.com/sagemath/sage/blob/686dc1a8d420c2e0aabadd4f602d9a0aa4690c50/src/sage/categories/category_with_axiom.py#L1676",
+   "status": "production"
+  },
+  {
+   "axiom": "Cocommutative",
+   "defining_named_categories": "",
+   "implementation_or_binding_declarations": "coalgebras.Coalgebras:Cocommutative [nested category class]",
+   "interface_declarations": "coalgebras.Coalgebras:Cocommutative",
+   "method_expansions": "coalgebras.Coalgebras:Cocommutative -> _with_axiom(Cocommutative)",
+   "registry_source": "src/sage/categories/category_with_axiom.py:1676",
+   "registry_source_url": "https://github.com/sagemath/sage/blob/686dc1a8d420c2e0aabadd4f602d9a0aa4690c50/src/sage/categories/category_with_axiom.py#L1676",
+   "status": "production"
+  },
+  {
+   "axiom": "Associative",
+   "defining_named_categories": "associative_algebras.AssociativeAlgebras; semigroups.Semigroups",
+   "implementation_or_binding_declarations": "distributive_magmas_and_additive_magmas.DistributiveMagmasAndAdditiveMagmas:AdditiveAssociative.AdditiveCommutative.AdditiveUnital.Associative [nested category class]; magmas.Magmas:Associative [lazy-import binding]; magmatic_algebras.MagmaticAlgebras:Associative [lazy-import binding]",
+   "interface_declarations": "magmas.Magmas:Associative",
+   "method_expansions": "magmas.Magmas:Associative -> _with_axiom(Associative)",
+   "registry_source": "src/sage/categories/category_with_axiom.py:1676",
+   "registry_source_url": "https://github.com/sagemath/sage/blob/686dc1a8d420c2e0aabadd4f602d9a0aa4690c50/src/sage/categories/category_with_axiom.py#L1676",
+   "status": "production"
+  },
+  {
+   "axiom": "Inverse",
+   "defining_named_categories": "groups.Groups",
+   "implementation_or_binding_declarations": "magmas.Magmas:Unital.Inverse [nested category class]; monoids.Monoids:Inverse [lazy-import binding]",
+   "interface_declarations": "magmas.Magmas:Unital.Inverse",
+   "method_expansions": "magmas.Magmas:Unital.Inverse -> _with_axiom(Inverse)",
+   "registry_source": "src/sage/categories/category_with_axiom.py:1676",
+   "registry_source_url": "https://github.com/sagemath/sage/blob/686dc1a8d420c2e0aabadd4f602d9a0aa4690c50/src/sage/categories/category_with_axiom.py#L1676",
+   "status": "production"
+  },
+  {
+   "axiom": "Unital",
+   "defining_named_categories": "algebras.Algebras; monoids.Monoids; rings.Rings; semirings.Semirings; unital_algebras.UnitalAlgebras",
+   "implementation_or_binding_declarations": "associative_algebras.AssociativeAlgebras:Unital [lazy-import binding]; category_with_axiom.Blahs:Unital [nested category class]; category_with_axiom.DummyObjectsOverBaseRing:FiniteDimensional.Unital [nested category class]; category_with_axiom.DummyObjectsOverBaseRing:Unital [nested category class]; category_with_axiom.TestObjects:FiniteDimensional.Unital [nested category class]; category_with_axiom.TestObjects:Unital [nested category class]; distributive_magmas_and_additive_magmas.DistributiveMagmasAndAdditiveMagmas:AdditiveAssociative.AdditiveCommutative.AdditiveUnital.Associative.Unital [lazy-import binding]; magmas.Magmas:Unital [nested category class]; magmatic_algebras.MagmaticAlgebras:Unital [lazy-import binding]; rngs.Rngs:Unital [lazy-import binding]; semigroups.Semigroups:Unital [lazy-import binding]",
+   "interface_declarations": "category_with_axiom.Blahs:Unital; magmas.Magmas:Unital",
+   "method_expansions": "category_with_axiom.Blahs:Unital -> _with_axiom(Unital); magmas.Magmas:Unital -> _with_axiom(Unital)",
+   "registry_source": "src/sage/categories/category_with_axiom.py:1676",
+   "registry_source_url": "https://github.com/sagemath/sage/blob/686dc1a8d420c2e0aabadd4f602d9a0aa4690c50/src/sage/categories/category_with_axiom.py#L1676",
+   "status": "production"
+  },
+  {
+   "axiom": "Division",
+   "defining_named_categories": "division_rings.DivisionRings",
+   "implementation_or_binding_declarations": "rings.Rings:Division [lazy-import binding]",
+   "interface_declarations": "rings.Rings:Division",
+   "method_expansions": "rings.Rings:Division -> _with_axiom(Division)",
+   "registry_source": "src/sage/categories/category_with_axiom.py:1676",
+   "registry_source_url": "https://github.com/sagemath/sage/blob/686dc1a8d420c2e0aabadd4f602d9a0aa4690c50/src/sage/categories/category_with_axiom.py#L1676",
+   "status": "production"
+  },
+  {
+   "axiom": "NoZeroDivisors",
+   "defining_named_categories": "domains.Domains",
+   "implementation_or_binding_declarations": "rings.Rings:NoZeroDivisors [lazy-import binding]",
+   "interface_declarations": "rings.Rings:NoZeroDivisors",
+   "method_expansions": "rings.Rings:NoZeroDivisors -> _with_axiom(NoZeroDivisors)",
+   "registry_source": "src/sage/categories/category_with_axiom.py:1676",
+   "registry_source_url": "https://github.com/sagemath/sage/blob/686dc1a8d420c2e0aabadd4f602d9a0aa4690c50/src/sage/categories/category_with_axiom.py#L1676",
+   "status": "production"
+  },
+  {
+   "axiom": "Cellular",
+   "defining_named_categories": "",
+   "implementation_or_binding_declarations": "finite_dimensional_algebras_with_basis.FiniteDimensionalAlgebrasWithBasis:Cellular [nested category class]",
+   "interface_declarations": "finite_dimensional_algebras_with_basis.FiniteDimensionalAlgebrasWithBasis:Cellular",
+   "method_expansions": "finite_dimensional_algebras_with_basis.FiniteDimensionalAlgebrasWithBasis:Cellular -> _with_axiom(Cellular)",
+   "registry_source": "src/sage/categories/category_with_axiom.py:1676",
+   "registry_source_url": "https://github.com/sagemath/sage/blob/686dc1a8d420c2e0aabadd4f602d9a0aa4690c50/src/sage/categories/category_with_axiom.py#L1676",
+   "status": "production"
+  },
+  {
+   "axiom": "AdditiveCommutative",
+   "defining_named_categories": "commutative_additive_groups.CommutativeAdditiveGroups; commutative_additive_monoids.CommutativeAdditiveMonoids; commutative_additive_semigroups.CommutativeAdditiveSemigroups",
+   "implementation_or_binding_declarations": "additive_groups.AdditiveGroups:AdditiveCommutative [lazy-import binding]; additive_magmas.AdditiveMagmas:AdditiveCommutative [nested category class]; additive_monoids.AdditiveMonoids:AdditiveCommutative [lazy-import binding]; additive_semigroups.AdditiveSemigroups:AdditiveCommutative [lazy-import binding]; distributive_magmas_and_additive_magmas.DistributiveMagmasAndAdditiveMagmas:AdditiveAssociative.AdditiveCommutative [nested category class]",
+   "interface_declarations": "additive_magmas.AdditiveMagmas:AdditiveCommutative",
+   "method_expansions": "additive_magmas.AdditiveMagmas:AdditiveCommutative -> _with_axiom(AdditiveCommutative)",
+   "registry_source": "src/sage/categories/category_with_axiom.py:1676",
+   "registry_source_url": "https://github.com/sagemath/sage/blob/686dc1a8d420c2e0aabadd4f602d9a0aa4690c50/src/sage/categories/category_with_axiom.py#L1676",
+   "status": "production"
+  },
+  {
+   "axiom": "AdditiveAssociative",
+   "defining_named_categories": "additive_semigroups.AdditiveSemigroups",
+   "implementation_or_binding_declarations": "additive_magmas.AdditiveMagmas:AdditiveAssociative [lazy-import binding]; distributive_magmas_and_additive_magmas.DistributiveMagmasAndAdditiveMagmas:AdditiveAssociative [nested category class]",
+   "interface_declarations": "additive_magmas.AdditiveMagmas:AdditiveAssociative",
+   "method_expansions": "additive_magmas.AdditiveMagmas:AdditiveAssociative -> _with_axiom(AdditiveAssociative)",
+   "registry_source": "src/sage/categories/category_with_axiom.py:1676",
+   "registry_source_url": "https://github.com/sagemath/sage/blob/686dc1a8d420c2e0aabadd4f602d9a0aa4690c50/src/sage/categories/category_with_axiom.py#L1676",
+   "status": "production"
+  },
+  {
+   "axiom": "AdditiveInverse",
+   "defining_named_categories": "additive_groups.AdditiveGroups; rngs.Rngs",
+   "implementation_or_binding_declarations": "additive_magmas.AdditiveMagmas:AdditiveUnital.AdditiveInverse [nested category class]; additive_monoids.AdditiveMonoids:AdditiveInverse [lazy-import binding]; distributive_magmas_and_additive_magmas.DistributiveMagmasAndAdditiveMagmas:AdditiveAssociative.AdditiveCommutative.AdditiveUnital.Associative.AdditiveInverse [lazy-import binding]",
+   "interface_declarations": "additive_magmas.AdditiveMagmas:AdditiveUnital.AdditiveInverse",
+   "method_expansions": "additive_magmas.AdditiveMagmas:AdditiveUnital.AdditiveInverse -> _with_axiom(AdditiveInverse)",
+   "registry_source": "src/sage/categories/category_with_axiom.py:1676",
+   "registry_source_url": "https://github.com/sagemath/sage/blob/686dc1a8d420c2e0aabadd4f602d9a0aa4690c50/src/sage/categories/category_with_axiom.py#L1676",
+   "status": "production"
+  },
+  {
+   "axiom": "AdditiveUnital",
+   "defining_named_categories": "additive_monoids.AdditiveMonoids",
+   "implementation_or_binding_declarations": "additive_magmas.AdditiveMagmas:AdditiveUnital [nested category class]; additive_semigroups.AdditiveSemigroups:AdditiveUnital [lazy-import binding]; distributive_magmas_and_additive_magmas.DistributiveMagmasAndAdditiveMagmas:AdditiveAssociative.AdditiveCommutative.AdditiveUnital [nested category class]",
+   "interface_declarations": "additive_magmas.AdditiveMagmas:AdditiveUnital",
+   "method_expansions": "additive_magmas.AdditiveMagmas:AdditiveUnital -> _with_axiom(AdditiveUnital)",
+   "registry_source": "src/sage/categories/category_with_axiom.py:1676",
+   "registry_source_url": "https://github.com/sagemath/sage/blob/686dc1a8d420c2e0aabadd4f602d9a0aa4690c50/src/sage/categories/category_with_axiom.py#L1676",
+   "status": "production"
+  },
+  {
+   "axiom": "Extremal",
+   "defining_named_categories": "",
+   "implementation_or_binding_declarations": "lattice_posets.LatticePosets:Extremal [nested category class]",
+   "interface_declarations": "lattice_posets.LatticePosets:Extremal",
+   "method_expansions": "lattice_posets.LatticePosets:Extremal -> _with_axiom(Extremal)",
+   "registry_source": "src/sage/categories/category_with_axiom.py:1676",
+   "registry_source_url": "https://github.com/sagemath/sage/blob/686dc1a8d420c2e0aabadd4f602d9a0aa4690c50/src/sage/categories/category_with_axiom.py#L1676",
+   "status": "production"
+  },
+  {
+   "axiom": "Trim",
+   "defining_named_categories": "",
+   "implementation_or_binding_declarations": "lattice_posets.LatticePosets:Trim [nested category class]",
+   "interface_declarations": "lattice_posets.LatticePosets:Trim",
+   "method_expansions": "lattice_posets.LatticePosets:Trim -> _with_axiom(Trim)",
+   "registry_source": "src/sage/categories/category_with_axiom.py:1676",
+   "registry_source_url": "https://github.com/sagemath/sage/blob/686dc1a8d420c2e0aabadd4f602d9a0aa4690c50/src/sage/categories/category_with_axiom.py#L1676",
+   "status": "production"
+  },
+  {
+   "axiom": "Semidistributive",
+   "defining_named_categories": "",
+   "implementation_or_binding_declarations": "lattice_posets.LatticePosets:Semidistributive [nested category class]",
+   "interface_declarations": "lattice_posets.LatticePosets:Semidistributive",
+   "method_expansions": "lattice_posets.LatticePosets:Semidistributive -> _with_axiom(Semidistributive)",
+   "registry_source": "src/sage/categories/category_with_axiom.py:1676",
+   "registry_source_url": "https://github.com/sagemath/sage/blob/686dc1a8d420c2e0aabadd4f602d9a0aa4690c50/src/sage/categories/category_with_axiom.py#L1676",
+   "status": "production"
+  },
+  {
+   "axiom": "CongruenceUniform",
+   "defining_named_categories": "",
+   "implementation_or_binding_declarations": "lattice_posets.LatticePosets:CongruenceUniform [nested category class]",
+   "interface_declarations": "lattice_posets.LatticePosets:CongruenceUniform",
+   "method_expansions": "lattice_posets.LatticePosets:CongruenceUniform -> _with_axiom(CongruenceUniform)",
+   "registry_source": "src/sage/categories/category_with_axiom.py:1676",
+   "registry_source_url": "https://github.com/sagemath/sage/blob/686dc1a8d420c2e0aabadd4f602d9a0aa4690c50/src/sage/categories/category_with_axiom.py#L1676",
+   "status": "production"
+  },
+  {
+   "axiom": "ChainGraded",
+   "defining_named_categories": "lattice_posets.DistributiveLattices",
+   "implementation_or_binding_declarations": "lattice_posets.LatticePosets:ChainGraded [nested category class]; lattice_posets.LatticePosets:Trim.ChainGraded [module-level binding]",
+   "interface_declarations": "lattice_posets.LatticePosets:ChainGraded",
+   "method_expansions": "lattice_posets.LatticePosets:ChainGraded -> _with_axiom(ChainGraded)",
+   "registry_source": "src/sage/categories/category_with_axiom.py:1676",
+   "registry_source_url": "https://github.com/sagemath/sage/blob/686dc1a8d420c2e0aabadd4f602d9a0aa4690c50/src/sage/categories/category_with_axiom.py#L1676",
+   "status": "production"
+  },
+  {
+   "axiom": "Distributive",
+   "defining_named_categories": "distributive_magmas_and_additive_magmas.DistributiveMagmasAndAdditiveMagmas",
+   "implementation_or_binding_declarations": "magmas_and_additive_magmas.MagmasAndAdditiveMagmas:Distributive [lazy-import binding]",
+   "interface_declarations": "lattice_posets.LatticePosets:Distributive; magmas.Magmas:Distributive; magmas_and_additive_magmas.MagmasAndAdditiveMagmas:Distributive",
+   "method_expansions": "lattice_posets.LatticePosets:Distributive -> _with_axiom(ChainGraded) then _with_axiom(Trim); magmas.Magmas:Distributive -> calls AdditiveMagmas(), MagmasAndAdditiveMagmas(); magmas_and_additive_magmas.MagmasAndAdditiveMagmas:Distributive -> _with_axiom(Distributive)",
+   "registry_source": "src/sage/categories/category_with_axiom.py:1676",
+   "registry_source_url": "https://github.com/sagemath/sage/blob/686dc1a8d420c2e0aabadd4f602d9a0aa4690c50/src/sage/categories/category_with_axiom.py#L1676",
+   "status": "production"
+  },
+  {
+   "axiom": "Stone",
+   "defining_named_categories": "",
+   "implementation_or_binding_declarations": "lattice_posets.LatticePosets:Stone [nested category class]",
+   "interface_declarations": "lattice_posets.LatticePosets:Stone",
+   "method_expansions": "lattice_posets.LatticePosets:Stone -> _with_axiom(Stone)",
+   "registry_source": "src/sage/categories/category_with_axiom.py:1676",
+   "registry_source_url": "https://github.com/sagemath/sage/blob/686dc1a8d420c2e0aabadd4f602d9a0aa4690c50/src/sage/categories/category_with_axiom.py#L1676",
+   "status": "production"
+  },
+  {
+   "axiom": "Endset",
+   "defining_named_categories": "",
+   "implementation_or_binding_declarations": "finite_dimensional_modules_with_basis.FiniteDimensionalModulesWithBasis:Homsets.Endset [nested category class]; homsets.Homsets:Endset [nested category class]; modular_abelian_varieties.ModularAbelianVarieties:Homsets.Endset [nested category class]; modules.Modules:Homsets.Endset [nested category class]; schemes.AbelianVarieties:Homsets.Endset [nested category class]; simplicial_sets.SimplicialSets:Homsets.Endset [nested category class]",
+   "interface_declarations": "homsets.Homsets:Endset",
+   "method_expansions": "homsets.Homsets:Endset -> _with_axiom(Endset)",
+   "registry_source": "src/sage/categories/category_with_axiom.py:1676",
+   "registry_source_url": "https://github.com/sagemath/sage/blob/686dc1a8d420c2e0aabadd4f602d9a0aa4690c50/src/sage/categories/category_with_axiom.py#L1676",
+   "status": "production"
+  },
+  {
+   "axiom": "Pointed",
+   "defining_named_categories": "",
+   "implementation_or_binding_declarations": "simplicial_sets.SimplicialSets:Pointed [nested category class]",
+   "interface_declarations": "simplicial_sets.SimplicialSets:Pointed",
+   "method_expansions": "simplicial_sets.SimplicialSets:Pointed -> _with_axiom(Pointed)",
+   "registry_source": "src/sage/categories/category_with_axiom.py:1676",
+   "registry_source_url": "https://github.com/sagemath/sage/blob/686dc1a8d420c2e0aabadd4f602d9a0aa4690c50/src/sage/categories/category_with_axiom.py#L1676",
+   "status": "production"
+  },
+  {
+   "axiom": "Stratified",
+   "defining_named_categories": "",
+   "implementation_or_binding_declarations": "finite_dimensional_graded_lie_algebras_with_basis.FiniteDimensionalGradedLieAlgebrasWithBasis:Stratified [nested category class]; graded_lie_algebras.GradedLieAlgebras:Stratified [nested category class]",
+   "interface_declarations": "graded_lie_algebras.GradedLieAlgebras:Stratified",
+   "method_expansions": "graded_lie_algebras.GradedLieAlgebras:Stratified -> _with_axiom(Stratified)",
+   "registry_source": "src/sage/categories/category_with_axiom.py:1676",
+   "registry_source_url": "https://github.com/sagemath/sage/blob/686dc1a8d420c2e0aabadd4f602d9a0aa4690c50/src/sage/categories/category_with_axiom.py#L1676",
+   "status": "production"
+  },
+  {
+   "axiom": "HTrivial",
+   "defining_named_categories": "h_trivial_semigroups.HTrivialSemigroups",
+   "implementation_or_binding_declarations": "semigroups.Semigroups:HTrivial [lazy-import binding]",
+   "interface_declarations": "semigroups.Semigroups:HTrivial",
+   "method_expansions": "semigroups.Semigroups:HTrivial -> _with_axiom(HTrivial)",
+   "registry_source": "src/sage/categories/semigroups.py:27",
+   "registry_source_url": "https://github.com/sagemath/sage/blob/686dc1a8d420c2e0aabadd4f602d9a0aa4690c50/src/sage/categories/semigroups.py#L27",
+   "status": "production"
+  },
+  {
+   "axiom": "Aperiodic",
+   "defining_named_categories": "aperiodic_semigroups.AperiodicSemigroups",
+   "implementation_or_binding_declarations": "semigroups.Semigroups:Aperiodic [lazy-import binding]",
+   "interface_declarations": "semigroups.Semigroups:Aperiodic",
+   "method_expansions": "semigroups.Semigroups:Aperiodic -> _with_axiom(Aperiodic)",
+   "registry_source": "src/sage/categories/semigroups.py:27",
+   "registry_source_url": "https://github.com/sagemath/sage/blob/686dc1a8d420c2e0aabadd4f602d9a0aa4690c50/src/sage/categories/semigroups.py#L27",
+   "status": "production"
+  },
+  {
+   "axiom": "LTrivial",
+   "defining_named_categories": "l_trivial_semigroups.LTrivialSemigroups",
+   "implementation_or_binding_declarations": "semigroups.Semigroups:LTrivial [lazy-import binding]",
+   "interface_declarations": "semigroups.Semigroups:LTrivial",
+   "method_expansions": "semigroups.Semigroups:LTrivial -> _with_axiom(LTrivial)",
+   "registry_source": "src/sage/categories/semigroups.py:27",
+   "registry_source_url": "https://github.com/sagemath/sage/blob/686dc1a8d420c2e0aabadd4f602d9a0aa4690c50/src/sage/categories/semigroups.py#L27",
+   "status": "production"
+  },
+  {
+   "axiom": "RTrivial",
+   "defining_named_categories": "r_trivial_semigroups.RTrivialSemigroups",
+   "implementation_or_binding_declarations": "semigroups.Semigroups:RTrivial [lazy-import binding]",
+   "interface_declarations": "semigroups.Semigroups:RTrivial",
+   "method_expansions": "semigroups.Semigroups:RTrivial -> _with_axiom(RTrivial)",
+   "registry_source": "src/sage/categories/semigroups.py:27",
+   "registry_source_url": "https://github.com/sagemath/sage/blob/686dc1a8d420c2e0aabadd4f602d9a0aa4690c50/src/sage/categories/semigroups.py#L27",
+   "status": "production"
+  },
+  {
+   "axiom": "JTrivial",
+   "defining_named_categories": "j_trivial_semigroups.JTrivialSemigroups",
+   "implementation_or_binding_declarations": "magmas.Magmas:JTrivial [nested category class]; semigroups.Semigroups:JTrivial [lazy-import binding]",
+   "interface_declarations": "magmas.Magmas:JTrivial; semigroups.Semigroups:JTrivial",
+   "method_expansions": "magmas.Magmas:JTrivial -> _with_axiom(JTrivial); semigroups.Semigroups:JTrivial -> _with_axiom(JTrivial)",
+   "registry_source": "src/sage/categories/semigroups.py:27",
+   "registry_source_url": "https://github.com/sagemath/sage/blob/686dc1a8d420c2e0aabadd4f602d9a0aa4690c50/src/sage/categories/semigroups.py#L27",
+   "status": "production"
+  }
+ ],
+ "functorial_constructions": [
+  {
+   "category_implementation_class": "algebra_functor.AlgebrasCategory",
+   "construction": "Algebras",
+   "flavor": "covariant",
+   "implementation_line": 668,
+   "implementation_module": "algebra_functor",
+   "implementation_source": "src/sage/categories/algebra_functor.py:668",
+   "implementation_source_url": "https://github.com/sagemath/sage/blob/686dc1a8d420c2e0aabadd4f602d9a0aa4690c50/src/sage/categories/algebra_functor.py#L668",
+   "interface_declarations": "sets_cat.Sets:Algebras",
+   "named_result_categories": "coxeter_group_algebras.CoxeterGroupAlgebras; group_algebras.GroupAlgebras",
+   "other_classes_with_same_functor_tag": "algebra_functor.AlgebraFunctor",
+   "specialized_implementation_declarations": "additive_groups.AdditiveGroups:Algebras [nested category class]; additive_groups.AdditiveGroups:Finite.Algebras [nested category class]; additive_magmas.AdditiveMagmas:AdditiveCommutative.Algebras [nested category class]; additive_magmas.AdditiveMagmas:AdditiveUnital.Algebras [nested category class]; additive_magmas.AdditiveMagmas:Algebras [nested category class]; additive_semigroups.AdditiveSemigroups:Algebras [nested category class]; commutative_additive_groups.CommutativeAdditiveGroups:Algebras [nested category class]; coxeter_groups.CoxeterGroups:Algebras [lazy-import binding]; finite_groups.FiniteGroups:Algebras [nested category class]; finite_sets.FiniteSets:Algebras [nested category class]; groups.Groups:Algebras [lazy-import binding]; magmas.Magmas:Algebras [nested category class]; magmas.Magmas:Commutative.Algebras [nested category class]; magmas.Magmas:Unital.Algebras [nested category class]; monoids.Monoids:Algebras [nested category class]; semigroups.Semigroups:Algebras [nested category class]; sets_cat.Sets:Algebras [nested category class]"
+  },
+  {
+   "category_implementation_class": "cartesian_product.CartesianProductsCategory",
+   "construction": "CartesianProducts",
+   "flavor": "covariant",
+   "implementation_line": 240,
+   "implementation_module": "cartesian_product",
+   "implementation_source": "src/sage/categories/cartesian_product.py:240",
+   "implementation_source_url": "https://github.com/sagemath/sage/blob/686dc1a8d420c2e0aabadd4f602d9a0aa4690c50/src/sage/categories/cartesian_product.py#L240",
+   "interface_declarations": "sets_cat.Sets:CartesianProducts",
+   "named_result_categories": "",
+   "other_classes_with_same_functor_tag": "cartesian_product.CartesianProductFunctor",
+   "specialized_implementation_declarations": "additive_magmas.AdditiveMagmas:AdditiveCommutative.CartesianProducts [nested category class]; additive_magmas.AdditiveMagmas:AdditiveUnital.AdditiveInverse.CartesianProducts [nested category class]; additive_magmas.AdditiveMagmas:AdditiveUnital.CartesianProducts [nested category class]; additive_magmas.AdditiveMagmas:CartesianProducts [nested category class]; additive_semigroups.AdditiveSemigroups:CartesianProducts [nested category class]; algebras.Algebras:CartesianProducts [nested category class]; algebras_with_basis.AlgebrasWithBasis:CartesianProducts [nested category class]; cartesian_product.CartesianProductsCategory:CartesianProducts [category method]; commutative_additive_groups.CommutativeAdditiveGroups:CartesianProducts [nested category class]; commutative_rings.CommutativeRings:CartesianProducts [nested category class]; distributive_magmas_and_additive_magmas.DistributiveMagmasAndAdditiveMagmas:CartesianProducts [nested category class]; enumerated_sets.EnumeratedSets:CartesianProducts [nested category class]; finite_enumerated_sets.FiniteEnumeratedSets:CartesianProducts [nested category class]; groups.Groups:CartesianProducts [nested category class]; magmas.Magmas:CartesianProducts [nested category class]; magmas.Magmas:Commutative.CartesianProducts [nested category class]; magmas.Magmas:Unital.CartesianProducts [nested category class]; magmas.Magmas:Unital.Inverse.CartesianProducts [nested category class]; magmas_and_additive_magmas.MagmasAndAdditiveMagmas:CartesianProducts [nested category class]; metric_spaces.MetricSpaces:CartesianProducts [nested category class]; metric_spaces.MetricSpaces:Complete.CartesianProducts [nested category class]; modules.Modules:CartesianProducts [nested category class]; modules_with_basis.ModulesWithBasis:CartesianProducts [nested category class]; monoids.Monoids:CartesianProducts [nested category class]; semigroups.Semigroups:CartesianProducts [nested category class]; sets_cat.Sets:CartesianProducts [nested category class]; topological_spaces.TopologicalSpaces:CartesianProducts [nested category class]; topological_spaces.TopologicalSpaces:Compact.CartesianProducts [nested category class]; topological_spaces.TopologicalSpaces:Connected.CartesianProducts [nested category class]; unital_algebras.UnitalAlgebras:CartesianProducts [nested category class]; vector_spaces.VectorSpaces:CartesianProducts [nested category class]; vector_spaces.VectorSpaces:WithBasis.CartesianProducts [nested category class]"
+  },
+  {
+   "category_implementation_class": "dual.DualObjectsCategory",
+   "construction": "DualObjects",
+   "flavor": "covariant",
+   "implementation_line": 31,
+   "implementation_module": "dual",
+   "implementation_source": "src/sage/categories/dual.py:31",
+   "implementation_source_url": "https://github.com/sagemath/sage/blob/686dc1a8d420c2e0aabadd4f602d9a0aa4690c50/src/sage/categories/dual.py#L31",
+   "interface_declarations": "modules.Modules:DualObjects; modules.Modules:dual",
+   "named_result_categories": "",
+   "other_classes_with_same_functor_tag": "dual.DualFunctor",
+   "specialized_implementation_declarations": "algebras.Algebras:DualObjects [nested category class]; coalgebras.Coalgebras:DualObjects [nested category class]; modules_with_basis.ModulesWithBasis:DualObjects [nested category class]; vector_spaces.VectorSpaces:DualObjects [nested category class]"
+  },
+  {
+   "category_implementation_class": "filtered_modules.FilteredModulesCategory",
+   "construction": "Filtered",
+   "flavor": "regressive covariant",
+   "implementation_line": 58,
+   "implementation_module": "filtered_modules",
+   "implementation_source": "src/sage/categories/filtered_modules.py:58",
+   "implementation_source_url": "https://github.com/sagemath/sage/blob/686dc1a8d420c2e0aabadd4f602d9a0aa4690c50/src/sage/categories/filtered_modules.py#L58",
+   "interface_declarations": "modules.Modules:Filtered",
+   "named_result_categories": "filtered_algebras.FilteredAlgebras; filtered_algebras_with_basis.FilteredAlgebrasWithBasis; filtered_hopf_algebras_with_basis.FilteredHopfAlgebrasWithBasis; filtered_modules.FilteredModules; filtered_modules_with_basis.FilteredModulesWithBasis",
+   "other_classes_with_same_functor_tag": "",
+   "specialized_implementation_declarations": "algebras.Algebras:Filtered [lazy-import binding]; algebras_with_basis.AlgebrasWithBasis:Filtered [lazy-import binding]; coalgebras.Coalgebras:Filtered [nested category class]; coalgebras_with_basis.CoalgebrasWithBasis:Filtered [nested category class]; hopf_algebras_with_basis.HopfAlgebrasWithBasis:Filtered [lazy-import binding]; modules.Modules:Filtered [lazy-import binding]; modules_with_basis.ModulesWithBasis:Filtered [lazy-import binding]; vector_spaces.VectorSpaces:Filtered [nested category class]; vector_spaces.VectorSpaces:WithBasis.Filtered [nested category class]"
+  },
+  {
+   "category_implementation_class": "graded_modules.GradedModulesCategory",
+   "construction": "Graded",
+   "flavor": "regressive covariant",
+   "implementation_line": 47,
+   "implementation_module": "graded_modules",
+   "implementation_source": "src/sage/categories/graded_modules.py:47",
+   "implementation_source_url": "https://github.com/sagemath/sage/blob/686dc1a8d420c2e0aabadd4f602d9a0aa4690c50/src/sage/categories/graded_modules.py#L47",
+   "interface_declarations": "modules.Modules:Graded",
+   "named_result_categories": "graded_algebras.GradedAlgebras; graded_algebras_with_basis.GradedAlgebrasWithBasis; graded_bialgebras.GradedBialgebras; graded_bialgebras_with_basis.GradedBialgebrasWithBasis; graded_coalgebras.GradedCoalgebras; graded_coalgebras_with_basis.GradedCoalgebrasWithBasis; graded_hopf_algebras.GradedHopfAlgebras; graded_hopf_algebras_with_basis.GradedHopfAlgebrasWithBasis; graded_lie_algebras.GradedLieAlgebras; graded_lie_algebras_with_basis.GradedLieAlgebrasWithBasis; graded_lie_conformal_algebras.GradedLieConformalAlgebras; graded_lie_conformal_algebras.GradedLieConformalAlgebrasCategory; graded_modules.GradedModules; graded_modules_with_basis.GradedModulesWithBasis",
+   "other_classes_with_same_functor_tag": "",
+   "specialized_implementation_declarations": "algebras.Algebras:Graded [lazy-import binding]; algebras_with_basis.AlgebrasWithBasis:Graded [lazy-import binding]; coalgebras.Coalgebras:Graded [lazy-import binding]; coalgebras_with_basis.CoalgebrasWithBasis:Graded [lazy-import binding]; finitely_generated_lambda_bracket_algebras.FinitelyGeneratedLambdaBracketAlgebras:Graded [nested category class]; finitely_generated_lie_conformal_algebras.FinitelyGeneratedLieConformalAlgebras:Graded [nested category class]; finitely_generated_lie_conformal_algebras.FinitelyGeneratedLieConformalAlgebras:Super.Graded [nested category class]; hopf_algebras_with_basis.HopfAlgebrasWithBasis:Graded [lazy-import binding]; lambda_bracket_algebras_with_basis.LambdaBracketAlgebrasWithBasis:FinitelyGeneratedAsLambdaBracketAlgebra.Graded [nested category class]; lie_algebras.LieAlgebras:Graded [lazy-import binding]; lie_algebras_with_basis.LieAlgebrasWithBasis:Graded [lazy-import binding]; lie_conformal_algebras.LieConformalAlgebras:Graded [lazy-import binding]; lie_conformal_algebras_with_basis.LieConformalAlgebrasWithBasis:FinitelyGeneratedAsLambdaBracketAlgebra.Graded [nested category class]; lie_conformal_algebras_with_basis.LieConformalAlgebrasWithBasis:FinitelyGeneratedAsLambdaBracketAlgebra.Super.Graded [nested category class]; lie_conformal_algebras_with_basis.LieConformalAlgebrasWithBasis:Graded [nested category class]; lie_conformal_algebras_with_basis.LieConformalAlgebrasWithBasis:Super.Graded [nested category class]; modules.Modules:Graded [lazy-import binding]; modules_with_basis.ModulesWithBasis:Graded [lazy-import binding]; super_lie_conformal_algebras.SuperLieConformalAlgebras:Graded [nested category class]; vector_spaces.VectorSpaces:Graded [nested category class]; vector_spaces.VectorSpaces:WithBasis.Graded [nested category class]"
+  },
+  {
+   "category_implementation_class": "homsets.HomsetsCategory",
+   "construction": "Homsets",
+   "flavor": "general/specialized functorial",
+   "implementation_line": 20,
+   "implementation_module": "homsets",
+   "implementation_source": "src/sage/categories/homsets.py:20",
+   "implementation_source_url": "https://github.com/sagemath/sage/blob/686dc1a8d420c2e0aabadd4f602d9a0aa4690c50/src/sage/categories/homsets.py#L20",
+   "interface_declarations": "objects.Objects:Homsets",
+   "named_result_categories": "homsets.HomsetsOf",
+   "other_classes_with_same_functor_tag": "",
+   "specialized_implementation_declarations": "additive_magmas.AdditiveMagmas:AdditiveUnital.Homsets [nested category class]; additive_magmas.AdditiveMagmas:Homsets [nested category class]; additive_monoids.AdditiveMonoids:Homsets [nested category class]; additive_semigroups.AdditiveSemigroups:Homsets [nested category class]; drinfeld_modules.DrinfeldModules:Homsets [category method]; finite_dimensional_modules_with_basis.FiniteDimensionalModulesWithBasis:Homsets [nested category class]; hecke_modules.HeckeModules:Homsets [nested category class]; metric_spaces.MetricSpaces:Homsets [nested category class]; modular_abelian_varieties.ModularAbelianVarieties:Homsets [nested category class]; modules.Modules:Homsets [nested category class]; modules_with_basis.ModulesWithBasis:Homsets [nested category class]; schemes.AbelianVarieties:Homsets [nested category class]; simplicial_sets.SimplicialSets:Homsets [nested category class]"
+  },
+  {
+   "category_implementation_class": "isomorphic_objects.IsomorphicObjectsCategory",
+   "construction": "IsomorphicObjects",
+   "flavor": "regressive covariant",
+   "implementation_line": 21,
+   "implementation_module": "isomorphic_objects",
+   "implementation_source": "src/sage/categories/isomorphic_objects.py:21",
+   "implementation_source_url": "https://github.com/sagemath/sage/blob/686dc1a8d420c2e0aabadd4f602d9a0aa4690c50/src/sage/categories/isomorphic_objects.py#L21",
+   "interface_declarations": "sets_cat.Sets:IsomorphicObjects",
+   "named_result_categories": "",
+   "other_classes_with_same_functor_tag": "",
+   "specialized_implementation_declarations": "finite_enumerated_sets.FiniteEnumeratedSets:IsomorphicObjects [nested category class]; sets_cat.Sets:IsomorphicObjects [nested category class]"
+  },
+  {
+   "category_implementation_class": "metric_spaces.MetricSpacesCategory",
+   "construction": "Metric",
+   "flavor": "regressive covariant",
+   "implementation_line": 22,
+   "implementation_module": "metric_spaces",
+   "implementation_source": "src/sage/categories/metric_spaces.py:22",
+   "implementation_source_url": "https://github.com/sagemath/sage/blob/686dc1a8d420c2e0aabadd4f602d9a0aa4690c50/src/sage/categories/metric_spaces.py#L22",
+   "interface_declarations": "sets_cat.Sets:Metric",
+   "named_result_categories": "metric_spaces.MetricSpaces",
+   "other_classes_with_same_functor_tag": "",
+   "specialized_implementation_declarations": "sets_cat.Sets:Metric [lazy-import binding]"
+  },
+  {
+   "category_implementation_class": "quotients.QuotientsCategory",
+   "construction": "Quotients",
+   "flavor": "regressive covariant",
+   "implementation_line": 21,
+   "implementation_module": "quotients",
+   "implementation_source": "src/sage/categories/quotients.py:21",
+   "implementation_source_url": "https://github.com/sagemath/sage/blob/686dc1a8d420c2e0aabadd4f602d9a0aa4690c50/src/sage/categories/quotients.py#L21",
+   "interface_declarations": "sets_cat.Sets:Quotients",
+   "named_result_categories": "",
+   "other_classes_with_same_functor_tag": "",
+   "specialized_implementation_declarations": "algebras.Algebras:Quotients [nested category class]; graded_modules_with_basis.GradedModulesWithBasis:Quotients [nested category class]; semigroups.Semigroups:Quotients [nested category class]; sets_cat.Sets:Quotients [nested category class]"
+  },
+  {
+   "category_implementation_class": "realizations.RealizationsCategory",
+   "construction": "Realizations",
+   "flavor": "regressive covariant",
+   "implementation_line": 49,
+   "implementation_module": "realizations",
+   "implementation_source": "src/sage/categories/realizations.py:49",
+   "implementation_source_url": "https://github.com/sagemath/sage/blob/686dc1a8d420c2e0aabadd4f602d9a0aa4690c50/src/sage/categories/realizations.py#L49",
+   "interface_declarations": "category.Category:Realizations",
+   "named_result_categories": "",
+   "other_classes_with_same_functor_tag": "",
+   "specialized_implementation_declarations": "coalgebras.Coalgebras:Realizations [nested category class]; hopf_algebras.HopfAlgebras:Realizations [nested category class]; magmas.Magmas:Realizations [nested category class]; magmas.Magmas:Unital.Realizations [nested category class]; sets_cat.Sets:Realizations [nested category class]"
+  },
+  {
+   "category_implementation_class": "signed_tensor.SignedTensorProductsCategory",
+   "construction": "SignedTensorProducts",
+   "flavor": "covariant",
+   "implementation_line": 91,
+   "implementation_module": "signed_tensor",
+   "implementation_source": "src/sage/categories/signed_tensor.py:91",
+   "implementation_source_url": "https://github.com/sagemath/sage/blob/686dc1a8d420c2e0aabadd4f602d9a0aa4690c50/src/sage/categories/signed_tensor.py#L91",
+   "interface_declarations": "graded_algebras.GradedAlgebras:SignedTensorProducts; graded_coalgebras.GradedCoalgebras:SignedTensorProducts",
+   "named_result_categories": "",
+   "other_classes_with_same_functor_tag": "signed_tensor.SignedTensorProductFunctor",
+   "specialized_implementation_declarations": "graded_algebras.GradedAlgebras:SignedTensorProducts [nested category class]; graded_algebras_with_basis.GradedAlgebrasWithBasis:SignedTensorProducts [nested category class]; graded_coalgebras.GradedCoalgebras:SignedTensorProducts [nested category class]; graded_coalgebras_with_basis.GradedCoalgebrasWithBasis:SignedTensorProducts [nested category class]; signed_tensor.SignedTensorProductsCategory:SignedTensorProducts [category method]; super_algebras.SuperAlgebras:SignedTensorProducts [nested category class]; super_algebras_with_basis.SuperAlgebrasWithBasis:SignedTensorProducts [nested category class]; supercommutative_algebras.SupercommutativeAlgebras:SignedTensorProducts [nested category class]"
+  },
+  {
+   "category_implementation_class": "subobjects.SubobjectsCategory",
+   "construction": "Subobjects",
+   "flavor": "regressive covariant",
+   "implementation_line": 21,
+   "implementation_module": "subobjects",
+   "implementation_source": "src/sage/categories/subobjects.py:21",
+   "implementation_source_url": "https://github.com/sagemath/sage/blob/686dc1a8d420c2e0aabadd4f602d9a0aa4690c50/src/sage/categories/subobjects.py#L21",
+   "interface_declarations": "sets_cat.Sets:Subobjects",
+   "named_result_categories": "",
+   "other_classes_with_same_functor_tag": "",
+   "specialized_implementation_declarations": "filtered_modules_with_basis.FilteredModulesWithBasis:Subobjects [nested category class]; finite_dimensional_lie_algebras_with_basis.FiniteDimensionalLieAlgebrasWithBasis:Subobjects [nested category class]; sets_cat.Sets:Subobjects [nested category class]"
+  },
+  {
+   "category_implementation_class": "subquotients.SubquotientsCategory",
+   "construction": "Subquotients",
+   "flavor": "regressive covariant",
+   "implementation_line": 20,
+   "implementation_module": "subquotients",
+   "implementation_source": "src/sage/categories/subquotients.py:20",
+   "implementation_source_url": "https://github.com/sagemath/sage/blob/686dc1a8d420c2e0aabadd4f602d9a0aa4690c50/src/sage/categories/subquotients.py#L20",
+   "interface_declarations": "sets_cat.Sets:Subquotients",
+   "named_result_categories": "",
+   "other_classes_with_same_functor_tag": "",
+   "specialized_implementation_declarations": "finite_sets.FiniteSets:Subquotients [nested category class]; magmas.Magmas:Subquotients [nested category class]; monoids.Monoids:Subquotients [nested category class]; semigroups.Semigroups:Subquotients [nested category class]; sets_cat.Sets:Subquotients [nested category class]"
+  },
+  {
+   "category_implementation_class": "super_modules.SuperModulesCategory",
+   "construction": "Super",
+   "flavor": "covariant",
+   "implementation_line": 74,
+   "implementation_module": "super_modules",
+   "implementation_source": "src/sage/categories/super_modules.py:74",
+   "implementation_source_url": "https://github.com/sagemath/sage/blob/686dc1a8d420c2e0aabadd4f602d9a0aa4690c50/src/sage/categories/super_modules.py#L74",
+   "interface_declarations": "modules.Modules:Super",
+   "named_result_categories": "super_algebras.SuperAlgebras; super_algebras_with_basis.SuperAlgebrasWithBasis; super_hopf_algebras_with_basis.SuperHopfAlgebrasWithBasis; super_lie_conformal_algebras.SuperLieConformalAlgebras; super_modules.SuperModules; super_modules_with_basis.SuperModulesWithBasis",
+   "other_classes_with_same_functor_tag": "",
+   "specialized_implementation_declarations": "algebras.Algebras:Super [lazy-import binding]; algebras_with_basis.AlgebrasWithBasis:Super [lazy-import binding]; bialgebras.Bialgebras:Super [nested category class]; coalgebras.Coalgebras:Super [nested category class]; coalgebras_with_basis.CoalgebrasWithBasis:Super [nested category class]; finitely_generated_lie_conformal_algebras.FinitelyGeneratedLieConformalAlgebras:Super [nested category class]; graded_lie_conformal_algebras.GradedLieConformalAlgebrasCategory:Super [category method]; hopf_algebras.HopfAlgebras:Super [nested category class]; hopf_algebras_with_basis.HopfAlgebrasWithBasis:Super [lazy-import binding]; lie_conformal_algebras.LieConformalAlgebras:Super [lazy-import binding]; lie_conformal_algebras_with_basis.LieConformalAlgebrasWithBasis:FinitelyGeneratedAsLambdaBracketAlgebra.Super [nested category class]; lie_conformal_algebras_with_basis.LieConformalAlgebrasWithBasis:Super [nested category class]; modules.Modules:Super [lazy-import binding]; modules_with_basis.ModulesWithBasis:Super [lazy-import binding]"
+  },
+  {
+   "category_implementation_class": "tensor.TensorProductsCategory",
+   "construction": "TensorProducts",
+   "flavor": "covariant",
+   "implementation_line": 84,
+   "implementation_module": "tensor",
+   "implementation_source": "src/sage/categories/tensor.py:84",
+   "implementation_source_url": "https://github.com/sagemath/sage/blob/686dc1a8d420c2e0aabadd4f602d9a0aa4690c50/src/sage/categories/tensor.py#L84",
+   "interface_declarations": "crystals.Crystals:TensorProducts; modules.Modules:TensorProducts",
+   "named_result_categories": "",
+   "other_classes_with_same_functor_tag": "tensor.TensorProductFunctor",
+   "specialized_implementation_declarations": "algebras.Algebras:TensorProducts [nested category class]; algebras_with_basis.AlgebrasWithBasis:TensorProducts [nested category class]; classical_crystals.ClassicalCrystals:TensorProducts [nested category class]; coalgebras.Coalgebras:TensorProducts [nested category class]; commutative_algebras.CommutativeAlgebras:TensorProducts [nested category class]; crystals.Crystals:TensorProducts [nested category class]; finite_crystals.FiniteCrystals:TensorProducts [nested category class]; finite_dimensional_algebras_with_basis.FiniteDimensionalAlgebrasWithBasis:Cellular.TensorProducts [nested category class]; finite_dimensional_modules_with_basis.FiniteDimensionalModulesWithBasis:TensorProducts [nested category class]; highest_weight_crystals.HighestWeightCrystals:TensorProducts [nested category class]; hopf_algebras.HopfAlgebras:TensorProducts [nested category class]; hopf_algebras_with_basis.HopfAlgebrasWithBasis:TensorProducts [nested category class]; loop_crystals.KirillovReshetikhinCrystals:TensorProducts [nested category class]; modules.Modules:FiniteDimensional.TensorProducts [nested category class]; modules.Modules:TensorProducts [nested category class]; modules_with_basis.ModulesWithBasis:TensorProducts [nested category class]; quantum_group_representations.QuantumGroupRepresentations:TensorProducts [nested category class]; quantum_group_representations.QuantumGroupRepresentations:WithBasis.TensorProducts [nested category class]; regular_crystals.RegularCrystals:TensorProducts [nested category class]; regular_supercrystals.RegularSuperCrystals:TensorProducts [nested category class]; supercrystals.SuperCrystals:TensorProducts [nested category class]; tensor.TensorProductsCategory:TensorProducts [category method]; vector_spaces.VectorSpaces:FiniteDimensional.TensorProducts [nested category class]; vector_spaces.VectorSpaces:TensorProducts [nested category class]; vector_spaces.VectorSpaces:WithBasis.FiniteDimensional.TensorProducts [nested category class]; vector_spaces.VectorSpaces:WithBasis.TensorProducts [nested category class]"
+  },
+  {
+   "category_implementation_class": "topological_spaces.TopologicalSpacesCategory",
+   "construction": "Topological",
+   "flavor": "regressive covariant",
+   "implementation_line": 20,
+   "implementation_module": "topological_spaces",
+   "implementation_source": "src/sage/categories/topological_spaces.py:20",
+   "implementation_source_url": "https://github.com/sagemath/sage/blob/686dc1a8d420c2e0aabadd4f602d9a0aa4690c50/src/sage/categories/topological_spaces.py#L20",
+   "interface_declarations": "sets_cat.Sets:Topological",
+   "named_result_categories": "topological_spaces.TopologicalSpaces",
+   "other_classes_with_same_functor_tag": "",
+   "specialized_implementation_declarations": "groups.Groups:Topological [nested category class]; sets_cat.Sets:Topological [lazy-import binding]"
+  },
+  {
+   "category_implementation_class": "with_realizations.WithRealizationsCategory",
+   "construction": "WithRealizations",
+   "flavor": "regressive covariant",
+   "implementation_line": 298,
+   "implementation_module": "with_realizations",
+   "implementation_source": "src/sage/categories/with_realizations.py:298",
+   "implementation_source_url": "https://github.com/sagemath/sage/blob/686dc1a8d420c2e0aabadd4f602d9a0aa4690c50/src/sage/categories/with_realizations.py#L298",
+   "interface_declarations": "category.Category:WithRealizations",
+   "named_result_categories": "",
+   "other_classes_with_same_functor_tag": "",
+   "specialized_implementation_declarations": "additive_magmas.AdditiveMagmas:AdditiveUnital.WithRealizations [nested category class]; coalgebras.Coalgebras:WithRealizations [nested category class]; filtered_hopf_algebras_with_basis.FilteredHopfAlgebrasWithBasis:WithRealizations [nested category class]; graded_hopf_algebras_with_basis.GradedHopfAlgebrasWithBasis:WithRealizations [nested category class]; metric_spaces.MetricSpaces:WithRealizations [nested category class]; monoids.Monoids:WithRealizations [nested category class]; sets_cat.Sets:WithRealizations [nested category class]"
+  }
+ ],
+ "metadata": {
+  "counts": {
+   "aliases": 6,
+   "example_only_category_classes": 1,
+   "feature_declarations": 444,
+   "framework_helper_category_classes": 38,
+   "functorial_constructions": 17,
+   "public_category_wrapper_constructors": 6,
+   "public_named_category_classes": 173,
+   "registered_axioms": 51,
+   "test_only_category_classes": 4
+  },
+  "sage_commit": "686dc1a8d420c2e0aabadd4f602d9a0aa4690c50",
+  "sage_version": "10.9",
+  "scope": "Named category classes and category-valued wrapper constructors in src/sage/categories, including sage.categories.examples, plus source-declared axioms and functorial constructions.",
+  "sdist_sha256": "5855626668197958372403dc6fa1878750b90ac7f113f49a5bc43ddaafd60591"
+ }
+}

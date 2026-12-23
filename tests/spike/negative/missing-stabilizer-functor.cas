@@ -1,0 +1,5 @@
+let X := Fin(2) in Sets
+let P := Fin(1) in Sets
+let x := {0 ↦ 0} : P → X
+let Xp := PointedSet(X,x)
+let invalid := Stab(Xp)

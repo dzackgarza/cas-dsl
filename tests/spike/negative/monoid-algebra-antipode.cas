@@ -1,0 +1,6 @@
+let R := ℤ in CommutativeRings
+let X := {"z","u"}
+let m := {("z","z") ↦ "z", ("z","u") ↦ "z", ("u","z") ↦ "z", ("u","u") ↦ "u"} : X × X → X
+let M := Monoid(X,m,"u")
+let A := MonoidAlgebra(R,M)
+let bad := Antipode(A)

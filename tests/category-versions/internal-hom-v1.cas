@@ -1,0 +1,34 @@
+let R := ℤ in CommutativeRings
+let A := ℤ/4 in Modules(R)
+let P := ℤ/2 in Modules(R)
+let h := LinearMapByGenerator(P,A,1 in P,2 in A)
+let g := LinearMapByGenerator(A,P,1 in A,1 in P)
+let H := InternalHom(A,A)
+let J := InternalHom(P,A)
+let K := InternalHom(A,P)
+let L := InternalHom(P,P)
+let pre := InternalHomMap(H,J,h,id(A))
+let post := InternalHomMap(H,K,id(A),g)
+let jpost := InternalHomMap(J,L,id(P),g)
+let kpre := InternalHomMap(K,L,h,id(P))
+let both := InternalHomMap(H,L,h,g)
+let e := id(A) in H
+test internal_hom.variance "Both individual actions are nonzero on the selected identity":
+  assert pre(e) = h in J
+  assert post(e) = g in K
+  assert pre(e)(1 in P) = 2 in A
+  assert post(e)(1 in A) = 1 in P
+test internal_hom.composition "The two orders agree and the simultaneous action is zero":
+  assert jpost ∘ pre = both
+  assert kpre ∘ post = both
+  assert both = (t ↦ 0 in Hom(H,L))
+  assert InternalHomMap(H,H,id(A),id(A)) = id(H)
+let Z := RegularModule(R)
+let D := InternalHom(A,Z)
+let DD := InternalHom(D,Z)
+let d := DoubleDualMap(A,D,DD)
+test internal_hom.algebraic_dual "Nonzero torsion has zero algebraic dual and double dual":
+  assert |A| = 4
+  assert |D| = 1
+  assert |DD| = 1
+  assert d(1 in A) = 0 in DD

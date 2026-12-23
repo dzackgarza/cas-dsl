@@ -1,0 +1,6 @@
+-- Expected invalid mathematical admission: the inverse of the bijective monotone map from the antichain to the chain is not monotone.
+let Y := Fin(2) in Sets
+let A := PartialOrder(Y,{(0,0),(1,1)})
+let Q := FinOrder(2) in PartialOrders
+let a := MonotoneMap(A,Q,id(Y))
+let inverse := MonotoneMap(Q,A,id(Y))

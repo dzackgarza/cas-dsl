@@ -2,6 +2,8 @@
 
 ## Boundary to freeze first
 
+The [public-API transport contract](functorial-transport.md) is normative. Mathematical transport evaluates source operations and target constructors; physical wire arguments and resource handles do not authorize inheritance, saved constructor packets or remembered provenance. The complete core tasks T160–T172, T179/T180, T182–T184 and their real receiving tasks precede broad category delivery.
+
 Use the existing [leaf contract owner](https://github.com/dzackgarza/lean-cas-dsl-leaf-contracts),
 not a new VM or a duplicate protocol. A leaf implements one category or
 parameterized category family at a stated version of its declared interface.
@@ -22,13 +24,12 @@ host is needed. The protocol and its category interfaces remain language-neutral
 The boundary must make direct wiring to existing CAS operations straightforward,
 without an intervening private mathematical object model or mandatory host language.
 
-Complete cas-computation/2 or release the minimal compatible successor at the
-contract owner before relying on it. The published f3f351e revision contains
+The core candidate and final release use the sole `cas-computation/3` contract at the contract owner. The existing v2 residual-action request form conflicts with public functional evaluation; removing it is the breaking change governed by that owner's RC8/RC10 version and coordinated-release rules. Both public endpoints migrate together, with no v2 fallback. The published f3f351e revision contains
 Lean connection/framing and partial computational structures; it is not a
-verified complete v2 freeze. The published wire format, Lean codecs and actual provider bindings
+verified complete v2 freeze. T162 consumes the corrected v3 candidate, and T172 pins the published compatible v3 tuple. The published wire format, Lean codecs and actual provider bindings
 must agree, including all the following logical data. Use the owner's
 existing field names and concrete representation, correcting any omissions
-there once. No second hand-authored schema.
+there once. The candidate uses protocol 3 in ready/hello/ack and every frame that already has a protocol field; a v1/v2 peer is unavailable with `incompatible_protocol` before computation. Replies without that field do not gain one. Calls contain only the selected primitive operation, input form and actual checked arguments; the kernel evaluates public compositions instead of sending a residual route for the provider to execute. Unchanged facility names `scoped-values/2`, `deferred/2`, `suspend-resume/2` and `export-capture-frames/2` remain at their existing versions. These are implementation requirements, not claims that the current endpoints have migrated. No second hand-authored schema.
 
 | Boundary type | Required information and behavior |
 |---|---|
@@ -39,9 +40,10 @@ there once. No second hand-authored schema.
 | Reply | Same request identity; successful typed inline value or scoped handle/declared structured output; or distinct unsupported, unknown, cancellation, failure or malformed outcomes. Validate mandatory fields and owner generation before use. |
 | Lifetime | Explicit live connection, capture/handle ownership, disposal, close, suspended/deferred calls and resume; no implicit retry/replay or acceptance of stale handles. |
 
-The exact versioned wire contract is frozen by the first real Lean client ↔
-actual Sets/Cardinals leaf execution: handshake, construction of a finite symbolic set,
-cardinality, retained handle use, empty manifest, malformed reply, process
+The exact versioned wire contract is frozen by the real constructor-bearing finite free-pointing/forget/product witness, including nonidentity arrow composition and public-result continuation, plus the existing finite Sets/Core(Sets)/Cardinals execution: handshake, finite symbolic
+set construction, cardinality and the selected isomorphism/cardinality
+transport in [frontier A](../category-versions.md#a-finite-mathematical-interface),
+retained handle use, empty manifest, malformed reply, process
 failure and close/restart. Pin the tested contract commit and compatible shared
 Lean/Mathlib tuple. Freeze the public data/protocol interface, not a permanently
 fixed list of categories. New declarations and leaf versions use that interface.
@@ -49,7 +51,7 @@ No seals, separate approval service or bookkeeping gate.
 
 ## Category versions and mathematical interface composition
 
-The [category-owned mathematical API specifications](https://github.com/dzackgarza/lean-cas-dsl-leaves/tree/main/specs)
+The [category-owned mathematical API specifications](https://github.com/dzackgarza/lean-cas-dsl-leaves/tree/c754eab63d4ffb783703c3be9e4fe86e844c1caa/specs)
 identify the actual categorical signatures and introduction versions.
 The mathematical universe is the (∞,2)-categorical foundation of
 lean-categories. The selected ordinary realization interprets a point
@@ -60,7 +62,7 @@ comparisons and dependent parameters needed by the declared interface.
 The released contract derives its types from the accepted declarations
 and applicable adequacy comparisons, not from the native representation.
 
-The full mathematical API includes inherited and derived operations that
+The full mathematical API includes operations available by transport and derived definitions that
 are not ports. An independently accepted derived definition belongs to
 lean-categories: the common Lean runtime interprets its actual typed
 construction through existing primitive calls, with actual intermediate
@@ -93,14 +95,21 @@ the selected parameters and supported mathematical input forms and port
 domains. Private storage and wire encoding do not define mathematical
 admissibility. A chosen mathematical
 presentation, basis, or comparison is a point of its declared classifier
-fibre over the object; existence alone does not select it. An operation
-requiring a Smith decomposition, for example, consumes the actual
-declared decomposition and comparison maps, regardless of how the leaf
-computed or stores the module. If the intrinsic admitted module
-interface promises that choice, every implementation must supply it
-without consumers knowing its storage. A category of modules with
-selected decomposition maps is a different mathematical domain from
-the property of admitting a decomposition. A port's dependent types
+fibre over the object; existence alone does not select it. The required intrinsic invariant-factor construction on the admitted
+finitely generated PID-module domain takes the actual module and returns
+its invariant data, selected direct-sum object and actual comparison
+isomorphism with inverse, without requiring its caller to supply native
+storage or a presentation. Existence of a decomposition does not select
+one. A selected presentation and its coordinate matrix are separate
+mathematical data; Smith diagonalization on that matrix is a separate
+operation with its full invertible transformations. For the selected
+presentation R^m --A--> R^n --> M, PAQ=D induces the cokernel comparison
+by P and its inverse by P⁻¹, since im(D)=P im(A). Retain these actual
+comparisons whenever the selected construction requires them. Every
+provider of the admitted intrinsic operation must realize it regardless
+of native storage. The accepted mathematical types and supported domains
+are supplied by the formal/category owners; no requirement to compute
+all PID domains is inferred from the abstract theorem. A port's dependent types
 identify the actual source/owner,
 dependent argument types, hypotheses and result types; an object or map
 action of a functor uses its declared source and target. A surface method's
@@ -148,9 +157,7 @@ interface are usable. A purely formal construction, derived composition
 or comparison has no separate computational registration requirement.
 One native engine value can support several category interfaces via the
 actual declared structural maps; the binding preserves its selected
-occurrence, representation and owner. If two engines are involved, transfer
-only the exact data required by their common declared interface, or invoke
-the explicit selected mapping, without inventing a mathematical conversion.
+occurrence, representation and owner. If two engines are involved, compute the target constructor arguments by the same declared public source operations and invoke that public constructor. The shared binding may encode those actual typed values; it cannot add a retained transport packet, private cross-engine conversion or new mathematical premise.
 
 The first contract release exercises the finite extent, actual inclusion,
 finite graph map, membership/equality predicate and finite cardinal
@@ -180,7 +187,7 @@ not the ancestry of an engine class or the kernel's internal state.
 Use the same target consumers for two independent conforming
 implementations, including actual output maps, without special dispatch
 for the originating representation. It does not
-reimplement inherited or formally derived operations, inspect the category
+reimplement transported or formally derived operations, inspect the category
 resolution machinery, or choose the mathematical domain from native
 storage. A handler receives the
 declared inputs (or resolves their supplied live handles), converts to
@@ -191,7 +198,7 @@ implemented ports together. Existing leaf code and compatible external
 providers are reused in the same way. Generic wire and lifecycle handling
 belongs to the reusable binding, not to each category handler.
 
-For a concrete example, see the [Sets implementation specification](https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/main/specs/001-sets/spec.md)
+For a concrete example, see the [Sets implementation specification](https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/c754eab63d4ffb783703c3be9e4fe86e844c1caa/specs/001-sets/spec.md)
 and its category-local engine research. Native API choices and data conversion
 details are owned there; the common contract carries their declared inputs,
 outputs and lifetime behavior.
@@ -235,3 +242,246 @@ Kernel mechanism tests may use a peer to observe actual checked calls and reply
 admission. Mathematical acceptance uses real leaves and independently fixed
 mathematical statements. All prescribed lifecycle, same-question and extension
 controls remain due.
+
+## Generic evaluator semantics and correctness
+
+The executable input is the actual checked Lean term and its dependent
+type, in the accepted formal environment. Use the upstream
+CheckedComputationDerivation with its ordered exact-reference slots,
+whole-family equality and checked domain evidence. Do not translate it
+into an independent semantic language. Define the evaluator's admissible
+fragment by the following closure rules, not by category or declaration
+names:
+- Rigid universe/type parameters, bound variables, checked local values,
+  resolved public constants and exact tagged primitive/derived references
+  retain their mathematical identity. All metavariables affecting a
+  computation must be resolved; incidental expression metadata has no
+  identity or meaning.
+- Typed abstraction, application, capture, let, dependent substitution,
+  composition and declared projections evaluate the actual subterms at
+  their substituted types. A function-valued result retains its checked
+  body, actual typed captures and domain, and is evaluated on demand; an
+  opaque native value is never inspected as a Lean constructor.
+- Expand transparent definitions through their checked bodies and use
+  kernel-checked definitional reductions for purely formal terms.
+  Constructor, match, projection and recursor reductions use actual
+  formal constructor data and checked eliminators. When case data comes
+  from a native object, obtain it through its declared public operation
+  and exact dependent evidence. Do not implement an external primitive
+  by reduction over a private representation. Proof/type arguments
+  determine admission and dependent typing before any erasure.
+- A recursive helper is admitted only with a checked decreasing/finite
+  evaluation argument on its specified executable domain; instantiate
+  the public recursion/induction rule and actual smaller arguments.
+  Detecting a repeated declaration name is not a termination proof or
+  a reason to reject justified recursion. Noncomputable existence or
+  unrestricted classical choice is not a native operation. A choice
+  needed by execution has a declared realized construction/primitive
+  or a grounded checked derivation.
+- At an external computational head use the exact authoritative
+  ComputationRef and checked argument/result telescope. Only the
+  independently declared primitive obligation crosses the boundary.
+  An unregistered opaque mathematical head, unsupported expression,
+  missing primitive realization, ambiguous realization and an
+  ungrounded dependency cycle have distinct explanations. Preserve
+  all proved alternative derivations; an ungrounded alternative is
+  not grounds to reject an available finite grounded derivation.
+  Unknown admission or unavailable result is not a negative theorem.
+
+### Required coverage
+
+The required fragment follows from the publication rule of the formal
+owner, not from the published specimens. At the pinned revision,
+[`validateComputationDerivation`](https://github.com/dzackgarza/lean-categories/blob/a0b01d9fb2048cd8141ecf1c71cf192fc234a26a/LeanCategories/Catalogue/Registry/Computation.lean)
+admits a plan only when it is a transparent definition that is not
+unsafe, is closed, uses each prerequisite slot outside type and proof
+positions, and depends on no axiom other than `propext`,
+`Classical.choice` and `Quot.sound`. Each derived body of each category
+version is published through that rule, and the term of a session
+expression is a checked Lean term. Thus each expression that an admitted
+definition can need is a term of the twelve constructors of `Lean.Expr`,
+and the evaluator treats each constructor:
+
+| Constructor | Treatment |
+| --- | --- |
+| `bvar` | The variable of an enclosing `lam`, `forallE` or `letE`; dependent substitution. |
+| `fvar`, `mvar` | Absent from a published plan. In a session term an `fvar` is a checked local value; an unresolved `mvar` rejects the term. |
+| `sort`, `forallE` | Types. They fix admission and dependent typing and are no computational prerequisite. |
+| `const` | An exact tagged reference is an external head. A transparent definition unfolds, except that a definition compiled by well-founded recursion follows the recursion rule below. A constructor, recursor, projection function or quotient primitive (`Quot.mk`, `Quot.lift`, `Quot.ind`) follows its kernel rule. `Classical.choice` has no native operation. `propext` and `Quot.sound` occur in proof positions only. An `opaque` constant, including the constant of a `partial def`, has no unfoldable body. The compiler attributes `implemented_by`, `extern` and `csimp` have no kernel meaning: the evaluator uses the checked body and never the compiler's substitute. Each other constant without an unfoldable body is an unregistered opaque head unless an exact tagged reference names it. |
+| `app` | Beta reduction, or the rule of the head constant. |
+| `lam` | A function value with its checked body and typed captures. |
+| `letE` | Substitution of the checked value. |
+| `lit` | A natural-number or string literal, with the kernel literal rules. |
+| `mdata` | The enclosed term. |
+| `proj` | The field of formal constructor data, or the declared public operation of a native object. |
+
+The definitional reductions are those of the kernel: beta, delta, zeta,
+eta for functions and structures, recursor and projection reduction on
+constructor data, quotient reduction and literal arithmetic. A
+definition that the publication rule admits has no other form, so a
+later version cannot need an expression form outside this table. The
+four derivations published at that revision have bodies of `lam`,
+`app`, `const` and bound variables; they are controls of the table and
+do not bound it. The admission controls of T161 and the case proof of
+T163 range over each row, each reduction and each rule below, and T056
+runs the plans of every version through the same definitions. The
+admission control computes the executable closure of each published
+derivation and of each demanded session term, that is, the constants
+that unfolding reaches in computational positions, and assigns each
+constant to exactly one row or rule; an unassigned constant is an
+uncovered form. An uncovered row is a defect of the generic mechanism.
+
+Three rules fix the reductions to which admitted definitions compile:
+- **Recursion.** A definition by structural recursion compiles to the
+  recursor of its inductive type, through `brecOn`, and reduces by
+  recursor reduction on evaluated constructor data. A definition by
+  well-founded recursion compiles to `WellFounded.fix`, whose kernel
+  reduction needs the accessibility proof in constructor form; the
+  evaluator does not reduce it. It evaluates `f a` through the
+  unfolding equation `f x = F x (fun y _ => f y)` that the equation
+  compiler proves, at the evaluated argument `a`. Each recursive call
+  is at an argument `b` with a checked proof of `r b a` for the
+  well-founded relation `r`. The tree of recursive calls is finitely
+  branching and has no infinite path, so it is finite by König's
+  lemma: evaluation of `f a` terminates when its nonrecursive parts
+  terminate. The correctness proof uses the unfolding equation at this
+  boundary, as it uses the checked equality of a derived plan.
+- **Transport.** `Eq.rec`, `Eq.ndrec`, `Eq.mpr`, `cast` and the
+  eliminations of `HEq` reduce by the kernel's K-like rule once the
+  evaluated endpoints are definitionally equal, for example two
+  numerals of equal value. A transport whose evaluated endpoints are
+  not definitionally equal is an unsupported expression form, reported
+  with its equation.
+- **Decidability.** `ite`, `dite`, `decide` and `Decidable.rec` reduce
+  on the `isTrue` or `isFalse` constructor of the evaluated instance.
+  An instance through `Classical.propDecidable` reaches
+  `Classical.choice` and has no native operation; an instance that an
+  exact tagged reference realizes is an external head.
+
+At each version, inspect its complete demanded checked definitions and
+all required dependent intermediate computations; their executable
+closures must be expressible in these rules, with any necessary further
+generic rule specified and proved before admitting that version.
+Report exact uncovered expression/dependency and repair the generic
+mechanism at its owner, not a special case or a narrower mathematical
+domain.
+
+Prerequisite discovery is a least fixed point on the finite reference
+closure, not a proof that a particular invocation is executable. Let R
+be the exact references reached through admitted published derivations,
+P ⊆ R the references with a candidate installed primitive registration,
+and D(r) the admitted derivations of r, with finite slot-reference sets
+S(d) ⊆ R. The candidate-grounded set A is the least subset containing P
+and containing r whenever some d ∈ D(r) has S(d) ⊆ A. Iteration from P
+stabilizes after at most |R| strict increases. A membership witness is
+finite: at each nonprimitive step use a derivation whose slots entered A
+at earlier stages. An alternative with an ungrounded slot does not
+invalidate a grounded alternative.
+
+For r ∉ A, let C(r) be the full closure of {r} under the slots
+of all admitted derivations. Report every member of C(r) outside A
+that lacks both a candidate registration and an admitted derivation;
+distinguish a missing primitive from an unsupported expression in its
+published derivation or an unregistered opaque head. Also report every
+cycle reachable from r in the graph induced by C(r) outside A, with
+edges given by admitted slot dependencies, including when both terminal
+and cycle obstructions occur. Distinguish terminals reachable only
+through grounded references (unavailable alternatives) from obstructions
+along paths outside A: a reported unused alternative never invalidates
+a selected grounded derivation. The explanation is nonempty: if the
+reachable ungrounded subgraph has no terminal, every vertex has an
+outgoing ungrounded edge (otherwise a derivation would ground it).
+Finiteness then gives a reachable cycle.
+
+At each demanded instantiated occurrence, use the exact checked input
+form, domain evidence, parameters and selected data to establish eligible
+registrations under the existing selection rule. A candidate in P can
+be ineligible; multiple installed registrations need not overlap on the
+actual input. Multiple eligible registrations are ambiguous unless a
+licensed designation resolves them. Groundability alone does not resolve
+that ambiguity, establish eligibility, or license fallback. Before
+invocation, establish the selected finite grounded derivation and its
+actual primitive realization at each demanded call; dependent inputs are
+checked as they become available. Missing eligibility, unresolved
+ambiguity, unsupported expressions, unregistered opaque heads and
+ungrounded cycles retain distinct diagnostics. A provider refusal or
+failure never selects a different realization. Neither discovery nor
+evaluation decides arbitrary Lean terms or terminates arbitrary native
+software.
+
+Let E be the fixed checked mathematical environment and Γ the actual
+checked context, including the selected mathematical inputs and their
+evidence. Let read_E(Γ,q) denote the independently determined mathematical
+reading, applicable domains and correct-result relation (possibly a
+choice fibre). A concrete session state σ realizes Γ via the accepted
+types, parameters, comparison maps and retained dependent selections.
+Use the formal owner's realization/adequacy relations at that interface;
+the kernel's relation relates its actual bindings, handles and
+invocation results to those mathematical values. It is not a new
+mathematical catalogue or a test of host equality.
+
+The kernel owner proves the following for the actual checked runtime,
+with theorem statements defined over its real reading, selection,
+invocation, evaluation and session transition definitions:
+1. **Semantic safety.** For fixed E, Γ and q, changing registered
+   providers or their arbitrary response traces (including absence,
+   wrong but well-shaped data, malformed replies and failure) cannot
+   change the independently fixed reading, applicable mathematical
+   domain or correct-result relation. Provider-dependent availability
+   and computation/admission outcomes remain distinct. No untrusted
+   reply supplies a formal proof or changes semantic identity. If a
+   continuation requires evidence, it is admitted only under its
+   declared evidence rule; a failed or unknown check cannot certify it.
+2. **Conditional evaluator correctness.** For a well-typed admitted
+   expression e in the required executable fragment, σ realizing Γ,
+   a grounded derivation using the accepted exact references and
+   correct primitive realizations on every selected call (including
+   their full dependent results), every successful execution of the
+   actual evaluator returns a value realizing the mathematical result
+   relation of e in Γ. Prove substitution, application, projection,
+   captures, selection and each actual reduction/recursive case;
+   use the upstream checked equality at each derived-plan boundary.
+   Each intermediate result extends the realizing environment at its
+   actual dependent type, with its actual choices and maps, so the
+   next step's hypothesis applies to that same selected value.
+   Nonunique selected results need not be equal to a different valid
+   choice. Prove completeness/progress: if each demanded form and
+   reduction is covered by the executable rules, each required
+   occurrence admits the selected finite grounded derivation at its
+   actual dependent inputs, every demanded primitive has a uniquely
+   eligible or licensed selected realization, and every such call
+   terminates with a correct admitted result, then evaluation of e
+   terminates and returns a value. Prove this using the finite grounding
+   witnesses and the stated terminating reduction/recursion rules.
+   Candidate membership in A or correctness of only the calls that
+   happened to execute cannot substitute for these hypotheses.
+3. **Session preservation.** Under the same realization hypotheses,
+   a successful actual session step preserves the realizing context
+   and all live selected dependent results, and its later calls
+   preserve their identity and correctness relation. Failure or
+   cancellation does not commit a new context/result pair; stale or
+   lost resources follow the contract and cannot be replayed as
+   evidence. These are guarantees of the managed session, not of
+   arbitrary side effects of a foreign process.
+
+T161 supplies checked admission/closure and the independent required
+reading/source controls; T163 proves safety and evaluation correctness
+of the actual core evaluator, using its real primitive-call trace
+relation and the checked interface, not an alternative abstract
+interpreter. T166 extends the proof to actual selection/ambiguity,
+T170 proves managed session preservation, and T172 checks the complete
+core theorem declarations by importing the implemented runtime and
+session in tests/checked/CoreCorrectness.lean. T056 checks these
+proofs on the complete required admitted fragment and every actual
+version's executable closure through the same definitions, in the
+existing FullExtensionAcceptance check and the checked theorem imports.
+Keep the original real native execution and independent primitive
+correctness assessments; these conditional theorems neither certify
+native results nor replace H217/T217 and the higher-model comparisons.
+A theorem about only the equality of an upstream plan, an unrelated
+abstract evaluator, or finitely many native outputs does not meet
+these obligations.
+
+## Owner-local implementation tasks
+
+The contract changes are [feature 002 T001–T009](https://github.com/dzackgarza/lean-cas-dsl-leaf-contracts/blob/c3b1dfce5795f34a017f38fa40c5f62904389f60/specs/002-core-functorial-transport/tasks.md), and the actual minimal native bindings are [leaves feature 089 T001–T008](https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/c754eab63d4ffb783703c3be9e4fe86e844c1caa/specs/089-core-transport-witnesses/tasks.md), in the [release order](../plan.md#repository-ownership-and-handoff). Each has a separate implementing worker. cas-dsl consumes candidate interfaces for joint checks, then pins the published compatible tuple at T172. Creating these task links is not implementation or release evidence. Later full-version tasks remain independently due at their owners.

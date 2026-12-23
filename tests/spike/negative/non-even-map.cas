@@ -1,0 +1,5 @@
+let R := ℤ in CommutativeRings
+let I := ZMod(2) in AbelianGroups
+let L := FreeModule(R, Fin(1))
+let P := GradedModule(R,I,{0 ↦ L,1 ↦ L})
+let bad := GradedMap(P,P,DegreeInclusion(P,1) ∘ DegreeProjection(P,0))

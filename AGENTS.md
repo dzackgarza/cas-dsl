@@ -1,5 +1,21 @@
 # cas-dsl Agent Instructions
 
+## Shared workflow
+
+Use the shared [Spec Kit workflow runbook](https://github.com/dzackgarza/ai/blob/main/spec-kit/workflows/README.md). For OpenMath-assigned research-programme work, the existing allocator binds the actual next ready task round from the repository's approved Spec Kit features, task order and prerequisites. A separately authorized planner uses `research-plan`; an execution worker uses `research-task` with the assigned feature, exact task IDs, approved planning revision, authority locator and authenticated allocation from the shared runbook. Use the software domain for an authorized specification/task-order planning assignment; mathematical statement and proof assignments use their actual research-contract or other mathematical domain and fixed propositions. Use research-infrastructure for feedback and tooling. The domain is a standard for planning and independent review, not a separate execution workflow. The executor follows the fixed-task implementation skill and does not select a new task, regenerate planning artifacts or change acceptance. A genuine planning defect returns to its authorized planner. Before a new run, fast-forward the shared `~/ai` checkout, preserving unrelated work. Continue a correct run with `speckit-flow next RUN_ID` in its actual workspace. Preserve retired run evidence and reassign only the same unfinished obligation; follow actual prerequisites before later work. Preserve the original acceptance, existing work order, and any owner pause.
+
+For a software assignment that the owner gives directly in this repository:
+
+1. Enroll each checkout one time with `git config speckit.nativeGit true`. Before a new run, fast-forward the shared `~/ai` checkout, as above.
+2. Run `speckit-flow assign dzackgarza/cas-dsl` in the checkout and follow the command that it returns ([single entry point](https://github.com/dzackgarza/ai/blob/main/spec-kit/workflows/README.md#single-entry-point)). It gives the first ready unit of the [task document](specs/001-categorical-research-language/tasks.md) in live itree order: `speckit-flow start --feature specs/001-categorical-research-language --tasks IDS dzackgarza/cas-dsl#2`, or `speckit-flow next RUN_ID` when a native run already owns that unit.
+3. No unit of the task document is ready while its title issue #2 has an open native blocker: `gh api repos/dzackgarza/cas-dsl/issues/2/dependencies/blocked_by` lists the blockers, and [Assignment and completion](specs/001-categorical-research-language/owner-tasks.md#assignment-and-completion) names the receiving feature that each blocker delivers. The command then returns the route of the first ready issue that owns no task document, such as the planning issue #28 or #29: the route of its sealed commission, `speckit-flow next` for its investigation run, or `speckit-flow start --workflow systemic-investigation`. With no such issue it returns a null command and the `skipped` reasons. None of these is a unit of the task document; the investigation of a planning issue is the separately authorized planner's work.
+4. Before the first edit of a unit, run `speckit-flow bind RUN_ID`. Every prerequisite outside the unit must be checked in the task document at `HEAD` ([native Git checkpoints](https://github.com/dzackgarza/ai/blob/main/spec-kit/workflows/README.md#native-git-checkpoints)).
+5. Implement only the tasks of the unit, within its `Paths`. Each external child of a task is delivered by its own implementer in its own repository, as the section below states; the unit consumes the published revision.
+6. At the unit boundary the run makes the commit and the push: stage only the paths of the unit and the checked boxes of its tasks, list the paths in `commit-paths.txt` and write `commit-message.txt` in the run directory, then record the result with `speckit-flow advance RUN_ID OCCURRENCE_ID RESULT` at the gate that `speckit-flow next RUN_ID` returns. Do not commit or push by hand.
+7. The owning issue holds the acceptance evidence, and the task document only task order and completion ([state owners](https://github.com/dzackgarza/ai/blob/main/spec-kit/workflows/README.md#resuming-an-assignment)). The preamble of the task document names the tasks whose owning issue is not its title issue.
+
+[workflow.md](specs/001-categorical-research-language/workflow.md) lists every unit in order with its scope, local prerequisites, requirements and focused check.
+
 ## What this project builds
 
 Make existing computer algebra systems compose through a single categorical
@@ -26,25 +42,21 @@ Read the active feature's [specification](specs/001-categorical-research-languag
 and [tasks](specs/001-categorical-research-language/tasks.md).
 Follow [CONTRIBUTING.md](CONTRIBUTING.md).
 
-For specification and planning, derive the next category version backwards
+The normative DSL and acceptance-input work in T001 belongs to the separately authorized planner. Formal prerequisites remain tasks at their mathematical owners. Implementation workers consume the fixed approved task and method, and do not revise their own governing specification, plan, task ordering, or acceptance. A genuine defect in those artifacts returns to planning.
+
+For specification and planning, the separately authorized planner derives the next category version backwards
 from the actual independent source questions and common-CAS construction
 interfaces, including subsequent uses and mathematical dependencies. Use
 the [existing workload research](specs/001-categorical-research-language/research.md#what-recovery-means)
-and actual formal and native sources. Compare all credible implementations
+and actual formal and native sources. For architectural or prior-art
+research, read the [history and inherited decisions](HISTORY.md), then the
+relevant pinned predecessor sources. Compare all credible implementations
 before selecting one; preserve the decision and alternatives in the local
 research and reconcile the affected owner specifications and tasks.
 
-For implementation, choose the next closed ordinary construction domain in
-the [integration milestones](specs/001-categorical-research-language/category-versions.md)
-and use its category-local specification and comparative native research.
-Establish the actual mapping objects, operations, universal maps, functor
-actions, selected parameters and mathematical comparisons. Build the finite
-set, diagram, subquotient and pointed/slice interfaces first, then the broad
-elementary algebra, module, free-presentation, tensor, scalar-change, action,
-grading, filtration and complex interfaces. The structural category graph is
-not a serial schedule: co-develop the actual dependencies. Fixed source
-acceptance checks these interfaces and extends their domains. Specialized
-research algorithms follow the ordinary mathematical machinery they consume.
+For implementation, follow the complete core task order (T160–T172, T179/T180 and T182–T184) first and the [public-API transport contract](specs/001-categorical-research-language/contracts/functorial-transport.md). Prove generic evaluation, constructor-producing object and arrow actions, composition and both extension directions with the minimal finite/pointed leaves. Every target-constructor input is an output of public APIs guaranteed on the source domain; no inheritance, remembered constructor packet or provenance-dependent capability is permitted. T172 must close before substantive downstream category work. Thereafter select only a task whose actual prerequisites are complete in the ordered finite, ordinary algebra, symbolic, formed and research frontiers.
+
+For every external prerequisite, use [owner-tasks.md](specs/001-categorical-research-language/owner-tasks.md) and its real receiving spec/task decomposition. The coordinator assigns a separate implementing worker in that repository; the cas-dsl worker consumes its published result and completes local integration acceptance. Do not turn a cross-repository task sentence into instructions for one worker to implement another owner's mathematics or bindings. Parent completion requires both deliveries.
 
 Use existing CAS calls and retain the actual native results and maps. Grow
 the common Lean runtime and public contract with these real category
@@ -209,3 +221,7 @@ or a narrative of what did get done.
 Nuance belongs in the evidence and blocker analysis, not in softening the completion
 standard. The review should make it easy to finish the work, not easy to feel satisfied
 with less than the original contract required.
+
+## Planning coherence
+
+After changing specs or task order, run the native Spec Kit analysis against constitution, spec, plan, tasks, data model, contracts, entrypoints and receiving-repository dependencies. Resolve contradictions and missing children before independent planning review, invoked as the [reviewer invocation](https://github.com/dzackgarza/ai/blob/236651a/spec-kit/workflows/README.md#reviewer-invocation) of the shared runbook says: a fresh rack Chat On Steroids one-shot, or a fresh independent subagent when the rack service is unavailable. An OpenMath planning assignment uses the shared research-plan workflow; a planning assignment that the owner gives directly uses the workflow that the shared runbook selects. The vendored legacy graph does not replace this analysis. Preserve every original requirement when reprioritizing it.

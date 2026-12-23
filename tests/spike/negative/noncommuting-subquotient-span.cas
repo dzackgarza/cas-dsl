@@ -1,0 +1,8 @@
+let X := Fin(2) in Sets
+let Y := Fin(3) in Sets
+let Q := Fin(1) in Sets
+let i := {0 ↦ 1, 1 ↦ 2} : X → Y
+let q := {0 ↦ 0, 1 ↦ 0} : X → Q
+let a := {0 ↦ 1, 1 ↦ 0, 2 ↦ 2} : Y → Y
+let S := Span(i,q)
+let bad := SpanMap(S,S,a,id(X),id(Q))

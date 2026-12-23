@@ -1,0 +1,9 @@
+-- Invalid lattice refinement: the literal formed quotient exists but has torsion.
+let R := RegularModule(ℤ)
+let M := Vec(ℤ,3)
+let b := ((a,b,c),(d,e,f)) ↦ 2*a*e+2*b*d+2*c*f in BilinearMaps(ℤ,M,M,R)
+let B := BilinearForm(ℤ,M,R,b)
+let z := (s,t) ↦ 0 in BilinearMaps(ℤ,R,R,R)
+let S := BilinearForm(ℤ,R,R,z)
+let n := t ↦ (2*t,0,0) in Hom(S,B)
+let invalid := IsotropicReduction(B,n)
