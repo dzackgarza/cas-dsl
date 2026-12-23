@@ -1,0 +1,1432 @@
+{
+  "aut_isom_bitorsor": {
+    "X": [
+      0,
+      1,
+      2
+    ],
+    "Y": [
+      "a",
+      "b",
+      "c"
+    ],
+    "alpha": {
+      "0": 0,
+      "1": 2,
+      "2": 1
+    },
+    "and_right_stabilizer_of_f_trivial": true,
+    "beta": {
+      "a": "b",
+      "b": "a",
+      "c": "c"
+    },
+    "commute_equation": true,
+    "f": {
+      "0": "a",
+      "1": "b",
+      "2": "c"
+    },
+    "isom_count": 6,
+    "left_action_free_transitive_count": 6,
+    "left_beta_f": {
+      "0": "b",
+      "1": "a",
+      "2": "c"
+    },
+    "left_ne_right": true,
+    "left_right_equal_on_transposition": false,
+    "left_stabilizer_of_f_trivial": true,
+    "right_f_alpha": {
+      "0": "a",
+      "1": "c",
+      "2": "b"
+    }
+  },
+  "cardinality": {
+    "F2_GF2_card": 2,
+    "F2_dim": 3,
+    "FiniteEnumeratedSet_card": 2,
+    "FreeModule_ZZ_2_card": "+Infinity",
+    "FreeModule_Zmod12_2_card": 144,
+    "FreeModule_Zmod6_2_card": 36,
+    "Set_1_2_card": 2,
+    "Set_GF2_card": 2,
+    "Set_V_F2_3_card": 8,
+    "V_F2_3_card": 8,
+    "V_F2_3_repr": "Vector space of dimension 3 over Finite Field of size 2",
+    "nat_card_2_3": 8
+  },
+  "constructions": {
+    "Algebras_QQ": {
+      "axioms": [
+        "AdditiveAssociative",
+        "AdditiveCommutative",
+        "AdditiveInverse",
+        "AdditiveUnital",
+        "Associative",
+        "Distributive",
+        "Unital"
+      ],
+      "class": "Algebras_with_category",
+      "module": "sage.categories.algebras",
+      "repr": "Category of algebras over Rational Field",
+      "supers": [
+        {
+          "class": "Rings_with_category",
+          "module": "sage.categories.rings",
+          "repr": "Category of rings"
+        },
+        {
+          "class": "AssociativeAlgebras_with_category",
+          "module": "sage.categories.associative_algebras",
+          "repr": "Category of associative algebras over Rational Field"
+        },
+        {
+          "class": "UnitalAlgebras_with_category",
+          "module": "sage.categories.unital_algebras",
+          "repr": "Category of unital algebras over Rational Field"
+        }
+      ]
+    },
+    "Algebras_is_sub_UnitalAlgebras": true,
+    "AssociativeAlgebras_QQ": {
+      "axioms": [
+        "AdditiveAssociative",
+        "AdditiveCommutative",
+        "AdditiveInverse",
+        "AdditiveUnital",
+        "Associative",
+        "Distributive"
+      ],
+      "class": "AssociativeAlgebras_with_category",
+      "module": "sage.categories.associative_algebras",
+      "repr": "Category of associative algebras over Rational Field",
+      "supers": [
+        {
+          "class": "Rngs_with_category",
+          "module": "sage.categories.rngs",
+          "repr": "Category of rngs"
+        },
+        {
+          "class": "MagmaticAlgebras_with_category",
+          "module": "sage.categories.magmatic_algebras",
+          "repr": "Category of magmatic algebras over Rational Field"
+        }
+      ]
+    },
+    "AssociativeAlgebras_is_sub_Algebras": false,
+    "DivisionRings": {
+      "Finite_eq_Fields_Finite": true,
+      "axioms": [
+        "AdditiveAssociative",
+        "AdditiveCommutative",
+        "AdditiveInverse",
+        "AdditiveUnital",
+        "Associative",
+        "Distributive",
+        "Division",
+        "NoZeroDivisors",
+        "Unital"
+      ],
+      "eq_Rings_Division": true,
+      "supers": [
+        "Category of domains"
+      ]
+    },
+    "FiniteDimensional": {
+      "Algebras_QQ": {
+        "axioms": [
+          "AdditiveAssociative",
+          "AdditiveCommutative",
+          "AdditiveInverse",
+          "AdditiveUnital",
+          "Associative",
+          "Distributive",
+          "FiniteDimensional",
+          "Unital"
+        ],
+        "class": "JoinCategory_with_category",
+        "module": "sage.categories.category",
+        "repr": "Category of finite dimensional algebras over Rational Field",
+        "supers": [
+          {
+            "class": "Algebras_with_category",
+            "module": "sage.categories.algebras",
+            "repr": "Category of algebras over Rational Field"
+          },
+          {
+            "class": "VectorSpaces.FiniteDimensional_with_category",
+            "module": "sage.categories.vector_spaces",
+            "repr": "Category of finite dimensional vector spaces over Rational Field"
+          }
+        ]
+      },
+      "Coalgebras_QQ": {
+        "axioms": [
+          "AdditiveAssociative",
+          "AdditiveCommutative",
+          "AdditiveInverse",
+          "AdditiveUnital",
+          "FiniteDimensional"
+        ],
+        "class": "JoinCategory_with_category",
+        "module": "sage.categories.category",
+        "repr": "Category of finite dimensional coalgebras over Rational Field",
+        "supers": [
+          {
+            "class": "Coalgebras_with_category",
+            "module": "sage.categories.coalgebras",
+            "repr": "Category of coalgebras over Rational Field"
+          },
+          {
+            "class": "VectorSpaces.FiniteDimensional_with_category",
+            "module": "sage.categories.vector_spaces",
+            "repr": "Category of finite dimensional vector spaces over Rational Field"
+          }
+        ]
+      },
+      "Module_QQ_is_finite_set": false,
+      "Module_ZZ_is_finite_set": false,
+      "Module_Zmod4_dim": "[Category of finite sets]",
+      "Modules_QQ": {
+        "axioms": [
+          "AdditiveAssociative",
+          "AdditiveCommutative",
+          "AdditiveInverse",
+          "AdditiveUnital",
+          "FiniteDimensional"
+        ],
+        "class": "Modules.FiniteDimensional_with_category",
+        "module": "sage.categories.modules",
+        "repr": "Category of finite dimensional modules over Rational Field",
+        "supers": [
+          {
+            "class": "Modules_with_category",
+            "module": "sage.categories.modules",
+            "repr": "Category of modules over Rational Field"
+          }
+        ]
+      }
+    },
+    "FunctionField": {
+      "base_field": "Rational function field in t over Rational Field",
+      "category": {
+        "axioms": [
+          "AdditiveAssociative",
+          "AdditiveCommutative",
+          "AdditiveInverse",
+          "AdditiveUnital",
+          "Associative",
+          "Commutative",
+          "Distributive",
+          "Division",
+          "NoZeroDivisors",
+          "Unital"
+        ],
+        "class": "FunctionFields_with_category",
+        "module": "sage.categories.function_fields",
+        "repr": "Category of function fields",
+        "supers": [
+          {
+            "class": "Fields_with_category",
+            "module": "sage.categories.fields",
+            "repr": "Category of fields"
+          }
+        ]
+      },
+      "constant_field": "Rational Field",
+      "is_field": true,
+      "repr": "Rational function field in t over Rational Field",
+      "transcendence_degree": "missing"
+    },
+    "Groupoid": {
+      "class": "Groupoid_with_category",
+      "module": "sage.categories.groupoid",
+      "param": "Dihedral group of order 6 as a permutation group",
+      "repr": "Groupoid with underlying set Dihedral group of order 6 as a permutation group",
+      "supers": [
+        "Category of sets"
+      ]
+    },
+    "KahlerAlgebras_QQ": {
+      "axioms": [
+        "AdditiveAssociative",
+        "AdditiveCommutative",
+        "AdditiveInverse",
+        "AdditiveUnital",
+        "Associative",
+        "Distributive",
+        "FiniteDimensional",
+        "Unital",
+        "WithBasis"
+      ],
+      "class": "KahlerAlgebras_with_category",
+      "module": "sage.categories.kahler_algebras",
+      "repr": "Category of kahler algebras over Rational Field",
+      "supers": [
+        {
+          "class": "GradedAlgebrasWithBasis.FiniteDimensional_with_category",
+          "module": "sage.categories.graded_algebras_with_basis",
+          "repr": "Category of finite dimensional graded algebras with basis over Rational Field"
+        }
+      ]
+    },
+    "MagmaticAlgebras_QQ": {
+      "axioms": [
+        "AdditiveAssociative",
+        "AdditiveCommutative",
+        "AdditiveInverse",
+        "AdditiveUnital",
+        "Distributive"
+      ],
+      "class": "MagmaticAlgebras_with_category",
+      "module": "sage.categories.magmatic_algebras",
+      "repr": "Category of magmatic algebras over Rational Field",
+      "supers": [
+        {
+          "class": "DistributiveMagmasAndAdditiveMagmas.AdditiveAssociative.AdditiveCommutative.AdditiveUnital_with_category",
+          "module": "sage.categories.distributive_magmas_and_additive_magmas",
+          "repr": "Category of additive commutative additive associative additive unital distributive magmas and additive magmas"
+        },
+        {
+          "class": "VectorSpaces_with_category",
+          "module": "sage.categories.vector_spaces",
+          "repr": "Category of vector spaces over Rational Field"
+        }
+      ]
+    },
+    "MatrixAlgebras_QQ": {
+      "axioms": [
+        "AdditiveAssociative",
+        "AdditiveCommutative",
+        "AdditiveInverse",
+        "AdditiveUnital",
+        "Associative",
+        "Distributive",
+        "Unital"
+      ],
+      "class": "MatrixAlgebras_with_category",
+      "module": "sage.categories.matrix_algebras",
+      "repr": "Category of matrix algebras over Rational Field",
+      "supers": [
+        {
+          "class": "Algebras_with_category",
+          "module": "sage.categories.algebras",
+          "repr": "Category of algebras over Rational Field"
+        }
+      ]
+    },
+    "MatrixAlgebras_supers": [
+      "Category of algebras over Rational Field"
+    ],
+    "MatrixSpace_QQ_2": {
+      "category": {
+        "axioms": [
+          "AdditiveAssociative",
+          "AdditiveCommutative",
+          "AdditiveInverse",
+          "AdditiveUnital",
+          "Associative",
+          "Distributive",
+          "FiniteDimensional",
+          "Infinite",
+          "Unital",
+          "WithBasis"
+        ],
+        "class": "JoinCategory_with_category",
+        "module": "sage.categories.category",
+        "repr": "Category of infinite finite dimensional algebras with basis over (number fields and quotient fields and metric spaces)",
+        "supers": [
+          {
+            "class": "FiniteDimensionalAlgebrasWithBasis_with_category",
+            "module": "sage.categories.finite_dimensional_algebras_with_basis",
+            "repr": "Category of finite dimensional algebras with basis over (number fields and quotient fields and metric spaces)"
+          },
+          {
+            "class": "Sets.Infinite_with_category",
+            "module": "sage.categories.sets_cat",
+            "repr": "Category of infinite sets"
+          }
+        ]
+      },
+      "dimension": 4,
+      "in_Algebras": true,
+      "in_MatrixAlgebras": false,
+      "rank": 4,
+      "repr": "Full MatrixSpace of 2 by 2 dense matrices over Rational Field"
+    },
+    "MonoidAlgebras_QQ": {
+      "axioms": [
+        "AdditiveAssociative",
+        "AdditiveCommutative",
+        "AdditiveInverse",
+        "AdditiveUnital",
+        "Associative",
+        "Distributive",
+        "Unital",
+        "WithBasis"
+      ],
+      "class": "Monoids.Algebras_with_category",
+      "module": "sage.categories.monoids",
+      "repr": "Category of monoid algebras over Rational Field",
+      "supers": [
+        {
+          "class": "BialgebrasWithBasis_with_category",
+          "module": "sage.categories.bialgebras_with_basis",
+          "repr": "Category of bialgebras with basis over Rational Field"
+        },
+        {
+          "class": "Semigroups.Algebras_with_category",
+          "module": "sage.categories.semigroups",
+          "repr": "Category of semigroup algebras over Rational Field"
+        },
+        {
+          "class": "Magmas.Unital.Algebras_with_category",
+          "module": "sage.categories.magmas",
+          "repr": "Category of unital magma algebras over Rational Field"
+        }
+      ]
+    },
+    "MonoidAlgebras_alias_identity": true,
+    "Monoids_Algebras_QQ": {
+      "axioms": [
+        "AdditiveAssociative",
+        "AdditiveCommutative",
+        "AdditiveInverse",
+        "AdditiveUnital",
+        "Associative",
+        "Distributive",
+        "Unital",
+        "WithBasis"
+      ],
+      "class": "Monoids.Algebras_with_category",
+      "module": "sage.categories.monoids",
+      "repr": "Category of monoid algebras over Rational Field",
+      "supers": [
+        {
+          "class": "BialgebrasWithBasis_with_category",
+          "module": "sage.categories.bialgebras_with_basis",
+          "repr": "Category of bialgebras with basis over Rational Field"
+        },
+        {
+          "class": "Semigroups.Algebras_with_category",
+          "module": "sage.categories.semigroups",
+          "repr": "Category of semigroup algebras over Rational Field"
+        },
+        {
+          "class": "Magmas.Unital.Algebras_with_category",
+          "module": "sage.categories.magmas",
+          "repr": "Category of unital magma algebras over Rational Field"
+        }
+      ]
+    },
+    "Monoids_dot_Algebras": {
+      "is_category_instance": false,
+      "module": "sage.categories.monoids",
+      "repr": "<class 'sage.categories.monoids.Monoids.Algebras'>",
+      "type": "ClasscallMetaclass"
+    },
+    "Monoids_dot_Algebras_mro": [
+      "sage.categories.monoids.Monoids.Algebras",
+      "sage.categories.algebra_functor.AlgebrasCategory",
+      "sage.categories.covariant_functorial_construction.CovariantConstructionCategory",
+      "sage.categories.covariant_functorial_construction.FunctorialConstructionCategory",
+      "sage.categories.category_types.Category_over_base_ring"
+    ],
+    "Sets_Algebras_QQ": {
+      "axioms": [
+        "AdditiveAssociative",
+        "AdditiveCommutative",
+        "AdditiveInverse",
+        "AdditiveUnital",
+        "WithBasis"
+      ],
+      "class": "Sets.Algebras_with_category",
+      "module": "sage.categories.sets_cat",
+      "repr": "Category of set algebras over Rational Field",
+      "supers": [
+        {
+          "class": "VectorSpaces.WithBasis_with_category",
+          "module": "sage.categories.vector_spaces",
+          "repr": "Category of vector spaces with basis over Rational Field"
+        }
+      ]
+    },
+    "UnitalAlgebras_QQ": {
+      "axioms": [
+        "AdditiveAssociative",
+        "AdditiveCommutative",
+        "AdditiveInverse",
+        "AdditiveUnital",
+        "Distributive",
+        "Unital"
+      ],
+      "class": "UnitalAlgebras_with_category",
+      "module": "sage.categories.unital_algebras",
+      "repr": "Category of unital algebras over Rational Field",
+      "supers": [
+        {
+          "class": "MagmaticAlgebras_with_category",
+          "module": "sage.categories.magmatic_algebras",
+          "repr": "Category of magmatic algebras over Rational Field"
+        },
+        {
+          "class": "Magmas.Unital_with_category",
+          "module": "sage.categories.magmas",
+          "repr": "Category of unital magmas"
+        }
+      ]
+    },
+    "UnitalAlgebras_is_sub_Algebras": false,
+    "exact_hosts": {
+      "Cellular": {
+        "axiom": "Cellular",
+        "category_call": "Category of finite dimensional cellular algebras with basis over Rational Field",
+        "class": "FiniteDimensionalAlgebrasWithBasis.Cellular_with_category",
+        "host_repr": "Category of finite dimensional algebras with basis over Rational Field",
+        "module": "sage.categories.finite_dimensional_algebras_with_basis"
+      },
+      "Stratified": {
+        "axiom": "Stratified",
+        "category_call": "Category of stratified Lie algebras over Rational Field",
+        "class": "GradedLieAlgebras.Stratified_with_category",
+        "host_repr": "Category of graded Lie algebras over Rational Field",
+        "module": "sage.categories.graded_lie_algebras"
+      },
+      "Supercocommutative": {
+        "axiom": "Supercocommutative",
+        "category_call": "Category of supercocommutative super coalgebras over Rational Field",
+        "class": "Coalgebras.Super.Supercocommutative_with_category",
+        "host_repr": "Category of super coalgebras over Rational Field",
+        "module": "sage.categories.coalgebras"
+      },
+      "Supercommutative": {
+        "axiom": "Supercommutative",
+        "category_call": "Category of supercommutative algebras over Rational Field",
+        "class": "SupercommutativeAlgebras_with_category",
+        "host_repr": "Category of super algebras over Rational Field",
+        "module": "sage.categories.supercommutative_algebras"
+      },
+      "WellGenerated": {
+        "axiom": "WellGenerated",
+        "category_call": "Category of well generated finite complex reflection groups",
+        "class": "FiniteComplexReflectionGroups.WellGenerated_with_category",
+        "host_repr": "Category of finite complex reflection groups",
+        "module": "sage.categories.finite_complex_reflection_groups"
+      }
+    },
+    "monoid_algebra_counterexample": {
+      "checks_sage": {
+        "GroupAlgebra_C2_R": "Algebra of Cyclic group of order 2 as a permutation group over The Cartesian product of 2 copies of Finite Field of size 2",
+        "R_repr": "The Cartesian product of 2 copies of Finite Field of size 2",
+        "e": "(1, 0)",
+        "e2": "(1, 0)",
+        "e_plus_f": "(1, 1)",
+        "ef": "(0, 0)",
+        "f": "(0, 1)",
+        "f2": "(0, 1)",
+        "is_commutative": true
+      },
+      "coefficient_ring": "F_2 x F_2",
+      "coproduct_check": "Delta(x) = e[1] tensor [1] + f[t] tensor [t] = x tensor x",
+      "counit_check": "epsilon(x) = e + f = 1 in F_2 x F_2",
+      "counit_is_not_iso": true,
+      "counit_kernel_element": "[x] - e[[1]] - f[[t]]",
+      "group_like_element": "x = e[1] + f[t]",
+      "hypothesis_scope": "functor and adjunction exist for arbitrary commutative R; the recognition theorem used here requires nonzero connected coefficient ring (no nontrivial idempotents), with integral-domain specialization recorded by Mathlib",
+      "idempotents": {
+        "e": "(1,0)",
+        "f": "(0,1)"
+      },
+      "monoid": "C_2 = {1, t} with t^2 = 1",
+      "not_basis_element": true
+    },
+    "monoid_counterexample_ring": {
+      "GroupAlgebra_C2_R": "Algebra of Cyclic group of order 2 as a permutation group over The Cartesian product of 2 copies of Finite Field of size 2",
+      "R_repr": "The Cartesian product of 2 copies of Finite Field of size 2",
+      "e": "(1, 0)",
+      "e2": "(1, 0)",
+      "e_plus_f": "(1, 1)",
+      "ef": "(0, 0)",
+      "f": "(0, 1)",
+      "f2": "(0, 1)",
+      "is_commutative": true
+    },
+    "monoid_example_algebra": {
+      "basis_keys": "An example of a monoid: the free monoid generated by ('a', 'b', 'c', 'd')",
+      "category": {
+        "axioms": [
+          "AdditiveAssociative",
+          "AdditiveCommutative",
+          "AdditiveInverse",
+          "AdditiveUnital",
+          "Associative",
+          "Distributive",
+          "Unital",
+          "WithBasis"
+        ],
+        "class": "Monoids.Algebras_with_category",
+        "module": "sage.categories.monoids",
+        "repr": "Category of monoid algebras over Rational Field",
+        "supers": [
+          {
+            "class": "BialgebrasWithBasis_with_category",
+            "module": "sage.categories.bialgebras_with_basis",
+            "repr": "Category of bialgebras with basis over Rational Field"
+          },
+          {
+            "class": "Semigroups.Algebras_with_category",
+            "module": "sage.categories.semigroups",
+            "repr": "Category of semigroup algebras over Rational Field"
+          },
+          {
+            "class": "Magmas.Unital.Algebras_with_category",
+            "module": "sage.categories.magmas",
+            "repr": "Category of unital magma algebras over Rational Field"
+          }
+        ]
+      },
+      "in_Algebras_QQ": true,
+      "repr": "Algebra of An example of a monoid: the free monoid generated by ('a', 'b', 'c', 'd') over Rational Field"
+    },
+    "monoid_example_construction": "(The algebra functorial construction, An example of a monoid: the free monoid generated by ('a', 'b', 'c', 'd'))",
+    "same_spelling": {
+      "Commutative_on_Algebras": {
+        "axioms": [
+          "AdditiveAssociative",
+          "AdditiveCommutative",
+          "AdditiveInverse",
+          "AdditiveUnital",
+          "Associative",
+          "Commutative",
+          "Distributive",
+          "Unital"
+        ],
+        "class": "CommutativeAlgebras_with_category",
+        "module": "sage.categories.commutative_algebras",
+        "repr": "Category of commutative algebras over Rational Field",
+        "supers": [
+          {
+            "class": "Algebras_with_category",
+            "module": "sage.categories.algebras",
+            "repr": "Category of algebras over Rational Field"
+          },
+          {
+            "class": "CommutativeRings_with_category",
+            "module": "sage.categories.commutative_rings",
+            "repr": "Category of commutative rings"
+          }
+        ]
+      },
+      "Commutative_on_Monoids": {
+        "axioms": [
+          "Associative",
+          "Commutative",
+          "Unital"
+        ],
+        "class": "Monoids.Commutative_with_category",
+        "module": "sage.categories.monoids",
+        "repr": "Category of commutative monoids",
+        "supers": [
+          {
+            "class": "Monoids_with_category",
+            "module": "sage.categories.monoids",
+            "repr": "Category of monoids"
+          },
+          {
+            "class": "Magmas.Commutative_with_category",
+            "module": "sage.categories.magmas",
+            "repr": "Category of commutative magmas"
+          }
+        ]
+      },
+      "Distributive_on_LatticePosets": {
+        "axioms": [
+          "ChainGraded",
+          "CongruenceUniform",
+          "Extremal",
+          "Semidistributive",
+          "Trim"
+        ],
+        "class": "DistributiveLattices_with_category",
+        "module": "sage.categories.lattice_posets",
+        "repr": "Category of distributive lattices",
+        "supers": [
+          {
+            "class": "LatticePosets.CongruenceUniform_with_category",
+            "module": "sage.categories.lattice_posets",
+            "repr": "Category of congruence uniform lattice posets"
+          },
+          {
+            "class": "LatticePosets.Trim_with_category",
+            "module": "sage.categories.lattice_posets",
+            "repr": "Category of trim lattice posets"
+          },
+          {
+            "class": "LatticePosets.ChainGraded_with_category",
+            "module": "sage.categories.lattice_posets",
+            "repr": "Category of chain graded lattice posets"
+          }
+        ]
+      },
+      "Distributive_on_MagmasAndAdditive": {
+        "axioms": [
+          "Distributive"
+        ],
+        "class": "DistributiveMagmasAndAdditiveMagmas_with_category",
+        "module": "sage.categories.distributive_magmas_and_additive_magmas",
+        "repr": "Category of distributive magmas and additive magmas",
+        "supers": [
+          {
+            "class": "MagmasAndAdditiveMagmas_with_category",
+            "module": "sage.categories.magmas_and_additive_magmas",
+            "repr": "Category of magmas and additive magmas"
+          }
+        ]
+      },
+      "Finite_on_Monoids": {
+        "axioms": [
+          "Associative",
+          "Finite",
+          "Unital"
+        ],
+        "class": "FiniteMonoids_with_category",
+        "module": "sage.categories.finite_monoids",
+        "repr": "Category of finite monoids",
+        "supers": [
+          {
+            "class": "Monoids_with_category",
+            "module": "sage.categories.monoids",
+            "repr": "Category of monoids"
+          },
+          {
+            "class": "FiniteSemigroups_with_category",
+            "module": "sage.categories.finite_semigroups",
+            "repr": "Category of finite semigroups"
+          }
+        ]
+      },
+      "Finite_on_Sets": {
+        "axioms": [
+          "Finite"
+        ],
+        "class": "FiniteSets_with_category",
+        "module": "sage.categories.finite_sets",
+        "repr": "Category of finite sets",
+        "supers": [
+          {
+            "class": "Sets_with_category",
+            "module": "sage.categories.sets_cat",
+            "repr": "Category of sets"
+          }
+        ]
+      }
+    },
+    "set_example_algebra": {
+      "category": {
+        "axioms": [
+          "AdditiveAssociative",
+          "AdditiveCommutative",
+          "AdditiveInverse",
+          "AdditiveUnital",
+          "WithBasis"
+        ],
+        "class": "Sets.Algebras_with_category",
+        "module": "sage.categories.sets_cat",
+        "repr": "Category of set algebras over Rational Field",
+        "supers": [
+          {
+            "class": "VectorSpaces.WithBasis_with_category",
+            "module": "sage.categories.vector_spaces",
+            "repr": "Category of vector spaces with basis over Rational Field"
+          }
+        ]
+      },
+      "in_Algebras_QQ": false,
+      "repr": "Algebra of Set of prime numbers (basic implementation) over Rational Field"
+    }
+  },
+  "forms_lattices": {
+    "L2_discriminant": "36",
+    "L2_gram": "[4 0]\n[0 9]",
+    "L2_unimodular": false,
+    "Lunit_gram": "[1 0]\n[0 1]",
+    "Lunit_unimodular": true,
+    "Q1_Q2_gram_equal": false,
+    "Q1_aut_gens_repr": [
+      "[-1  0]\n[ 0 -1]",
+      "[ 1  0]\n[ 0 -1]"
+    ],
+    "Q1_aut_order": "4",
+    "Q1_gram": "[1 0]\n[0 2]",
+    "Q2_gram": "[2 0]\n[0 1]",
+    "Qdeg_det": "0",
+    "Qdeg_gram": "[1 0]\n[0 0]",
+    "Qzero_det": "0",
+    "Qzero_gram": "[0 0]\n[0 0]",
+    "ordered_basis_grams": {
+      "B": "[1 0]\n[0 1]",
+      "BU": "[2 1]\n[1 1]",
+      "det_U": "1",
+      "different": true,
+      "same_discriminant": true,
+      "same_volume": true
+    }
+  },
+  "index": {
+    "A1_disc": "49/36",
+    "A1_in_A2": "7/12",
+    "A2_disc": "4",
+    "A2_in_A1": "12/7",
+    "L2_in_L1": "3",
+    "N_index_in_N": "1",
+    "V_in_V": "1",
+    "W_in_V": "+Infinity",
+    "enum_example_list": [
+      "1",
+      "2",
+      "3"
+    ],
+    "enum_presentation_ranks": {
+      "E2_rank_1": "0",
+      "E2_rank_2": "1",
+      "E_rank_1": "1",
+      "E_rank_2": "2",
+      "same_list": false
+    },
+    "enum_rank_3": "2",
+    "enum_rank_missing": "None",
+    "enum_rank_value_error": null,
+    "enum_unrank_2": "3",
+    "enum_unrank_99": "ValueError: the rank must be in the range from 0 to 2",
+    "f_image_basis": "[\n(2, 0),\n(0, 3)\n]",
+    "f_repr": "Free module morphism defined by the matrix\n[2 0]\n[0 3]\nDomain: Ambient free module of rank 2 over the principal ideal domain Integer Ring\nCodomain: Ambient free module of rank 2 over the principal ideal domain Integer Ring",
+    "has_rank_function": true,
+    "image_index_in_N": "6",
+    "module_rank_N": "2",
+    "module_rank_QQ2": "2",
+    "module_rank_V_F2_3": "3",
+    "morphism_index": {
+      "finite_zero_map_cokernel_cardinality": "36",
+      "finite_zero_map_domain": "FreeModule over Z/6 of rank 2",
+      "identity_index": "1",
+      "image_of_diag_2_3_index_in_ZZ2": "6",
+      "proper_subspace_over_field_index": "+Infinity",
+      "sage_free_module_morphism_cokernel_method": false,
+      "sage_relative_index_noncontained_example": {
+        "A1_discriminant": "49/36",
+        "A1_in_A2": "7/12",
+        "A2_discriminant": "4",
+        "A2_in_A1": "12/7",
+        "note": "relative index is not the morphism index except on contained equal-rank integral lattices"
+      }
+    },
+    "rank_function_FreeModule": "2",
+    "rank_function_matrix": "1"
+  },
+  "module_neighbourhood": {
+    "LeftModules_ZZ_supers": [
+      "Category of commutative additive groups"
+    ],
+    "Modules_QQ_is_VS": true,
+    "Modules_QQ_nodispatch_repr": "Category of modules over Rational Field",
+    "Modules_ZZ_supers": [
+      "Category of bimodules over Integer Ring on the left and Integer Ring on the right"
+    ],
+    "VectorSpaces_QQ_base_ring": "Rational Field",
+    "categories_basic": {
+      "Bimodules_QQ_QQ": {
+        "axioms": [
+          "AdditiveAssociative",
+          "AdditiveCommutative",
+          "AdditiveInverse",
+          "AdditiveUnital"
+        ],
+        "class": "Bimodules_with_category",
+        "module": "sage.categories.bimodules",
+        "repr": "Category of bimodules over Rational Field on the left and Rational Field on the right",
+        "supers": [
+          {
+            "class": "LeftModules_with_category",
+            "module": "sage.categories.left_modules",
+            "repr": "Category of left modules over Rational Field"
+          },
+          {
+            "class": "RightModules_with_category",
+            "module": "sage.categories.right_modules",
+            "repr": "Category of right modules over Rational Field"
+          }
+        ]
+      },
+      "Bimodules_ZZ_ZZ": {
+        "axioms": [
+          "AdditiveAssociative",
+          "AdditiveCommutative",
+          "AdditiveInverse",
+          "AdditiveUnital"
+        ],
+        "class": "Bimodules_with_category",
+        "module": "sage.categories.bimodules",
+        "repr": "Category of bimodules over Integer Ring on the left and Integer Ring on the right",
+        "supers": [
+          {
+            "class": "LeftModules_with_category",
+            "module": "sage.categories.left_modules",
+            "repr": "Category of left modules over Integer Ring"
+          },
+          {
+            "class": "RightModules_with_category",
+            "module": "sage.categories.right_modules",
+            "repr": "Category of right modules over Integer Ring"
+          }
+        ]
+      },
+      "Facade_is_sub_Sets": true,
+      "Finite_Enumerated_join": {
+        "axioms": [
+          "Enumerated",
+          "Finite"
+        ],
+        "class": "FiniteEnumeratedSets_with_category",
+        "module": "sage.categories.finite_enumerated_sets",
+        "repr": "Category of finite enumerated sets",
+        "supers": [
+          {
+            "class": "EnumeratedSets_with_category",
+            "module": "sage.categories.enumerated_sets",
+            "repr": "Category of enumerated sets"
+          },
+          {
+            "class": "FiniteSets_with_category",
+            "module": "sage.categories.finite_sets",
+            "repr": "Category of finite sets"
+          }
+        ]
+      },
+      "Finite_is_sub_Enumerated": false,
+      "LeftModules_QQ": {
+        "axioms": [
+          "AdditiveAssociative",
+          "AdditiveCommutative",
+          "AdditiveInverse",
+          "AdditiveUnital"
+        ],
+        "class": "LeftModules_with_category",
+        "module": "sage.categories.left_modules",
+        "repr": "Category of left modules over Rational Field",
+        "supers": [
+          {
+            "class": "CommutativeAdditiveGroups_with_category",
+            "module": "sage.categories.commutative_additive_groups",
+            "repr": "Category of commutative additive groups"
+          }
+        ]
+      },
+      "LeftModules_ZZ": {
+        "axioms": [
+          "AdditiveAssociative",
+          "AdditiveCommutative",
+          "AdditiveInverse",
+          "AdditiveUnital"
+        ],
+        "class": "LeftModules_with_category",
+        "module": "sage.categories.left_modules",
+        "repr": "Category of left modules over Integer Ring",
+        "supers": [
+          {
+            "class": "CommutativeAdditiveGroups_with_category",
+            "module": "sage.categories.commutative_additive_groups",
+            "repr": "Category of commutative additive groups"
+          }
+        ]
+      },
+      "Modules_QQ": {
+        "axioms": [
+          "AdditiveAssociative",
+          "AdditiveCommutative",
+          "AdditiveInverse",
+          "AdditiveUnital"
+        ],
+        "class": "VectorSpaces_with_category",
+        "module": "sage.categories.vector_spaces",
+        "repr": "Category of vector spaces over Rational Field",
+        "supers": [
+          {
+            "class": "Modules_with_category",
+            "module": "sage.categories.modules",
+            "repr": "Category of modules over Rational Field"
+          }
+        ]
+      },
+      "Modules_QQ_is_VS": true,
+      "Modules_QQ_nodispatch": {
+        "axioms": [
+          "AdditiveAssociative",
+          "AdditiveCommutative",
+          "AdditiveInverse",
+          "AdditiveUnital"
+        ],
+        "class": "Modules_with_category",
+        "module": "sage.categories.modules",
+        "repr": "Category of modules over Rational Field",
+        "supers": [
+          {
+            "class": "Bimodules_with_category",
+            "module": "sage.categories.bimodules",
+            "repr": "Category of bimodules over Rational Field on the left and Rational Field on the right"
+          }
+        ]
+      },
+      "Modules_ZZ": {
+        "axioms": [
+          "AdditiveAssociative",
+          "AdditiveCommutative",
+          "AdditiveInverse",
+          "AdditiveUnital"
+        ],
+        "class": "Modules_with_category",
+        "module": "sage.categories.modules",
+        "repr": "Category of modules over Integer Ring",
+        "supers": [
+          {
+            "class": "Bimodules_with_category",
+            "module": "sage.categories.bimodules",
+            "repr": "Category of bimodules over Integer Ring on the left and Integer Ring on the right"
+          }
+        ]
+      },
+      "Objects": {
+        "axioms": [],
+        "class": "Objects_with_category",
+        "module": "sage.categories.objects",
+        "repr": "Category of objects",
+        "supers": []
+      },
+      "Sets": {
+        "axioms": [],
+        "class": "Sets_with_category",
+        "module": "sage.categories.sets_cat",
+        "repr": "Category of sets",
+        "supers": [
+          {
+            "class": "SetsWithPartialMaps_with_category",
+            "module": "sage.categories.sets_with_partial_maps",
+            "repr": "Category of sets with partial maps"
+          }
+        ]
+      },
+      "Sets_Enumerated": {
+        "axioms": [
+          "Enumerated"
+        ],
+        "class": "EnumeratedSets_with_category",
+        "module": "sage.categories.enumerated_sets",
+        "repr": "Category of enumerated sets",
+        "supers": [
+          {
+            "class": "Sets_with_category",
+            "module": "sage.categories.sets_cat",
+            "repr": "Category of sets"
+          }
+        ]
+      },
+      "Sets_Facade": {
+        "axioms": [
+          "Facade"
+        ],
+        "class": "FacadeSets_with_category",
+        "module": "sage.categories.facade_sets",
+        "repr": "Category of facade sets",
+        "supers": [
+          {
+            "class": "Sets_with_category",
+            "module": "sage.categories.sets_cat",
+            "repr": "Category of sets"
+          }
+        ]
+      },
+      "Sets_Finite": {
+        "axioms": [
+          "Finite"
+        ],
+        "class": "FiniteSets_with_category",
+        "module": "sage.categories.finite_sets",
+        "repr": "Category of finite sets",
+        "supers": [
+          {
+            "class": "Sets_with_category",
+            "module": "sage.categories.sets_cat",
+            "repr": "Category of sets"
+          }
+        ]
+      },
+      "Sets_Infinite": {
+        "axioms": [
+          "Infinite"
+        ],
+        "class": "Sets.Infinite_with_category",
+        "module": "sage.categories.sets_cat",
+        "repr": "Category of infinite sets",
+        "supers": [
+          {
+            "class": "Sets_with_category",
+            "module": "sage.categories.sets_cat",
+            "repr": "Category of sets"
+          }
+        ]
+      },
+      "Sets_has_Countable": false,
+      "Subobjects_Sets": {
+        "axioms": [],
+        "class": "Sets.Subobjects_with_category",
+        "module": "sage.categories.sets_cat",
+        "repr": "Category of subobjects of sets",
+        "supers": [
+          {
+            "class": "Sets.Subquotients_with_category",
+            "module": "sage.categories.sets_cat",
+            "repr": "Category of subquotients of sets"
+          }
+        ]
+      },
+      "Subobjects_Sets_supers": [
+        "Category of subquotients of sets"
+      ],
+      "VectorSpaces_QQ": {
+        "axioms": [
+          "AdditiveAssociative",
+          "AdditiveCommutative",
+          "AdditiveInverse",
+          "AdditiveUnital"
+        ],
+        "class": "VectorSpaces_with_category",
+        "module": "sage.categories.vector_spaces",
+        "repr": "Category of vector spaces over Rational Field",
+        "supers": [
+          {
+            "class": "Modules_with_category",
+            "module": "sage.categories.modules",
+            "repr": "Category of modules over Rational Field"
+          }
+        ]
+      },
+      "VectorSpaces_QQ_base_ring": "Rational Field"
+    },
+    "noncomm": {
+      "FreeAlgebra": {
+        "Bimodules_R_R": {
+          "axioms": [
+            "AdditiveAssociative",
+            "AdditiveCommutative",
+            "AdditiveInverse",
+            "AdditiveUnital"
+          ],
+          "class": "Bimodules_with_category",
+          "module": "sage.categories.bimodules",
+          "repr": "Category of bimodules over Free Algebra on 2 generators (x, y) over Rational Field on the left and Free Algebra on 2 generators (x, y) over Rational Field on the right",
+          "supers": [
+            {
+              "class": "LeftModules_with_category",
+              "module": "sage.categories.left_modules",
+              "repr": "Category of left modules over Free Algebra on 2 generators (x, y) over Rational Field"
+            },
+            {
+              "class": "RightModules_with_category",
+              "module": "sage.categories.right_modules",
+              "repr": "Category of right modules over Free Algebra on 2 generators (x, y) over Rational Field"
+            }
+          ]
+        },
+        "LeftModules": {
+          "axioms": [
+            "AdditiveAssociative",
+            "AdditiveCommutative",
+            "AdditiveInverse",
+            "AdditiveUnital"
+          ],
+          "class": "LeftModules_with_category",
+          "module": "sage.categories.left_modules",
+          "repr": "Category of left modules over Free Algebra on 2 generators (x, y) over Rational Field",
+          "supers": [
+            {
+              "class": "CommutativeAdditiveGroups_with_category",
+              "module": "sage.categories.commutative_additive_groups",
+              "repr": "Category of commutative additive groups"
+            }
+          ]
+        },
+        "Modules": {
+          "axioms": [
+            "AdditiveAssociative",
+            "AdditiveCommutative",
+            "AdditiveInverse",
+            "AdditiveUnital"
+          ],
+          "class": "Modules_with_category",
+          "module": "sage.categories.modules",
+          "repr": "Category of modules over Free Algebra on 2 generators (x, y) over Rational Field",
+          "supers": [
+            {
+              "class": "Bimodules_with_category",
+              "module": "sage.categories.bimodules",
+              "repr": "Category of bimodules over Free Algebra on 2 generators (x, y) over Rational Field on the left and Free Algebra on 2 generators (x, y) over Rational Field on the right"
+            }
+          ]
+        },
+        "Modules_nodispatch": {
+          "axioms": [
+            "AdditiveAssociative",
+            "AdditiveCommutative",
+            "AdditiveInverse",
+            "AdditiveUnital"
+          ],
+          "class": "Modules_with_category",
+          "module": "sage.categories.modules",
+          "repr": "Category of modules over Free Algebra on 2 generators (x, y) over Rational Field",
+          "supers": [
+            {
+              "class": "Bimodules_with_category",
+              "module": "sage.categories.bimodules",
+              "repr": "Category of bimodules over Free Algebra on 2 generators (x, y) over Rational Field on the left and Free Algebra on 2 generators (x, y) over Rational Field on the right"
+            }
+          ]
+        },
+        "category": {
+          "axioms": [
+            "AdditiveAssociative",
+            "AdditiveCommutative",
+            "AdditiveInverse",
+            "AdditiveUnital",
+            "Associative",
+            "Distributive",
+            "Unital",
+            "WithBasis"
+          ],
+          "class": "AlgebrasWithBasis_with_category",
+          "module": "sage.categories.algebras_with_basis",
+          "repr": "Category of algebras with basis over Rational Field",
+          "supers": [
+            {
+              "class": "Algebras_with_category",
+              "module": "sage.categories.algebras",
+              "repr": "Category of algebras over Rational Field"
+            },
+            {
+              "class": "UnitalAlgebras.WithBasis_with_category",
+              "module": "sage.categories.unital_algebras",
+              "repr": "Category of unital algebras with basis over Rational Field"
+            }
+          ]
+        },
+        "is_commutative": false,
+        "repr": "Free Algebra on 2 generators (x, y) over Rational Field",
+        "rs": "x*y",
+        "rs_ne_sr": true,
+        "sr": "y*x",
+        "type": "FreeAlgebra_generic_with_category"
+      },
+      "MatrixSpace": {
+        "Bimodules_R_R": {
+          "axioms": [
+            "AdditiveAssociative",
+            "AdditiveCommutative",
+            "AdditiveInverse",
+            "AdditiveUnital"
+          ],
+          "class": "Bimodules_with_category",
+          "module": "sage.categories.bimodules",
+          "repr": "Category of bimodules over Full MatrixSpace of 2 by 2 dense matrices over Rational Field on the left and Full MatrixSpace of 2 by 2 dense matrices over Rational Field on the right",
+          "supers": [
+            {
+              "class": "LeftModules_with_category",
+              "module": "sage.categories.left_modules",
+              "repr": "Category of left modules over Full MatrixSpace of 2 by 2 dense matrices over Rational Field"
+            },
+            {
+              "class": "RightModules_with_category",
+              "module": "sage.categories.right_modules",
+              "repr": "Category of right modules over Full MatrixSpace of 2 by 2 dense matrices over Rational Field"
+            }
+          ]
+        },
+        "LeftModules": {
+          "axioms": [
+            "AdditiveAssociative",
+            "AdditiveCommutative",
+            "AdditiveInverse",
+            "AdditiveUnital"
+          ],
+          "class": "LeftModules_with_category",
+          "module": "sage.categories.left_modules",
+          "repr": "Category of left modules over Full MatrixSpace of 2 by 2 dense matrices over Rational Field",
+          "supers": [
+            {
+              "class": "CommutativeAdditiveGroups_with_category",
+              "module": "sage.categories.commutative_additive_groups",
+              "repr": "Category of commutative additive groups"
+            }
+          ]
+        },
+        "Modules": {
+          "axioms": [
+            "AdditiveAssociative",
+            "AdditiveCommutative",
+            "AdditiveInverse",
+            "AdditiveUnital"
+          ],
+          "class": "Modules_with_category",
+          "module": "sage.categories.modules",
+          "repr": "Category of modules over Full MatrixSpace of 2 by 2 dense matrices over Rational Field",
+          "supers": [
+            {
+              "class": "Bimodules_with_category",
+              "module": "sage.categories.bimodules",
+              "repr": "Category of bimodules over Full MatrixSpace of 2 by 2 dense matrices over Rational Field on the left and Full MatrixSpace of 2 by 2 dense matrices over Rational Field on the right"
+            }
+          ]
+        },
+        "Modules_nodispatch": {
+          "axioms": [
+            "AdditiveAssociative",
+            "AdditiveCommutative",
+            "AdditiveInverse",
+            "AdditiveUnital"
+          ],
+          "class": "Modules_with_category",
+          "module": "sage.categories.modules",
+          "repr": "Category of modules over Full MatrixSpace of 2 by 2 dense matrices over Rational Field",
+          "supers": [
+            {
+              "class": "Bimodules_with_category",
+              "module": "sage.categories.bimodules",
+              "repr": "Category of bimodules over Full MatrixSpace of 2 by 2 dense matrices over Rational Field on the left and Full MatrixSpace of 2 by 2 dense matrices over Rational Field on the right"
+            }
+          ]
+        },
+        "category": {
+          "axioms": [
+            "AdditiveAssociative",
+            "AdditiveCommutative",
+            "AdditiveInverse",
+            "AdditiveUnital",
+            "Associative",
+            "Distributive",
+            "FiniteDimensional",
+            "Infinite",
+            "Unital",
+            "WithBasis"
+          ],
+          "class": "JoinCategory_with_category",
+          "module": "sage.categories.category",
+          "repr": "Category of infinite finite dimensional algebras with basis over (number fields and quotient fields and metric spaces)",
+          "supers": [
+            {
+              "class": "FiniteDimensionalAlgebrasWithBasis_with_category",
+              "module": "sage.categories.finite_dimensional_algebras_with_basis",
+              "repr": "Category of finite dimensional algebras with basis over (number fields and quotient fields and metric spaces)"
+            },
+            {
+              "class": "Sets.Infinite_with_category",
+              "module": "sage.categories.sets_cat",
+              "repr": "Category of infinite sets"
+            }
+          ]
+        },
+        "is_commutative": false,
+        "repr": "Full MatrixSpace of 2 by 2 dense matrices over Rational Field",
+        "rs": "[1 0]\n[0 0]",
+        "rs_ne_sr": true,
+        "sr": "[0 0]\n[0 1]",
+        "type": "MatrixSpace_with_category"
+      }
+    },
+    "nonsymmetric": {
+      "Bimodules_K_K": {
+        "axioms": [
+          "AdditiveAssociative",
+          "AdditiveCommutative",
+          "AdditiveInverse",
+          "AdditiveUnital"
+        ],
+        "class": "Bimodules_with_category",
+        "module": "sage.categories.bimodules",
+        "repr": "Category of bimodules over Number Field in i with defining polynomial x^2 + 1 with i = 1*I on the left and Number Field in i with defining polynomial x^2 + 1 with i = 1*I on the right",
+        "supers": [
+          {
+            "class": "LeftModules_with_category",
+            "module": "sage.categories.left_modules",
+            "repr": "Category of left modules over Number Field in i with defining polynomial x^2 + 1 with i = 1*I"
+          },
+          {
+            "class": "RightModules_with_category",
+            "module": "sage.categories.right_modules",
+            "repr": "Category of right modules over Number Field in i with defining polynomial x^2 + 1 with i = 1*I"
+          }
+        ]
+      },
+      "K": "Number Field in i with defining polynomial x^2 + 1 with i = 1*I",
+      "Modules_K": {
+        "axioms": [
+          "AdditiveAssociative",
+          "AdditiveCommutative",
+          "AdditiveInverse",
+          "AdditiveUnital"
+        ],
+        "class": "VectorSpaces_with_category",
+        "module": "sage.categories.vector_spaces",
+        "repr": "Category of vector spaces over Number Field in i with defining polynomial x^2 + 1 with i = 1*I",
+        "supers": [
+          {
+            "class": "Modules_with_category",
+            "module": "sage.categories.modules",
+            "repr": "Category of modules over Number Field in i with defining polynomial x^2 + 1 with i = 1*I"
+          }
+        ]
+      },
+      "Modules_K_is_VS": true,
+      "category": {
+        "axioms": [
+          "AdditiveAssociative",
+          "AdditiveCommutative",
+          "AdditiveInverse",
+          "AdditiveUnital",
+          "Associative",
+          "Commutative",
+          "Distributive",
+          "Division",
+          "Infinite",
+          "NoZeroDivisors",
+          "Unital"
+        ],
+        "class": "NumberFields_with_category",
+        "module": "sage.categories.number_fields",
+        "repr": "Category of number fields",
+        "supers": [
+          {
+            "class": "JoinCategory_with_category",
+            "module": "sage.categories.category",
+            "repr": "Category of infinite fields"
+          }
+        ]
+      },
+      "is_field": true,
+      "left_i_times_1": "i",
+      "not_symmetric": true,
+      "right_1_times_i": "-i",
+      "sigma_i": "-i"
+    }
+  },
+  "schema": 1,
+  "tuple": {
+    "interpreter": "/sage/.venv/bin/python3",
+    "interpreter_realpath": "/opt/uv-python/cpython-3.14.10-linux-x86_64-gnu/bin/python3.14",
+    "python": "3.14.10",
+    "sage_path": [
+      "/sage/.venv/lib/python3.14/site-packages/sage"
+    ],
+    "sage_version": "11.0.beta5",
+    "source_revision": "de9e0b233fe5abb0a4f885e28ea1f4dc2b3e1d08",
+    "sys_prefix": "/sage/.venv"
+  }
+}

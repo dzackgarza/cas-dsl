@@ -1,12 +1,14 @@
 """Raw observation functions vendored from research PR #278, 6d3c445.
 Paths, timestamps, category interpretations and fixed counts are not authority.
 """
+
 from __future__ import annotations
 import ast
-import re
 import sys
 from typing import Any
+
 PROBE_VERSION = "1.0.0"
+
 
 def unparse(node: ast.AST | None) -> str:
     if node is None:
@@ -19,7 +21,9 @@ def unparse(node: ast.AST | None) -> str:
 
 def simple_base_name(expr: str) -> str:
     """Get the leading class name from a base expression."""
-    head = re.split(r"[\[.(]", expr, maxsplit=1)[0]
+    head = expr
+    for separator in ("[", "(", "."):
+        head = head.split(separator, maxsplit=1)[0]
     return head.split(".")[-1]
 
 
@@ -30,14 +34,15 @@ def parse_lazy_import(call: ast.AST) -> tuple[str, str] | None:
         return None
     if len(call.args) < 2:
         return None
-    if not isinstance(call.args[0], ast.Constant) or not isinstance(call.args[1], ast.Constant):
+    if not isinstance(call.args[0], ast.Constant) or not isinstance(
+        call.args[1], ast.Constant
+    ):
         return None
     module = call.args[0].value
     target = call.args[1].value
     if not isinstance(module, str) or not isinstance(target, str):
         return None
     return module, target
-
 
 
 def _cls_key(name: str) -> str:
@@ -98,7 +103,9 @@ def dump_runtime_probe() -> dict[str, Any]:
             stack.append(sub)
             tag = sub.__dict__.get("_functor_category")
             if tag:
-                constructions.setdefault(str(tag), []).append(f"{sub.__module__}.{sub.__name__}")
+                constructions.setdefault(str(tag), []).append(
+                    f"{sub.__module__}.{sub.__name__}"
+                )
 
     return {
         "probe": {
@@ -107,7 +114,9 @@ def dump_runtime_probe() -> dict[str, Any]:
             "sage_version": str(version),
             "python_version": sys.version.split()[0],
             "category_sample_count": len(instances),
-            "note": ("Runtime axis from category_sample(). Parameterized categories appear via representative instances."),
+            "note": (
+                "Runtime axis from category_sample(). Parameterized categories appear via representative instances."
+            ),
         },
         "instances": instances,
         "all_axioms": sorted(all_axioms),

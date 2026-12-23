@@ -455,12 +455,29 @@ until corrected. Use the existing many-to-many correspondence, not a
 parallel registry or a claim that an existing provider's capabilities
 define the scope. The [#20](https://github.com/dzackgarza/cas-dsl/issues/20) raw observer implementation remains available as
 [scripts/sage_functionality_inventory.py](../../scripts/sage_functionality_inventory.py)
-(with its raw helper and source-identity scripts); it records source/runtime
-facts only, without mathematical classification. No dirty or unresolved raw
-snapshot is committed here as a parity deliverable. The clean versioned
-inventory, mathematical classification and execution remain due at the
-existing #19/#20–#23 owners; the historical B0 K1–K14 denominator below is
-the complete classified B0 portion. Reconcile the complete inventory with the category
+(with its raw helpers, engine/source-identity binding and classification builder;
+schema and regeneration in [data/sage-functionality/README.md](../../data/sage-functionality/README.md)).
+The versioned clean pinned snapshot under
+[data/sage-functionality/sage-11.0.beta5-de9e0b233fe5](../../data/sage-functionality/sage-11.0.beta5-de9e0b233fe5)
+binds the observed interpreter/import origins of the registered leaf launch,
+the immutable source revision/content manifests and the installed artifacts;
+an inconsistent or unobserved tuple is refused and `counts.json` records
+explicit completeness blockers rather than a complete claim. The mathematical
+and construction classification artifacts under
+[data/sage-functionality/classification-v1](../../data/sage-functionality/classification-v1)
+record the #21 cardinality/index/Aut-Isom/forms/lattices/property-presentation
+rulings and #23 construction rulings, including the exact monoid-algebra
+functor/adjunction versus connected-base recognition hypotheses and separating
+counterexample, exact hosts, module-neighbourhood re-observations, formal
+questions for missing inputs, and an accounting of every construction family,
+source class candidate and attachment (classified, compatibility-only,
+excluded or unresolved). That classification is deliberately not presented as
+universal per-row Sage coverage: its accounting names the remaining
+unclassified source-row backlog, unresolved formal inputs and explicit
+inventory completeness blockers, and #22 execution (including all K1–K14 later
+uses and classified Sage computation provenance) remains undelivered. The
+historical B0 K1–K14 denominator below is the complete classified B0 portion.
+Reconcile the complete inventory with the category
 versions and exact owner-local work, and assess actual execution
 separately; a classification alone is not parity. The archived
 analysis does not establish that inventory.

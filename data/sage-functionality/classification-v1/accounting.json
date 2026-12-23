@@ -1,0 +1,63 @@
+{
+  "classification_coverage": {
+    "curated_operations": 10,
+    "curated_rulings": 11,
+    "formal_questions": 9,
+    "full_source_row_classification": false,
+    "note": "Only the named #21 rulings, the #23 construction surface and their callables are classified here; every other source row remains an explicit unclassified backlog, not a claimed parity coverage result.",
+    "referenced_source_rows": 31,
+    "unclassified_source_observed_rows": 84266
+  },
+  "construction_coverage": {
+    "attachment_dispositions": {
+      "classified": 5,
+      "classified-framework": 16,
+      "classified-framework-hook": 6,
+      "classified-receiver-variant": 13,
+      "compatibility-only": 39,
+      "excluded": 10
+    },
+    "every_construction_accounted": true,
+    "loaded_construction_count": 17,
+    "source_attachments": 89,
+    "source_class_candidates": 31,
+    "source_class_dispositions": {
+      "classified": 18,
+      "classified-framework": 9,
+      "excluded": 4
+    }
+  },
+  "execution_scope": {
+    "executed": false,
+    "issue": 22,
+    "note": "#22 execution is not delivered or claimed here; this artifact is inventory + mathematical/construction classification only."
+  },
+  "inventory_bindings": {
+    "excluded": 48643,
+    "source_observed": 84297,
+    "total": 132940
+  },
+  "inventory_completeness": {
+    "blockers": [
+      "unknown-source-files:9"
+    ],
+    "claim_allowed": false,
+    "status": "incomplete"
+  },
+  "inventory_snapshot": "sage-11.0.beta5-de9e0b233fe5",
+  "remaining_gaps": [
+    "#22: real Sage/backend execution reports and separated provenance for B0 K1-K14 and classified Sage computations are not delivered.",
+    "Full per-row mathematical classification of every source-observed inventory row is not delivered; only named rulings/callables and construction classes/attachments are classified/accounted here, with the remainder explicit backlog.",
+    "Formal input questions FQ-* remain owned by lean-categories.",
+    "Any unresolved inventory files or runtime bindings remain explicit blockers in counts.json completeness, not a complete claim."
+  ],
+  "schema": 1,
+  "source_revision_realised": "de9e0b233fe5abb0a4f885e28ea1f4dc2b3e1d08",
+  "tuple": {
+    "installed_root": "/sage/.venv/lib/python3.14/site-packages/sage",
+    "interpreter": "/sage/.venv/bin/python3",
+    "python": "3.14.10",
+    "sage_version": "11.0.beta5",
+    "source_revision": "de9e0b233fe5abb0a4f885e28ea1f4dc2b3e1d08"
+  }
+}

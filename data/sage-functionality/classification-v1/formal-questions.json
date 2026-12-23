@@ -1,0 +1,128 @@
+{
+  "questions": [
+    {
+      "evidence": [
+        "LeanCategories/Algebra/MonoidAlgebra.lean:32-50 defines coefficient-sum augmentation and augmentation ideal only",
+        "Mathlib MonoidAlgebra.isGroupLikeElem_iff_mem_range_of (integral-domain specialization)",
+        "Observations constructions.monoid_algebra_counterexample; #23 comment 2026-12-12"
+      ],
+      "id": "FQ-MONOID-ALGEBRA-RECOGNITION",
+      "needed_for": "Algebras construction classification; #23 monoid-algebra ruling; #22 disconnected-base observations",
+      "owner": "lean-categories",
+      "statement": "State and prove, for a commutative coefficient ring R and monoid M, the free R-linearization functor R[-] : Mon -> Bialg_R together with its left adjoint / counit c_B : R[G(B)] -> B for the group-like elements G(B), and separately state the full-faithfulness/essential-image recognition criterion. The recognition criterion requires the actual connected/no-nontrivial-idempotent (and nonzero) hypotheses on R; do not state it for an arbitrary commutative ring. Keep the integral-domain specialization (Mathlib MonoidAlgebra.isGroupLikeElem_iff_mem_range_of) as a corollary, and record the separating counterexample R = F_2 x F_2, M = C_2 with x = e[1] + f[t], [x] - e[[1]] - f[[t]] in ker c_B.",
+      "status": "missing-formal-input",
+      "title": "Monoid-algebra functor, adjunction and exact recognition hypotheses"
+    },
+    {
+      "evidence": [
+        "LeanCategories/Catalogue/Semantics/Algebra/Automorphisms.lean:82-100,336-370 gives Aut only",
+        "LeanCategories/Foundation/IsoElements.lean:19-40 gives points over an underlying functor, not Isom bitorsor actions",
+        "observations.aut_isom_bitorsor"
+      ],
+      "id": "FQ-ISOM-BITORSOR",
+      "needed_for": "Aut/Isom ruling #21; Sage transporter classification; asymmetric fixture",
+      "owner": "lean-categories",
+      "statement": "Define Isom_C(X,Y) as the set/object of isomorphisms in a category C with its left Aut(Y)-action (postcomposition in the codomain) and right Aut(X)-action (precomposition in the domain), prove the actions commute, each is free and transitive on Isom(X,Y) when inhabited, and distinguish the codomain-side transporter from an unqualified transporter or an object-reconstruction map. Do not introduce a primitive O(L) node.",
+      "status": "missing-formal-input",
+      "title": "Isom(X,Y) left/right Aut actions and codomain-side transporter"
+    },
+    {
+      "evidence": [
+        "LeanCategories/Catalogue/Semantics/Modules/Operations.lean:65,533,565 registers arrowsModulesCokernel and cokernel_codomain_cardinality",
+        "LeanCategories/Catalogue/Semantics/Foundation/Cardinality.lean:81-87",
+        "observations.index.morphism_index; #21 body"
+      ],
+      "id": "FQ-MORPHISM-INDEX",
+      "needed_for": "Index ruling #21; #22 index acceptance",
+      "owner": "lean-categories",
+      "statement": "For an admissible module morphism f : M -> N, define index(f) = |coker f| when finite using the cokernel object, the structural underlying-set functor and Core(Set) cardinality. Prove index(id_N) = 1, index(0 : M -> N) = |N| in the finite case, and the nontrivial finite-cokernel cases; compare explicitly with Mathlib's adopted Submodule/AddSubgroup index convention. Keep relative lattice index and enumeration lookup index as different operations.",
+      "status": "missing-formal-input",
+      "title": "Morphism index as finite cokernel cardinality"
+    },
+    {
+      "evidence": [
+        "LeanCategories/CategoryTheory/OneCat/Classifier.lean:53-89 defines Classifier/forget/IsProperty/IsStructure",
+        "LeanCategories/Catalogue/Registry/Entry.lean:83-93 defines LiftEntry separately for route evidence"
+      ],
+      "id": "FQ-CLASSIFIER-LIFT",
+      "needed_for": "Classifier-lift fixtures and construction classification #23",
+      "owner": "lean-categories",
+      "statement": "For a classifier p : E -> C and an object x : 1 -> C, define a structure on x as a lift x~ : 1 -> E with an isomorphism/comparison p o x~ ~ x. State when cartesian transport or lifting along a morphism is asserted (only when required), and require structured algorithms to consume the selected lift rather than a same-named tag or existence predicate.",
+      "status": "missing-formal-input",
+      "title": "Structure on a point as a classifier lift with comparison"
+    },
+    {
+      "evidence": [
+        "LeanCategories/CategoryTheory/OneCat/Classifier.lean:53-89",
+        "LeanCategories/Catalogue/Semantics/LatticeRefinements.lean:38,115-120",
+        "Snapshot constructions.json enumerated 17 loaded construction categories"
+      ],
+      "id": "FQ-CONSTRUCTIONS-CLASSIFIERS",
+      "needed_for": "Construction classification #23; #22 future execution",
+      "owner": "lean-categories",
+      "statement": "For each functorial construction in the pinned Sage source enumerate and classify its object/arrow hypotheses, parameters, variance, selected structure/lift, defining maps, universal data, coherent comparisons and lawful continuations at the formal owner; distinguish property classifiers, chosen structure classifiers and constructions. Record the exact missing input for each construction whose output data or classifier fibre is not yet formalized in lean-categories.",
+      "status": "missing-formal-input",
+      "title": "Classifying-fibre interface for CartesianProducts, DualObjects, Filtered, Graded, Homsets, IsomorphicObjects, Metric, Quotients, Realizations, SignedTensorProducts, Subobjects, Subquotients, Super, TensorProducts, Topological and WithRealizations"
+    },
+    {
+      "evidence": [
+        "Snapshot source search: no global rankTwo or standard(R,n) constructor in pin",
+        "LeanCategories/Modules/Bilinear/Valued/Based.lean:88-104 defines standardIso/standardForm/gramMatrix for a chosen ordered basis",
+        "observations.forms_lattices.ordered_basis_grams"
+      ],
+      "id": "FQ-STANDARD-R-N",
+      "needed_for": "Properties/presentations ruling #21 and re-observation of standard/rankTwo",
+      "owner": "lean-categories",
+      "statement": "Replace any fixed rank-two fixture by a general standard(R,n) construction with parameters the base ring R and coordinate index/order data; test coordinate order and basis identification at the constructor, preserving the ordered basis and any dimension parameter separately from intrinsic form data. No such general standard(R,n) exists in the pinned Sage source; record the exact accepted declaration or missing formal input.",
+      "status": "missing-formal-input",
+      "title": "General standard(R,n) constructor and coordinate order"
+    },
+    {
+      "evidence": [
+        "LeanCategories/Modules/Total.lean:55-118 records reindexing and underlying_obj_reindex",
+        "LeanCategories/Catalogue/Registry/Entry.lean:529-536 distinguishes structural forgetful routes from parameter projections",
+        "observations.module_neighbourhood; #22 body"
+      ],
+      "id": "FQ-MODULE-NEIGHBOURHOOD",
+      "needed_for": "Module-neighbourhood ruling #21/#23; #22 acceptance",
+      "owner": "lean-categories",
+      "statement": "State for each module operation its base ring, left/right actions, symmetry hypotheses (left versus right versus symmetric bimodule), morphism conditions and parameter preservation, with no hierarchy edge equating Modules(R) and Bimodules(R,R) and with LeftModules(R) kept one-sided. Record the comparison/transport between rational bimodules and vector spaces when allowed; reject a parent lacking the two-sided interface.",
+      "status": "missing-formal-input",
+      "title": "Module-neighbourhood interface: base, actions, symmetry, morphisms and transport"
+    },
+    {
+      "evidence": [
+        "LeanCategories/Catalogue/Registry/Entry.lean:529-536",
+        "LeanCategories/Catalogue/Semantics/Foundation/PowerSets.lean:59-61,401-414",
+        "LeanCategories/Catalogue/Semantics/Modules/Operations.lean:61",
+        "LeanCategories/Catalogue/Semantics/Lattices/Valued/Catalogue.lean:45-48"
+      ],
+      "id": "FQ-UNDERLYING-OBJECT-FUNCTORS",
+      "needed_for": "Underlying objects ruling #21; cardinality composite fixture",
+      "owner": "lean-categories",
+      "statement": "For each structured category used here (Groups, Modules, Bimodules/LeftModules, formed/bilinear modules, lattices, finite/countable sets) register its named underlying-set functor and record separately the claims: transport along an isomorphism, (co)cartesian lifting, and faithfulness. Cardinality and the finite F_2 specimen must apply the selected underlying-set functor on the same object rather than call a same-named leaf method.",
+      "status": "missing-formal-input",
+      "title": "Named forgetful/underlying-set routes and faithfulness claims"
+    },
+    {
+      "evidence": [
+        "data/sage-functionality/classification-v1/callable-correspondences.json",
+        "Snapshot source-bindings stable IDs"
+      ],
+      "id": "FQ-MANY-TO-MANY-CORRESPONDENCE-SCHEMA",
+      "needed_for": "Classification accounting #19/#21/#23",
+      "owner": "cas-dsl",
+      "statement": "Retain the versioned many-to-many correspondence between inventory source rows and accepted mathematical operations, with each relation carrying its supported input fragment and disposition. No bijection to catalogue categories, category names, or name-equality merging is allowed; unresolved rows retain a precise question or exclusion.",
+      "status": "missing-formal-input",
+      "title": "Schema for many-to-many Sage callable/operation correspondence"
+    }
+  ],
+  "schema": 1,
+  "tuple": {
+    "installed_root": "/sage/.venv/lib/python3.14/site-packages/sage",
+    "interpreter": "/sage/.venv/bin/python3",
+    "python": "3.14.10",
+    "sage_version": "11.0.beta5",
+    "source_revision": "de9e0b233fe5abb0a4f885e28ea1f4dc2b3e1d08"
+  }
+}
