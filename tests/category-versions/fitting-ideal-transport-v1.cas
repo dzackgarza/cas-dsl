@@ -9,3 +9,8 @@ test fitting.integral "The diagonal relation has zero determinant and entry idea
   assert FittingIdeal(A,1) = PrincipalIdeal(R,6)
   assert FittingIdeal(A,2) = PrincipalIdeal(R,1)
   assert Q.leg(1) ∘ relation = Q.leg(1) ∘ zero
+let C6 := ℤ/6 in Modules(R)
+test fitting_ideal_transport_v1.intrinsic "The residue module has no selected relation matrix; its intrinsic Fitting ideals are (6) and the unit ideal":
+  assert FittingIdeal(C6,0) = PrincipalIdeal(R,6)
+  assert FittingIdeal(C6,1) = PrincipalIdeal(R,1)
+  assert FittingIdeal(C6,2) = PrincipalIdeal(R,1)

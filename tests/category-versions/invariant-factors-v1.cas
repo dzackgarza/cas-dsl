@@ -1,4 +1,16 @@
 let R := ℤ in CommutativeRings
+let C2 := ℤ/2 in Modules(R)
+let C3 := ℤ/3 in Modules(R)
+let PC := Product(C2,C3)
+let U := PC.obj()
+let cU := InvariantFactorDecomposition(U)
+let TU := target(cU)
+test invariant_factors_v1.intrinsic "The product of residue modules has no selected free presentation in this session; CRT gives the single factor (6) and free rank zero":
+  assert cU.free_rank() = 0
+  assert cU.invariant_factors() = {0 ↦ PrincipalIdeal(R,6)}
+  assert inverse_presentation(cU) ∘ presentation(cU) = id(U)
+  assert presentation(cU) ∘ inverse_presentation(cU) = id(TU)
+  assert |TU| = 6
 let F := FreeModule(R, Fin(3))
 let G := FreeModule(R, Fin(2))
 let zero := (a,b) ↦ (0,0,0) in Hom(G,F)
