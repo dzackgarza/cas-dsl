@@ -1,6 +1,6 @@
 set dotenv-load := true
 
-export LEAN_NUM_THREADS := "1"
+lean_qc := env_var("HOME") / "ai-review-ci/justfiles/lean.just"
 
 [doc("List available recipes.")]
 [private]
@@ -35,18 +35,34 @@ build: _build-lean
 
 [doc("Check source limits and Lean no-sorry policy; not mathematical acceptance.")]
 [private]
-test: check-caps check-projections
-    @if [ -d CasElaborator ]; then just -f ~/ai-review-ci/justfiles/lean.just -d . lean-no-sorry; fi
+test: check-caps check-projections check-sage-inventory
+    @if [ -d CasElaborator ]; then just -f {{lean_qc}} -d . lean-no-sorry; fi
 
+[doc("Check caps, projections and a staged Sage inventory change, then compile and lint the staged Lean files and their direct importers.")]
 [private]
 test-commit: check-caps check-projections
+    @git diff --cached --quiet -- data/sage-functionality 'scripts/sage_*' || just check-sage-inventory
+    @just -f {{lean_qc}} -d . test-commit
 
-[doc("Run source checks.")]
+[doc("Check caps, projections and the Sage inventory, then compile and lint the outgoing Lean files and all their importers.")]
 [private]
-test-ci: test
+test-push: check-caps check-projections check-sage-inventory
+    @just -f {{lean_qc}} -d . test-push
 
+[doc("Check caps, projections and the Sage inventory, then run the complete shared Lean profile once CasElaborator has source.")]
 [private]
-test-push: test-ci
+test-ci: check-caps check-projections check-sage-inventory
+    #!/usr/bin/env bash
+    set -euo pipefail
+    if [ -d CasElaborator ]; then
+        exec just -f {{lean_qc}} -d . test-ci
+    fi
+    echo "test-ci: CasElaborator has no source; the shared Lean profile did not run"
+
+[doc("Audit the kernel axioms of CasElaborator; the shared test-ci calls this recipe.")]
+[private]
+_lean-axiom-audit:
+    @lake build AxiomAudit
 
 [private]
 _check-projections:
@@ -58,11 +74,15 @@ _check-projections:
     python3 scripts/check_core_dependencies.py --self-test
     python3 scripts/check_task_document.py
     python3 scripts/check_task_document.py --self-test
-    uv run --script scripts/sage_inventory_consolidate.py check
-    uv run --script scripts/sage_classification_consolidate.py check
     if [ -n "${FORMAL_CATEGORIES_CHECKOUT:-}" ]; then
         python3 scripts/check_version_links.py --formal-checkout "$FORMAL_CATEGORIES_CHECKOUT"
     fi
+
+[doc("Verify the Sage inventory and its classification; both depend only on their data and scripts.")]
+[private]
+check-sage-inventory:
+    uv run --script scripts/sage_inventory_consolidate.py check
+    uv run --script scripts/sage_classification_consolidate.py check
 
 [private]
 _check-caps:
