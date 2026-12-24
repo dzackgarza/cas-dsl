@@ -933,7 +933,7 @@ class Writer:
         if formal:
             tasks.append(self.second_pin(
                 part, CONTRACT, f"Set the formal revision to milestone {part.number}", ["lakefile.lean", "lake-manifest.json", "api/**"],
-                "`just export-api && git diff --exit-code api/` exits 0 on the committed tree; `just test-commit` exits 0.",
+                "`just check-export` exits 0; `just test-commit` exits 0.",
                 f"Set the lean-categories revision in `lakefile.lean` and `lake-manifest.json` to the one published by lean-categories "
                 f"{version_feature(FORMAL, version)[:3]} {part.number}, run `just export-api`, and commit the files that it writes below `api/`.",
                 self.sinks(formal_graph), "FR-001"))
@@ -971,7 +971,7 @@ class Writer:
                     + (f", part {number} of {total}" if total > 1 else ""),
                     "contract", units / HOUR,
                     ["api/**", "CasContract/**"] + ["tests/scenarios/laws/**"] * bool(pages) + ["tests/scenarios/forms/**"] * bool(forms),
-                    "`just export-api && git diff --exit-code api/` exits 0 on the committed tree; "
+                    "`just check-export` exits 0; "
                     + ("the reference leaf passes every scenario below `tests/scenarios/laws/` of these items; " if pages else "")
                     + ("`cas-peer run` accepts each `accepted.json` and prints `malformed` for each `malformed.json` below "
                        "`tests/scenarios/forms/` of these items; " if forms else "") + "`just test-commit` exits 0.",

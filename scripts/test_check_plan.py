@@ -97,6 +97,15 @@ def test_program_milestone_counts_all_repositories(plan):
     assert any("milestone v2.1 plans 56h over all repositories" in line for line in plan(cas, formal))
 
 
+def test_a_finished_correction_is_not_planned_work(plan, monkeypatch):
+    correction = unit(1, "T005", [], "Record the findings of the review. Role: correction. " + LINKS, "1h")
+    monkeypatch.setattr(check_plan, "VERSION_HOURS", {2: 6})
+    over = "version 2 plans 7h, more than its total budget of 6h"
+    assert over in plan(document("cas-dsl", 2, milestone("v2.1", unit(0, "T004", [], LINKS, "4h"), correction)))
+    finished = correction.replace("- [ ] T005", "- [x] T005")
+    assert over not in plan(document("cas-dsl", 2, milestone("v2.1", unit(0, "T004", [], LINKS, "4h"), finished)))
+
+
 def test_total_budget_of_a_version_is_fixed(plan, monkeypatch):
     cas = document("cas-dsl", 2, milestone("v2.1", unit(0, "T004", [], LINKS, "4h")), milestone("v2.2", unit(1, "T005", [], LINKS, "3h")))
     formal = document("lean-categories", 15, milestone("v2.1", unit(0, "T20001", [], budget="2h")))
