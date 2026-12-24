@@ -1,5 +1,6 @@
 task	rule	reason
 lean-cas-dsl-leaf-contracts 002 T020	pin	the package does not compile with the new toolchain at the old revision of lean-categories
+lean-cas-dsl-leaf-contracts 002 T023	pin	the sources of the package change with the new toolchain, so both change in one commit
 lean-cas-dsl-leaves 089 T010	pin	creates contract.pin together with the program that reads it
 lean-cas-dsl-leaves 089 T013	pin	the old backend is refused by the new binding, so the pin and the backend change in one commit
 cas-dsl 001 T197	pin	adds the first dependency and the first library; there is no earlier revision

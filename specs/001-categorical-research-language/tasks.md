@@ -213,7 +213,7 @@ Budget: 3h
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
     description = "Move the kernel to the published registry, contract and leaves. Role: core. Items: `005.cardinality`. Agent: frontier. Proves: the first statements hold unchanged after a change of the formal library, the contract and the leaves. Full text: [records/v1.4.md](records/v1.4.md), section T203. Formal milestone: lean-categories 010 v1.3b; Leaves milestone: lean-cas-dsl-leaves 089 v1.4b."
-    acceptance = "```console\n$ just test-file tests/core/fin-cardinality.cas\nok tests/core/fin-cardinality.cas [default]\nok tests/core/fin-cardinality.cas [tests/session/empty-leaves.json]\n$ just test-corpus\ncorpus 10 rows  ok 10  mismatch 0\n$ just core-conformance\ncore conformance: 1 scenario ok\n$ just _in-image lake build CasElaborator AxiomAudit; echo $?\n...\n0\n$ cat lean-toolchain\nleanprover/lean4:v4.37.0\n```"
+    acceptance = "```console\n$ just test-file tests/core/fin-cardinality.cas\nok tests/core/fin-cardinality.cas [default]\nok tests/core/fin-cardinality.cas [tests/session/empty-leaves.json]\n$ just test-corpus\ncorpus 10 rows  ok 10  mismatch 0\n$ just core-conformance\ncore conformance: 1 scenario ok\n$ just _in-image lake build CasElaborator AxiomAudit; echo $?\n...\n0\n$ diff lean-toolchain .lake/packages/lean_categories/lean-toolchain; echo $?\n0\n```"
 
 ### Unit 17: T204
 Paths: CasElaborator/Syntax.lean, CasElaborator/Elaboration.lean
