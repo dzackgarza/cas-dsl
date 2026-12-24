@@ -22,7 +22,7 @@ import check_plan
 OWNER = check_plan.OWNER
 MILESTONE_FIELDS = check_plan.FIELDS
 TASK_FIELDS = (
-    "Role", "Agent", "Budget", "Prerequisites", "Paths", "Formal milestone", "Leaves milestone",
+    "Role", "Agent", "Budget", "Prerequisites", "Paths", "Focused preparation", "Formal milestone", "Leaves milestone",
     "Requirements", "Catalogue items", "Proves", "Category", "Scope",
 )
 ROLES = ("core", "test", "formalization", "contract", "leaf", "integration")
@@ -54,6 +54,7 @@ class Planned:
     prerequisites: list[Key] = field(default_factory=list)
     requirements: list[str] = field(default_factory=list)
     items: list[str] = field(default_factory=list)
+    preparation: str = ""  # the just recipe that the workflow runs before the focused tests of the unit
 
 
 @dataclass
@@ -331,6 +332,7 @@ def planned_task(record: Record, index: Index, repo: str, feature: str, extra: t
         index.resolve(fields["Prerequisites"], repo, feature),
         [re.split(r"\s", entry)[0] for entry in split_list(fields.get("Requirements", "none"))],
         items,
+        fields.get("Focused preparation", ""),
     )
 
 
@@ -390,6 +392,7 @@ def render_document(
             out += [
                 f"### Unit {position}: {task.id}",
                 f"Paths: {', '.join(task.paths)}",
+                *([f"Focused preparation: {task.preparation}"] if task.preparation else []),
                 f"Budget: {hours(task.budget)}",
                 f'- [{"x" if done else " "}] {task.id} id = "{task.id}"',
                 *(f"    {label} = {json.dumps(value, ensure_ascii=False)}" for label, value in members.items()),
