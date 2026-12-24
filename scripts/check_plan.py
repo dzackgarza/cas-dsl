@@ -47,6 +47,9 @@ UNIT_HOURS = 4
 MILESTONE_HOURS = 48
 # The total budget of a version over all repositories. It is fixed: new work moves other work to a later version.
 VERSION_HOURS = {1: 707}
+# These repositories also have features outside this plan, and a feature numbers its milestones itself. Only the named
+# features belong to the versions of this plan; every feature of another repository does.
+PLAN_FEATURES = {"ai": {"050"}, "ai-review-ci": {"005"}}
 # An issue number that plan/issues.tsv does not know yet is written as this base plus its row number.
 PLACEHOLDER_ISSUE = 90000
 PLANNING_VERBS = {"decide", "plan", "specify", "investigate", "design", "explore", "research"}
@@ -475,6 +478,8 @@ def check(repos: dict[str, Path], catalogue: Path | None) -> tuple[list[str], li
 
     program_hours: collections.Counter = collections.Counter()
     for task in tasks.values():
+        if not in_plan(task):
+            continue
         if number := MILESTONE_NUMBER.fullmatch(task.milestone):
             program_hours[int(number[1]), int(number[2])] += task.planned
     for (version, number), hours in sorted(program_hours.items()):
@@ -581,13 +586,18 @@ def workflow_refusal(repos: dict[str, Path], flow: Path) -> str | None:
         return run(["tasks"], request, Path(scratch))[1] or None
 
 
+def in_plan(task: Task) -> bool:
+    """Whether the milestone of the task is a milestone of this plan."""
+    return task.repo not in PLAN_FEATURES or task.feature[:3] in PLAN_FEATURES[task.repo]
+
+
 def totals(documents: list[Document]) -> list[str]:
     """One line per version and repository: program milestones, sections, tasks, hours."""
     table: dict[tuple[int, str], dict] = {}
     for document in documents:
         for task in document.tasks:
             number = MILESTONE_NUMBER.fullmatch(task.milestone)
-            if not number:
+            if not number or not in_plan(task):
                 continue
             for repo in (document.repo, "all repositories"):
                 row = table.setdefault((int(number[1]), repo), {"milestones": set(), "tasks": 0, "hours": 0.0})

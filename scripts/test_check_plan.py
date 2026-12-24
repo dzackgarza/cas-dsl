@@ -99,6 +99,20 @@ def test_program_milestone_counts_all_repositories(plan):
     assert any("milestone v2.1 plans 56h over all repositories" in line for line in plan(cas, formal))
 
 
+def test_a_feature_outside_the_plan_adds_no_hours(tmp_path):
+    """Feature 002 of ai numbers its own milestones from v1.0; feature 050 belongs to this plan."""
+    root = tmp_path / "ai"
+    for feature in ("002-commits", "050-workspaces"):
+        path = root / "specs" / feature / "tasks.md"
+        path.parent.mkdir(parents=True)
+        path.write_text(document("ai", int(feature[:3]), milestone(
+            "v1.1a", *(unit(n - 1, f"T{n:03d}", [], budget="4h") for n in range(1, 8))), milestone(
+            "v1.1b", *(unit(n - 1, f"T{n:03d}", [], budget="4h") for n in range(8, 15)))), encoding="utf-8")
+    findings, _, _ = check_plan.check({"ai": root}, None)
+    assert [line for line in findings if "over all repositories" in line] == [
+        "milestone v1.1 plans 56h over all repositories, more than 48h"]
+
+
 def test_a_finished_correction_is_not_planned_work(plan, monkeypatch):
     correction = unit(1, "T005", [], "Record the findings of the review. Role: correction. " + LINKS, "1h")
     monkeypatch.setattr(check_plan, "VERSION_HOURS", {2: 6})
