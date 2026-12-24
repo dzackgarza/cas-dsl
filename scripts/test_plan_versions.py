@@ -358,6 +358,32 @@ def test_extra_formal_milestones_stand_before_the_parts_of_a_scope(trees):
     assert "v2.5a" in document(trees, "cas-dsl", "002-version-2").milestones
 
 
+def test_a_record_can_wait_for_the_tasks_of_its_catalogue_items(trees):
+    path = trees / "lean-categories/specs/010-api/records/later.md"
+    text = (f"# Milestone {{V3-SYM.F1}}: Comparison\n{FIELDS}\n"
+            + record("T030", "Compare two items", needs="catalogue items", more="Catalogue items: 001.map, ITEM\n"))
+    path.write_text(text.replace("ITEM", "groups.group"), encoding="utf-8")
+    generate(trees)
+    pv.main(["render", "--repo-root", str(trees / "lean-categories")])
+    provider = next(entry for entry in document(trees, "lean-categories", "015-version-2").tasks if "`groups.group`" in entry.description)
+    found = next(entry for entry in document(trees, "lean-categories", "010-api").tasks if entry.id == "T030")
+    assert found.prerequisites[0] == "T011" and found.prerequisites[1].endswith(f":{provider.id}") and len(found.prerequisites) == 2
+    path.write_text(path.read_text(encoding="utf-8").replace("groups.group", "001.unknown"), encoding="utf-8")
+    with pytest.raises(plan_records.RecordError, match="no task formalizes 001.unknown"):
+        pv.render_repository(trees / "lean-categories", trees / "cas-dsl" / pv.PLAN / "issues.tsv")
+
+
+def test_a_milestone_can_stand_before_another():
+    def section(number, **fields):
+        return plan_records.Section(number, "", fields)
+    placed = plan_records.in_order([section("v1.2b"), section("v1.2a", Before="v1.1b"), section("v1.1b"), section("v1.1a")])
+    assert [entry.number for entry in placed] == ["v1.1a", "v1.2a", "v1.1b", "v1.2b"]
+    with pytest.raises(plan_records.RecordError, match="v1.2a stands before v1.3"):
+        plan_records.in_order([section("v1.1a"), section("v1.2a", Before="v1.3")])
+    (milestone,), _ = plan_records.parse_records(f"# Milestone v1.2a: M\n{FIELDS}Before: v1.1a\n\n" + record("T001", "Do it"), "x.md")
+    assert milestone.fields["Before"] == "v1.1a"
+
+
 def test_missing_milestone_is_an_error_unless_partial(trees, capsys):
     (trees / "cas-dsl/specs/001-categorical-research-language/records/v1.19.md").unlink()
     assert generate(trees) == 2

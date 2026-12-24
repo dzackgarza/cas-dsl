@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import json
 import re
+from collections.abc import Iterable
 from dataclasses import dataclass, field
 from pathlib import Path
 
@@ -21,6 +22,7 @@ import check_plan
 
 OWNER = check_plan.OWNER
 MILESTONE_FIELDS = check_plan.FIELDS
+BEFORE = "Before"  # optional: the milestone of the same document that a run must reach later than this one
 TASK_FIELDS = (
     "Role", "Agent", "Budget", "Prerequisites", "Paths", "Focused preparation", "Formal milestone", "Leaves milestone",
     "Requirements", "Catalogue items", "Proves", "Category", "Scope",
@@ -142,7 +144,7 @@ def parse_records(text: str, file: str) -> tuple[list[RecordMilestone], list[Rec
             part = line.split()[1].lower()
         elif part == "fields":
             name, colon, value = line.partition(":")
-            known = TASK_FIELDS if task else MILESTONE_FIELDS
+            known = TASK_FIELDS if task else [*MILESTONE_FIELDS, BEFORE]
             if colon and name in known:
                 (task or milestones[-1]).fields[name] = value.strip()
         elif part in ("write", "accept"):
@@ -240,6 +242,7 @@ class Index:
     sections: dict[tuple[str, str], dict[str, list[str]]] = field(default_factory=dict)
     partial: bool = False  # drop a reference to a milestone that has no records yet, and note it
     dropped: list[str] = field(default_factory=list)
+    items: dict[str, Key] = field(default_factory=dict)  # catalogue item -> the task that formalizes it
 
     def add(self, repo: str, feature: str, number: str, tasks: list[str]) -> None:
         self.sections.setdefault((repo, feature), {}).setdefault(number, []).extend(tasks)
@@ -269,10 +272,19 @@ class Index:
             raise RecordError(f"{repo} {feature + ' ' if feature else ''}{number}: no such milestone")
         return max(found, key=lambda entry: (entry[0], entry[1]))
 
-    def resolve(self, value: str, repo: str, feature: str) -> list[Key]:
-        """The tasks named by a `Prerequisites:` line of a record of (repo, feature)."""
+    def resolve(self, value: str, repo: str, feature: str, items: Iterable[str] = ()) -> list[Key]:
+        """The tasks named by a `Prerequisites:` line of a record of (repo, feature).
+
+        The entry `catalogue items` stands for the task that formalizes each entry of the line `Catalogue items:`.
+        A milestone would stand for its last task, which can have another subject.
+        """
         keys = []
         for entry in split_list(value):
+            if entry == "catalogue items":
+                if unknown := [item for item in items if item not in self.items]:
+                    raise RecordError(f"{repo} {feature}: no task formalizes {', '.join(unknown)}")
+                keys += [self.items[item] for item in items]
+                continue
             entry = re.sub(r"\s*\(.*\)$", "", entry)
             if " published at " in entry:
                 continue
@@ -330,7 +342,7 @@ def planned_task(record: Record, index: Index, repo: str, feature: str, extra: t
         record.id, record.title, record.role, record.budget,
         [path for entry in split_list(fields["Paths"]) for path in expand_braces(re.sub(r"\s*\(.*\)$", "", entry).strip("`"))],
         record.accept, " ".join(parts),
-        index.resolve(fields["Prerequisites"], repo, feature),
+        index.resolve(fields["Prerequisites"], repo, feature, items),
         [re.split(r"\s", entry)[0] for entry in split_list(fields.get("Requirements", "none"))],
         items,
         fields.get("Focused preparation", ""),
@@ -354,6 +366,21 @@ def number_key(number: str) -> tuple[int, int, str]:
     if not match:
         raise RecordError(f"{number} is not a milestone number; run `plan_versions.py generate` before `render`")
     return int(match[1]), int(match[2]), match[3]
+
+
+def in_order(sections: list[Section]) -> list[Section]:
+    """The sections by milestone number; one with the field `Before` stands directly before the milestone it names.
+
+    A run takes the first unfinished task of a document, so a milestone that others wait for can need an earlier place
+    than its number gives.
+    """
+    ordered = sorted((s for s in sections if BEFORE not in s.fields), key=lambda s: number_key(s.number))
+    for section in sorted((s for s in sections if BEFORE in s.fields), key=lambda s: number_key(s.number)):
+        places = [i for i, other in enumerate(ordered) if other.number == section.fields[BEFORE]]
+        if not places:
+            raise RecordError(f"{section.number} stands before {section.fields[BEFORE]}, which is no milestone placed by its number")
+        ordered.insert(places[0], section)
+    return ordered
 
 
 def recorded_state(text: str) -> dict[str, tuple[bool, object]]:
