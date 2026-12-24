@@ -1,13 +1,13 @@
-# Milestone v3.115: The notebook plugin and one fixed baseline
+# Milestone v3.116: The notebook plugin and one fixed baseline
 Deliverable: A notebook cell is evaluated by the session of the kernel, and one set of revisions passes all questions, refusals, notebook runs and the audit.
 Inspect: `cat releases/baseline-v3.toml` prints the revisions; `lake env lean --run tests/checked/FullExtensionAcceptance.lean baseline v1.additional.arithmetic.integer` runs one question of the baseline.
-Acceptance: just test-milestone v3.115
+Acceptance: just test-milestone v3.116
 
-This milestone makes the notebook reach the kernel and then fixes one combination of revisions, called baseline B, on which everything of the versions 1 to 3 has been run. Mathematics that is added later is compared with this combination: v3.116 runs nine additions and checks that nothing of B had to change.
+This milestone makes the notebook reach the kernel and then fixes one combination of revisions, called baseline B, on which everything of the versions 1 to 3 has been run. Mathematics that is added later is compared with this combination: v3.117 runs nine additions and checks that nothing of B had to change.
 
 The notebook program is a separate repository, `dzackgarza/lean-jupyter-kernel`. Its worker is a Lean library with a plugin interface: a plugin registers a session, and for each cell the operations prepare, commit, cancel, force and drain. `CasElaborator/Notebook.lean` is the plugin of this repository. It contains no mathematics and no second evaluator: it hands the text of a cell to the session of the kernel and returns what the session committed.
 
-The order between the two repositories is fixed: lean-jupyter-kernel 002 T008 publishes the worker library for the Lean version of this repository; T173 and T371 write the plugin against it; lean-jupyter-kernel 002 T001 to T006 install it and run the 17 assertions of v3.114 in the installed notebook; T178 then fixes B.
+The order between the two repositories is fixed: lean-jupyter-kernel 002 T008 publishes the worker library for the Lean version of this repository; T173 and T371 write the plugin against it; lean-jupyter-kernel 002 T001 to T006 install it and run the 17 assertions of v3.115 in the installed notebook; T178 then fixes B.
 
 ## T253: Seal the transcripts of the plugin and the acceptance program
 Role: test
@@ -142,7 +142,7 @@ The installation, the display in the browser and the complete tests of the insta
 Role: integration
 Agent: frontier
 Budget: 4h
-Prerequisites: T372, lean-jupyter-kernel 002 T006, lean-categories 005 v3.108
+Prerequisites: T372, lean-jupyter-kernel 002 T006, lean-categories 005 v3.109
 Paths: releases/baseline-v3.toml, releases/baseline-v3.txt, lake-manifest.json, lakefile.lean, leaves.pin, tests/green.txt, releases/v3.cells
 Formal milestone: lean-categories 016 v3.94
 Leaves milestone: lean-cas-dsl-leaves 095 v3.94
@@ -182,12 +182,12 @@ Catalogue items: none, infrastructure
 Proves: the baseline is run again by one command
 
 ### Write
-Write `scripts/milestones/v3.115.txt` with the two commands `$ lake exe cas-elaborator notebook tests/notebook/lifecycle.tsv tests/notebook/display.tsv tests/notebook/observations.tsv` and `$ lake env lean --run tests/checked/FullExtensionAcceptance.lean baseline`. Below each command stands its output.
+Write `scripts/milestones/v3.116.txt` with the two commands `$ lake exe cas-elaborator notebook tests/notebook/lifecycle.tsv tests/notebook/display.tsv tests/notebook/observations.tsv` and `$ lake env lean --run tests/checked/FullExtensionAcceptance.lean baseline`. Below each command stands its output.
 
 ### Accept
-- `just test-milestone v3.115` ends with `milestone v3.115 holds`.
+- `just test-milestone v3.116` ends with `milestone v3.116 holds`.
 
-# Milestone v3.116: The statements that the nine additions must satisfy
+# Milestone v3.117: The statements that the nine additions must satisfy
 Deliverable: The statements on nine additions of new mathematics, and on an exchanged implementation, are fixed after the baseline and before any implementation of them exists.
 Inspect: `just run tests/additions/quandles.cas` prints a line `gap` with the obligation and the region of the first statement; open `tests/additions/quandles.cas` for the statements on quandles.
 Acceptance: python3 scripts/check_corpus.py
@@ -540,10 +540,10 @@ The six fixtures are manifests that name the programs in `.leaves/current/`. A f
 - `grep -c 'exchange/smith.cas' tests/expected.tsv` prints `5`.
 - `python3 -c "import json;[json.load(open('tests/fixtures/additions-'+n+'.json')) for n in ('replacement','both','both-reversed','none')]"` exits with status 0.
 
-# Milestone v3.117: Nine independent additions on the unchanged baseline
+# Milestone v3.118: Nine independent additions on the unchanged baseline
 Deliverable: Nine additions of new mathematics and an exchanged implementation pass statements that were fixed after the baseline, with no change of an old file.
 Inspect: open `audits/additions-v3.md`; run `just run tests/additions/quandles.cas tests/additions/heisenberg.cas`.
-Acceptance: just test-milestone v3.117
+Acceptance: just test-milestone v3.118
 
 The statements of the preceding milestone run against the Sage leaf and the GAP leaf of lean-cas-dsl-leaves 090.
 
@@ -554,7 +554,7 @@ Budget: 4h
 Prerequisites: T374, lean-cas-dsl-leaves 090 T003
 Paths: leaves.pin, tests/green.txt, releases/v3.cells, audits/additions-v3.md
 Formal milestone: lean-categories 005 T391
-Leaves milestone: lean-cas-dsl-leaves 090 v3.116
+Leaves milestone: lean-cas-dsl-leaves 090 v3.117
 Requirements: FR-002, FR-009, SC-004, SC-005
 Catalogue items: none, infrastructure
 Proves: new mathematics and new implementations reach old users without a change of the old parts
@@ -584,13 +584,13 @@ Budget: 1h
 Prerequisites: T177
 Paths: scripts/milestones/**, README.md
 Formal milestone: lean-categories 005 T391
-Leaves milestone: lean-cas-dsl-leaves 090 v3.116
+Leaves milestone: lean-cas-dsl-leaves 090 v3.117
 Requirements: FR-009, FR-010
 Catalogue items: none, infrastructure
 Proves: the additions are run again by one command
 
 ### Write
-Write `scripts/milestones/v3.117.txt`. For each file it contains the command `$ just test-file FILE` followed by the lines `ok FILE [LEAVES]` that the command prints. The files are the ten positive files of `tests/additions/` and `tests/additions/exchange/smith.cas`. The last command is `$ lake env lean --run tests/checked/FullExtensionAcceptance.lean trials`, with its output. Add to `README.md` a table with the nine mechanisms, one statement for each and the file that contains it.
+Write `scripts/milestones/v3.118.txt`. For each file it contains the command `$ just test-file FILE` followed by the lines `ok FILE [LEAVES]` that the command prints. The files are the ten positive files of `tests/additions/` and `tests/additions/exchange/smith.cas`. The last command is `$ lake env lean --run tests/checked/FullExtensionAcceptance.lean trials`, with its output. Add to `README.md` a table with the nine mechanisms, one statement for each and the file that contains it.
 
 ### Accept
-- `just test-milestone v3.117` ends with `milestone v3.117 holds`.
+- `just test-milestone v3.118` ends with `milestone v3.118 holds`.

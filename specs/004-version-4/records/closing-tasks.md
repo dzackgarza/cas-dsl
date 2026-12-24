@@ -350,7 +350,7 @@ Paths: tests/fixed/031-bil-wform/**, tests/checked/BilWform.lean, tests/expected
 Requirements: FR-001, FR-003, FR-004, FR-005, FR-006, FR-007, FR-009, SC-001
 Catalogue items: 031.cokernel, 031.colimit, 031.hom, 031.change-value, 031.pairing, 034.discriminant-form-arrows, 034.metric-dual, 034.discriminant-bilinear-form, 034.root-a-dual
 Category: 031-bil-wform
-Scope: v4.46
+Scope: v4.45
 Proves: the cokernel divides the values by all pairings with the relations
 
 ### Write
@@ -417,7 +417,7 @@ Paths: tests/fixed/032-bilin-module/**, tests/checked/BilinModule.lean, tests/ex
 Requirements: FR-001, FR-004, FR-005, FR-006, FR-009, SC-001
 Catalogue items: 032.change-value, 032.degenerate-plane, 032.pulled-back, 032.restriction, 033.lift-change-value, 033.lift-composition, 033.lift-transport
 Category: 032-bilin-module
-Scope: v4.46
+Scope: v4.45
 Proves: a second form on the same module survives the restriction to a kernel
 
 ### Write
@@ -480,7 +480,7 @@ Paths: tests/fixed/033-arrows-bilin-module/**, tests/checked/ArrowsBilinModule.l
 Requirements: FR-001, FR-004, FR-005, FR-006, FR-009, SC-001
 Catalogue items: 033.lift-mono, 033.lift-change-value, 033.lift-composition, 033.lift-transport, 033.change-functors, 033.to-module-arrows, 033.kernel-lift, 032.degenerate-plane
 Category: 033-arrows-bilin-module
-Scope: v4.46
+Scope: v4.45
 Proves: maps into a restricted form are maps whose image lies in the submodule
 
 ### Write
@@ -540,7 +540,7 @@ Paths: tests/fixed/034-integral-lattice/**, tests/checked/IntegralLattice.lean, 
 Requirements: FR-001, FR-004, FR-005, FR-006, FR-009, SC-001
 Catalogue items: 034.metric-dual, 034.dual-comparison, 034.discriminant-group, 034.discriminant-bilinear-form, 034.discriminant-quadratic-form, 034.discriminant-form-arrows, 034.root-lattice, 034.root-a-dual, 034.determinant, 034.unimodular, 034.hyperbolic-plane, 034.discriminant-representation
 Category: 034-integral-lattice
-Scope: v4.46
+Scope: v4.45
 Proves: the dual lattice, its quotient and the form on the quotient
 
 ### Write
@@ -606,7 +606,7 @@ Paths: tests/fixed/050-subobjects-bilin-module/**, tests/checked/SubobjectsBilin
 Requirements: FR-001, FR-004, FR-005, FR-006, FR-009, SC-001
 Catalogue items: 050.subobject, 050.inclusion, 050.domain-comparison, 050.change-lifts, 050.to-module-subobjects, 050.inverse-image, 050.saturation, 050.meet-join, 034.primitive, 034.overlattice
 Category: 050-subobjects-bilin-module
-Scope: v4.46
+Scope: v4.45
 Proves: successive restrictions of a form equal the restriction to the composite
 
 ### Write

@@ -19,8 +19,8 @@ generated table [`plan/milestones.tsv`](plan/milestones.tsv).
 | Version | Purpose | Contents |
 | --- | --- | --- |
 | 1 | The ecosystem: core, contract language, isolation of roles and a protected suite, demonstrated on a few small categories, so that less capable agents can do what follows | v1.1 to v1.19 |
-| 2 | The ordinary categories: sets, orders, magmas to groups, rings, modules | v2.1 to v2.106 |
-| 3 | Specialised sets and modules, presented groups, commutative algebra, algebras, topology, geometry; the original acceptance corpus, the published baseline and the notebook | v3.1 to v3.118 |
+| 2 | The ordinary categories: sets, orders, magmas to groups, rings, modules | v2.1 to v2.107 |
+| 3 | Specialised sets and modules, presented groups, commutative algebra, algebras, topology, geometry; the original acceptance corpus, the published baseline and the notebook | v3.1 to v3.119 |
 | 4 | Forms, integral lattices and the research consumers | v4.1 to v4.51 |
 | 5 | The remaining families of the catalogue, the Sage parity report and the closing obligations of the specification | v5.1 to v5.518 |
 
@@ -130,7 +130,7 @@ the record says so.
 | v1.18 Core exit: independent trial on fixed revisions | On fixed revisions, statements by an author who saw neither kernel nor leaves, about constructions published after the freeze, pass without a kernel change. | two constructions chosen after the freeze | 34 h |
 | v1.19 Closing audit: a less capable agent adds one category end to end | A less capable agent, given the workspace of one role at a time, the catalogue file of one small category and the generated records, formalizes it, writes its tests, its contract export and its leaf, and the statements pass without a kernel change. | the category of sets and injective maps, 087 | 44.5 h |
 
-Version 1 has 288 tasks and a total budget of 708 hours in 19 milestones.
+Version 1 has 291 tasks and a total budget of 708 hours in 19 milestones.
 
 ### How a task depends on another repository
 
@@ -518,8 +518,8 @@ frozen: no kernel change
 - **Claim.** On fixed revisions, statements by an author who saw neither kernel nor leaves, about constructions published after the freeze, pass without a kernel change.
 - **Reason for its place.** It is the last evidence about the core alone; the next milestone tests the whole with a less capable agent.
 - **Deliverable.** A published set of revisions `releases/core-exit.toml` on which the independent statements pass.
-- **Budget.** 34 hours, the sum of its 19 tasks.
-- **Tasks.** lean-categories 010 T012, T016, T017, T023; lean-cas-dsl-leaf-contracts 002 T006, T009, T032, T033; lean-cas-dsl-leaves 000 T004; lean-cas-dsl-leaves 089 T006, T007, T008, T030, T031; cas-dsl 001 T172, T182, T183, T184, T357.
+- **Budget.** 34 hours, the sum of its 22 tasks.
+- **Tasks.** lean-categories 010 T012, T016, T017, T023, T605, T606, T607; lean-cas-dsl-leaf-contracts 002 T006, T009, T032, T033; lean-cas-dsl-leaves 000 T004; lean-cas-dsl-leaves 089 T006, T007, T008, T030, T031; cas-dsl 001 T172, T182, T183, T184, T357.
 - **Inspection.**
 
 ```text
@@ -678,7 +678,7 @@ generated ones.
 | v2.78–v2.85 | All modules over a ring and all linear maps: kernels, cokernels, direct sums and products, tensor products and Hom, change of rings; ideals with their operations; modules over varying rings; free covers. | `025-modules-r`, `026-modules-total`, `027-arrows-modules-r`, `051-free-cover-indexed`, `052-free-cover`, `047-ideals-r` | T027, T029, T030, T033, T157, T270, T271 | none |
 | v2.86–v2.92 | Modules with a chosen basis, coordinates, free modules, finitely generated modules, finite rank; matrices and their normal forms as presentations relative to chosen generators; decompositions, over a principal ideal domain, of finitely generated modules. | `053-based-module-indexed`, `054-based-module`, `055-coord-indexed`, `056-coord`, `057-free-modules`, `058-finitely-generated-modules`, `059-finite-rank-modules`, `085-cyclic-modules`, `matrices-r`, `fg-abelian-groups`, `decomposed-abelian-groups` | T043 | none |
 | v2.93–v2.105 | Submodules and quotients with their lattice operations, isomorphisms of modules and their invariants, modules with a point, finitely presented and coherent modules, vector spaces and endomorphisms; ideals with chosen generators, greatest common divisors, finite fields, the ring of integers. | `028-subobjects-modules-r`, `029-core-subobjects-modules-r`, `030-core-modules-r`, `048-quotients-modules-r`, `049-module-points`, `vector-spaces-k`, `presentations-r`, `finitely-presented-modules-r`, `endomorphism-modules`, `finite-fields`, `gcd-domains`, `generated-ideals`, `integer-ring`; further items of `025-modules-r` | T032, T034–T038, T044, T063–T065, T071, T073, T078, T087, T089, T093, T097–T105, T109–T111, T153, T154 | none |
-| v2.106 | Modules with a chosen decomposition into a free part and a torsion part. | none | none | 009 |
+| v2.106–v2.107 | Modules with a chosen decomposition into a free part and a torsion part. | none | none | 009 |
 
 A category is listed in the scope that delivers its basic items. "Further items of" names the
 categories of an earlier version of which a scope delivers more items. An item that an
@@ -708,12 +708,12 @@ baseline and the notebook of the original specification.
 | v3.78–v3.85 | Topological, metric, uniform and Hausdorff spaces, and topological commutative monoids. | `082-topological-spaces`, `083-metric-spaces`, `038-hausdorff-topological-commutative-monoids`, `berkovich-spaces`, `compact-hausdorff-spaces`, `complete-metric-spaces`, `extended-pseudometric-spaces`, `hausdorff-spaces`, `real-enclosures`, `smooth-maps`, `stone-spaces`, `uniform-spaces`; further items of `007-boolean-algebras`, `009-linear-orders`, `finite-posets` | T049, T136 | none |
 | v3.86–v3.94 | Schemes, schemes over a ring, embedded affine and projective schemes, varieties, quasi-coherent sheaves, divisors. | `036-schemes`, `037-schemes-over-ring`, `algebraic-varieties`, `embedded-affine-schemes`, `embedded-projective-schemes`, `divisors-line-bundles`, `quasicoherent-sheaves` | T046–T048, T090, T091 | 001 |
 | v3.95–v3.106 | Formal scheme geometry: divisor classes, blowups, finite quotients, algebraic spaces and stacks, torsors, moduli spaces, deformations, log pairs, stable curves and stable pairs. | none | none | 007 |
-| v3.107 | The complete registry of the algebraic categories. | none | none | 009 |
-| v3.108–v3.110 | Export and documentation of the formal registry, independent additions to it, and their joint release. | none | none | 005 |
-| v3.111–v3.112 | Statements of the original corpus that recover symbolic answers: roots, factorizations, primality, matrices of linear maps, power series. | none | T050, T051, T076, T077, T080–T083, T086, T094–T096, T151, T247, T362, T363 | none |
-| v3.113–v3.114 | The 153 permanent and 134 extension questions of SC-003, run as sealed statements. | none | T052–T054, T176, T252, T364–T370 | none |
-| v3.115–v3.117 | One published set of revisions that passes the whole baseline, and constructions contributed independently after its freeze. | none | T173, T177, T178, T181, T253, T371–T377 | none |
-| v3.118 | The notebook adapter over sessions. | none | T055, T056, T254, T378 | none |
+| v3.107–v3.108 | The complete registry of the algebraic categories. | none | none | 009 |
+| v3.109–v3.111 | Export and documentation of the formal registry, independent additions to it, and their joint release. | none | none | 005 |
+| v3.112–v3.113 | Statements of the original corpus that recover symbolic answers: roots, factorizations, primality, matrices of linear maps, power series. | none | T050, T051, T076, T077, T080–T083, T086, T094–T096, T151, T247, T362, T363 | none |
+| v3.114–v3.115 | The 153 permanent and 134 extension questions of SC-003, run as sealed statements. | none | T052–T054, T176, T252, T364–T370 | none |
+| v3.116–v3.118 | One published set of revisions that passes the whole baseline, and constructions contributed independently after its freeze. | none | T173, T177, T178, T181, T253, T371–T377 | none |
+| v3.119 | The notebook adapter over sessions. | none | T055, T056, T254, T378 | none |
 
 ## Version 4: forms, lattices and the research consumers
 
@@ -722,11 +722,11 @@ research workloads that motivate the project, run as sealed statements.
 
 | Scope | Mathematical content | Categories, in order | Closing and other hand-written tasks of cas-dsl | Hand-written features of lean-categories |
 | --- | --- | --- | --- | --- |
-| v4.1–v4.11 | Bilinear, quadratic, sesquilinear and symplectic forms on modules, with values in a module, their radicals, orthogonal sums and change of rings. | `031-bil-wform`, `032-bilin-module`, `033-arrows-bilin-module`, `quadratic-modules`, `based-quadratic-modules`, `quadratic-spaces`, `sesquilinear-forms`, `symplectic-modules`, `sums-of-squares`; further items of `matrices-r` | T039–T041, T248 | 001 |
-| v4.12–v4.19 | Formal theory of modules with forms: discriminant forms, gluing and equivariant lattices. | none | none | 003 |
-| v4.20–v4.30 | Formal arithmetic of lattices: places, genera, mass formulas and theta series. | none | none | 003 |
-| v4.31–v4.46 | Integral lattices, duals, discriminant groups, overlattices, genera, finite quadratic modules, binary quadratic forms. | `034-integral-lattice`, `050-subobjects-bilin-module`, `based-lattices`, `rational-lattices`, `lattice-genera`, `finite-quadratic-modules`, `binary-quadratic-forms`, `definite-lattices`, `equivariant-lattices`, `hyperbolic-spaces`, `local-lattices`, `lorentzian-lattices`; further items of `continued-fractions`, `effective-reals` | T042, T066, T072, T074, T075, T084, T092 | none |
-| v4.47–v4.48 | Research workloads on groups, ideals, algebras and schemes. | none | T106–T108, T112–T114, T250, T379–T388 | none |
+| v4.1–v4.10 | Bilinear, quadratic, sesquilinear and symplectic forms on modules, with values in a module, their radicals, orthogonal sums and change of rings. | `031-bil-wform`, `032-bilin-module`, `033-arrows-bilin-module`, `quadratic-modules`, `based-quadratic-modules`, `quadratic-spaces`, `sesquilinear-forms`, `symplectic-modules`, `sums-of-squares`; further items of `matrices-r` | T039–T041, T248 | 001 |
+| v4.11–v4.18 | Formal theory of modules with forms: discriminant forms, gluing and equivariant lattices. | none | none | 003 |
+| v4.19–v4.29 | Formal arithmetic of lattices: places, genera, mass formulas and theta series. | none | none | 003 |
+| v4.30–v4.45 | Integral lattices, duals, discriminant groups, overlattices, genera, finite quadratic modules, binary quadratic forms. | `034-integral-lattice`, `050-subobjects-bilin-module`, `based-lattices`, `rational-lattices`, `lattice-genera`, `finite-quadratic-modules`, `binary-quadratic-forms`, `definite-lattices`, `equivariant-lattices`, `hyperbolic-spaces`, `local-lattices`, `lorentzian-lattices`; further items of `continued-fractions`, `effective-reals` | T042, T066, T072, T074, T075, T084, T092 | none |
+| v4.46–v4.48 | Research workloads on groups, ideals, algebras and schemes. | none | T106–T108, T112–T114, T250, T379–T388 | none |
 | v4.49–v4.51 | Research workloads on lattices and modules. | none | T115–T117, T119–T126, T251, T389–T396 | none |
 
 ## Version 5: the remaining families, parity and closure
@@ -761,12 +761,12 @@ catalogue, so this scope is empty.
 
 ### Scopes without categories
 
-The scopes v2.1–v2.17, v2.18, v3.111–v3.112, v3.113–v3.114, v3.115–v3.117,
-v3.118, v4.47–v4.48, v4.49–v4.51, v5.515–v5.516 and v5.517–v5.518 have no
+The scopes v2.1–v2.17, v2.18, v3.112–v3.113, v3.114–v3.115, v3.116–v3.118,
+v3.119, v4.46–v4.48, v4.49–v4.51, v5.515–v5.516 and v5.517–v5.518 have no
 generated tasks. Their tasks are the listed records, run in the order of their
 prerequisites. The test task of a scope seals its statements before any other
-task of the scope starts. v2.19–v2.21, v2.22–v2.27, v2.106, v3.1–v3.2,
-v3.95–v3.106, v3.107, v3.108–v3.110, v4.12–v4.19, v4.20–v4.30, v5.100–v5.457,
+task of the scope starts. v2.19–v2.21, v2.22–v2.27, v2.106–v2.107, v3.1–v3.2,
+v3.95–v3.106, v3.107–v3.108, v3.109–v3.111, v4.11–v4.18, v4.19–v4.29, v5.100–v5.457,
 v5.458–v5.471 and v5.498–v5.514 are work of lean-categories, in the order of its own task
 lists; a task of cas-dsl in such a scope only publishes its result. v5.100–v5.457 and
 v5.458–v5.471 come before v5.472–v5.480 and v5.481–v5.497, because those families use

@@ -12,14 +12,14 @@ When the version is released, a reader can write a statement about any object, c
 
 | Milestones | Mathematics |
 | --- | --- |
-| v4.1–v4.11 | Bilinear, quadratic, sesquilinear and symplectic forms with values in a module; radicals, orthogonal sums, change of rings; forms relative to a chosen basis; sums of squares. |
-| v4.31–v4.46 | Integral lattices, duals, discriminant groups with their forms, overlattices, isometries, genera and spinor genera, binary quadratic forms, definite and Lorentzian lattices. |
+| v4.1–v4.10 | Bilinear, quadratic, sesquilinear and symplectic forms with values in a module; radicals, orthogonal sums, change of rings; forms relative to a chosen basis; sums of squares. |
+| v4.30–v4.45 | Integral lattices, duals, discriminant groups with their forms, overlattices, isometries, genera and spinor genera, binary quadratic forms, definite and Lorentzian lattices. |
 
 Further milestones have no catalogue categories:
 
 | Milestones | Mathematics |
 | --- | --- |
-| v4.47–v4.48 | Research computations with groups, ideals, algebras and schemes run as statements. |
+| v4.46–v4.48 | Research computations with groups, ideals, algebras and schemes run as statements. |
 | v4.49–v4.51 | Research computations with lattices and modules run as statements. |
 
 ## Requirements

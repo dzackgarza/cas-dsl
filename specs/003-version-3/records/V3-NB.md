@@ -1,9 +1,9 @@
-# Milestone v3.118: Connected computations in the installed notebook
+# Milestone v3.119: Connected computations in the installed notebook
 Deliverable: A notebook of nine cells runs in the installed program; later cells use the results of earlier ones, and a restart or a failure never mixes two sessions.
 Inspect: open `notebooks/research-session.ipynb` in Jupyter and run all cells; `cat releases/notebook-v3.txt` shows the recorded run.
-Acceptance: just test-milestone v3.118
+Acceptance: just test-milestone v3.119
 
-The plugin exists since v3.115, and lean-jupyter-kernel 002 installs it. This milestone runs the installed program as a reader of the repository would use it: a notebook with several cells in which a later cell uses what an earlier one returned. It also measures the two budgets of the original specification that apply in version 3 and collects the state of each of its obligations.
+The plugin exists since v3.116, and lean-jupyter-kernel 002 installs it. This milestone runs the installed program as a reader of the repository would use it: a notebook with several cells in which a later cell uses what an earlier one returned. It also measures the two budgets of the original specification that apply in version 3 and collects the state of each of its obligations.
 
 ## T254: Seal the notebook and the controls of its session
 Role: test
@@ -12,7 +12,7 @@ Budget: 2.5h
 Prerequisites: T377
 Paths: notebooks/research-session.ipynb, tests/notebook/**, tests/expected.tsv, tests/sealed.sha256, tests/SUITE
 Formal milestone: lean-categories 005 T391
-Leaves milestone: lean-cas-dsl-leaves 090 v3.116
+Leaves milestone: lean-cas-dsl-leaves 090 v3.117
 Requirements: FR-007, FR-008, SC-004
 Catalogue items: none, infrastructure
 Proves: what a user sees in the notebook is fixed before it is run
@@ -54,7 +54,7 @@ Budget: 4h
 Prerequisites: T254, lean-jupyter-kernel 002 T007
 Paths: releases/notebook-v3.txt, README.md, docs/notebook.md
 Formal milestone: lean-categories 005 T391
-Leaves milestone: lean-cas-dsl-leaves 090 v3.116
+Leaves milestone: lean-cas-dsl-leaves 090 v3.117
 Requirements: FR-008, FR-009, SC-004
 Catalogue items: none, infrastructure
 Proves: the same session serves files, the notebook and later the Python client
@@ -67,7 +67,7 @@ Proves: the same session serves files, the notebook and later the Python client
 5. `releases/notebook-v3.txt` has the revisions, one line per assertion with its name and result, one line per control, and the elapsed time of each cell. After the first cell a cell without a new computation takes less than two seconds.
 6. `README.md` says how to start the notebook, in at most ten lines, and links `docs/notebook.md`.
 
-The nine additions of v3.117 run in the notebook as well: lean-jupyter-kernel 002 T007 runs their files through the installed program, and its result is cited in `releases/notebook-v3.txt`. A failure of the worker, of the plugin or of the display is repaired by the role that owns it; the notebook text does not change.
+The nine additions of v3.118 run in the notebook as well: lean-jupyter-kernel 002 T007 runs their files through the installed program, and its result is cited in `releases/notebook-v3.txt`. A failure of the worker, of the plugin or of the display is repaired by the role that owns it; the notebook text does not change.
 
 ### Accept
 - `grep -c '^v1\..*holds$' releases/notebook-v3.txt` prints `17`.
@@ -81,7 +81,7 @@ Budget: 3.5h
 Prerequisites: T055, lean-cas-dsl-leaves 000 T003, lean-cas-dsl-leaf-contracts 001 T035
 Paths: releases/assessment-v3.md, releases/timing/**
 Formal milestone: lean-categories 005 T391
-Leaves milestone: lean-cas-dsl-leaves 090 v3.116
+Leaves milestone: lean-cas-dsl-leaves 090 v3.117
 Requirements: FR-001, FR-002, FR-012, SC-005, SC-006
 Catalogue items: none, infrastructure
 Proves: the finished part of the specification and the open part are distinguished in public
@@ -94,13 +94,13 @@ Proves: the finished part of the specification and the open part are distinguish
 
 | Obligation | Evidence in version 3 | Later part |
 | --- | --- | --- |
-| FR-001 mathematical questions in the language | the 238 assertions of v3.114 | the 49 on lattices and forms in v4.47 |
+| FR-001 mathematical questions in the language | the 238 assertions of v3.115 | the 49 on lattices and forms in v4.46 |
 | FR-002 meaning does not depend on the implementation | `tests/additions/exchange/smith.cas` with its five manifests; every green row under `default`, `gap` and `mixed` | the same rows in versions 4 and 5 |
-| FR-009 growth in both directions | the nine additions of v3.117 | none |
+| FR-009 growth in both directions | the nine additions of v3.118 | none |
 | FR-012 universes and realization | the ordinary categories of versions 1 to 3 | T001 in v5.518 |
 | SC-004 connected computations and additions | `releases/notebook-v3.txt`, `audits/additions-v3.md` | none |
 | SC-005 invariance, correct primitive operations, composition | `tests/checked/CoreCorrectness.lean` proves safety, evaluation and preservation of the session for the evaluator itself; the suite tests the claims of the leaves | T003 in v5.518 |
-| SC-006 budgets | the time of `subspaces.kernel` below | the budget of the lifts in v4.47 |
+| SC-006 budgets | the time of `subspaces.kernel` below | the budget of the lifts in v4.46 |
 
 A time over its limit is repaired in the part that takes it, by a core or a leaf task, and the measurement is repeated. The limit does not change.
 
@@ -116,13 +116,13 @@ Budget: 1h
 Prerequisites: T056
 Paths: scripts/milestones/**
 Formal milestone: lean-categories 005 T391
-Leaves milestone: lean-cas-dsl-leaves 090 v3.116
+Leaves milestone: lean-cas-dsl-leaves 090 v3.117
 Requirements: FR-008, FR-010
 Catalogue items: none, infrastructure
 Proves: the notebook is executed again by one command
 
 ### Write
-Write `scripts/milestones/v3.118.txt` with the two commands `$ jupyter execute notebooks/research-session.ipynb` and `$ lake env lean --run tests/checked/FullExtensionAcceptance.lean trials`. Below each command stands its output.
+Write `scripts/milestones/v3.119.txt` with the two commands `$ jupyter execute notebooks/research-session.ipynb` and `$ lake env lean --run tests/checked/FullExtensionAcceptance.lean trials`. Below each command stands its output.
 
 ### Accept
-- `just test-milestone v3.118` ends with `milestone v3.118 holds`.
+- `just test-milestone v3.119` ends with `milestone v3.119 holds`.

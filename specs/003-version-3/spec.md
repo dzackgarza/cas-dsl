@@ -26,10 +26,10 @@ Further milestones have no catalogue categories:
 
 | Milestones | Mathematics |
 | --- | --- |
-| v3.111–v3.112 | Statements that recover symbolic answers: roots, factorizations, primality, power series. |
-| v3.113–v3.114 | The questions of the original acceptance corpus run as sealed statements. |
-| v3.115–v3.117 | One published set of revisions passes the baseline, and constructions contributed independently pass on it. |
-| v3.118 | A notebook evaluates sessions. |
+| v3.112–v3.113 | Statements that recover symbolic answers: roots, factorizations, primality, power series. |
+| v3.114–v3.115 | The questions of the original acceptance corpus run as sealed statements. |
+| v3.116–v3.118 | One published set of revisions passes the baseline, and constructions contributed independently pass on it. |
+| v3.119 | A notebook evaluates sessions. |
 
 ## Requirements
 

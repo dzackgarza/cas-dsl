@@ -8293,10 +8293,10 @@ Budget: 1h
     description = "Integrate Affine schemes with chosen equations; Sheaves of modules on schemes (2 of 2); Berkovich analytic spaces over a nonarchimedean field (2 of 4); and 2 more categories. Role: integration. Create the tag `suite-<content of tests/SUITE>` on the last commit of milestone v3.94a, push it, and continue when `pins/suites.tsv` of ai-review-ci has a row for it. Set the contract revision in `lakefile.lean` and `lake-manifest.json` and the leaves revision in `leaves.pin` to those published by milestone v3.94. Append to `tests/green.txt` every row of the suite that passes now and was not green. Append to `releases/v3.cells` each pair of obligation and region that the audit reports as covered and that passes. The leaves are used as published programs; their source is not read. Add or update in `README.md` the line of each category (`embedded-affine-schemes`, `embedded-projective-schemes`, `quasicoherent-sheaves`, `divisors-line-bundles` and `berkovich-spaces`) with its audit counts and one statement that a reader can run. Change nothing in `CasElaborator/`. Working rules: [docs/roles/integration.md](../../docs/roles/integration.md). Formal milestone: lean-categories 016 v3.94; Leaves milestone: lean-cas-dsl-leaves 095 v3.94."
     acceptance = "`just accept` ends `result: CONSISTENT`; `just audit --require releases/v3.cells` exits 0; `python3 scripts/check_frozen.py \"$(cat frozen.tag)\"` prints `frozen: no kernel change`."
 
-## Milestone v3.111: Infinite sets given by formulas, and metric spaces
+## Milestone v3.112: Infinite sets given by formulas, and metric spaces
 Deliverable: statements about infinite subsets of ℕ and ℤ, their Boolean operations, progressions, and finite metric spaces with exact distances run in the language.
 Inspect: run `just run tests/fixed/006-subobjects-sets/multiples.cas tests/fixed/083-metric-spaces/path-of-three-points.cas`; both files pass; change 12 to 24 in a copy of the first and see the outcome `false`.
-Acceptance: just test-milestone v3.111
+Acceptance: just test-milestone v3.112
 
 ### Unit 616: T247
 Paths: tests/fixed/**, tests/checked/Symbolic.lean, tests/expected.tsv, tests/sealed.sha256, tests/SUITE
@@ -8404,12 +8404,12 @@ Budget: 1h
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
     description = "Close the milestone on infinite sets and metric spaces. Role: integration. Agent: weaker. Proves: the milestone is one command. Full text: [records/V3-SYM.md](records/V3-SYM.md), section T362. Formal milestone: lean-categories 016 v3.94; Leaves milestone: lean-cas-dsl-leaves 095 v3.94."
-    acceptance = "- `just test-milestone v3.111` ends with `milestone v3.111 holds`."
+    acceptance = "- `just test-milestone v3.112` ends with `milestone v3.112 holds`."
 
-## Milestone v3.112: Exact roots, factorizations, primitives and power series
+## Milestone v3.113: Exact roots, factorizations, primitives and power series
 Deliverable: statements that recover exact radicals, roots, factorizations, primitives, Taylor coefficients and infinite formal sums run in the language.
 Inspect: run `just run tests/fixed/022-commutative-rings/one-polynomial-over-four-rings.cas tests/fixed/020-rings/geometric-series.cas`; both files pass; run `just run tests/fixed/001-sets/refused/constant-geometric-series.cas` and see `refused invalid`.
-Acceptance: just test-milestone v3.112
+Acceptance: just test-milestone v3.113
 
 ### Unit 625: T083
 Paths: lake-manifest.json, lakefile.lean, leaves.pin, tests/green.txt, releases/v3.cells
@@ -8493,12 +8493,12 @@ Budget: 1h
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
     description = "Close the milestone on roots, factorizations and series. Role: integration. Agent: weaker. Proves: the milestone is one command. Full text: [records/V3-SYM.md](records/V3-SYM.md), section T363. Formal milestone: lean-categories 016 v3.94; Leaves milestone: lean-cas-dsl-leaves 095 v3.94."
-    acceptance = "- `just test-milestone v3.112` ends with `milestone v3.112 holds`."
+    acceptance = "- `just test-milestone v3.113` ends with `milestone v3.113 holds`."
 
-## Milestone v3.113: The permanent questions of the original specification
+## Milestone v3.114: The permanent questions of the original specification
 Deliverable: 145 of the 153 permanent assertions hold in the language, sorted by mathematical area.
 Inspect: run `just run tests/acceptance/composed.cas tests/acceptance/linear_algebra.cas`; open `tests/acceptance/areas.tsv` for the list by area.
-Acceptance: just test-milestone v3.113
+Acceptance: just test-milestone v3.114
 
 ### Unit 632: T252
 Paths: tests/expected.tsv, tests/acceptance/areas.tsv, tests/sealed.sha256, tests/SUITE
@@ -8582,12 +8582,12 @@ Budget: 1h
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
     description = "Close the milestone on the permanent questions. Role: integration. Agent: weaker. Proves: 145 permanent assertions hold on one combination of revisions. Full text: [records/V3-ACC.md](records/V3-ACC.md), section T368. Formal milestone: lean-categories 016 v3.94; Leaves milestone: lean-cas-dsl-leaves 095 v3.94."
-    acceptance = "- `just test-milestone v3.113` ends with `milestone v3.113 holds`."
+    acceptance = "- `just test-milestone v3.114` ends with `milestone v3.114 holds`."
 
-## Milestone v3.114: The further questions and the connected computations
+## Milestone v3.115: The further questions and the connected computations
 Deliverable: 93 further assertions on orders, automorphisms, comparisons of structures, reindexing and finite fields hold, and the 17 assertions of the original notebook run in one session.
 Inspect: run `just run tests/session/connected/01-selected-arithmetic.cas tests/session/connected/04-presentation-transport.cas`; open `releases/v3-corpus.txt`.
-Acceptance: just test-milestone v3.114
+Acceptance: just test-milestone v3.115
 
 ### Unit 639: T053
 Paths: lake-manifest.json, lakefile.lean, leaves.pin, tests/green.txt, releases/v3.cells
@@ -8647,12 +8647,12 @@ Budget: 1h
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
     description = "Close the milestone on the further questions. Role: integration. Agent: weaker. Proves: the corpus is one command. Full text: [records/V3-ACC.md](records/V3-ACC.md), section T370. Formal milestone: lean-categories 016 v3.94; Leaves milestone: lean-cas-dsl-leaves 095 v3.94."
-    acceptance = "- `just test-milestone v3.114` ends with `milestone v3.114 holds`."
+    acceptance = "- `just test-milestone v3.115` ends with `milestone v3.115 holds`."
 
-## Milestone v3.115: The notebook plugin and one fixed baseline
+## Milestone v3.116: The notebook plugin and one fixed baseline
 Deliverable: A notebook cell is evaluated by the session of the kernel, and one set of revisions passes all questions, refusals, notebook runs and the audit.
 Inspect: `cat releases/baseline-v3.toml` prints the revisions; `lake env lean --run tests/checked/FullExtensionAcceptance.lean baseline v1.additional.arithmetic.integer` runs one question of the baseline.
-Acceptance: just test-milestone v3.115
+Acceptance: just test-milestone v3.116
 
 ### Unit 644: T253
 Paths: tests/notebook/**, tests/fixtures/**, tests/checked/FullExtensionAcceptance.lean, tests/additions/modes.tsv, tests/expected.tsv, tests/sealed.sha256, tests/SUITE
@@ -8724,9 +8724,9 @@ Budget: 1h
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
     description = "Close the milestone of the baseline. Role: integration. Agent: weaker. Proves: the baseline is run again by one command. Full text: [records/V3-BASE.md](records/V3-BASE.md), section T375. Formal milestone: lean-categories 016 v3.94; Leaves milestone: lean-cas-dsl-leaves 095 v3.94."
-    acceptance = "- `just test-milestone v3.115` ends with `milestone v3.115 holds`."
+    acceptance = "- `just test-milestone v3.116` ends with `milestone v3.116 holds`."
 
-## Milestone v3.116: The statements that the nine additions must satisfy
+## Milestone v3.117: The statements that the nine additions must satisfy
 Deliverable: The statements on nine additions of new mathematics, and on an exchanged implementation, are fixed after the baseline and before any implementation of them exists.
 Inspect: `just run tests/additions/quandles.cas` prints a line `gap` with the obligation and the region of the first statement; open `tests/additions/quandles.cas` for the statements on quandles.
 Acceptance: python3 scripts/check_corpus.py
@@ -8740,7 +8740,7 @@ Budget: 1h
     requirements = ["FR-009", "FR-015"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
-    description = "Set the formal revision of the nine additions. Role: integration. Agent: weaker. Proves: the additions arrive as rows of the registry and change nothing else. Full text: [records/V3-BASE.md](records/V3-BASE.md), section T376. Formal milestone: lean-categories 005 v3.110; Leaves milestone: lean-cas-dsl-leaves 095 v3.94."
+    description = "Set the formal revision of the nine additions. Role: integration. Agent: weaker. Proves: the additions arrive as rows of the registry and change nothing else. Full text: [records/V3-BASE.md](records/V3-BASE.md), section T376. Formal milestone: lean-categories 005 v3.111; Leaves milestone: lean-cas-dsl-leaves 095 v3.94."
     acceptance = "- `python3 scripts/check_frozen.py core-notebook` prints `frozen: no kernel change`.\n- `just accept` ends with `result: CONSISTENT`.\n- `git diff --name-only HEAD~1` lists the three paths of this task."
 
 ### Unit 651: T181
@@ -8752,7 +8752,7 @@ Budget: 4h
     requirements = ["FR-009", "FR-010", "SC-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
-    description = "State what the first five additions must satisfy. Role: test. Agent: weaker. Proves: the expected mathematics comes from the definitions and not from a program. Full text: [records/V3-BASE.md](records/V3-BASE.md), section T181. Formal milestone: lean-categories 005 v3.110; Leaves milestone: lean-cas-dsl-leaves 095 v3.94."
+    description = "State what the first five additions must satisfy. Role: test. Agent: weaker. Proves: the expected mathematics comes from the definitions and not from a program. Full text: [records/V3-BASE.md](records/V3-BASE.md), section T181. Formal milestone: lean-categories 005 v3.111; Leaves milestone: lean-cas-dsl-leaves 095 v3.94."
     acceptance = "- `python3 scripts/check_corpus.py` exits with status 0.\n- `lake env lean tests/checked/Additions.lean` exits with status 0 and prints nothing.\n- `lake env lean --run tests/checked/FullExtensionAcceptance.lean source-check new-construction` ends with `source-check: 1 ok`.\n- `lake exe cas-elaborator check tests/additions/quandles.cas tests/additions/commuting-pairs.cas tests/additions/heisenberg.cas tests/additions/central-involutions.cas tests/additions/square-comparisons.cas` prints five lines that begin with `checked`."
 
 ### Unit 652: T373
@@ -8764,7 +8764,7 @@ Budget: 4h
     requirements = ["FR-009", "FR-010", "SC-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
-    description = "State what the other four additions must satisfy. Role: test. Agent: weaker. Proves: some of the questions cannot be known before the baseline is fixed. Full text: [records/V3-BASE.md](records/V3-BASE.md), section T373. Formal milestone: lean-categories 005 v3.110; Leaves milestone: lean-cas-dsl-leaves 095 v3.94."
+    description = "State what the other four additions must satisfy. Role: test. Agent: weaker. Proves: some of the questions cannot be known before the baseline is fixed. Full text: [records/V3-BASE.md](records/V3-BASE.md), section T373. Formal milestone: lean-categories 005 v3.111; Leaves milestone: lean-cas-dsl-leaves 095 v3.94."
     acceptance = "- `python3 scripts/check_corpus.py` exits with status 0.\n- `lake env lean tests/checked/Additions.lean` exits with status 0 and prints nothing.\n- `head -3 tests/additions/chosen.cas | grep -c \"$(git rev-parse 'baseline-v3^{commit}' | cut -c1-8)\"` prints `1`.\n- `lake exe cas-elaborator check tests/additions/double-covers.cas tests/additions/root-two.cas tests/additions/family-index.cas tests/additions/lifts.cas tests/additions/chosen.cas` prints five lines that begin with `checked`."
 
 ### Unit 653: T374
@@ -8776,13 +8776,13 @@ Budget: 2.5h
     requirements = ["FR-002", "FR-009", "SC-004", "SC-005"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
-    description = "State what an exchange of implementations may change. Role: test. Agent: weaker. Proves: the meaning of a question does not depend on who computes it. Full text: [records/V3-BASE.md](records/V3-BASE.md), section T374. Formal milestone: lean-categories 005 v3.110; Leaves milestone: lean-cas-dsl-leaves 095 v3.94."
+    description = "State what an exchange of implementations may change. Role: test. Agent: weaker. Proves: the meaning of a question does not depend on who computes it. Full text: [records/V3-BASE.md](records/V3-BASE.md), section T374. Formal milestone: lean-categories 005 v3.111; Leaves milestone: lean-cas-dsl-leaves 095 v3.94."
     acceptance = "- `python3 scripts/check_corpus.py` exits with status 0.\n- `grep -c 'exchange/smith.cas' tests/expected.tsv` prints `5`.\n- `python3 -c \"import json;[json.load(open('tests/fixtures/additions-'+n+'.json')) for n in ('replacement','both','both-reversed','none')]\"` exits with status 0."
 
-## Milestone v3.117: Nine independent additions on the unchanged baseline
+## Milestone v3.118: Nine independent additions on the unchanged baseline
 Deliverable: Nine additions of new mathematics and an exchanged implementation pass statements that were fixed after the baseline, with no change of an old file.
 Inspect: open `audits/additions-v3.md`; run `just run tests/additions/quandles.cas tests/additions/heisenberg.cas`.
-Acceptance: just test-milestone v3.117
+Acceptance: just test-milestone v3.118
 
 ### Unit 654: T177
 Paths: leaves.pin, tests/green.txt, releases/v3.cells, audits/additions-v3.md
@@ -8793,7 +8793,7 @@ Budget: 4h
     requirements = ["FR-002", "FR-009", "SC-004", "SC-005"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
-    description = "Run the nine additions and the exchange against the baseline. Role: integration. Agent: weaker. Proves: new mathematics and new implementations reach old users without a change of the old parts. Full text: [records/V3-BASE.md](records/V3-BASE.md), section T177. Formal milestone: lean-categories 005 v3.110; Leaves milestone: lean-cas-dsl-leaves 090 v3.116."
+    description = "Run the nine additions and the exchange against the baseline. Role: integration. Agent: weaker. Proves: new mathematics and new implementations reach old users without a change of the old parts. Full text: [records/V3-BASE.md](records/V3-BASE.md), section T177. Formal milestone: lean-categories 005 v3.111; Leaves milestone: lean-cas-dsl-leaves 090 v3.117."
     acceptance = "- `lake env lean --run tests/checked/FullExtensionAcceptance.lean trials` ends with `trials: <n> ok`, where n is the number of rows of the mode.\n- `python3 scripts/check_frozen.py core-notebook` prints `frozen: no kernel change`.\n- `just accept` ends with `result: CONSISTENT`.\n- `sed -n 2p audits/additions-v3.md` prints `result: passed`."
 
 ### Unit 655: T377
@@ -8805,13 +8805,13 @@ Budget: 1h
     requirements = ["FR-009", "FR-010"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
-    description = "Close the milestone on the nine additions. Role: integration. Agent: weaker. Proves: the additions are run again by one command. Full text: [records/V3-BASE.md](records/V3-BASE.md), section T377. Formal milestone: lean-categories 005 v3.110; Leaves milestone: lean-cas-dsl-leaves 090 v3.116."
-    acceptance = "- `just test-milestone v3.117` ends with `milestone v3.117 holds`."
+    description = "Close the milestone on the nine additions. Role: integration. Agent: weaker. Proves: the additions are run again by one command. Full text: [records/V3-BASE.md](records/V3-BASE.md), section T377. Formal milestone: lean-categories 005 v3.111; Leaves milestone: lean-cas-dsl-leaves 090 v3.117."
+    acceptance = "- `just test-milestone v3.118` ends with `milestone v3.118 holds`."
 
-## Milestone v3.118: Connected computations in the installed notebook
+## Milestone v3.119: Connected computations in the installed notebook
 Deliverable: A notebook of nine cells runs in the installed program; later cells use the results of earlier ones, and a restart or a failure never mixes two sessions.
 Inspect: open `notebooks/research-session.ipynb` in Jupyter and run all cells; `cat releases/notebook-v3.txt` shows the recorded run.
-Acceptance: just test-milestone v3.118
+Acceptance: just test-milestone v3.119
 
 ### Unit 656: T254
 Paths: notebooks/research-session.ipynb, tests/notebook/**, tests/expected.tsv, tests/sealed.sha256, tests/SUITE
@@ -8822,7 +8822,7 @@ Budget: 2.5h
     requirements = ["FR-007", "FR-008", "SC-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
-    description = "Seal the notebook and the controls of its session. Role: test. Agent: weaker. Proves: what a user sees in the notebook is fixed before it is run. Full text: [records/V3-NB.md](records/V3-NB.md), section T254. Formal milestone: lean-categories 005 v3.110; Leaves milestone: lean-cas-dsl-leaves 090 v3.116."
+    description = "Seal the notebook and the controls of its session. Role: test. Agent: weaker. Proves: what a user sees in the notebook is fixed before it is run. Full text: [records/V3-NB.md](records/V3-NB.md), section T254. Formal milestone: lean-categories 005 v3.111; Leaves milestone: lean-cas-dsl-leaves 090 v3.117."
     acceptance = "- `python3 -c \"import json;d=json.load(open('notebooks/research-session.ipynb'));c=[x for x in d['cells'] if x['cell_type']=='code'];print(len(c),sum(len(x['outputs']) for x in c),sum(''.join(x['source']).count('\\\\ntest ')+''.join(x['source']).startswith('test ') for x in c[:6]))\"` prints `9 0 17`.\n- `python3 scripts/check_corpus.py` exits with status 0."
 
 ### Unit 657: T055
@@ -8834,7 +8834,7 @@ Budget: 4h
     requirements = ["FR-008", "FR-009", "SC-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
-    description = "Run the notebook through the installed program. Role: integration. Agent: weaker. Proves: the same session serves files, the notebook and later the Python client. Full text: [records/V3-NB.md](records/V3-NB.md), section T055. Formal milestone: lean-categories 005 v3.110; Leaves milestone: lean-cas-dsl-leaves 090 v3.116."
+    description = "Run the notebook through the installed program. Role: integration. Agent: weaker. Proves: the same session serves files, the notebook and later the Python client. Full text: [records/V3-NB.md](records/V3-NB.md), section T055. Formal milestone: lean-categories 005 v3.111; Leaves milestone: lean-cas-dsl-leaves 090 v3.117."
     acceptance = "- `grep -c '^v1\\..*holds$' releases/notebook-v3.txt` prints `17`.\n- `grep -c '^control .* ok$' releases/notebook-v3.txt` prints `6`.\n- `python3 scripts/check_frozen.py core-notebook` prints `frozen: no kernel change`."
 
 ### Unit 658: T056
@@ -8846,7 +8846,7 @@ Budget: 3.5h
     requirements = ["FR-001", "FR-002", "FR-012", "SC-005", "SC-006"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
-    description = "Measure the budgets and record the state of the obligations. Role: integration. Agent: weaker. Proves: the finished part of the specification and the open part are distinguished in public. Full text: [records/V3-NB.md](records/V3-NB.md), section T056. Formal milestone: lean-categories 005 v3.110; Leaves milestone: lean-cas-dsl-leaves 090 v3.116."
+    description = "Measure the budgets and record the state of the obligations. Role: integration. Agent: weaker. Proves: the finished part of the specification and the open part are distinguished in public. Full text: [records/V3-NB.md](records/V3-NB.md), section T056. Formal milestone: lean-categories 005 v3.111; Leaves milestone: lean-cas-dsl-leaves 090 v3.117."
     acceptance = "- `lake env lean --run tests/checked/FullExtensionAcceptance.lean` exits with status 0 and prints four lines that end with `ok` and begin with `baseline:`, `source-check:`, `new-construction:` and `trials:`.\n- `ls releases/timing/v3-kernel-*.json | wc -l` prints `3`, and each file has a total of less than 60 seconds.\n- `just accept` ends with `result: CONSISTENT`."
 
 ### Unit 659: T378
@@ -8858,8 +8858,8 @@ Budget: 1h
     requirements = ["FR-008", "FR-010"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
-    description = "Close the milestone of the notebook. Role: integration. Agent: weaker. Proves: the notebook is executed again by one command. Full text: [records/V3-NB.md](records/V3-NB.md), section T378. Formal milestone: lean-categories 005 v3.110; Leaves milestone: lean-cas-dsl-leaves 090 v3.116."
-    acceptance = "- `just test-milestone v3.118` ends with `milestone v3.118 holds`."
+    description = "Close the milestone of the notebook. Role: integration. Agent: weaker. Proves: the notebook is executed again by one command. Full text: [records/V3-NB.md](records/V3-NB.md), section T378. Formal milestone: lean-categories 005 v3.111; Leaves milestone: lean-cas-dsl-leaves 090 v3.117."
+    acceptance = "- `just test-milestone v3.119` ends with `milestone v3.119 holds`."
 
 ### Unit 660: T30590
 Paths: releases/v3.toml, releases/v3.cells, README.md

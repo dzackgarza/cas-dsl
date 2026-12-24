@@ -10,7 +10,7 @@ v2.8	V2-M00	20	Every row carries its meaning and is checked at registration	33	-
 v2.9	V2-M00	21	Constructors, families, operations and methods are typed	31	-	005 v2.9 (8)	-	-	-	-	-	0
 v2.10	V2-M00	30	Timing records of every run of this repository	12	-	010 v2.10 (5)	-	-	-	-	-	0
 v2.11	V2-M00	31	A resident Lean process for the finite core	10	-	010 v2.11 (3)	-	-	-	-	-	0
-v2.12	V2-M00	32	Measured feedback on an edit of the finite core	6	-	010 v2.12 (2)	-	-	-	-	-	0
+v2.12	V2-M00	32	Measured feedback on an edit of the finite core	6	-	010 v2.12a (1); 010 v2.12b (1)	-	-	-	-	-	0
 v2.13	V2-M00	40	Timing records of every run of this repository	16	-	-	001 v2.13 (6)	-	-	-	-	0
 v2.14	V2-M00	41	The remaining services of the protocol	29	-	-	001 v2.14 (9)	-	-	-	-	0
 v2.15	V2-M00	42	Public documents, helpers for authors and the published revision	16	-	-	001 v2.15 (6)	-	-	-	-	0
@@ -24,8 +24,8 @@ v2.22	V2-INP	1	Numerals, literals and written forms have one registered meaning	
 v2.23	V2-INP	2	Opposites, slices, readings, binders and refinements are declared data	35	-	001 v2.23 (10)	-	-	-	-	-	0
 v2.24	V2-INP	3	Chosen generators, bases and orders are kept as chosen	26	-	001 v2.24 (7)	-	-	-	-	-	0
 v2.25	V2-INP	4	Adjunctions, localizations, free algebras and two worked examples	41	-	005 v2.25 (11)	-	-	-	-	-	0
-v2.26	V2-INP	5	Predicates on finite sets, finite folds and greatest common divisors	36	-	005 v2.26 (10)	-	-	-	-	-	0
-v2.27	V2-INP	6	Categories with chosen data and the functors that forget the choice	16	-	010 v2.27 (7)	-	-	-	-	-	0
+v2.26	V2-INP	5	Predicates on finite sets	11	-	005 v2.26 (3)	-	-	-	-	-	0
+v2.27	V2-INP	6	Finite folds and greatest common divisors	25	-	005 v2.27 (7)	-	-	-	-	-	0
 v2.28	V2-SETS-A	F1	The category of monomorphisms and the slices of sets	9	-	005 v2.28 (3)	-	-	-	-	-	0
 v2.29	V2-SETS-A	F2	Finite limits, colimits and images of sets with their mediators	19	-	001 v2.29 (5)	-	-	-	-	-	0
 v2.30	V2-SETS-A	1	Sets (1 of 6)	37.75	002 v2.30a (5); 002 v2.30b (1)	015 v2.30 (5)	006 v2.30 (3)	094 v2.30 (5)	-	-	001-sets	19
@@ -104,7 +104,8 @@ v2.102	V2-MOD-C	10	Integral domains (1 of 2); GCD domains (1 of 2); Matrices ove
 v2.103	V2-MOD-C	11	Euclidean domains with chosen function and division (1 of 2); Unique factorisation domains (1 of 2); Fields (4 of 6)	25.25	002 v2.103a (4); 002 v2.103b (1)	015 v2.103 (4)	006 v2.103 (4)	094 v2.103 (5)	-	-	euclidean-domains-with-function unique-factorization-domains 023-fields	12
 v2.104	V2-MOD-C	12	The integers and their residue rings (2 of 4); Finite fields (1 of 2)	43.5	002 v2.104a (5); 002 v2.104b (1)	015 v2.104 (6)	006 v2.104 (4)	094 v2.104 (6)	-	-	integer-ring finite-fields	21
 v2.105	V2-MOD-C	13	The integers and their residue rings (3 of 4); Polynomial rings with chosen variables (3 of 5)	18	002 v2.105a (7); 002 v2.105b (1)	015 v2.105 (2)	006 v2.105 (3)	094 v2.105 (3)	-	-	integer-ring polynomial-rings	4
-v2.106	V2-ALGCAT	1	Modules with a chosen free and torsion part	36	002 v2.106 (1)	009 v2.106 (11)	-	-	-	-	-	0
+v2.106	V2-ALGCAT	1	Modules with a chosen free and torsion part	35	-	009 v2.106 (11)	-	-	-	-	-	0
+v2.107	V2-ALGCAT	2	Categories with chosen data and the functors that forget the choice	15	002 v2.107 (1)	010 v2.107 (6)	-	-	-	-	-	0
 v3.1	V3-INP	1	Approximation, radicals, factorization and series	38	-	001 v3.1 (11)	-	-	-	-	-	0
 v3.2	V3-INP	2	Linear maps from formulas, cyclic modules and principal ideals	25	-	001 v3.2 (8)	-	-	-	-	-	0
 v3.3	V3-SET	1	Infinite sets (1 of 2); Subquotients of sets; Sets with a chosen retraction (1 of 2)	34.5	003 v3.3a (6); 003 v3.3b (1)	016 v3.3 (6)	007 v3.3 (4)	095 v3.3 (5)	-	-	infinite-sets subquotients-sets retracts-sets	17
@@ -212,65 +213,66 @@ v3.104	V3-SCH	10	Stable pairs, the KSBA moduli stack and the Coble pair	41	-	007
 v3.105	V3-SCH	11	Stable graphs and the moduli stack of stable curves	29	-	007 v3.105 (8)	-	-	-	-	-	0
 v3.106	V3-SCH	12	Catalogue rows and complete checks of the scheme categories	31	-	007 v3.106 (17)	-	-	-	-	-	0
 v3.107	V3-ALGCAT	1	Complete registry of the algebraic categories	6	-	009 v3.107 (2)	-	-	-	-	-	0
-v3.108	V3-REL	1	Export, documentation and releases	23	-	005 v3.108 (7)	-	-	-	-	-	0
-v3.109	V3-REL	2	Five independent additions to the registry	33	-	005 v3.109 (10)	-	-	-	-	-	0
-v3.110	V3-REL	3	Four independent families and the joint release	31	-	005 v3.110 (10)	-	-	-	-	-	0
-v3.111	V3-SYM	1	Infinite sets given by formulas, and metric spaces	18.5	003 v3.111 (9)	-	-	-	-	-	-	0
-v3.112	V3-SYM	2	Exact roots, factorizations, primitives and power series	15	003 v3.112 (7)	-	-	-	-	-	-	0
-v3.113	V3-ACC	1	The permanent questions of the original specification	16	003 v3.113 (7)	-	-	-	-	-	-	0
-v3.114	V3-ACC	2	The further questions and the connected computations	12.5	003 v3.114 (5)	-	-	-	-	-	-	0
-v3.115	V3-BASE	1	The notebook plugin and one fixed baseline	18	003 v3.115 (6)	-	-	-	-	-	-	0
-v3.116	V3-BASE	2	The statements that the nine additions must satisfy	24	003 v3.116 (4)	-	007 v3.116 (1)	090 v3.116 (4)	-	-	-	0
-v3.117	V3-BASE	3	Nine independent additions on the unchanged baseline	5	003 v3.117 (2)	-	-	-	-	-	-	0
-v3.118	V3-NB	1	Connected computations in the installed notebook	12	003 v3.118 (5)	-	-	-	-	-	-	0
+v3.108	V3-ALGCAT	2	Sets, well-ordered sets and ordinals	2	-	010 v3.108 (1)	-	-	-	-	-	0
+v3.109	V3-REL	1	Export, documentation and releases	23	-	005 v3.109 (7)	-	-	-	-	-	0
+v3.110	V3-REL	2	Five independent additions to the registry	33	-	005 v3.110 (10)	-	-	-	-	-	0
+v3.111	V3-REL	3	Four independent families and the joint release	31	-	005 v3.111 (10)	-	-	-	-	-	0
+v3.112	V3-SYM	1	Infinite sets given by formulas, and metric spaces	18.5	003 v3.112 (9)	-	-	-	-	-	-	0
+v3.113	V3-SYM	2	Exact roots, factorizations, primitives and power series	15	003 v3.113 (7)	-	-	-	-	-	-	0
+v3.114	V3-ACC	1	The permanent questions of the original specification	16	003 v3.114 (7)	-	-	-	-	-	-	0
+v3.115	V3-ACC	2	The further questions and the connected computations	12.5	003 v3.115 (5)	-	-	-	-	-	-	0
+v3.116	V3-BASE	1	The notebook plugin and one fixed baseline	18	003 v3.116 (6)	-	-	-	-	-	-	0
+v3.117	V3-BASE	2	The statements that the nine additions must satisfy	24	003 v3.117 (4)	-	007 v3.117 (1)	090 v3.117 (4)	-	-	-	0
+v3.118	V3-BASE	3	Nine independent additions on the unchanged baseline	5	003 v3.118 (2)	-	-	-	-	-	-	0
+v3.119	V3-NB	1	Connected computations in the installed notebook	12	003 v3.119 (5)	-	-	-	-	-	-	0
 v4.1	V4-FORM-A	F1	Every category of forms and lattices reaches sets	24	-	001 v4.1 (9)	-	-	-	-	-	0
-v4.2	V4-FORM-A	F2	Bilinear modules and their Gram matrices	3	-	010 v4.2 (1)	-	-	-	-	-	0
-v4.3	V4-FORM-A	1	Bilinear forms with variable value module (1 of 2)	43.5	004 v4.3a (5); 004 v4.3b (1)	017 v4.3 (6)	008 v4.3 (3)	096 v4.3 (5)	-	-	031-bil-wform	22
-v4.4	V4-FORM-A	2	Bilinear forms with variable value module (2 of 2); Bilinear forms with fixed value module (1 of 2)	41.75	004 v4.4a (6); 004 v4.4b (1)	017 v4.4 (7)	008 v4.4 (4)	096 v4.4 (5)	-	-	031-bil-wform 032-bilin-module	22
-v4.5	V4-FORM-A	3	Bilinear forms with fixed value module (2 of 2)	42.25	004 v4.5a (5); 004 v4.5b (1)	017 v4.5 (6)	008 v4.5 (3)	096 v4.5 (5)	-	-	032-bilin-module	22
-v4.6	V4-FORM-A	4	Arrows of fixed-value bilinear forms; Sesquilinear and hermitian forms over rings with involution (1 of 2)	41	004 v4.6a (9); 004 v4.6b (1)	017 v4.6 (7)	008 v4.6 (3)	096 v4.6 (4)	-	-	033-arrows-bilin-module sesquilinear-forms	20
-v4.7	V4-FORM-A	5	Modules with alternating forms (1 of 2)	13.75	004 v4.7a (2); 004 v4.7b (1)	017 v4.7 (2)	008 v4.7 (2)	096 v4.7 (2)	-	-	symplectic-modules	6
-v4.8	V4-FORM-A	6	Quadratic modules with values in a module (1 of 2)	41.5	004 v4.8a (5); 004 v4.8b (1)	017 v4.8 (6)	008 v4.8 (4)	096 v4.8 (6)	-	-	quadratic-modules	19
-v4.9	V4-FORM-A	7	Nondegenerate quadratic spaces over fields (1 of 2); Quadratic modules with values in a module (2 of 2)	31	004 v4.9a (5); 004 v4.9b (1)	017 v4.9 (6)	008 v4.9 (4)	096 v4.9 (5)	-	-	quadratic-spaces quadratic-modules	15
-v4.10	V4-FORM-A	8	Quadratic forms in chosen variables (1 of 2); Matrices over a ring R (6 of 6)	39.75	004 v4.10a (6); 004 v4.10b (1)	017 v4.10 (6)	008 v4.10 (3)	096 v4.10 (4)	-	-	based-quadratic-modules matrices-r	25
-v4.11	V4-FORM-A	9	Sums of squares (1 of 2)	7	004 v4.11a (2); 004 v4.11b (1)	017 v4.11 (1)	008 v4.11 (2)	096 v4.11 (2)	-	-	sums-of-squares	2
-v4.12	V4-LAT	1	Correlation maps, perfection, integrality and coordinate presentations of formed modules	33	-	003 v4.12 (10)	-	-	-	-	-	0
-v4.13	V4-LAT	2	Determinant lines, Steinitz classes, ideal duals and discriminant forms	32	-	003 v4.13 (10)	-	-	-	-	-	0
-v4.14	V4-LAT	3	Primitive embeddings, gluing and equivariant lattices	22	-	003 v4.14 (7)	-	-	-	-	-	0
-v4.15	V4-LAT	4	Published W-valued forms: BilWForm versions 0 and 1	31	-	003 v4.15 (9)	-	-	-	-	-	0
-v4.16	V4-LAT	5	Published fixed-value formed modules: BilinModule versions 0–2	33	-	003 v4.16 (9)	-	-	-	-	-	0
-v4.17	V4-LAT	6	Published arrows of formed modules: Arr(BilinModule) versions 0–2	33	-	003 v4.17 (9)	-	-	-	-	-	0
-v4.18	V4-LAT	7	Published integral lattices: IntegralLattice versions 0–2	33	-	003 v4.18 (9)	-	-	-	-	-	0
-v4.19	V4-LAT	8	Published subobjects of formed modules: Subobjects(BilinModule) versions 0–2	33	-	003 v4.19 (9)	-	-	-	-	-	0
-v4.20	V4-ARI	1	Places, completions and adelic lattices over an arithmetic base	21.5	-	003 v4.20 (8)	-	-	-	-	-	0
-v4.21	V4-ARI	2	Hilbert symbols, Hasse invariants and the Hasse–Minkowski theorem over ℚ	19	-	003 v4.21 (5)	-	-	-	-	-	0
-v4.22	V4-ARI	3	Spinor norms, the orthogonal subgroup tower and genera	27.5	-	003 v4.22 (10)	-	-	-	-	-	0
-v4.23	V4-ARI	4	Jordan decompositions, dyadic invariants and Milgram's formula	23.5	-	003 v4.23 (7)	-	-	-	-	-	0
-v4.24	V4-ARI	5	Signatures, reflections, named lattices and real realizations	26	-	003 v4.24 (9)	-	-	-	-	-	0
-v4.25	V4-ARI	6	Hodge structures, complex tori and period domains	30	-	003 v4.25 (9)	-	-	-	-	-	0
-v4.26	V4-ARI	7	Definite genera: class sets, masses, theta series and ADE lattices	19	-	003 v4.26 (6)	-	-	-	-	-	0
-v4.27	V4-ARI	8	Indefinite lattices: isotropy, strong approximation, Eichler's criterion and infinite orthogonal groups	24	-	003 v4.27 (7)	-	-	-	-	-	0
-v4.28	V4-ARI	9	Nikulin's existence, uniqueness and surjectivity theorems	20	-	003 v4.28 (5)	-	-	-	-	-	0
-v4.29	V4-ARI	10	The Siegel mass formula	30	-	003 v4.29 (8)	-	-	-	-	-	0
-v4.30	V4-ARI	11	Theta-series modularity and the feature gate	15	-	003 v4.30 (5)	-	-	-	-	-	0
-v4.31	V4-FORM-B	1	Subobjects of fixed-value bilinear forms; Convex polyhedra over ordered fields (1 of 2)	25.25	004 v4.31a (5); 004 v4.31b (1)	017 v4.31 (4)	008 v4.31 (3)	096 v4.31 (4)	-	-	050-subobjects-bilin-module convex-polyhedra	12
-v4.32	V4-FORM-B	2	Lattices in a quadratic space (1 of 2)	40.5	004 v4.32a (4); 004 v4.32b (1)	017 v4.32 (6)	008 v4.32 (3)	096 v4.32 (5)	-	-	rational-lattices	18
-v4.33	V4-FORM-B	3	Torsion bilinear and quadratic modules (1 of 3)	28.25	004 v4.33a (3); 004 v4.33b (1)	017 v4.33 (4)	008 v4.33 (3)	096 v4.33 (4)	-	-	finite-quadratic-modules	12
-v4.34	V4-FORM-B	4	Integral lattices over a domain (1 of 4)	37.75	004 v4.34a (5); 004 v4.34b (1)	017 v4.34 (5)	008 v4.34 (3)	096 v4.34 (5)	-	-	034-integral-lattice	20
-v4.35	V4-FORM-B	5	Integral lattices over a domain (2 of 4)	40	004 v4.35a (5); 004 v4.35b (1)	017 v4.35 (5)	008 v4.35 (3)	096 v4.35 (5)	-	-	034-integral-lattice	22
-v4.36	V4-FORM-B	6	Integral lattices over a domain (3 of 4); Lattices in a quadratic space (2 of 2); Nondegenerate quadratic spaces over fields (2 of 2)	38.5	004 v4.36a (7); 004 v4.36b (1)	017 v4.36 (6)	008 v4.36 (5)	096 v4.36 (6)	-	-	034-integral-lattice rational-lattices quadratic-spaces	22
-v4.37	V4-FORM-B	7	Lattices over complete discrete valuation rings and their adelic products; Torsion bilinear and quadratic modules (2 of 3)	42.5	004 v4.37a (5); 004 v4.37b (1)	017 v4.37 (6)	008 v4.37 (4)	096 v4.37 (6)	-	-	local-lattices finite-quadratic-modules	20
-v4.38	V4-FORM-B	8	Genera and spinor genera of lattices (1 of 2); Torsion bilinear and quadratic modules (3 of 3)	35.75	004 v4.38a (5); 004 v4.38b (1)	017 v4.38 (5)	008 v4.38 (4)	096 v4.38 (6)	-	-	lattice-genera finite-quadratic-modules	18
-v4.39	V4-FORM-B	9	Integral lattices with a chosen ordered basis (1 of 2)	30.25	004 v4.39a (4); 004 v4.39b (1)	017 v4.39 (5)	008 v4.39 (3)	096 v4.39 (4)	-	-	based-lattices	16
-v4.40	V4-FORM-B	10	Positive definite lattices (1 of 2)	36.75	004 v4.40a (5); 004 v4.40b (1)	017 v4.40 (5)	008 v4.40 (3)	096 v4.40 (5)	-	-	definite-lattices	19
-v4.41	V4-FORM-B	11	Integral lattices over a domain (4 of 4); Integral lattices with a chosen ordered basis (2 of 2); Genera and spinor genera of lattices (2 of 2); and 2 more categories	41.5	004 v4.41a (8); 004 v4.41b (1)	017 v4.41 (7)	008 v4.41 (6)	096 v4.41 (7)	-	-	034-integral-lattice based-lattices lattice-genera definite-lattices based-quadratic-modules	20
-v4.42	V4-FORM-B	12	Integral binary quadratic forms; Continued fractions (2 of 2); Real and complex numbers given by approximation procedures (2 of 2)	32.5	004 v4.42a (6); 004 v4.42b (1)	017 v4.42 (6)	008 v4.42 (5)	096 v4.42 (6)	-	-	binary-quadratic-forms continued-fractions effective-reals	15
-v4.43	V4-FORM-B	13	Lattices with a group action	24.75	004 v4.43a (3); 004 v4.43b (1)	017 v4.43 (4)	008 v4.43 (2)	096 v4.43 (3)	-	-	equivariant-lattices	12
-v4.44	V4-FORM-B	14	Hyperbolic spaces (1 of 2); Rational polyhedral cones in lattices (2 of 3)	37.5	004 v4.44a (5); 004 v4.44b (1)	017 v4.44 (5)	008 v4.44 (4)	096 v4.44 (6)	-	-	hyperbolic-spaces rational-cones	16
-v4.45	V4-FORM-B	15	Lattices of signature and reflective geometry (1 of 2); Sesquilinear and hermitian forms over rings with involution (2 of 2)	38.25	004 v4.45a (5); 004 v4.45b (1)	017 v4.45 (6)	008 v4.45 (4)	096 v4.45 (6)	-	-	lorentzian-lattices sesquilinear-forms	19
-v4.46	V4-FORM-B	16	Modules with alternating forms (2 of 2)	13.75	004 v4.46a (7); 004 v4.46b (1)	017 v4.46 (1)	008 v4.46 (2)	096 v4.46 (2)	-	-	symplectic-modules	1
-v4.47	V4-RES-A	1	Groups, discriminants, algebras and affine families from research	26.5	004 v4.47 (10)	-	-	-	-	-	-	0
-v4.48	V4-RES-A	2	The exact computations behind the corrected geometry	21	004 v4.48 (7)	-	-	-	-	-	-	0
+v4.2	V4-FORM-A	1	Bilinear forms with variable value module (1 of 2)	43.5	004 v4.2a (5); 004 v4.2b (1)	017 v4.2 (6)	008 v4.2 (3)	096 v4.2 (5)	-	-	031-bil-wform	22
+v4.3	V4-FORM-A	2	Bilinear forms with variable value module (2 of 2); Bilinear forms with fixed value module (1 of 2)	41.75	004 v4.3a (6); 004 v4.3b (1)	017 v4.3 (7)	008 v4.3 (4)	096 v4.3 (5)	-	-	031-bil-wform 032-bilin-module	22
+v4.4	V4-FORM-A	3	Bilinear forms with fixed value module (2 of 2)	42.25	004 v4.4a (5); 004 v4.4b (1)	017 v4.4 (6)	008 v4.4 (3)	096 v4.4 (5)	-	-	032-bilin-module	22
+v4.5	V4-FORM-A	4	Arrows of fixed-value bilinear forms; Sesquilinear and hermitian forms over rings with involution (1 of 2)	41	004 v4.5a (9); 004 v4.5b (1)	017 v4.5 (7)	008 v4.5 (3)	096 v4.5 (4)	-	-	033-arrows-bilin-module sesquilinear-forms	20
+v4.6	V4-FORM-A	5	Modules with alternating forms (1 of 2)	13.75	004 v4.6a (2); 004 v4.6b (1)	017 v4.6 (2)	008 v4.6 (2)	096 v4.6 (2)	-	-	symplectic-modules	6
+v4.7	V4-FORM-A	6	Quadratic modules with values in a module (1 of 2)	41.5	004 v4.7a (5); 004 v4.7b (1)	017 v4.7 (6)	008 v4.7 (4)	096 v4.7 (6)	-	-	quadratic-modules	19
+v4.8	V4-FORM-A	7	Nondegenerate quadratic spaces over fields (1 of 2); Quadratic modules with values in a module (2 of 2)	31	004 v4.8a (5); 004 v4.8b (1)	017 v4.8 (6)	008 v4.8 (4)	096 v4.8 (5)	-	-	quadratic-spaces quadratic-modules	15
+v4.9	V4-FORM-A	8	Quadratic forms in chosen variables (1 of 2); Matrices over a ring R (6 of 6)	39.75	004 v4.9a (6); 004 v4.9b (1)	017 v4.9 (6)	008 v4.9 (3)	096 v4.9 (4)	-	-	based-quadratic-modules matrices-r	25
+v4.10	V4-FORM-A	9	Sums of squares (1 of 2)	7	004 v4.10a (2); 004 v4.10b (1)	017 v4.10 (1)	008 v4.10 (2)	096 v4.10 (2)	-	-	sums-of-squares	2
+v4.11	V4-LAT	1	Correlation maps, perfection, integrality and coordinate presentations of formed modules	33	-	003 v4.11 (10)	-	-	-	-	-	0
+v4.12	V4-LAT	2	Determinant lines, Steinitz classes, ideal duals and discriminant forms	32	-	003 v4.12 (10)	-	-	-	-	-	0
+v4.13	V4-LAT	3	Primitive embeddings, gluing and equivariant lattices	22	-	003 v4.13 (7)	-	-	-	-	-	0
+v4.14	V4-LAT	4	Published W-valued forms: BilWForm versions 0 and 1	31	-	003 v4.14 (9)	-	-	-	-	-	0
+v4.15	V4-LAT	5	Published fixed-value formed modules: BilinModule versions 0–2	33	-	003 v4.15 (9)	-	-	-	-	-	0
+v4.16	V4-LAT	6	Published arrows of formed modules: Arr(BilinModule) versions 0–2	33	-	003 v4.16 (9)	-	-	-	-	-	0
+v4.17	V4-LAT	7	Published integral lattices: IntegralLattice versions 0–2	33	-	003 v4.17 (9)	-	-	-	-	-	0
+v4.18	V4-LAT	8	Published subobjects of formed modules: Subobjects(BilinModule) versions 0–2	33	-	003 v4.18 (9)	-	-	-	-	-	0
+v4.19	V4-ARI	1	Places, completions and adelic lattices over an arithmetic base	21.5	-	003 v4.19 (8)	-	-	-	-	-	0
+v4.20	V4-ARI	2	Hilbert symbols, Hasse invariants and the Hasse–Minkowski theorem over ℚ	19	-	003 v4.20 (5)	-	-	-	-	-	0
+v4.21	V4-ARI	3	Spinor norms, the orthogonal subgroup tower and genera	27.5	-	003 v4.21 (10)	-	-	-	-	-	0
+v4.22	V4-ARI	4	Jordan decompositions, dyadic invariants and Milgram's formula	23.5	-	003 v4.22 (7)	-	-	-	-	-	0
+v4.23	V4-ARI	5	Signatures, reflections, named lattices and real realizations	26	-	003 v4.23 (9)	-	-	-	-	-	0
+v4.24	V4-ARI	6	Hodge structures, complex tori and period domains	30	-	003 v4.24 (9)	-	-	-	-	-	0
+v4.25	V4-ARI	7	Definite genera: class sets, masses, theta series and ADE lattices	19	-	003 v4.25 (6)	-	-	-	-	-	0
+v4.26	V4-ARI	8	Indefinite lattices: isotropy, strong approximation, Eichler's criterion and infinite orthogonal groups	24	-	003 v4.26 (7)	-	-	-	-	-	0
+v4.27	V4-ARI	9	Nikulin's existence, uniqueness and surjectivity theorems	20	-	003 v4.27 (5)	-	-	-	-	-	0
+v4.28	V4-ARI	10	The Siegel mass formula	30	-	003 v4.28 (8)	-	-	-	-	-	0
+v4.29	V4-ARI	11	Theta-series modularity and the feature gate	15	-	003 v4.29 (5)	-	-	-	-	-	0
+v4.30	V4-FORM-B	1	Subobjects of fixed-value bilinear forms; Convex polyhedra over ordered fields (1 of 2)	25.25	004 v4.30a (5); 004 v4.30b (1)	017 v4.30 (4)	008 v4.30 (3)	096 v4.30 (4)	-	-	050-subobjects-bilin-module convex-polyhedra	12
+v4.31	V4-FORM-B	2	Lattices in a quadratic space (1 of 2)	40.5	004 v4.31a (4); 004 v4.31b (1)	017 v4.31 (6)	008 v4.31 (3)	096 v4.31 (5)	-	-	rational-lattices	18
+v4.32	V4-FORM-B	3	Torsion bilinear and quadratic modules (1 of 3)	28.25	004 v4.32a (3); 004 v4.32b (1)	017 v4.32 (4)	008 v4.32 (3)	096 v4.32 (4)	-	-	finite-quadratic-modules	12
+v4.33	V4-FORM-B	4	Integral lattices over a domain (1 of 4)	37.75	004 v4.33a (5); 004 v4.33b (1)	017 v4.33 (5)	008 v4.33 (3)	096 v4.33 (5)	-	-	034-integral-lattice	20
+v4.34	V4-FORM-B	5	Integral lattices over a domain (2 of 4)	40	004 v4.34a (5); 004 v4.34b (1)	017 v4.34 (5)	008 v4.34 (3)	096 v4.34 (5)	-	-	034-integral-lattice	22
+v4.35	V4-FORM-B	6	Integral lattices over a domain (3 of 4); Lattices in a quadratic space (2 of 2); Nondegenerate quadratic spaces over fields (2 of 2)	38.5	004 v4.35a (7); 004 v4.35b (1)	017 v4.35 (6)	008 v4.35 (5)	096 v4.35 (6)	-	-	034-integral-lattice rational-lattices quadratic-spaces	22
+v4.36	V4-FORM-B	7	Lattices over complete discrete valuation rings and their adelic products; Torsion bilinear and quadratic modules (2 of 3)	42.5	004 v4.36a (5); 004 v4.36b (1)	017 v4.36 (6)	008 v4.36 (4)	096 v4.36 (6)	-	-	local-lattices finite-quadratic-modules	20
+v4.37	V4-FORM-B	8	Genera and spinor genera of lattices (1 of 2); Torsion bilinear and quadratic modules (3 of 3)	35.75	004 v4.37a (5); 004 v4.37b (1)	017 v4.37 (5)	008 v4.37 (4)	096 v4.37 (6)	-	-	lattice-genera finite-quadratic-modules	18
+v4.38	V4-FORM-B	9	Integral lattices with a chosen ordered basis (1 of 2)	30.25	004 v4.38a (4); 004 v4.38b (1)	017 v4.38 (5)	008 v4.38 (3)	096 v4.38 (4)	-	-	based-lattices	16
+v4.39	V4-FORM-B	10	Positive definite lattices (1 of 2)	36.75	004 v4.39a (5); 004 v4.39b (1)	017 v4.39 (5)	008 v4.39 (3)	096 v4.39 (5)	-	-	definite-lattices	19
+v4.40	V4-FORM-B	11	Integral lattices over a domain (4 of 4); Integral lattices with a chosen ordered basis (2 of 2); Genera and spinor genera of lattices (2 of 2); and 2 more categories	41.5	004 v4.40a (8); 004 v4.40b (1)	017 v4.40 (7)	008 v4.40 (6)	096 v4.40 (7)	-	-	034-integral-lattice based-lattices lattice-genera definite-lattices based-quadratic-modules	20
+v4.41	V4-FORM-B	12	Integral binary quadratic forms; Continued fractions (2 of 2); Real and complex numbers given by approximation procedures (2 of 2)	32.5	004 v4.41a (6); 004 v4.41b (1)	017 v4.41 (6)	008 v4.41 (5)	096 v4.41 (6)	-	-	binary-quadratic-forms continued-fractions effective-reals	15
+v4.42	V4-FORM-B	13	Lattices with a group action	24.75	004 v4.42a (3); 004 v4.42b (1)	017 v4.42 (4)	008 v4.42 (2)	096 v4.42 (3)	-	-	equivariant-lattices	12
+v4.43	V4-FORM-B	14	Hyperbolic spaces (1 of 2); Rational polyhedral cones in lattices (2 of 3)	37.5	004 v4.43a (5); 004 v4.43b (1)	017 v4.43 (5)	008 v4.43 (4)	096 v4.43 (6)	-	-	hyperbolic-spaces rational-cones	16
+v4.44	V4-FORM-B	15	Lattices of signature and reflective geometry (1 of 2); Sesquilinear and hermitian forms over rings with involution (2 of 2)	38.25	004 v4.44a (5); 004 v4.44b (1)	017 v4.44 (6)	008 v4.44 (4)	096 v4.44 (6)	-	-	lorentzian-lattices sesquilinear-forms	19
+v4.45	V4-FORM-B	16	Modules with alternating forms (2 of 2)	13.75	004 v4.45a (7); 004 v4.45b (1)	017 v4.45 (1)	008 v4.45 (2)	096 v4.45 (2)	-	-	symplectic-modules	1
+v4.46	V4-RES-A	1	Groups, discriminants, algebras and affine families from research	26.5	004 v4.46 (10)	-	-	-	-	-	-	0
+v4.47	V4-RES-A	2	The exact computations behind the corrected geometry	21	004 v4.47 (7)	-	-	-	-	-	-	0
+v4.48	V4-RES-A	3	Bilinear modules and their Gram matrices	3	-	010 v4.48 (1)	-	-	-	-	-	0
 v4.49	V4-RES-B	1	Overlattices, isotropic quotients and discriminant actions as maps	17	004 v4.49 (7)	-	-	-	-	-	-	0
 v4.50	V4-RES-B	2	Indefinite lattices and the two lists of 2-elementary lattices	15	004 v4.50 (5)	-	-	-	-	-	-	0
 v4.51	V4-RES-B	3	Modules, resolutions and localizations over polynomial rings	22	004 v4.51 (9)	-	-	-	-	-	-	0

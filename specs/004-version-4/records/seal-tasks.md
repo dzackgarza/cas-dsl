@@ -1,10 +1,10 @@
-The section below is the sealing task of version 4 that belongs to categories with generated tasks. It gives the files that are sealed since version 1 their rows. The scopes v4.48 and v4.51 have sealing tasks of their own in the records of the same names.
+The section below is the sealing task of version 4 that belongs to categories with generated tasks. It gives the files that are sealed since version 1 their rows. The scopes v4.47 and v4.51 have sealing tasks of their own in the records of the same names.
 
 ## T248: Add the expected outcomes of the existing files of version 4
 Role: test
 Agent: weaker
 Budget: 1h
-Prerequisites: v3.118
+Prerequisites: v3.119
 Paths: tests/expected.tsv
 Formal milestone: lean-categories 016 v3.94
 Leaves milestone: lean-cas-dsl-leaves 095 v3.94
@@ -18,9 +18,9 @@ Add one row `FILE<tab>OUTCOME<tab>default<tab>-` to `tests/expected.tsv` for eac
 
 | Scope | Files with outcome `pass` | Files with outcome `refused:invalid` |
 | --- | --- | --- |
-| v4.11 | cv/fixed-formed-quotients-v0.cas | neg/one-sided-formed-quotient.cas |
-| v4.46 | cv/formed-cokernel-v1.cas | none |
-| v4.48 | cv/affine-fibre-maps-v1.cas | neg/noncommuting-affine-triangle.cas |
+| v4.10 | cv/fixed-formed-quotients-v0.cas | neg/one-sided-formed-quotient.cas |
+| v4.45 | cv/formed-cokernel-v1.cas | none |
+| v4.47 | cv/affine-fibre-maps-v1.cas | neg/noncommuting-affine-triangle.cas |
 | v4.51 | cv/fitting-ideal-transport-v2.cas, cv/isotropic-quotient-v2.cas, cv/localization-maps-v3.cas | neg/nonunit-prime-localization-factor.cas, neg/nonfree-local-trivialization.cas, neg/nonprimitive-isotropic-reduction.cas |
 
 ### Accept
