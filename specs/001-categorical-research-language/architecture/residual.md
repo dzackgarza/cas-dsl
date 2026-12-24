@@ -175,7 +175,9 @@ enumerations, and the leaf for sets does not mention modules.
 
 The residual as a list of cells is always computable. The residual as a set of
 objects is decidable only where the regions are. An object that cannot be placed
-is `undetermined`. This is never treated as covered: the statement is refused as
+in a region is `undetermined` there. A claim serves it if the claim contains
+every cell in which the published facts allow the object to lie. Otherwise the
+object is never treated as covered: the statement is refused as
 `noImplementation`, with the missing fact, and a fact is then added by the
 formalization role. A program is never run to find out whether it covers an
 object.
