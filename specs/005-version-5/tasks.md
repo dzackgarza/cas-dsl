@@ -9657,7 +9657,7 @@ Budget: 3.5h
     requirements = ["FR-001", "FR-010"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
-    description = "Record the inventory of the newest Sage release and its differences. Role: integration. Agent: weaker. Proves: the comparison refers to a named release of Sage. Full text: [records/V5-PAR.md](records/V5-PAR.md), section T190. Formal milestone: lean-categories 017 v4.46; Leaves milestone: lean-cas-dsl-leaves 096 v4.46."
+    description = "Record the inventory of the newest Sage release and its differences. Role: integration. Agent: weaker. Proves: the comparison refers to a named release of Sage. Full text: [records/V5-PAR.md](records/V5-PAR.md), section T190. Formal milestone: lean-categories 017 v4.45; Leaves milestone: lean-cas-dsl-leaves 096 v4.45."
     acceptance = "- `just check-sage-inventory` exits with status 0.\n- `head -1 data/sage-functionality/changes.tsv` prints the three column names.\n- `grep -c \"$(git ls-remote --tags https://github.com/sagemath/sage | sed -n 's#.*refs/tags/\\([0-9]*\\.[0-9]*\\)$#\\1#p' | sort -V | tail -1)\" data/sage-functionality/README.md` prints a number greater than 0 when steps 2 and 3 were carried out."
 
 ### Unit 702: T397
@@ -9669,7 +9669,7 @@ Budget: 1.5h
     requirements = ["FR-001", "FR-010"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
-    description = "Join the inventory with the catalogue. Role: integration. Agent: weaker. Proves: every row of the inventory has one state that a program computes. Full text: [records/V5-PAR.md](records/V5-PAR.md), section T397. Formal milestone: lean-categories 017 v4.46; Leaves milestone: lean-cas-dsl-leaves 096 v4.46."
+    description = "Join the inventory with the catalogue. Role: integration. Agent: weaker. Proves: every row of the inventory has one state that a program computes. Full text: [records/V5-PAR.md](records/V5-PAR.md), section T397. Formal milestone: lean-categories 017 v4.45; Leaves milestone: lean-cas-dsl-leaves 096 v4.45."
     acceptance = "- `python3 scripts/sage_parity.py --self-test` prints `sage-parity self-test: 7 rules ok`.\n- `python3 scripts/sage_parity.py check` exits with status 0.\n- `python3 scripts/sage_parity.py report` prints a line `item` with a number greater than 70,000.\n- `grep -c '^## Parity with the catalogue' data/sage-functionality/README.md` prints `1`."
 
 ### Unit 703: T191
@@ -9681,7 +9681,7 @@ Budget: 2h
     requirements = ["FR-001", "FR-010"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
-    description = "Verify the decisions on the bindings to external libraries. Role: integration. Agent: weaker. Proves: the bindings to libraries have no separate mathematics. Full text: [records/V5-PAR.md](records/V5-PAR.md), section T191. Formal milestone: lean-categories 017 v4.46; Leaves milestone: lean-cas-dsl-leaves 096 v4.46."
+    description = "Verify the decisions on the bindings to external libraries. Role: integration. Agent: weaker. Proves: the bindings to libraries have no separate mathematics. Full text: [records/V5-PAR.md](records/V5-PAR.md), section T191. Formal milestone: lean-categories 017 v4.45; Leaves milestone: lean-cas-dsl-leaves 096 v4.45."
     acceptance = "- `python3 scripts/sage_parity.py open --area libs` prints nothing.\n- `python3 scripts/sage_parity.py check` exits with status 0.\n- `python3 scripts/sage_parity.py compare --area libs` prints a last line that begins with `readings:` and ends in `0 differences`, with a number of rows that is at least 90, and exits with status 0."
 
 ### Unit 704: T398
@@ -9693,7 +9693,7 @@ Budget: 2h
     requirements = ["FR-001", "FR-010"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
-    description = "Verify the decisions on rings and geometry. Role: integration. Agent: weaker. Proves: the rows on rings and geometry have an item or a reason. Full text: [records/V5-PAR.md](records/V5-PAR.md), section T398. Formal milestone: lean-categories 017 v4.46; Leaves milestone: lean-cas-dsl-leaves 096 v4.46."
+    description = "Verify the decisions on rings and geometry. Role: integration. Agent: weaker. Proves: the rows on rings and geometry have an item or a reason. Full text: [records/V5-PAR.md](records/V5-PAR.md), section T398. Formal milestone: lean-categories 017 v4.45; Leaves milestone: lean-cas-dsl-leaves 096 v4.45."
     acceptance = "- `python3 scripts/sage_parity.py open --area rings`; `python3 scripts/sage_parity.py open --area geometry` print nothing.\n- `python3 scripts/sage_parity.py check` exits with status 0.\n- `python3 scripts/sage_parity.py compare --area rings --area geometry` prints a last line that begins with `readings:` and ends in `0 differences`, with a number of rows that is at least 90, and exits with status 0."
 
 ### Unit 705: T399
@@ -9705,7 +9705,7 @@ Budget: 2.5h
     requirements = ["FR-001", "FR-010"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
-    description = "Verify the decisions on the other areas. Role: integration. Agent: weaker. Proves: no public name of Sage is without a decision. Full text: [records/V5-PAR.md](records/V5-PAR.md), section T399. Formal milestone: lean-categories 017 v4.46; Leaves milestone: lean-cas-dsl-leaves 096 v4.46."
+    description = "Verify the decisions on the other areas. Role: integration. Agent: weaker. Proves: no public name of Sage is without a decision. Full text: [records/V5-PAR.md](records/V5-PAR.md), section T399. Formal milestone: lean-categories 017 v4.45; Leaves milestone: lean-cas-dsl-leaves 096 v4.45."
     acceptance = "- `python3 scripts/sage_parity.py open` prints nothing.\n- `python3 scripts/sage_parity.py check` exits with status 0.\n- `python3 scripts/sage_parity.py compare` prints a last line that begins with `readings:` and ends in `0 differences`, with a number of rows that is at least 280, and exits with status 0."
 
 ### Unit 706: T192
@@ -9717,7 +9717,7 @@ Budget: 3h
     requirements = ["FR-001", "FR-004", "FR-009"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
-    description = "Place the functorial constructions of Sage in the catalogue. Role: integration. Agent: weaker. Proves: each construction of Sage is a functor of the catalogue with its maps. Full text: [records/V5-PAR.md](records/V5-PAR.md), section T192. Formal milestone: lean-categories 017 v4.46; Leaves milestone: lean-cas-dsl-leaves 096 v4.46."
+    description = "Place the functorial constructions of Sage in the catalogue. Role: integration. Agent: weaker. Proves: each construction of Sage is a functor of the catalogue with its maps. Full text: [records/V5-PAR.md](records/V5-PAR.md), section T192. Formal milestone: lean-categories 017 v4.45; Leaves milestone: lean-cas-dsl-leaves 096 v4.45."
     acceptance = "- `python3 scripts/sage_parity.py check` prints a line that ends in `0 open` and exits with status 0.\n- `tail -n +2 data/sage-functionality/constructions.tsv | wc -l` prints a number that is at least `17`."
 
 ### Unit 707: T400
@@ -9729,7 +9729,7 @@ Budget: 1h
     requirements = ["FR-010"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
-    description = "Close the milestone of the inventory. Role: integration. Agent: weaker. Proves: the inventory and its decisions are checked again by one command. Full text: [records/V5-PAR.md](records/V5-PAR.md), section T400. Formal milestone: lean-categories 017 v4.46; Leaves milestone: lean-cas-dsl-leaves 096 v4.46."
+    description = "Close the milestone of the inventory. Role: integration. Agent: weaker. Proves: the inventory and its decisions are checked again by one command. Full text: [records/V5-PAR.md](records/V5-PAR.md), section T400. Formal milestone: lean-categories 017 v4.45; Leaves milestone: lean-cas-dsl-leaves 096 v4.45."
     acceptance = "- `just test-milestone v5.515` ends with `milestone v5.515 holds`."
 
 ## Milestone v5.516: Every capability of Sage has a test that passes

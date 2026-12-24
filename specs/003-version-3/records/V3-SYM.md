@@ -1,7 +1,7 @@
-# Milestone v3.111: Infinite sets given by formulas, and metric spaces
+# Milestone v3.112: Infinite sets given by formulas, and metric spaces
 Deliverable: statements about infinite subsets of ℕ and ℤ, their Boolean operations, progressions, and finite metric spaces with exact distances run in the language.
 Inspect: run `just run tests/fixed/006-subobjects-sets/multiples.cas tests/fixed/083-metric-spaces/path-of-three-points.cas`; both files pass; change 12 to 24 in a copy of the first and see the outcome `false`.
-Acceptance: just test-milestone v3.111
+Acceptance: just test-milestone v3.112
 
 The original corpus asks questions whose answers are exact symbolic objects: roots, factorizations, primality, primitives, power series and infinite sets that are given by a predicate. The categories are delivered by the generated tasks of the earlier milestones; this scope runs the statements on them. No task changes `CasElaborator/`.
 
@@ -386,17 +386,17 @@ Catalogue items: none, infrastructure
 Proves: the milestone is one command
 
 ### Write
-Write `scripts/milestones/v3.111.txt`. For each file it contains the command `$ just test-file FILE` followed by the lines `ok FILE [LEAVES]` that the command prints. The files are `tests/fixed/046-enumerated-sets/progressions.cas`, `tests/fixed/043-subsets-point-predicates/membership.cas`, `tests/fixed/044-subsets-subset-predicates/inclusions.cas`, `tests/fixed/006-subobjects-sets/multiples.cas`, `tests/fixed/042-core-subobjects-sets/translated-progression.cas`, `tests/fixed/007-boolean-algebras/progressions.cas`, `tests/fixed/083-metric-spaces/path-of-three-points.cas`, `tests/spike/finite-sets.cas`, `tests/spike/functions.cas`, `tests/category-versions/affine-integer-images-v4.cas`, `tests/category-versions/finite-metric-maps-v0.cas`, `tests/category-versions/finite-topology-v0.cas`. Add to `README.md`, in the list of what the language computes, the sentence "Subsets of ℕ and ℤ that are given by a formula are objects: `{4n | n ∈ ℕ} ∩ {6n | n ∈ ℕ} = {12n | n ∈ ℕ}` is an assertion."
+Write `scripts/milestones/v3.112.txt`. For each file it contains the command `$ just test-file FILE` followed by the lines `ok FILE [LEAVES]` that the command prints. The files are `tests/fixed/046-enumerated-sets/progressions.cas`, `tests/fixed/043-subsets-point-predicates/membership.cas`, `tests/fixed/044-subsets-subset-predicates/inclusions.cas`, `tests/fixed/006-subobjects-sets/multiples.cas`, `tests/fixed/042-core-subobjects-sets/translated-progression.cas`, `tests/fixed/007-boolean-algebras/progressions.cas`, `tests/fixed/083-metric-spaces/path-of-three-points.cas`, `tests/spike/finite-sets.cas`, `tests/spike/functions.cas`, `tests/category-versions/affine-integer-images-v4.cas`, `tests/category-versions/finite-metric-maps-v0.cas`, `tests/category-versions/finite-topology-v0.cas`. Add to `README.md`, in the list of what the language computes, the sentence "Subsets of ℕ and ℤ that are given by a formula are objects: `{4n | n ∈ ℕ} ∩ {6n | n ∈ ℕ} = {12n | n ∈ ℕ}` is an assertion."
 
 ### Accept
-- `just test-milestone v3.111` ends with `milestone v3.111 holds`.
+- `just test-milestone v3.112` ends with `milestone v3.112 holds`.
 
-# Milestone v3.112: Exact roots, factorizations, primitives and power series
+# Milestone v3.113: Exact roots, factorizations, primitives and power series
 Deliverable: statements that recover exact radicals, roots, factorizations, primitives, Taylor coefficients and infinite formal sums run in the language.
 Inspect: run `just run tests/fixed/022-commutative-rings/one-polynomial-over-four-rings.cas tests/fixed/020-rings/geometric-series.cas`; both files pass; run `just run tests/fixed/001-sets/refused/constant-geometric-series.cas` and see `refused invalid`.
-Acceptance: just test-milestone v3.112
+Acceptance: just test-milestone v3.113
 
-The rule on gaps and on wrong answers of milestone v3.111 applies here as well.
+The rule on gaps and on wrong answers of milestone v3.112 applies here as well.
 
 ## T083: Qualify exact radicals and their approximations
 Role: integration
@@ -544,7 +544,7 @@ Catalogue items: none, infrastructure
 Proves: the milestone is one command
 
 ### Write
-Write `scripts/milestones/v3.112.txt`. For each file it contains the command `$ just test-file FILE` followed by the lines `ok FILE [LEAVES]` that the command prints. The files are `tests/fixed/023-fields/radicals.cas`, `tests/fixed/022-commutative-rings/one-polynomial-over-four-rings.cas`, `tests/fixed/049-module-points/primitives.cas`, `tests/fixed/029-core-subobjects-modules-r/two-bases.cas`, `tests/fixed/020-rings/geometric-series.cas`, `tests/fixed/001-sets/families-of-series.cas`, `tests/spike/exact-algebraic.cas`, `tests/spike/polynomials.cas`, `tests/spike/linear-algebra.cas`, `tests/spike/calculus-series.cas`, `tests/fixed/001-sets/refused/constant-geometric-series.cas`, `tests/fixed/023-fields/wrong-sum-of-radicals.cas`. Add to `README.md`, in the list of what the language computes, the sentence "Roots, factorizations and power series are exact: `(1 - t)^3 · ∑_{n ∈ ℕ} n² · t^n = t + t²` is an assertion in ℤ[[t]]."
+Write `scripts/milestones/v3.113.txt`. For each file it contains the command `$ just test-file FILE` followed by the lines `ok FILE [LEAVES]` that the command prints. The files are `tests/fixed/023-fields/radicals.cas`, `tests/fixed/022-commutative-rings/one-polynomial-over-four-rings.cas`, `tests/fixed/049-module-points/primitives.cas`, `tests/fixed/029-core-subobjects-modules-r/two-bases.cas`, `tests/fixed/020-rings/geometric-series.cas`, `tests/fixed/001-sets/families-of-series.cas`, `tests/spike/exact-algebraic.cas`, `tests/spike/polynomials.cas`, `tests/spike/linear-algebra.cas`, `tests/spike/calculus-series.cas`, `tests/fixed/001-sets/refused/constant-geometric-series.cas`, `tests/fixed/023-fields/wrong-sum-of-radicals.cas`. Add to `README.md`, in the list of what the language computes, the sentence "Roots, factorizations and power series are exact: `(1 - t)^3 · ∑_{n ∈ ℕ} n² · t^n = t + t²` is an assertion in ℤ[[t]]."
 
 ### Accept
-- `just test-milestone v3.112` ends with `milestone v3.112 holds`.
+- `just test-milestone v3.113` ends with `milestone v3.113 holds`.

@@ -1,11 +1,11 @@
-# Milestone v3.113: The permanent questions of the original specification
+# Milestone v3.114: The permanent questions of the original specification
 Deliverable: 145 of the 153 permanent assertions hold in the language, sorted by mathematical area.
 Inspect: run `just run tests/acceptance/composed.cas tests/acceptance/linear_algebra.cas`; open `tests/acceptance/areas.tsv` for the list by area.
-Acceptance: just test-milestone v3.113
+Acceptance: just test-milestone v3.114
 
 The acceptance corpus of the original specification consists of 153 permanent assertions in the 17 files of `tests/acceptance/` and of 134 further assertions in 14 files of `tests/acceptance/extensions/`; a fifteenth file there, `rx09-constant-one-rejection.cas`, must be refused. No statement, no expected value and no condition of these files is ever changed.
 
-Of these, 145 permanent and 93 further assertions need only the categories of the versions 2 and 3 and are run in this scope. The other 8 permanent assertions, in `lattices.cas`, and 41 further assertions, in `rx08-ordinary-kernel.cas`, `rx-lift-prescribed-stages.cas` and `rx-lift-source-comparison.cas`, are about lattices and modules with a bilinear form. Those categories belong to version 4, and the assertions are run in v4.47. Until then the audit prints them as gaps.
+Of these, 145 permanent and 93 further assertions need only the categories of the versions 2 and 3 and are run in this scope. The other 8 permanent assertions, in `lattices.cas`, and 41 further assertions, in `rx08-ordinary-kernel.cas`, `rx-lift-prescribed-stages.cas` and `rx-lift-source-comparison.cas`, are about lattices and modules with a bilinear form. Those categories belong to version 4, and the assertions are run in v4.46. Until then the audit prints them as gaps.
 
 A file passes only when every statement in it passes. When a file prints a line that begins with `gap`, the integration role opens the task for the leaf role by section 4 of [roles.md](../../001-categorical-research-language/architecture/roles.md), and the task that names the file ends after the region is published. When a file prints `false`, the answer is wrong and not the file.
 
@@ -13,7 +13,7 @@ A file passes only when every statement in it passes. When a file prints a line 
 Role: test
 Agent: weaker
 Budget: 2.5h
-Prerequisites: v3.112
+Prerequisites: v3.113
 Paths: tests/expected.tsv, tests/acceptance/areas.tsv, tests/sealed.sha256, tests/SUITE
 Formal milestone: lean-categories 016 v3.94
 Leaves milestone: lean-cas-dsl-leaves 095 v3.94
@@ -346,17 +346,17 @@ Catalogue items: none, infrastructure
 Proves: 145 permanent assertions hold on one combination of revisions
 
 ### Write
-Write `scripts/milestones/v3.113.txt`. For each file it contains the command `$ just test-file FILE` followed by the lines `ok FILE [LEAVES]` that the command prints. The files are the 16 files of `tests/acceptance/` other than `lattices.cas`, then `tests/session/cardinalities.cas`, `tests/session/ring-arithmetic.cas`, `tests/session/use-product.cas`, `tests/session/missing-implementation.cas`.
+Write `scripts/milestones/v3.114.txt`. For each file it contains the command `$ just test-file FILE` followed by the lines `ok FILE [LEAVES]` that the command prints. The files are the 16 files of `tests/acceptance/` other than `lattices.cas`, then `tests/session/cardinalities.cas`, `tests/session/ring-arithmetic.cas`, `tests/session/use-product.cas`, `tests/session/missing-implementation.cas`.
 
 ### Accept
-- `just test-milestone v3.113` ends with `milestone v3.113 holds`.
+- `just test-milestone v3.114` ends with `milestone v3.114 holds`.
 
-# Milestone v3.114: The further questions and the connected computations
+# Milestone v3.115: The further questions and the connected computations
 Deliverable: 93 further assertions on orders, automorphisms, comparisons of structures, reindexing and finite fields hold, and the 17 assertions of the original notebook run in one session.
 Inspect: run `just run tests/session/connected/01-selected-arithmetic.cas tests/session/connected/04-presentation-transport.cas`; open `releases/v3-corpus.txt`.
-Acceptance: just test-milestone v3.114
+Acceptance: just test-milestone v3.115
 
-The preamble of v3.113 applies. The lists of assertions are complete.
+The preamble of v3.114 applies. The lists of assertions are complete.
 
 ## T053: Run the questions on orders, actions of isomorphisms and automorphisms
 Role: integration
@@ -448,7 +448,7 @@ Run the four files of `tests/session/connected/` in one session. Their results a
 | `03-matrix-iteration.cas` | (-3, 8, 8), (5, 32, -6), (75, 14, -28) |
 | `04-presentation-transport.cas` | 2 + 2y, y + 2, x, x |
 
-Every name of the 17 assertions occurs exactly once in the output. Each file needs at least one completed call of a leaf; `just run --trace .tmp/trace.tsv FILE` writes one line for each call into the named file, with the operation, the input and the backend. A later line uses the stored value of an earlier one and does not compute it again: the trace of the second file contains one call for the fibre product. Record the four commands, their outputs, their traces and the 17 names with `holds` in `releases/connected-computations.txt`; the notebook of v3.118 runs the same files.
+Every name of the 17 assertions occurs exactly once in the output. Each file needs at least one completed call of a leaf; `just run --trace .tmp/trace.tsv FILE` writes one line for each call into the named file, with the operation, the input and the backend. A later line uses the stored value of an earlier one and does not compute it again: the trace of the second file contains one call for the fibre product. Record the four commands, their outputs, their traces and the 17 names with `holds` in `releases/connected-computations.txt`; the notebook of v3.119 runs the same files.
 
 Append the rows to `tests/green.txt` and the used pairs of obligation and region to `releases/v3.cells`.
 
@@ -478,7 +478,7 @@ Three further conditions are checked:
 2. The statements with ∑, ∏, ∫ and lim use the one route for binders: `python3 scripts/check_kernel_generic.py` prints `kernel is generic: <n> files` as its last line, so no file of `CasElaborator/` names a single binder.
 3. The inclusions of number systems, the progressions with one leading term, a scalar before a set, a submodule stated with ≤ and the polynomial maps of affine space are read as `contracts/dsl.md` states them.
 
-Write `releases/v3-corpus.txt` with the summary lines of the run and the list of the 49 assertions that stay open until v4.47.
+Write `releases/v3-corpus.txt` with the summary lines of the run and the list of the 49 assertions that stay open until v4.46.
 
 Append the rows to `tests/green.txt` and the used pairs of obligation and region to `releases/v3.cells`.
 
@@ -501,7 +501,7 @@ Catalogue items: none, infrastructure
 Proves: the corpus is one command
 
 ### Write
-Write `scripts/milestones/v3.114.txt`. For each file it contains the command `$ just test-file FILE` followed by the lines `ok FILE [LEAVES]` that the command prints. The files are the 12 files of the areas `orders-and-automorphisms` and `structures-and-reindexing`, the four files of `tests/session/connected/`, and `tests/category-versions/algebra-v0.cas`. Add to `README.md` the sentence "Of the 287 assertions of the original acceptance corpus, 238 hold; the other 49 are about lattices and forms and are open in version 3."
+Write `scripts/milestones/v3.115.txt`. For each file it contains the command `$ just test-file FILE` followed by the lines `ok FILE [LEAVES]` that the command prints. The files are the 12 files of the areas `orders-and-automorphisms` and `structures-and-reindexing`, the four files of `tests/session/connected/`, and `tests/category-versions/algebra-v0.cas`. Add to `README.md` the sentence "Of the 287 assertions of the original acceptance corpus, 238 hold; the other 49 are about lattices and forms and are open in version 3."
 
 ### Accept
-- `just test-milestone v3.114` ends with `milestone v3.114 holds`.
+- `just test-milestone v3.115` ends with `milestone v3.115 holds`.

@@ -13,10 +13,10 @@ A file passes only when every statement in it passes. When a file prints a line 
 Role: test
 Agent: weaker
 Budget: 3.5h
-Prerequisites: v4.48
+Prerequisites: v4.47
 Paths: tests/research/lattices/**, tests/checked/ResearchLattices.lean, tests/expected.tsv, tests/sealed.sha256, tests/SUITE
-Formal milestone: lean-categories 017 v4.46
-Leaves milestone: lean-cas-dsl-leaves 096 v4.46
+Formal milestone: lean-categories 017 v4.45
+Leaves milestone: lean-cas-dsl-leaves 096 v4.45
 Requirements: FR-001, FR-006, FR-010, SC-002
 Catalogue items: none, infrastructure
 Proves: the maps between a lattice, its overlattice and the discriminant groups are fixed
@@ -108,8 +108,8 @@ Agent: weaker
 Budget: 3.5h
 Prerequisites: T251
 Paths: tests/green.txt, lake-manifest.json, leaves.pin, releases/v4.cells
-Formal milestone: lean-categories 017 v4.46
-Leaves milestone: lean-cas-dsl-leaves 096 v4.46
+Formal milestone: lean-categories 017 v4.45
+Leaves milestone: lean-cas-dsl-leaves 096 v4.45
 Requirements: FR-001, FR-003, FR-004, FR-005, FR-007, FR-010
 Catalogue items: none, infrastructure
 Proves: the discriminant group of an overlattice is the quotient of an orthogonal subgroup by the glued subgroup
@@ -134,8 +134,8 @@ Agent: weaker
 Budget: 2h
 Prerequisites: T115
 Paths: tests/green.txt, lake-manifest.json, leaves.pin, releases/v4.cells
-Formal milestone: lean-categories 017 v4.46
-Leaves milestone: lean-cas-dsl-leaves 096 v4.46
+Formal milestone: lean-categories 017 v4.45
+Leaves milestone: lean-cas-dsl-leaves 096 v4.45
 Requirements: FR-001, FR-003, FR-004, FR-005, FR-007
 Catalogue items: none, infrastructure
 Proves: the orthogonal submodule and the factors of a map through it are computed
@@ -155,8 +155,8 @@ Agent: weaker
 Budget: 2.5h
 Prerequisites: T126
 Paths: tests/green.txt, lake-manifest.json, leaves.pin, releases/v4.cells
-Formal milestone: lean-categories 017 v4.46
-Leaves milestone: lean-cas-dsl-leaves 096 v4.46
+Formal milestone: lean-categories 017 v4.45
+Leaves milestone: lean-cas-dsl-leaves 096 v4.45
 Requirements: FR-001, FR-003, FR-004, FR-005, FR-007
 Catalogue items: none, infrastructure
 Proves: the quotient keeps the torsion that a submodule without saturation produces
@@ -178,8 +178,8 @@ Agent: weaker
 Budget: 2.5h
 Prerequisites: T122
 Paths: tests/green.txt, lake-manifest.json, leaves.pin, releases/v4.cells
-Formal milestone: lean-categories 017 v4.46
-Leaves milestone: lean-cas-dsl-leaves 096 v4.46
+Formal milestone: lean-categories 017 v4.45
+Leaves milestone: lean-cas-dsl-leaves 096 v4.45
 Requirements: FR-001, FR-003, FR-004, FR-005, FR-007
 Catalogue items: none, infrastructure
 Proves: the projection, the inclusion and both factors preserve the form and the value module
@@ -199,8 +199,8 @@ Agent: weaker
 Budget: 2h
 Prerequisites: T123
 Paths: tests/green.txt, lake-manifest.json, leaves.pin, releases/v4.cells
-Formal milestone: lean-categories 017 v4.46
-Leaves milestone: lean-cas-dsl-leaves 096 v4.46
+Formal milestone: lean-categories 017 v4.45
+Leaves milestone: lean-cas-dsl-leaves 096 v4.45
 Requirements: FR-001, FR-003, FR-004, FR-005, FR-007
 Catalogue items: none, infrastructure
 Proves: the kernel, the image and an inverse image of the discriminant action are subgroups with inclusions
@@ -220,8 +220,8 @@ Agent: weaker
 Budget: 1h
 Prerequisites: T124
 Paths: scripts/milestones/**
-Formal milestone: lean-categories 017 v4.46
-Leaves milestone: lean-cas-dsl-leaves 096 v4.46
+Formal milestone: lean-categories 017 v4.45
+Leaves milestone: lean-cas-dsl-leaves 096 v4.45
 Requirements: FR-008, SC-002
 Catalogue items: none, infrastructure
 Proves: the milestone is checked again by one command
@@ -251,8 +251,8 @@ Agent: weaker
 Budget: 3.5h
 Prerequisites: T389
 Paths: tests/research/lattices/indefinite/**, tests/expected.tsv, tests/sealed.sha256, tests/SUITE
-Formal milestone: lean-categories 017 v4.46
-Leaves milestone: lean-cas-dsl-leaves 096 v4.46
+Formal milestone: lean-categories 017 v4.45
+Leaves milestone: lean-cas-dsl-leaves 096 v4.45
 Requirements: FR-001, FR-006, FR-010, SC-002
 Catalogue items: none, infrastructure
 Proves: the orbits, reductions and gluings of indefinite lattices are fixed
@@ -322,8 +322,8 @@ Agent: weaker
 Budget: 3.5h
 Prerequisites: T390
 Paths: tests/research/lattices/two-elementary/**, tests/expected.tsv, tests/sealed.sha256, tests/SUITE
-Formal milestone: lean-categories 017 v4.46
-Leaves milestone: lean-cas-dsl-leaves 096 v4.46
+Formal milestone: lean-categories 017 v4.45
+Leaves milestone: lean-cas-dsl-leaves 096 v4.45
 Requirements: FR-001, FR-006, FR-010, SC-002
 Catalogue items: none, infrastructure
 Proves: two finite classifications are available as lists with a lattice for each entry
@@ -440,8 +440,8 @@ Agent: weaker
 Budget: 3.5h
 Prerequisites: T391
 Paths: tests/green.txt, lake-manifest.json, leaves.pin, releases/v4.cells
-Formal milestone: lean-categories 017 v4.46
-Leaves milestone: lean-cas-dsl-leaves 096 v4.46
+Formal milestone: lean-categories 017 v4.45
+Leaves milestone: lean-cas-dsl-leaves 096 v4.45
 Requirements: FR-001, FR-003, FR-004, FR-005, FR-007, FR-010
 Catalogue items: none, infrastructure
 Proves: orbits of an infinite group are answered by a theorem with checked hypotheses
@@ -463,8 +463,8 @@ Agent: weaker
 Budget: 3.5h
 Prerequisites: T392, lean-categories 003 T049
 Paths: tests/green.txt, lake-manifest.json, leaves.pin, releases/v4.cells
-Formal milestone: lean-categories 017 v4.46
-Leaves milestone: lean-cas-dsl-leaves 096 v4.46
+Formal milestone: lean-categories 017 v4.45
+Leaves milestone: lean-cas-dsl-leaves 096 v4.45
 Requirements: FR-001, FR-003, FR-004, FR-005, FR-007, FR-010
 Catalogue items: none, infrastructure
 Proves: the two lists are checked entry by entry
@@ -486,8 +486,8 @@ Agent: weaker
 Budget: 1h
 Prerequisites: T393
 Paths: scripts/milestones/**
-Formal milestone: lean-categories 017 v4.46
-Leaves milestone: lean-cas-dsl-leaves 096 v4.46
+Formal milestone: lean-categories 017 v4.45
+Leaves milestone: lean-cas-dsl-leaves 096 v4.45
 Requirements: FR-008, SC-002
 Catalogue items: none, infrastructure
 Proves: the milestone is checked again by one command
@@ -515,8 +515,8 @@ Agent: weaker
 Budget: 3.5h
 Prerequisites: T394
 Paths: tests/research/modules/**, tests/expected.tsv, tests/sealed.sha256, tests/SUITE
-Formal milestone: lean-categories 017 v4.46
-Leaves milestone: lean-cas-dsl-leaves 096 v4.46
+Formal milestone: lean-categories 017 v4.45
+Leaves milestone: lean-cas-dsl-leaves 096 v4.45
 Requirements: FR-001, FR-006, FR-010, SC-002
 Catalogue items: none, infrastructure
 Proves: relations, resolutions, Fitting ideals and localizations over a ring without normal form are fixed
@@ -589,8 +589,8 @@ Agent: weaker
 Budget: 3.5h
 Prerequisites: T395
 Paths: tests/green.txt, lake-manifest.json, leaves.pin, releases/v4.cells
-Formal milestone: lean-categories 017 v4.46
-Leaves milestone: lean-cas-dsl-leaves 096 v4.46
+Formal milestone: lean-categories 017 v4.45
+Leaves milestone: lean-cas-dsl-leaves 096 v4.45
 Requirements: FR-001, FR-003, FR-004, FR-005, FR-007
 Catalogue items: none, infrastructure
 Proves: a localization returns its map, also when it kills nonzero elements
@@ -615,8 +615,8 @@ Agent: weaker
 Budget: 2.5h
 Prerequisites: T116
 Paths: tests/green.txt, lake-manifest.json, leaves.pin, releases/v4.cells
-Formal milestone: lean-categories 017 v4.46
-Leaves milestone: lean-cas-dsl-leaves 096 v4.46
+Formal milestone: lean-categories 017 v4.45
+Leaves milestone: lean-cas-dsl-leaves 096 v4.45
 Requirements: FR-001, FR-003, FR-004, FR-005, FR-007
 Catalogue items: none, infrastructure
 Proves: kernel, image and cokernel of a map between modules over a polynomial ring are computed with their maps
@@ -636,8 +636,8 @@ Agent: weaker
 Budget: 2h
 Prerequisites: T119
 Paths: tests/green.txt, lake-manifest.json, leaves.pin, releases/v4.cells
-Formal milestone: lean-categories 017 v4.46
-Leaves milestone: lean-cas-dsl-leaves 096 v4.46
+Formal milestone: lean-categories 017 v4.45
+Leaves milestone: lean-cas-dsl-leaves 096 v4.45
 Requirements: FR-001, FR-003, FR-004, FR-005, FR-007
 Catalogue items: none, infrastructure
 Proves: membership, intersection and saturation of submodules are decided
@@ -657,8 +657,8 @@ Agent: weaker
 Budget: 2h
 Prerequisites: T120
 Paths: tests/green.txt, lake-manifest.json, leaves.pin, releases/v4.cells
-Formal milestone: lean-categories 017 v4.46
-Leaves milestone: lean-cas-dsl-leaves 096 v4.46
+Formal milestone: lean-categories 017 v4.45
+Leaves milestone: lean-cas-dsl-leaves 096 v4.45
 Requirements: FR-001, FR-003, FR-004, FR-005, FR-007
 Catalogue items: none, infrastructure
 Proves: a map descends to a quotient exactly when it kills the relations
@@ -679,8 +679,8 @@ Agent: weaker
 Budget: 3h
 Prerequisites: T125
 Paths: tests/green.txt, lake-manifest.json, leaves.pin, releases/v4.cells
-Formal milestone: lean-categories 017 v4.46
-Leaves milestone: lean-cas-dsl-leaves 096 v4.46
+Formal milestone: lean-categories 017 v4.45
+Leaves milestone: lean-cas-dsl-leaves 096 v4.45
 Requirements: FR-001, FR-003, FR-004, FR-005, FR-007
 Catalogue items: none, infrastructure
 Proves: the derived functors are computed from a free resolution and do not depend on it
@@ -702,8 +702,8 @@ Agent: weaker
 Budget: 3.5h
 Prerequisites: T117
 Paths: tests/green.txt, lake-manifest.json, leaves.pin, releases/v4.cells
-Formal milestone: lean-categories 017 v4.46
-Leaves milestone: lean-cas-dsl-leaves 096 v4.46
+Formal milestone: lean-categories 017 v4.45
+Leaves milestone: lean-cas-dsl-leaves 096 v4.45
 Requirements: FR-001, FR-003, FR-004, FR-005, FR-007, FR-006
 Catalogue items: none, infrastructure
 Proves: Fitting ideals commute with every change of rings, and constant fibre dimension is not freeness
@@ -726,8 +726,8 @@ Agent: weaker
 Budget: 1h
 Prerequisites: T121
 Paths: scripts/milestones/**
-Formal milestone: lean-categories 017 v4.46
-Leaves milestone: lean-cas-dsl-leaves 096 v4.46
+Formal milestone: lean-categories 017 v4.45
+Leaves milestone: lean-cas-dsl-leaves 096 v4.45
 Requirements: FR-008, SC-002
 Catalogue items: none, infrastructure
 Proves: the milestone is checked again by one command

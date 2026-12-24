@@ -1,9 +1,9 @@
-# Milestone v4.47: Groups, discriminants, algebras and affine families from research
+# Milestone v4.46: Groups, discriminants, algebras and affine families from research
 Deliverable: The research questions on group actions, isotropic subgroups, presented algebras and affine families are answered, and all 287 questions of the original acceptance corpus hold.
 Inspect: `just run tests/research/groups/isotropic-subgroups.cas tests/research/algebras/families.cas`; open both files next to the output.
-Acceptance: just test-milestone v4.47
+Acceptance: just test-milestone v4.46
 
-The questions of this milestone come from research on lattices, group actions and affine families. All categories they use are complete since v4.46. What is checked here is that their constructions work together: a group that comes from a lattice acts on a finite set that comes from its discriminant, and a scheme over a base is computed from the maps of rings.
+The questions of this milestone come from research on lattices, group actions and affine families. All categories they use are complete since v4.45. What is checked here is that their constructions work together: a group that comes from a lattice acts on a finite set that comes from its discriminant, and a scheme over a base is computed from the maps of rings.
 
 The spelling of an item `C.k` in the language is the one that `tests/fixed/C/k.cas` uses; these files exist since the version of the category. A statement that is written out below is used without a change.
 
@@ -13,10 +13,10 @@ A file passes only when every statement in it passes. When a file prints a line 
 Role: test
 Agent: weaker
 Budget: 3.5h
-Prerequisites: v4.46
+Prerequisites: v4.45
 Paths: tests/research/groups/**, tests/checked/ResearchGroups.lean, tests/expected.tsv, tests/sealed.sha256, tests/SUITE
-Formal milestone: lean-categories 017 v4.46
-Leaves milestone: lean-cas-dsl-leaves 096 v4.46
+Formal milestone: lean-categories 017 v4.45
+Leaves milestone: lean-cas-dsl-leaves 096 v4.45
 Requirements: FR-001, FR-006, FR-010, SC-002
 Catalogue items: none, infrastructure
 Proves: the values of the group questions are fixed before a program answers them
@@ -93,10 +93,10 @@ Items: `finite-quadratic-modules.isotropic-submodules`, `finite-quadratic-module
 Role: test
 Agent: weaker
 Budget: 3h
-Prerequisites: v4.46
+Prerequisites: v4.45
 Paths: tests/research/algebras/**, tests/expected.tsv, tests/sealed.sha256, tests/SUITE
-Formal milestone: lean-categories 017 v4.46
-Leaves milestone: lean-cas-dsl-leaves 096 v4.46
+Formal milestone: lean-categories 017 v4.45
+Leaves milestone: lean-cas-dsl-leaves 096 v4.45
 Requirements: FR-001, FR-003, FR-006, FR-010
 Catalogue items: none, infrastructure
 Proves: nilpotent elements, both factors of a pushout and the base of a family are kept
@@ -153,8 +153,8 @@ Agent: weaker
 Budget: 3h
 Prerequisites: T250
 Paths: tests/green.txt, lake-manifest.json, leaves.pin, releases/v4.cells, README.md
-Formal milestone: lean-categories 017 v4.46
-Leaves milestone: lean-cas-dsl-leaves 096 v4.46
+Formal milestone: lean-categories 017 v4.45
+Leaves milestone: lean-cas-dsl-leaves 096 v4.45
 Requirements: FR-001, FR-002, SC-003, SC-006
 Catalogue items: none, infrastructure
 Proves: every question of the original acceptance corpus is answered
@@ -184,8 +184,8 @@ Agent: weaker
 Budget: 2.5h
 Prerequisites: T380
 Paths: tests/green.txt, lake-manifest.json, leaves.pin, releases/v4.cells
-Formal milestone: lean-categories 017 v4.46
-Leaves milestone: lean-cas-dsl-leaves 096 v4.46
+Formal milestone: lean-categories 017 v4.45
+Leaves milestone: lean-cas-dsl-leaves 096 v4.45
 Requirements: FR-001, FR-004, FR-005, FR-006, FR-009
 Catalogue items: none, infrastructure
 Proves: subgroups given by generators have their orders, orbits, stabilizers and cosets
@@ -207,8 +207,8 @@ Agent: weaker
 Budget: 2.5h
 Prerequisites: T106
 Paths: tests/green.txt, lake-manifest.json, leaves.pin, releases/v4.cells
-Formal milestone: lean-categories 017 v4.46
-Leaves milestone: lean-cas-dsl-leaves 096 v4.46
+Formal milestone: lean-categories 017 v4.45
+Leaves milestone: lean-cas-dsl-leaves 096 v4.45
 Requirements: FR-001, FR-004, FR-005, FR-006, FR-009
 Catalogue items: none, infrastructure
 Proves: the homomorphism from the isometries to the discriminant form is computed as a map
@@ -230,8 +230,8 @@ Agent: weaker
 Budget: 3.5h
 Prerequisites: T107
 Paths: tests/green.txt, lake-manifest.json, leaves.pin, releases/v4.cells
-Formal milestone: lean-categories 017 v4.46
-Leaves milestone: lean-cas-dsl-leaves 096 v4.46
+Formal milestone: lean-categories 017 v4.45
+Leaves milestone: lean-cas-dsl-leaves 096 v4.45
 Requirements: FR-001, FR-004, FR-005, FR-006, FR-009
 Catalogue items: none, infrastructure
 Proves: orbits of an infinite group are computed through a finite image only under the two hypotheses
@@ -255,8 +255,8 @@ Agent: weaker
 Budget: 3h
 Prerequisites: T379
 Paths: tests/green.txt, lake-manifest.json, leaves.pin, releases/v4.cells
-Formal milestone: lean-categories 017 v4.46
-Leaves milestone: lean-cas-dsl-leaves 096 v4.46
+Formal milestone: lean-categories 017 v4.45
+Leaves milestone: lean-cas-dsl-leaves 096 v4.45
 Requirements: FR-001, FR-003, FR-004, FR-005, FR-006, FR-009
 Catalogue items: none, infrastructure
 Proves: the pushout of two algebras keeps nilpotent elements and both factors
@@ -278,8 +278,8 @@ Agent: weaker
 Budget: 2.5h
 Prerequisites: T112
 Paths: tests/green.txt, lake-manifest.json, leaves.pin, releases/v4.cells
-Formal milestone: lean-categories 017 v4.46
-Leaves milestone: lean-cas-dsl-leaves 096 v4.46
+Formal milestone: lean-categories 017 v4.45
+Leaves milestone: lean-cas-dsl-leaves 096 v4.45
 Requirements: FR-001, FR-003, FR-004, FR-005, FR-006, FR-007, FR-009
 Catalogue items: none, infrastructure
 Proves: the pullback of affine schemes is computed from the maps of rings with its two projections
@@ -301,8 +301,8 @@ Agent: weaker
 Budget: 2h
 Prerequisites: T113
 Paths: tests/green.txt, lake-manifest.json, leaves.pin, releases/v4.cells
-Formal milestone: lean-categories 017 v4.46
-Leaves milestone: lean-cas-dsl-leaves 096 v4.46
+Formal milestone: lean-categories 017 v4.45
+Leaves milestone: lean-cas-dsl-leaves 096 v4.45
 Requirements: FR-001, FR-003, FR-004, FR-005, FR-006, FR-007, FR-009
 Catalogue items: none, infrastructure
 Proves: a map over a base is accepted only when its triangle commutes
@@ -325,23 +325,23 @@ Agent: weaker
 Budget: 1h
 Prerequisites: T108, T114
 Paths: scripts/milestones/**
-Formal milestone: lean-categories 017 v4.46
-Leaves milestone: lean-cas-dsl-leaves 096 v4.46
+Formal milestone: lean-categories 017 v4.45
+Leaves milestone: lean-cas-dsl-leaves 096 v4.45
 Requirements: FR-008, SC-002, SC-003
 Catalogue items: none, infrastructure
 Proves: the milestone is checked again by one command
 
 ### Write
-Write `scripts/milestones/v4.47.txt`. For each file it contains the command `$ just test-file FILE` followed by the lines `ok FILE [LEAVES]` that the command prints. The files are the seven files of `tests/research/groups/` and `tests/research/algebras/` that pass, the refused file below `tests/research/algebras/refused/`, the two files `tests/category-versions/affine-fibre-maps-v1.cas` and `tests/spike/negative/noncommuting-affine-triangle.cas`, and the four files of T380.
+Write `scripts/milestones/v4.46.txt`. For each file it contains the command `$ just test-file FILE` followed by the lines `ok FILE [LEAVES]` that the command prints. The files are the seven files of `tests/research/groups/` and `tests/research/algebras/` that pass, the refused file below `tests/research/algebras/refused/`, the two files `tests/category-versions/affine-fibre-maps-v1.cas` and `tests/spike/negative/noncommuting-affine-triangle.cas`, and the four files of T380.
 
 ### Accept
-- `just test-milestone v4.47` ends with `milestone v4.47 holds`.
+- `just test-milestone v4.46` ends with `milestone v4.46 holds`.
 - `python3 scripts/check_frozen.py "$(cat frozen.tag)"` prints `frozen: no kernel change`.
 
-# Milestone v4.48: The exact computations behind the corrected geometry
+# Milestone v4.47: The exact computations behind the corrected geometry
 Deliverable: Eight files with the corrected statements on points, curves, surfaces, families and covers hold with exact arithmetic.
 Inspect: `just run tests/research/geometry/picard-lattices.cas tests/research/geometry/sextic-and-pairs.cas`; compare the files with the entries of research.md that they name.
-Acceptance: just test-milestone v4.48
+Acceptance: just test-milestone v4.47
 
 The research sources on algebraic surfaces, curves and families contain statements that were wrong, and [research.md](../../001-categorical-research-language/research.md#issue-9-geometry-sources) gives the corrected ones with their proofs. Each of them has an exact part that needs only matrices, polynomial ideals, lattices and finite groups. This milestone answers that part. The statements that need the categories of algebraic curves, algebraic surfaces and toric varieties are answered in v5.518.
 
@@ -355,8 +355,8 @@ Agent: weaker
 Budget: 3.5h
 Prerequisites: T381
 Paths: tests/research/geometry/points.cas, tests/research/geometry/picard-lattices.cas, tests/expected.tsv, tests/sealed.sha256, tests/SUITE
-Formal milestone: lean-categories 017 v4.46
-Leaves milestone: lean-cas-dsl-leaves 096 v4.46
+Formal milestone: lean-categories 017 v4.45
+Leaves milestone: lean-cas-dsl-leaves 096 v4.45
 Requirements: FR-001, FR-006, FR-010, SC-002
 Catalogue items: none, infrastructure
 Proves: the exact conditions on points and the intersection numbers are fixed
@@ -413,8 +413,8 @@ Agent: weaker
 Budget: 3h
 Prerequisites: T382
 Paths: tests/research/geometry/curves.cas, tests/expected.tsv, tests/sealed.sha256, tests/SUITE
-Formal milestone: lean-categories 017 v4.46
-Leaves milestone: lean-cas-dsl-leaves 096 v4.46
+Formal milestone: lean-categories 017 v4.45
+Leaves milestone: lean-cas-dsl-leaves 096 v4.45
 Requirements: FR-001, FR-006, FR-010, SC-002
 Catalogue items: none, infrastructure
 Proves: the ideals, normalizations and lengths of the singular points are fixed
@@ -461,8 +461,8 @@ Agent: weaker
 Budget: 3h
 Prerequisites: T383
 Paths: tests/research/geometry/families.cas, tests/research/geometry/automorphisms.cas, tests/expected.tsv, tests/sealed.sha256, tests/SUITE
-Formal milestone: lean-categories 017 v4.46
-Leaves milestone: lean-cas-dsl-leaves 096 v4.46
+Formal milestone: lean-categories 017 v4.45
+Leaves milestone: lean-cas-dsl-leaves 096 v4.45
 Requirements: FR-001, FR-006, FR-010, SC-002
 Catalogue items: none, infrastructure
 Proves: the exact computations behind the families and their automorphisms are fixed
@@ -517,8 +517,8 @@ Agent: weaker
 Budget: 3.5h
 Prerequisites: T384
 Paths: tests/research/geometry/fans-and-polytopes.cas, tests/research/geometry/covers.cas, tests/research/geometry/sextic-and-pairs.cas, tests/expected.tsv, tests/sealed.sha256, tests/SUITE
-Formal milestone: lean-categories 017 v4.46
-Leaves milestone: lean-cas-dsl-leaves 096 v4.46
+Formal milestone: lean-categories 017 v4.45
+Leaves milestone: lean-cas-dsl-leaves 096 v4.45
 Requirements: FR-001, FR-006, FR-010, SC-002
 Catalogue items: none, infrastructure
 Proves: the certificates of the remaining corrected statements are fixed
@@ -584,8 +584,8 @@ Agent: weaker
 Budget: 3.5h
 Prerequisites: T385
 Paths: tests/green.txt, lake-manifest.json, leaves.pin, releases/v4.cells
-Formal milestone: lean-categories 017 v4.46
-Leaves milestone: lean-cas-dsl-leaves 096 v4.46
+Formal milestone: lean-categories 017 v4.45
+Leaves milestone: lean-cas-dsl-leaves 096 v4.45
 Requirements: FR-001, FR-004, FR-005, FR-009
 Catalogue items: none, infrastructure
 Proves: the exact geometry of points, lattices and curves is computed in the language
@@ -607,8 +607,8 @@ Agent: weaker
 Budget: 3.5h
 Prerequisites: T386
 Paths: tests/green.txt, lake-manifest.json, leaves.pin, releases/v4.cells
-Formal milestone: lean-categories 017 v4.46
-Leaves milestone: lean-cas-dsl-leaves 096 v4.46
+Formal milestone: lean-categories 017 v4.45
+Leaves milestone: lean-cas-dsl-leaves 096 v4.45
 Requirements: FR-001, FR-004, FR-005, FR-009
 Catalogue items: none, infrastructure
 Proves: the exact geometry of families and covers is computed in the language
@@ -630,14 +630,14 @@ Agent: weaker
 Budget: 1h
 Prerequisites: T387
 Paths: scripts/milestones/**
-Formal milestone: lean-categories 017 v4.46
-Leaves milestone: lean-cas-dsl-leaves 096 v4.46
+Formal milestone: lean-categories 017 v4.45
+Leaves milestone: lean-cas-dsl-leaves 096 v4.45
 Requirements: FR-008, SC-002
 Catalogue items: none, infrastructure
 Proves: the milestone is checked again by one command
 
 ### Write
-Write `scripts/milestones/v4.48.txt`. For each file it contains the command `$ just test-file FILE` followed by the lines `ok FILE [LEAVES]` that the command prints. The files are the eight files of `tests/research/geometry/`.
+Write `scripts/milestones/v4.47.txt`. For each file it contains the command `$ just test-file FILE` followed by the lines `ok FILE [LEAVES]` that the command prints. The files are the eight files of `tests/research/geometry/`.
 
 ### Accept
-- `just test-milestone v4.48` ends with `milestone v4.48 holds`.
+- `just test-milestone v4.47` ends with `milestone v4.47 holds`.

@@ -21,8 +21,8 @@ left to be specified by the task that implements it.
 Sections A to E keep their literal cases and their acceptance. Their place in
 the order of work is given by the roadmap: section A is v2.28 to
 v2.56; section B is v2.57 to v2.105, v3.3–v3.11, v3.43–v3.53, v3.54–v3.62 and v3.63–v3.74;
-section C is v3.111–v3.112 and v3.113–v3.114; section D is v4.1–v4.11 and v4.31–v4.46;
-section E is v4.47–v4.48, v4.49–v4.51 and version 5. Where a sentence below says
+section C is v3.112–v3.113 and v3.114–v3.115; section D is v4.1–v4.10 and v4.30–v4.45;
+section E is v4.46–v4.48, v4.49–v4.51 and version 5. Where a sentence below says
 that an implementation of a version provides its whole interface, the
 obligations are meant on the whole domain, and the audit states which regions
 the released leaves cover.

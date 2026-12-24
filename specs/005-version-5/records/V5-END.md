@@ -310,9 +310,9 @@ Write `releases/assessment-v5.md`. Its first part is the following table with tw
 | FR-014 | `lake exe cas-elaborator notebook tests/notebook/observations.tsv` | all rows are `ok` |
 | FR-015 | `just run` with the files of `tests/core-transport/` | the outcomes of `tests/expected.tsv` |
 | SC-001 | `lake env lean --run tests/checked/CompleteInvocation.lean` | `invocation: 13 ok` |
-| SC-002 | `just test-milestone` for v4.47 and v3.114 | both end with `holds` |
-| SC-003 | `lake env lean --run tests/checked/FullExtensionAcceptance.lean baseline`, and the 49 questions of v4.47 | 238 and 49 assertions |
-| SC-004 | `just test-milestone v3.118` | `milestone v3.118 holds` |
+| SC-002 | `just test-milestone` for v4.46 and v3.115 | both end with `holds` |
+| SC-003 | `lake env lean --run tests/checked/FullExtensionAcceptance.lean baseline`, and the 49 questions of v4.46 | 238 and 49 assertions |
+| SC-004 | `just test-milestone v3.119` | `milestone v3.119 holds` |
 | SC-005 | `just accept` | `result: CONSISTENT` |
 | SC-006 | `releases/kernel-v5.txt` | the kernel of the 3 × 3 matrix is below 60 seconds |
 | SC-007 | the files C01 to C17 of `tests/core-transport/` | `pass` for each |
@@ -356,7 +356,7 @@ Deliverable: The examples of the research files on surfaces, covers, toric varie
 Inspect: `just run tests/research/surfaces/covers.cas tests/research/surfaces/stability-and-pairs.cas`; compare the rows marked "corrected" with the entries of research.md.
 Acceptance: just test-milestone v5.518
 
-v4.48 answered the exact part of the corrected statements on surfaces, curves and families: matrices, ideals, lattices and finite groups. The categories of curves, surfaces, toric varieties, stable curves and pairs now exist, and the same examples are asked as statements about these objects. The source is [the entries on geometry](../../001-categorical-research-language/research.md#issue-9-geometry-sources) with their proofs. A row with the word "corrected" is one that the research files had wrong.
+v4.47 answered the exact part of the corrected statements on surfaces, curves and families: matrices, ideals, lattices and finite groups. The categories of curves, surfaces, toric varieties, stable curves and pairs now exist, and the same examples are asked as statements about these objects. The source is [the entries on geometry](../../001-categorical-research-language/research.md#issue-9-geometry-sources) with their proofs. A row with the word "corrected" is one that the research files had wrong.
 
 The spelling of an item `C.k` in the language is the one that `tests/fixed/C/k.cas` uses; these files exist since the version of the category. A statement that is written out below is used without a change.
 
@@ -442,7 +442,7 @@ Proves: a curve, its normalization, a surface singularity and an embedded resolu
 | z(xy − z²) = 0: number of components, of nodes; arithmetic genus | 2; 2; 1 |
 | three (−2)-curves in a cycle are the exceptional divisor of a resolution of a normal surface singularity | false (corrected) |
 
-**`tests/research/surfaces/automorphisms.cas`.** X is the quartic of T407, and G the group of the monomial matrices of v4.48.
+**`tests/research/surfaces/automorphisms.cas`.** X is the quartic of T407, and G the group of the monomial matrices of v4.47.
 
 | Statement | Value |
 | --- | --- |

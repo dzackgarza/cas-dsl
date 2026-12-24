@@ -33,8 +33,8 @@ Agent: weaker
 Budget: 3.5h
 Prerequisites: v4.51
 Paths: data/sage-functionality/**, scripts/sage_inventory_consolidate.py
-Formal milestone: lean-categories 017 v4.46
-Leaves milestone: lean-cas-dsl-leaves 096 v4.46
+Formal milestone: lean-categories 017 v4.45
+Leaves milestone: lean-cas-dsl-leaves 096 v4.45
 Requirements: FR-001, FR-010
 Catalogue items: none, infrastructure
 Proves: the comparison refers to a named release of Sage
@@ -57,8 +57,8 @@ Agent: weaker
 Budget: 1.5h
 Prerequisites: T190
 Paths: scripts/sage_parity.py, data/sage-functionality/decisions.tsv, data/sage-functionality/README.md
-Formal milestone: lean-categories 017 v4.46
-Leaves milestone: lean-cas-dsl-leaves 096 v4.46
+Formal milestone: lean-categories 017 v4.45
+Leaves milestone: lean-cas-dsl-leaves 096 v4.45
 Requirements: FR-001, FR-010
 Catalogue items: none, infrastructure
 Proves: every row of the inventory has one state that a program computes
@@ -106,8 +106,8 @@ Agent: weaker
 Budget: 2h
 Prerequisites: T397
 Paths: data/sage-functionality/decisions.tsv, data/sage-functionality/readings.tsv
-Formal milestone: lean-categories 017 v4.46
-Leaves milestone: lean-cas-dsl-leaves 096 v4.46
+Formal milestone: lean-categories 017 v4.45
+Leaves milestone: lean-cas-dsl-leaves 096 v4.45
 Requirements: FR-001, FR-010
 Catalogue items: none, infrastructure
 Proves: the bindings to libraries have no separate mathematics
@@ -142,8 +142,8 @@ Agent: weaker
 Budget: 2h
 Prerequisites: T191
 Paths: data/sage-functionality/decisions.tsv, data/sage-functionality/readings.tsv
-Formal milestone: lean-categories 017 v4.46
-Leaves milestone: lean-cas-dsl-leaves 096 v4.46
+Formal milestone: lean-categories 017 v4.45
+Leaves milestone: lean-cas-dsl-leaves 096 v4.45
 Requirements: FR-001, FR-010
 Catalogue items: none, infrastructure
 Proves: the rows on rings and geometry have an item or a reason
@@ -180,8 +180,8 @@ Agent: weaker
 Budget: 2.5h
 Prerequisites: T398
 Paths: data/sage-functionality/decisions.tsv, data/sage-functionality/readings.tsv
-Formal milestone: lean-categories 017 v4.46
-Leaves milestone: lean-cas-dsl-leaves 096 v4.46
+Formal milestone: lean-categories 017 v4.45
+Leaves milestone: lean-cas-dsl-leaves 096 v4.45
 Requirements: FR-001, FR-010
 Catalogue items: none, infrastructure
 Proves: no public name of Sage is without a decision
@@ -218,8 +218,8 @@ Agent: weaker
 Budget: 3h
 Prerequisites: T399
 Paths: data/sage-functionality/constructions.tsv, data/sage-functionality/README.md, scripts/sage_parity.py
-Formal milestone: lean-categories 017 v4.46
-Leaves milestone: lean-cas-dsl-leaves 096 v4.46
+Formal milestone: lean-categories 017 v4.45
+Leaves milestone: lean-cas-dsl-leaves 096 v4.45
 Requirements: FR-001, FR-004, FR-009
 Catalogue items: none, infrastructure
 Proves: each construction of Sage is a functor of the catalogue with its maps
@@ -261,8 +261,8 @@ Agent: weaker
 Budget: 1h
 Prerequisites: T192
 Paths: scripts/milestones/**
-Formal milestone: lean-categories 017 v4.46
-Leaves milestone: lean-cas-dsl-leaves 096 v4.46
+Formal milestone: lean-categories 017 v4.45
+Leaves milestone: lean-cas-dsl-leaves 096 v4.45
 Requirements: FR-010
 Catalogue items: none, infrastructure
 Proves: the inventory and its decisions are checked again by one command

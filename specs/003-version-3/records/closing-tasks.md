@@ -1403,7 +1403,7 @@ The statements already exist in the files below, except those marked as new.
 - `tests/spike/polynomials.cas`
 - `tests/spike/ceiling-recovery.cas`: `ceiling.X01.mixed_radicals`, `ceiling.X02.nested_radical`, `ceiling.X12.squares`, `ceiling.X12.prime_squares`, `ceiling.X12.nonprime_square`, `ceiling.X12.nonsquare`, `ceiling.X12.two_sided`, `ceiling.X12.two_sided_odd`, `ceiling.X13.outside_bound`, `ceiling.X13.large_bound`, `ceiling.X13.large_power`, `ceiling.X13.unbounded`, `ceiling.X13.constant_integer_guard`, `ceiling.X13.constant_natural_guard`, `ceiling.X16.scaling`
 
-The named files contain the statements; the list gives their answers. A statement that needs a formula recovered from an expression is a gap until the scope v3.112.
+The named files contain the statements; the list gives their answers. A statement that needs a formula recovered from an expression is a gap until the scope v3.113.
 
 1. Images of affine maps of ℤ. {2n} = {−2n}, although n ↦ 2n and n ↦ −2n differ at 1. {2n} ≠ {2n+1}, and 0 lies in the first only. {4n} ⊂ {2n} is proper. The image of {2n} under 2 is {4n}; the preimage of {4n} under 2 is {2n}, that of the odd numbers is ∅. For the constant map 7 the image of {2n} is {7}, the image of ∅ is ∅, the preimage of the odd numbers is ℤ and that of {2n} is ∅.
 2. Finite subsets of ℤ. For A = {1,2,3}, B = {3,4,5}: A ∪ B has 5 elements, A ∩ B = {3}, A \ B = {1,2}, A △ B = {1,2,4,5}, |A × B| = 9, |𝒫(A)| = 8. {n ∈ ℤ : n² ≤ 20} = {−4, …, 4} has 9 elements, and {n ∈ ℤ : n² ≤ 4} has 5. {2n : n ∈ ℕ} contains 8 and 10¹², not 9 and not 10¹² + 1, and has ℵ₀ elements. 3·{1,2} = {3,6}.
@@ -1472,7 +1472,7 @@ The statements already exist in the files below, except those marked as new.
 - `tests/spike/exact-algebraic.cas`
 - `tests/spike/polynomials.cas`
 
-The named files contain the statements; the list gives their answers. A statement that needs a formula recovered from an expression is a gap until the scope v3.112.
+The named files contain the statements; the list gives their answers. A statement that needs a formula recovered from an expression is a gap until the scope v3.113.
 
 1. Integers and residues: 2 + 3 = 5 in ℤ and ℚ and 0 in ℤ/5; 2·3 = 1, −2 = 3, 2 − 3 = 4 in ℤ/5; 3(4+5) = 3·4 + 3·5 = 6 in ℤ/7; gcd(84, 30) = 6.
 2. The inclusions ℕ ⊆ ℤ ⊆ ℚ ⊆ ℝ ⊆ ℂ hold and none of the converses. There is no injective map ℤ → ℤ/5.
@@ -1537,7 +1537,7 @@ The statements already exist in the files below, except those marked as new.
 - `tests/spike/calculus-series.cas`: `spike.I01.kernel`, `spike.I03.coset`, `spike.I04.cardinality`, `spike.I06.selected_primitive`, `spike.I09.member`, `spike.I09.at_zero`, `spike.I10.selected_primitive`, `spike.I10.at_zero`, `spike.L03.nonconvergence`, `spike.L07.third`, `spike.L07.fifth`, `spike.L07.truncate`, `spike.L09.seventh`, `spike.L09.truncate`
 - `tests/spike/ceiling-recovery.cas`: `ceiling.X08.sine`, `ceiling.X08.reciprocal`, `ceiling.X17.arctan`
 
-The statements on limits, integrals of smooth functions and Taylor series use items of the category `smooth-maps`, which belongs to a later version. They are gaps until the scope v3.112 or the later version provides them. The statements on polynomials do not need them.
+The statements on limits, integrals of smooth functions and Taylor series use items of the category `smooth-maps`, which belongs to a later version. They are gaps until the scope v3.113 or the later version provides them. The statements on polynomials do not need them.
 
 1. For f = 3x² + x + 1 in ℚ[x]: the degree is 2, f(2) = 15, f′ = 6x + 1, and df = (6x + 1)dx in the module of differentials.
 2. The kernel of d/dx on ℚ[x] is ℚ, so ∫ f dx is the coset x³ + x²/2 + x + ℚ. Adding 7 to the representative does not change the coset, and the coset has ℵ₀ elements. Exactly one primitive is 0 at 0, namely x³ + x²/2 + x, and exactly one is 5 at 0.

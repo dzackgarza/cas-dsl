@@ -1,4 +1,4 @@
-The section below is the sealing task of version 3 that belongs to categories with generated tasks. It gives the files that are sealed since version 1 their rows. The other sealing tasks of the earlier task list are absorbed, as the table at the end records. The scopes v3.112, v3.114, v3.117 and v3.118 have sealing tasks of their own in the records of the same names.
+The section below is the sealing task of version 3 that belongs to categories with generated tasks. It gives the files that are sealed since version 1 their rows. The other sealing tasks of the earlier task list are absorbed, as the table at the end records. The scopes v3.113, v3.115, v3.118 and v3.119 have sealing tasks of their own in the records of the same names.
 
 ## T244: Add the expected outcomes of the existing files of version 3
 Role: test
@@ -24,7 +24,7 @@ Add one row `FILE<tab>OUTCOME<tab>default<tab>-` to `tests/expected.tsv` for eac
 | v3.74 | cv/complex-cones-v0.cas, cv/complexes-v0.cas, cv/graded-filtered-v0.cas, cv/group-algebra-v0.cas, cv/group-modules-v0.cas, cv/monoid-algebra-v0.cas, cv/ordinary-structured-algebra-v0.cas | neg/invalid-cochain-differential.cas, neg/invalid-module-action.cas, neg/monoid-algebra-antipode.cas, neg/non-degree-preserving-map.cas, neg/non-equivariant-module-map.cas, neg/non-even-map.cas, neg/non-quasi-isomorphic-resolution.cas, neg/noncommuting-cochain-map.cas, neg/noncontractible-acyclic-complex.cas, neg/noncycle-class.cas, neg/nonfiltered-identity.cas, neg/nonfree-resolution.cas, neg/nonunital-monoid-map.cas |
 | v3.85 | cv/finite-topology-maps-v0.cas | neg/invalid-finite-topology.cas, neg/non-equalizing-topology-factor.cas, neg/noncontinuous-identity.cas |
 | v3.94 | cv/affine-integer-images-v4.cas | none |
-| v3.112 | cv/finite-topology-v0.cas, cv/finite-metric-maps-v0.cas, sp/finite-sets.cas, sp/functions.cas, sp/polynomials.cas, sp/exact-algebraic.cas, sp/calculus-series.cas | neg/negative-real-radical.cas, neg/unselected-complex-radical.cas, neg/complex-to-real-approximation.cas, neg/nonpositive-tolerance.cas, neg/nonconvergent-limit.cas, neg/expansive-metric-map.cas, neg/invalid-metric-triangle.cas, neg/metric-factor-outside-subspace.cas, neg/non-equalizing-metric-factor.cas, neg/noninjective-metric-subspace.cas |
+| v3.113 | cv/finite-topology-v0.cas, cv/finite-metric-maps-v0.cas, sp/finite-sets.cas, sp/functions.cas, sp/polynomials.cas, sp/exact-algebraic.cas, sp/calculus-series.cas | neg/negative-real-radical.cas, neg/unselected-complex-radical.cas, neg/complex-to-real-approximation.cas, neg/nonpositive-tolerance.cas, neg/nonconvergent-limit.cas, neg/expansive-metric-map.cas, neg/invalid-metric-triangle.cas, neg/metric-factor-outside-subspace.cas, neg/non-equalizing-metric-factor.cas, neg/noninjective-metric-subspace.cas |
 
 ### Accept
 - `python3 scripts/check_corpus.py` exits with status 0.
