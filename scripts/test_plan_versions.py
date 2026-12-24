@@ -322,6 +322,13 @@ def test_check_is_quiet_after_generate_and_finds_a_change(trees, capsys):
     assert "task T20001 differs" in capsys.readouterr().out
 
 
+def test_roadmap_spans_agree_with_the_milestones():
+    milestones = "number\tscope\nv2.1\tA\nv2.2\tB\nv3.1\tC\n"
+    row = "| 2 | ordinary categories | v2.1 to v2.{} |\n| 1 | core | v1.1 to v1.19 |\n"
+    assert pv.roadmap_differences(row.format(2), milestones) == []
+    assert pv.roadmap_differences(row.format(1), milestones) == ["roadmap.md: version 2 is v2.1 to v2.2, not v2.1 to v2.1"]
+
+
 def test_generate_is_deterministic_and_refuses_a_document_in_use(trees):
     generate(trees)
     path = trees / "lean-categories/specs/015-version-2/tasks.md"

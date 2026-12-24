@@ -4,10 +4,10 @@ The section below is the sealing task of version 3 that belongs to categories wi
 Role: test
 Agent: weaker
 Budget: 2h
-Prerequisites: v2.104
+Prerequisites: v2.105
 Paths: tests/expected.tsv
-Formal milestone: lean-categories 015 v2.104
-Leaves milestone: lean-cas-dsl-leaves 094 v2.104
+Formal milestone: lean-categories 015 v2.105
+Leaves milestone: lean-cas-dsl-leaves 094 v2.105
 Requirements: FR-001, FR-010, SC-001
 Catalogue items: none, infrastructure
 Category: infinite-sets

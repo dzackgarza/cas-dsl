@@ -13,7 +13,7 @@ Paths: lakefile.lean, lake-manifest.json
 Budget: 0.25h
 - [ ] T40001 id = "T40001"
     order = 0
-    prerequisites = ["dzackgarza/lean-categories#280:T40006", "dzackgarza/cas-dsl#31:T30588"]
+    prerequisites = ["dzackgarza/lean-categories#280:T40006", "dzackgarza/cas-dsl#31:T30590"]
     requirements = ["FR-102", "FR-105"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -155,7 +155,7 @@ Paths: tests/expected.tsv
 Budget: 1h
 - [ ] T248 id = "T248"
     order = 11
-    prerequisites = ["dzackgarza/cas-dsl#31:T30588", "dzackgarza/lean-categories#280:T40008"]
+    prerequisites = ["dzackgarza/cas-dsl#31:T30590", "dzackgarza/lean-categories#280:T40008"]
     requirements = ["FR-001", "FR-010", "SC-001"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []

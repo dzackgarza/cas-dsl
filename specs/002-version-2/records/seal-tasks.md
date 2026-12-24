@@ -34,7 +34,7 @@ The scope after each group names the milestone whose closing tasks make the rows
 | v2.77 | cv/ideal-generators-v0.cas | none |
 | v2.85 | cv/ideal-cover-v0.cas, cv/scalar-change-v0.cas, cv/module-universal-v1.cas, sp/linear-algebra.cas, sp/modules.cas | neg/non-descending-cyclic-map.cas, neg/non-generating-cyclic-point.cas, neg/integer-module-dimension.cas, neg/singular-inverse.cas, neg/vector-product.cas |
 | v2.92 | cv/fitting-ideal-transport-v1.cas, cv/invariant-factors-v1.cas, cv/object-discovery.cas | none |
-| v2.104 | cv/internal-hom-v1.cas | neg/wrong-internal-hom-endpoint.cas |
+| v2.105 | cv/internal-hom-v1.cas | neg/wrong-internal-hom-endpoint.cas |
 
 `cv/algebra-v0.cas` ends with a context that contains the question `P.is_commutative()` for an operation table with a variable entry. Its value is `unknown` before the assumption `hP` and true after it; an expression that stands alone and has the value `unknown` does not make the file fail.
 

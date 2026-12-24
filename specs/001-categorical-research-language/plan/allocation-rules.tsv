@@ -81,6 +81,7 @@ unique-factorization-domains.polynomial-factorisation	V2-RNG-A
 005.enumerated-square	V3-SET
 005.extremum-by	V3-SET
 005.skeleton	V3-SET
+005.uniform-element	V3-SET
 006.beck-chevalley	V3-SET
 006.frobenius	V3-SET
 006.generated-cover	V3-SET
@@ -444,6 +445,7 @@ polynomial-rings.line-differentials	V3-RNG
 025.five-lemma	V3-MOD
 025.fixed-by-operators	V3-MOD
 025.free-resolution	V3-MOD
+025.generic-freeness	V3-MOD
 025.generator	V3-MOD
 025.hom-tensor-comparison	V3-MOD
 025.homological-dimensions	V3-MOD
@@ -472,6 +474,7 @@ polynomial-rings.line-differentials	V3-RNG
 025.product-ring	V3-MOD
 025.projection-formula	V3-MOD
 025.projective-cover	V3-MOD
+025.pure-injective	V3-MOD
 025.pure-submodule	V3-MOD
 025.radical	V3-MOD
 025.reflexive	V3-MOD
@@ -508,6 +511,7 @@ polynomial-rings.line-differentials	V3-RNG
 029.generalized-index	V3-MOD
 029.relative-position	V3-MOD
 029.saturation-defect	V3-MOD
+030.betti-numbers	V3-MOD
 030.depth	V3-MOD
 030.endomorphism-field	V3-MOD
 030.fibre-dimension	V3-MOD
@@ -551,6 +555,7 @@ polynomial-rings.line-differentials	V3-RNG
 088.tensor-and-ext	V3-MOD
 artinian-modules-r.artinian-module	V3-MOD
 artinian-modules-r.artinian-rings	V3-MOD
+artinian-modules-r.attached-primes	V3-MOD
 artinian-modules-r.endomorphisms	V3-MOD
 artinian-modules-r.essential-socle	V3-MOD
 artinian-modules-r.inclusion	V3-MOD
@@ -594,11 +599,13 @@ finitely-presented-modules-r.transpose	V3-MOD
 flat-modules-r.equational-criterion	V3-MOD
 flat-modules-r.exact-tensor-on-pure	V3-MOD
 flat-modules-r.faithfully-flat	V3-MOD
+flat-modules-r.flat-cover	V3-MOD
 flat-modules-r.flat-dimension	V3-MOD
 flat-modules-r.flat-finitely-presented	V3-MOD
 flat-modules-r.flat-locus	V3-MOD
 flat-modules-r.flat-module	V3-MOD
 flat-modules-r.inclusion	V3-MOD
+flat-modules-r.products-over-coherent-rings	V3-MOD
 flat-modules-r.tor-criterion	V3-MOD
 injective-modules-r.bass	V3-MOD
 injective-modules-r.choose-extension	V3-MOD
@@ -1133,6 +1140,7 @@ join-semilattices.*	V5-FAM-ORD
 022.*	V2-RNG-A
 023.*	V2-RNG-A
 024.*	V2-GRP-B
+025.coherent	V2-MOD-C
 025.*	V2-MOD-A
 026.*	V2-MOD-A
 027.*	V2-MOD-A

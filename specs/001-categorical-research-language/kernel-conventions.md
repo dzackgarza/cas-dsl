@@ -110,13 +110,13 @@ Lines that begin with `#` are comments. Sealed are all files below `tests/` exce
 - `scripts/check_corpus.py` checks the rules. It also refuses a commit that changes both `tests/**` (other than `tests/green.txt`) and `CasElaborator/**` or `lakefile.lean`.
 - A sealed statement that is found to be false is withdrawn, never edited ([architecture/tests.md](architecture/tests.md#7-growth-without-change)). No statement is sealed here that is known to be false; the procedure is exercised in a scratch repository.
 
-The rows of a behaviour are committed before its kernel or leaf code. Until then they are only expected. The task that closes a milestone appends them to `green.txt`. The core role works in a checkout without `tests/`; the files below `tests/` that the record of its task names are in `.suite/tests/`, as they are at the latest suite tag, and every recipe that reads `tests/` reads `.suite/tests/` when `tests/` is not there.
+The rows of a behaviour are committed before its kernel or leaf code. Until then they are only expected. The task that closes a milestone appends them to `green.txt`. The core role works in a checkout without `tests/`; the files below `tests/` that the record of its task names, the files of the test tasks that the record names, `expected.tsv`, `green.txt`, `session/empty-leaves.json` and the files that the rows of `green.txt` name are in `.suite/tests/`, as they are at the latest suite tag, and every recipe that reads `tests/` reads `.suite/tests/` when `tests/` is not there.
 
 ## The kernel stays generic
 
 - The kernel resolves a name of the language (`Fin`, `PointedSet`, …) through the `name` fields of the lean-categories registry. It has no table of names. An object, functor or operation that lean-categories publishes is usable without a kernel change.
 - A catalogue identifier is a string such as `obj.sets.fin`, with one of the prefixes `obj`, `mor`, `op`, `meth`, `cmp`, `cell`, `incl`, `fun`, `bind`, `cat`, `lim`, `colim`, `prop`, `derive`, `clf`, `lit`, `num`, `graph`, `fib`, `con`, `ctor`, `lift`, `pow` and `adj`. It occurs in one kernel file only, `CasElaborator/Surface.lean`. That file is a table from the symbols of [contracts/dsl.md](contracts/dsl.md) (`|X|`, `∘`, `×`, …) to identifiers. It has no functions.
-- The kernel names no provider (`sage`, `gap`, `cap`, `oscar`, `pari`, `julia`) and does not contain the string `cas-computation/`. The wire format belongs to the contract package.
+- The kernel names no provider (`sage`, `cap`, `oscar`, `pari`, `julia`, `macaulay2`, `singular` or `libgap` in any case, or `GAP` in capitals) and does not contain the string `cas-computation/`. The wire format belongs to the contract package.
 - The kernel contains no literal of the suite: no test id, no path of a test and no name of an object that the corpus uses.
 - `CasElaborator/Invocation.lean` is the only kernel file that imports the contract package, apart from the outcome classes in `Outcome.lean`.
 
