@@ -25,7 +25,8 @@ TASK_FIELDS = (
     "Role", "Agent", "Budget", "Prerequisites", "Paths", "Focused preparation", "Formal milestone", "Leaves milestone",
     "Requirements", "Catalogue items", "Proves", "Category", "Scope",
 )
-ROLES = ("core", "test", "formalization", "contract", "leaf", "integration")
+# A correction is the task that a contribution review adds after the plan was made (check_plan.Task.planned).
+ROLES = ("core", "test", "formalization", "contract", "leaf", "integration", "correction")
 LABEL = r"\{V\d-[A-Z0-9-]+(?:\.[A-Z]?\d+[a-z]?)?\}"
 MILESTONE_HEADING = re.compile(rf"# Milestone ({LABEL}|v\d+\.\d+[a-z]?): (.+)")
 TASK_HEADING = re.compile(rf"## ({check_plan.TASK_ID}): (.+)")

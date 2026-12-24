@@ -387,6 +387,12 @@ def test_record_fields():
     assert plan_records.split_list("a (b, c), `d`") == ["a (b, c)", "d"] and plan_records.split_list("none, infrastructure") == []
 
 
+def test_a_record_of_a_correction_is_read():
+    text = f"# Milestone v1.2: M\n{FIELDS}\n" + record("T001", "Do it", role="correction")
+    (milestone,), _ = plan_records.parse_records(text, "x.md")
+    assert milestone.tasks[0].role == "correction"
+
+
 def test_focused_preparation_is_a_line_of_the_unit():
     text = f"# Milestone v1.2: M\n{FIELDS}\n" + record("T001", "Do it", more="Focused preparation: just _prepare-test\n") + record("T002", "Do more")
     (milestone,), _ = plan_records.parse_records(text, "x.md")
