@@ -43,7 +43,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import check_plan  # noqa: E402
 from plan_records import (  # noqa: E402
-    Index, Issues, Key, Planned, Record, RecordError, Section, number_key, parse_records,
+    Index, Issues, Key, Planned, Record, RecordError, Section, in_order, number_key, parse_records,
     planned_task, recorded_state, render_document, without_state,
 )
 
@@ -1592,6 +1592,24 @@ def milestone_rows(writer: Writer, table: list, files: list[RecordFile], documen
 # Records -> task documents of one repository
 
 
+def formalizing_tasks(files: list[RecordFile], documents: list[check_plan.Document]) -> dict[str, Key]:
+    """Item -> the task that formalizes it: in the generated documents, else the first one of version 1 that lists it."""
+    found: dict[str, Key] = {}
+    early = sorted(((number_key(milestone.label), file.feature, milestone) for file in files if file.repo == FORMAL
+                    for milestone in file.milestones if milestone.label.startswith("v1.")), key=lambda entry: entry[:2])
+    for _, feature, milestone in early:
+        for record in milestone.tasks:
+            if record.role == "formalization":
+                for item in re.findall(r"[\w-]+\.[\w-]+", record.fields.get("Catalogue items", "")):
+                    found.setdefault(item, (FORMAL, feature, record.id))
+    for document in documents:
+        for task in document.tasks:
+            listed = re.search(r"\bItems: (.*?)\.(?: |$)(?=[A-Z]|$)", task.description)
+            for item in re.findall(r"`([\w-]+\.[\w-]+)`", listed[1] if listed else ""):
+                found[item] = task.key
+    return found
+
+
 def render_repository(root: Path, issues_file: Path, only: str = "", partial: bool = False) -> dict[str, str]:
     """`specs/<feature>/tasks.md` for every feature of the repository that has numbered records."""
     issues = Issues.read(issues_file)
@@ -1605,11 +1623,15 @@ def render_repository(root: Path, issues_file: Path, only: str = "", partial: bo
         if file.loose and not file.in_version_directory:
             raise RecordError(f"{file.repo} {file.feature} {file.path.name}: {file.loose[0].id} stands before the first milestone")
     index_other_documents(index, siblings, [], [])
+    generated = []
     for name in REPOSITORIES:
         for path in sorted((siblings / name).glob("specs/[0-9][0-9][0-9]-version-[2-5]/tasks.md")):
             document = check_plan.parse_document(path.read_text(encoding="utf-8"), name, path.parent.name)
             for task in document.tasks:
                 index.add(name, path.parent.name, task.milestone, [task.id])
+            if name == FORMAL:
+                generated.append(document)
+    index.items = formalizing_tasks(files, generated)
     written = {}
     for feature in sorted({file.feature for file in files if file.repo == repo and not file.in_version_directory}):
         if only and not feature.startswith(only):
@@ -1619,12 +1641,11 @@ def render_repository(root: Path, issues_file: Path, only: str = "", partial: bo
                     [planned_task(record, index, repo, feature) for record in milestone.tasks])
             for file in files if (file.repo, file.feature) == (repo, feature) for milestone in file.milestones
         ]
-        sections.sort(key=lambda section: number_key(section.number))
         for line in index.dropped:
             print(line, file=sys.stderr)
         index.dropped.clear()
         written[feature] = render_document(
-            repo, feature, sections, issues, "The first list was rendered from the records in [records/](records/), which hold the full text of each task.")
+            repo, feature, in_order(sections), issues, "The first list was rendered from the records in [records/](records/), which hold the full text of each task.")
     return written
 
 
