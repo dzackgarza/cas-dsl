@@ -21,6 +21,8 @@ digraph Version1 {
   subgraph cluster_1 {
     label="v1.2b The plan is checked at every push";
     color="#9aa5b1"; fontname="sans-serif"; fontsize=11;
+    "T557" [label="T557\nJudge an exemption only when the\nrepository of its task is given"];
+    "T558" [label="T558\nCheck the plan with one recipe"];
     "T302" [label="T302\nCheck the plan and its derived\nview in the push tier"];
   }
   subgraph cluster_2 {
@@ -113,6 +115,7 @@ digraph Version1 {
     "T507" [label="T507\nCheck hypotheses and equality of\nobjects, and apply maps with\nparameters to elements"];
     "T263" [label="T263\nEvaluate selected isomorphisms and\nfunctors with parameters"];
     "T505" [label="T505\nBuild an object from another\nobject and from data with laws"];
+    "T561" [label="T561\nAudit which backend answers the\noperations of one category"];
     "T264" [label="T264\nAudit who answers questions about\npositions"];
     "T265" [label="T265\nClose the milestone with its rows,\nthe README and its tag"];
   }
@@ -167,6 +170,7 @@ digraph Version1 {
     color="#9aa5b1"; fontname="sans-serif"; fontsize=11;
     "T545" [label="T545\nPin the polynomial module, its\ncontract and its leaf"];
     "T546" [label="T546\nProve the values for polynomials\nfrom the published definitions"];
+    "T559" [label="T559\nCompare the kernel in the working\ntree with a tag"];
     "T341" [label="T341\nClose the milestone and compare\nthe kernel with v1.13"];
   }
   subgraph cluster_20 {
@@ -188,6 +192,7 @@ digraph Version1 {
   subgraph cluster_22 {
     label="v1.16a Statements for a second engine";
     color="#9aa5b1"; fontname="sans-serif"; fontsize=11;
+    "T560" [label="T560\nCompare every commit and the\ncontract library with the tag"];
     "T220" [label="T220\nCompare every commit and the\ncontract library with the baseline"];
     "T221" [label="T221\nState that the answers do not\ndepend on the engine"];
   }
@@ -315,7 +320,9 @@ digraph Version1 {
   "T199" -> "T200";
   "T200" -> "T201";
   "dzackgarza/ai-review-ci#589:T004" -> "T201";
+  "T557" -> "T558";
   "T201" -> "T302";
+  "T558" -> "T302";
   "T302" -> "T202";
   "dzackgarza/lean-categories#264:T011" -> "T202";
   "T202" -> "T303";
@@ -378,6 +385,7 @@ digraph Version1 {
   "T507" -> "T263";
   "T263" -> "T505";
   "T505" -> "T264";
+  "T561" -> "T264";
   "T264" -> "T265";
   "T265" -> "T540";
   "dzackgarza/lean-cas-dsl-leaf-contracts#18:T005" -> "T540";
@@ -415,6 +423,7 @@ digraph Version1 {
   "dzackgarza/lean-cas-dsl-leaves#15:T012" -> "T545";
   "T545" -> "T546";
   "T546" -> "T341";
+  "T559" -> "T341";
   "T341" -> "T342";
   "dzackgarza/lean-cas-dsl-leaf-contracts#16:T003" -> "T342";
   "dzackgarza/lean-cas-dsl-leaves#11:T012" -> "T342";
@@ -426,7 +435,9 @@ digraph Version1 {
   "T231" -> "T219";
   "T219" -> "T168";
   "dzackgarza/lean-categories#264:T020" -> "T168";
+  "T559" -> "T560";
   "T168" -> "T220";
+  "T560" -> "T220";
   "T220" -> "T221";
   "T221" -> "T222";
   "dzackgarza/lean-cas-dsl-leaves#11:T011" -> "T222";
