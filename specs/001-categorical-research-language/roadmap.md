@@ -103,7 +103,7 @@ the record says so.
 
 | Milestone | Infrastructure claim that it proves | Mathematics used as evidence | Budget |
 | --- | --- | --- | --- |
-| v1.1 Ground: role workspaces, measured budgets, guarded recipes | One hosting account can still give each role its own checkout and push credential, measure every task and make a weakened check visible. | none | 47 h |
+| v1.1 Ground: role workspaces, measured budgets, guarded recipes | One hosting account can still give each role its own checkout and push credential, measure every task and make a weakened check visible. | none | 47.5 h |
 | v1.2 First evaluation | A statement written before any kernel code is parsed, checked against the catalogue, sent to a real engine through the contract and reported as pass, false or refused. | `002.cardinality` on `Fin(n)` | 35.5 h |
 | v1.3 Formal witness interface, generated contract, one toolchain | The formal repository publishes finite sets, maps, sums, products and pointed sets as a typed public interface, and the contract generates the wire signatures from it, on one Lean toolchain in all repositories. | finite sets, maps, sums, products and pointed sets, formal side | 46 h |
 | v1.4 Finite sets and maps through the contract | Arrows are values: a map built by one leaf call is composed, applied and compared by later calls, and the kernel uses parameterized constructions of the catalogue without a line specific to any of them. | `001.map`, `001.compose`, `001.identity`, `001.product`, `001.coproduct`, `001.equal-maps` | 44 h |
@@ -120,10 +120,10 @@ the record says so.
 | v1.15 Sessions and the first core baseline | Bindings and returned maps persist across cells, a failed cell leaves no trace, and three properties of the session and evaluator are proved in Lean for the actual definitions. | none; sessions | 26.5 h |
 | v1.16 A second engine without a core change | The same sealed statements pass when a different engine, or a mixture of two engines, serves the claims, and the kernel is identical byte for byte. | the finite-set and pointed-set statements under a second engine | 18 h |
 | v1.17 New mathematics on the frozen kernel | A new derived operation, a new source category and a new coefficient ring with its own enumeration are added by changes in the formal repository and the leaves only. | `001.diagonal`, the arrow category of pointed sets, and ℚ² with `046.rationals-traversal` | 40 h |
-| v1.18 Core exit: independent trial on fixed revisions | On fixed revisions, statements by an author who saw neither kernel nor leaves, about constructions published after the freeze, pass without a kernel change. | two constructions chosen after the freeze | 34.5 h |
+| v1.18 Core exit: independent trial on fixed revisions | On fixed revisions, statements by an author who saw neither kernel nor leaves, about constructions published after the freeze, pass without a kernel change. | two constructions chosen after the freeze | 34 h |
 | v1.19 Closing audit: a less capable agent adds one category end to end | A less capable agent, given the workspace of one role at a time, the catalogue file of one small category and the generated records, formalizes it, writes its tests, its contract export and its leaf, and the statements pass without a kernel change. | the category of sets and injective maps, 087 | 44.5 h |
 
-Version 1 has 282 tasks and a total budget of 701.5 hours in 19 milestones.
+Version 1 has 284 tasks and a total budget of 701.5 hours in 19 milestones.
 
 ### How a task depends on another repository
 
@@ -148,8 +148,8 @@ on the run.
 - **Claim.** One hosting account can still give each role its own checkout and push credential, measure every task and make a weakened check visible.
 - **Reason for its place.** Every later claim about isolation, budgets and test protection is measured with these tools, and the largest risk outside mathematics, that one account cannot separate roles, is tested first.
 - **Deliverable.** A command that creates the workspace of a role, a budget recorder, the check of changed paths per role, guarded shared Lean recipes with a measured commit-tier limit, one document of the common Lean toolchain, and tag and branch rules on cas-dsl.
-- **Budget.** 47 hours, the sum of its 15 tasks.
-- **Tasks.** ai-review-ci 005 T003, T004, T005, T009; ai 050 T003, T004, T005, T006, T007, T008, T009; lean-categories 010 T040; lean-cas-dsl-leaf-contracts 002 T011, T020; lean-cas-dsl-leaves 089 T010.
+- **Budget.** 47.5 hours, the sum of its 17 tasks.
+- **Tasks.** ai-review-ci 005 T003, T004, T005, T009; ai 050 T003, T004, T005, T006, T007, T008, T009; lean-categories 010 T040, T041, T042; lean-cas-dsl-leaf-contracts 002 T011, T020; lean-cas-dsl-leaves 089 T010.
 - **Inspection.**
 
 ```text
@@ -511,7 +511,7 @@ frozen: no kernel change
 - **Claim.** On fixed revisions, statements by an author who saw neither kernel nor leaves, about constructions published after the freeze, pass without a kernel change.
 - **Reason for its place.** It is the last evidence about the core alone; the next milestone tests the whole with a less capable agent.
 - **Deliverable.** A published set of revisions `releases/core-exit.toml` on which the independent statements pass.
-- **Budget.** 34.5 hours, the sum of its 19 tasks.
+- **Budget.** 34 hours, the sum of its 19 tasks.
 - **Tasks.** lean-categories 010 T012, T016, T017, T023; lean-cas-dsl-leaf-contracts 002 T006, T009, T032, T033; lean-cas-dsl-leaves 000 T004; lean-cas-dsl-leaves 089 T006, T007, T008, T030, T031; cas-dsl 001 T172, T182, T183, T184, T357.
 - **Inspection.**
 

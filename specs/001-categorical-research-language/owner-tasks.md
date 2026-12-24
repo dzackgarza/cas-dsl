@@ -8,7 +8,7 @@ Every named milestone of a companion repository has its complete records in `spe
 
 | Milestone | lean-categories | lean-cas-dsl-leaf-contracts | lean-cas-dsl-leaves | cas-dsl 001 |
 | --- | --- | --- | --- | --- |
-| v1.1 | 010 v1.1: T040 | 002 v1.1a: T020; 002 v1.1b: T011 | 089 v1.1: T010 | — |
+| v1.1 | 010 v1.1: T041, T042, T040 | 002 v1.1a: T020; 002 v1.1b: T011 | 089 v1.1: T010 | — |
 | v1.2 | — | — | 089 v1.2: T009 | v1.2a: T194, T195, T301, T196, T300, T556, T197, T198, T199, T200, T201; v1.2b: T302 |
 | v1.3 | 010 v1.3a: T001, T002, T003, T004, T005, T006, T007, T008, T024, T025; 010 v1.3b: T011 | 002 v1.3: T021, T001, T007, T002, T010 | 000 v1.3: T001, T002 | — |
 | v1.4 | — | — | 089 v1.4a: T013, T001; 089 v1.4b: T002 | v1.4a: T202, T303, T334; v1.4b: T203, T204, T205, T206, T160, T208, T213, T332, T162 |
