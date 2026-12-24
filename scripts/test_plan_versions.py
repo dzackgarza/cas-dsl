@@ -385,3 +385,15 @@ def test_record_fields():
     planned = plan_records.planned_task(milestone.tasks[0], index, "cas-dsl", "001-x")
     assert planned.paths == ["docs/a.md", "docs/b.md", "README.md"]
     assert plan_records.split_list("a (b, c), `d`") == ["a (b, c)", "d"] and plan_records.split_list("none, infrastructure") == []
+
+
+def test_focused_preparation_is_a_line_of_the_unit():
+    text = f"# Milestone v1.2: M\n{FIELDS}\n" + record("T001", "Do it", more="Focused preparation: just _prepare-test\n") + record("T002", "Do more")
+    (milestone,), _ = plan_records.parse_records(text, "x.md")
+    issues = plan_records.Issues({("cas-dsl", "001-x"): (2, "x")})
+    index = plan_records.Index(issues)
+    tasks = [plan_records.planned_task(entry, index, "cas-dsl", "001-x") for entry in milestone.tasks]
+    section = plan_records.Section("v1.2", "M", milestone.fields, tasks)
+    document = plan_records.render_document("cas-dsl", "001-x", [section], issues, "")
+    assert document.count("Focused preparation:") == 1
+    assert "Paths: docs/a.md, docs/b.md, README.md\nFocused preparation: just _prepare-test\nBudget: 2h\n" in document

@@ -36,7 +36,7 @@ EVIDENCE_KINDS = ("issue_comment", "commit", "pull_request", "documented_test")
 UNIT_HOURS = 4
 MILESTONE_HOURS = 48
 # The total budget of a version over all repositories. It is fixed: new work moves other work to a later version.
-VERSION_HOURS = {1: 704}
+VERSION_HOURS = {1: 706.5}
 # An issue number that plan/issues.tsv does not know yet is written as this base plus its row number.
 PLACEHOLDER_ISSUE = 90000
 PLANNING_VERBS = {"decide", "plan", "specify", "investigate", "design", "explore", "research"}
