@@ -6,7 +6,13 @@
         --repo lean-cas-dsl-leaves=../lean-cas-dsl-leaves [--repo ai=../ai] [--catalogue DIR]
 
 The program reads every `specs/<feature>/tasks.md` and prints totals per version, then one line
-per finding. It exits 1 when there is a finding. It reads no network and changes no file.
+per finding. It exits 1 when there is a finding. It changes no file.
+
+The allocator of the workflow in dzackgarza/ai decides which task may start, and it refuses a plan
+that breaks its own rules, for example a checked task after an unfinished one. Those rules have one
+source, the program `flow` built from `spec-kit/workflows/formal`. This program runs it on all given
+task lists as one plan and reports its refusal as a finding. `flow` fetches the published task lists
+of the repositories that prerequisites name.
 """
 from __future__ import annotations
 
@@ -14,7 +20,9 @@ import argparse
 import collections
 import json
 import re
+import subprocess
 import sys
+import tempfile
 from dataclasses import dataclass, field
 from pathlib import Path
 
@@ -32,6 +40,8 @@ MILESTONE = re.compile(r"## Milestone (\S+): (.+)")
 BUDGET = re.compile(r"Budget: (\d+(?:\.\d+)?)h")
 MILESTONE_NUMBER = re.compile(r"v(\d+)\.(\d+)([a-z]?)")
 FIELDS = ("Deliverable", "Inspect", "Acceptance")
+# The program of the workflow, in a checkout of dzackgarza/ai in which `lake build flow` has run.
+FLOW = Path("spec-kit/workflows/formal/.lake/build/bin/flow")
 EVIDENCE_KINDS = ("issue_comment", "commit", "pull_request", "documented_test")
 UNIT_HOURS = 4
 MILESTONE_HOURS = 48
@@ -550,6 +560,27 @@ def check(repos: dict[str, Path], catalogue: Path | None) -> tuple[list[str], li
     return findings, documents, notes
 
 
+def workflow_refusal(repos: dict[str, Path], flow: Path) -> str | None:
+    """The refusal of the workflow's own check of all task lists as one plan, or None when it accepts them."""
+    if not flow.is_file():
+        return f"it did not run: {flow} is not built; run `lake build flow` in spec-kit/workflows/formal of ai"
+
+    def run(arguments: list[str], request: dict, directory: Path) -> tuple[dict, str]:
+        done = subprocess.run([flow.resolve(), *arguments], input=json.dumps(request) + "\n", cwd=directory,
+                              capture_output=True, text=True, check=False)
+        return ({}, " ".join(done.stderr.split()) or "no message") if done.returncode else (json.loads(done.stdout), "")
+
+    documents = {}
+    for repo, root in repos.items():
+        found, refusal = run(["stage", "read", "task-documents"], {"revision": "worktree"}, root)
+        if refusal:
+            return f"{repo}: {refusal}"
+        documents |= {f"{repo}/{path}": document for path, document in found.items()}
+    with tempfile.TemporaryDirectory() as scratch:
+        request = {"target": None, "documents": documents, "output": f"{scratch}/plan.dot", "repository": f"{OWNER}/{next(iter(repos))}"}
+        return run(["tasks"], request, Path(scratch))[1] or None
+
+
 def totals(documents: list[Document]) -> list[str]:
     """One line per version and repository: program milestones, sections, tasks, hours."""
     table: dict[tuple[int, str], dict] = {}
@@ -573,6 +604,7 @@ def main(arguments: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     parser.add_argument("--repo", action="append", required=True, metavar="NAME=DIR")
     parser.add_argument("--catalogue", type=Path, help="directory of the category files; default: in lean-categories")
+    parser.add_argument("--flow", type=Path, help="the program of the workflow; default: the one built in the checkout of ai")
     options = parser.parse_args(arguments)
     repos = {name: Path(directory) for name, directory in (entry.split("=", 1) for entry in options.repo)}
     catalogue = options.catalogue
@@ -581,6 +613,11 @@ def main(arguments: list[str] | None = None) -> int:
     if catalogue and (catalogue / "items").is_dir():
         catalogue = catalogue / "items"
     findings, documents, notes = check(repos, catalogue)
+    flow = options.flow or ("ai" in repos and repos["ai"] / FLOW)
+    if not flow:
+        notes.append("the check of the workflow did not run, because neither ai nor its program was given")
+    elif refusal := workflow_refusal(repos, flow):
+        findings.append(f"check of the workflow: {refusal}")
     for line in totals(documents):
         print(line)
     for note in notes:
