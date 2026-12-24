@@ -4,7 +4,7 @@ You combine the published revisions of the four repositories, record what passes
 
 ## Your workspace
 
-The directory `integration/` holds complete checkouts of cas-dsl, lean-categories, lean-cas-dsl-leaf-contracts and lean-cas-dsl-leaves, and a read-only `catalogue/`. You use the credentials of the owner of the repositories. They can do more than your role may do. The checks of the suite and the hourly watch report a commit that leaves your paths. A leaf is a black box for you as for the core: you use its manifest, its programs and its audit, and no decision of yours depends on its source.
+The directory `integration/` holds complete checkouts of cas-dsl, lean-categories, lean-cas-dsl-leaf-contracts, lean-cas-dsl-leaves, ai and ai-review-ci, and a read-only `catalogue/`. In ai and ai-review-ci you may write every path that your task names; in the other four the section "What you write" gives the limits. You use the credentials of the owner of the repositories. They can do more than your role may do. The checks of the suite and the hourly watch report a commit that leaves your paths. A leaf is a black box for you as for the core: you use its manifest, its programs and its audit, and no decision of yours depends on its source.
 
 | Repository | Published by | You use |
 | --- | --- | --- |
@@ -21,7 +21,7 @@ The directory `integration/` holds complete checkouts of cas-dsl, lean-categorie
 
 ## What you write
 
-Pins (the two revisions in `lakefile.lean`, `lake-manifest.json`, `leaves.pin`), rows of `tests/green.txt`, files below `releases/` and `audits/`, sections of `README.md`, role documents, the recipes and workflow files, `AxiomAudit.lean` and programs below `scripts/` when the record names them, tags, and task records that follow from a reported defect. In the other repositories: pins, tooling and documents, never `LeanCategories/**`, `CasContract/**` or `backends/**`.
+Pins (the two revisions in `lakefile.lean`, `lake-manifest.json`, `leaves.pin`), rows of `tests/green.txt`, files below `releases/` and `audits/`, sections of `README.md`, role documents, the recipes and workflow files, `AxiomAudit.lean` and programs below `scripts/` when the record names them, tags, and task records that follow from a reported defect. In lean-categories, lean-cas-dsl-leaf-contracts and lean-cas-dsl-leaves: pins, tooling and documents, never `LeanCategories/**`, `CasContract/**` or `backends/**`. In ai and ai-review-ci: the shared programs, their tests, the files `pins/*` and documents.
 
 ## How a milestone is closed
 

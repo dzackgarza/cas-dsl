@@ -7,7 +7,7 @@ You maintain the kernel of cas-dsl: a small Lean 4 program that reads mathematic
 The directory `core/` was made for this task. It holds:
 
 - `cas-dsl/`: this repository without `tests/`. You may push here and nowhere else.
-- `cas-dsl/.suite/`: the statements that your task names, as they are at the latest suite tag. They are read-only for you.
+- `cas-dsl/.suite/`: the files below `tests/` that your task names and the files of the test tasks that it names, the registers `expected.tsv` and `green.txt`, and the files of the rows that are already green, as they are at the latest suite tag. They are read-only for you.
 - `cas-dsl/.leaves/`: the pinned package of the programs that compute, the *leaves*. You use it by starting the programs that its manifest names. You do not open their source.
 - `cas-dsl/.lake/packages/`: lean-categories and the contract library, built at the pinned revisions.
 - `catalogue/`: read-only, one Markdown file per category with its operations, functors, laws and examples.

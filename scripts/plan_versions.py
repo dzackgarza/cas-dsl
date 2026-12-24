@@ -9,7 +9,8 @@
 hand-written records of those versions, numbers every milestone and replaces every `{SCOPE.k}` label in the Markdown files of the repositories.
 `render` writes `specs/<feature>/tasks.md` of one repository from its numbered records.
 `check` repeats both in memory and compares the structure with the committed documents. It ignores
-checkbox states, evidence values and documents that do not exist yet.
+checkbox states, evidence values and documents that do not exist yet. It also compares the first and last
+milestone of each version in the table of `roadmap.md` with `milestones.tsv`.
 
 THE DOCUMENTS ARE THE AUTHORITY AFTER THEIR FIRST GENERATION. The program refuses to write over a
 document that has a checked box. A later change of a task is made in its document, by the workflow;
@@ -1510,6 +1511,20 @@ def name_ranges(text: str, numbers: dict[tuple[str, str], str]) -> str:
     return re.sub(r"(?<!cas-dsl )(?<!lean-categories )(?<!leaves )(?<!contracts )\{(V\d-[A-Z0-9-]+)\}", one, text)
 
 
+def roadmap_differences(roadmap: str, milestones: str) -> list[str]:
+    """Rows `| V | … | vV.a to vV.b |` of the roadmap whose span is not the span of version V in milestones.tsv."""
+    span: dict[str, list[str]] = collections.defaultdict(list)
+    for line in milestones.splitlines()[1:]:
+        number = line.split("\t")[0]
+        span[number[1:].split(".")[0]].append(number)
+    found = []
+    for match in re.finditer(r"(?m)^\| (\d+) \|.*\| (v\d+\.\d+) to (v\d+\.\d+) \|$", roadmap):
+        numbers = span.get(match[1])
+        if numbers and (match[2], match[3]) != (numbers[0], numbers[-1]):
+            found.append(f"roadmap.md: version {match[1]} is {numbers[0]} to {numbers[-1]}, not {match[2]} to {match[3]}")
+    return found
+
+
 def category_homes(inputs: Inputs, home: dict[str, str]) -> dict[str, str]:
     """Category -> the scope that the rules give to most of its items (version 1 only if nothing else)."""
     counts: dict[str, collections.Counter] = collections.defaultdict(collections.Counter)
@@ -1732,6 +1747,8 @@ def run_build(options: argparse.Namespace) -> int:
                 differences += compare(f"{repo}/{path}", text, target.read_text(encoding="utf-8"))
             elif path.endswith("milestones.tsv") and target.exists() and target.read_text(encoding="utf-8") != text:
                 differences.append(f"{repo}/{path}: differs")
+            if path.endswith("milestones.tsv") and (roadmap := (target.parent.parent / "roadmap.md")).exists():
+                differences += roadmap_differences(roadmap.read_text(encoding="utf-8"), text)
         for repo in REPOSITORIES:
             if (repos / repo / "specs").is_dir():
                 for feature, text in render_repository(repos / repo, plan / "issues.tsv", partial=options.partial).items():
