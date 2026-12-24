@@ -600,7 +600,7 @@ Acceptance: just test-milestone v1.7b
 
 ### Unit 46: T501
 Paths: leaves.pin
-Budget: 1h
+Budget: 0.5h
 - [ ] T501 id = "T501"
     order = 45
     prerequisites = ["T305", "dzackgarza/lean-cas-dsl-leaves#15:T004"]
@@ -718,7 +718,7 @@ Acceptance: just test-milestone v1.9b
 
 ### Unit 55: T504
 Paths: leaves.pin
-Budget: 1h
+Budget: 0.5h
 - [ ] T504 id = "T504"
     order = 54
     prerequisites = ["T306", "dzackgarza/lean-cas-dsl-leaves#15:T008"]

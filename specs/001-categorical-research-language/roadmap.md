@@ -103,15 +103,15 @@ the record says so.
 
 | Milestone | Infrastructure claim that it proves | Mathematics used as evidence | Budget |
 | --- | --- | --- | --- |
-| v1.1 Ground: role workspaces, measured budgets, guarded recipes | One hosting account can still give each role its own checkout and push credential, measure every task and make a weakened check visible. | none | 45 h |
+| v1.1 Ground: role workspaces, measured budgets, guarded recipes | One hosting account can still give each role its own checkout and push credential, measure every task and make a weakened check visible. | none | 47 h |
 | v1.2 First evaluation | A statement written before any kernel code is parsed, checked against the catalogue, sent to a real engine through the contract and reported as pass, false or refused. | `002.cardinality` on `Fin(n)` | 35.5 h |
-| v1.3 Formal witness interface, generated contract, one toolchain | The formal repository publishes finite sets, maps, sums, products and pointed sets as a typed public interface, and the contract generates the wire signatures from it, on one Lean toolchain in all repositories. | finite sets, maps, sums, products and pointed sets, formal side | 47 h |
+| v1.3 Formal witness interface, generated contract, one toolchain | The formal repository publishes finite sets, maps, sums, products and pointed sets as a typed public interface, and the contract generates the wire signatures from it, on one Lean toolchain in all repositories. | finite sets, maps, sums, products and pointed sets, formal side | 46 h |
 | v1.4 Finite sets and maps through the contract | Arrows are values: a map built by one leaf call is composed, applied and compared by later calls, and the kernel uses parameterized constructions of the catalogue without a line specific to any of them. | `001.map`, `001.compose`, `001.identity`, `001.product`, `001.coproduct`, `001.equal-maps` | 44 h |
 | v1.5 Chosen structure: pointed sets, functors, route selection | A category whose objects carry chosen data (a point) is declared only in the formal repository; the kernel applies its functors to objects and arrows, evaluates derived definitions and follows structural functors to the first implementation. | `062.point` and the pointed-set constructions | 43 h |
 | v1.6 Formal: rankings and the one product traversal | The enumeration of a finite power of an enumerated set is one definition with proved values, owned by the category of enumerated sets, and the contract carries it. | `046.nth`, `046.rank`, `046.product-traversal`, formal side | 30 h |
-| v1.7 Enumerated sets and the product traversal in the language | An enumeration is chosen data: a countable set without one has no n-th element, and the traversal of a finite power is computed by one operation of the sets backend. | `046.enumeration`, `046.nth`, `046.product-traversal`, and `045.countable` against 046 | 32 h |
+| v1.7 Enumerated sets and the product traversal in the language | An enumeration is chosen data: a countable set without one has no n-th element, and the traversal of a finite power is computed by one operation of the sets backend. | `046.enumeration`, `046.nth`, `046.product-traversal`, and `045.countable` against 046 | 31.5 h |
 | v1.8 Formal: framed modules and the 2-cells of the forgetful routes | The enumeration of a module with a chosen frame is the composite of a frame comparison, owned by modules, and the traversal, owned by sets; the comparisons between forgetful routes are registered 2-cells. | `054.coordinates`, `054.enumeration`, `025.from-action` and the 2-cells of rings and modules, formal side | 41 h |
-| v1.9 ℤⁿ inherits the traversal | ℤⁿ is enumerated by the traversal of sets: the module leaf supplies only the comparison between vectors and coordinate tuples, the sets leaf knows nothing of modules, and the kernel has no line about either. | ℤⁿ: `054.basis`, and `054.enumeration` through `046.product-traversal`; `025.from-action` for ℤ² as a module over ℤ² | 39 h |
+| v1.9 ℤⁿ inherits the traversal | ℤⁿ is enumerated by the traversal of sets: the module leaf supplies only the comparison between vectors and coordinate tuples, the sets leaf knows nothing of modules, and the kernel has no line about either. | ℤⁿ: `054.basis`, and `054.enumeration` through `046.product-traversal`; `025.from-action` for ℤ² as a module over ℤ² | 38.5 h |
 | v1.10 Formal: obligations, regions and the n-th element as a transformation | Every operation used so far is registered as a functor or a natural transformation on its full category, with named subcategories, facts about them and one proved Kan extension. | `046.nth` as a natural isomorphism; the finite and the infinite region; the Kan extension from finite initial segments | 35 h |
 | v1.11 Partial claims and static gap reports | A leaf declares the subcategory that it implements; the gaps are computed from the manifest and the vocabulary without running a backend, are pulled back along functors, and a statement in a gap is refused before any process starts. | `046.nth` claimed on finite sets and in progress on infinite ones; (ℤ/5)ⁿ covered; ℤⁿ for n ≥ 1 a gap; the same gap closed by an algorithm and by an extension | 45.5 h |
 | v1.12 Ambiguity report at declaration | When a category is declared, every pair of parallel forgetful routes is listed and answered by an invertible 2-cell, a preferred route or two named functors, by lean-categories or by the author of the leaf that offers the category; the kernel only executes the recorded answers. | rings to magmas (two functors) and to sets (one 2-cell); an algebra to abelian groups through modules and through rings; a module and its base ring | 46 h |
@@ -148,8 +148,8 @@ on the run.
 - **Claim.** One hosting account can still give each role its own checkout and push credential, measure every task and make a weakened check visible.
 - **Reason for its place.** Every later claim about isolation, budgets and test protection is measured with these tools, and the largest risk outside mathematics, that one account cannot separate roles, is tested first.
 - **Deliverable.** A command that creates the workspace of a role, a budget recorder, the check of changed paths per role, guarded shared Lean recipes with a measured commit-tier limit, one document of the common Lean toolchain, and tag and branch rules on cas-dsl.
-- **Budget.** 45 hours, the sum of its 14 tasks.
-- **Tasks.** ai-review-ci 005 T003, T004, T005; ai 050 T003, T004, T005, T006, T007, T008, T009; lean-categories 010 T040; lean-cas-dsl-leaf-contracts 002 T011, T020; lean-cas-dsl-leaves 089 T010.
+- **Budget.** 47 hours, the sum of its 15 tasks.
+- **Tasks.** ai-review-ci 005 T003, T004, T005, T009; ai 050 T003, T004, T005, T006, T007, T008, T009; lean-categories 010 T040; lean-cas-dsl-leaf-contracts 002 T011, T020; lean-cas-dsl-leaves 089 T010.
 - **Inspection.**
 
 ```text
@@ -186,8 +186,8 @@ refused noImplementation tests/core/fin-cardinality.cas:2
 - **Claim.** The formal repository publishes finite sets, maps, sums, products and pointed sets as a typed public interface, and the contract generates the wire signatures from it, on one Lean toolchain in all repositories.
 - **Reason for its place.** The kernel of the next milestone consumes these declarations, and the first build across repositories needs one toolchain.
 - **Deliverable.** A formal registry and a contract revision generated from it, with a reference leaf that answers a recorded scenario.
-- **Budget.** 47 hours, the sum of its 19 tasks.
-- **Tasks.** lean-categories 010 T001, T002, T003, T004, T005, T006, T007, T008, T011, T024, T025, T027; lean-cas-dsl-leaf-contracts 002 T001, T002, T007, T010, T021; lean-cas-dsl-leaves 000 T001, T002.
+- **Budget.** 46 hours, the sum of its 18 tasks.
+- **Tasks.** lean-categories 010 T001, T002, T003, T004, T005, T006, T007, T008, T011, T024, T025; lean-cas-dsl-leaf-contracts 002 T001, T002, T007, T010, T021; lean-cas-dsl-leaves 000 T001, T002.
 - **Inspection.**
 
 ```text
@@ -265,7 +265,7 @@ lean-cas-dsl-leaf-contracts$ uv run pytest tests/contract/test_values.py tests/c
 - **Claim.** An enumeration is chosen data: a countable set without one has no n-th element, and the traversal of a finite power is computed by one operation of the sets backend.
 - **Reason for its place.** It puts the algorithm with one owner behind the contract and shows the separation of existence and choice in running statements; the module milestone uses exactly this operation from another category.
 - **Deliverable.** Statements about positions and elements of ℤ, ℤ/n and their finite powers run, and the route report shows one step in the sets backend.
-- **Budget.** 32 hours, the sum of its 14 tasks.
+- **Budget.** 31.5 hours, the sum of its 14 tasks.
 - **Tasks.** lean-cas-dsl-leaves 091 T001, T002, T003, T004, T013; cas-dsl 001 T257, T257a, T258, T259, T260, T261, T305, T501, T506.
 - **Inspection.**
 
@@ -306,7 +306,7 @@ lean-categories$ lake build LeanCategories.Foundation.Enumeration.OfCoordinates 
 - **Claim.** ℤⁿ is enumerated by the traversal of sets: the module leaf supplies only the comparison between vectors and coordinate tuples, the sets leaf knows nothing of modules, and the kernel has no line about either.
 - **Reason for its place.** This is the central transport claim on a real example. Everything before it is the least needed to state it, and gaps, ambiguity and enforcement are later reported on this example.
 - **Deliverable.** Statements about positions and elements of ℤⁿ for the standard and for a permuted frame run, with an auditable route.
-- **Budget.** 39 hours, the sum of its 16 tasks.
+- **Budget.** 38.5 hours, the sum of its 16 tasks.
 - **Tasks.** lean-cas-dsl-leaves 091 T005, T006, T007, T008, T014, T015; cas-dsl 001 T262, T263, T264, T265, T306, T502, T503, T504, T505, T507.
 - **Inspection.**
 
