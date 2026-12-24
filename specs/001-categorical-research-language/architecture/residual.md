@@ -194,7 +194,8 @@ interface in the order of the identifiers, one line for each entry of the field
 `answers` of the manifest, and one summary line. An obligation that the manifest
 does not mention has a block like every other, with all of its cells `open`. A
 derived obligation has the one line `<id>  derived from <ids>`, a construction
-without a request `<id>  no request`; neither is counted. The
+without a request `<id>  no request`; neither is counted. A derived obligation whose
+body contains no request, such as the source of an arrow, has the second line. The
 option `--claimed` leaves out the blocks of the obligations for which the manifest
 has no entry. It does not change the summary line.
 

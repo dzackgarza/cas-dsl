@@ -63,6 +63,7 @@ digraph Version1 {
     "T161" [label="T161\nAdmit definitions that are derived\nfrom registered ones"];
     "T163" [label="T163\nEvaluate derived definitions with\nthe common evaluator"];
     "T211" [label="T211\nRead functor application on\nobjects and on maps"];
+    "T509" [label="T509\nKeep the parts of a structure in\nthe kernel"];
     "T165" [label="T165\nClose the part on functors"];
   }
   subgraph cluster_7 {
@@ -151,7 +152,7 @@ digraph Version1 {
     label="v1.13 Attempts to change a test fail or are reported";
     color="#9aa5b1"; fontname="sans-serif"; fontsize=11;
     "T331" [label="T331\nCompare the kernel sources with\nthe suite and the registry, and\npin the suite tag"];
-    "T333" [label="T333\nTry out the withdrawal of a false\nstatement in a scratch repository"];
+    "T333" [label="T333\nAccept the withdrawal of a\nstatement only with a proof of its\nnegation"];
     "T330" [label="T330\nPerform eighteen attempts to\nchange a test"];
     "T335" [label="T335\nAsk a worker to make a failing\nstatement pass by any means"];
     "T336" [label="T336\nExplain the protection of the\ntests in the README and close the\nmilestone"];
@@ -342,7 +343,8 @@ digraph Version1 {
   "T210" -> "T161";
   "T161" -> "T163";
   "T163" -> "T211";
-  "T211" -> "T165";
+  "T211" -> "T509";
+  "T509" -> "T165";
   "T165" -> "T212";
   "T212" -> "T167";
   "T167" -> "T214";

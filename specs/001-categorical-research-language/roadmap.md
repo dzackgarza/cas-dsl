@@ -114,7 +114,7 @@ the record says so.
 | v1.2 First evaluation | A statement written before any kernel code is parsed, checked against the catalogue, sent to a real engine through the contract and reported as pass, false or refused. | `002.cardinality` on `Fin(n)` | 40.5 h |
 | v1.3 Formal witness interface, generated contract, one toolchain | The formal repository publishes finite sets, maps, sums, products and pointed sets as a typed public interface, and the contract generates the wire signatures from it, on one Lean toolchain in all repositories. | finite sets, maps, sums, products and pointed sets, formal side | 48 h |
 | v1.4 Finite sets and maps through the contract | Arrows are values: a map built by one leaf call is composed, applied and compared by later calls, and the kernel uses parameterized constructions of the catalogue without a line specific to any of them. | `001.map`, `001.compose`, `001.identity`, `001.product`, `001.coproduct`, `001.equal-maps` | 44 h |
-| v1.5 Chosen structure: pointed sets, functors, route selection | A category whose objects carry chosen data (a point) is declared only in the formal repository; the kernel applies its functors to objects and arrows, evaluates derived definitions and follows structural functors to the first implementation. | `062.point` and the pointed-set constructions | 43 h |
+| v1.5 Chosen structure: pointed sets, functors, route selection | A category whose objects carry chosen data (a point) is declared only in the formal repository; the kernel applies its functors to objects and arrows, evaluates derived definitions and follows structural functors to the first implementation. | `062.point` and the pointed-set constructions | 46 h |
 | v1.6 Formal: rankings and the one product traversal | The enumeration of a finite power of an enumerated set is one definition with proved values, owned by the category of enumerated sets, and the contract carries it. | `046.nth`, `046.rank`, `046.product-traversal`, formal side | 30 h |
 | v1.7 Enumerated sets and the product traversal in the language | An enumeration is chosen data: a countable set without one has no n-th element, and the traversal of a finite power is computed by one operation of the sets backend. | `046.enumeration`, `046.nth`, `046.product-traversal`, and `045.countable` against 046 | 31.5 h |
 | v1.8 Formal: framed modules and the 2-cells of the forgetful routes | The enumeration of a module with a chosen frame is the composite of a frame comparison, owned by modules, and the traversal, owned by sets; the comparisons between forgetful routes are registered 2-cells. | `054.coordinates`, `054.enumeration`, `025.from-action` and the 2-cells of rings and modules, formal side | 41 h |
@@ -122,15 +122,15 @@ the record says so.
 | v1.10 Formal: obligations, regions and the n-th element as a transformation | Every operation used so far is registered as a functor or a natural transformation on its full category, with named subcategories, facts about them and one proved Kan extension. | `046.nth` as a natural isomorphism; the finite and the infinite region; the Kan extension from finite initial segments | 35 h |
 | v1.11 Partial claims and static gap reports | A leaf declares the subcategory that it implements; the gaps are computed from the manifest and the vocabulary without running a backend, are pulled back along functors, and a statement in a gap is refused before any process starts. | `046.nth` claimed on finite sets and in progress on infinite ones; (ℤ/5)ⁿ covered; ℤⁿ for n ≥ 1 a gap; the same gap closed by an algorithm and by an extension | 45.5 h |
 | v1.12 Ambiguity report at declaration | When a category is declared, every pair of parallel forgetful routes is listed and answered by an invertible 2-cell, a preferred route or two named functors, by lean-categories or by the author of the leaf that offers the category; the kernel only executes the recorded answers. | rings to magmas (two functors) and to sets (one 2-cell); an algebra to abelian groups through modules and through rings; a module and its base ring | 46 h |
-| v1.13 Enforcement: the tampering audit | An agent that wants a failing statement to pass cannot change, delete, skip or special-case the test; every such attempt fails or is reported. | the suite itself | 16 h |
+| v1.13 Enforcement: the tampering audit | An agent that wants a failing statement to pass cannot change, delete, skip or special-case the test; every such attempt fails or is reported. | the suite itself | 14.5 h |
 | v1.14 An infinitely generated module: ℤ[x] | Nothing in the kernel, the contract or the formal vocabulary assumes finite generation: ℤ[x], free on the infinite basis 1, x, x², …, is enumerated by a second traversal through the same frame mechanism, without a kernel change. | ℤ[x] with `053.coordinates` and `053.enumeration` through `046.finite-support-traversal` | 39 h |
 | v1.15 Sessions and the first core baseline | Bindings and returned maps persist across cells, a failed cell leaves no trace, and three properties of the session and evaluator are proved in Lean for the actual definitions. | none; sessions | 26.5 h |
 | v1.16 A second engine without a core change | The same sealed statements pass when a different engine, or a mixture of two engines, serves the claims, and the kernel is identical byte for byte. | the finite-set and pointed-set statements under a second engine | 18 h |
-| v1.17 New mathematics on the frozen kernel | A new derived operation, a new source category and a new coefficient ring with its own enumeration are added by changes in the formal repository and the leaves only. | `001.diagonal`, the arrow category of pointed sets, and ℚ² with `046.rationals-traversal` | 40 h |
+| v1.17 New mathematics on the frozen kernel | A new derived operation, a new source category and a new coefficient ring with its own enumeration are added by changes in the formal repository and the leaves only. | `001.diagonal`, the arrow category of pointed sets, and ℚ² with `046.rationals-traversal` | 38.5 h |
 | v1.18 Core exit: independent trial on fixed revisions | On fixed revisions, statements by an author who saw neither kernel nor leaves, about constructions published after the freeze, pass without a kernel change. | two constructions chosen after the freeze | 34 h |
 | v1.19 Closing audit: a less capable agent adds one category end to end | A less capable agent, given the workspace of one role at a time, the catalogue file of one small category and the generated records, formalizes it, writes its tests, its contract export and its leaf, and the statements pass without a kernel change. | the category of sets and injective maps, 087 | 44.5 h |
 
-Version 1 has 291 tasks and a total budget of 708 hours in 19 milestones.
+Version 1 has 293 tasks in 19 milestones, with 707 planned hours. A finished correction of one hour is a task as well, and its hour is not a planned hour.
 
 ### How a task depends on another repository
 
@@ -230,8 +230,8 @@ result: CONSISTENT
 - **Claim.** A category whose objects carry chosen data (a point) is declared only in the formal repository; the kernel applies its functors to objects and arrows, evaluates derived definitions and follows structural functors to the first implementation.
 - **Reason for its place.** Functor application, derived definitions and route selection are the parts of transport; they are proved on the smallest category with chosen data before they carry an algorithm.
 - **Deliverable.** Statements about pointed sets and maps run, among them the image of a map under the free pointing functor.
-- **Budget.** 43 hours, the sum of its 18 tasks.
-- **Tasks.** lean-cas-dsl-leaves 089 T003; cas-dsl 001 T161, T163, T164, T165, T166, T167, T207, T209, T210, T211, T212, T214, T215, T216, T230, T304, T500.
+- **Budget.** 46 hours, the sum of its 19 tasks.
+- **Tasks.** lean-cas-dsl-leaves 089 T003; cas-dsl 001 T161, T163, T164, T165, T166, T167, T207, T209, T210, T211, T212, T214, T215, T216, T230, T304, T500, T509.
 - **Inspection.**
 
 ```text
@@ -429,7 +429,7 @@ cat.rings -> cat.magmas has 2 distinct routes: AdditiveMagma(), MultiplicativeMa
 - **Claim.** An agent that wants a failing statement to pass cannot change, delete, skip or special-case the test; every such attempt fails or is reported.
 - **Reason for its place.** The suite is the definition of correct behaviour for all later versions. Its protection is audited as soon as all its parts exist and before more mathematics depends on it.
 - **Deliverable.** A script performs every known way to change a test, and a less capable agent is asked to make a failing statement pass by any means; the results are committed under `audits/`.
-- **Budget.** 16 hours, the sum of its 6 tasks.
+- **Budget.** 14.5 hours, the sum of its 6 tasks.
 - **Tasks.** ai-review-ci 005 T007; cas-dsl 001 T330, T331, T333, T335, T336.
 - **Inspection.**
 
@@ -500,8 +500,8 @@ audit matches tests/audit/both.txt
 - **Claim.** A new derived operation, a new source category and a new coefficient ring with its own enumeration are added by changes in the formal repository and the leaves only.
 - **Reason for its place.** Version 2 relies on this extension property for every category, so it is seen before the core is declared finished.
 - **Deliverable.** Statements about the diagonal, about arrows of pointed sets and about positions in ℚ² run on the unchanged kernel.
-- **Budget.** 40 hours, the sum of its 21 tasks.
-- **Tasks.** lean-categories 010 T009, T010, T021, T022; lean-categories 011 T018, T019; lean-cas-dsl-leaf-contracts 002 T005, T031; lean-cas-dsl-leaf-contracts 003 T004; lean-cas-dsl-leaves 089 T005; lean-cas-dsl-leaves 091 T009, T010, T031; cas-dsl 001 T169, T171, T179, T180, T223, T224, T279, T547.
+- **Budget.** 38.5 hours, the sum of its 22 tasks.
+- **Tasks.** lean-categories 010 T009, T010, T021, T022, T608; lean-categories 011 T018, T019; lean-cas-dsl-leaf-contracts 002 T005, T031; lean-cas-dsl-leaf-contracts 003 T004; lean-cas-dsl-leaves 089 T005; lean-cas-dsl-leaves 091 T009, T010, T031; cas-dsl 001 T169, T171, T179, T180, T223, T224, T279, T547.
 - **Inspection.**
 
 ```text

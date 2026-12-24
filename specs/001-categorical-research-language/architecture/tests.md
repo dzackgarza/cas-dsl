@@ -331,8 +331,8 @@ region is not covered.
   and so is the withdrawal of an assertion that `tests/checked/` proves. The file
   stays in the tree and in the seal.
 - No false statement is sealed in this suite for an exercise. The withdrawal
-  procedure is tried out in a scratch repository with a small suite of its own. The
-  script of the exercise creates both and removes them.
+  procedure is tried out in a temporary repository with a small suite of its own.
+  `scripts/check_corpus.py --self-test` creates both and removes them.
 - A suite version is a tag `suite-<n>.<m>`, or `suite-<n>.<m>.<k>` between two of
   them, on a commit that only adds files. Acceptance uses the latest tag and never
   the tests in the working tree. A tag inside a milestone part is local. All tags of
