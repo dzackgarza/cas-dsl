@@ -935,7 +935,7 @@ class Writer:
                 part, CONTRACT, f"Set the formal revision to milestone {part.number}", ["lakefile.lean", "lake-manifest.json", "api/**"],
                 "`just check-export` exits 0; `just test-commit` exits 0.",
                 f"Set the lean-categories revision in `lakefile.lean` and `lake-manifest.json` to the one published by lean-categories "
-                f"{version_feature(FORMAL, version)[:3]} {part.number}, run `just export-api`, and commit the files that it writes below `api/`.",
+                f"{version_feature(FORMAL, version)[:3]} {part.number}, run `just export-api`, and stage the files that it writes below `api/`.",
                 self.sinks(formal_graph), "FR-001"))
         for category, roles in packed.items():
             total = len(roles["contract"])
