@@ -1,6 +1,6 @@
 # Functorial transport through public APIs
 
-This is the core acceptance contract for [FR-003, FR-005, FR-009 and FR-015](../spec.md). [The complete core task sequence (T160–T172, T179/T180, T182–T184)](../tasks.md#core-transport-gate) implements it. The checked mathematical definitions and proofs belong to [lean-categories feature 010](https://github.com/dzackgarza/lean-categories/tree/a0b01d9fb2048cd8141ecf1c71cf192fc234a26a/specs/010-public-api-functorial-transport); the invocation contract and native primitive implementations have separate receiving tasks at their owners.
+This is the core acceptance contract for [FR-003, FR-005, FR-009 and FR-015](../spec.md). The milestones v1.3 to v1.5 and v1.15 to v1.18 of the [roadmap](../roadmap.md), with T160–T172, T179, T180 and T182–T184, implement it; v1.6 to v1.9 and v1.14 apply it to the enumeration of ℤⁿ, ℚⁿ and ℤ[x]. The checked mathematical definitions and proofs belong to [lean-categories feature 010](https://github.com/dzackgarza/lean-categories/tree/a0b01d9fb2048cd8141ecf1c71cf192fc234a26a/specs/010-public-api-functorial-transport); the invocation contract and native primitive implementations have separate receiving tasks at their owners.
 
 ## Constructor inputs and source guarantees
 
@@ -25,6 +25,86 @@ The evaluator uses public source operations when the image is requested. It does
 Actual selected mathematical values remain actual values: a point, arrow, cone, basis or decomposition has its declared type and public operations. Keeping such an object alive in a session does not authorize a second transport payload. Resource handles, request identifiers, wire codecs and reference ownership implement invocation and lifetime only. Their contents and provenance cannot supply a missing source operation or determine mathematical equality. The [data model](../data-model.md) and [execution contract](execution.md) use “retained” in this sense.
 
 Mathematical definitions, derived constructions and proofs remain at lean-categories. cas-dsl evaluates them generically. Computational algorithms and native representations remain in leaves; the shared leaf contract owns invocation and bindings. In particular, a derived operation expressible from existing primitive calls never requires a new leaf method merely because it has a new name.
+
+## One owner for an algorithm
+
+An operation belongs to the largest category in which its statement holds, and
+its algorithm is implemented once, for that category. Every other category
+reaches it by transport: its author supplies functors into neighbouring
+categories and the comparison maps that those functors need, and does not need
+to know that the algorithm exists. The model case is the enumeration of a left
+module with a chosen basis over a ring R whose elements are enumerated. The ring is
+arbitrary, and the basis may be infinite.
+
+| Part | Owner | Content |
+| --- | --- | --- |
+| traversal of the tuples Xⁿ with values in an enumerated set X, and of the finitely supported families with values in an enumerated pointed set with at least two elements | enumerated sets | the algorithm and the formulas for the n-th element and for the position of an element |
+| transport of an enumeration along a bijection | enumerated sets | if X is enumerated and Y → X is a bijection, Y is enumerated |
+| coordinates of a based module | based modules | a functor from based modules to families with values in the set of coefficients, and a natural isomorphism of the underlying set of the module with the set of these families |
+| enumeration of a based module | a file of lean-categories that belongs to neither, `LeanCategories/Foundation/Enumeration/OfCoordinates.lean` | the composite of the three rows above. It contains no algorithm |
+
+The files, registry rows, claims and records about modules contain the third row
+and no traversal. The leaf for modules provides the third row only. In the language
+the composite has the chosen enumeration of the coefficients as its argument. The
+enumeration needs the chosen basis and the chosen enumeration of R; a free module
+without a chosen basis has no n-th element. Whether the enumerated set is finite is
+a fact about regions: it is finite exactly if the basis is empty, or if the ring
+has one element, or if the basis and the ring are both finite. An operation that needs only the existence of a generating
+family stays on finitely generated modules and is not moved to the category with
+a chosen one.
+
+Leaves share constructions only in this way: an object or a map returned by one
+leaf enters another through the public operations that lean-categories declares,
+and through nothing else.
+
+## Parallel routes and their answers
+
+Two composites of declared functors with the same source and target are parallel
+routes. When a functor is added, the route audit of lean-categories lists every
+pair of parallel routes that the addition creates and states, for each pair, the
+data that an answer requires. The author who offers the category through a leaf is
+shown every pair from this category, whether or not it has a published answer, and
+gives one of three answers:
+
+1. **An invertible 2-cell.** Its data is one isomorphism for every object of the
+   source, and the proof that the squares of all maps commute. The kernel then
+   uses either route and applies the component where the two results are
+   compared. Example: the sets that underlie the additive and the
+   multiplicative monoid of a ring; the component is the identity of the set.
+2. **A preferred route.** The author names one route and gives no 2-cell. The
+   kernel uses the named route always and says so in `#explain_route`. It never
+   replaces the result by that of the other route. This is a complete answer; the
+   author does not have to show whether the routes agree. Example: the module of an
+   algebra A over R is meant over R and not over A.
+3. **Two named functors.** Both routes are meant and give different results.
+   Each has its own name, and an expression that names neither is refused as
+   `semanticAmbiguity`. Example: the additive and the multiplicative monoid of a
+   ring.
+
+A natural transformation that is not invertible is no answer. The report for a
+pair contains the two composites by name, their values on a generic object and a
+generic map, the target, and for each answer the exact data that it needs: for a
+cell its components, the squares to be satisfied, and the coherence equations with
+the cells that are already registered. The author needs neither the kernel nor the
+rest of the formalization to answer it.
+
+An answer is given in one of two places. A row of the registry of lean-categories
+is fixed for every leaf, and its mathematical content is proved there. A pair that
+lean-categories lists without an answer is answered in the manifest of the leaf that
+offers the category, and the answer is part of the contract of the leaf. A manifest
+that offers a category and leaves such a pair without an answer is refused, and so
+is one that contradicts a published answer. In a manifest a cell can be named only
+if it is published, since it states an equality; a preferred route and two names
+need no formal work. A functor whose pairs are neither answered nor listed as open
+is not published.
+
+The leaf author may be the author of the category itself, and the category may be any
+category. A category that is not in the registry is added there by the formalization
+role from the description of the author, with its report of parallel routes; its
+author then answers as above. If a leaf needs a functor that the contract does not
+name, this is reported as a contract defect. The algorithm that finds the pairs, the
+form of the page and the format of an answer are in
+[ambiguity](../architecture/ambiguity.md).
 
 ## The finite witness
 
@@ -112,7 +192,7 @@ C11 and C12 are fixed disclosed controls against the T168 baseline; they do not 
 
 ### C15: mixed-engine public composition
 
-Use the independent labelled Sage and GAP/CAP implementations qualified by native089 T004. In one checked public session, Sage constructs X={a,b}, Y={c,d} and f:X→Y with f(a)=d,f(b)=c. Use the actual public finite extents, supplied-map observations and public selected label comparisons to construct CAP realizations X'={p,q}, Y'={r,s}, with a_X(a)=q,a_X(b)=p,a_Y(c)=s,a_Y(d)=r and actual inverse maps. Obtain f':X'→Y' in CAP by the declared public transport/constructor composition on the actual Sage-produced map data, not an independently supplied f' answer. The actual selected comparison must satisfy both inverse equations and a_Y∘f=f'∘a_X, checked on both points; f'(q)=r and f'(p)=s. The public binding supplies the exact source extent/map/point data through the declared operations; a handle is usable only by its declared owner. Use public mathematical comparisons and constructors when realizing data in another owner; no private native-layout translation or special kernel path.
+Use two engines in one session: the sets backend on Sage and the backend on the GAP package FinSetsForCAP of leaves 089 T004. In one checked public session, Sage constructs X={a,b}, Y={c,d} and f:X→Y with f(a)=d,f(b)=c. Use the actual public finite extents, supplied-map observations and public selected label comparisons to construct CAP realizations X'={p,q}, Y'={r,s}, with a_X(a)=q,a_X(b)=p,a_Y(c)=s,a_Y(d)=r and actual inverse maps. Obtain f':X'→Y' in CAP by the declared public transport/constructor composition on the actual Sage-produced map data, not an independently supplied f' answer. The actual selected comparison must satisfy both inverse equations and a_Y∘f=f'∘a_X, checked on both points; f'(q)=r and f'(p)=s. The public binding supplies the exact source extent/map/point data through the declared operations; a handle is usable only by its declared owner. Use public mathematical comparisons and constructors when realizing data in another owner; no private native-layout translation or special kernel path.
 
 Continue in CAP with a selected product Y'×X', using pairing of f' and id_X' to obtain h:X'→Y'×X' and its actual selected projections. Check π₁∘h=f' and π₂∘h=id_X' and evaluate h and both returned legs at q and p. Consume the resulting π₁∘h point/map through the public inverse comparison in the original Sage realization: the continuation on a gives d and on b gives c. Check a_Y⁻¹∘π₁∘h∘a_X=f with actual endpoints and both selected inverse laws; every continuation uses the actual earlier produced value. The source, transfer and consumer calls must demonstrate genuine invocation of both engines and complete map/point result use; independent repetitions of an entire workload, scalar-only comparison, or passing an opaque foreign handle do not pass. Fix the literal question and exact expected equations independently before affected implementation (T161). T169 executes C15 with the two candidate providers; T182/T172 require it on the final base. Native089 T004 retains all of its own full-domain cross-provider controls.
 
@@ -192,6 +272,6 @@ component. C02–C03 are essential: the original Core(Sets) cardinality regressi
 
 T172 closes only after T160–T171, T179/T180 and T182–T184 and all their actual receiving implementation tasks have landed, the general interface laws are kernel checked at the formal owner, the actual core evaluator correctness theorems are checked at cas-dsl, and C01–C17 have valid evidence through the genuine runtime and public session on the exact final base and its allowed additive trial inputs. Absence of a kernel, unexecuted `.cas` sources, a protocol peer, a declaration export, a successful source-cap check or an owner-task link cannot satisfy this exit.
 
-Each cross-repository prerequisite is the tuple `(repository, feature, task IDs, accepted revision)`. The coordinator assigns a different implementing worker in that repository, using its local spec and decomposition; the cas-dsl worker consumes the resulting published declarations or release and performs its own integration acceptance. A parent remains incomplete until both the receiving work and the integration succeed. The [task list](../tasks.md) and [owner task mapping](../owner-tasks.md) contain the actual links; there is no second scheduler.
+Each cross-repository prerequisite is a named milestone of the other repository with complete task records. The role that owns it does the work in its own workspace; the cas-dsl task consumes the published result and performs its own integration acceptance. The [task list](../tasks.md) and [owner task mapping](../owner-tasks.md) contain the links; there is no second scheduler.
 
-Only after this exit may the broader category frontiers run. Their complete existing mathematics, native implementations, independent assertions, original spike, notebook delivery and research consumers remain required.
+The later versions of the roadmap start after version 1, whose milestone v1.18 is this exit. Their complete existing mathematics, native implementations, independent assertions, original spike, notebook delivery and research consumers remain required.

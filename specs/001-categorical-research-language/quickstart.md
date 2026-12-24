@@ -2,59 +2,65 @@
 
 ## First required execution
 
-Start with [the complete core order](tasks.md#core-transport-gate) and the [finite public-API witness](contracts/functorial-transport.md#required-acceptance). Formal laws are checked at lean-categories; native primitive implementations have their separate leaf tasks; execute fixed C01–C15 and post-freeze independently chosen C16/C17 through the real checked runtime and the same public session. T172 precedes all substantive downstream mathematics. The receiving tasks and release order are in [owner-tasks.md](owner-tasks.md).
+Start with version 1 of the [roadmap](roadmap.md) and the [finite witness](contracts/functorial-transport.md#required-acceptance). Formal laws are checked at lean-categories, and native primitives by the conformance checks of their leaves. The fixed cases C01–C15 and the cases C16 and C17, which are chosen after the freeze of v1.17, run through the checked runtime and the public session. No category outside version 1 is started before v1.18 is complete. [owner-tasks.md](owner-tasks.md) lists the milestones of the other repositories and their order.
 
-The current tracked sources do not contain the CasElaborator implementation. The `.cas` files are independent requirements, and `just test` checks source limits plus the conditional no-sorry scan; its success cannot establish runtime execution. T160 provides the first native Lean check and ordinary test-file delegation; T161/T162 have fixed typed/admission/real-provider checks, T163 adds the direct-runtime case driver, and T168 adds the public-session form. T179 supplies the complete current-consumer operation before formal010 T013; T171 completes their core feedback integration. [the fixed validation cases](quickstart.md#fixed-acceptance-and-focused-checks) fixes the exact commands and expected cases. Do not fabricate command output or mark the core complete before those implementations exist.
+The tracked sources do not yet contain the kernel. The `.cas` files are independent requirements. The first milestone that evaluates a statement is v1.2; from then on every statement is run in the same two ways:
 
-Use the current shared Lean/Mathlib closure and the actual public kernel session.
-The kernel's source-level tests inspect typed readings, exact prepared calls,
-dispatch, reply admission, selected occurrences and later use. Missing implementations
-and protocol peers can exercise these without numerical computations. Integration
-uses separately registered real leaves. T160/T163/T168 supply focused semantic checks at their first use; T179 delivers the actual initialized/refreshed current consumer; T171 completes the integrated feedback loop. T003 retains the complete later generic-runtime obligation.
+```text
+just run FILE...            # prints pass, false or refused and the reason for each file
+just test-file FILE         # compares the outcome of FILE with its row in tests/expected.tsv
+just accept                 # runs the tagged suite tests/SUITE and prints the summary
+just audit                  # prints what the released leaves claim and what is left; runs no leaf
+```
+
+The source tests of the kernel inspect typed readings, exact prepared calls, dispatch, reply admission, selected occurrences and later use. Missing implementations and protocol peers exercise these without a numerical computation. Integration uses separately registered real leaves. The [fixed validation cases](#fixed-acceptance-and-focused-checks) state inputs and expected values; the task records state the file and the command. A case is complete only when its command was run at the pinned revisions.
 
 ## Development feedback
 
 [#16](https://github.com/dzackgarza/cas-dsl/issues/16) owns the
 implementation and acceptance of the agent development loop, coordinated
 with [lean-categories#248](https://github.com/dzackgarza/lean-categories/issues/248).
-The workflows below are required behavior, not a claim that the
-current justfile implements them. Reuse the actual supported native
-toolchain and shared recipes.
+The checks have four tiers. Their recipes are maintained in the shared recipe
+repository ai-review-ci, and the justfile of this repository only delegates to
+them.
 
-- Inspect actual declarations/signatures/references and unresolved
-  obligations; sync the exact edited document and obtain current
-  structured diagnostics. Use Beam's non-mutating position-bound
-  speculation for candidate terms/commands; apply the selected source
-  edit, sync, checkpoint and refresh affected importers when supported.
-- Use focused native Lean/Lake checks and the exact affected public
-  mathematical positive/negative case. A development checkpoint is not
-  an independent batch build. After a real kernel edit rebuild and
-  refresh the running CAS executable; an old warm worker cannot test
-  changed code. Observe the actual native call, typed admission, result
-  and later use. Do not race external builds with live Beam workspaces.
-- The progressively stronger public/private justfile workflows in #16
-  separate one declaration/case from commit, push and independent CI
-  checks: focused checks of changed declarations and the exact real case;
-  commit checks of affected code and regressions; push verification of
-  affected importers and integrations; independent ordinary CI build,
-  full applicable mathematical acceptance and appropriate formal checks.
-  Public recipes expose these useful actions; private recipes handle
-  container, cache, transport and process mechanics. Use upstream
-  Lake import analysis, profiling, lint and focused negative diagnostics
-  rather than maintaining another compiler-feedback subsystem.
-  Use compatible caches and stable semantic import boundaries;
-  keep provisioning, broad suites and profiling out of ordinary edits.
-  Exercise the loop on real edits and the actual affected consumer, with
-  freshness and failure controls; investigate a concrete bottleneck with
-  native diagnostics when it obstructs ordinary development. Preserve the
-  existing focused-check bounds and the warm-cell and full-workload
-  acceptance budgets.
+| Tier | When | What it checks |
+| --- | --- | --- |
+| `just test-file FILE` | after an edit | one Lean file or one statement, with the diagnostics of the changed declarations |
+| `just test-commit` | before a commit | the affected modules and statements; it stops after 60 seconds and then answers "No result", which does not block the commit and is never evidence |
+| `just test-push` | at the end of a milestone | the importers of the changed modules, the affected integrations and the sealed hashes |
+| `just test-ci` | on the pushed revision | the full build, the tagged suite and the formal checks from a clean checkout |
+
+Errors, `sorry`, deprecated names and lint warnings of changed files stop a
+commit and a push. A warning is repaired at its cause.
+
+- Inspect declarations, signatures, references and unresolved obligations with
+  the diagnostics of the synchronized document. Use Beam's position-bound
+  speculation, which changes no file, for candidate terms and commands; then
+  apply the edit, synchronize, checkpoint and refresh the affected importers.
+- A Lean language server in an editor may be used as well, for the same
+  diagnostics. No task requires one, and none of the four tiers depends on it.
+- Use focused Lean and Lake checks together with the affected public statement
+  and its refused neighbour. A checkpoint is not an independent build. After an
+  edit of the kernel, rebuild and refresh the running executable; an old worker
+  cannot test changed code. Observe the native call, typed admission, result and
+  later use. Do not run an external build against a live Beam workspace.
+- Lean compiles incrementally: after an edit only the changed declarations and the
+  modules that import them are checked again. Keep a declaration that takes long in
+  a module of its own, and do not start a complete build after each edit.
+- The Mathlib linter is part of `just test-commit`. A linter warning in a changed
+  module is an error of the commit.
+- Use Lake's import analysis, profiler, linter and focused negative diagnostics
+  instead of maintaining a second feedback system. Use compatible caches and
+  stable import boundaries; keep provisioning, broad suites and profiling out of
+  ordinary edits. The bounds for focused checks, the bound for a warm cell and
+  the budgets of the complete workloads remain acceptance conditions.
 
 ## Minimal real witness and later category versions
 
-T160–T164 co-develop the initial checked interfaces, candidate binding and real finite/pointed primitive leaves. Use the exact formal010, contract002 and leaves089 children named by those tasks. The candidate need not already be released. T165–T168 execute the object and arrow actions, selected products, finite Core(Sets)/cardinal regression and the same independent source through the actual public session. Freeze that usable baseline at T168; T169–T170 conduct the independent extensions, second native representation and lifecycle qualification. Publish the tested contract, then the leaf against it, and pin their exact compatible tuple at T172.
+Milestones v1.2 to v1.5 produce the checked interfaces, the contract binding and the leaves of finite and pointed sets, and execute the object and arrow actions, the selected products and the cardinality regression on the core of finite sets through the public session. v1.15 fixes the first baseline and the session lifecycle. v1.16 and v1.17 run the second engine and the extensions on that baseline. v1.18 fixes the final revisions of all repositories and runs the constructions that are chosen after the freeze.
 
-The initial finite cardinality controls preserve both inverse equations, the noncommuting-map negatives and continued use of the result. They do not close the complete Sets@0 or Core(Sets)@0 tasks. After T172, execute the full sets-v0.cas and sets-maps-v0.cas obligations and their receiving children, then sets-v1.cas at the Sets@1 frontier. The complete domain and continuation requirements remain in [category-versions.md](category-versions.md). The category-local research selects the actual native calls and the engine's own provider language.
+The finite cardinality controls preserve both inverse equations, the refused noncommuting maps and continued use of the result. They do not close the complete Sets@0 or Core(Sets)@0 domains. The sources sets-v0.cas, sets-maps-v0.cas and sets-v1.cas belong to version 2. The complete domain and continuation requirements remain in [category-versions.md](category-versions.md). The research of each category selects the native calls and the language of the engine.
 
 ## Original set/cardinal/ring session cases
 
@@ -67,12 +73,12 @@ without imposing its private Python API. Run them through the actual public sess
 | warmup.cas → cardinalities.cas | Both warmup assertions succeed; all five subsequent assertions succeed in under two seconds after initialization. |
 | ring-arithmetic.cas | All eight assertions succeed; numeral, operation and equality obligations follow their declared mathematical route. |
 | define-product.cas → use-product.cas | All four subsequent assertions succeed, using the retained object and actual selected structure. |
-| missing-implementation.cas with empty-leaves.json | NoImplementation, not an elaboration error. |
+| missing-implementation.cas with empty-leaves.json | `refused noImplementation`, not an elaboration error. |
 | implemented.cas with an implementing registration / empty-leaves.json | Assertion succeeds / assertion fails; discovery never computes the cardinality. |
 | define-kept-binding.cas → failed-cell.cas → use-kept-binding.cas → use-rolled-back-binding.cas | Initial definition succeeds, assertion fails, retained binding succeeds, uncommitted binding fails elaboration. |
 
 Also exercise an actual public source expression with genuinely unagreed structural
-routes; require AmbiguousRoute before any leaf call. Do not substitute a synthetic
+routes; require `refused semanticAmbiguity` before any leaf call. Do not substitute a synthetic
 resolver graph or special test endpoint.
 
 ## Complete acceptance
@@ -124,37 +130,33 @@ Complete CAS T181 supplies the independent protected source fixation after T178 
 
 ## Fixed acceptance and focused checks
 
-This is the task-local acceptance index for [tasks.md](tasks.md). It fixes inputs,
-mathematical expectations, propositions and exact planned check targets before
-implementation allocation. It adds no runner, scheduler or completion state.
-The targets explicitly called **planned** are implementation deliverables, not
-claims that commands already work. Existing source files remain unchanged and
-run-only for the implementation worker. Their literal assertions, domains and
-negative results are authoritative; the worker cannot replace them with snapshots
-of its own output. The complete version APIs and general laws remain required.
+This section fixes inputs, mathematical expectations, propositions and checked
+files of the core cases before they are implemented. The task records in
+`records/` name the milestone, the file and the command of each case. The test
+role writes the sources; they are sealed when they are accepted, and no later
+implementation changes them. An implementer cannot replace a literal assertion,
+a domain or a refused case by a snapshot of its own output. The complete version
+interfaces and general laws remain required.
 
 ## First-use commands
 
-At T160, use the admitted Lean environment and its native command
-`lake env lean tests/checked/CoreInterfaces.lean`. T160 adds only the ordinary
-repository `test-file FILE [CASE]` delegation needed to select a Lean check; the
-native command remains available immediately. T161 similarly checks
-`lake env lean tests/checked/CoreAdmission.lean`. T162 runs the real public binding
-with `lake env lean --run tests/checked/CoreInvocation.lean`.
-T163 adds the ordinary direct-runtime test executable
-`lake env lean --run tests/checked/CoreTransport.lean CASE`, where CASE is an exact
-C01–C17 identifier (C16/C17 concrete inputs are fixed only after T182). T168 connects the fixed baseline cases to the real public DSL/session
-and the planned `just test-file tests/core-transport/C05.cas` form. No case choice,
-expected result, general-law obligation or negative outcome is delegated to that
-runner's implementer. T179 supplies the current-consumer operation before formal T013; T171 integrates the complete loop;
-it does not delay these earlier semantic checks. Commit/push hooks remain required
-in addition to each unit's focused semantic check.
+A Lean check is run with `just test-file tests/checked/CoreInterfaces.lean`; the
+direct command `lake env lean tests/checked/CoreInterfaces.lean` is equivalent.
+`tests/checked/CoreAdmission.lean` is checked in the same way.
+`lake env lean --run tests/checked/CoreInvocation.lean` runs the public binding.
+`lake env lean --run tests/checked/CoreSession.lean` runs the action schedule of the
+session cases C13 and prints `ok`. `just test-file tests/core-transport/C05.cas`
+runs a case and compares its outcome with the row in `tests/expected.tsv`. The
+inputs of C16 and C17 are fixed only after the freeze of v1.17. The implementer of a runner chooses no
+case, expected result, general law or refused outcome.
 
-T160 also reconciles the actual source-cap guard with the existing authorized
-timing publication path `records/timing/`: permit the shared normalized records
-there, retain all unrelated caps and exclusions, and do not exempt arbitrary raw
-logs. Its first focused invocation consumes QC000 T009's actual published native
-profile support. Preparation stays in the existing private preparation tier.
+| Cases | Milestone | Content |
+| --- | --- | --- |
+| C01–C09, C14 | v1.5 | free pointing and forgetting on objects and arrows, products, refusals, agreeing and competing routes |
+| C13 | v1.15 | sessions, rollback, cancellation and lifetime |
+| C10, C15 | v1.16 | the same statements with a second engine and with two engines |
+| C11, C12 | v1.17 | the diagonal and the arrow category of pointed sets, added without a kernel change |
+| C16, C17 | v1.18 | two constructions chosen after the freeze by an independent author |
 
 ## Core checked propositions and fixed cases
 
@@ -208,7 +210,7 @@ binding and leaves089 T001–T003. Construct Fin(0), Fin(1), X={a,b}, Y={0,1,2},
 and f=[a↦0,b↦1] through their public constructors. Apply the returned f to a and b
 and obtain 0 and 1; pass f into the public sum-map constructor and apply that
 returned arrow to both injections. Wrong dependent endpoints are rejected before
-invocation. With no realization the same valid call gives NoImplementation;
+invocation. With no realization the same valid call gives `refused noImplementation`;
 two unselected competing realizations retain the existing ambiguity result.
 An invalid point-preservation obligation remains an admission error irrespective
 of provider availability. Protocol peers cannot satisfy these real-call cases.
@@ -229,7 +231,7 @@ the pre-dispatch pointed ambiguity, under the independently supplied representat
 diagonal and C12's Arrow(FinPointed) source/domain-functor trials are independently
 authored after the recorded freeze, with the exact accepted general definitions;
 their independent author and zero-accommodating-change conditions remain binding.
-C15's fixed cross-engine labelled Sage/GAP/CAP product and inverse-comparison continuation is specified in the transport contract; T169 executes it on the two actual candidate implementations, while C11/C12 remain fixed disclosed controls and do not supply independent-choice evidence.
+C15's fixed product across the Sage and the GAP/CAP backend and inverse-comparison continuation is specified in the transport contract; T169 executes it on the two actual candidate implementations, while C11/C12 remain fixed disclosed controls and do not supply independent-choice evidence.
 
 ### C05: literal universal continuation
 
@@ -295,7 +297,7 @@ The implementation must exercise its actual public failure/cancellation/lifetime
 mechanisms and actual native call observations. A mock of the session or a
 pre-filled result table cannot satisfy this sequence.
 
-T161's separately assigned acceptance author delivers the following stable run-only source fixtures and the action schedule in the existing `tests/checked/CoreTransport.lean` C13 owner before the affected runtime implementation. These paths are required future outputs; they are not claims of files already implemented. Each source is a literal translation of the corresponding fixed cells above through the accepted DSL, with unchanged values, equations and rejection strata.
+The test role writes the following source files and the action schedule in `tests/checked/CoreSession.lean` before the affected runtime implementation. Each source is a literal translation of the corresponding fixed cells above through the accepted DSL, with unchanged values, equations and rejection strata.
 
 | Stable case identity | CAS source fixture under `tests/core-transport/C13/` | Fixed observable result |
 |---|---|---|
@@ -306,11 +308,11 @@ T161's separately assigned acceptance author delivers the following stable run-o
 | `C13.cancel-before-commit` | `canceled-cell.cas`, `use-canceled-binding.cas`, `use-deferred-map.cas` | The canceled cell supplies only the real binding canceled=P; cancellation and drain leave that binding unbound and preserve the committed deferred result. |
 | `C13.close-restart` | `use-lost-binding.cas`, `retained-map.cas`, plus the actual previously returned references held by the caller | Public use of an old reference is refused after close/restart; the fresh session has no d, performs no replay, and accepts a newly submitted ordinary construction. |
 
-The negative binding fixtures are ordinary aliasing references to the fixed absent names, so they need no new mathematical operation or artificial delay syntax. T170 publishes the actual direct-session source/actions and typed mathematical results.
+The negative binding fixtures are ordinary aliasing references to the fixed absent names, so they need no new mathematical operation or artificial delay syntax. Milestone v1.15 publishes the direct-session sources, actions and typed mathematical results.
 
 ### Installed notebook use of C13
 
-After T172, T173 qualifies the same cells and two-output publication through the real CAS plugin and publishes the complete run-only source/action/output schedule for notebook002 T002/T003/T005. The independent CAS acceptance author fixes the complete MIME expectations for the two known mathematical outputs before the affected adapter implementation. At these post-core adapter/display checks, the one successful projection cell publishes exactly two complete display bundles; duplicate delivery or refresh publishes no new message and runs no computation, and a failed/canceled candidate publishes no result. The notebook owner's existing generic001 T007/T008 scheduling/drain test support supplies real transport barriers for queued cancellation, commit/cancel races, forced owner loss, stale snapshots, duplicate requests and lost replies after actual effects, with the exact protocol outcomes fixed at that owner. It consumes these real CAS sources and returned values; arbitrary Lean IO, a testing-only CAS plugin, fabricated slow mathematics or a session mock cannot substitute. The unchanged existing `tests/session/{define-kept-binding,failed-cell,use-kept-binding,use-rolled-back-binding}.cas` sequence remains the independent Fin(3)/Fin(5) rollback regression; its false cardinality99 does not replace the C13 selected-map sequence.
+In version 3, T173 qualifies the same cells and two-output publication through the real CAS plugin and publishes the complete run-only source/action/output schedule for notebook002 T002/T003/T005. The independent CAS acceptance author fixes the complete MIME expectations for the two known mathematical outputs before the affected adapter implementation. At these post-core adapter/display checks, the one successful projection cell publishes exactly two complete display bundles; duplicate delivery or refresh publishes no new message and runs no computation, and a failed/canceled candidate publishes no result. The notebook owner's existing generic001 T007/T008 scheduling/drain test support supplies real transport barriers for queued cancellation, commit/cancel races, forced owner loss, stale snapshots, duplicate requests and lost replies after actual effects, with the exact protocol outcomes fixed at that owner. It consumes these real CAS sources and returned values; arbitrary Lean IO, a testing-only CAS plugin, fabricated slow mathematics or a session mock cannot substitute. The unchanged existing `tests/session/{define-kept-binding,failed-cell,use-kept-binding,use-rolled-back-binding}.cas` sequence remains the independent Fin(3)/Fin(5) rollback regression; its false cardinality99 does not replace the C13 selected-map sequence.
 
 
 ## Downstream primitive prerequisites
@@ -330,7 +332,7 @@ of f∘m is {0}, its corestriction sends 0 to that image point, and its unique
 factor through j sends 0 to1. A proposed factor sending0 to0 fails the equation.
 The general selected finite limit/colimit and image/factor laws are formal001
 T434–T436; its public native conformance is leaves001 T022–T024.
-Both tasks require T172; T175 additionally requires T174. Their protected CAS
+Both tasks require version 1; T175 additionally requires T174. Their protected CAS
 checks consume the completed native release, never the reverse. Full Subobjects@0,
 Slice@0 and Quotients@0 consume these primitives; full Sets@1's adjunction
 continuation follows full Subobjects@0. None is marked complete by these children.
@@ -339,86 +341,71 @@ continuation follows full Subobjects@0. None is marked complete by these childre
 
 ### T163
 
-Run C04 using the actual checked evaluator; retain exact typed slots, execute every admitted witness body, reject unresolved private heads, check the grounded and ungrounded alternative controls specified in T163, and execute an independently added derived composite without consumer edits. The exact native invocation is written in this task in [tasks.md](tasks.md). Planned file names identify required delivery targets and are not claims of existing implementation.
+C04 runs through the checked evaluator. Every admitted definition body is executed, typed slots are exact, an unresolved private head is rejected, and the controls with and without a grounded alternative are run. A derived composite that is added independently is executed without an edit of a consumer.
 
 ### T164
 
-Run C06 through the actual first provider, plus C01/C02 and the unchanged Core(Sets) cardinal transport. Returned arrows remain callable after public construction. The exact native invocation is written in this task in [tasks.md](tasks.md). Planned file names identify required delivery targets and are not claims of existing implementation.
+C06, C01, C02 and the cardinality transport on the core of finite sets run through the first real leaf. A returned map remains callable after public construction.
 
 ### T165
 
-Execute all C01–C04 through both direct object and arrow actions and all specified point images, identities, composition and distinguishability. The exact native invocation is written in this task in [tasks.md](tasks.md). Planned file names identify required delivery targets and are not claims of existing implementation.
+All of C01–C04 run through the object action and the arrow action, with all images of points, identities, composition and distinguishability.
 
 ### T166
 
-Execute C06–C09 and C14, including every first-binding route, incompatible-arity stop, exact references, wrong marked identity, missing source method, absent provider and pre-dispatch ambiguity, including T166's instantiated eligibility, licensed designation and no-fallback controls. The exact native invocation is written in this task in [tasks.md](tasks.md). Planned file names identify required delivery targets and are not claims of existing implementation.
+C06–C09 and C14 run with every first route, the stop at an arity mismatch, exact references, a wrong selected point, a missing source method, an absent provider and an ambiguity that is refused before dispatch. The controls for eligibility, for the recorded preference and for the absence of a fallback are included.
 
 ### T167
 
-Execute the literal C05 below and full owner-proved product/map/uniqueness laws at the actual selected endpoints. The exact native invocation is written in this task in [tasks.md](tasks.md). Planned file names identify required delivery targets and are not claims of existing implementation.
+The literal C05 below runs together with the product, map and uniqueness laws that the formal owner proves, at the selected endpoints.
 
 ### T168
 
-Execute the unchanged fixed C01–C09/C14 sources through the actual DSL/session and compare every typed reading and result with the direct API. Ordinary inspection remains inert. The exact native invocation is written in this task in [tasks.md](tasks.md). Planned file names identify required delivery targets and are not claims of existing implementation.
-
-### T180: independent C11 source publication
-
-After the recorded T168/T011 freeze and actual formal010 T009 publication, the separately assigned acceptance/source author publishes the complete literal `tests/core-transport/C11.cas` and existing `CoreTransport.lean` C11 input/action/expected-result binding before T179's affected C11 consumer implementation. The author is separate from the kernel, current-consumer and native implementers and transcribes the accepted diagonal relation without choosing expectations from the implementation. Use the already admitted C07 two-point pointed object, here named X, and its actual selected public Ppt(X,X), π₁ and π₂. Obtain the returned δ_X:X→Ppt(X,X); require δ_X≫π₁=id_X and δ_X≫π₂=id_X at those selected endpoints. Apply δ_X to each existing a,b and continue with both projections of each actual returned point; both recover the same original point. The universal equations follow from T009's general `diagonalLaws`; this finite source does not narrow that law.
-
-Qualify this one request and its complete continuation on a separate prepared reproduction of the frozen T168 consumer with T009 supplied only as the permitted public extension input. Preserve the original tuple and old-consumer instance for T013's stale/source-version controls and full T169. Publish the literal source, exact compatible tuple and actual typed/projection result through the existing source and native records. No old kernel/contract/leaf/consumer accommodation, new port, forwarding method or private coordinate inference is allowed. The focused command is `just test-file tests/core-transport/C11.cas` on that prepared reproduction. T180 completes this source publication and qualification before T179; it neither waits for nor closes full T169, C10 substitution, C12, formal010 T010/T012 or the second representation. T169 retains every frozen-trial obligation and its fresh-independent-extension rule.
-
-### T169
-
-Complete all C10–C12 independently authored frozen trials, consuming T180's unchanged published C11 source; no old consumer/kernel/interface/leaf accommodation. The chosen second actual native representation satisfies the full admitted witness domain. In C10, also run the fixed [mixed-engine map continuation](contracts/functorial-transport.md#c10-mixed-engine-map-continuation) on the same frozen core: retain the Sage finite-sum values and actual CAP pointed results in one session, then evaluate the returned underlying map via Sage with the stated public comparisons. Verify the three fixed point images and both native call/result boundaries, not two separate homogeneous executions. The exact native invocation is written in this task in [tasks.md](tasks.md). Planned file names identify required delivery targets and are not claims of existing implementation. Execute C15's independently fixed mixed-engine workload on the same two actual candidate implementations through the public session and verify the actual source→consumer→source map/point observations and all comparison/projection equations; native089 T004 remains separately required. C11/C12 remain fixed choices and do not satisfy the later independent-choice T182–T184 qualification.
+The unchanged sources C01–C09 and C14 run through the public session, and every typed reading and result is compared with the direct interface. Inspection performs no computation. This is the first baseline of the kernel.
 
 ### T170
 
-Execute every ordered C13 cell and control action below through the actual session and real native resource boundary. The exact native invocation is written in this task in [tasks.md](tasks.md). Planned file names identify required delivery targets and are not claims of existing implementation.
+Every ordered cell and control action of C13 below runs through the session with real native resources.
+
+### T169
+
+C10 and C15 run on the baseline with the second engine and with both engines in one session, including the [mixed-engine map continuation](contracts/functorial-transport.md#c10-mixed-engine-map-continuation): the finite-sum values of Sage and the pointed results of CAP are retained together, the underlying map of the returned value is evaluated by Sage with the stated public comparisons, the three fixed images are verified, and both native call boundaries are observed. Two separate runs with one engine each do not satisfy this. The second engine satisfies the full domain that the first one claims. C11 and C12 run as additions to the same baseline, without an edit of the kernel, the contract or an existing leaf. Their choice was fixed before the freeze, so they do not replace C16 and C17.
+
+### T180
+
+The test role writes `tests/core-transport/C11.cas` after the baseline and before the implementation of C11, from the published statement of the diagonal. Use the already admitted C07 two-point pointed object, here named X, and its actual selected public Ppt(X,X), π₁ and π₂. Obtain the returned δ_X:X→Ppt(X,X); require δ_X≫π₁=id_X and δ_X≫π₂=id_X at those selected endpoints. Apply δ_X to each existing a,b and continue with both projections of each actual returned point; both recover the same original point. The universal equations follow from T009's general `diagonalLaws`; this finite source does not narrow that law.
 
 ### T179
 
-Consume completed formal010 T015 and the actual post-freeze T009 source on the working T168/T011 tuple. Initialize and refresh a separate current CAS consumer; execute the independently fixed positive C11 diagonal cell from completed T180 and its actual δ_X:X→Ppt(X,X), selected equations δ_X≫π₁=id_X and δ_X≫π₂=id_X, and returned-point projection results through that public session. Qualify source-located current diagnostics, admitted resident/source identity, real failed/stale/incomplete/old-result rejection and actual durable observations. The formal refresh keeps E4/#248's default 60 s tier; the initialized current CAS cell separately retains the original <2 s bound. Publish this complete usable operation/observation to formal010 T013 before its full loop qualification. Preserve the frozen T168 consumer for T169. The working focused command is `just test-file tests/core-transport/C11.cas` on the prepared current tuple; all other controls remain complete-unit acceptance.
+A separate current consumer is initialized and refreshed against a changed formal repository. The refreshed session runs C11, with its two equations and the projections of a returned point. Source-located diagnostics are current, and a failed, stale or incomplete refresh is rejected instead of answering from the old result. The formal refresh keeps its 60 second limit, and the initialized cell keeps the limit of 2 seconds. The baseline of v1.15 is not changed by this check.
 
 ### T171
 
-Consume the completed T179 current consumer and formal010 T013 full loop qualification, with the real source edit, current versioned diagnostics and dependent refresh under E4/#248; execute the fixed C02 source on that refreshed tuple and preserve the separate warm CAS <2s bound after initialization. A failed refresh must reject stale work. The exact native invocation is written in this task in [tasks.md](tasks.md). Planned file names identify required delivery targets and are not claims of existing implementation.
+After a real edit of the formal source and a refresh of its dependents, the fixed C02 source runs on the refreshed revisions within 2 seconds after initialization. A failed refresh rejects stale work.
 
 ### T182–T184
 
-T182 uses the final actual compatible base, after T169/T170/T171 and
-the existing formal/contract/native releases. Check all fixed C01–C15
-and the actual theorem imports (`lake env lean tests/checked/CoreCorrectness.lean`)
-and freeze the exact base. No concrete C16/C17 choice is made before
-this freeze. T183's independently authored C16/C17 literal files and the additive IndependentCoreDerived.lean/IndependentCoreSource.lean checked fixtures use the generic source-check mode established in T168. The frozen driver validates both new mathematical
-choices' actual types, input and expected relation and complete
-continuation before affected provider implementation. T184 executes
-both C16/C17 using that driver and actual public session, the exact
-frozen base and only the allowed additive declarations/signatures and
-genuine new-source primitives. The transport contract fixes the scope,
-all defining-map and proof obligations, identity checks and fresh
-choice upon invalidation; no old code/consumer accommodation. C15
-checks the actual Sage→CAP/GAP→Sage map/point continuation, not two
-separate complete runs.
+T182 fixes the final revisions of all repositories, checks C01–C15 and the imports of the correctness theorems (`lake env lean tests/checked/CoreCorrectness.lean`). C16 and C17 are chosen only after this. T183: an author who has seen neither the kernel nor the leaves writes C16 and C17 as sources with their expected values, and the fixed driver validates their types, inputs, expected relations and continuations before an implementation exists. T184 runs both on the fixed revisions with only the additive declarations and leaf primitives that they name. The transport contract fixes their scope, the maps they must define, their proof obligations and the rule for a new choice when one is invalid.
 
 ### T172
 
-Run every C01–C17 through both direct and public forms, all required formal publication groups, the initial Core(Sets) cardinal regression, valid independent frozen trials on the exact final B and allowed additive trial inputs, full native witness conformance, actual evaluator correctness theorem imports and genuine mixed-engine continuation. All earlier core implementation tasks, including T179, and receiving children are complete. The exact native invocation is written in this task in [tasks.md](tasks.md). Planned file names identify required delivery targets and are not claims of existing implementation.
+Every case C01–C17 runs through the direct and the public form on the final revisions, together with the cardinality regression on the core of finite sets, the full conformance of the claimed regions, the imports of the correctness theorems and the mixed-engine continuation.
 
 ### T174
 
-Run the fixed selected-mono positive/negative square below and consume the full formal005 T192–T194 propositions and leaves006 T010–T012 public release. The exact native invocation is written in this task in [tasks.md](tasks.md). Planned file names identify required delivery targets and are not claims of existing implementation.
+Run the fixed selected-mono positive/negative square below and consume the full formal005 T192–T194 propositions and leaves006 T010–T012 public release. The command is in the record of the task.
 
 ### T175
 
-Run the fixed image/factor positive/negative below and consume all formal001 T434–T436 and leaves001 T022–T024 cone/cocone/image/factor requirements. The exact native invocation is written in this task in [tasks.md](tasks.md). Planned file names identify required delivery targets and are not claims of existing implementation.
+Run the fixed image/factor positive/negative below and consume all formal001 T434–T436 and leaves001 T022–T024 cone/cocone/image/factor requirements. The command is in the record of the task.
 
 ### T153
 
-Inertly inspect the directly constructed C06 pointed P and the C05 selected cone. Expose exactly their checked applicable public methods/constructors, source domains, routes and actual realizations. Inspection performs zero native computations and invents no projection on a plain pointed carrier. The exact native invocation is written in this task in [tasks.md](tasks.md). Planned file names identify required delivery targets and are not claims of existing implementation.
+Inertly inspect the directly constructed C06 pointed P and the C05 selected cone. Expose exactly their checked applicable public methods/constructors, source domains, routes and actual realizations. Inspection performs zero native computations and invents no projection on a plain pointed carrier. The command is in the record of the task.
 
 ### T173
 
-Compile the actual CasElaborator/Notebook.lean against the separately published notebook002 T008 tuple; the real Worker.Cell plugin registers startup/begin/close and active-cell prepare/commit/cancel/force/drain. Then run C13 through that adapter, preserving every expected state transition and value. The exact native invocation is written in this task in [tasks.md](tasks.md). Planned file names identify required delivery targets and are not claims of existing implementation.
+Compile the actual CasElaborator/Notebook.lean against the separately published notebook002 T008 tuple; the real Worker.Cell plugin registers startup/begin/close and active-cell prepare/commit/cancel/force/drain. Then run C13 through that adapter, preserving every expected state transition and value. The command is in the record of the task.
 
 ### T176
 
@@ -434,32 +421,32 @@ Execute every original independently chosen formal/native contribution and repla
 
 ### T055
 
-Execute all 17 original connected notebook assertions at their exact quickstart source revision, plus actual public inspection, rendering, completion and the original full notebook lifecycle/latency requirements. The existing generic notebook acceptance and actual CAS adapter remain mandatory. The exact native invocation is written in this task in [tasks.md](tasks.md). Planned file names identify required delivery targets and are not claims of existing implementation.
+Execute all 17 original connected notebook assertions at their exact quickstart source revision, plus actual public inspection, rendering, completion and the original full notebook lifecycle/latency requirements. The existing generic notebook acceptance and actual CAS adapter remain mandatory. The command is in the record of the task.
 
 ### T052
 
-Execute the seven named original source files in the unchanged task, including every assertion and full-input budget. The focused sets.cas command is only the first regression; it cannot close the whole task. The exact native invocation is written in this task in [tasks.md](tasks.md). Planned file names identify required delivery targets and are not claims of existing implementation.
+Execute the seven named original source files in the unchanged task, including every assertion and full-input budget. The focused sets.cas command is only the first regression; it cannot close the whole task. The command is in the record of the task.
 
 ### T053
 
-Execute the complete original lattice/RX01–08/RX-LIFT sources and all22 lift bindings with their actual intermediate maps and budget. The focused lattices.cas command does not replace the other files. The exact native invocation is written in this task in [tasks.md](tasks.md). Planned file names identify required delivery targets and are not claims of existing implementation.
+Execute the complete original lattice/RX01–08/RX-LIFT sources and all22 lift bindings with their actual intermediate maps and budget. The focused lattices.cas command does not replace the other files. The command is in the record of the task.
 
 ### T054
 
-Execute all32 unchanged original files, fixed same-question positives/negatives, B0 and original parity/domain obligations. RX10 is the first focused invariant, not the whole acceptance. The exact native invocation is written in this task in [tasks.md](tasks.md). Planned file names identify required delivery targets and are not claims of existing implementation.
+Execute all32 unchanged original files, fixed same-question positives/negatives, B0 and original parity/domain obligations. RX10 is the first focused invariant, not the whole acceptance. The command is in the record of the task.
 
 ### T056
 
-Execute the entire original full-domain independent frozen-extension and meaning-invariance trials, the full remaining formal adequacy/universe obligations and completed shared feedback delivery. Preserve its original baseline, non-accommodation and independent-selection rules; early finite C10–C12 do not close it. The exact native invocation is written in this task in [tasks.md](tasks.md). Planned file names identify required delivery targets and are not claims of existing implementation.
+Execute the entire original full-domain independent frozen-extension and meaning-invariance trials, the full remaining formal adequacy/universe obligations and completed shared feedback delivery. Preserve its original baseline, non-accommodation and independent-selection rules; early finite C10–C12 do not close it. The command is in the record of the task.
 
 ### T001
 
-The planned CompleteCatalogue.lean imports all 149 fullDomainPublication proposition groups and the core initial/extension publication groups; every original declaration/domain/general-law requirement in the unchanged task must be kernel checked at its formal owner. The exact native invocation is written in this task in [tasks.md](tasks.md). Planned file names identify required delivery targets and are not claims of existing implementation.
+The planned CompleteCatalogue.lean imports all 149 fullDomainPublication proposition groups and the core initial/extension publication groups; every original declaration/domain/general-law requirement in the unchanged task must be kernel checked at its formal owner. The command is in the record of the task.
 
 ### T002
 
-The planned CompleteInvocation.lean runs the actual contract001 complete typed-form/domain/admission/failure/lifetime controls through the public binding, after their owner tasks. Core candidate release acceptance does not imply complete original contract coverage. The exact native invocation is written in this task in [tasks.md](tasks.md). Planned file names identify required delivery targets and are not claims of existing implementation.
+The planned CompleteInvocation.lean runs the actual contract001 complete typed-form/domain/admission/failure/lifetime controls through the public binding, after their owner tasks. Core candidate release acceptance does not imply complete original contract coverage. The command is in the record of the task.
 
 ### T003
 
-The planned CompleteKernel.lean executes the full unchanged source corpus, prescribed typed forms, natural-cell/lifting/deferred continuations and session behavior through the same generic evaluator; all original kernel caps and full-domain obligations remain. The exact native invocation is written in this task in [tasks.md](tasks.md). Planned file names identify required delivery targets and are not claims of existing implementation.
+The planned CompleteKernel.lean executes the full unchanged source corpus, prescribed typed forms, natural-cell/lifting/deferred continuations and session behavior through the same generic evaluator; all original kernel caps and full-domain obligations remain. The command is in the record of the task.

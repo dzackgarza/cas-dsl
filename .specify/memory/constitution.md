@@ -56,18 +56,55 @@ computational obligation, independently specified at its mathematical
 owner, extends the relevant computational version; it is not introduced
 merely because a native CAS exposes a convenience routine.
 
-A **leaf is an implementation of a category**, possibly a parameterized
-category family. A port realizes an independently declared primitive
-computational obligation. The same engine and its native operations may
-serve several category implementations. A version specifies a mathematical
-domain of admitted objects, maps and selected data, and the complete
-computational obligations there, not a private representation or a list of
-optional methods. Every implementation of that version must make its
-entire applicable interface usable, through its primitive implementations
-and the common derived operations and structural actions. Native storage,
-algorithms and conversions are private and interchangeable. The declared
-generality of an operation remains unchanged when its current computational
-domain is smaller.
+**A leaf implements part of a category, and says which part.** Every
+operation of a category is specified once, at its formal owner, as an
+**obligation**: a functor, a natural transformation, a lift or a decision,
+on a stated source category with stated morphisms and at its full
+mathematical generality. A leaf does not change it. A leaf states what it
+provides as **claims**. A claim names one obligation and one **region** of
+its source category. A region is a property of objects together with a class
+of morphisms between the objects that have it, for example the finite sets
+with all maps, or all sets with the injective maps. The formalization has
+declared both by name; without a named class, all morphisms are meant.
+A leaf that covers a smaller region than the obligation has discharged the
+obligation on that region and on nothing else; the rest of the source
+category remains an open obligation that any leaf may claim later. This is
+an ordinary, complete state of a leaf, not a defect. A leaf may mark a
+region as **in progress**; the mark provides nothing, nothing is dispatched
+to it, and it is reported.
+
+A region may also be covered by an **extension** of a claimed one. An
+extension is accepted only with three parts: a formal proof that the
+obligation on the larger region is determined by its restriction to the
+smaller one (for example that it is the pointwise left or right Kan
+extension, with the comparison proved invertible), a computable recipe that
+presents an object of the larger region by objects of the smaller one that
+map to it, or to which it maps for a right extension, and the law that the
+recipe is defined on the whole larger region. No algorithm for the larger
+region is then written.
+
+A version of a category is a set of obligations selected by the roadmap. It
+is not a domain of objects. Which objects a leaf serves is said only by its
+claims. Native storage, algorithms and conversions are private and
+interchangeable. The same engine and its native operations may serve
+several leaves. The declared generality of an operation is unchanged when
+its implemented region is smaller.
+
+**Every operation is a functor or a transformation between stated
+categories.** Its specification names the source category including its
+morphisms, the target, and the morphisms for which it is natural. An
+operation whose result type depends on the object is stated as a lift or as
+a natural isomorphism, not as a function into one fixed set. A hypothesis
+such as finiteness, a chosen enumeration or a chosen basis is part of the
+source category and never a hidden condition on a method.
+
+**One algorithm has one owner.** An algorithm is implemented once, for the
+largest category in which its statement holds, and every other category
+reaches it through declared functors. The author of a category needs no
+knowledge of the algorithms that it inherits or of the leaves that hold
+them. A subcategory owns only the operations that need its hypothesis: an
+algorithm that uses only a magma structure belongs to magmas, and one that
+does not use finiteness does not belong to finite sets.
 
 **Qualify the generic core before dependent mathematical development.**
 Establish checked public interfaces, generic evaluation, actual object and
@@ -95,6 +132,23 @@ specified product scope across implementations and successive versions.
 The particular category sequence, source-recovery scope and qualification
 milestones are fixed by the feature specifications, plan and tasks; their
 requirements remain binding.
+
+**Ambiguous routes are answered when a category is declared.** When a
+functor is added to the registry, the route audit of the formal owner lists
+every pair of distinct composites with the same source and target that the
+addition creates, and states the data that each answer requires. Each pair
+receives exactly one answer: an invertible 2-cell with its components and
+its naturality proof; a preferred route, when the composites give different
+results and one is the intended reading; or two separately named functors,
+when both are intended. The formal owner records the answer with the
+functor, or registers the pair as open with its two names and its question.
+An open pair is answered by the leaf that offers the category: the contract
+shows its author every pair with both routes, their values and the exact
+data of each answer, and a manifest that offers the category without an
+answer is refused. The answer is part of the contract of that leaf. A pair
+that is neither answered nor registered as open stops the publication of
+the functor. No pair is discovered during a computation. A natural
+transformation that is not invertible never answers a pair.
 
 ### II. Mathematical meaning has one independent authority
 
@@ -177,6 +231,28 @@ globally finite object. Distinct mathematical constructions have their
 actual typed identities even if informal or surface names coincide. A
 library convention is a valid operation only if independently intended and
 explicitly defined.
+
+**Formalize the general category first.** A category is formalized at the
+generality of its mathematics, not of the algorithms or engines that happen
+to exist; subcategories follow with the theorems that relate them. A
+finiteness, freeness or base-ring hypothesis appears only with a
+mathematical reason: the statement is false without it, or the value is not
+computable without it. What a system such as Sage contributes is the
+mathematics behind its features, not its representation.
+
+**Existing data and chosen data are different categories.** A category in
+which data exists (a countable set, a free module) and the category in which
+that data is chosen (an enumerated set, a module with a chosen basis) are
+different categories with a stated functor between them, and each operation
+is owned by exactly one of them. Going from existence to a choice is not
+computable; a leaf receives chosen data from a public constructor. A matrix,
+a presentation or a normal form describes a morphism or an object relative
+to chosen generators. It is never the definition of either.
+
+**Each equality is its own decision.** Equality of elements, of maps, of
+submodules and of objects, and the existence of an isomorphism, are separate
+statements with separate decision operations. An isomorphism is never
+reported as an equality.
 
 For a fixed checked context and fully selected question, mathematical
 meaning, admission conditions and the independently specified
@@ -281,7 +357,7 @@ existing CAS or mathematical library that supplies the category's operations.
 Reuse suitable existing implementations and adapters first. In the language
 natural to that engine, import its native API and the published category
 interface, bind the constructors, maps and operations to the existing
-routines, and register the category version. Decode the declared inputs and
+routines, and state the claims. Decode the declared inputs and
 return the actual results and dependent data through the shared binding;
 reuse native values and maps across calls. Combine existing engines and
 routines where useful. Implement genuinely missing computations with
@@ -335,6 +411,33 @@ path has the following responsibilities:
    arbitrary external effects can be undone. Inspection and implementation
    discovery read checked state and registrations; computational work starts
    only when demanded.
+
+**Gaps are computed before anything runs.** The kernel computes the
+**residual** of every obligation from three published sources: the formal
+registry, the manifests of the loaded leaves and the contract vocabulary.
+The residual is the set of regions and morphism classes that no claim and no
+accepted extension covers, pulled back along the functors that reach the
+obligation. A request in a residual is refused before dispatch, with the
+obligation, the region and the reason. A computation therefore never stops
+with a failure that could have been known from the published declarations.
+What remains is a claimed call that does not return the correct value; it is
+a defect of the leaf and is reported with the claim. One command prints, for every
+obligation of the registry and every region of it, including the
+obligations that no leaf mentions, whether it is unclaimed, in progress,
+claimed and failing, claimed and not reached by a test, or claimed with no
+counterexample in the stated number of tests.
+
+**A claim is a declaration, not evidence.** The kernel accepts every
+well-formed claim and contains no mechanism that pretends to verify one. The
+evidence is the protected suite of principle V and the leaf author's own
+tests. The author runs one command of the leaf repository, `just conformance`,
+which checks every claim against the law scenarios of the contract and names
+each claim that is not met; the author corrects the leaf or the claim before
+the leaf is published. Formalization, kernel and leaves use one another only through
+published contracts; no part reads, inspects or depends on the source of
+another. An obligation reaches a leaf author complete: the functors
+involved, the comparison map, the law, the value types and who discharges
+it, in terms of the contract alone.
 
 The public contract carries exact selected calls, complete typed arguments
 and results, native-value handles and distinct outcomes. Mathematical
@@ -395,6 +498,38 @@ mathematical expectations independent of the implementation under test.
 Use real source ambiguities and actual full workloads for their respective
 acceptance requirements. Each test establishes the property and path that it
 actually exercises. Assess delivery by completed mathematical behavior.
+
+**The suite is written first, in the DSL, and is never changed.** A test is
+a mathematical statement in the surface language with its expected outcome.
+It names no engine, no leaf and no implementation detail, and a
+mathematician can judge it by reading it. Its expected value comes from a
+computable definition or a proved theorem of the formal owner, or from a
+cited independent source. An accepted test is sealed: its file is never
+edited or deleted, and the suite grows only by new files. A statement found
+to be false is withdrawn by a row that names the proof of its negation; the
+file stays. The suite of an interface is written as soon as the interface is
+formalized and before any leaf of it.
+
+Tests are generated in combinations from the formalized interface: objects,
+constructions, methods, positions and laws that relate methods to each
+other, so that a constant answer or an empty function fails. The number of
+combinations is large and new ones are added continually. Running the suite
+executes the implementations. Some inputs are
+drawn only at acceptance, so that stored answers fail. A test carries no
+mark that depends on a leaf. Its outcome is read against the claims of the
+loaded leaves: a failure inside a claim is a defect of the leaf and is
+printed as a failing claim; a refusal in a residual is a known gap. A
+passing family is reported as "no counterexample in N tests", never as a
+proof.
+
+**The role that is tested cannot change a test.** The suite is published as
+tags. The core role and the leaf role cannot write the suite paths or move
+its tags, and they see only the test rows that their task names. The
+enforcement is mechanical: role workspaces, write credentials per role, a
+diff check on every pushed commit, tag and branch rules, and an hourly watch
+that the rules are still installed. It is audited in version 1 by an attempt
+at each known way to change a test, and every attempt must fail or be
+reported.
 
 ### VI. Develop mathematically composable category versions
 
@@ -477,10 +612,12 @@ a mathematical definition or evidence of execution correctness. During specifica
 and the actual available APIs; implementation tests are not a substitute
 for that work.
 
-A published category version satisfies its complete admitted interface.
-A restricted core qualification cannot claim a broader version. Later
-versions extend the supported domains without narrowing any original
-delivery requirement.
+The interface of a category is specified completely before any part of it is
+implemented. A published version states all its obligations at their full
+generality; the audit states which regions the released leaves cover. A
+restricted core qualification cannot claim a broader version. Later versions
+extend the covered regions without narrowing any original delivery
+requirement.
 
 **Every computational input and result has its actual mathematical type.**
 Categories, their objects, maps, higher cells and generalized points are
@@ -535,8 +672,9 @@ implemented concurrently with the other versions it needs; unrelated
 categories do not wait for an exhaustive earlier version or a globally
 completed layer. A formal-only construction uses its actual checked
 declarations and requires no manufactured computational implementation.
-At each mathematical version, execute the entire specified domain of
-acceptance, including the full continuations, with real implementations.
+At each roadmap milestone, execute every sealed test whose obligations the
+released leaves claim, including the full continuations, with real
+implementations, and print the residual of every obligation of the milestone.
 The full independently specified product and parity requirements are
 coverage obligations, not serial kernel work packages.
 Keep the independent mathematical oracle at the kernel owner. Complete the
@@ -548,20 +686,18 @@ they already supply the computation.
 
 ### VII. Simplicity and fast feedback serve mathematical correctness
 
-**The independent workflow owns every evaluation.** The authorized
-evaluator exclusively owns preparation and the execution of focused,
-commit, push, broader and independent acceptance checks, with isolated
-protected source, expectations, runners, selectors and scoring.
-Implementation workers receive public obligations and authorized opaque
-diagnostics; they must neither access nor execute protected evaluation
-machinery. A command printed in a plan is a description of a workflow
-obligation, not implementer permission. The existing shared feedback
-authority implements and qualifies that boundary before first use,
-including ordinary focused checks; no manual or pre-hook exception.
-Preserve all first-use and subsequent recording requirements and
-independent mathematical authority. The workflow infrastructure's
-specific implementation and release prerequisites live at its owner.
-
+**Feedback belongs to the worker; acceptance does not.** The author of a
+change runs the focused, commit and push tiers of the repository on the
+author's own workspace; these give feedback and prove nothing about the
+suite. Acceptance is the run of the sealed suite from its published tag
+against pinned revisions, by the integration role or CI, never by the author
+of the change under test. The author of an implementation receives public
+obligations, the rows its task names and diagnostics; the source,
+expectations, runners and scoring of the acceptance run are not writable
+from that workspace. The shared feedback authority implements this boundary
+before its first use, without a manual or pre-hook exception. Preserve all
+first-use and subsequent recording requirements. The implementation and
+release prerequisites of the workflow infrastructure live at its owner.
 
 Reuse existing CAS implementations, libraries, bindings and infrastructure.
 Prefer small native engine adapters and common reusable interfaces. Keep
@@ -618,8 +754,22 @@ not delivered mathematics. Challenge the design when support rivals the
 product, work stalls or the architecture repeatedly fails; delete or replace
 the offending abstractions and machinery where warranted, preserving the
 actual mathematical requirements and behavioral tests. Use ordinary Git
-inspection and the existing upstream skills, not new enforcement machinery,
-arbitrary numerical thresholds or independent approval roles.
+inspection and the existing upstream skills for this review. The size
+limits, budgets, roles and suite protection of Development Workflow are
+separate and are enforced mechanically.
+
+The core comes before the leaves. Everything in version 1 serves one of three
+subjects: functorial transport with the core and the contracts; the
+requirements that reach the author of a leaf without knowledge of the
+kernel; and the ambiguous routes that are shown to the author of a category
+with the data or the choice that each needs. Version 1 contains the
+mathematics that these demonstrations need and nothing that is merely
+desirable. Broad functionality is the aim of the project and belongs to the
+later versions. Frontier
+agents build the kernel, the contract language, the suite and the
+enforcement, and state what is expected of later work; they do not carry out
+the later formalizations and leaves, which are specified so that less
+capable agents can do them.
 
 ## Development Workflow
 
@@ -707,7 +857,7 @@ authority. Do not add a second workflow, review system or requirements
 registry.
 
 Planning produces an implementable mathematical specification and concrete
-architecture/stack, not an implementation attempt or a speculative roadmap.
+architecture/stack, not an implementation attempt.
 Write the literal mathematical acceptance independently, derive the
 interfaces and prerequisites, complete comparative research, then specify
 the selected implementation and work order. Keep the category's spec and
@@ -718,6 +868,69 @@ document, not merely in chat or Git messages. Reconcile the affected
 specifications, plans, tasks, owner issues and agent entry points before
 handing off. Implementation uses these artifacts and the independent
 acceptance rather than inventing the missing specification.
+
+**Roadmap.** Work is ordered as numbered versions, each version as
+milestones, each milestone as tasks. The feature's roadmap states the
+purpose of every version, the claim that every version-1 milestone proves
+and the reason for the chosen order. Every specified item belongs to a named
+milestone. Reorganizing the roadmap changes only the place of an item and
+who works on it; no plan, functionality or earlier work is discarded.
+
+**Complete planning.** Every category has its complete interface specified
+before any of it is implemented: every constructor, method, functor,
+universal construction, comparison and decision found in the surveyed
+systems and in Mathlib, each assigned to a milestone by a fixed rule. A task
+never plans, investigates, specifies or decides. Nothing is recorded as
+blocked: whatever a task needs is itself a task with an owner, and a need
+found during work becomes a task in the owning repository. A cross-repository
+prerequisite is a named milestone of the other repository whose tasks are
+already written. Core before leaves, limited scope, separate roles and
+permanent tests are fields of the plan and not only principles: every
+milestone names its claim and deliverable, and every task record names its
+role, paths, budget, prerequisites, test statements and acceptance
+command, so that work starts from the record alone. Decisions are taken from
+the specifications, issues and history of this repository, its companions
+and its predecessors lean-cas-dsl, sage-categories and research; none is
+returned to the owner.
+
+**Sizes.** A task is one commit by one role in one repository, at most 4
+hours of continuous work. A milestone is less than 48 hours summed over its
+tasks and ends in something a person can run and inspect, which is evidence
+for one stated claim about the design. The scope of a task does not grow while
+it is done. A task is checked by the commit tier, which compiles
+incrementally and runs the linter;
+the push tier runs when the last task of a repository milestone is
+committed, and a push happens then and at no other time. A tier that prints
+"No result" has produced no evidence.
+
+**Budgets.** Every task and every milestone has one number, its budget. The
+workflow records the time used. When the time used passes the budget of a
+task, the workflow hands the task back as too large and it is split into new
+tasks. When a milestone passes the sum of its tasks, the rest of the
+milestone is replanned. Budgets never grow. A milestone that ends within
+budget without its deliverable is recorded as stalled, not as done. Version
+1 has a total budget; work added to it moves other work to a later version.
+
+**Roles.** There are six roles: formalization, contract, test, leaf, core
+and integration. Each works in its own workspace, which contains only what
+the role may read and holds only the write credential of its own paths. The
+role of a commit is the role in the record of the task that it completes. The formalization role never sees
+the kernel. The leaf role sees the published contract interface and the audit
+of its own manifest, and never the kernel. The core role never sees leaf
+sources or the suite beyond the rows its task names. Roles meet only through
+published artefacts: registry rows, the contract interface, suite tags,
+manifests and reports. When a role cannot do its task from what it receives,
+the contract is defective: the role files a contract-defect report at the
+owner, and the report becomes a task. Reading another role's source is never
+the remedy. A review that a task requires is done by a reviewer separate from
+the author; where none is available, the acting agent uses its own review
+subagents, each given only the role's view.
+
+**Shared recipes.** The commit, push and CI tiers, with incremental
+compilation and linting for Lean, come from the shared quality-control
+repository. The justfile of this repository delegates to
+them and adds only what is specific to it. A wrong shared recipe is corrected
+there.
 
 ## Governance
 
@@ -734,4 +947,14 @@ semantic versioning and reconciling affected requirements. When the owner
 corrects an assumption, change the operative source documents and affected
 decisions; do not leave the correction in conversation.
 
-**Version**: 3.16.1 | **Ratified**: 2026-11-28 | **Last Amended**: 2026-12-17
+Owner direction is written into the constitution, the specifications or the
+agent instructions of the owning repository in operative form before work
+that depends on it starts. The register
+[owner-requirements.md](../../docs/owner-requirements.md) records the
+requirements, and the
+[traceability table](../../docs/owner-requirements-traceability.tsv) names the
+clause that states each one. A clause that no owner requirement, no rule of
+this constitution and no mathematical reason supports is corrected when
+found; who wrote it need not be established first.
+
+**Version**: 4.0.0 | **Ratified**: 2026-11-28 | **Last Amended**: 2026-12-24

@@ -7,11 +7,11 @@ Use the shared [Spec Kit workflow runbook](https://github.com/dzackgarza/ai/blob
 For a software assignment that the owner gives directly in this repository:
 
 1. Enroll each checkout one time with `git config speckit.nativeGit true`. Before a new run, fast-forward the shared `~/ai` checkout, as above.
-2. Run `speckit-flow assign dzackgarza/cas-dsl` in the checkout and follow the command that it returns ([single entry point](https://github.com/dzackgarza/ai/blob/main/spec-kit/workflows/README.md#single-entry-point)). It gives the first ready unit of the [task document](specs/001-categorical-research-language/tasks.md) in live itree order: `speckit-flow start --feature specs/001-categorical-research-language --tasks IDS dzackgarza/cas-dsl#2`, or `speckit-flow next RUN_ID` when a native run already owns that unit.
-3. No unit of the task document is ready while its title issue #2 has an open native blocker: `gh api repos/dzackgarza/cas-dsl/issues/2/dependencies/blocked_by` lists the blockers, and [Assignment and completion](specs/001-categorical-research-language/owner-tasks.md#assignment-and-completion) names the receiving feature that each blocker delivers. The command then returns the route of the first ready issue that owns no task document, such as the planning issue #28 or #29: the route of its sealed commission, `speckit-flow next` for its investigation run, or `speckit-flow start --workflow systemic-investigation`. With no such issue it returns a null command and the `skipped` reasons. None of these is a unit of the task document; the investigation of a planning issue is the separately authorized planner's work.
+2. Run `speckit-flow assign dzackgarza/cas-dsl` in the checkout and follow the command that it returns ([single entry point](https://github.com/dzackgarza/ai/blob/main/spec-kit/workflows/README.md#single-entry-point)). It gives the first ready unit of the [version-1 task document](specs/001-categorical-research-language/tasks.md) in live itree order: `speckit-flow start --feature specs/001-categorical-research-language --tasks IDS dzackgarza/cas-dsl#2`, or `speckit-flow next RUN_ID` when a native run already owns that unit.
+3. Versions 2 to 5 have their own features `specs/002-version-2` to `specs/005-version-5` with the same kind of task document. Their units become ready when their prerequisites, which are named in each task record, are complete. An issue that owns no task document, such as a planning issue, is the work of the separately authorized planner.
 4. Before the first edit of a unit, run `speckit-flow bind RUN_ID`. Every prerequisite outside the unit must be checked in the task document at `HEAD` ([native Git checkpoints](https://github.com/dzackgarza/ai/blob/main/spec-kit/workflows/README.md#native-git-checkpoints)).
-5. Implement only the tasks of the unit, within its `Paths`. Each external child of a task is delivered by its own implementer in its own repository, as the section below states; the unit consumes the published revision.
-6. At the unit boundary the run makes the commit and the push: stage only the paths of the unit and the checked boxes of its tasks, list the paths in `commit-paths.txt` and write `commit-message.txt` in the run directory, then record the result with `speckit-flow advance RUN_ID OCCURRENCE_ID RESULT` at the gate that `speckit-flow next RUN_ID` returns. Do not commit or push by hand.
+5. Implement only the tasks of the unit, within its `Paths`. The full text of a task is its record in `specs/<feature>/records/`, which the task document names. Work of another repository is a task there with its own agent, as the section below states; the unit consumes the published revision.
+6. A unit is one task and one commit. The run makes the commit at the unit boundary; it pushes when the committed task is the last task of its milestone. Stage only the paths of the unit and the checked boxes of its tasks, list the paths in `commit-paths.txt` and write `commit-message.txt` in the run directory, then record the result with `speckit-flow advance RUN_ID OCCURRENCE_ID RESULT` at the gate that `speckit-flow next RUN_ID` returns. Do not commit or push by hand.
 7. The owning issue holds the acceptance evidence, and the task document only task order and completion ([state owners](https://github.com/dzackgarza/ai/blob/main/spec-kit/workflows/README.md#resuming-an-assignment)). The preamble of the task document names the tasks whose owning issue is not its title issue.
 
 [workflow.md](specs/001-categorical-research-language/workflow.md) lists every unit in order with its scope, local prerequisites, requirements and focused check.
@@ -19,6 +19,8 @@ For a software assignment that the owner gives directly in this repository:
 ## Owner requirements
 
 [docs/owner-requirements.md](docs/owner-requirements.md) is the register of what the project owner requires of this repository and of lean-categories, lean-cas-dsl-leaf-contracts and lean-cas-dsl-leaves. Read it before you plan, specify or review work in any of the four. An owner requirement ranks above a specification clause, and a clause that contradicts one is corrected. A new owner requirement is recorded there first, paraphrased, under the next free number.
+
+Decisions come from what is written: the constitution, the specifications and records, the issues, and the history of this repository, its companions and its predecessors lean-cas-dsl, sage-categories and research. [HISTORY.md](HISTORY.md) says where to look. Find the decision there and record it with its source in the document that owns the subject. Do not send a decision, a question or a request for permission to the owner, and do not record work as blocked. If something is missing, it becomes a task in the repository that owns it.
 
 ## What this project builds
 
@@ -40,13 +42,14 @@ compositionally without extra leaf ports (constitution I–IV).
 
 Read the active feature's [specification](specs/001-categorical-research-language/spec.md),
 [literal DSL](specs/001-categorical-research-language/contracts/dsl.md),
-[category integration milestones](specs/001-categorical-research-language/category-versions.md),
+[category versions](specs/001-categorical-research-language/category-versions.md),
+[roadmap](specs/001-categorical-research-language/roadmap.md),
 [plan](specs/001-categorical-research-language/plan.md),
 [execution contract](specs/001-categorical-research-language/contracts/execution.md)
 and [tasks](specs/001-categorical-research-language/tasks.md).
 Follow [CONTRIBUTING.md](CONTRIBUTING.md).
 
-The normative DSL and acceptance-input work in T001 belongs to the separately authorized planner. Formal prerequisites remain tasks at their mathematical owners. Implementation workers consume the fixed approved task and method, and do not revise their own governing specification, plan, task ordering, or acceptance. A genuine defect in those artifacts returns to planning.
+The specification, the plan and the task records belong to the separately authorized planner; the acceptance statements belong to the test role. Formal prerequisites remain tasks at their mathematical owners. Implementation workers consume the fixed approved task and method, and do not revise their own governing specification, plan, task ordering, or acceptance. A genuine defect in those artifacts returns to planning.
 
 For specification and planning, the separately authorized planner derives the next category version backwards
 from the actual independent source questions and common-CAS construction
@@ -56,11 +59,50 @@ and actual formal and native sources. For architectural or prior-art
 research, read the [history and inherited decisions](HISTORY.md), then the
 relevant pinned predecessor sources. Compare all credible implementations
 before selecting one; preserve the decision and alternatives in the local
-research and reconcile the affected owner specifications and tasks.
+research and reconcile the affected owner specifications and tasks. Planning,
+specification and documentation work may read and use every repository of this
+account that it needs, without a further question; this applies to that work
+only, and the working copy of an implementing role stays limited as stated next.
 
-For implementation, follow the complete core task order (T160–T172, T179/T180 and T182–T184) first and the [public-API transport contract](specs/001-categorical-research-language/contracts/functorial-transport.md). Prove generic evaluation, constructor-producing object and arrow actions, composition and both extension directions with the minimal finite/pointed leaves. Every target-constructor input is an output of public APIs guaranteed on the source domain; no inheritance, remembered constructor packet or provenance-dependent capability is permitted. T172 must close before substantive downstream category work. Thereafter select only a task whose actual prerequisites are complete in the ordered finite, ordinary algebra, symbolic, formed and research frontiers.
+You work in one role: formalization, test, contract, leaf, core or
+integration ([roles](specs/001-categorical-research-language/architecture/roles.md)).
+Your working copy contains what the role may read. Do not fetch, clone or read
+anything else of this project. The core role does not read the tests, the leaf
+sources or the formal proofs; the test role does not read the kernel; the leaf
+role reads the published contract and the task records of its category. The
+role of a commit is the line `Role:` in the record of the task that it
+completes; the message needs no extra line for it.
 
-For every external prerequisite, use [owner-tasks.md](specs/001-categorical-research-language/owner-tasks.md) and its real receiving spec/task decomposition. The coordinator assigns a separate implementing worker in that repository; the cas-dsl worker consumes its published result and completes local integration acceptance. Do not turn a cross-repository task sentence into instructions for one worker to implement another owner's mathematics or bindings. Parent completion requires both deliveries.
+For implementation, take the next unfinished task of the current milestone in
+[tasks.md](specs/001-categorical-research-language/tasks.md). The
+[roadmap](specs/001-categorical-research-language/roadmap.md) gives the order of
+the milestones and the reason for each; the
+[public-API transport contract](specs/001-categorical-research-language/contracts/functorial-transport.md)
+governs every functor and every construction. The record of a task names its
+role, its budget, the files, the text to write and the acceptance command. Do
+exactly that task. No category of a later version is started before `v1.18`
+fixes the kernel, except as evidence that a record of version 1 names.
+
+Never edit, move or delete a file listed in `tests/sealed.sha256`. If a sealed
+statement is mathematically wrong, file a contract-defect report. Only a
+withdrawal row written by the test role, with a refutation in Lean, removes a
+statement from the count
+([tests](specs/001-categorical-research-language/architecture/tests.md)).
+
+If the task text and the files you were given are not enough (a missing row of
+the vocabulary, an operation whose statement is unclear, a wire form that
+cannot carry a value, a pair of routes without an answer), do not read the
+source of another role and do not write a workaround. File a contract-defect
+report in the repository that owns the missing piece. The report becomes a task
+there, placed before the task that needs it.
+
+A task has a budget in hours, and the elapsed time is measured. When the time
+passes the budget, stop and hand the task back as too large with a list of what
+remains; it is split into smaller tasks. A budget is never raised. Reviews that
+a task requires are run with review subagents that receive only what the role
+may read.
+
+For every prerequisite in another repository, use the formal or leaves milestone that the task record names; its tasks are already written there, and [owner-tasks.md](specs/001-categorical-research-language/owner-tasks.md) lists the milestones of all repositories. A separate agent works on them; the cas-dsl task uses the published result and completes the local acceptance. Do not turn a cross-repository task sentence into instructions for one agent to implement another owner's mathematics or bindings.
 
 Use existing CAS calls and retain the actual native results and maps. Grow
 the common Lean runtime and public contract with these real category
@@ -70,9 +112,18 @@ session once the checked path works.
 Use the current shared Lean/Mathlib closure and work directly on main. Follow
 the native Spec Kit implement/converge workflow and
 [Frontier Simplify extension](.specify/extensions/frontier-simplify/extension.yml),
-including the constitution's review cadence. The
-[roadmap](https://github.com/dzackgarza/cas-dsl/issues/1) preserves the complete
-delivery requirements.
+including the constitution's review cadence.
+[Issue 1](https://github.com/dzackgarza/cas-dsl/issues/1) is kept as history; the
+roadmap file is the order of work.
+
+## Rules that hold in every task
+
+- A claim of a leaf is never evidence. Evidence is a sealed test that passed.
+- No request is sent to a leaf outside its claims. A refusal in an uncovered
+  region is decided before any leaf process starts.
+- A pair of parallel routes has one of three answers: an invertible 2-cell, a
+  preferred route, or two named functors. Nothing else merges two routes.
+- The answer "No result" of a check is not a pass.
 
 ## Shared contribution review
 

@@ -1,0 +1,380 @@
+"""Tests of plan_versions.py and plan_records.py on a small catalogue and small record files."""
+from __future__ import annotations
+
+import re
+from pathlib import Path
+
+import pytest
+
+import check_plan
+import plan_records
+import plan_versions as pv
+
+SETS = """# 001-sets: Sets
+group: sets
+objects: sets
+morphisms: maps
+forgets-to: none
+parallel-routes: none
+
+### 001.map: a map
+kind: constructor
+statement: every function X → Y is a map
+origin: native
+compute: a table of values
+engines: GAP: MappingByFunction; Sage: SetMorphism
+formal: Mathlib:x
+needs:
+test: the map {0,1} → {0} is constant; not: it is injective
+
+### 001.compose: composition
+kind: functor
+statement: g ∘ f
+origin: native
+compute: not computable in general
+engines: none
+formal: Mathlib:x
+needs: 001.map
+test: id ∘ f = f; not: f ∘ f = f
+"""
+
+GROUPS = """# groups: Groups
+group: groups
+objects: groups
+morphisms: homomorphisms
+forgets-to: 001-sets
+parallel-routes: none
+
+### groups.group: a group
+kind: universal
+statement: a set with an associative multiplication, a unit and inverses
+origin: native
+compute: a multiplication table
+engines: none
+formal: Mathlib:Group
+needs: 001.map
+test: ℤ/2 has 2 elements; not: ℤ/2 has 3 elements
+
+### groups.square: the square of an element
+kind: map
+statement: x ↦ x²
+origin: derived groups.group 001.compose
+compute: through the multiplication
+engines: none
+formal: none
+needs: groups.group
+test: the square of 1 in ℤ/2 is 0; not: it is 1
+"""
+
+ACTIONS = """# actions: Group actions
+group: groups
+
+### actions.action: an action
+kind: constructor
+statement: a homomorphism G → Aut(X)
+origin: native
+compute: a table
+engines: Magma: GSet; Oscar.jl: gset
+formal: Mathlib:MulAction
+needs: groups.group
+test: ℤ/2 acts on {0,1} by the swap; not: the action is trivial
+"""
+
+RULES = """pattern\tscope
+001.map\tv1.4
+001.*\tV2-SETS
+actions.*\tV2-SETS
+*\tV2-GRP
+"""
+
+SCOPES = """order\tscope\tversion\tkind\tarea\ttitle\tcategories
+1\tV2-M00\t2\trecords\t\tRecorded conventions\t
+2\tV2-SETS\t2\tcatalogue\tSets\tSets\t001
+3\tV2-GRP\t2\tcatalogue\tAlgebra\tGroups\tgroups
+4\tV3-SYM\t3\trecords\t\tSymbolic recovery\t
+"""
+
+CATEGORIES = "category\tcatalogue id\tmodule\n001-sets\tcat.sets\tSets\n"
+
+FIELDS = "Deliverable: a table that can be opened\nInspect: open the table\nAcceptance: just test-push\n"
+
+
+def record(identifier: str, title: str, role: str = "integration", budget: str = "2h", needs: str = "none", more: str = "") -> str:
+    return (f"## {identifier}: {title}\nRole: {role}\nAgent: weaker\nBudget: {budget}\nPrerequisites: {needs}\n"
+            f"Paths: docs/{{a,b}}.md, README.md\nRequirements: none\n{more}\n### Write\nText.\n### Accept\n`just test-commit` exits 0.\n\n")
+
+
+@pytest.fixture
+def trees(tmp_path: Path) -> Path:
+    """The repository trees of a small plan."""
+    def write(path: str, text: str) -> None:
+        target = tmp_path / path
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_text(text, encoding="utf-8")
+
+    items = "lean-categories/specs/012-category-interfaces/items/"
+    write(items + "001-sets.md", SETS)
+    write(items + "groups.md", GROUPS)
+    write(items + "actions.md", ACTIONS)
+    plan = f"cas-dsl/{pv.PLAN}/"
+    write(plan + "allocation-rules.tsv", RULES)
+    write(plan + "scopes.tsv", SCOPES)
+    write(plan + "categories.tsv", CATEGORIES)
+    rows = [("cas-dsl", "001-categorical-research-language", 2), ("lean-categories", "013-obligations-and-routes", 13),
+            ("lean-categories", "010-api", 264)]
+    rows += [(repo, pv.version_feature(repo, version), 100 * version + n if version < 3 else 0)
+             for n, repo in enumerate(pv.FIRST_FEATURE) for version in pv.VERSIONS]
+    write(plan + "issues.tsv", "repository\tfeature\tissue\tname\n"
+          + "".join(f"{repo}\t{feature}\t{issue}\tName of {feature}\n" for repo, feature, issue in rows))
+    write("cas-dsl/specs/001-categorical-research-language/records/v1.19.md",
+          f"# Milestone v1.19: Last\n{FIELDS}\n" + record("T353", "Release version 1", more=(
+              "Formal milestone: lean-categories 013 v1.4\nLeaves milestone: lean-cas-dsl-leaves published at 1234567\n")))
+    write("lean-categories/specs/010-api/records/v1.4.md",
+          f"# Milestone v1.4: Maps\n{FIELDS}\n" + record("T011", "Publish maps", "formalization", more="Catalogue items: 001.map\n"))
+    write("lean-categories/specs/013-obligations-and-routes/records/v1.4.md",
+          f"# Milestone v1.4: Routes\n{FIELDS}\n" + record("T007", "Print the routes", "formalization"))
+    write("cas-dsl/specs/002-version-2/records/V2-M00.md",
+          f"# Milestone {{V2-M00.1}}: Conventions\n{FIELDS}\n" + record("T188", "Record one convention", needs="v1.19")
+          + f"# Milestone {{V2-M00.2}}: Timings\n{FIELDS}\n" + record("T189", "Record timings before {V2-SETS}", needs="T188"))
+    write("cas-dsl/specs/002-version-2/records/closing-tasks.md",
+          record("T004", "Close version 1 of sets", more="Category: 001-sets\n")
+          + record("T005", "Test version 1 of groups", "test", needs="T004", more="Category: groups\n"))
+    write("cas-dsl/specs/003-version-3/records/V3-SYM.md",
+          f"# Milestone {{V3-SYM.1}}: Roots\n{FIELDS}\n" + record("T077", "Recover the roots", needs="T004, lean-categories {V2-GRP}"))
+    write("cas-dsl/specs/001-categorical-research-language/roadmap.md", "{V2-M00} to {V2-GRP}; {V2-M00}; {V3-SYM}\n")
+    return tmp_path
+
+
+def generate(trees: Path, *more: str) -> int:
+    return pv.main(["generate", "--repos", str(trees), *more])
+
+
+def document(trees: Path, repo: str, feature: str) -> check_plan.Document:
+    path = trees / repo / "specs" / feature / "tasks.md"
+    found = check_plan.parse_document(path.read_text(encoding="utf-8"), repo, feature)
+    assert found.errors == []
+    return found
+
+
+def task(found: check_plan.Document, start: str) -> check_plan.Task:
+    return next(entry for entry in found.tasks if entry.description.startswith(start))
+
+
+def test_items_move_behind_their_needs(trees):
+    inputs = pv.read_inputs(trees / "cas-dsl" / pv.PLAN, trees / "lean-categories/specs/012-category-interfaces/items")
+    home, final = pv.allocate(inputs)
+    assert home["001.map"] == final["001.map"] == "v1.4"
+    assert (home["actions.action"], final["actions.action"]) == ("V2-SETS", "V2-GRP")
+    runs = pv.order_items(inputs, inputs.scopes["V2-GRP"], [i for i in inputs.items if final[i] == "V2-GRP"])
+    assert runs == [("groups", ["groups.group", "groups.square"]), ("actions", ["actions.action"])]
+
+
+def test_mutual_needs_cut_a_category(trees):
+    items = {name: {"category": name.split(".")[0], "origin": "native"} for name in ("a.1", "a.2", "b.1", "b.2")}
+    needs = {"a.1": [], "a.2": ["b.1"], "b.1": ["a.1"], "b.2": ["a.2"]}
+    inputs = pv.Inputs(items, {}, needs, [], {}, {}, plan_records.Issues({}))
+    scope = pv.Scope("V2-X", 2, 1, "catalogue", "Sets", "", [])
+    order = [name for _, names in pv.order_items(inputs, scope, list(items)) for name in names]
+    assert sorted(order) == sorted(items)
+    assert all(order.index(provider) < order.index(user) for user, found in needs.items() for provider in found)
+
+
+def test_packing_rounds_up_and_respects_the_limit():
+    tasks = pv.pack([(str(n), 30) for n in range(5)], pv.FORMAL_LIMIT, pv.CATEGORY_ROW)
+    assert tasks == [(["0", "1"], 100), (["2", "3", "4"], 90)]
+    assert pv.pack([("a", 16)], pv.TEST_LIMIT) == [(["a"], 20)]
+
+
+def test_generated_documents_form_one_valid_plan(trees):
+    assert generate(trees) == 0
+    for repo in ("cas-dsl", "lean-categories"):
+        assert pv.main(["render", "--repo-root", str(trees / repo)]) == 0
+    repos = {repo: trees / repo for repo in pv.FIRST_FEATURE}
+    findings, _, _ = check_plan.check(repos, trees / "lean-categories/specs/012-category-interfaces/items")
+    ignored = ("occurs 0 times", "issue number is unknown", "v1.19 does not exist", "catalogue 001-sets", "spec.md is missing")
+    assert [line for line in findings if not any(text in line for text in ignored)] == []
+
+
+def test_numbers_and_sections(trees):
+    generate(trees)
+    cas = document(trees, "cas-dsl", "002-version-2")
+    assert list(cas.milestones) == ["v2.1", "v2.2", "v2.3a", "v2.3b", "v2.4a", "v2.4b"]
+    assert list(document(trees, "lean-categories", "015-version-2").milestones) == ["v2.3", "v2.4"]
+    # Composition is not computable, so the first part has no native work.
+    assert list(document(trees, "lean-cas-dsl-leaves", "094-version-2").milestones) == ["v2.4"]
+    assert list(document(trees, "cas-dsl", "003-version-3").milestones) == ["v3.1"]
+    rows = (trees / "cas-dsl" / pv.PLAN / "milestones.tsv").read_text(encoding="utf-8").splitlines()
+    assert [row.split("\t")[0] for row in rows[1:]] == ["v2.1", "v2.2", "v2.3", "v2.4", "v3.1"]
+
+
+def test_prerequisites(trees):
+    generate(trees)
+    formal = document(trees, "lean-categories", "015-version-2")
+    assert task(formal, "Formalize Sets").prerequisites == ["dzackgarza/lean-categories#264:T011"]
+    actions = task(formal, "Formalize Group actions")
+    assert actions.prerequisites == [task(formal, "Formalize Groups").id]
+    cas = document(trees, "cas-dsl", "002-version-2")
+    sealed = task(cas, "Seal the statements of Group actions")
+    pin = task(cas, "Set the formal revision to milestone v2.4")
+    assert sealed.prerequisites == [f"dzackgarza/lean-categories#201:{actions.id}", pin.id]
+    leaves = document(trees, "lean-cas-dsl-leaves", "094-version-2")
+    contract = document(trees, "lean-cas-dsl-leaf-contracts", "006-version-2")
+    leaf = task(leaves, "Implement Group actions")
+    published = task(contract, "Publish the obligations of Group actions")
+    contract_pin = task(leaves, "Set the contract revision to milestone v2.4")
+    assert contract_pin.prerequisites == [f"dzackgarza/lean-cas-dsl-leaf-contracts#202:{published.id}"]
+    assert leaf.prerequisites == [contract_pin.id, f"dzackgarza/cas-dsl#200:{sealed.id}"]
+    release = cas.tasks[-1]
+    assert release.description.startswith("Release version 2.")
+    # The hand-written tasks before the first generated part come before its revision, not only before the release.
+    assert "T189" in task(cas, "Set the formal revision to milestone v2.3").prerequisites
+    assert "T189" not in pin.prerequisites
+
+
+def test_registry_rows(trees):
+    def row(**changes: str) -> str:
+        return pv.registry_row({"kind": "map", "origin": "native", "compute": "a table", "engines": "none", **changes})
+    assert row() == "obligation"
+    assert row(origin="derived a.b") == row(origin="derived a.b", kind="theorem") == "derivation"
+    assert row(kind="theorem") == "theorem" and row(kind="cell") == "cell"
+    assert row(kind="theorem", engines="GAP: Size") == "obligation"
+    assert row(kind="functor", compute="forget the unit") == "functor"
+    assert row(kind="functor", compute="not computable in general") == "abstract"
+    generate(trees)
+    formal = document(trees, "lean-categories", "015-version-2")
+    assert "`001.compose` (functor, not computable)" in task(formal, "Formalize Sets").description
+    assert "`groups.square` (map, derived)" in task(formal, "Formalize Groups").description
+
+
+def test_names_and_value_forms(trees):
+    plan = trees / "cas-dsl" / pv.PLAN
+    (plan / "surface-names.tsv").write_text("item\tname\ngroups.square\tx.square()\n", encoding="utf-8")
+    (plan / "value-forms.tsv").write_text("item\tform\ngroups.square\ta pair\n", encoding="utf-8")
+    generate(trees)
+    assert "`groups.square` (map, derived; name `x.square()`)" in task(
+        document(trees, "lean-categories", "015-version-2"), "Formalize Groups").description
+    assert "`groups.square` (name `x.square()`)" in task(
+        document(trees, "cas-dsl", "002-version-2"), "Seal the statements of Groups").description
+    published = task(document(trees, "lean-cas-dsl-leaf-contracts", "006-version-2"), "Publish the obligations of Groups")
+    assert "`groups.square` (derived; form: a pair)" in published.description and "tests/scenarios/forms/**" in published.paths
+    assert "tests/scenarios/laws/**" in published.paths
+    (plan / "value-forms.tsv").write_text("item\tform\ngroups.cube\ta pair\n", encoding="utf-8")
+    with pytest.raises(SystemExit, match="value-forms.tsv: no such item: groups.cube"):
+        generate(trees, "--force")
+
+
+def test_closing_tasks_keep_their_id_and_stand_in_their_category(trees):
+    generate(trees)
+    cas = document(trees, "cas-dsl", "002-version-2")
+    placed = {entry.id: entry.milestone for entry in cas.tasks}
+    assert (placed["T004"], placed["T005"]) == ("v2.3b", "v2.4a")
+    closing = next(entry for entry in cas.tasks if entry.id == "T004")
+    assert closing.prerequisites == [task(cas, "Integrate Sets").id]
+    assert "Formal milestone: lean-categories 015 v2.3; Leaves milestone: lean-cas-dsl-leaves 092 v1.19." in closing.description
+
+
+def test_engine_choice():
+    assert pv.engine_choice({"engines": "GAP: Size; Sage: cardinality (https://x.y/z); PARI: znlog"})[:2] == ("Sage", "sage")
+    assert pv.engine_choice({"engines": "Magma: GSet; Oscar.jl: gset"}) == ("Oscar.jl", "oscar", "gset")
+    assert pv.engine_choice({"engines": "Magma: GSet"}) == ("", "python", "")
+    assert pv.engine_choice({"engines": "none"}) == ("", "python", "")
+
+
+@pytest.mark.parametrize("name, expected", [
+    ("(R,S)-bimodules over rings R, S (chosen)", "(R,S)-bimodules over rings R"),
+    ("jordan algebras: special (and exceptional)", "Jordan algebras"),
+    ("skew (Ore) polynomial rings A[x;σ,δ] and modules", "Skew polynomial rings A[x;σ,δ] and modules"),
+])
+def test_short_names(name, expected):
+    assert pv.short_name(name) == expected
+
+
+def test_parts_stay_below_the_limit(trees):
+    inputs = pv.read_inputs(trees / "cas-dsl" / pv.PLAN, trees / "lean-categories/specs/012-category-interfaces/items")
+    names = [f"big.i{n}" for n in range(60)]
+    inputs.items.update({name: {**inputs.items["groups.group"], "category": "big"} for name in names})
+    parts = pv.cut_into_parts(inputs, inputs.scopes["V2-GRP"], [("groups", ["groups.group"]), ("big", names)], {}, set(), {2: 400}, True)
+    assert [name for part in parts for name in part.items()] == ["groups.group", *names]
+    assert len(parts) > 2 and all(pv.part_units(inputs, part) <= pv.PART_LIMIT for part in parts)
+    assert [part.release for part in parts] == [False] * (len(parts) - 1) + [True]
+
+
+def test_labels_are_replaced_everywhere(trees):
+    generate(trees)
+    records = (trees / "cas-dsl/specs/003-version-3/records/V3-SYM.md").read_text(encoding="utf-8")
+    assert records.startswith("# Milestone v3.1: Roots") and "lean-categories v2.4" in records
+    assert "before v2.3" in (trees / "cas-dsl/specs/002-version-2/records/V2-M00.md").read_text(encoding="utf-8")
+    assert (trees / "cas-dsl/specs/001-categorical-research-language/roadmap.md").read_text(encoding="utf-8") == "v2.1 to v2.4; v2.1–v2.2; v3.1\n"
+    for path in trees.rglob("*.md"):
+        assert not re.search(r"\{V\d-", path.read_text(encoding="utf-8")), path
+
+
+def test_check_is_quiet_after_generate_and_finds_a_change(trees, capsys):
+    generate(trees)
+    assert pv.main(["check", "--repos", str(trees)]) == 0
+    path = trees / "lean-categories/specs/015-version-2/tasks.md"
+    text = path.read_text(encoding="utf-8")
+    path.write_text(text.replace("- [ ] T20001", "- [x] T20001").replace("Output of the acceptance", "The output of the", 1), encoding="utf-8")
+    assert pv.main(["check", "--repos", str(trees)]) == 0
+    path.write_text(text.replace("Budget: 1.75h", "Budget: 1.5h", 1), encoding="utf-8")
+    capsys.readouterr()
+    assert pv.main(["check", "--repos", str(trees)]) == 1
+    assert "task T20001 differs" in capsys.readouterr().out
+
+
+def test_generate_is_deterministic_and_refuses_a_document_in_use(trees):
+    generate(trees)
+    path = trees / "lean-categories/specs/015-version-2/tasks.md"
+    first = path.read_text(encoding="utf-8")
+    assert generate(trees) == 0 and path.read_text(encoding="utf-8") == first
+    path.write_text(first.replace("- [ ] T20001", "- [x] T20001"), encoding="utf-8")
+    assert generate(trees) == 2
+    assert "- [x] T20001" in path.read_text(encoding="utf-8")
+
+
+def test_render_keeps_boxes_and_evidence(trees):
+    root = trees / "lean-categories"
+    pv.main(["render", "--repo-root", str(root)])
+    path = root / "specs/010-api/tasks.md"
+    text = path.read_text(encoding="utf-8").replace("- [ ] T011", "- [x] T011")
+    text = re.sub(r"(?m)^    evidence = .*$", '    evidence = {"resolved": [{"kind": "commit", "sha": "abc"}]}', text)
+    path.write_text(text, encoding="utf-8")
+    pv.main(["render", "--repo-root", str(root)])
+    assert path.read_text(encoding="utf-8") == text
+
+
+def test_extra_formal_milestones_stand_before_the_parts_of_a_scope(trees):
+    path = trees / "lean-categories/specs/010-api/records/extra.md"
+    path.write_text(f"# Milestone {{V2-GRP.F1}}: Quotients\n{FIELDS}\n" + record("T020", "Publish quotients", "formalization"), encoding="utf-8")
+    generate(trees)
+    assert path.read_text(encoding="utf-8").startswith("# Milestone v2.4: Quotients")
+    assert "v2.5a" in document(trees, "cas-dsl", "002-version-2").milestones
+
+
+def test_missing_milestone_is_an_error_unless_partial(trees, capsys):
+    (trees / "cas-dsl/specs/001-categorical-research-language/records/v1.19.md").unlink()
+    assert generate(trees) == 2
+    assert "v1.19: no such milestone" in capsys.readouterr().err
+    assert generate(trees, "--partial") == 0
+
+
+@pytest.mark.parametrize("change, message", [
+    (("Role: integration", "Role: painter"), "unknown role"),
+    (("Budget: 2h", "Budget: 5h"), "has the budget"),
+    (("### Accept", "### Done"), "no `### Accept` text"),
+    (("Inspect: open the table\n", ""), "lacks Inspect"),
+])
+def test_malformed_records(change, message):
+    text = f"# Milestone v1.2: M\n{FIELDS}\n" + record("T001", "Do it")
+    with pytest.raises(plan_records.RecordError, match=re.escape(message)):
+        plan_records.parse_records(text.replace(*change), "x.md")
+
+
+def test_record_fields():
+    text = f"# Milestone v1.2: M\n{FIELDS}\n" + record("T001", "Do it") + "```\n# Milestone in a fence\n## T002: no task\n```\n"
+    (milestone,), loose = plan_records.parse_records(text, "x.md")
+    assert loose == [] and [entry.id for entry in milestone.tasks] == ["T001"]
+    index = plan_records.Index(plan_records.Issues({("cas-dsl", "001-x"): (2, "x")}))
+    planned = plan_records.planned_task(milestone.tasks[0], index, "cas-dsl", "001-x")
+    assert planned.paths == ["docs/a.md", "docs/b.md", "README.md"]
+    assert plan_records.split_list("a (b, c), `d`") == ["a (b, c)", "d"] and plan_records.split_list("none, infrastructure") == []
