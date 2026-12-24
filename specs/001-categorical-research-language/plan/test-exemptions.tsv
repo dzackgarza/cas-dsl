@@ -1,0 +1,12 @@
+task	rule	reason
+lean-cas-dsl-leaf-contracts 002 T020	pin	the package does not compile with the new toolchain at the old revision of lean-categories
+lean-cas-dsl-leaves 089 T010	pin	creates contract.pin together with the program that reads it
+lean-cas-dsl-leaves 089 T013	pin	the old backend is refused by the new binding, so the pin and the backend change in one commit
+cas-dsl 001 T197	pin	adds the first dependency and the first library; there is no earlier revision
+cas-dsl 001 T203	pin	the old kernel does not compile with the new toolchain, and the new protocol refuses its requests
+cas-dsl 001 T312	pin	the old kernel cannot read the manifest format of the new revision of the leaves
+cas-dsl 003 T173	pin	adds the worker library that the new file of the same commit imports
+lean-cas-dsl-leaves 000 T001	test	runs the tests of the leaves and computes no value of an obligation
+lean-cas-dsl-leaves 000 T002	test	calls the tests before a commit and computes no value of an obligation
+lean-cas-dsl-leaves 089 T010	test	checks the sources of the leaves and computes no value of an obligation
+lean-cas-dsl-leaves 089 T009	test	its statements are fixed in its record as the file tests/conformance/cardinality.json, because no kernel runs the suite before it

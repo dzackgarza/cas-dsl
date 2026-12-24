@@ -10,7 +10,7 @@ U(R)^n \xrightarrow{\sim} U(M),\qquad (r_i)\longmapsto\sum_i r_i b_i
 $$
 transports a chosen set-product enumeration to the module. Define the product traversal once in Sets; modules and lattices use it through their actual mathematical structure. Likewise a ring product uses the underlying set product and componentwise ring operations, and a subgroup or stabilizer of a lattice isometry group should already be usable as a subgroup. The leaves should not implement new equality, composition, projection, enumeration, cardinality or generic universal-construction machinery for every stronger category. [Mathematical ownership](HISTORY.md#mathematical-ownership) gives the precise examples and hypotheses.
 
-This was an explicit design requirement on May 18, not a retrospective example. The [original Spec Core implementation](https://github.com/dzackgarza/research/blob/2b8a3e9ec5daccd543c5c3c56cc8dee4154b0634/category_specs/modules/free_module_witnesses.py) records the intended $\mathbb Z^2$ enumeration as a missing set-product obligation. It constructs a report about the Cartesian power, not the module together with its executable basis comparison. The same problem persisted into the [August 20 preamble](https://github.com/dzackgarza/research/commit/83b25ed40398ad85c183865923457595a4148231): a free integral module still lacked its chosen enumeration, so the repair computed cardinality on the module and forwarded it to formed modules. This is exactly the direction of implementation the original requirement sought to eliminate. For a concrete native failure, [Sage's free-module iterator](https://github.com/sagemath/sage/blob/10.9/src/sage/modules/free_module.py#L2489-L2594) uses integer coefficient tuples for an infinite enumerated ring and cannot generally exhaust a rational vector space, although the rational-field and fair Cartesian-product iterators already exist. The intended remedy is not another module-local iterator.
+This is an original design requirement, not a retrospective example. The [original Spec Core implementation](https://github.com/dzackgarza/research/blob/2b8a3e9ec5daccd543c5c3c56cc8dee4154b0634/category_specs/modules/free_module_witnesses.py) records the intended $\mathbb Z^2$ enumeration as a missing set-product obligation. It constructs a report about the Cartesian power, not the module together with its executable basis comparison. The same problem persisted into the [August 20 preamble](https://github.com/dzackgarza/research/commit/83b25ed40398ad85c183865923457595a4148231): a free integral module still lacked its chosen enumeration, so the repair computed cardinality on the module and forwarded it to formed modules. This is exactly the direction of implementation the original requirement sought to eliminate. For a concrete native failure, [Sage's free-module iterator](https://github.com/sagemath/sage/blob/10.9/src/sage/modules/free_module.py#L2489-L2594) does not enumerate $\mathbb Q^2$: $\mathbb Q$ is iterable but is not declared an infinite enumerated set, so the iterator uses the traversal meant for a finite scalar ring, which never leaves the first coordinate and never reaches $(0,1)$. A fair traversal of the Cartesian product of two enumerated sets already exists in the same library, in the category of sets. [The exact branches](HISTORY.md#enumeration-and-representation) are recorded in the history. The intended remedy is not another module-local iterator.
 
 The issue also concerns maps, not just object methods. If a Smith normal form computation gives $UAV=D$, the diagonal quotient has the same isomorphism type as $\operatorname{coker}(A)$, but the quotient map from the original codomain is $\pi_D U$. Discarding that map loses the data needed for subsequent induced morphisms. The [July quotient failure and repair](https://github.com/dzackgarza/research/commit/bbcafc1b8aadae87a6f2ecdb3fa35fb66f29fe0f) arose precisely because a lattice's actual relation inclusion was replaced by an ambient-coordinate test. Similarly, the [September Hom repair](https://github.com/dzackgarza/research/commit/9dd1cca6fb36c0690e09b567c2968c4d787d2e18) found that a second generic Hom family returned module maps when algebra maps were required. Neither a shared native representation nor an inherited method name establishes the correct mathematical construction. The [primary-source history](docs/history-evidence.md#part-xiv--the-original-mathematical-requirements-recovered-from-primary-conversations) traces these requirements from their original research problems through the successive attempted implementations.
 
@@ -28,7 +28,7 @@ The response is **one independent mathematical authority and one common interpre
 
 The independent author of the mathematics defines the interface in lean-categories. An independent acceptance author writes fixed mathematical DSL assertions against that interface, with independently established expected answers. The kernel interprets the checked mathematics and retains selected objects, maps and comparisons. Native category implementations supply only the stipulated computations, primarily by wiring existing mathematical libraries to the public contract. They cannot redefine the mathematics, introduce a special case for a transported operation or modify acceptance to fit their code. A bad leaf can fail an independent test; its implementation cannot decide what the test means.
 
-The original September 29 owner instructions specify [zero leaf semantic authority](https://github.com/dzackgarza/lean-cas-dsl/blob/df43c82e939d3b5a54c9b1126abcaa2927c62e3f/specs/owner/intent-discussion.md#L1058-L1064) and [blind formalization, acceptance and implementation stages](https://github.com/dzackgarza/lean-cas-dsl/blob/df43c82e939d3b5a54c9b1126abcaa2927c62e3f/specs/owner/intent-discussion.md#L1367-L1373). The [technical history](HISTORY.md), [primary evidence](docs/history-evidence.md) and [source index](docs/history-index.md) document why this separation is required. The successor is under development; the [constitution](.specify/memory/constitution.md) governs the actual implementation.
+The specification of the predecessor requires [zero leaf semantic authority](https://github.com/dzackgarza/lean-cas-dsl/blob/df43c82e939d3b5a54c9b1126abcaa2927c62e3f/specs/owner/intent-discussion.md#L1058-L1064) and [blind formalization, acceptance and implementation stages](https://github.com/dzackgarza/lean-cas-dsl/blob/df43c82e939d3b5a54c9b1126abcaa2927c62e3f/specs/owner/intent-discussion.md#L1367-L1373). The [technical history](HISTORY.md), [primary evidence](docs/history-evidence.md) and [source index](docs/history-index.md) document why this separation is required. The successor is under development; the [constitution](.specify/memory/constitution.md) governs the actual implementation.
 
 ## Architecture
 
@@ -36,30 +36,41 @@ The original September 29 owner instructions specify [zero leaf semantic authori
 |---|---|
 | Definitions, laws, interfaces, comparisons and formal obligations | [lean-categories](https://github.com/dzackgarza/lean-categories) (Lean) |
 | Entire mathematical kernel: source reading, typed elaboration, route/realization selection, proof discharge, retained context | cas-dsl (Lean) |
-| Language-neutral manifest, invocation, data and failure protocol | [leaf contracts](https://github.com/dzackgarza/lean-cas-dsl-leaf-contracts) |
-| Category leaves (each implements one versioned category interface) | [leaves](https://github.com/dzackgarza/lean-cas-dsl-leaves), in any language |
+| Language-neutral obligations, regions, claims, invocation, data and failure protocol | [leaf contracts](https://github.com/dzackgarza/lean-cas-dsl-leaf-contracts) |
+| Category leaves (each claims, for named operations of one category, the regions on which it computes them) | [leaves](https://github.com/dzackgarza/lean-cas-dsl-leaves), in any language |
 | I/O, opaque handles and session mechanics | Lean using the existing CasContract transport |
 
 ## Adding a category implementation
 
-Read the accepted category interface from lean-categories and the corresponding
-public contract. Import the existing engine and the released contract binding.
-Connect the declared constructors, maps and operations to the native engine
-calls; register the category version. The shared binding handles invocation,
-data codecs and native-value lifetimes. The kernel supplies categorical
-selection and composition for all registered implementations.
+Read the obligations of the category in the published interface of the
+[leaf contracts](https://github.com/dzackgarza/lean-cas-dsl-leaf-contracts):
+each operation is a functor or a natural transformation on a named source
+category, with its laws and with the named subcategories, called regions, on
+which it may be claimed. Import the existing engine and the released contract
+binding, and connect the constructors, maps and operations that you provide to
+the native calls. Then state in the manifest one claim for each operation: the
+operation and the region on which your implementation works. A region on which
+work continues is marked as in progress. If the published page of the category
+shows two different routes to one target without an answer, the manifest also says
+which route is meant, or gives both their names. A leaf does not have to cover a
+whole category. The kernel computes what is covered, what is left and which sealed
+tests reach each claim from the manifests alone, without running a leaf, and
+refuses a request outside every claim before a leaf process starts.
 
 For example, use Sage's `Set(points)` and `S.cardinality()` to realize
 finite-set construction and cardinality. The leaf returns the declared data;
 the kernel retains the selected object and composes it with other categories.
+Such a leaf claims cardinality on the region of finite sets. The audit then
+lists infinite sets as unclaimed, and a statement about the cardinality of an
+infinite set is refused with that region as the reason.
 
 ## Development
 
-The immediate objective is to prove the common core and functorial transport through public APIs. For F:C→D, methods guaranteed on every admitted C object produce the typed inputs of public D constructors; the arrow action does the same for morphisms. Composition is ordinary application of these checked definitions. No class inheritance, saved constructor packet or remembered construction history supplies the result.
+Work is ordered by the [roadmap](specs/001-categorical-research-language/roadmap.md) in versions, milestones and tasks. A milestone ends in something that a person can run and read, with less than 48 hours of measured agent time. A task ends in one commit, with at most 4 hours.
 
-The ordered milestones are **checked interfaces → generic evaluator and minimal real leaves → constructor-producing object/arrow transport → fixed extension/substitution and mixed-engine trials → final-base freeze and independently chosen extensions**. The witness adjoins a disjoint point to finite sets, forgets selected points and constructs products with their actual maps. [T172](specs/001-categorical-research-language/tasks.md#core-transport-gate) is the required exit before broad category mathematics. A finite witness does not complete any broader category version.
+Version 1 has 19 milestones, `v1.1` to `v1.19`. It builds the kernel, the contract of operations, regions and claims, the sealed test suite with its protection, six separated roles and measured budgets, and it proves each of them on a small amount of mathematics: finite sets and maps, pointed sets, enumerated sets, $\mathbb Z^n$, $\mathbb Q^2$ and $\mathbb Z[x]$. Its central demonstration is the example above: $\mathbb Z^n$ is enumerated by the product traversal that belongs to sets, and the module leaf supplies only the comparison of vectors with coordinate tuples. Two audits close the version. In the first an agent tries to make a failing statement pass by changing the tests and must fail; in the second a less capable agent adds one small category, working in one role at a time, without a change to the kernel.
 
-After that exit, complete finite constructions, ordinary algebra and modules, symbolic recovery, formed/lattice mathematics and the original research delivery in dependency order. Their full acceptance is preserved. The [plan](specs/001-categorical-research-language/plan.md), [tasks](specs/001-categorical-research-language/tasks.md) and [actual receiving tasks](specs/001-categorical-research-language/owner-tasks.md) specify who implements each obligation. Cross-repository work has a separate implementer at its owner.
+Versions 2 to 5 add the specified categories in order of generality: ordinary categories; algebra, topology, geometry and the original corpus; forms, lattices and the research consumers; the remaining families, parity and closure. [Category versions](specs/001-categorical-research-language/category-versions.md) states their mathematics. The [architecture documents](specs/001-categorical-research-language/architecture/README.md) fix the mechanisms, the [plan](specs/001-categorical-research-language/plan.md) the governing order, and the [tasks](specs/001-categorical-research-language/tasks.md) every step with its acceptance command. Work in another repository has its own task and its own agent there.
 
 Implementation remains open. The [validation guide](specs/001-categorical-research-language/quickstart.md) distinguishes source checks, formal proof, real runtime acceptance and whole-product delivery.
 
@@ -67,13 +78,16 @@ Implementation remains open. The [validation guide](specs/001-categorical-resear
 
 [Constitution](.specify/memory/constitution.md) ·
 [Feature specification](specs/001-categorical-research-language/spec.md) ·
+[Roadmap](specs/001-categorical-research-language/roadmap.md) ·
 [Implementation plan](specs/001-categorical-research-language/plan.md) ·
+[Architecture](specs/001-categorical-research-language/architecture/README.md) ·
 [Execution contract](specs/001-categorical-research-language/contracts/execution.md) ·
 [Literal DSL](specs/001-categorical-research-language/contracts/dsl.md) ·
 [Tasks](specs/001-categorical-research-language/tasks.md) ·
 [Task-by-task workflow](specs/001-categorical-research-language/workflow.md) ·
-[Validation guide](specs/001-categorical-research-language/quickstart.md)
+[Validation guide](specs/001-categorical-research-language/quickstart.md) ·
+[Owner requirements](docs/owner-requirements.md) and [where each is realised](docs/owner-requirements-traceability.tsv)
 
 Each category has its own [specification and engine research](https://github.com/dzackgarza/lean-cas-dsl-leaves/tree/main/specs).
-The [complete category domains](specs/001-categorical-research-language/category-versions.md) follow the core transport gate. The original mathematical
+The [complete category domains](specs/001-categorical-research-language/category-versions.md) follow version 1. The original mathematical
 acceptance corpus remains unchanged.

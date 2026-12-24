@@ -9,7 +9,7 @@ current design research.
 
 ## Current core qualification decision
 
-The [transport contract](contracts/functorial-transport.md) makes the prior composition principle operational: public source APIs produce the typed inputs of public target constructors, on both objects and arrows, without inheritance or remembered constructor packets. The finite free-pointing/forget/product witness requires a nontrivial target map action and continued use of the result. The original cardinality regression is retained as additional acceptance. The full later category domains and original source obligations remain due after T172; earlier statements about broad category-first development are superseded in the operative plan and tasks, not used as an alternate order.
+The [transport contract](contracts/functorial-transport.md) makes the prior composition principle operational: public source APIs produce the typed inputs of public target constructors, on both objects and arrows, without inheritance or remembered constructor packets. The finite free-pointing/forget/product witness requires a nontrivial target map action and continued use of the result. The original cardinality regression is retained as additional acceptance. The full later category domains and original source obligations remain due in versions 2 to 5 of the [roadmap](roadmap.md).
 
 The formal implementation reuses Mathlib's [Pointed and typeToPointed declarations](https://github.com/leanprover-community/mathlib4/blob/9f5e3ee/Mathlib/CategoryTheory/Category/Pointed.lean), together with existing finite full-subcategory and product interfaces. [Formal feature010](https://github.com/dzackgarza/lean-categories/tree/ec1ca96e921ab09dd678e451b683c8420451768f/specs/010-public-api-functorial-transport) owns the actual finite restriction, constructor signatures, arrow actions, proofs and library comparisons. The native implementation uses the existing category research; the core adds no replacement finite algebra engine.
 
@@ -993,15 +993,19 @@ For the independent four-symbol control, e=(a b c) carries mark a to b. Each sta
 
 ### Decision
 
-First establish the public-API core and the minimal real transport witness specified by the complete core task order [T160–T172, T179/T180 and T182–T184](tasks.md#core-transport-gate). After that mandatory exit, use breadth-first mathematical growth with closed concrete interfaces, directed by the complete source requirements and spike recovery. A category implementation is a versioned supported domain
-of its actual interface, not a claim to implement every computation possible
-in the category. Start with small usable extents and maps, then connect a
-wide graph of concrete algebraic parents, maps, actions and outputs. Deepen
-each interface when another mathematical workload demands it. Retain the
-spike as a minimum mathematical recovery target, not as an architecture or
-as a list of special cases to implement.
+Version 1 of the [roadmap](roadmap.md) is a vertical slice: the kernel, the
+contract, the sealed tests and the separated roles are built and proved on the
+few categories that one demanding statement needs, the enumeration of ℤⁿ by the
+product traversal of sets. Versions 2 to 5 then grow the mathematics in order of
+generality, one category or one scope of a category at a time, directed by the
+complete source requirements and the recovery of the spike. A category
+implementation is a versioned supported domain of its interface, stated by
+claims on named regions; it does not claim every computation that is possible in
+the category. Later work deepens an interface when another mathematical workload
+needs it. The spike remains a minimum mathematical recovery target, not an
+architecture or a list of special cases to implement.
 
-There are three distinct strategies:
+Four strategies were compared:
 
 - Direct recovery of the spike gives a concrete independent target and favors
   existing CAS algorithms, but its original local operations and artificial
@@ -1018,8 +1022,18 @@ There are three distinct strategies:
   versions together until that workload works. This preserves both the
   foundational discipline and the spike's concrete target.
 
-The third is the selected strategy after T172. It does not authorize broad category work before the generic mechanism is proved. This is an engineering choice, not a theorem
-that category theory mandates one development order. The
+- A vertical slice through a few categories, chosen by one statement that needs
+  every mechanism (enumeration of ℤⁿ, where sets own the algorithm and modules
+  only the comparison), tests transport, partial claims, isolation and the
+  protection of tests before other work depends on them. It leaves every
+  category thin and yields little usable mathematics by itself.
+
+The fourth is the strategy of version 1, because the largest risk lies in the
+kernel, in transport and in the way an obligation reaches a leaf author, and only
+the slice tests these first. The third is the strategy of versions 2 to 5, when the
+kernel is fixed and the remaining risk is the volume of mathematics. This is an
+engineering choice, not a theorem that category theory
+mandates one development order. The
 [Sage category framework](https://doc.sagemath.org/html/en/reference/categories/sage/categories/primer.html)
 shows how generic operations on structured parents can be shared across
 existing implementations. [Catlab's categorical algebra interfaces](https://algebraicjulia.github.io/Catlab.jl/stable/apis/categorical_algebra/)

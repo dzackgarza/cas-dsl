@@ -1,30 +1,49 @@
 # Repository scripts
 
-- `check_version_links.py`: validates the 149 category-version links against
-  the committed derived `specs/001-categorical-research-language/formal-version-projection.json`
-  and, with `--formal-checkout`, against the exact pinned `lean-categories`
-  version authority, by running that owner's
-  `scripts/category_version_projection.py` (version sections and receiving-task
-  table in `downstream-owners.md`, rows projected from `api-obligations.md`);
-  it does not re-parse the owner's documents. `--write-projection` regenerates
-  the derived view;
-  `--self-test` runs retained negative controls.
-- `check_core_dependencies.py`: validates `core-dependencies.dot`, its
-  SVG rendering and task-prerequisite reachability, including retained
-  negative controls for a wrong dependency edge and a stale rendering.
-  The rendering records the SHA-256 of its DOT source, so the check does
-  not depend on the Graphviz version.
-- `check_task_document.py`: validates the itree records of
-  `specs/001-categorical-research-language/tasks.md` (LF line endings, record
-  layout with no other checkbox line, `order` equal to list position, unit
-  names that do not repeat, unit membership and `Paths`, local prerequisites
-  that exist and precede their consumer, and nonempty `requirements` that
-  `spec.md` defines) and the task-by-task view of `workflow.md` that it
-  derives from them, the version rows of `category-versions.md` and the task
-  sections of `quickstart.md`. `--write` regenerates the view; `--self-test`
-  runs retained negative controls for an empty and an undefined requirement,
-  a late prerequisite, a wrong order, a repeated unit, a stray checkbox line,
-  CRLF line endings and a stale view.
+- `check_version_links.py`: validates the 149 links from versions of categories
+  to their closing tasks. Each version heading `### T004 …` of
+  `specs/001-categorical-research-language/owner-tasks.md` has exactly one task
+  record with the same id in `specs/*/tasks.md`; no version is lost, repeated or
+  linked to another version. The versions are compared with the committed
+  projection `formal-version-projection.json` and, with `--formal-checkout`,
+  with the pinned `lean-categories` checkout, by running that owner's
+  `scripts/category_version_projection.py`; the owner's documents are not parsed
+  again. `--write-projection` regenerates the projection; `--self-test` runs the
+  negative controls.
+- `check_core_dependencies.py`: derives `core-dependencies.dot` and its SVG
+  rendering from the prerequisites in
+  `specs/001-categorical-research-language/tasks.md` and fails when a committed
+  copy differs. The rendering records the SHA-256 of its DOT source, so the
+  check does not depend on the Graphviz version. `--write` regenerates both and
+  needs Graphviz; `--check-svg` also checks the rendering; `--self-test` runs
+  the negative controls.
+- `check_task_document.py`: checks what cas-dsl requires of its task documents
+  `specs/*/tasks.md` in addition to `check_plan.py`: every task names a
+  requirement that its feature's `spec.md` or the requirements register defines,
+  every record section that a description names exists, and every version of
+  `owner-tasks.md` has its task. It derives the task-by-task view in
+  `specs/001-categorical-research-language/workflow.md`. `--write` regenerates
+  the view; `--self-test` runs the negative controls.
+- `check_requirements.py`: checks
+  `docs/owner-requirements-traceability.tsv` against the register
+  `docs/owner-requirements.md`. It fails when the table is missing, when an R, E
+  or A entry has no row or two rows, when a cited path, heading, clause or task
+  does not exist, and when a proposal is neither adopted nor rejected with a
+  reason. `--repo NAME=DIR`, repeated for each checkout, checks the citations of
+  the companion repositories too; without it they are counted as not checked.
+  `--self-test` runs the negative controls.
+- `check_plan.py`: parses the task documents of all repositories of the plan and
+  checks sizes, budgets, prerequisites and named milestones across them. The
+  table `VERSION_HOURS` has the fixed total budget of a version. The
+  options are in the head of the file; its tests are `test_check_plan.py`.
+- `plan_versions.py` and `plan_records.py`: generate the plan. `plan_versions.py
+  generate` derives the records of versions 2 to 5 from the catalogue of
+  lean-categories and `plan/allocation-rules.tsv`; `plan/surface-names.tsv`
+  gives the name that a user writes where it differs from the item, and
+  `plan/value-forms.tsv` lists the derived items whose input or output needs a
+  form of its own in the contract. The command `plan_versions.py
+  render` writes the task documents from the records. The tests are
+  `test_plan_versions.py`.
 - `sage_inventory_consolidate.py`: builds the T190 (#20) Sage functionality
   inventory in `data/sage-functionality/` by consolidating the existing
   enumerations (the lean-sage-port `sage-inventory index` output, the

@@ -2,12 +2,12 @@
 
 ## Boundary to freeze first
 
-The [public-API transport contract](functorial-transport.md) is normative. Mathematical transport evaluates source operations and target constructors; physical wire arguments and resource handles do not authorize inheritance, saved constructor packets or remembered provenance. The complete core tasks T160–T172, T179/T180, T182–T184 and their real receiving tasks precede broad category delivery.
+The [public-API transport contract](functorial-transport.md) is normative. Mathematical transport evaluates source operations and target constructors; physical wire arguments and resource handles do not authorize inheritance, saved constructor packets or remembered provenance. Version 1 of the [roadmap](../roadmap.md) precedes broad category delivery.
 
 Use the existing [leaf contract owner](https://github.com/dzackgarza/lean-cas-dsl-leaf-contracts),
-not a new VM or a duplicate protocol. A leaf implements one category or
-parameterized category family at a stated version of its declared interface.
-A registration addresses one primitive computational port of that leaf.
+not a new VM or a duplicate protocol. A leaf provides obligations of one
+category or parameterized category family on the regions that its claims name.
+A claim addresses one primitive computational port of that leaf.
 One executable can serve many category interfaces; a backend is not a category. The selected typed
 lean-categories catalogue gives every operation, input form, dependent
 argument/result signature, functor action and formal admission rule.
@@ -48,6 +48,67 @@ failure and close/restart. Pin the tested contract commit and compatible shared
 Lean/Mathlib tuple. Freeze the public data/protocol interface, not a permanently
 fixed list of categories. New declarations and leaf versions use that interface.
 No seals, separate approval service or bookkeeping gate.
+
+## Claims, residuals and dispatch
+
+The manifest of a leaf is a list of claims (obligation, region, class of maps,
+backend, value forms), marks for work in progress, uses of extensions, and answers
+for parallel routes that have no published answer, in the format that
+lean-cas-dsl-leaf-contracts publishes as `CasContract.Manifest`, version 3.
+[claims.md](claims.md) names the documents that own these rules; the
+[contract language](../architecture/contract-language.md) explains them. Where this
+document says *registration*, a claim is meant.
+
+1. At start the kernel reads the manifests and computes the residual of every
+   obligation from the formal registry, the manifests and the contract
+   vocabulary. It never reads the source of a leaf.
+2. The meaning of a statement is fixed first. Where an expression can be read along
+   two routes, the published answer applies, then the answer of the manifest. With
+   neither, or with an answer that gives both routes a name, an expression without
+   a name is refused as `semanticAmbiguity`
+   ([ambiguity.md](../architecture/ambiguity.md#5-what-the-kernel-does)). A
+   statement without a mathematical meaning is refused as `invalid` before the
+   leaf that would compute the value is started. If a hypothesis of an operation is
+   itself computed by a claimed obligation of kind `decision`, such as the
+   injectivity of a map, this decision is asked first, and its answer no gives
+   `invalid`.
+3. A request is dispatched only to a claim whose region contains the object or
+   the map of the request. A region is a property of objects with a class of maps:
+   a map is contained if its source and target have the property and the map
+   belongs to the class. Membership is established by a registered fact about
+   the form of the object, by evidence that the object carries, or by a decision
+   operation of the registry. A trial call never decides it.
+4. A request outside every claim is refused as `noImplementation` before a
+   process is started, with the obligation, the region and the mark if there is
+   one. If two claims contain it and no rule selects one, it is refused as
+   `ambiguousRealization`.
+5. A claim is a declaration. The kernel does not verify it and does not say that
+   it does. A wrong answer is found by the suite, which prints the claim as
+   failing.
+6. The only errors of a running statement are a failure of a claimed operation, a
+   reply that does not have its declared form, an unavailable process, and a
+   limit of time or memory; each names the claim. Everything else was known
+   before the statement ran.
+
+| Command | Prints | Exit status |
+| --- | --- | --- |
+| `cas-elaborator audit [--leaves FILE] [--category ID] [--claimed] [--states FILE]` | for every obligation of the published interface, claimed or not, and every region: unclaimed, in progress, claimed and failing, claimed and not reached by a test, or claimed with no counterexample in N tests; the answers of the manifest for parallel routes; and the share of the interface that is covered. `--claimed` leaves out the obligations that the manifest does not mention | 0 |
+| `cas-elaborator audit --strict` | the same | 1 when a claim is failing |
+| `cas-elaborator audit --require FILE` | the same, compared with the promised regions in FILE | 1 when a promised region is not covered or is failing |
+| `cas-elaborator gaps [--leaves FILE] [EXPR]` | the residual, of all obligations or of those that EXPR reaches | 0 |
+| `cas-elaborator routes FUNCTOR` | the pairs of parallel routes and their recorded answers | 0 |
+| `cas-elaborator route [--leaves FILE] FILE...` | for each `#explain_route` in the files the steps of the evaluation, with the functors, the definitions and the backend of each call | 1 when a file is refused |
+
+`just audit` runs the first with the same options. None of these commands starts
+a leaf; the test states come from the last recorded run of the suite. The commands
+that evaluate statements are `run`, with the options `--separate`, `--trace FILE`,
+`--states FILE` and `--summary`, `session` and, from version 3 on, `notebook`. Their
+input and output are defined in
+[kernel-conventions.md](../kernel-conventions.md#the-kernel-command).
+
+The kernel is developed and tested against the pinned revision of the leaves in
+built form. It starts the programs that the manifest names and uses nothing else of
+that repository.
 
 ## Category versions and mathematical interface composition
 
@@ -189,14 +250,13 @@ implementations, including actual output maps, without special dispatch
 for the originating representation. It does not
 reimplement transported or formally derived operations, inspect the category
 resolution machinery, or choose the mathematical domain from native
-storage. A handler receives the
+storage. A backend function receives the
 declared inputs (or resolves their supplied live handles), converts to
 native values when necessary, calls the existing routine and returns the
 complete declared result through the binding. Keep native results available
-for subsequent requests. Register the supported category version and its
-implemented ports together. Existing leaf code and compatible external
+for subsequent requests. State the claims with the ports they cover. Existing leaf code and compatible external
 providers are reused in the same way. Generic wire and lifecycle handling
-belongs to the reusable binding, not to each category handler.
+belongs to the reusable binding, not to each backend function of a category.
 
 For a concrete example, see the [Sets implementation specification](https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/c754eab63d4ffb783703c3be9e4fe86e844c1caa/specs/001-sets/spec.md)
 and its category-local engine research. Native API choices and data conversion
@@ -219,9 +279,11 @@ route and comparison APIs.
 Source elaboration subsequently supplies the same checked invocation and
 context; it does not duplicate dispatch or execution. Only Lean selects
 mathematical meanings, comparisons, proof procedures and the exact
-realization. An absent registration produces NoImplementation; unagreed
-mathematical routes produce AmbiguousRoute before dispatch. Multiple eligible
-realizations without a licensed selection produce implementation ambiguity.
+realization. A request in a residual is refused as `noImplementation`, two
+mathematical readings without a selection as `semanticAmbiguity`, and several
+eligible realizations without a licensed selection as `ambiguousRealization`,
+all before dispatch. The [outcomes](dsl.md#outcomes) are fixed in the language
+contract.
 
 A checked plan can contain binding, formal discharge, declared invocation,
 projection, abstraction with captures and assertion. Represent it with Lean
@@ -423,8 +485,10 @@ mathematical catalogue or a test of host equality.
 The kernel owner proves the following for the actual checked runtime,
 with theorem statements defined over its real reading, selection,
 invocation, evaluation and session transition definitions:
-1. **Semantic safety.** For fixed E, Γ and q, changing registered
-   providers or their arbitrary response traces (including absence,
+1. **Semantic safety.** The answers that a manifest gives for parallel
+   routes without a published answer are read before the evaluation and
+   belong to Γ, because they settle how q is read. For fixed E, Γ and q,
+   changing registered providers or their arbitrary response traces (including absence,
    wrong but well-shaped data, malformed replies and failure) cannot
    change the independently fixed reading, applicable mathematical
    domain or correct-result relation. Provider-dependent availability

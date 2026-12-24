@@ -1,0 +1,15 @@
+item	form
+001.number-sets	a rational number as a pair of a numerator and a denominator that is not zero, reduced or not; an exact real or complex number as a registered number or function applied to values of this kind, such as √ at 2; a malformed number has the denominator 0
+001.subset-by-predicate	a subset of a set X, finite or not, as X with a registered predicate on X, or as the image of a registered map into X; a malformed subset has a predicate on another set
+001.limit	a point of a product with an index set I, finite or not, as I with a registered family i ↦ x_i, x_i in X_i, and a projection as the product with an index; a malformed point has a family with another index set
+012.power	the operation (x, n) ↦ xⁿ of a monoid M as a map M × ℕ → M that can stand in the place of any map, with the pair as its argument; a malformed argument has a negative n
+013.homomorphism	a homomorphism with its source and target, and a composite g ∘ f with the group in the middle; in a malformed composite the target of f is not the source of g
+018.finite-sum	a finite sum as a finite index set I and a map I → A, written by its values or as a registered map; a malformed sum has a map with another source
+020.operations	the operations + and · of a ring R as maps R × R → R and − as a map R → R, which can stand in the place of any map; a malformed one names an operation that a ring does not have
+022.kahler-differentials	an element of Ω for the ring A[x_i, i ∈ I]/P over A as a function of finite support from I to the ring, i ↦ a_i, which stands for the sum of the a_i·dx_i; a malformed element has an index outside I
+028.span	the submodule that a family generates, as the module M with an index set X, finite or not, and a map X → M; it is never replaced by a list; a malformed span has a map into another module
+036.closed-points	a point x of a scheme X as the open affine set with the prime ideal of its ring that x stands for, with its residue field κ(x); the map Spec κ(x) → X can stand in the place of any map; a malformed point has an ideal of another ring; this is the last form of issue #14 of this repository, which is closed with links to all of them
+matrices-r.matrix	a matrix as finite index sets I and J, a ring R and the entries (i, j) ↦ a_ij, with I or J empty allowed; a malformed matrix has a row of another length
+polynomial-rings.degree	a degree as `none` for the zero polynomial and as `some` of a natural number, or of an integer for a weighted degree; a malformed degree is a number without `some`
+smooth-maps.integral	an integral as two real bounds and a registered real function; a malformed one has a function with another target
+smooth-maps.limit	a limit as a registered function f: A → ℝ and a point a that is a real number, +∞ or −∞; a malformed one has a function without this point in the closure of its source

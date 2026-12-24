@@ -10,7 +10,9 @@ The direct typed Lean session does not depend on parsing this syntax.
 
 ## First implementation boundary
 
-The [core transport contract](functorial-transport.md) fixes the initial finite free-pointing, forgetting, product and nonidentity-arrow questions. T161 has an independent acceptance author materialize their source using the syntax below before the affected implementation begins; T168 executes those same fixed questions through the public session. All broader source cases in this document remain required after T172 and their own prerequisites. This complete syntax contract does not authorize broad downstream mathematics before the core exit.
+The [core transport contract](functorial-transport.md) fixes the initial finite free-pointing, forgetting, product and nonidentity-arrow questions. The test role writes their source in the syntax below before the affected implementation begins; T168 executes those same fixed questions through the public session. Version 1 of the [roadmap](../roadmap.md) uses the forms marked *version 1* in the tables below. v2.18 parses every remaining form. All broader source cases in this document remain required in the version that owns their category.
+
+The language does not change with an implementation. Neither the formalization role nor the leaf role edits this document, and a new category adds names, never grammar.
 
 ## Source syntax
 
@@ -25,7 +27,11 @@ A cell/file is a sequence of the following statements. Parenthesized comma lists
 can be empty where the selected declaration admits zero arguments.
 
 ```ebnf
-item        = statement | "test" identifier string ":" statement ;
+file        = {item} ;
+item        = statement | test ;
+test        = "test" testName string ":" body ;
+testName    = identifier {"." identifier} ;
+body        = statement {statement} ;
 statement   = "let" identifier [":" expression] ":=" expression
             | identifier ":=" expression
             | "let" identifier ("in" | "∈") expression
@@ -34,26 +40,140 @@ statement   = "let" identifier [":" expression] ":=" expression
             | "context" "do" {item} "end"
             | "inspect" "assumptions" | "inspect" expression
             | "assert" ["implemented"] expression ["using" "(" expression ")"]
-            | "#capabilities" | "#capability_gaps" | "#canonical_maps"
+            | "#capabilities" | "#capability_gaps" [expression] | "#canonical_maps"
+            | "#audit" [identifier] | "#routes" expression
             | "#explain_route" expression | expression ;
 patterns    = pattern {"," pattern} ;
 pattern     = identifier | "(" patterns ")" ;
-arguments   = [expression {"," expression}] ;
+arguments   = [argument {"," argument}] ;
+argument    = expression | "..." ;
+
+expression  = conjunct {"and" conjunct} ;
+conjunct    = placed [relation placed] ;
+relation    = "=" | "≠" | "∈" | "∉" | "⊆" | "≤" | "<" | "is" ;
+placed      = mapping {"in" mapping ["using" "(" expression ")"]} ;
+mapping     = pattern "↦" mapping | arrow ;
+arrow       = bound ["→" arrow] ;
+bound       = binder | sum ;
+sum         = product {("+" | "-" | "×" | "⊔" | "∪" | "\" | "∖" | "△") product} ;
+product     = signed {["*" | "·" | "⋅" | "/" | "•" | "∩"] signed} ;
+signed      = ("-" | "√") signed | power ;
+power       = composite ["^" (signed | "{" expression "}")] ;
+composite   = postfix {"∘" postfix} ;
+postfix     = atom {"(" arguments ")" | "." identifier ["(" arguments ")"]
+            | "[" arguments "]" | "[[" identifier "]]" | "²" | "³" | "⁻¹" | "ˣ"} ;
+
+binder      = "∑" range sum | "∏" range sum
+            | "∑" "_{" identifier "=" expression "}" "^{" expression "}" sum
+            | "∏" "_{" identifier "=" expression "}" "^{" expression "}" sum
+            | "lim" "_{" identifier "→" expression "}" sum
+            | "∫" ["_{" expression "}" "^{" expression "}"] product "d" identifier ;
+range       = "_{" identifier "∈" expression ["," expression] "}" ;
+
 atom        = identifier | numeral | string | "(" expression ")"
+            | "()" | "(" expression "," expression {"," expression} ")"
             | "{" arguments "}"
             | "{" identifier "∈" expression "|" expression "}"
             | "{" expression "|" identifier "∈" expression ["," expression] "}"
             | "{" expression {"," expression} "," "..." ["," expression] "}"
-            | "{" [graphEntries] "}" ":" expression
-            | "{" graphEntries "}" (* expected finite indexed family type required *)
-            | "(" expression "," expression {"," expression} ")"
+            | "{" [graphEntries] "}" ":" arrow
+            | "{" [graphEntries] "}" (* an expected finite-support or indexed family type is required *)
             | "[" arguments {";" arguments} "]"
             | "|" expression "|"
+            | "view" expression "along" postfix
+            | "map" expression ("along" | "back" "along") postfix
+            | "map" expression "to" postfix
             | "proof(" LeanTerm ")" ;
-graphEntries = expression "↦" expression {"," expression "↦" expression} ;
+graphEntries = entry {"," entry} ;
+entry       = expression "↦" expression ;
 ```
 
-The remaining expression forms below compose these atoms. Precedence, strongest
+A line break outside every bracket ends a statement, unless the line ends with an
+infix sign or with `:=`. Two factors without a sign between them are a product by
+juxtaposition. An `entry` is read before a `mapping`: directly inside braces,
+`a ↦ b` is an entry of a graph. The body of a test ends at the next `test` item or at the end
+of the file, unless a statement begins at the column of the word `test`; such a
+statement is an item of the file. Bindings of a body are local to its test, and
+bindings outside a test are visible in the later items of the file.
+
+The binders are exactly the productions `mapping`, `binder` and the two
+comprehensions in `atom`. In `{e | i ∈ X, p}`, `{i ∈ X | p}`, `∑_{i ∈ X} e`,
+`∏_{i ∈ X} e` and `i ↦ e` the identifier i is bound in e and p and nowhere else,
+and X is evaluated outside its scope. An identifier bound by a pattern hides an
+outer binding of the same name inside its scope only. The set X of a finite sum
+or product is a finite set, and the operation is commutative there; over an
+ordered index of a finite list the operation need only be associative.
+
+The forms that version 1 uses are these.
+
+| Form | Example | Version 1 |
+| --- | --- | --- |
+| Test with one or more statements | `test sums.card "2 + 3 = 5":` followed by `assert` and `let` lines | yes |
+| Binding, with placement | `let X := Fin(2) in Sets` | yes |
+| Finite map by its graph | `{0 ↦ 0, 1 ↦ 1} : A → B`, `{} : E → A` | yes |
+| Element of finite support | `{0 ↦ -1, 1 ↦ -1} in S`, `{} in S` | yes |
+| Formal symbols and finite sets | `{"a", "b"}` | yes |
+| Numerals | `4`, `-41`, `-1/2` | yes |
+| Tuples | `(-1, -1) in P`, `() in P` | yes |
+| Operations between elements | `x + y`, `x * y` in a ring, `x · y` in a magma, `r • v` in a module | yes |
+| Cardinality | `\|P.obj()\|` | yes |
+| Composition, application, identity | `(f ∘ g)(2)`, `id(A)` | yes |
+| Methods, properties and chained methods | `P.leg(0)`, `P.factor(u, v)`, `R.obj().structure()`, `X.indexOf(x)`, `G.identity` | yes |
+| Position | `X[4]` | yes |
+| Action of a functor | `view X along F`, `map (g ∘ f) along F(a)` | yes |
+| Quoted registry name | `«fun.commutative_rings.ring»()` | yes |
+| Relations | `=`, `≠`, `∈`, `e in C` | yes |
+| Queries | `#explain_route`, `#capabilities`, `#capability_gaps`, `#canonical_maps`, `#audit`, `#routes`, `inspect`, `assert implemented` | yes |
+| Comprehensions, finite sums and products, limits, integrals, map abstraction | `{x ∈ X \| p}`, `∑_{i ∈ X} e`, `x ↦ e` | v2.18 |
+| Ellipses, matrices, coefficient and series forms, `assume`, `context` | `{0, 2, ...}`, `[1, 2; 3, 4]` | v2.18 |
+
+### Equality
+
+The relation `=` is read in the category that owns its two sides:
+
+- between elements of one object it is equality of elements;
+- between maps with the same source and target it is equality of maps, not of
+  the graphs, matrices or programs that present them;
+- between subobjects of one ambient object it is mutual containment;
+- between presentations or matrices it is equality of the presenting data;
+- between objects it says that both are the same object of the catalogue, with
+  the same selected data.
+
+An isomorphism is a map with an inverse and is written as such. No statement
+form reports an isomorphism as an equality, and no matrix is accepted where a
+map is expected: the map that a matrix presents is formed by a constructor that
+takes the matrix and the two chosen bases. If a system cannot decide a relation,
+the answer is `unknown`, not false.
+
+### Outcomes
+
+Every statement has one outcome. The names are the same in the runner, in
+`expected.tsv` and in the messages of the session.
+
+| Outcome | Meaning |
+| --- | --- |
+| `pass` | every assertion holds and every definition is admitted |
+| `false` | an assertion was evaluated and does not hold |
+| `refused invalid` | the expression has no meaning: ill-typed application, position out of range, missing hypothesis |
+| `refused semanticAmbiguity` | two different mathematical readings remain, such as two functors with the same source and target and no selection |
+| `refused noImplementation` | the expression is meaningful and lies in the residual of the loaded leaves; printed as a line `gap` with its obligation and region |
+| `refused ambiguousRealization` | claims of two backends cover the request and the manifest selects none |
+| `refused unavailable` | a leaf that claims the region cannot be started or does not speak the protocol |
+| `refused malformed` | the text does not parse, or a reply does not have its declared form |
+| `unknown` | the declared procedure ended without deciding the question; it is not false |
+| `internal-error` | a defect of the kernel; the runner prints `FAIL core` |
+
+In `tests/expected.tsv` a refusal is written `refused:CLASS`, for example
+`refused:invalid`.
+
+`invalid`, `semanticAmbiguity`, `noImplementation` and `ambiguousRealization` are
+decided before the leaf that would compute the value is started. A hypothesis can
+itself be a question that a leaf decides, for example whether a map is injective.
+This decision is asked first; the answer no gives `invalid`.
+
+### Precedence
+
+The grammar above realizes the following table. Precedence, strongest
 first (right associative powers and arrows; other binary operators associate
 left except nonassociative relations):
 
@@ -102,6 +222,91 @@ A juxtaposition or slash may have several mathematically distinct readings;
 the source-selection rule, not syntax precedence or a backend, selects one.
 Integral differentials and tuple-pattern domains are resolved with their bound
 variables. Graph literals and matrices preserve their complete specified data.
+
+## Claims, gaps and routes in the language
+
+`#capability_gaps` prints the residual of every obligation under the loaded
+leaves in the format of [residual](../architecture/residual.md);
+`#capability_gaps X` prints the residual of the obligations that can be reached
+from the object X, pulled back along the functors that reach them. `#audit`
+prints the state of every obligation, claimed or not, and `#audit "cat.sets"`
+restricts it to one category, given by its name or its quoted identifier.
+`#routes F` prints the pairs of routes that start at the source of the functor F
+and their answers ([ambiguity](../architecture/ambiguity.md)). None of these
+queries starts a leaf, and their text goes to standard error.
+
+A statement that needs an obligation in a residual is refused as
+`noImplementation` before the program that would compute it is started. The runner
+prints the line `gap FILE:LINE (<obligation> unclaimed on <region>)` and evaluates
+the other statements of the file. Whether the region is in progress is printed to
+standard error. A position that is out of range is a mathematical error and is
+refused as `invalid`, with every manifest.
+
+Two routes without a 2-cell are never chosen silently. If an answer prefers one
+route, an expression without a name means this route, and `#explain_route` prints
+the choice. Two named functors are two names: a ring R has `AdditiveMonoid(R)` and
+`MultiplicativeMonoid(R)`, and no unnamed underlying monoid. The answer is
+published by lean-categories or, for a pair that is open there, given in the
+manifest of the leaf that offers the category. A statement of the suite about an
+open pair names its route, unless its row names a manifest with an answer.
+
+The surface names that version 1 uses are names of the registry of
+lean-categories; the kernel holds no table of them:
+
+| Names | Meaning |
+| --- | --- |
+| `Fin(n)`, `Coproduct(X, Y)`, `Product(X, Y)` | the standard set with n elements; a selected coproduct or product with `obj`, `leg` and `factor` |
+| `CoreMap(A, B, f, g)` | the isomorphism from A to B with the forward map f : A → B and the inverse g : B → A, as a morphism of the category of isomorphisms |
+| `PointedSet(X, x)`, `PointedMap(p, q, f)`, `PointedProjection()`, `FreePointing()` | pointed sets as sets under a one-element set, their maps, the forgetful and the free functor |
+| `CosliceOb(q)`, `CosliceMap`, `CosliceForget`, `SelectPoint(0)`, `SelectPoint(1)` | sets X with a map q : {0, 1} → X, their maps, the functor to X, and the two functors that select q(0) or q(1) as the point |
+| `Diagonal(P)` | the map P → P × P with both components the identity |
+| `ArrowOb(h)`, `ArrowMap(a, b, u, v)` | the map h as an object of the category of arrows; the morphism from a = `ArrowOb(h)` to b = `ArrowOb(k)` with the components u and v, where k ∘ u = v ∘ h |
+| `Domain()`, `Codomain()`, `ArrowDiagonal()` | the functors that send an arrow of pointed sets to its source, to its target, and to the diagonal of its source; a morphism (u, v) goes to u, to v, and to (u, u × u) |
+| `RankedFin(n)`, `RankedIntegers()`, `RankedRationals()`, `RankedResidues(m)`, `RankedProduct(X, n)`, `RankedTransport(X, c)`, `Tuples` | sets with a chosen enumeration and their powers |
+| `RankedFinSupp(X)` | the functions ℕ → X for a nonempty enumerated set X; outside a finite set of indices the value is the element of X at position 0 |
+| `X[k]`, `X.indexOf(x)`, `X.initialSegment(k)` | the k-th element, the position of an element, the first k elements |
+| `EnumeratedMap`, `EnumeratedToCountable`, `CountableToSets`, `EnumeratedToSets` | maps of enumerated sets and the functors that forget the enumeration |
+| `Vec(R, n)`, `BasedVec(R, n)`, `PermutedBasedVec(R, n, σ)`, `PolynomialBased(R)`, `FinSupp(X, R)` | free modules, with a chosen basis where the name says so; functions of finite support |
+| `SupportGraph` | the function of finite support that a list of index-value pairs denotes; it is written `{0 ↦ -1, 3 ↦ 2}`, and `{}` is 0 |
+| `based_carrier(B)`, `sparse_based_carrier(B)`, `presentation(c)`, `inverse_presentation(c)`, `target(c)` | the coordinate bijection of a based module, with values in tuples for a finite basis and in functions of finite support for an infinite one; its two maps and its target |
+| `FrameEnumeration(E)`, `SparseFrameEnumeration(E)` | the functor from based modules over a ring with enumeration E to enumerated sets, for finite and for countably infinite bases |
+| `PowerRing(R, n)`, `PowerAlgebra(R, n)`, `AlgebraToRing`, `AlgebraToModule` | powers of a commutative ring and the two forgetful functors of algebras |
+| `AdditiveMonoid`, `MultiplicativeMonoid`, `AdditiveMagma`, `MultiplicativeMagma` | the two named functors from rings in each case |
+
+### Names of later versions
+
+Statements of later versions use these names in addition to the names that the
+sections below explain. Each is the `name` of a registry row and becomes usable with
+the row; until then a statement that uses it is refused as `invalid`.
+
+| Name | Belongs to | Meaning |
+| --- | --- | --- |
+| `f.is_injective()`, `f.is_surjective()`, `f.is_bijective()` | sets | whether the map f has the property |
+| `Iso(X, Y)` | every category | the set of isomorphisms from X to Y |
+| `End(X)` | every category | the monoid of maps from X to X under composition |
+| `Units(M)` | monoids | the group of invertible elements of M; `Aut(X)` is `Units(End(X))` |
+| `LeastElement(W, S)` | well-ordered sets | the least element of the nonempty subset S of W |
+| `DivisibilityOrder(M)` | partial orders | the set M ⊆ ℕ⁺ ordered by divisibility |
+| `TwoOperationMagma(X, m, a)` | sets with two binary operations | the set X with the operations m and a, with no relation between them |
+| `TensorProduct(M, N)` | modules over a commutative ring | M ⊗ N, which represents the bilinear maps on M × N |
+| `M.torsion()` | modules over a commutative ring | the submodule of the elements killed by an element of the ring that is not a zero divisor |
+| `N.saturation()` | submodules N ⊆ M over a commutative ring | the elements m with r·m in N for some r that is not a zero divisor |
+| `N.index()` | submodules and subgroups | the cardinality of the set of cosets of N |
+| `I.colon(J)` | ideals of a commutative ring | the ideal of the elements r with rJ ⊆ I |
+| `I.saturation(J)` | ideals of a commutative ring | the ideal of the elements r with r·Jⁿ ⊆ I for some n |
+| `I.radical()` | ideals of a commutative ring | the ideal of the elements with a power in I |
+| `I.is_prime()` | ideals of a commutative ring; elements of ℤ | whether I is a prime ideal; for an integer, whether it is a prime number |
+| `OrthogonalComplement(B, N)` | modules with a symmetric or alternating bilinear form B | the submodule of the elements x with B(x, y) = 0 for all y in N |
+| `LeftRadical(B)` | modules with a bilinear map B : M × N → P | the submodule of the elements x of M with B(x, y) = 0 for all y in N |
+| `QuadraticField(d)` | fields | ℚ(√d) with its chosen root √d, for an integer d that is not a square |
+
+## Test corpus
+
+Tests are `.cas` files below `tests/`, with the layout and the rules of
+[architecture/tests.md](../architecture/tests.md). They are written in this
+language before the implementation of the behaviour they state, are sealed, and
+are never edited or deleted. A new combination is a new file. Only the test role
+writes them, and an acceptance run takes them from a published suite tag.
 
 ## First version: finite symbolic sets
 
@@ -298,9 +503,12 @@ The selected finite structured-map cases in
 use the ordinary arrow, slice, coslice, pointed and core constructions,
 as demanded by the maintained [native construction tests](https://github.com/dzackgarza/sage-extensions/blob/576a2f3fc6f7328c7246135609f0a5ecef02cd1a/tests/categories/test_arrow_slice_and_core_categories_of_sets.sage).
 ArrowMap(f,g,a,b) denotes the square b f = g a with its actual two components,
-and composition is componentwise. SliceObject(Y,f) is the arrow f with fixed
+and composition is componentwise. In its first two places a map f stands for the
+object ArrowOb(f); the two spellings denote the same morphism.
+SliceObject(Y,f) is the arrow f with fixed
 target Y; SliceMap(F,G,h) is the map satisfying G.structure ∘ h = F.structure.
-CosliceObject and CosliceMap are their dual constructions with fixed source.
+CosliceObject(A,f) and CosliceMap are their dual constructions with fixed source A.
+CosliceOb(q) is the object of the category under the fixed set with two elements.
 For a selected slice or coslice object, structure() returns its actual
 defining arrow and underlying() its carrier; on a morphism underlying()
 is the actual map of carriers. In the finite base-change regression
@@ -1408,9 +1616,10 @@ For the affine fibre controls, PolynomialMap(R,A,{"t" ↦ a}) denotes the actual
   before taking the invariant factor. The original zero fixed module
   admits the finite-free zero presentation for this control.
 - TopologicalSpace(X,O) retains the exact specified family of open subsets
-  closed under arbitrary unions and finite intersections; on a finite carrier,
-  require ∅, X and closure under binary unions/intersections. This is not
-  generation from a basis. Reject invalid exact families. Product and
+  closed under arbitrary unions and finite intersections. The empty union and
+  the empty intersection are included, so ∅ and X are in O. If O is a finite
+  family, this is checked as: ∅ and X are in O, and with U and V also U ∪ V and
+  U ∩ V are in O. This is not generation from a basis. Reject invalid exact families. Product and
   Coequalizer of actual Top objects/maps use the chosen underlying set
   constructions with initial/final topology and retain continuous legs and
   mediators (finite-topology-maps-v0.cas). Equalizer(f,g) restricts the

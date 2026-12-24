@@ -1,0 +1,51 @@
+repository	feature	issue	name
+cas-dsl	001-categorical-research-language	2	Categorical Mathematical Research Language
+cas-dsl	002-version-2	30	Version 2: the ordinary categories: sets, orders, groups, rings, modules
+cas-dsl	003-version-3	31	Version 3: algebras, presented groups, commutative algebra, topology, geometry
+cas-dsl	004-version-4	32	Version 4: forms, lattices and research computations
+cas-dsl	005-version-5	33	Version 5: the Sage families, comparison and closing obligations
+lean-categories	001-catalogue-inputs-for-the-cas	248	catalogue inputs for the computer-algebra roadmap
+lean-categories	002-foundational-corpus-sweeps	1	the foundational corpus programme
+lean-categories	003-arithmetic-lattice-foundations	7	arithmetic lattice foundations at their natural generality
+lean-categories	004-abelian-projectivity	274	abelian projectivity for polarized complex tori
+lean-categories	005-catalogue-foundation-and-release	30	classifier foundation, proof-carrying registry and catalogue release
+lean-categories	006-reflection-and-toric-geometry	8	reflection, fan and toric geometry
+lean-categories	007-scheme-and-stack-geometry	39	scheme and stack geometry
+lean-categories	008-manifolds-hodge-and-periods	40	manifolds, Hodge theory and period constructions
+lean-categories	009-algebraic-category-catalogue	101	the algebraic categories of the catalogue
+lean-categories	010-public-api-functorial-transport	264	public API functorial transport
+lean-categories	011-rankings-and-frames	275	rankings, product traversal and frames
+lean-categories	013-obligations-and-routes	276	obligations, regions, extensions and route answers
+lean-categories	014-closing-category	277	sets with injective maps, formal part
+lean-categories	015-version-2	278	Version 2: formal interfaces of the ordinary categories: sets, orders, groups, rings, modules
+lean-categories	016-version-3	279	Version 3: formal interfaces of algebras, presented groups, commutative algebra, topology, geometry
+lean-categories	017-version-4	280	Version 4: formal interfaces of forms, lattices and research computations
+lean-categories	018-version-5	281	Version 5: formal interfaces of the Sage families, comparison and closing obligations
+lean-cas-dsl-leaf-contracts	000-feedback-loop	1	native development feedback
+lean-cas-dsl-leaf-contracts	001-released-contract-v2	1	core contract, protocol 3 migration
+lean-cas-dsl-leaf-contracts	002-core-functorial-transport	16	core public-API composition
+lean-cas-dsl-leaf-contracts	003-slice-ports	17	ports of the enumeration slice
+lean-cas-dsl-leaf-contracts	004-claims	18	claims, regions and coverage
+lean-cas-dsl-leaf-contracts	005-closing-category	19	sets with injective maps, contract part
+lean-cas-dsl-leaf-contracts	006-version-2	20	Version 2: contract of the ordinary categories: sets, orders, groups, rings, modules
+lean-cas-dsl-leaf-contracts	007-version-3	21	Version 3: contract of algebras, presented groups, commutative algebra, topology, geometry
+lean-cas-dsl-leaf-contracts	008-version-4	22	Version 4: contract of forms, lattices and research computations
+lean-cas-dsl-leaf-contracts	009-version-5	23	Version 5: contract of the Sage families, comparison and closing obligations
+lean-cas-dsl-leaves	000-feedback-loop	10	native development feedback
+lean-cas-dsl-leaves	089-core-transport-witnesses	11	core transport witnesses
+lean-cas-dsl-leaves	090-independent-extension-trials	14	independent extension and replacement trials
+lean-cas-dsl-leaves	091-enumeration-slice	15	enumeration slice
+lean-cas-dsl-leaves	092-closing-category	16	sets with injective maps, native part
+lean-cas-dsl-leaves	093-claims	17	claims of the native backends
+lean-cas-dsl-leaves	094-version-2	18	Version 2: native implementations of the ordinary categories: sets, orders, groups, rings, modules
+lean-cas-dsl-leaves	095-version-3	19	Version 3: native implementations of algebras, presented groups, commutative algebra, topology, geometry
+lean-cas-dsl-leaves	096-version-4	20	Version 4: native implementations of forms, lattices and research computations
+lean-cas-dsl-leaves	097-version-5	21	Version 5: native implementations of the Sage families, comparison and closing obligations
+ai	000-feedback-loop	84	shared feedback timing completion
+ai	050-role-workspaces-and-budgets	201	role workspaces and budgets
+ai-review-ci	005-lean-tiers-and-suite-guard	589	Lean check tiers and suite guard
+ai-review-ci	000-feedback-loop	573	complete shared timing history
+lean-cas-dsl-leaves	001-sets	0	native implementation of sets
+lean-cas-dsl-leaves	006-subobjects-sets	0	native implementation of subobjects of sets
+lean-jupyter-kernel	001-worker-protocol-2	0	Worker protocol 2 and the notebook client
+lean-jupyter-kernel	002-cas-public-session	0	The current CAS public session in a live notebook

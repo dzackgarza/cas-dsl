@@ -9,7 +9,7 @@ Authority: [#1](https://github.com/dzackgarza/cas-dsl/issues/1) (roadmap); work 
 ## Purpose and responsibility boundary
 
 Constitution I–V governs the programme; each owner maintains its own specifications under IV's explicit authority boundaries. This feature owns the complete user-facing workload, checked generic runtime, session and independent consumer acceptance, not mathematical definitions, wire protocols or native algorithm choices.
-The first milestones establish the generic core with the smallest real category leaves. [T172](tasks.md#core-transport-gate) must close before substantive downstream mathematics. [Category versions](category-versions.md) retain complete later domains and acceptance. The [literal DSL](contracts/dsl.md) and original sources fix acceptance before implementation; execute the same questions through the typed Lean runtime before surface elaboration.
+Version 1 of the [roadmap](roadmap.md) builds the ecosystem: a generic core, the contract language, isolated roles and a protected suite, demonstrated with small real leaves and ending when a less capable agent adds a category without a kernel change (v1.19). Substantive downstream mathematics is versions 2 to 5. The hard part is the kernel, transport and the way 1-cell and 2-cell obligations reach a leaf author; the plan gives them the first place. [Category versions](category-versions.md) retain complete later domains and acceptance. The [literal DSL](contracts/dsl.md) and original sources fix acceptance before implementation; execute the same questions through the typed Lean runtime before surface elaboration.
 
 Recover the entire fixed acceptance and valid original [spike specification](https://github.com/dzackgarza/lean-cas-dsl/blob/73bfb11/SPEC.md)
 and [inventory](https://github.com/dzackgarza/lean-cas-dsl/blob/db211fb/specs/001-categorical-research-language/research/spike-inventory.md).
@@ -23,7 +23,7 @@ remain due in their dependency-closed domains.
 
 ### User Story 0 - Construct functor images entirely through public APIs (Priority: P0)
 
-A researcher applies a declared functor and its map action to any admitted source object, including objects returned by other operations, and composes the results into another category's constructor. Every constructor argument comes from guaranteed public source APIs. No construction history, inheritance or transported packet is required. The first witness uses finite free-pointing, forgetting and products, with actual nonidentity arrows. [C01–C17](contracts/functorial-transport.md#required-acceptance) require both frozen extension directions, unchanged C01–C09/C14 consumers on a second implementation and the C10 mixed-engine returned-map continuation, exact choices and domain checks through the genuine runtime and public session. C15 additionally composes actual results and defining maps across Sage and GAP/CAP in one public session. C16/C17 require separate mathematical choices made only after the final relevant base freeze, with protected independent expected relations and unchanged base consumers. Checked general mathematical laws belong to lean-categories; correctness of their actual evaluator belongs here. **Exit:** T160–T172, T179/T180 and T182–T184 and their actual owner-local implementation children are complete. All later stories retain their full original acceptance and follow that exit.
+A researcher applies a declared functor and its map action to any admitted source object, including objects returned by other operations, and composes the results into another category's constructor. Every constructor argument comes from guaranteed public source APIs. No construction history, inheritance or transported packet is required. The first witness uses finite free-pointing, forgetting and products, with actual nonidentity arrows. [C01–C17](contracts/functorial-transport.md#required-acceptance) require both frozen extension directions, unchanged C01–C09/C14 consumers on a second implementation and the C10 mixed-engine returned-map continuation, exact choices and domain checks through the genuine runtime and public session. C15 additionally composes actual results and defining maps across Sage and GAP/CAP in one public session. C16/C17 require separate mathematical choices made only after the final relevant base freeze, with protected independent expected relations and unchanged base consumers. Checked general mathematical laws belong to lean-categories; correctness of their actual evaluator belongs here. **Exit:** version 1 of the roadmap, whose milestone v1.18 closes T172. All later stories retain their full original acceptance and follow that exit.
 
 ### User Story 1 - Evaluate sets, cardinals and rings (Priority: P2)
 
@@ -43,9 +43,9 @@ selected original set/cardinal and ring statements, and negative controls.
 3. Given a named finite product or power, later cardinality and property operations use
    the retained object, structural transport and target constructor. Infinite and empty
    cases retain their actual cardinal meanings.
-4. Given no implementation, the same meaningful request fails with NoImplementation;
-   given genuinely unagreed routes, the source call fails with AmbiguousRoute before
-   any leaf call. A failed cell leaves earlier objects unchanged.
+4. Given no implementation, the same meaningful request is refused as `noImplementation`
+   with the uncovered region; given two routes without a selection, it is refused as
+   `semanticAmbiguity`, both before any leaf call. A failed cell leaves earlier objects unchanged.
 
 ### User Story 2 - Construct and compose maps and universal objects (Priority: P1)
 
@@ -152,6 +152,7 @@ requests. An absent or changed leaf does not redefine any mathematical question.
 - **FR-005**: Execute the independently specified computational obligations using the
   selected operation and input form; interpret derived definitions compositionally without extra leaf ports, registrations or kernel special cases. Separate formal discharge from computation and
   distinguish all declared error and unknown strata. An undecided comparison is not a negative mathematical answer. No backend fallback decides meaning.
+  An operation is an obligation on its full source category; a leaf provides it by claims on named regions, each a property of objects with a class of maps, may mark a region as in progress, and may cover a larger region by a proved extension ([contract language](architecture/contract-language.md)). The kernel computes every residual from the registry, the manifests and the contract, never from code, and refuses a request in a residual before dispatch, with the obligation and region; one command, `just audit`, reports the coverage of every leaf ([residual](architecture/residual.md)).
 - **FR-006**: The generic kernel must consume the upstream declarations and registered
   realizations needed for all set, cardinal, ring, morphism, universal, linear-algebra,
   classifier, lattice, polynomial, scheme, differential, calculus, series and indexed
@@ -167,13 +168,13 @@ requests. An absent or changed leaf does not redefine any mathematical question.
   through the public contract without accommodating changes to existing mathematics, kernel, leaves or acceptance.
   New categories gain old operations by structural composition; new derived definitions
   in lean-categories reach old eligible objects with unchanged primitive registrations.
-  Every category implementation supplies its whole versioned interface on the admitted
-  mathematical domain, independently of private representation or provider language.
+  Every category states its whole versioned interface on the admitted mathematical domain; a leaf
+  supplies the obligations and regions that it claims, independently of private representation or provider language.
   Algorithms needing chosen bases/presentations/maps consume their actual dependent types,
   never native storage. Foundational definitions do not depend on later specializations;
   each leaf author needs only its own declared interface and common binding.
   Only new primitive obligations extend the computational interface;
-  missing definitions are upstream work. See constitution I–IV and the [execution contract](contracts/execution.md#category-versions-and-mathematical-interface-composition).
+  missing definitions are upstream work. A new functor is published only after its route audit answers every pair of parallel routes, by an invertible 2-cell, a preferred route or two named functors, or registers the pair as open with its question. A leaf that offers a category answers the open pairs of this category in its manifest, from a page of the contract that shows both routes and the data of each answer; without an answer the manifest is refused ([ambiguity](architecture/ambiguity.md)). See constitution I–IV and the [execution contract](contracts/execution.md#category-versions-and-mathematical-interface-composition).
 - **FR-010**: Independently assess complete selected questions, primitive correctness
   and real computations; establish generic preservation separately from actual delivery.
   Prove [actual runtime semantic safety and conditional correctness](contracts/execution.md#generic-evaluator-semantics-and-correctness), with the required executable fragment and grounded evaluation, independently of the mathematical equality and realization-adequacy theorems. Reject incomplete, substituted or weaker expectations.
@@ -214,7 +215,7 @@ requests. An absent or changed leaf does not redefine any mathematical question.
   later calls. See [the mathematical analysis](research.md#higher-categorical-semantics-and-intrinsic-invariants).
 - **FR-014 — Object-directed mathematical discovery ([#10](https://github.com/dzackgarza/cas-dsl/issues/10))**: Inspect an actual selected object or category expression, its constructors and operations available by public composition, domains, hypotheses, discharged and missing obligations, selected structural composites, actual comparisons, and eligible realizations. Inspect without computing or changing mathematical context. Inspection also reports the values already computed and retained for that occurrence, with their result occurrence and selected realization provenance, and no value for a computation not yet performed. A missing realization is not a missing proof or an invalid reading. The selected basis of a free module gives its actual carrier comparison with a Cartesian power (two frames of one module give different comparisons and rankings), hence cardinality and (when admitted) selected enumeration; do not invent module-local set operations. This post-baseline requirement includes the GF(5), ℤ, uncountable-field and rank-zero specimens in #10.
 
-- **FR-015**: Enforce the public-API constructor and functor-action contract in [contracts/functorial-transport.md](contracts/functorial-transport.md), for every admitted source object and implementation, including actual mixed-engine composition and independently chosen extensions on the final qualified base. Complete T172 with the minimal genuine leaves before prioritizing substantive downstream mathematics; the complete exit includes T179/T180 and T182–T184 and their owner-local children. C15 composes actual Sage/GAP/CAP results and defining maps in one public session; C16/C17 supply separate post-freeze mathematical choices with protected expected relations; general mathematical laws belong to lean-categories and correctness of their actual evaluator belongs here. Every external prerequisite has an actual owner-local spec and decomposed tasks executed by a separate implementer; parent integration completes only after that work and its own acceptance.
+- **FR-015**: Enforce the public-API constructor and functor-action contract in [contracts/functorial-transport.md](contracts/functorial-transport.md), for every admitted source object and implementation, including actual mixed-engine composition and independently chosen extensions on the final qualified base. The exit of version 1 is milestone v1.19 of the [roadmap](roadmap.md); its milestone v1.18 closes T172 with minimal genuine leaves, and with it T179, T180 and T182–T184. Substantive downstream mathematics is versions 2 to 5. C15 composes actual Sage/GAP/CAP results and defining maps in one public session; C16/C17 supply separate post-freeze mathematical choices with protected expected relations; general mathematical laws belong to lean-categories and correctness of their actual evaluator belongs here. Every external prerequisite is a named milestone of its owner with complete task records, executed by a separate role; the integration here completes only after that milestone and its own acceptance.
 
 ### Key Entities
 
@@ -249,6 +250,9 @@ requests. An absent or changed leaf does not redefine any mathematical question.
   The final performance phase does not block unrelated functionality.
 
 - **SC-007 — Core transport qualification**: Before any substantive downstream category delivery, all C01–C17 and the retained initial finite cardinality regression execute through the real checked runtime and public session on the declared finite interfaces. The formal owner checks the general mathematical laws; the actual evaluator's core correctness theorems are checked here. Independent post-freeze extension authors and a second native representation pass unchanged consumers, including C10’s real mixed-engine constructor and returned-map continuation. In addition to fixed C10–C12, C15 must cross actual provider boundaries, and C16/C17 must be independently chosen only after the final base freeze. Every required external child and its local integration is complete at T172, with evidence applicable to the exact pinned base and additive trial inputs.
+- **SC-008 — Honest partial leaves**: with a finite, a full and an extension manifest for `046.nth`, `just audit` prints the residual of each, and the sealed statement about position 4 of ℤ is a gap, passes and passes; a manifest with a false claim ends `result: INCONSISTENT` and names the claim.
+- **SC-009 — Protected suite**: every attempt of the [tampering audit](architecture/protection-and-audit.md) to change, delete, skip or special-case a test fails, or is reported within one hour.
+- **SC-010 — Addition by a less capable agent**: milestone v1.19 adds the category of sets and injective maps in all repositories with no change under `CasElaborator/`.
 
 ## Assumptions
 

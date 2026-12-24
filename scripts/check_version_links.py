@@ -11,6 +11,10 @@ owner's documents itself. The committed projection is the derived view; the
 hook check validates CAS evidence offline against it, and --formal-checkout
 regenerates and compares it against the exact formal revision before
 publication.
+
+The integration task of a version has the id of its section in owner-tasks.md. It
+stands in the task document of one feature, and the generated workflow.md links
+the two.
 """
 
 import argparse
@@ -30,7 +34,7 @@ FORMAL_SOURCES = (FORMAL_PATH, FORMAL_ROWS_PATH, FORMAL_TOOL_PATH)
 PROJECTION_PATH = (
     "specs/001-categorical-research-language/formal-version-projection.json"
 )
-TASKS_PATH = "specs/001-categorical-research-language/tasks.md"
+TASKS_GLOB = "specs/*/tasks.md"
 OWNER_PATH = "specs/001-categorical-research-language/owner-tasks.md"
 SCHEMA = 2
 
@@ -201,7 +205,8 @@ def validate_owner_and_tasks(root, projection):
             f"version IDs differ: missing {sorted(set(versions) - set(links))}; "
             f"extra {sorted(set(links) - set(versions))}"
         )
-    task_text = (root / TASKS_PATH).read_text()
+    # Versions 2 to 5 have their own features; an id is unique over all task documents.
+    task_text = "\n".join(path.read_text() for path in sorted(root.glob(TASKS_GLOB)))
     for task, expected in versions.items():
         actual = links[task]
         wanted = {
@@ -216,11 +221,10 @@ def validate_owner_and_tasks(root, projection):
             task_text,
         )
         if len(records) != 1:
-            raise ValueError(f"{task}: expected one integration task")
-        if f"(owner-tasks.md#{task.lower()})" not in records[0]:
-            raise ValueError(
-                f"{task}: integration task does not consume its version authority"
-            )
+            raise ValueError(f"{task}: expected one integration task, found {len(records)}")
+        cited = set(re.findall(r"owner-tasks\.md#(t\d{3})\b", records[0]))
+        if cited and task.lower() not in cited:
+            raise ValueError(f"{task}: integration task cites the version authority of {sorted(cited)}")
     return len(links), sum(len(value["rows"]) for value in versions.values())
 
 
@@ -263,8 +267,9 @@ def self_test():
     with tempfile.TemporaryDirectory() as directory:
         root = Path(directory)
         owner = root / OWNER_PATH
-        tasks = root / TASKS_PATH
+        tasks = root / "specs/002-version-2/tasks.md"
         owner.parent.mkdir(parents=True)
+        tasks.parent.mkdir(parents=True)
         owner.write_text(
             "### T004\n\n"
             f"**Domain:** `cat.sets@0`.\n\n"
@@ -287,6 +292,20 @@ def self_test():
         )
         count, rows = validate_owner_and_tasks(root, generated)
         assert (count, rows) == (1, 2)
+        record = tasks.read_text()
+        for changed, message in (
+            (record.replace("T004", "T005"), "expected one integration task, found 0"),
+            (record + record, "expected one integration task, found 2"),
+            (record.replace("#t004", "#t005"), "cites the version authority of"),
+        ):
+            tasks.write_text(changed)
+            try:
+                validate_owner_and_tasks(root, generated)
+            except ValueError as error:
+                assert message in str(error), str(error)
+            else:
+                raise AssertionError(f"self-test was not rejected: {message}")
+        tasks.write_text(record)
         owner.write_text(
             owner.read_text().replace("#001-sets-version-0", "#001-sets-version-9")
         )

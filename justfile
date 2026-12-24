@@ -74,6 +74,8 @@ _check-projections:
     python3 scripts/check_core_dependencies.py --self-test
     python3 scripts/check_task_document.py
     python3 scripts/check_task_document.py --self-test
+    python3 scripts/check_requirements.py
+    python3 scripts/check_requirements.py --self-test
     if [ -n "${FORMAL_CATEGORIES_CHECKOUT:-}" ]; then
         python3 scripts/check_version_links.py --formal-checkout "$FORMAL_CATEGORIES_CHECKOUT"
     fi

@@ -1,0 +1,59 @@
+order	scope	version	kind	area	title	categories
+1	V2-M00	2	records		Recorded timing and recorded conventions	
+2	V2-M01	2	records		Complete grammar of statements and expressions	
+3	V2-FIX	2	records		Corrections to published declarations of modules, ordinals and integral lattices	
+4	V2-INP	2	records		Registered inputs: numerals, written forms, binders, chosen data	
+5	V2-SETS-A	2	catalogue	Sets	Sets: maps, limits and colimits, arrows	001 041
+6	V2-SETS-B	2	catalogue	Sets	Sets: isomorphisms, cardinals, finite sets, subobjects and predicates	002 003 005 006 042 043 044
+7	V2-SETS-C	2	catalogue	Sets	Sets: slices, coslices, pointed sets, endofunctors	060 061 062 063 064
+8	V2-SETS-D	2	catalogue	Sets	Sets: cardinalities, countable, enumerated and listed sets	004 045 046 067 listed-sets enumeration-preserving-sets
+9	V2-SETS-E	2	catalogue	Sets	Sets: quotients, injections, relations, partial maps	073 087 relations-sets partial-maps-sets
+10	V2-ORD-A	2	catalogue	Orders	Orders: preorders, partial and linear orders, well-orders, ordinals, Boolean algebras	preorders 008 finite-posets 009 linear-extensions 007 065 066 068
+11	V2-GRP-A	2	catalogue	Algebra	Magmas, semigroups and monoids, multiplicative and additive	010 unital-magmas 011 012 presented-monoids 014 015 016 018 021
+12	V2-GRP-B	2	catalogue	Algebra	Groups, abelian groups, actions, torsors, subgroups and arrows of groups	013 017 088 024 039 040 074 086
+13	V2-RNG-A	2	catalogue	Algebra	Semirings, rings, commutative rings, fields, division rings	019 069 020 022 023 070
+14	V2-RNG-B	2	catalogue	Algebra	Ideals with generators and Groebner bases	047 generated-ideals groebner-ideals
+15	V2-MOD-A	2	catalogue	Modules	Modules, linear maps, free covers	025 026 027 051 052
+16	V2-MOD-B	2	catalogue	Modules	Based, coordinatized, free and finitely generated modules; matrices	053 054 055 056 057 058 059 085 matrices-r fg-abelian-groups decomposed-abelian-groups
+17	V2-MOD-C	2	catalogue	Modules	Submodules, quotient modules and classes of modules	028 029 030 048 049 vector-spaces-k presentations-r finitely-presented-modules-r endomorphism-modules
+18	V2-ALGCAT	2	records		Modules with a chosen free and torsion part	
+19	V3-INP	3	records		Registered inputs: approximation, radicals, factorization, series, maps from formulas	
+20	V3-SET	3	catalogue	Sets	Sets, orders and monoids: specialised constructions	infinite-sets finite-selections retracts-sets subquotients-sets interval-unions
+21	V3-GRP	3	catalogue	Algebra	Groups given by generators, permutations, matrices and presentations	
+22	V3-RNG	3	catalogue	Algebra	Domains, local and Noetherian rings, number fields, valued fields, power series	
+23	V3-MOD	3	catalogue	Modules	Modules: chain conditions, decompositions, projective and injective modules, tensor and exterior powers, localization	071 072 artinian-modules-r noetherian-modules-r finite-length-modules-r flat-modules-r injective-modules-r projective-modules-r semisimple-modules-r simple-modules-r torsion-modules-r short-complexes-modules-r tensors-r component-arrays
+24	V3-ALG-A	3	catalogue	Algebra	Algebras over a ring: commutative, associative, with basis; bimodules	035 075 077 algebras-with-basis magmatic-algebras
+25	V3-ALG-B	3	catalogue	Algebra	Bialgebras, graded, filtered and super modules, complexes, group modules, coalgebras	076 078 079 080 081 084 coalgebras-r cellular-algebras
+26	V3-CAT	3	catalogue	CategoryTheory	Categories as objects	categories
+27	V3-TOP	3	catalogue	Topology	Topological, metric and uniform spaces; topological monoids and rings	082 083 038 topological-rings
+28	V3-GEO	3	catalogue	Schemes	Schemes, schemes over a ring, varieties	036 037 algebraic-varieties embedded-affine-schemes embedded-projective-schemes
+29	V3-SCH	3	records		Scheme and stack geometry: divisors, stacks, deformations, moduli	
+30	V3-ALGCAT	3	records		Complete registry of the algebraic categories	
+31	V3-REL	3	records		Export of the registry, independent additions and their joint release	
+32	V3-SYM	3	records		Symbolic recovery of roots, factorizations and series	
+33	V3-ACC	3	records		Acceptance corpus of the original specification	
+34	V3-BASE	3	records		Published baseline and independent new constructions	
+35	V3-NB	3	records		Notebook interface over sessions	
+36	V4-FORM-A	4	catalogue	Lattices	Bilinear and quadratic forms on modules	031 032 033 quadratic-modules based-quadratic-modules quadratic-spaces sesquilinear-forms symplectic-modules
+37	V4-LAT	4	records		Arithmetic lattices: formed modules, discriminant forms, gluing and equivariant lattices	
+38	V4-ARI	4	records		Arithmetic lattices: places, genera, mass formulas and theta series	
+39	V4-FORM-B	4	catalogue	Lattices	Integral lattices, genera, finite quadratic modules	034 050 based-lattices rational-lattices lattice-genera finite-quadratic-modules binary-quadratic-forms
+40	V4-RES-A	4	records		Research computations with groups, ideals, algebras and schemes	
+41	V4-RES-B	4	records		Research computations with lattices and modules	
+42	V5-FAM-ORD	5	catalogue	Orders	Lattices of order theory and further partially ordered sets	
+43	V5-FAM-SGP	5	catalogue	Algebra	Semigroup families, quasigroups, ordered monoids	
+44	V5-FAM-ALG	5	catalogue	Algebra	Families of algebras	
+45	V5-FAM-LIE	5	catalogue	Algebra	Lie theory and combinatorial representation theory	
+46	V5-FAM-GRA	5	catalogue	Combinatorics	Graphs, matroids, designs, codes, automata and games	
+47	V5-FAM-TAB	5	catalogue	Combinatorics	Partitions, tableaux, words, trees, species and symmetric functions	
+48	V5-FAM-CVX	5	catalogue	Geometry	Convex polyhedra, fans, polytopes and optimization	
+49	V5-FAM-NUM	5	catalogue	NumberTheory	Elliptic curves, modular forms, L-functions and Drinfeld modules	
+50	V5-FAM-ANA	5	catalogue	Analysis	Special functions, transforms, differential equations, probability	
+51	V5-COR	5	records		Foundational corpus of definitions and theorems	
+52	V5-GEO	5	records		Research geometry: tori, reflection groups, fans, manifolds and periods	
+53	V5-FAM-ALGGEO	5	catalogue	Schemes	Curves, surfaces, stacks, toric and abelian varieties, Hodge structures	
+54	V5-FAM-TOP	5	catalogue	Topology	Simplicial and cell complexes, manifolds, Lie groups, knots	
+55	V5-FAM-REST	5	catalogue	Independent	Categories placed by no earlier rule	
+56	V5-HI	5	records		Higher categorical interfaces	
+57	V5-PAR	5	records		Comparison of the interface with the Sage inventory	
+58	V5-END	5	records		Closing obligations: logging, client and research session	

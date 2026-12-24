@@ -1,8 +1,37 @@
-# Category-version acceptance after the core transport gate
+# Category versions and their acceptance
 
-The [individual category specifications and research](https://github.com/dzackgarza/lean-cas-dsl-leaves/tree/c754eab63d4ffb783703c3be9e4fe86e844c1caa/specs) live at the computational owner. Each specifies its formal prerequisites, supported interface and native implementation decisions. This file owns the complete version domains and independent mathematical acceptance. [plan.md](plan.md) and [tasks.md](tasks.md) own the core-first milestone and task order.
-Each linked specification's version-tagged mathematical API is a delivery
-requirement in full at its stated domain; the original literal cases below
+## How versions are read
+
+A version of a category is a set of obligations selected from the
+[interface catalogue](https://github.com/dzackgarza/lean-categories/tree/main/specs/012-category-interfaces/items)
+of lean-categories by the rule of the [roadmap](roadmap.md). It is not a
+domain of objects, and it is not a promise that an implementation covers every
+object. Every obligation of a version is stated on its full mathematical
+domain. The region on which a leaf provides it is said by the claims of that
+leaf ([contract language](architecture/contract-language.md)), and the audit
+prints the rest as the residual.
+
+Every constructor, method, functor, universal construction, comparison and
+decision of every category is an item of the catalogue, with its statement,
+hypotheses and their reasons, and belongs to exactly one milestone. Modules are
+the model: all modules over a ring first, then the free, finitely generated,
+torsion-free and other classes, with the theorems that relate them. No item is
+left to be specified by the task that implements it.
+
+Sections A to E keep their literal cases and their acceptance. Their place in
+the order of work is given by the roadmap: section A is v2.28 to
+v2.56; section B is v2.57 to v2.104, v3.3–v3.11, v3.43–v3.53, v3.54–v3.62 and v3.63–v3.74;
+section C is v3.111–v3.112 and v3.113–v3.114; section D is v4.1–v4.11 and v4.31–v4.46;
+section E is v4.47–v4.48, v4.49–v4.51 and version 5. Where a sentence below says
+that an implementation of a version provides its whole interface, the
+obligations are meant on the whole domain, and the audit states which regions
+the released leaves cover.
+
+## Sources of the domains
+
+The [individual category specifications and research](https://github.com/dzackgarza/lean-cas-dsl-leaves/tree/c754eab63d4ffb783703c3be9e4fe86e844c1caa/specs) live at the computational owner. Each specifies its formal prerequisites, supported interface and native implementation decisions. This file owns the complete version domains and independent mathematical acceptance. The [roadmap](roadmap.md) owns the order of work.
+Each linked specification's version-tagged mathematical API is an
+obligation in full at its stated domain; the original literal cases below
 remain the independent recovery targets. Establish each version from actual
 source demands and their dependent results or source-backed ordinary CAS
 construction interfaces, not from a category name or a wishlist.
@@ -14,7 +43,7 @@ an invariant or one representative. The category specifications and their
 mathematical research establish the defining properties of those results.
 
 Use the [scaffolding decision](research.md#mathematical-scaffolding).
-**The first delivery is the generic core and functional transport witnessed by minimal real leaves, ending at [T172](tasks.md#core-transport-gate).** The broader ordinary categorical construction calculus follows that exit, on the complete concrete domains below. Its required operations
+**The first delivery is version 1 of the [roadmap](roadmap.md): the generic core and functorial transport on minimal real leaves, closed by T172 in milestone v1.18, and the addition of one category by a less capable agent in v1.19.** The broader ordinary categorical construction calculus follows that exit, on the complete concrete domains below. Its required operations
 are the generic constructors and actual map actions, free/forget and
 base-change adjunctions, limits/colimits, subquotients, chosen presentations,
 tensor/dual, actions and degree/filtration structures, not just computations
@@ -33,13 +62,44 @@ extensions do not gate them. A version with additional
 polynomial coefficient cases still owes those cases when that coefficient
 domain arrives. Prioritize specification and implementation of the ordinary categorical
 machinery over specialized consumer/backend research in E. This is a
-mandatory priority after the core exit: a closed spike or ordinary workload may proceed only after T172 and its own actual prerequisites.
+mandatory priority after version 1: a closed spike or ordinary workload follows version 1 and its own actual prerequisites.
 Preserve every original later requirement. Family names in
 the table without a registered category ID denote actual mathematical
 category expressions to establish at lean-categories, not proposed IDs.
 Purely formal constructions require no fabricated provider registration.
 
 The skeleton in [the transport contract](contracts/functorial-transport.md) proves only its explicit finite restriction. It does not complete any row below. The existing cardinality transport regression remains additional acceptance; the constructor-producing free-pointing witness supplies the nontrivial arrow action required for the core.
+
+## Existence and chosen data
+
+| Data exists | Data is chosen | Which operations belong where |
+| --- | --- | --- |
+| countable sets | enumerated sets, with a chosen bijection to ℕ or to an initial segment of it | membership, products and cardinality need only existence; the n-th element and the position of an element need the choice |
+| finite sets | finite sets with a listing | operations that need no order belong to finite sets |
+| free modules | modules with a chosen basis | freeness and, over a ring with invariant basis number, rank need only existence; coordinates, matrices of maps and the enumeration by coordinates need the basis |
+| finitely generated modules | modules with a chosen surjection from a finite free module | finite generation needs only existence; presentation matrices and normal forms need the surjection |
+| rings with countable carrier | rings with a chosen enumeration of the carrier | the ring operations need no enumeration; the enumeration of Rⁿ needs one |
+
+The functor from the second column to the first forgets the choice. With all
+maps of the first column as morphisms it is fully faithful and essentially
+surjective, so it is an equivalence; its inverse uses a choice for every object
+and is not computable. A leaf therefore receives chosen data from a public
+constructor and never from that inverse. The maps that preserve the choice form
+a further category, such as the enumerated sets with position-preserving maps;
+the n-th element is natural there and not for all maps. A result computed with
+chosen data is a result about the object itself only where a theorem of the
+formal owner says that it does not depend on the choice.
+
+An element m of a module over a commutative ring R is torsion when r·m = 0 for
+some r in R that is not a zero divisor. With this definition every free module is
+torsion-free: over ℤ/6 the elements killed by 2 or by 3 are not torsion, because
+2 and 3 are zero divisors. The converse, that a torsion-free module is free,
+holds for finitely generated modules over a principal ideal domain, and there
+together with the classification of finitely generated modules; it fails for the
+ℤ-module ℚ, which is not finitely generated, and for the ideal (2, x) of ℤ[x].
+
+Equality of maps, equality of elements of a quotient, equality of submodules and
+isomorphism of objects are four decisions with four catalogue items.
 
 ## A. Finite mathematical interface
 
@@ -474,13 +534,25 @@ define the scope. The [#20](https://github.com/dzackgarza/cas-dsl/issues/20) inv
 The raw observer
 [scripts/sage_functionality_inventory.py](../../scripts/sage_functionality_inventory.py)
 (with its raw helper and source-identity scripts) records source/runtime
-facts only, without mathematical classification, and performs the later
-reconciliation against the running engine. Mathematical classification and
+facts only, without mathematical classification; its output is evidence and
+is not a condition of the inventory. Mathematical classification and
 execution remain due at the existing #21–#23 owners; the historical B0
 K1–K14 denominator below is the complete classified B0 portion. Reconcile the complete inventory with the category
 versions and exact owner-local work, and assess actual execution
 separately; a classification alone is not parity. The archived
 analysis does not establish that inventory.
+
+### Inventories
+
+The existing inventories are the starting rows of the catalogue and are not
+rebuilt. The catalogue is the single list of what a category owes: a row of a
+source system is stated as a catalogue item, derived from a named item, or
+excluded in the file of its category with a mathematical reason (T189). A
+difference between releases of a source system changes the source line of an
+item and nothing else, and does not disqualify an inventory (T188). Sage rows
+are taken by static analysis from the published source and documentation of a
+named release. No running Sage installation is a condition of any row, task or
+acceptance of the inventory.
 
 ### Exact historical B0 denominator and disposition
 
