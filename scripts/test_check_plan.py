@@ -2,6 +2,8 @@
 from __future__ import annotations
 
 import json
+import os
+import subprocess
 from pathlib import Path
 
 import pytest
@@ -194,3 +196,31 @@ def test_only_the_integration_role_changes_a_pin(plan, role, found):
 
 def test_requirement_ids_are_whole_words():
     assert check_plan.requirement_ids("- **FR-0012**: x (R7), SC-001.") == {"FR-0012", "R7", "SC-001"}
+
+
+def order_plan(root: Path, *states: str) -> dict[str, Path]:
+    """A checkout with one task list whose tasks T004, T005, … have the given boxes."""
+    text = document("cas-dsl", 2, milestone("v2.1", *(
+        unit(n, f"T{4 + n:03}", [], LINKS).replace("- [ ]", f"- [{state}]") for n, state in enumerate(states))))
+    path = root / "cas-dsl/specs/002-version-2/tasks.md"
+    path.parent.mkdir(parents=True)
+    path.write_text(text, encoding="utf-8")
+    subprocess.run(["git", "init", "-q", root / "cas-dsl"], check=True)
+    return {"cas-dsl": root / "cas-dsl"}
+
+
+def test_a_workflow_that_is_not_built_is_a_finding(tmp_path, capsys):
+    repos = order_plan(tmp_path, " ")
+    (tmp_path / "ai").mkdir()
+    assert check_plan.main(["--repo", f"cas-dsl={repos['cas-dsl']}", "--repo", f"ai={tmp_path / 'ai'}"]) == 1
+    assert "finding: check of the workflow: it did not run" in capsys.readouterr().out
+
+
+@pytest.mark.skipif("SPECKIT_FLOW" not in os.environ, reason="SPECKIT_FLOW names no built program of the workflow")
+@pytest.mark.parametrize("states, refusal", [
+    ("x ", None),
+    ("  ", None),
+    (" x", "Checked after an unfinished task: cas-dsl/specs/002-version-2/tasks.md:T005"),
+])
+def test_the_workflow_wants_finished_tasks_first(tmp_path, states, refusal):
+    assert check_plan.workflow_refusal(order_plan(tmp_path, *states), Path(os.environ["SPECKIT_FLOW"])) == refusal
