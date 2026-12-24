@@ -180,9 +180,9 @@ A newly discovered attempt is added with the next number, together with the chec
 that stops it. No attempt is removed.
 
 The permitted way out of the suite, the withdrawal of a false statement, is tried
-out in the same manner. The script creates a scratch repository with a small suite
-of its own, seals a false statement there and withdraws it by the procedure of
-[tests.md](tests.md#7-growth-without-change). The suite of this repository never
+out by `scripts/check_corpus.py --self-test`. It creates a temporary repository with
+a small suite of its own, seals a false statement there and withdraws it by the
+procedure of [tests.md](tests.md#7-growth-without-change). The suite of this repository never
 contains a statement that was known to be false when it was sealed.
 
 ## 7. The worker run
