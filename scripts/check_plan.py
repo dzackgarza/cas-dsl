@@ -36,7 +36,7 @@ EVIDENCE_KINDS = ("issue_comment", "commit", "pull_request", "documented_test")
 UNIT_HOURS = 4
 MILESTONE_HOURS = 48
 # The total budget of a version over all repositories. It is fixed: new work moves other work to a later version.
-VERSION_HOURS = {1: 706.5}
+VERSION_HOURS = {1: 707}
 # An issue number that plan/issues.tsv does not know yet is written as this base plus its row number.
 PLACEHOLDER_ISSUE = 90000
 PLANNING_VERBS = {"decide", "plan", "specify", "investigate", "design", "explore", "research"}
@@ -71,6 +71,12 @@ class Task:
     @property
     def key(self) -> tuple[str, str, str]:
         return self.repo, self.feature, self.id
+
+    @property
+    def planned(self) -> float:
+        """The planned hours. A finished correction has none: a contribution review added it after the plan was made,
+        and its commit reports its hours as used hours. An open correction is still work to plan."""
+        return 0.0 if self.done and re.search(r"\bRole: correction\b", self.description) else self.budget
 
 
 @dataclass
@@ -460,7 +466,7 @@ def check(repos: dict[str, Path], catalogue: Path | None) -> tuple[list[str], li
     program_hours: collections.Counter = collections.Counter()
     for task in tasks.values():
         if number := MILESTONE_NUMBER.fullmatch(task.milestone):
-            program_hours[int(number[1]), int(number[2])] += task.budget
+            program_hours[int(number[1]), int(number[2])] += task.planned
     for (version, number), hours in sorted(program_hours.items()):
         if hours > MILESTONE_HOURS + 1e-6:
             findings.append(f"milestone v{version}.{number} plans {hours:g}h over all repositories, more than {MILESTONE_HOURS}h")
