@@ -19,7 +19,7 @@ v2.17	V2-M00	50	Timing records of every run of this repository	7	-	-	-	000 v2.17
 v2.18	V2-M01	1	The complete grammar of the surface language	20	002 v2.18 (6)	-	-	-	-	-	-	0
 v2.19	V2-FIX	F1	Every module of the library is compiled by the gate, with the pinned toolchain	44	-	002 v2.19 (15)	-	-	-	-	-	0
 v2.20	V2-FIX	1	Corrections to published declarations	26	-	015 v2.20 (8)	-	-	-	-	-	0
-v2.21	V2-FIX	2	Integral lattices are finite projective and nondegenerate	16	-	015 v2.21 (4)	-	-	-	-	-	0
+v2.21	V2-FIX	2	Integral lattices are finite projective and nondegenerate	17	-	015 v2.21 (5)	-	-	-	-	-	0
 v2.22	V2-INP	1	Numerals, literals and written forms have one registered meaning	37	-	001 v2.22 (12)	-	-	-	-	-	0
 v2.23	V2-INP	2	Opposites, slices, readings, binders and refinements are declared data	35	-	001 v2.23 (10)	-	-	-	-	-	0
 v2.24	V2-INP	3	Chosen generators, bases and orders are kept as chosen	26	-	001 v2.24 (7)	-	-	-	-	-	0
