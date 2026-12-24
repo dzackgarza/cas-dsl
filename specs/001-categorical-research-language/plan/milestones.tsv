@@ -4,7 +4,7 @@ v2.2	V2-M00	2	Recorded timings of the gates	9	002 v2.2 (3)	-	-	-	-	-	-	0
 v2.3	V2-M00	3	Families of statements without a program of their own	3	002 v2.3 (1)	-	-	-	-	-	-	0
 v2.4	V2-M00	10	One resident Lean session serves many edits	33	-	001 v2.4 (10)	-	-	-	-	-	0
 v2.5	V2-M00	11	Cache, profile, audit and hook evidence at one revision	39	-	001 v2.5 (13)	-	-	-	-	-	0
-v2.6	V2-M00	12	The registry refuses rows that are not defined on their category	36	-	001 v2.6 (10)	-	-	-	-	-	0
+v2.6	V2-M00	12	The registry refuses rows that are not defined on their category	35.5	-	001 v2.6 (11)	-	-	-	-	-	0
 v2.7	V2-M00	13	Closed units, primes and real inequalities are settled by proof	22	-	001 v2.7 (6)	-	-	-	-	-	0
 v2.8	V2-M00	20	Every row carries its meaning and is checked at registration	33	-	005 v2.8 (9)	-	-	-	-	-	0
 v2.9	V2-M00	21	Constructors, families, operations and methods are typed	31	-	005 v2.9 (8)	-	-	-	-	-	0
@@ -17,21 +17,21 @@ v2.15	V2-M00	42	Public documents, helpers for authors and the published revision
 v2.16	V2-M00	43	The published language uses the maintained message transport	15	002 v2.16 (1)	-	006 v2.16 (3)	094 v2.16 (1)	-	-	-	0
 v2.17	V2-M00	50	Timing records of every run of this repository	7	-	-	-	000 v2.17 (2)	-	-	-	0
 v2.18	V2-M01	1	The complete grammar of the surface language	20	002 v2.18 (6)	-	-	-	-	-	-	0
-v2.19	V2-FIX	F1	Every module of the library is compiled by the gate, with the pinned toolchain	43.5	-	002 v2.19 (15)	-	-	-	-	-	0
+v2.19	V2-FIX	F1	Every module of the library is compiled by the gate, with the pinned toolchain	41.5	-	002 v2.19 (15)	-	-	-	-	-	0
 v2.20	V2-FIX	1	Corrections to published declarations	24.5	-	015 v2.20 (11)	-	-	-	-	-	0
 v2.21	V2-FIX	2	Integral lattices are finite projective and nondegenerate	17	-	015 v2.21 (5)	-	-	-	-	-	0
-v2.22	V2-INP	1	Numerals, literals and written forms have one registered meaning	37	-	001 v2.22 (12)	-	-	-	-	-	0
-v2.23	V2-INP	2	Opposites, slices, readings, binders and refinements are declared data	35	-	001 v2.23 (10)	-	-	-	-	-	0
-v2.24	V2-INP	3	Chosen generators, bases and orders are kept as chosen	26	-	001 v2.24 (7)	-	-	-	-	-	0
-v2.25	V2-INP	4	Adjunctions, localizations, free algebras and two worked examples	41	-	005 v2.25 (11)	-	-	-	-	-	0
+v2.22	V2-INP	1	Numerals, literals and written forms have one registered meaning	38	-	001 v2.22 (17)	-	-	-	-	-	0
+v2.23	V2-INP	2	Opposites, slices, readings, binders and refinements are declared data	35	-	001 v2.23 (15)	-	-	-	-	-	0
+v2.24	V2-INP	3	Chosen generators, bases and orders are kept as chosen	28	-	001 v2.24 (13)	-	-	-	-	-	0
+v2.25	V2-INP	4	Adjunctions, localizations, free algebras and two worked examples	39.5	-	005 v2.25 (11)	-	-	-	-	-	0
 v2.26	V2-INP	5	Predicates on finite sets	11	-	005 v2.26 (3)	-	-	-	-	-	0
 v2.27	V2-INP	6	Finite folds and greatest common divisors	25	-	005 v2.27 (7)	-	-	-	-	-	0
 v2.28	V2-SETS-A	F1	The category of monomorphisms and the slices of sets	9	-	005 v2.28 (3)	-	-	-	-	-	0
-v2.29	V2-SETS-A	F2	Finite limits, colimits and images of sets with their mediators	19	-	001 v2.29 (5)	-	-	-	-	-	0
+v2.29	V2-SETS-A	F2	Finite limits, colimits and images of sets with their mediators	18.5	-	001 v2.29 (12)	-	-	-	-	-	0
 v2.30	V2-SETS-A	1	Sets (1 of 6)	37.75	002 v2.30a (5); 002 v2.30b (1)	015 v2.30 (5)	006 v2.30 (3)	094 v2.30 (5)	-	-	001-sets	19
 v2.31	V2-SETS-A	2	Sets (2 of 6); Quotients of sets (1 of 3)	42.25	002 v2.31a (6); 002 v2.31b (1)	015 v2.31 (7)	006 v2.31 (4)	094 v2.31 (6)	-	-	001-sets 073-quotients-sets	23
 v2.32	V2-SETS-A	3	Sets (3 of 6); Arrows of sets (1 of 3); Categories (1 of 5)	40	002 v2.32a (8); 002 v2.32b (3)	015 v2.32 (5)	006 v2.32 (4)	094 v2.32 (4)	-	-	001-sets 041-arrows-sets categories	15
-v2.33	V2-SETS-B	F1	Powers of cardinals and the order by embeddings	7	-	001 v2.33 (2)	-	-	-	-	-	0
+v2.33	V2-SETS-B	F1	Powers of cardinals and the order by embeddings	7	-	001 v2.33 (4)	-	-	-	-	-	0
 v2.34	V2-SETS-B	1	Cardinals (1 of 3); Core of sets (1 of 4)	34.75	002 v2.34a (7); 002 v2.34b (1)	015 v2.34 (5)	006 v2.34 (3)	094 v2.34 (4)	-	-	003-cardinals 002-core-sets	15
 v2.35	V2-SETS-B	2	Finite sets (1 of 4); Sets (4 of 6); Preordered sets (1 of 3); and 1 more category	25.5	002 v2.35a (6); 002 v2.35b (1)	015 v2.35 (6)	006 v2.35 (4)	094 v2.35 (4)	-	-	005-finite-sets 001-sets preorders 008-partial-orders	13
 v2.36	V2-SETS-B	3	Subobjects of sets (1 of 4)	38	002 v2.36a (4); 002 v2.36b (1)	015 v2.36 (5)	006 v2.36 (3)	094 v2.36 (5)	-	-	006-subobjects-sets	18
@@ -69,7 +69,7 @@ v2.67	V2-GRP-B	4	Sets with group action (1 of 3); Groups (3 of 6)	43	002 v2.67a 
 v2.68	V2-GRP-B	5	Torsors (1 of 2); Groups and isomorphisms (1 of 2); Subgroups (2 of 5); and 1 more category	39	002 v2.68a (7); 002 v2.68b (1)	015 v2.68 (8)	006 v2.68 (5)	094 v2.68 (5)	-	-	086-torsors 024-core-groups 040-subobjects-groups 074-group-actions-sets	21
 v2.69	V2-GRP-B	6	Homomorphisms of groups as objects; Subgroups (3 of 5); Additive groups	34.25	002 v2.69a (9); 002 v2.69b (1)	015 v2.69 (6)	006 v2.69 (3)	094 v2.69 (3)	-	-	039-arrows-groups 040-subobjects-groups 017-additive-groups	17
 v2.70	V2-GRP-B	7	Abelian groups (1 of 4); Core of sets (4 of 4); Commutative monoids (2 of 5); and 1 more category	32.5	002 v2.70a (9); 002 v2.70b (1)	015 v2.70 (6)	006 v2.70 (4)	094 v2.70 (4)	-	-	088-abelian-groups 002-core-sets 021-commutative-monoids 042-core-subobjects-sets	17
-v2.71	V2-RNG-A	F1	Ring operations and the scalar action in every universe	4	-	001 v2.71 (1)	-	-	-	-	-	0
+v2.71	V2-RNG-A	F1	Ring operations and the scalar action in every universe	4	-	001 v2.71 (3)	-	-	-	-	-	0
 v2.72	V2-RNG-A	1	Magmas with two operations (1 of 2); Rings without required unit (1 of 2)	43	002 v2.72a (5); 002 v2.72b (1)	015 v2.72 (7)	006 v2.72 (3)	094 v2.72 (5)	-	-	069-magmas-with-two-operations nonunital-rings	22
 v2.73	V2-RNG-A	2	Semirings (1 of 3)	29.25	002 v2.73a (4); 002 v2.73b (1)	015 v2.73 (4)	006 v2.73 (3)	094 v2.73 (4)	-	-	019-semirings	17
 v2.74	V2-RNG-A	3	Rings (1 of 5)	43.75	002 v2.74a (7); 002 v2.74b (1)	015 v2.74 (6)	006 v2.74 (3)	094 v2.74 (4)	-	-	020-rings	31
@@ -106,8 +106,8 @@ v2.104	V2-MOD-C	12	The integers and their residue rings (2 of 4); Finite fields 
 v2.105	V2-MOD-C	13	The integers and their residue rings (3 of 4); Polynomial rings with chosen variables (3 of 5)	18	002 v2.105a (7); 002 v2.105b (1)	015 v2.105 (2)	006 v2.105 (3)	094 v2.105 (3)	-	-	integer-ring polynomial-rings	4
 v2.106	V2-ALGCAT	1	Modules with a chosen free and torsion part	35	-	009 v2.106 (14)	-	-	-	-	-	0
 v2.107	V2-ALGCAT	2	Categories with chosen data and the functors that forget the choice	15	002 v2.107 (1)	010 v2.107 (6)	-	-	-	-	-	0
-v3.1	V3-INP	1	Approximation, radicals, factorization and series	38	-	001 v3.1 (11)	-	-	-	-	-	0
-v3.2	V3-INP	2	Linear maps from formulas, cyclic modules and principal ideals	25	-	001 v3.2 (8)	-	-	-	-	-	0
+v3.1	V3-INP	1	Approximation, radicals, factorization and series	35.5	-	001 v3.1 (26)	-	-	-	-	-	0
+v3.2	V3-INP	2	Linear maps from formulas, cyclic modules and principal ideals	23.5	-	001 v3.2 (16)	-	-	-	-	-	0
 v3.3	V3-SET	1	Infinite sets (1 of 2); Subquotients of sets; Sets with a chosen retraction (1 of 2)	34.5	003 v3.3a (6); 003 v3.3b (1)	016 v3.3 (6)	007 v3.3 (4)	095 v3.3 (5)	-	-	infinite-sets subquotients-sets retracts-sets	17
 v3.4	V3-SET	2	Finite unions of intervals in a linear order (1 of 2); Sets (6 of 6); Cardinals (3 of 3); and 1 more category	44	003 v3.4a (7); 003 v3.4b (1)	016 v3.4 (7)	007 v3.4 (6)	095 v3.4 (8)	-	-	interval-unions 001-sets 003-cardinals 004-cardinalities	20
 v3.5	V3-SET	3	Finite sets (3 of 4); Partially ordered sets (5 of 5)	39.5	003 v3.5a (5); 003 v3.5b (1)	016 v3.5 (5)	007 v3.5 (4)	095 v3.5 (6)	-	-	005-finite-sets 008-partial-orders	20
@@ -200,7 +200,7 @@ v3.91	V3-GEO	5	Schemes over a base (2 of 2); Divisors (1 of 2)	39	003 v3.91a (5)
 v3.92	V3-GEO	6	Schemes (3 of 3); Varieties over a field (1 of 2)	26.25	003 v3.92a (6); 003 v3.92b (1)	016 v3.92 (4)	007 v3.92 (3)	095 v3.92 (4)	-	-	036-schemes algebraic-varieties	11
 v3.93	V3-GEO	7	Projective schemes with chosen equations (1 of 2)	34.5	003 v3.93a (4); 003 v3.93b (1)	016 v3.93 (5)	007 v3.93 (3)	095 v3.93 (5)	-	-	embedded-projective-schemes	17
 v3.94	V3-GEO	8	Affine schemes with chosen equations; Sheaves of modules on schemes (2 of 2); Berkovich analytic spaces over a nonarchimedean field (2 of 4); and 2 more categories	43.75	003 v3.94a (10); 003 v3.94b (1)	016 v3.94 (8)	007 v3.94 (5)	095 v3.94 (6)	-	-	embedded-affine-schemes embedded-projective-schemes quasicoherent-sheaves divisors-line-bundles berkovich-spaces	18
-v3.95	V3-SCH	1	Schemes over a base, varieties, curves and surfaces	20	-	007 v3.95 (6)	-	-	-	-	-	0
+v3.95	V3-SCH	1	Schemes over a base, varieties, curves and surfaces	18	-	007 v3.95 (7)	-	-	-	-	-	0
 v3.96	V3-SCH	2	Reflexive sheaves, divisor classes, canonical sheaves and demi-normal schemes	33	-	007 v3.96 (9)	-	-	-	-	-	0
 v3.97	V3-SCH	3	Blowups, cyclic covers, finite quotients and the resolution of the A₁ singularity	39	-	007 v3.97 (10)	-	-	-	-	-	0
 v3.98	V3-SCH	4	Categories fibred in groupoids and fppf stacks	24	-	007 v3.98 (6)	-	-	-	-	-	0
@@ -215,8 +215,8 @@ v3.106	V3-SCH	12	Catalogue rows and complete checks of the scheme categories	31	
 v3.107	V3-ALGCAT	1	Complete registry of the algebraic categories	6	-	009 v3.107 (2)	-	-	-	-	-	0
 v3.108	V3-ALGCAT	2	Sets, well-ordered sets and ordinals	2	-	010 v3.108 (1)	-	-	-	-	-	0
 v3.109	V3-REL	1	Export, documentation and releases	23	-	005 v3.109 (7)	-	-	-	-	-	0
-v3.110	V3-REL	2	Five independent additions to the registry	34.5	-	005 v3.110 (25)	-	-	-	-	-	0
-v3.111	V3-REL	3	Four independent families and the joint release	33	-	005 v3.111 (20)	-	-	-	-	-	0
+v3.110	V3-REL	2	Five independent additions to the registry	34	-	005 v3.110 (44)	-	-	-	-	-	0
+v3.111	V3-REL	3	Four independent families and the joint release	36.5	-	005 v3.111 (36)	-	-	-	-	-	0
 v3.112	V3-SYM	1	Infinite sets given by formulas, and metric spaces	18.5	003 v3.112 (9)	-	-	-	-	-	-	0
 v3.113	V3-SYM	2	Exact roots, factorizations, primitives and power series	15	003 v3.113 (7)	-	-	-	-	-	-	0
 v3.114	V3-ACC	1	The permanent questions of the original specification	16	003 v3.114 (7)	-	-	-	-	-	-	0
@@ -225,7 +225,7 @@ v3.116	V3-BASE	1	The notebook plugin and one fixed baseline	18	003 v3.116 (6)	-	
 v3.117	V3-BASE	2	The statements that the nine additions must satisfy	24	003 v3.117 (4)	-	007 v3.117 (1)	090 v3.117 (4)	-	-	-	0
 v3.118	V3-BASE	3	Nine independent additions on the unchanged baseline	5	003 v3.118 (2)	-	-	-	-	-	-	0
 v3.119	V3-NB	1	Connected computations in the installed notebook	12	003 v3.119 (5)	-	-	-	-	-	-	0
-v4.1	V4-FORM-A	F1	Every category of forms and lattices reaches sets	24	-	001 v4.1 (9)	-	-	-	-	-	0
+v4.1	V4-FORM-A	F1	Every category of forms and lattices reaches sets	25.5	-	001 v4.1 (18)	-	-	-	-	-	0
 v4.2	V4-FORM-A	1	Bilinear forms with variable value module (1 of 2)	43.5	004 v4.2a (5); 004 v4.2b (1)	017 v4.2 (6)	008 v4.2 (3)	096 v4.2 (5)	-	-	031-bil-wform	22
 v4.3	V4-FORM-A	2	Bilinear forms with variable value module (2 of 2); Bilinear forms with fixed value module (1 of 2)	41.75	004 v4.3a (6); 004 v4.3b (1)	017 v4.3 (7)	008 v4.3 (4)	096 v4.3 (5)	-	-	031-bil-wform 032-bilin-module	22
 v4.4	V4-FORM-A	3	Bilinear forms with fixed value module (2 of 2)	42.25	004 v4.4a (5); 004 v4.4b (1)	017 v4.4 (6)	008 v4.4 (3)	096 v4.4 (5)	-	-	032-bilin-module	22
@@ -235,11 +235,11 @@ v4.7	V4-FORM-A	6	Quadratic modules with values in a module (1 of 2)	41.5	004 v4.
 v4.8	V4-FORM-A	7	Nondegenerate quadratic spaces over fields (1 of 2); Quadratic modules with values in a module (2 of 2)	31	004 v4.8a (5); 004 v4.8b (1)	017 v4.8 (6)	008 v4.8 (4)	096 v4.8 (5)	-	-	quadratic-spaces quadratic-modules	15
 v4.9	V4-FORM-A	8	Quadratic forms in chosen variables (1 of 2); Matrices over a ring R (6 of 6)	39.75	004 v4.9a (6); 004 v4.9b (1)	017 v4.9 (6)	008 v4.9 (3)	096 v4.9 (4)	-	-	based-quadratic-modules matrices-r	25
 v4.10	V4-FORM-A	9	Sums of squares (1 of 2)	7	004 v4.10a (2); 004 v4.10b (1)	017 v4.10 (1)	008 v4.10 (2)	096 v4.10 (2)	-	-	sums-of-squares	2
-v4.11	V4-LAT	1	Correlation maps, perfection, integrality and coordinate presentations of formed modules	33	-	003 v4.11 (13)	-	-	-	-	-	0
+v4.11	V4-LAT	1	Correlation maps, perfection, integrality and coordinate presentations of formed modules	34	-	003 v4.11 (15)	-	-	-	-	-	0
 v4.12	V4-LAT	2	Determinant lines, Steinitz classes, ideal duals and discriminant forms	32	-	003 v4.12 (10)	-	-	-	-	-	0
 v4.13	V4-LAT	3	Primitive embeddings, gluing and equivariant lattices	22	-	003 v4.13 (7)	-	-	-	-	-	0
-v4.14	V4-LAT	4	Published W-valued forms: BilWForm versions 0 and 1	31	-	003 v4.14 (9)	-	-	-	-	-	0
-v4.15	V4-LAT	5	Published fixed-value formed modules: BilinModule versions 0–2	33	-	003 v4.15 (9)	-	-	-	-	-	0
+v4.14	V4-LAT	4	Published W-valued forms: BilWForm versions 0 and 1	32	-	003 v4.14 (13)	-	-	-	-	-	0
+v4.15	V4-LAT	5	Published fixed-value formed modules: BilinModule versions 0–2	34	-	003 v4.15 (11)	-	-	-	-	-	0
 v4.16	V4-LAT	6	Published arrows of formed modules: Arr(BilinModule) versions 0–2	33	-	003 v4.16 (9)	-	-	-	-	-	0
 v4.17	V4-LAT	7	Published integral lattices: IntegralLattice versions 0–2	33	-	003 v4.17 (9)	-	-	-	-	-	0
 v4.18	V4-LAT	8	Published subobjects of formed modules: Subobjects(BilinModule) versions 0–2	33	-	003 v4.18 (9)	-	-	-	-	-	0
@@ -375,7 +375,7 @@ v5.96	V5-FAM-ANA	5	Asymptotic expansions over growth scales; L-functions (2 of 2
 v5.97	V5-FAM-ANA	6	Interpolation (1 of 2); Enclosures (2 of 2)	19.25	005 v5.97a (4); 005 v5.97b (1)	018 v5.97 (4)	009 v5.97 (3)	097 v5.97 (4)	-	-	quadrature-and-approximation real-enclosures	8
 v5.98	V5-FAM-ANA	7	Symbolic expressions	34.75	005 v5.98a (4); 005 v5.98b (1)	018 v5.98 (5)	009 v5.98 (3)	097 v5.98 (5)	-	-	symbolic-expressions	15
 v5.99	V5-FAM-ANA	8	Ordinary differential equations and flows	18.25	005 v5.99a (3); 005 v5.99b (1)	018 v5.99 (3)	009 v5.99 (2)	097 v5.99 (3)	-	-	differential-equations	7
-v5.100	V5-COR	1	The tools that check a unit, a task and a milestone	22.5	-	002 v5.100 (8)	-	-	-	-	-	0
+v5.100	V5-COR	1	The tools that check a unit, a task and a milestone	19.5	-	002 v5.100 (11)	-	-	-	-	-	0
 v5.101	V5-COR	2	Overlattices, discriminant transports and stabilizers of families	32	-	002 v5.101 (12)	-	-	-	-	-	0
 v5.102	V5-COR	3	Decomposition of positive definite lattices and the automorphism group of an orthogonal sum	25	-	002 v5.102 (7)	-	-	-	-	-	0
 v5.103	V5-COR	4	The modular group, torsion-free modules and the plane cusps of the Coble lattice	24	-	002 v5.103 (8)	-	-	-	-	-	0
@@ -733,14 +733,14 @@ v5.454	V5-COR	355	Research book: theorems 1001 to 1200	40	-	002 v5.454 (10)	-	-	
 v5.455	V5-COR	356	Research book: theorems 1201 to 1400	40	-	002 v5.455 (10)	-	-	-	-	-	0
 v5.456	V5-COR	357	Research book: theorems 1401 to 1483	20	-	002 v5.456 (5)	-	-	-	-	-	0
 v5.457	V5-COR	358	Refactoring, lint and structure of the corpus	33	-	002 v5.457 (9)	-	-	-	-	-	0
-v5.458	V5-GEO	1	Holomorphic line bundles, complex projective space and the Appell–Humbert theorem	26	-	004 v5.458 (8)	-	-	-	-	-	0
+v5.458	V5-GEO	1	Holomorphic line bundles, complex projective space and the Appell–Humbert theorem	28	-	004 v5.458 (11)	-	-	-	-	-	0
 v5.459	V5-GEO	2	Theta functions, the Lefschetz embedding and projectivity of polarized tori	23	-	004 v5.459 (7)	-	-	-	-	-	0
-v5.460	V5-GEO	3	Folding of Lorentzian chambers and the faces of Coxeter polyhedra	18	-	006 v5.460 (6)	-	-	-	-	-	0
+v5.460	V5-GEO	3	Folding of Lorentzian chambers and the faces of Coxeter polyhedra	17.5	-	006 v5.460 (8)	-	-	-	-	-	0
 v5.461	V5-GEO	4	Vinberg's algorithm with a certificate	17	-	006 v5.461 (5)	-	-	-	-	-	0
 v5.462	V5-GEO	5	The Wythoff coarsening as a functor from folded chamber data to rational fans	30	-	006 v5.462 (8)	-	-	-	-	-	0
 v5.463	V5-GEO	6	Affine toric schemes of lattice cones and the toric scheme of a fan	18	-	006 v5.463 (5)	-	-	-	-	-	0
 v5.464	V5-GEO	7	Looijenga pairs and their charge, the registry rows and the closing check	9	-	006 v5.464 (4)	-	-	-	-	-	0
-v5.465	V5-GEO	10	Period domains of type IV as complex manifolds	26	-	008 v5.465 (7)	-	-	-	-	-	0
+v5.465	V5-GEO	10	Period domains of type IV as complex manifolds	23.5	-	008 v5.465 (7)	-	-	-	-	-	0
 v5.466	V5-GEO	11	Arithmetic quotients and Heegner divisors	27	-	008 v5.466 (8)	-	-	-	-	-	0
 v5.467	V5-GEO	12	Local systems, variations of Hodge structure and period maps	36	-	008 v5.467 (11)	-	-	-	-	-	0
 v5.468	V5-GEO	13	Cusps and compactifications of arithmetic quotients	38	-	008 v5.468 (10)	-	-	-	-	-	0
