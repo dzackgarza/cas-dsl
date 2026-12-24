@@ -102,6 +102,24 @@ Frontier agents remain responsible for the version. They state what they expect
 of later work in the catalogue, the contract, the suite and the records, and
 they do not carry that work out in advance.
 
+Two further values mark a unit that an open-weight model can carry out now.
+Such a unit is one task with one commit. Its record gives every definition and
+statement verbatim, the files to read, the one file to write, and a command
+whose output decides whether the result is right. It leaves no choice of
+mathematics, name or interface open, because a model of this kind settles an
+open choice by a guess that the check does not see. No other open unit changes
+its files, so that units run at the same time on separate branches.
+
+- `Agent: open-high`: up to an hour of work, for the stronger open-weight models.
+- `Agent: open-standard`: a few lines in one file, for the other ones.
+
+A unit of these two kinds may be handed out by its identifier as soon as its
+prerequisites are on main, before the milestones in front of it, because nothing
+else in its own milestone is needed for it. `Agent: weaker` in any other record
+says that the work suits a less capable agent, not that it is already cut to this
+size; it is first divided into units as above, and what is left keeps the old
+identifier. `Agent: frontier` stays with the frontier agents.
+
 **Pushes.** In every task document a heading `## Milestone` begins a milestone
 or a lettered part of one. A push is made after the last task of each such
 section, when `just test-push` has passed, and at no other point. The command of
