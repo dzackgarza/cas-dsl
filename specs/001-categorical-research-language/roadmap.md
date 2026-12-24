@@ -110,8 +110,8 @@ the record says so.
 
 | Milestone | Infrastructure claim that it proves | Mathematics used as evidence | Budget |
 | --- | --- | --- | --- |
-| v1.1 Ground: role workspaces, measured budgets, guarded recipes | One hosting account can still give each role its own checkout and push credential, measure every task and make a weakened check visible. | none | 48 h |
-| v1.2 First evaluation | A statement written before any kernel code is parsed, checked against the catalogue, sent to a real engine through the contract and reported as pass, false or refused. | `002.cardinality` on `Fin(n)` | 38.5 h |
+| v1.1 Ground: role workspaces, measured budgets, guarded recipes | One hosting account can still give each role its own checkout and push credential, measure every task and make a weakened check visible. | none | 47 h |
+| v1.2 First evaluation | A statement written before any kernel code is parsed, checked against the catalogue, sent to a real engine through the contract and reported as pass, false or refused. | `002.cardinality` on `Fin(n)` | 40.5 h |
 | v1.3 Formal witness interface, generated contract, one toolchain | The formal repository publishes finite sets, maps, sums, products and pointed sets as a typed public interface, and the contract generates the wire signatures from it, on one Lean toolchain in all repositories. | finite sets, maps, sums, products and pointed sets, formal side | 48 h |
 | v1.4 Finite sets and maps through the contract | Arrows are values: a map built by one leaf call is composed, applied and compared by later calls, and the kernel uses parameterized constructions of the catalogue without a line specific to any of them. | `001.map`, `001.compose`, `001.identity`, `001.product`, `001.coproduct`, `001.equal-maps` | 44 h |
 | v1.5 Chosen structure: pointed sets, functors, route selection | A category whose objects carry chosen data (a point) is declared only in the formal repository; the kernel applies its functors to objects and arrows, evaluates derived definitions and follows structural functors to the first implementation. | `062.point` and the pointed-set constructions | 43 h |
@@ -130,7 +130,7 @@ the record says so.
 | v1.18 Core exit: independent trial on fixed revisions | On fixed revisions, statements by an author who saw neither kernel nor leaves, about constructions published after the freeze, pass without a kernel change. | two constructions chosen after the freeze | 34 h |
 | v1.19 Closing audit: a less capable agent adds one category end to end | A less capable agent, given the workspace of one role at a time, the catalogue file of one small category and the generated records, formalizes it, writes its tests, its contract export and its leaf, and the statements pass without a kernel change. | the category of sets and injective maps, 087 | 44.5 h |
 
-Version 1 has 287 tasks and a total budget of 707 hours in 19 milestones.
+Version 1 has 288 tasks and a total budget of 708 hours in 19 milestones.
 
 ### How a task depends on another repository
 
@@ -155,8 +155,8 @@ on the run.
 - **Claim.** One hosting account can still give each role its own checkout and push credential, measure every task and make a weakened check visible.
 - **Reason for its place.** Every later claim about isolation, budgets and test protection is measured with these tools, and the largest risk outside mathematics, that one account cannot separate roles, is tested first.
 - **Deliverable.** A command that creates the workspace of a role, a budget recorder, the check of changed paths per role, guarded shared Lean recipes with a measured commit-tier limit, and tag and branch rules on cas-dsl.
-- **Budget.** 48 hours, the sum of its 16 tasks.
-- **Tasks.** ai-review-ci 005 T003, T004, T005, T009; ai 050 T003, T004, T005, T006, T007, T008, T009; lean-categories 010 T041; lean-cas-dsl-leaf-contracts 002 T011, T020, T022; lean-cas-dsl-leaves 089 T010.
+- **Budget.** 47 hours, the sum of its 16 tasks.
+- **Tasks.** ai-review-ci 005 T003, T004, T005, T011; ai 050 T003, T004, T005, T006, T007, T008, T009; lean-categories 010 T041; lean-cas-dsl-leaf-contracts 002 T011, T020, T022; lean-cas-dsl-leaves 089 T010.
 - **Inspection.**
 
 ```text
@@ -175,8 +175,8 @@ protect-suite-and-core-tags
 - **Claim.** A statement written before any kernel code is parsed, checked against the catalogue, sent to a real engine through the contract and reported as pass, false or refused.
 - **Reason for its place.** Nothing can be shown until one statement passes through all repositories; this is the least such run, and it fixes the output lines that every later milestone uses.
 - **Deliverable.** `just run FILE` evaluates a surface file against a published leaf.
-- **Budget.** 38.5 hours, the sum of its 16 tasks.
-- **Tasks.** ai-review-ci 005 T006, T010; lean-cas-dsl-leaf-contracts 002 T023; lean-cas-dsl-leaves 089 T009; cas-dsl 001 T194, T195, T196, T197, T198, T199, T200, T201, T300, T301, T302, T556.
+- **Budget.** 40.5 hours, the sum of its 17 tasks.
+- **Tasks.** ai-review-ci 005 T006, T009, T010; lean-cas-dsl-leaf-contracts 002 T023; lean-cas-dsl-leaves 089 T009; cas-dsl 001 T194, T195, T196, T197, T198, T199, T200, T201, T300, T301, T302, T556.
 - **Inspection.**
 
 ```text
