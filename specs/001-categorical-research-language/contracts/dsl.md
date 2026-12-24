@@ -50,7 +50,7 @@ argument    = expression | "..." ;
 
 expression  = conjunct {"and" conjunct} ;
 conjunct    = placed [relation placed] ;
-relation    = "=" | "≠" | "∈" | "∉" | "⊆" | "≤" | "<" | "is" ;
+relation    = "=" | "≠" | "∈" | "∉" | "⊆" | "≤" | "≥" | "<" | "is" ;
 placed      = mapping {"in" mapping ["using" "(" expression ")"]} ;
 mapping     = pattern "↦" mapping | arrow ;
 arrow       = bound ["→" arrow] ;
@@ -90,7 +90,9 @@ entry       = expression "↦" expression ;
 
 A line break outside every bracket ends a statement, unless the line ends with an
 infix sign or with `:=`. Two factors without a sign between them are a product by
-juxtaposition. An `entry` is read before a `mapping`: directly inside braces,
+juxtaposition; the second factor then begins with neither `-` nor `|`, so `a -b` is a
+difference, and a `|` after a complete operand closes the bars that are open or, directly
+inside braces, begins the condition of a comprehension. An `entry` is read before a `mapping`: directly inside braces,
 `a ↦ b` is an entry of a graph. The body of a test ends at the next `test` item or at the end
 of the file, unless a statement begins at the column of the word `test`; such a
 statement is an item of the file. Bindings of a body are local to its test, and
@@ -188,7 +190,7 @@ left except nonassociative relations):
 | Arrow `→` | 55 |
 | Map abstraction `x ↦ e`, tuple-pattern abstraction | 51 |
 | Placement `e in C` and `e in C using (proof(...))` | 50 |
-| Relations `= ≠ ∈ ∉ ⊆ ≤ < is` | 45 |
+| Relations `= ≠ ∈ ∉ ⊆ ≤ ≥ < is` | 45 |
 | Conjunction `and` | 35 |
 
 A prefix construction or registered map selection is an expression at atom

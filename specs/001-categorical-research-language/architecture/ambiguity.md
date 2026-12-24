@@ -128,6 +128,10 @@ additive group, one by its addition. The report for `cat.rings` contains
   to cat.sets: 13 routes, 1 classes
 ```
 
+The names stand in the order of the routes of the registry row, and the numbers of the
+classes follow the order in which the report finds them; class 1 is here the
+multiplicative route.
+
 All composites from rings to sets have one meaning. `|R|` and
 `x in R` need no name. "R as a magma" is refused, with the two names. In ℤ/6 the
 elements 2 and 3 have the product 5 in `AdditiveMagma()` and 0 in
