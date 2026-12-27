@@ -11,6 +11,7 @@ Acceptance: just test-milestone v1.2a
 ### Unit 1: T194
 Paths: justfile, lakefile.lean, .gitignore, leaves.pin, sage-image.pin, scripts/setup.sh, scripts/run_corpus.py, scripts/milestones/README.md
 Budget: 4h
+Token budget: 14571
 - [ ] T194 id = "T194"
     order = 0
     prerequisites = ["dzackgarza/ai-review-ci#589:T003", "dzackgarza/lean-cas-dsl-leaves#11:T009"]
