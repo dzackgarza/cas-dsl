@@ -1622,7 +1622,7 @@ def render_repository(root: Path, issues_file: Path, only: str = "", partial: bo
 
 
 
-def protect_token_budgets(path: Path, text: str) -> None:
+def protect_token_budgets(path: Path, text: str, repo: str) -> None:
     if path.name != "tasks.md" or not path.is_file():
         return
     previous = path.read_text(encoding="utf-8")
@@ -1630,7 +1630,7 @@ def protect_token_budgets(path: Path, text: str) -> None:
         return
 
     def limits(content: str) -> dict[str, int]:
-        document = check_plan.parse_document(content, path.parents[2].name, path.parent.name)
+        document = check_plan.parse_document(content, repo, path.parent.name)
         if not document.wrapped or document.errors:
             raise RecordError(f"{path}: cannot compare token budgets in an invalid task document")
         return {task.id: task.token_budget for task in document.tasks if task.token_budget is not None}
@@ -1714,7 +1714,7 @@ def run_render(options: argparse.Namespace) -> int:
     issues = options.issues or root.parent / CAS / PLAN / "issues.tsv"
     rendered = render_repository(root, issues, options.feature, options.partial)
     for feature, text in rendered.items():
-        protect_token_budgets((options.out or root) / "specs" / feature / "tasks.md", text)
+        protect_token_budgets((options.out or root) / "specs" / feature / "tasks.md", text, root.name)
     for feature, text in rendered.items():
         path = f"specs/{feature}/tasks.md"
         existing = (root / path).read_text(encoding="utf-8") if (root / path).exists() else ""
@@ -1776,7 +1776,7 @@ def run_build(options: argparse.Namespace) -> int:
                if not options.generated_only or re.search(r"-version-[2-5]/tasks\.md$|/milestones\.tsv$", key[1])}
     for (repo, path), text in sorted(outputs.items()):
         target = out / repo / path
-        protect_token_budgets(target, text)
+        protect_token_budgets(target, text, repo)
         if re.search(r"-version-[2-5]/tasks\.md$", path) and target.exists() and not options.force:
             if any(done for done, _ in recorded_state(target.read_text(encoding="utf-8")).values()):
                 raise RecordError(f"{repo}/{path} has checked boxes; it is the authority now (use --force to replace it)")
