@@ -149,6 +149,7 @@ Acceptance: just test-milestone v1.2b
 ### Unit 12: T557
 Paths: scripts/check_plan.py, scripts/test_check_plan.py
 Budget: 0.5h
+Token budget: 1734
 - [ ] T557 id = "T557"
     order = 11
     prerequisites = []
@@ -161,6 +162,7 @@ Budget: 0.5h
 ### Unit 13: T558
 Paths: justfile
 Budget: 0.5h
+Token budget: 2057
 - [ ] T558 id = "T558"
     order = 12
     prerequisites = ["T557"]
