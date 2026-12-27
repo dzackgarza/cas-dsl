@@ -8,17 +8,47 @@ does for this project.
 
 ## 1. The numbers
 
-- A task has one number, the line `Budget:` of its record, and it is at most 4
-  hours.
+- The `Budget:` line of a task sets its time limit, at most 4 hours.
 - A milestone has the sum of the budgets of its tasks in all repositories, and
   this sum is less than 48 hours. A milestone with several pushes in one
   repository has parts, such as v1.3a and v1.3b. Their sum counts.
-- There is no second number, no factor and no tolerance. A budget never grows. A
-  task that needs more time than its budget is too large and becomes several
-  tasks.
+- There is no grace period. A task that needs more time than its budget is
+  too large and goes back for decomposition.
 
 `python3 scripts/check_plan.py` refuses a plan that breaks one of the two limits.
 The [roadmap](../roadmap.md) gives the sum of each milestone.
+
+### Generated tokens
+
+Set the limit before starting work (R79). Read the task's required changes,
+prerequisites and acceptance cases. Calibrate against completed work of
+comparable scope and complexity on the same model, using measured reasoning,
+output and generation time. Link each comparison to its repository, feature,
+task ID and provider receipt on the owning issue. Include retries and count
+each request once. A session shared by several tasks needs request boundaries
+before it can supply a measurement for one task. Count reasoning once if the
+provider includes it in the output total.
+
+Write `Token budget:` followed by a positive integer below `Budget:` in the
+task record. The [renderer](../../../scripts/plan_records.py) carries it to
+the same unit in `tasks.md`, outside the eight lines read by itree. The
+published document owns later changes, including caps for tasks generated
+directly from the catalogue. A missing line means the allocation is still
+outstanding. Neither the renderer nor the [checker](../../../scripts/check_plan.py)
+infers a number from planned hours. Regeneration refuses to drop or raise
+an existing limit, even when forced.
+
+Record available provider measurements alongside the task's acceptance
+evidence on the owning issue. Report generated, input and cached input counts
+separately and identify any overlap. Input never spends this budget. If a
+counter is unavailable, say so and leave the count unknown. A session whose
+provider supplies no counts cannot be metered here.
+
+When an unfinished task reaches either limit, stop with the box open and
+record the exact remaining acceptance obligation. Resume only through the
+planning procedure for an overrun. Use measured results to calibrate future
+allocations and retain the evidence for any revision. These file checks
+cannot detect what a running session has spent.
 
 ## 2. What counts as used
 

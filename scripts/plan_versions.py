@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Write the task documents of the project from the category catalogue and from task records.
 
     python3 scripts/plan_versions.py generate [--repos DIR] [--out DIR] [--catalogue DIR] [--force]
@@ -41,8 +40,8 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-import check_plan  # noqa: E402
-from plan_records import (  # noqa: E402
+import check_plan
+from plan_records import (
     Index, Issues, Key, Planned, Record, RecordError, Section, in_order, number_key, parse_records,
     planned_task, recorded_state, render_document, without_state,
 )
@@ -54,7 +53,6 @@ VERSIONS = (2, 3, 4, 5)
 PLAN = "specs/001-categorical-research-language/plan"
 CATALOGUE_URL = "https://github.com/dzackgarza/lean-categories/blob/main/specs/012-category-interfaces/items"
 
-# Hours are counted in fortieths of an hour, so that every weight of the rule is an integer.
 HOUR = 40
 QUARTER = HOUR // 4
 FORMAL_WEIGHT = {"universal": 40, "functor": 30, "constructor": 30, "method": 30, "comparison": 30, "cell": 30,
@@ -63,14 +61,13 @@ FORMAL_LIMIT, TEST_LIMIT, CONTRACT_LIMIT, LEAF_LIMIT = 120, 96, 80, 120
 CATEGORY_ROW, TEST_WEIGHT, CONTRACT_WEIGHT, LEAF_WEIGHT = 40, 16, 10, 30
 PART_LIMIT = 44 * HOUR
 INTEGRATION = RELEASE = 1 * HOUR
-PIN = QUARTER  # the commit that sets the formal revision, before the sealed statements that import it
+PIN = QUARTER
 
-# Tasks of version 1 whose results every later task of the role uses.
 ROUTE_REPORT: Key = (FORMAL, "013-obligations-and-routes", "T007")
 FALLBACK_FORMAL, FALLBACK_LEAVES = "lean-categories 014 v1.19", "lean-cas-dsl-leaves 092 v1.19"
 LAST_TASK_OF_VERSION_1: Key = (CAS, "001-categorical-research-language", "T353")
 
-ENGINES = (  # preference order: name in the text, backend file prefix, pattern at the start of an entry
+ENGINES = (
     ("Sage", "sage", r"Sage"),
     ("GAP", "gap", r"GAP|CAP|QPA"),
     ("PARI", "pari", r"PARI"),
@@ -96,8 +93,6 @@ def quarter(units: int) -> int:
     return -(-units // QUARTER) * QUARTER
 
 
-# --------------------------------------------------------------------------------------------------
-# Inputs
 
 
 @dataclass
@@ -114,15 +109,15 @@ class Scope:
 @dataclass
 class Inputs:
     items: dict[str, dict[str, str]]
-    names: dict[str, str]          # category -> title of its file
-    needs: dict[str, list[str]]    # item -> items it needs or is composed of
+    names: dict[str, str]
+    needs: dict[str, list[str]]
     rules: list[tuple[str, str]]
     scopes: dict[str, Scope]
     categories: dict[str, tuple[str, str]]
     issues: Issues
     messages: list[str] = field(default_factory=list)
-    surface: dict[str, str] = field(default_factory=dict)  # item -> name in the language
-    forms: dict[str, str] = field(default_factory=dict)    # item -> the value form that a contract task adds
+    surface: dict[str, str] = field(default_factory=dict)
+    forms: dict[str, str] = field(default_factory=dict)
 
 
 def read_item_table(path: Path, items: dict[str, dict[str, str]]) -> dict[str, str]:
@@ -152,7 +147,6 @@ def read_inputs(plan: Path, catalogue: Path) -> Inputs:
             text += " " + item.get("origin", "")
         named = [word.strip(".,;()`") for word in text.replace(",", " ").split()]
         needs[identifier] = [word for word in dict.fromkeys(named) if word in items and word != identifier]
-    # A native item cannot rest on an item that is composed from it, so a cycle loses that `needs` entry.
     messages = []
     while cycle := check_plan.find_cycle(needs):
         steps = list(zip(cycle, cycle[1:]))
@@ -184,8 +178,6 @@ def module_name(inputs: Inputs, category: str) -> str:
     return inputs.categories.get(category, ("", ""))[1] or "".join(word.capitalize() for word in bare.split("-"))
 
 
-# --------------------------------------------------------------------------------------------------
-# Allocation of items to scopes, and their order
 
 
 def home_scope(inputs: Inputs, identifier: str) -> str:
@@ -194,7 +186,7 @@ def home_scope(inputs: Inputs, identifier: str) -> str:
     numbered = re.match(r"\d{3}-", category)
     for pattern, target in inputs.rules:
         if pattern.startswith("group:"):
-            continue  # every category of a group has a rule of its own
+            continue
         if fnmatch.fnmatchcase(identifier, pattern) or (not numbered and fnmatch.fnmatchcase(category + ".x", pattern)):
             return target
     raise SystemExit(f"allocation-rules.tsv: no rule matches {identifier}")
@@ -289,7 +281,6 @@ def order_items(inputs: Inputs, scope: Scope, identifiers: list[str]) -> list[tu
         group = groups[index]
         while any(remaining[name] for name in group):
             found = {name: ready(name) for name in group if remaining[name]}
-            # First a category that can be finished, then the one that gets furthest, then the listed order.
             best = min(found, key=lambda name: (len(found[name]) < len(remaining[name]),
                                                 -len(found[name]) / len(remaining[name]), rank[name]))
             if not found[best]:
@@ -305,8 +296,6 @@ def order_items(inputs: Inputs, scope: Scope, identifiers: list[str]) -> list[tu
     return runs
 
 
-# --------------------------------------------------------------------------------------------------
-# Packing
 
 
 def pack(entries: list[tuple[str, int]], limit: int, first: int = 0) -> list[tuple[list[str], int]]:
@@ -350,9 +339,9 @@ class Part:
 
     scope: Scope
     index: int
-    formal: list[tuple[str, list[str], int]] = field(default_factory=list)  # category, items, hours
+    formal: list[tuple[str, list[str], int]] = field(default_factory=list)
     closings: list[Closing] = field(default_factory=list)
-    reserved: int = 0  # hours of records of other features that carry the label of this part
+    reserved: int = 0
     release: bool = False
     number: str = ""
     title: str = ""
@@ -444,8 +433,6 @@ def cut_into_parts(
     return parts
 
 
-# --------------------------------------------------------------------------------------------------
-# Hand-written records
 
 
 @dataclass
@@ -518,8 +505,6 @@ def document_milestones(text: str) -> list[tuple[str, str, float, list[str]]]:
     return result
 
 
-# --------------------------------------------------------------------------------------------------
-# Text of the generated tasks
 
 
 def engine_choice(item: dict[str, str]) -> tuple[str, str, str]:
@@ -586,8 +571,8 @@ class Writer:
         self.counter: collections.Counter = collections.Counter()
         self.sections: dict[tuple[str, int], list[Section]] = collections.defaultdict(list)
         self.index = Index(inputs.issues)
-        self.owner: dict[tuple[str, str], Key] = {}       # (role, item) -> the task that delivers it
-        self.last_formal: dict[str, Key] = {}             # category -> its latest formal task
+        self.owner: dict[tuple[str, str], Key] = {}
+        self.last_formal: dict[str, Key] = {}
         self.formal_rank: dict[Key, int] = {}
         self.formal_total = collections.Counter(category for part in parts for category, _, _ in part.formal)
         self.formal_count: collections.Counter = collections.Counter()
@@ -600,7 +585,7 @@ class Writer:
         self.previous_end: dict[int, list[Key]] = {}
         self.release_of: dict[int, Key] = {1: LAST_TASK_OF_VERSION_1}
         self.category_home: dict[str, str] = {}
-        self.elsewhere: dict[int, list[Key]] = {}         # version -> last tasks of its milestones in other features
+        self.elsewhere: dict[int, list[Key]] = {}
 
     def key(self, repo: str, version: int, identifier: str) -> Key:
         return repo, version_feature(repo, version), identifier
@@ -621,7 +606,6 @@ class Writer:
         used = {provider for _, providers in tasks for provider in providers}
         return [key for key, _ in tasks if key not in used]
 
-    # -- formalization -------------------------------------------------------------------------------
 
     def formal_needs(self, category: str, identifiers: list[str]) -> list[Key]:
         """The previous formal task of the category and, of each other category, the latest needed task."""
@@ -768,7 +752,6 @@ class Writer:
     def listing(self, categories: list[str]) -> str:
         return joined([f"`{category}`" for category in categories], 6)
 
-    # -- tests and integration in cas-dsl ------------------------------------------------------------
 
     def cas_links(self, version: int) -> str:
         return f"Formal milestone: {self.latest[FORMAL]}; Leaves milestone: {self.latest[LEAVES]}."
@@ -848,7 +831,6 @@ class Writer:
         _, _, _, identifier, fact = min(facts)
         return identifier, shortened(fact, 160)
 
-    # -- one part over all repositories ---------------------------------------------------------------
 
     def write_part(self, part: Part, extra_records: dict[str, list[Planned]]) -> None:
         version = part.scope.version
@@ -870,7 +852,6 @@ class Writer:
             self.latest[LEAVES] = f"{LEAVES} {version_feature(LEAVES, version)[:3]} {part.number}"
         links = self.cas_links(version)
 
-        # Closing tasks: a test record stands with the sealed statements, unless it needs an integration record here.
         late: list[Closing] = []
         early: list[Closing] = []
         for closing in part.closings:
@@ -1143,13 +1124,11 @@ class Writer:
         self.release_of[version] = (CAS, feature, identifier)
 
 
-# --------------------------------------------------------------------------------------------------
-# The whole plan
 
 
 @dataclass
 class Result:
-    files: dict[tuple[str, str], str]  # (repository, path) -> text
+    files: dict[tuple[str, str], str]
     milestones: list[list[str]]
     messages: list[str]
 
@@ -1174,7 +1153,7 @@ def place_closings(inputs: Inputs, files: list[RecordFile], home: dict[str, str]
             raise RecordError(f"{identifier}: Category names no category file: {fields.get('Category', '')}")
         if fields.get("Scope"):
             wanted = fields["Scope"].strip("{} ")
-            wanted = committed.get(wanted, wanted).split(".")[0]  # an earlier run wrote the number of the scope
+            wanted = committed.get(wanted, wanted).split(".")[0]
             if wanted not in version_scopes:
                 raise RecordError(f"{identifier}: Scope {wanted} has no generated tasks in version {closing.version}")
             candidates = [(order[wanted], n, wanted) for n, (c, _) in enumerate(runs[wanted]) if c in categories] or \
@@ -1187,10 +1166,9 @@ def place_closings(inputs: Inputs, files: list[RecordFile], home: dict[str, str]
             candidates = [entry for entry in found if entry[2] == preferred] or found
             if not candidates:
                 raise RecordError(f"{identifier}: no item of {', '.join(categories)} is generated in version {closing.version}")
-        # A statement stands after the last item that it names.
         for item in re.split(r"[,\s]+", fields.get("Catalogue items", "")):
             if item not in place:
-                continue  # delivered in version 1
+                continue
             if inputs.scopes[place[item][2]].version > closing.version:
                 raise RecordError(f"{identifier}: item {item} belongs to {place[item][2]}, after version {closing.version}")
             if place[item][2] in version_scopes:
@@ -1280,7 +1258,6 @@ def build(repos: Path, catalogue: Path, plan: Path, partial: bool = False) -> Re
     crossing = [i for i in moved if inputs.scopes[home[i]].version != inputs.scopes[final[i]].version]
     messages.append(f"{len(inputs.items)} items; {len(moved)} moved to a later scope by their needs, {len(crossing)} of them to a later version")
 
-    # Runs of items per scope, closing tasks, and hours that hand-written records add to a part.
     runs: dict[str, list[tuple[str, list[str]]]] = {}
     for label, scope in inputs.scopes.items():
         if scope.kind == "catalogue":
@@ -1311,7 +1288,6 @@ def build(repos: Path, catalogue: Path, plan: Path, partial: bool = False) -> Re
         inputs.scopes[label] = Scope(label, version, place, "records", "", label, [])
         messages.append(f"scope {label} has no row in plan/scopes.tsv; it is placed at the end of version {version}")
 
-    # Parts and their numbers, in program order through generated and hand-written scopes.
     all_parts: list[Part] = []
     numbers: dict[tuple[str, str], str] = {}
     seen: set[str] = set()
@@ -1342,7 +1318,6 @@ def build(repos: Path, catalogue: Path, plan: Path, partial: bool = False) -> Re
             program.append((number, scope, k, part))
     part_titles(inputs, all_parts)
 
-    # Which sections exist decides how a label with a repository in front of it is written.
     writer = Writer(inputs, all_parts, final)
     writer.index.partial = partial
     writer.category_home = category_homes(inputs, home)
@@ -1433,13 +1408,11 @@ def build(repos: Path, catalogue: Path, plan: Path, partial: bool = False) -> Re
         for milestone in file.milestones:
             if file.in_version_directory:
                 by_number[re.sub("[a-z]$", "", milestone.label)].append((file, milestone))
-    # Record sections of the version directories are known before any reference to them is resolved.
     for number, _, _, part in program:
         for file, milestone in by_number.get(number, []):
             suffix = "" if not part or file.repo != CAS else "b"
             writer.index.add(file.repo, file.feature, milestone.label + suffix if part else milestone.label, [t.id for t in milestone.tasks])
 
-    # A loose record placed by its category is citable from every other record.
     for (label, run), found in placed.items():
         for closing in found:
             writer.index.sections.setdefault((CAS, version_feature(CAS, closing.version)), {}).setdefault("closing", []).append(closing.record.id)
@@ -1467,7 +1440,7 @@ def build(repos: Path, catalogue: Path, plan: Path, partial: bool = False) -> Re
                 section = Section(milestone.label, milestone.title, milestone.fields,
                                   [planned_task(r, writer.index, file.repo, file.feature, links) for r in milestone.tasks])
                 writer.sections[file.repo, scope.version].append(section)
-                if file.repo == CAS:  # the next generated part starts after these tasks as well
+                if file.repo == CAS:
                     done = [(writer.key(CAS, scope.version, task.id), task.prerequisites) for task in section.tasks]
                     used = {provider for _, providers in done for provider in providers}
                     before = [key for key in writer.previous_end.get(scope.version, []) if key not in used]
@@ -1588,8 +1561,6 @@ def milestone_rows(writer: Writer, table: list, files: list[RecordFile], documen
     return rows
 
 
-# --------------------------------------------------------------------------------------------------
-# Records -> task documents of one repository
 
 
 def formalizing_tasks(files: list[RecordFile], documents: list[check_plan.Document]) -> dict[str, Key]:
@@ -1649,8 +1620,25 @@ def render_repository(root: Path, issues_file: Path, only: str = "", partial: bo
     return written
 
 
-# --------------------------------------------------------------------------------------------------
-# Commands
+
+
+def protect_token_budgets(path: Path, text: str) -> None:
+    if path.name != "tasks.md" or not path.is_file():
+        return
+    previous = path.read_text(encoding="utf-8")
+    if f"{check_plan.TOKEN_FIELD}:" not in previous:
+        return
+
+    def limits(content: str) -> dict[str, int]:
+        document = check_plan.parse_document(content, path.parents[2].name, path.parent.name)
+        if not document.wrapped or document.errors:
+            raise RecordError(f"{path}: cannot compare token budgets in an invalid task document")
+        return {task.id: task.token_budget for task in document.tasks if task.token_budget is not None}
+
+    proposed = limits(text)
+    for name, limit in limits(previous).items():
+        if name not in proposed or proposed[name] > limit:
+            raise RecordError(f"{path}: cannot remove or increase the token budget of {name} ({limit})")
 
 
 def write_file(path: Path, text: str) -> None:
@@ -1724,7 +1712,10 @@ def main(arguments: list[str] | None = None) -> int:
 def run_render(options: argparse.Namespace) -> int:
     root = options.repo_root.resolve()
     issues = options.issues or root.parent / CAS / PLAN / "issues.tsv"
-    for feature, text in render_repository(root, issues, options.feature, options.partial).items():
+    rendered = render_repository(root, issues, options.feature, options.partial)
+    for feature, text in rendered.items():
+        protect_token_budgets((options.out or root) / "specs" / feature / "tasks.md", text)
+    for feature, text in rendered.items():
         path = f"specs/{feature}/tasks.md"
         existing = (root / path).read_text(encoding="utf-8") if (root / path).exists() else ""
         state = recorded_state(existing)
@@ -1781,14 +1772,16 @@ def run_build(options: argparse.Namespace) -> int:
         print(f"{len(differences)} differences")
         return 1 if differences else 0
     out = (options.out or repos).resolve()
-    for (repo, path), text in sorted(result.files.items()):
+    outputs = {key: value for key, value in result.files.items()
+               if not options.generated_only or re.search(r"-version-[2-5]/tasks\.md$|/milestones\.tsv$", key[1])}
+    for (repo, path), text in sorted(outputs.items()):
         target = out / repo / path
+        protect_token_budgets(target, text)
         if re.search(r"-version-[2-5]/tasks\.md$", path) and target.exists() and not options.force:
             if any(done for done, _ in recorded_state(target.read_text(encoding="utf-8")).values()):
                 raise RecordError(f"{repo}/{path} has checked boxes; it is the authority now (use --force to replace it)")
-    for (repo, path), text in result.files.items():
-        if not options.generated_only or re.search(r"-version-[2-5]/tasks\.md$|/milestones\.tsv$", path):
-            write_file(out / repo / path, text)
+    for (repo, path), text in outputs.items():
+        write_file(out / repo / path, text)
     for line in result.messages + statistics(result):
         print(line)
     return 0

@@ -22,12 +22,11 @@ import check_plan
 
 OWNER = check_plan.OWNER
 MILESTONE_FIELDS = check_plan.FIELDS
-BEFORE = "Before"  # optional: the milestone of the same document that a run must reach later than this one
+BEFORE = "Before"
 TASK_FIELDS = (
     "Role", "Agent", "Budget", "Prerequisites", "Paths", "Focused preparation", "Formal milestone", "Leaves milestone",
-    "Requirements", "Catalogue items", "Proves", "Category", "Scope",
+    "Requirements", "Catalogue items", "Proves", "Category", "Scope", check_plan.TOKEN_FIELD,
 )
-# A correction is the task that a contribution review adds after the plan was made (check_plan.Task.planned).
 ROLES = ("core", "test", "formalization", "contract", "leaf", "integration", "correction")
 LABEL = r"\{V\d-[A-Z0-9-]+(?:\.[A-Z]?\d+[a-z]?)?\}"
 MILESTONE_HEADING = re.compile(rf"# Milestone ({LABEL}|v\d+\.\d+[a-z]?): (.+)")
@@ -40,7 +39,7 @@ NOTICE = (
 )
 PLAN_URL = "https://github.com/dzackgarza/cas-dsl/blob/main/specs/001-categorical-research-language/"
 
-Key = tuple[str, str, str]  # repository, feature directory, task id
+Key = tuple[str, str, str]
 
 
 @dataclass
@@ -57,7 +56,8 @@ class Planned:
     prerequisites: list[Key] = field(default_factory=list)
     requirements: list[str] = field(default_factory=list)
     items: list[str] = field(default_factory=list)
-    preparation: str = ""  # the just recipe that the workflow runs before the focused tests of the unit
+    preparation: str = ""
+    token_budget: int | None = None
 
 
 @dataclass
@@ -80,6 +80,7 @@ class Record:
     write: str
     accept: str
     file: str
+    token_budget: int | None = None
 
     @property
     def budget(self) -> float:
@@ -121,7 +122,7 @@ def parse_records(text: str, file: str) -> tuple[list[RecordMilestone], list[Rec
     milestones: list[RecordMilestone] = []
     loose: list[Record] = []
     task: Record | None = None
-    part = ""  # "", "fields", "write", "accept"
+    part = ""
     buffers: dict[str, list[str]] = {}
 
     def close() -> None:
@@ -145,6 +146,13 @@ def parse_records(text: str, file: str) -> tuple[list[RecordMilestone], list[Rec
         elif part == "fields":
             name, colon, value = line.partition(":")
             known = TASK_FIELDS if task else [*MILESTONE_FIELDS, BEFORE]
+            if colon and name == check_plan.TOKEN_FIELD:
+                if task is None or task.token_budget is not None:
+                    raise RecordError(f"{file}: {name} belongs once to a task")
+                try:
+                    task.token_budget = check_plan.read_token_budget(value.strip())
+                except ValueError as error:
+                    raise RecordError(f"{file}: {task.id}: {error}") from error
             if colon and name in known:
                 (task or milestones[-1]).fields[name] = value.strip()
         elif part in ("write", "accept"):
@@ -240,9 +248,9 @@ class Index:
 
     issues: Issues
     sections: dict[tuple[str, str], dict[str, list[str]]] = field(default_factory=dict)
-    partial: bool = False  # drop a reference to a milestone that has no records yet, and note it
+    partial: bool = False
     dropped: list[str] = field(default_factory=list)
-    items: dict[str, Key] = field(default_factory=dict)  # catalogue item -> the task that formalizes it
+    items: dict[str, Key] = field(default_factory=dict)
 
     def add(self, repo: str, feature: str, number: str, tasks: list[str]) -> None:
         self.sections.setdefault((repo, feature), {}).setdefault(number, []).extend(tasks)
@@ -251,11 +259,10 @@ class Index:
         homes = [name for (owner, name), numbers in self.sections.items()
                  if owner == repo and any(identifier in tasks for tasks in numbers.values())]
         if feature and (feature in homes or repo != "cas-dsl"):
-            return feature  # a bare id belongs to its own feature; only cas-dsl numbers its tasks across features
+            return feature
         if len(homes) == 1:
             return homes[0]
         if not homes and repo == "cas-dsl":
-            # A cas-dsl task id determines its feature; version 1 holds every id not placed later.
             return self.issues.feature(repo, "001")
         raise RecordError(f"{repo} {identifier}: found in {len(homes)} features; name the feature")
 
@@ -321,7 +328,7 @@ def planned_task(record: Record, index: Index, repo: str, feature: str, extra: t
     if extra:
         fields.setdefault("Formal milestone", extra[0])
         fields.setdefault("Leaves milestone", extra[1])
-    for name in ("Formal milestone", "Leaves milestone"):  # a task stands for the milestone that publishes it
+    for name in ("Formal milestone", "Leaves milestone"):
         if named := re.fullmatch(rf"(\S+) (\d{{3}}) ({check_plan.TASK_ID})\.?", fields.get(name, "")):
             home = index.sections.get((named[1], index.issues.feature(named[1], named[2])), {})
             fields[name] = next((f"{named[1]} {named[2]} {number}" for number, tasks in home.items() if named[3] in tasks), fields[name])
@@ -346,6 +353,7 @@ def planned_task(record: Record, index: Index, repo: str, feature: str, extra: t
         [re.split(r"\s", entry)[0] for entry in split_list(fields.get("Requirements", "none"))],
         items,
         fields.get("Focused preparation", ""),
+        record.token_budget,
     )
 
 
@@ -422,6 +430,7 @@ def render_document(
                 f"Paths: {', '.join(task.paths)}",
                 *([f"Focused preparation: {task.preparation}"] if task.preparation else []),
                 f"Budget: {hours(task.budget)}",
+                *([f"{check_plan.TOKEN_FIELD}: {task.token_budget}"] if task.token_budget is not None else []),
                 f'- [{"x" if done else " "}] {task.id} id = "{task.id}"',
                 *(f"    {label} = {json.dumps(value, ensure_ascii=False)}" for label, value in members.items()),
                 "",

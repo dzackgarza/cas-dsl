@@ -77,6 +77,7 @@ R75	required	.specify/memory/constitution.md "Complete planning"	specs/001-categ
 R76	required	AGENTS.md "Work on the next mathematical capability"	applies to planning, specification and documentation work; .specify/memory/constitution.md "Governance"
 R77	required	specs/001-categorical-research-language/roadmap.md "What version 1 contains"	the claim of each milestone in the table of that section; T262, T320, T331, T351
 R78	required	scripts/README.md "Focused checks"	scripts/test_check_cas_source.py and ai-review-ci:tests/test_local_lean_focus.py for a single file, T194 for the corpus runner and T198 for the kernel parser
+R79	required	specs/001-categorical-research-language/architecture/budgets.md "Generated tokens"	scripts/plan_records.py, scripts/plan_versions.py and scripts/check_plan.py for per-task limits, scripts/test_plan_versions.py and scripts/test_check_plan.py for rendering and preservation, measurement gaps on issue 1
 E1	example	specs/001-categorical-research-language/roadmap.md "v1.9 ℤⁿ inherits the traversal"	T262, T264, T306; `tests/slice/zn-enumeration.cas`; lean-cas-dsl-leaves 091 T007
 E2	example	specs/001-categorical-research-language/roadmap.md "Strategy"	specs/001-categorical-research-language/plan/scopes.tsv; the order sets, orders, monoids, rings, modules of version 2; scripts/plan_versions.py
 E3	example	specs/001-categorical-research-language/category-versions.md "Existence and chosen data"	lean-categories 011 T001; lean-categories 013 T003; T257

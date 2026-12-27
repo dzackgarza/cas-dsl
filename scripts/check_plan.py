@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Check the task documents of all repositories of the project as one plan.
 
     python3 scripts/check_plan.py --repo cas-dsl=. --repo lean-categories=../lean-categories \\
@@ -38,19 +37,15 @@ QUALIFIED = re.compile(rf"([^/\s]+)/([^/\s#]+)#([1-9][0-9]*):({TASK_ID})")
 UNIT = re.compile(r"### Unit (\S+): (.+)")
 MILESTONE = re.compile(r"## Milestone (\S+): (.+)")
 BUDGET = re.compile(r"Budget: (\d+(?:\.\d+)?)h")
+TOKEN_FIELD = "Token budget"
 MILESTONE_NUMBER = re.compile(r"v(\d+)\.(\d+)([a-z]?)")
 FIELDS = ("Deliverable", "Inspect", "Acceptance")
-# The program of the workflow, in a checkout of dzackgarza/ai in which `lake build flow` has run.
 FLOW = Path("spec-kit/workflows/formal/.lake/build/bin/flow")
 EVIDENCE_KINDS = ("issue_comment", "commit", "pull_request", "documented_test")
 UNIT_HOURS = 4
 MILESTONE_HOURS = 48
-# The total budget of a version over all repositories. It is fixed: new work moves other work to a later version.
 VERSION_HOURS = {1: 707}
-# These repositories also have features outside this plan, and a feature numbers its milestones itself. Only the named
-# features belong to the versions of this plan; every feature of another repository does.
 PLAN_FEATURES = {"ai": {"050"}, "ai-review-ci": {"005"}}
-# An issue number that plan/issues.tsv does not know yet is written as this base plus its row number.
 PLACEHOLDER_ISSUE = 90000
 PLANNING_VERBS = {"decide", "plan", "specify", "investigate", "design", "explore", "research"}
 ORIGINAL_TASKS = {f"T{n:03d}" for n in range(1, 194)} - {"T152"}
@@ -59,8 +54,8 @@ EXEMPTIONS = "specs/001-categorical-research-language/plan/test-exemptions.tsv"
 REGISTER = "docs/owner-requirements.md"
 FIRST_FEATURE = "001-categorical-research-language"
 PIN_FILES = {"lakefile.lean", "lakefile.toml", "lake-manifest.json", "leaves.pin", "contract.pin"}
-UNPINNED = {"lean-categories"}  # it builds on no other repository of the plan, so its build files pin none
-STRUCTURAL = re.compile(  # a `compute:` line that says that the value is the input itself, seen through a functor
+UNPINNED = {"lean-categories"}
+STRUCTURAL = re.compile(
     r"(?:it is |w is )?(?:the )?(?:identity|identities|identical|projections?|forget|relabel|reindex|nothing|none|no comput)[^;.]*\.?$"
     r"|(?:total|all|immediate|direct|trivial|definitional)\.?$|as [\w-]+\.[\w-]+\.?$|not computable", re.I)
 
@@ -80,6 +75,7 @@ class Task:
     milestone: str = ""
     budget: float = 0.0
     paths: list[str] = field(default_factory=list)
+    token_budget: int | None = None
 
     @property
     def key(self) -> tuple[str, str, str]:
@@ -167,6 +163,12 @@ def _parse_task(lines: list[str], position: int, repo: str, feature: str) -> Tas
     )
 
 
+def read_token_budget(value: str) -> int:
+    if not re.fullmatch(r"[1-9][0-9]*", value):
+        raise ValueError(f"{TOKEN_FIELD} must be a positive integer")
+    return int(value)
+
+
 def parse_document(text: str, repo: str, feature: str) -> Document:
     """The itree v1 rules and the unit and milestone rules of the workflow, as one parser."""
     document = Document(repo, feature)
@@ -190,6 +192,7 @@ def parse_document(text: str, repo: str, feature: str) -> Document:
     unit_members: dict[str, list[str]] = {}
     unit_paths: dict[str, list[str]] = {}
     unit_budget: dict[str, float] = {}
+    token_budgets: dict[str, int] = {}
     unit_milestone: dict[str, str] = {}
     cursor = 0
     while cursor < len(lines):
@@ -224,6 +227,16 @@ def parse_document(text: str, repo: str, feature: str) -> Document:
             unit_paths[unit] = [entry.strip() for entry in line[6:].split(",") if entry.strip()]
         elif unit and (budget := BUDGET.fullmatch(line)):
             unit_budget[unit] = float(budget[1])
+        elif line.startswith(f"{TOKEN_FIELD}:"):
+            if not unit or len(unit_tasks[unit]) != 1 or unit in unit_members:
+                document.errors.append(f"{TOKEN_FIELD} must precede the single task of its unit")
+            elif unit in token_budgets:
+                document.errors.append(f"unit {unit} repeats {TOKEN_FIELD}")
+            else:
+                try:
+                    token_budgets[unit] = read_token_budget(line.partition(":")[2].strip())
+                except ValueError as error:
+                    document.errors.append(f"unit {unit}: {error}")
         elif milestone and not unit and ":" in line:
             name, value = line.split(":", 1)
             if name in FIELDS and value.strip():
@@ -255,6 +268,7 @@ def parse_document(text: str, repo: str, feature: str) -> Document:
     for task in document.tasks:
         size = len(unit_tasks.get(task.unit, [1]))
         task.budget = unit_budget.get(task.unit, 0) / size
+        task.token_budget = token_budgets.get(task.unit)
         task.paths = unit_paths.get(task.unit, [])
     return document
 
@@ -459,7 +473,6 @@ def check(repos: dict[str, Path], catalogue: Path | None) -> tuple[list[str], li
     if cycle := find_cycle(needs):
         findings.append("task cycle: " + " -> ".join(f"{r} {f[:3]} {t}" for r, f, t in cycle))
 
-    # A milestone is published as a whole: it needs every milestone that a task of it needs.
     stages: dict[tuple, dict] = {}
     for document in documents:
         names = list(document.milestones)
@@ -490,7 +503,6 @@ def check(repos: dict[str, Path], catalogue: Path | None) -> tuple[list[str], li
         if hours > limit + 1e-6:
             findings.append(f"version {version} plans {hours:g}h, more than its total budget of {limit:g}h")
 
-    # Links of the integration and test side to the formal and native milestones.
     sections = {(repo, feature[:3], name) for repo, feature, name in stages}
     for task in tasks.values():
         if task.repo != "cas-dsl" or not MILESTONE_NUMBER.fullmatch(task.milestone):
@@ -528,7 +540,6 @@ def check(repos: dict[str, Path], catalogue: Path | None) -> tuple[list[str], li
         if not (repos[document.repo] / "specs" / document.feature / "spec.md").is_file():
             findings.append(f"{document.repo} {document.feature}: spec.md is missing, and with it the requirements that the tasks cite")
             continue
-        # The first feature of cas-dsl and the register of the owner define ids for its later features.
         known = defined_in(document.repo, f"specs/{document.feature}/spec.md") | register
         if document.repo == "cas-dsl":
             known |= defined_in("cas-dsl", f"specs/{FIRST_FEATURE}/spec.md")
