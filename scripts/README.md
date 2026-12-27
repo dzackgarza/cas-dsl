@@ -1,5 +1,23 @@
 # Repository scripts
 
+## Focused checks
+
+Use `just --list` for the public interface. Each command reads one working file.
+
+| Command | Evidence |
+| --- | --- |
+| `just lint-file edit.cas` | Checks UTF-8, quoted strings, quoted names and matching parentheses, brackets and braces, accounting for line comments. Reports the position of a source error. |
+| `just check-file edit.cas` | Asks the prepared `cas-elaborator parse` to read this file. An unavailable parser is a failed check. |
+| `just check-file lakefile.lean` | Runs the shared Lean profile on this declaration file. For a module, use its path and have the workflow prepare its imports first. |
+| `just test-file scripts/test_check_plan.py test_a_correct_plan_has_no_findings` | Runs that pytest case. Omit the case to select its file. The focused runner keeps the native test counts, report and log. |
+
+The source linter runs before a kernel is available. It cannot determine whether
+a statement parses or has a mathematical interpretation. Parsing alone evaluates
+no assertions. The corpus runner and the independent suite retain those checks.
+The workflow owns preparation, builds, and the commit and milestone checks.
+
+## Project tools
+
 - `check_version_links.py`: validates the 149 links from versions of categories
   to their closing tasks. Each version heading `### T004 …` of
   `specs/001-categorical-research-language/owner-tasks.md` has exactly one task

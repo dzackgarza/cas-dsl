@@ -7,6 +7,31 @@ lean_qc := env_var("HOME") / "ai-review-ci/justfiles/lean.just"
 default:
     @just --list
 
+[doc("Run one Python test file or an exact case with the shared focused runner.")]
+test-file file case="":
+    @ai-test-focus --runner pytest --python {{quote(env("AI_REVIEW_CI_TEST_PYTHON", home_directory() / "ai-review-ci/.venv/bin/python"))}} --file {{quote(file)}} {{if case == "" { "" } else { "--case " + quote(case) }}}
+
+[doc("Elaborate one Lean file against prepared imports, or parse one .cas file with the prepared kernel.")]
+check-file file:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    file={{quote(file)}}
+    case "$file" in
+        *.lean) exec just -f {{quote(lean_qc)}} -d . check-file "$file" ;;
+        *.cas) exec timeout --kill-after=1s 59s python3 scripts/check_cas_source.py parse "$file" ;;
+        *) echo "Expected one .lean or .cas file" >&2; exit 2 ;;
+    esac
+
+[doc("Check quotes and balanced delimiters in one .cas source without a kernel.")]
+lint-file file:
+    @timeout --kill-after=1s 59s python3 scripts/check_cas_source.py lint {{quote(file)}}
+
+[doc("Prepare the locked focused runner and the compiler named by lean-toolchain for a fresh checkout.")]
+[private]
+_prepare-test:
+    @just -f {{quote(home_directory() / "ai-review-ci/justfile")}} _prepare-test
+    @elan toolchain install "$(cat lean-toolchain)"
+
 [doc("Enforce anti-bloat caps, Expr.mdata ban, and tracked-log ban.")]
 [private]
 check-caps: _check-caps

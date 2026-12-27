@@ -48,6 +48,7 @@ def test_one_working_source_with_quoted_delimiters(project: Path) -> None:
         (b"assert F(\n", "unclosed ("),
         (b'let x := "a\\\"', "unterminated string"),
         ("let «X".encode(), "unterminated quoted identifier"),
+        ("let X»".encode(), "unexpected »"),
         (b"\xff", "UTF-8"),
     ],
 )
