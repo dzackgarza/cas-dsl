@@ -200,7 +200,6 @@ def test_numbers_and_sections(trees):
     cas = document(trees, "cas-dsl", "002-version-2")
     assert list(cas.milestones) == ["v2.1", "v2.2", "v2.3a", "v2.3b", "v2.4a", "v2.4b"]
     assert list(document(trees, "lean-categories", "015-version-2").milestones) == ["v2.3", "v2.4"]
-    # Composition is not computable, so the first part has no native work.
     assert list(document(trees, "lean-cas-dsl-leaves", "094-version-2").milestones) == ["v2.4"]
     assert list(document(trees, "cas-dsl", "003-version-3").milestones) == ["v3.1"]
     rows = (trees / "cas-dsl" / pv.PLAN / "milestones.tsv").read_text(encoding="utf-8").splitlines()
@@ -226,7 +225,6 @@ def test_prerequisites(trees):
     assert leaf.prerequisites == [contract_pin.id, f"dzackgarza/cas-dsl#200:{sealed.id}"]
     release = cas.tasks[-1]
     assert release.description.startswith("Release version 2.")
-    # The hand-written tasks before the first generated part come before its revision, not only before the release.
     assert "T189" in task(cas, "Set the formal revision to milestone v2.3").prerequisites
     assert "T189" not in pin.prerequisites
 
@@ -350,6 +348,37 @@ def test_render_keeps_boxes_and_evidence(trees):
     assert path.read_text(encoding="utf-8") == text
 
 
+def test_token_budget_round_trip(trees):
+    root = trees / "lean-categories"
+    source = root / "specs/010-api/records/v1.4.md"
+    ledger = root / "specs/010-api/tasks.md"
+    render = ["render", "--repo-root", str(root)]
+    assert pv.main(render) == 0
+    original = ledger.read_text(encoding="utf-8")
+    assert "Token budget:" not in original
+    record_text = source.read_text(encoding="utf-8")
+    source.write_text(record_text.replace("Budget: 2h", "Budget: 2h\nToken budget: 173"), encoding="utf-8")
+    assert pv.main(render) == 0
+    text = ledger.read_text(encoding="utf-8")
+    assert text == original.replace("Budget: 2h", "Budget: 2h\nToken budget: 173")
+    (entry,) = document(trees, root.name, "010-api").tasks
+    assert entry.token_budget == 173 and entry.budget == 2
+    for replacement in ("Budget: 2h\nToken budget: 174", "Budget: 2h"):
+        source.write_text(record_text.replace("Budget: 2h", replacement), encoding="utf-8")
+        assert pv.main(render) == 2
+        assert ledger.read_text(encoding="utf-8") == text
+
+
+def test_forced_generation_cannot_erase_a_ledger_cap(trees):
+    assert generate(trees) == 0
+    path = trees / "lean-categories/specs/015-version-2/tasks.md"
+    text = path.read_text(encoding="utf-8").replace("- [ ] T20001", "Token budget: 173\n- [ ] T20001")
+    assert "Token budget: 173" in text
+    path.write_text(text, encoding="utf-8")
+    assert generate(trees, "--force") == 2
+    assert path.read_text(encoding="utf-8") == text
+
+
 def test_extra_formal_milestones_stand_before_the_parts_of_a_scope(trees):
     path = trees / "lean-categories/specs/010-api/records/extra.md"
     path.write_text(f"# Milestone {{V2-GRP.F1}}: Quotients\n{FIELDS}\n" + record("T020", "Publish quotients", "formalization"), encoding="utf-8")
@@ -394,6 +423,9 @@ def test_missing_milestone_is_an_error_unless_partial(trees, capsys):
 @pytest.mark.parametrize("change, message", [
     (("Role: integration", "Role: painter"), "unknown role"),
     (("Budget: 2h", "Budget: 5h"), "has the budget"),
+    (("Budget: 2h", "Budget: 2h\nToken budget: 0"), "Token budget"),
+    (("Budget: 2h", "Budget: 2h\nToken budget: 1.5"), "Token budget"),
+    (("Budget: 2h", "Budget: 2h\nToken budget: 3\nToken budget: 4"), "Token budget"),
     (("### Accept", "### Done"), "no `### Accept` text"),
     (("Inspect: open the table\n", ""), "lacks Inspect"),
 ])

@@ -212,6 +212,14 @@ def test_requirement_ids_are_whole_words():
     assert check_plan.requirement_ids("- **FR-0012**: x (R7), SC-001.") == {"FR-0012", "R7", "SC-001"}
 
 
+@pytest.mark.parametrize("value", ["", "0", "-1", "3.5", "2h", "3\nToken budget: 4"])
+def test_bad_token_budget_is_visible_in_the_ledger(value):
+    text = document("cas-dsl", 2, milestone("v1.1", unit(0, "T004", [])))
+    text = text.replace("Budget: 2h", f"Budget: 2h\nToken budget: {value}")
+    found = check_plan.parse_document(text, "cas-dsl", "001-x")
+    assert any("Token budget" in error and "unit 1" in error for error in found.errors)
+
+
 def order_plan(root: Path, *states: str) -> dict[str, Path]:
     """A checkout with one task list whose tasks T004, T005, … have the given boxes."""
     text = document("cas-dsl", 2, milestone("v2.1", *(
@@ -238,3 +246,14 @@ def test_a_workflow_that_is_not_built_is_a_finding(tmp_path, capsys):
 ])
 def test_the_workflow_wants_finished_tasks_first(tmp_path, states, refusal):
     assert check_plan.workflow_refusal(order_plan(tmp_path, *states), Path(os.environ["SPECKIT_FLOW"])) == refusal
+
+
+@pytest.mark.skipif("SPECKIT_FLOW" not in os.environ, reason="SPECKIT_FLOW names no built program of the workflow")
+def test_token_budget_keeps_the_native_task_format(tmp_path):
+    repos = order_plan(tmp_path, "x", " ")
+    path = repos["cas-dsl"] / "specs/002-version-2/tasks.md"
+    text = path.read_text(encoding="utf-8").replace("Budget: 2h", "Budget: 2h\nToken budget: 173", 1)
+    path.write_text(text, encoding="utf-8")
+    assert check_plan.workflow_refusal(repos, Path(os.environ["SPECKIT_FLOW"])) is None
+    found = check_plan.parse_document(text, "cas-dsl", "002-version-2")
+    assert [(t.token_budget, t.done) for t in found.tasks] == [(173, True), (None, False)]
