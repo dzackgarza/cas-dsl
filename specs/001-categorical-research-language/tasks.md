@@ -803,6 +803,7 @@ Budget: 3h
 ### Unit 62: T561
 Paths: scripts/audit_owner.py
 Budget: 1h
+Token budget: 4522
 - [ ] T561 id = "T561"
     order = 61
     prerequisites = []
