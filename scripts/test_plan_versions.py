@@ -369,6 +369,25 @@ def test_token_budget_round_trip(trees):
         assert ledger.read_text(encoding="utf-8") == text
 
 
+def test_render_protects_a_limit_in_a_separate_output_directory(trees, capsys):
+    root = trees / "lean-categories"
+    source = root / "specs/010-api/records/v1.4.md"
+    output = trees / "preview"
+    ledger = output / "specs/010-api/tasks.md"
+    render = ["render", "--repo-root", str(root), "--out", str(output)]
+    original = source.read_text(encoding="utf-8")
+    for limit in (173, 173, 121):
+        source.write_text(original.replace("Budget: 2h", f"Budget: 2h\nToken budget: {limit}"), encoding="utf-8")
+        assert pv.main(render) == 0
+        assert f"Token budget: {limit}\n- [ ] T011 " in ledger.read_text(encoding="utf-8")
+    protected = ledger.read_bytes()
+    source.write_text(original, encoding="utf-8")
+    assert pv.main(render) == 2
+    assert "cannot remove or increase the token budget of T011 (121)" in capsys.readouterr().err
+    assert ledger.read_bytes() == protected
+    assert not (root / "specs/010-api/tasks.md").exists()
+
+
 def test_forced_generation_cannot_erase_a_ledger_cap(trees):
     assert generate(trees) == 0
     path = trees / "lean-categories/specs/015-version-2/tasks.md"
