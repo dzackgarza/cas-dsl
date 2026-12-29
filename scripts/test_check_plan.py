@@ -310,6 +310,46 @@ def test_the_workflow_wants_finished_tasks_first(tmp_path, states, refusal):
 
 
 @pytest.mark.skipif("SPECKIT_FLOW" not in os.environ, reason="SPECKIT_FLOW names no built program of the workflow")
+def test_check_only_includes_current_task_documents_and_reports_their_errors(tmp_path):
+    repos = order_plan(tmp_path, "x", " ")
+    old = repos["cas-dsl"] / "specs/000-old/tasks.md"
+    old.parent.mkdir()
+    old.with_name("plan.json").write_text("{}")
+    old.write_text("<!-- GENERATED FROM plan.json -->\n# Past work\n### U01 (T001)\n- [x] T001 Done\n")
+    flow = Path(os.environ["SPECKIT_FLOW"])
+    assert check_plan.workflow_refusal(repos, flow) is None
+    current = repos["cas-dsl"] / "specs/002-version-2/tasks.md"
+    current.write_text(current.read_text().replace("### Unit 1: T004", "### Unassigned"))
+    assert "T004 has no unit heading" in check_plan.workflow_refusal(repos, flow)
+
+
+@pytest.mark.skipif("SPECKIT_FLOW" not in os.environ, reason="SPECKIT_FLOW names no built program of the workflow")
+def test_combined_check_recovers_evidence_in_the_owning_repository(tmp_path):
+    from speckit_structured.convert import convert_itree_tasks_md
+    from speckit_structured.plan import parse_plan_dict
+    from speckit_structured.render import render_tasks_markdown
+
+    repos = order_plan(tmp_path, "x", " ")
+    root = repos["cas-dsl"]
+    path = root / "specs/002-version-2/tasks.md"
+    source = path.read_text().replace('{"pending": "output"}', '{"resolved": [{"kind": "commit", "sha": "abc"}]}', 1)
+    path.write_text(source)
+    subprocess.run(["git", "add", "specs"], cwd=root, check=True)
+    subprocess.run(["git", "-c", "user.name=Fixture", "-c", "user.email=fixture@example.invalid",
+                    "-c", "commit.gpgsign=false", "-c", "core.hooksPath=/dev/null",
+                    "commit", "-qm", "Complete T004"], cwd=root, check=True)
+    raw, states = convert_itree_tasks_md(source, feature=path.parent.name)
+    path.with_name("plan.json").write_text(json.dumps(raw))
+    view = render_tasks_markdown(parse_plan_dict(raw), states)
+    assert '"resolved"' in view
+    path.write_text(view)
+    flow = Path(os.environ["SPECKIT_FLOW"])
+    assert check_plan.workflow_refusal(repos, flow) is None
+    path.write_text(view.replace('"abc"', '"def"'))
+    assert "view does not match plan.json" in check_plan.workflow_refusal(repos, flow)
+
+
+@pytest.mark.skipif("SPECKIT_FLOW" not in os.environ, reason="SPECKIT_FLOW names no built program of the workflow")
 def test_token_budget_keeps_the_native_task_format(tmp_path):
     repos = order_plan(tmp_path, "x", " ")
     path = repos["cas-dsl"] / "specs/002-version-2/tasks.md"
