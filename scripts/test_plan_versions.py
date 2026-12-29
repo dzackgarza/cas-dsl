@@ -553,3 +553,60 @@ def test_lost_delivery_map_cannot_trigger_bootstrap(trees, capsys):
     assert generate(trees) == 2
     assert "deliveries.tsv" in capsys.readouterr().err
     assert not (plan / "milestones.tsv").exists()
+
+
+def test_index_keeps_the_named_results_in_dependency_order():
+    sets = check_plan.Document(pv.FORMAL, "015-version-2", issue=278)
+    sets.milestones["v2.30"] = {"title": "Prove composition preserves identities"}
+    sets.tasks.append(check_plan.Task("T001", sets.repo, sets.feature, milestone="v2.30", budget=2))
+    maps = check_plan.Document(pv.CAS, "002-version-2", issue=30)
+    maps.milestones["v2.4"] = {"title": "Evaluate a composite"}
+    maps.tasks.append(check_plan.Task("T002", maps.repo, maps.feature, milestone="v2.4", budget=3,
+                                      prerequisites=["dzackgarza/lean-categories#278:T001"]))
+    rows = [["v2.30", "V2-SETS", "1", "Prove composition preserves identities"],
+            ["v2.4", "V2-SETS", "2", "Evaluate a composite"]]
+    assert [r[:4] for r in pv.outcome_rows(rows, [maps, sets], {})[1:]] == rows
+    with pytest.raises(plan_records.RecordError, match="v2.30"):
+        pv.outcome_rows(rows[::-1], [maps, sets], {})
+    rows[1][3] = "Build the next batch"
+    with pytest.raises(plan_records.RecordError, match="title"):
+        pv.outcome_rows(rows, [maps, sets], {})
+
+
+def test_held_tests_and_generated_backend_belong_to_the_same_result():
+    cas = check_plan.Document(pv.CAS, "002-version-2", issue=30)
+    leaves = check_plan.Document(pv.LEAVES, "094-version-2", issue=18)
+    cas.tasks.append(check_plan.Task("T001", cas.repo, cas.feature, milestone="v2.1",
+                                     description="Role: test. Items: `001.map`."))
+    leaves.tasks.append(check_plan.Task("T002", leaves.repo, leaves.feature, milestone="v2.1",
+                                        description="Required test commits from dzackgarza/cas-dsl#30: T003 uses T001.",
+                                        prerequisites=["dzackgarza/lean-cas-dsl-leaves#10:T611"]))
+    leaves.tasks.append(check_plan.Task("T003", leaves.repo, leaves.feature, milestone="v2.1",
+                                        description="Role: leaf. Items: `001.map`.",
+                                        prerequisites=["T002"]))
+    assert pv.sealed_table(leaves, cas).endswith("v2.1\tT002\tT003\t30\tT001\tv2.1\n")
+    for task in cas.tasks + leaves.tasks:
+        task.milestone = "v2.2"
+        with pytest.raises(plan_records.RecordError, match="delivery"):
+            pv.sealed_table(leaves, cas)
+        task.milestone = "v2.1"
+
+
+@pytest.mark.parametrize("erase", ["task", "completion", "evidence"])
+def test_render_checks_every_view_before_writing(trees, monkeypatch, erase):
+    root = trees / pv.FORMAL
+    assert pv.main(["render", "--repo-root", str(root)]) == 0
+    first, second = [root / "specs" / name for name in ("010-api", "013-obligations-and-routes")]
+    for directory in (first, second):
+        (directory / "plan.json").write_text("{}")
+    initial = (first / "tasks.md").read_text()
+    path = second / "tasks.md"
+    accepted = path.read_text().replace("- [ ] T007", "- [x] T007")
+    accepted = re.sub(r"(?m)^    evidence = .*$", '    evidence = {"resolved": [{"kind": "commit", "sha": "abc"}]}', accepted)
+    path.write_text(accepted)
+    bad = {"task": accepted.replace("T007", "T008"), "completion": accepted.replace("[x]", "[ ]"),
+           "evidence": accepted.replace('"abc"', '"def"')}
+    monkeypatch.setattr(pv, "render_plan", lambda _, f: initial + "\n" if f == first.name else bad[erase])
+    assert pv.main(["render", "--repo-root", str(root)]) == 2
+    assert (first / "tasks.md").read_text() == initial
+    assert path.read_text() == accepted
