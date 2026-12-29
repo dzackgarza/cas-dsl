@@ -77,6 +77,34 @@ def test_missing_milestone_field(plan):
     assert any("does not declare Inspect" in line for line in plan(text))
 
 
+def test_decidability_is_a_mathematical_result(plan):
+    formal = document("lean-categories", 15, milestone("v2.1", unit(
+        0, "T20001", [], "Decide whether a function is injective. Role: formalization. Prove Decidable (Function.Injective f).")))
+    cas = document("cas-dsl", 2, milestone("v2.1", unit(0, "T004", [], LINKS)))
+    assert not any("planning verb" in line for line in plan(cas, formal))
+    assert any("planning verb" in line for line in plan(cas, formal.replace("Decidable", "the plan for")))
+
+
+def test_contract_qualification_needs_the_held_commits_without_a_publication(tmp_path):
+    repo = "lean-cas-dsl-leaf-contracts"
+    roots = {key: tmp_path / key for key in [repo, "cas-dsl"]}
+    paths = {key: root / "specs/001-core/tasks.md" for key, root in roots.items()}
+    for path in paths.values():
+        path.parent.mkdir(parents=True)
+    paths[repo].write_text(document(repo, 16, milestone("v1.1", unit(
+        0, "T006", [], "The integrator verifies the held commits for cas-dsl 001 T169."))))
+
+    def issues(needs):
+        paths["cas-dsl"].write_text(document("cas-dsl", 2, milestone("v1.1", unit(
+            0, "T169", needs, LINKS), unit(1, "T170", [f"dzackgarza/{repo}#16:T006"], LINKS))))
+        return "\n".join(check_plan.check(roots, None)[0])
+
+    assert "cycle" not in issues([])
+    assert "task cycle" in issues([f"dzackgarza/{repo}#16:T006"])
+    paths[repo].write_text(paths[repo].read_text().replace("T169", "T199"))
+    assert "held commit cas-dsl 001 T199" in issues([])
+
+
 def test_cycle_of_tasks_over_two_repositories(plan):
     cas = document("cas-dsl", 2, milestone("v2.1", unit(0, "T004", ["dzackgarza/lean-categories#15:T20001"], LINKS)))
     formal = document("lean-categories", 15, milestone("v2.1", unit(0, "T20001", ["dzackgarza/cas-dsl#2:T004"])))

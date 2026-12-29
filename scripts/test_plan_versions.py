@@ -300,14 +300,12 @@ def test_short_names(name, expected):
     assert pv.short_name(name) == expected
 
 
-def test_parts_stay_below_the_limit(trees):
+def test_an_oversized_outcome_requires_a_human_cut(trees):
     inputs = pv.read_inputs(trees / "cas-dsl" / pv.PLAN, trees / "lean-categories/specs/012-category-interfaces/items")
     names = [f"big.i{n}" for n in range(60)]
     inputs.items.update({name: {**inputs.items["groups.group"], "category": "big"} for name in names})
-    parts = pv.cut_into_parts(inputs, inputs.scopes["V2-GRP"], [("groups", ["groups.group"]), ("big", names)], {}, set(), {2: 400}, True)
-    assert [name for part in parts for name in part.items()] == ["groups.group", *names]
-    assert len(parts) > 2 and all(pv.part_units(inputs, part) <= pv.PART_LIMIT for part in parts)
-    assert [part.release for part in parts] == [False] * (len(parts) - 1) + [True]
+    with pytest.raises(plan_records.RecordError, match=r"V2-GRP.*outcome"):
+        pv.cut_into_parts(inputs, inputs.scopes["V2-GRP"], [("groups", ["groups.group"]), ("big", names)], {}, set(), {2: 400}, True)
 
 
 def test_labels_are_replaced_everywhere(trees):
@@ -518,3 +516,40 @@ def test_approved_outcome_survives_test_split_and_rejects_drift():
     for rows in ([], [row, row], [[*row[:2], "T001", row[3]]], [[*row[:3], "001.add1,001.add1"]]):
         with pytest.raises(plan_records.RecordError):
             pv.approved_document(doc, text, rows)
+
+
+def test_regeneration_rebuilds_the_index_from_live_work():
+    doc = check_plan.Document("cas-dsl", "002-version-2")
+    for name, hours in [("T001", 2), ("T002", 3)]:
+        doc.tasks.append(check_plan.Task(name, doc.repo, doc.feature, milestone="v2.5a", budget=hours,
+                                        description="Role: test. Items: `001.map`."))
+    outcomes = [["v2.5", "V2-SETS", "1", "Compose functions"]]
+    table = pv.outcome_rows(outcomes, [doc], {"001.map": {"category": "001-sets"}})
+    assert table[1][4:6] == ["5", "002 v2.5a (2)"]
+    assert table[1][-2:] == ["001-sets", "1"]
+    for bad in [[], outcomes * 2, outcomes + [["v2.6", "V2-SETS", "2", "Unused"]]]:
+        with pytest.raises(plan_records.RecordError):
+            pv.outcome_rows(bad, [doc], {"001.map": {"category": "001-sets"}})
+
+
+def test_approved_check_catches_stale_evidence_and_missing_outputs(trees, monkeypatch, capsys):
+    plan = trees / pv.CAS / pv.PLAN
+    (plan / "deliveries.tsv").write_text("approved\n")
+    view = "specs/002-version-2/tasks.md"
+    expected = '- [ ] T001 id = "T001"\n'
+    monkeypatch.setattr(pv, "approved_build", lambda *_: pv.Result({(pv.CAS, view): expected}, [], []))
+    args = ["check", "--repos", str(trees)]
+    assert pv.main(args) == 1
+    assert "missing" in capsys.readouterr().out
+    (trees / pv.CAS / view).write_text(expected.replace("[ ]", "[x]"))
+    assert pv.main(args) == 1
+    (trees / pv.CAS / view).write_text(expected)
+    assert pv.main(args) == 0
+
+
+def test_lost_delivery_map_cannot_trigger_bootstrap(trees, capsys):
+    plan = trees / pv.CAS / pv.PLAN
+    (plan / "outcomes.tsv").write_text("number\tscope\tpart\ttitle\n")
+    assert generate(trees) == 2
+    assert "deliveries.tsv" in capsys.readouterr().err
+    assert not (plan / "milestones.tsv").exists()
