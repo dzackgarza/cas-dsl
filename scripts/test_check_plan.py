@@ -113,22 +113,55 @@ def test_a_feature_outside_the_plan_adds_no_hours(tmp_path):
         "milestone v1.1 plans 56h over all repositories, more than 48h"]
 
 
-def test_a_finished_correction_is_not_planned_work(plan, monkeypatch):
-    correction = unit(1, "T005", [], "Record the findings of the review. Role: correction. " + LINKS, "1h")
-    monkeypatch.setattr(check_plan, "VERSION_HOURS", {2: 6})
-    over = "version 2 plans 7h, more than its total budget of 6h"
-    assert over in plan(document("cas-dsl", 2, milestone("v2.1", unit(0, "T004", [], LINKS, "4h"), correction)))
-    finished = correction.replace("- [ ] T005", "- [x] T005")
-    assert over not in plan(document("cas-dsl", 2, milestone("v2.1", unit(0, "T004", [], LINKS, "4h"), finished)))
+def test_a_finished_correction_is_not_planned_work():
+    correction = unit(0, "T005", [], "Record the findings of the review. Role: correction. " + LINKS, "1h")
+    text = document("cas-dsl", 2, milestone("v2.1", correction))
+    pending = check_plan.parse_document(text, "cas-dsl", "002-version-2")
+    finished = check_plan.parse_document(text.replace("- [ ] T005", "- [x] T005"), "cas-dsl", "002-version-2")
+    assert pending.tasks[0].planned == 1
+    assert finished.tasks[0].planned == 0
+    assert finished.tasks[0].budget == 1
+    assert check_plan.totals([finished])[0].endswith(" 0")
 
 
-def test_total_budget_of_a_version_is_fixed(plan, monkeypatch):
-    cas = document("cas-dsl", 2, milestone("v2.1", unit(0, "T004", [], LINKS, "4h")), milestone("v2.2", unit(1, "T005", [], LINKS, "3h")))
-    formal = document("lean-categories", 15, milestone("v2.1", unit(0, "T20001", [], budget="2h")))
-    monkeypatch.setattr(check_plan, "VERSION_HOURS", {2: 9})
-    assert not any("total budget" in line for line in plan(cas, formal))
-    monkeypatch.setattr(check_plan, "VERSION_HOURS", {2: 8.5})
-    assert "version 2 plans 9h, more than its total budget of 8.5h" in plan(cas, formal)
+def test_long_version_accepts_many_bounded_deliveries(tmp_path):
+    root = tmp_path / "lean-categories"
+    path = root / "specs/011-rankings-and-frames/tasks.md"
+    path.parent.mkdir(parents=True)
+    sections = [
+        milestone(f"v1.{i + 1}", *(unit(j, f"T{j + 1:03d}", [], budget="4h")
+                                    for j in range(i * 10, (i + 1) * 10)))
+        for i in range(25)
+    ]
+    path.write_text(document("lean-categories", 275, *sections), encoding="utf-8")
+    findings, docs, _ = check_plan.check({"lean-categories": root}, None)
+    assert sum(t.planned for d in docs for t in d.tasks) == 1000
+    assert not [f for f in findings if "plans " in f or "budget" in f]
+
+
+def test_held_inputs_follow_the_approved_delivery(tmp_path):
+    directory = tmp_path / "specs/094-version-2"
+    directory.mkdir(parents=True)
+    table = directory / "sealed-inputs.tsv"
+    header = "delivery\tpin\tbackend\tcas_issue\tsealed_task\tcas_delivery\n"
+    row = "v2.30\tT201\tT202\t30\tT123\tv2.30\n"
+    pin = unit(0, "T201", ["dzackgarza/lean-cas-dsl-leaves#10:T611"],
+               "Required test commits from dzackgarza/cas-dsl#30: T202 uses T123.")
+    leaf = check_plan.parse_document(document("lean-cas-dsl-leaves", 18, milestone(
+        "v2.30", pin, unit(1, "T202", ["T201"]))), "lean-cas-dsl-leaves", directory.name)
+    source = document("cas-dsl", 30, milestone("v2.30", unit(0, "T123", [], "Role: test.")))
+    cas = check_plan.parse_document(source, "cas-dsl", "002-version-2")
+    check = check_plan.sealed_input_findings
+    assert check(tmp_path, leaf, {30: cas})
+    table.write_text(header + row)
+    held = {}
+    assert not check(tmp_path, leaf, {30: cas}, held)
+    assert held == {leaf.tasks[0].key: {cas.tasks[0].key}}
+    previous = check_plan.parse_document(source.replace("v2.30", "v2.30a"), "cas-dsl", "002-version-2")
+    assert check(tmp_path, leaf, {30: previous})
+    for bad in ["", row * 2, row.replace("T202", "T203"), row.replace("T123", "T124")]:
+        table.write_text(header + bad)
+        assert check(tmp_path, leaf, {30: cas})
 
 
 def test_delivery_of_catalogue_items(plan, tmp_path):

@@ -120,12 +120,19 @@ def trees(tmp_path: Path) -> Path:
     write(plan + "allocation-rules.tsv", RULES)
     write(plan + "scopes.tsv", SCOPES)
     write(plan + "categories.tsv", CATEGORIES)
-    rows = [("cas-dsl", "001-categorical-research-language", 2), ("lean-categories", "013-obligations-and-routes", 13),
+    rows = [("lean-cas-dsl-leaves", "000-feedback-loop", 10), ("cas-dsl", "001-categorical-research-language", 2), ("lean-categories", "013-obligations-and-routes", 13),
             ("lean-categories", "010-api", 264)]
     rows += [(repo, pv.version_feature(repo, version), 100 * version + n if version < 3 else 0)
              for n, repo in enumerate(pv.FIRST_FEATURE) for version in pv.VERSIONS]
     write(plan + "issues.tsv", "repository\tfeature\tissue\tname\n"
           + "".join(f"{repo}\t{feature}\t{issue}\tName of {feature}\n" for repo, feature, issue in rows))
+    write("lean-cas-dsl-leaves/specs/000-feedback-loop/tasks.md",
+          "# Tasks for [Native feedback](https://github.com/dzackgarza/lean-cas-dsl-leaves/issues/10)\n\n"
+          + check_plan.START + "## Milestone v1.1: Verified inputs\n" + FIELDS
+          + '\n### Unit 1: T611\nPaths: scripts/**\nBudget: 1h\n- [ ] T611 id = "T611"\n'
+          + '    order = 0\n    prerequisites = []\n    requirements = []\n    evidence = {"pending":"receipt"}\n'
+          + '    goals = []\n    description = "Verify held inputs."\n    acceptance = "Check receipt."\n\n'
+          + check_plan.END + "\n")
     write("cas-dsl/specs/001-categorical-research-language/records/v1.19.md",
           f"# Milestone v1.19: Last\n{FIELDS}\n" + record("T353", "Release version 1", more=(
               "Formal milestone: lean-categories 013 v1.4\nLeaves milestone: lean-cas-dsl-leaves published at 1234567\n")))
@@ -135,7 +142,8 @@ def trees(tmp_path: Path) -> Path:
           f"# Milestone v1.4: Routes\n{FIELDS}\n" + record("T007", "Print the routes", "formalization"))
     write("cas-dsl/specs/002-version-2/records/V2-M00.md",
           f"# Milestone {{V2-M00.1}}: Conventions\n{FIELDS}\n" + record("T188", "Record one convention", needs="v1.19")
-          + f"# Milestone {{V2-M00.2}}: Timings\n{FIELDS}\n" + record("T189", "Record timings before {V2-SETS}", needs="T188"))
+          + f"# Milestone {{V2-M00.2}}: Timings\n{FIELDS}\n" + record("T361", "Seal the grammar examples", "test", needs="T188")
+          + record("T189", "Record timings before {V2-SETS}", needs="T361"))
     write("cas-dsl/specs/002-version-2/records/closing-tasks.md",
           record("T004", "Close version 1 of sets", more="Category: 001-sets\n")
           + record("T005", "Test version 1 of groups", "test", needs="T004", more="Category: groups\n"))
@@ -198,7 +206,7 @@ def test_generated_documents_form_one_valid_plan(trees):
 def test_numbers_and_sections(trees):
     generate(trees)
     cas = document(trees, "cas-dsl", "002-version-2")
-    assert list(cas.milestones) == ["v2.1", "v2.2", "v2.3a", "v2.3b", "v2.4a", "v2.4b"]
+    assert list(cas.milestones) == ["v2.1", "v2.2", "v2.3", "v2.4"]
     assert list(document(trees, "lean-categories", "015-version-2").milestones) == ["v2.3", "v2.4"]
     assert list(document(trees, "lean-cas-dsl-leaves", "094-version-2").milestones) == ["v2.4"]
     assert list(document(trees, "cas-dsl", "003-version-3").milestones) == ["v3.1"]
@@ -221,8 +229,13 @@ def test_prerequisites(trees):
     leaf = task(leaves, "Implement Group actions")
     published = task(contract, "Publish the obligations of Group actions")
     contract_pin = task(leaves, "Set the contract revision to milestone v2.4")
-    assert contract_pin.prerequisites == [f"dzackgarza/lean-cas-dsl-leaf-contracts#202:{published.id}"]
-    assert leaf.prerequisites == [contract_pin.id, f"dzackgarza/cas-dsl#200:{sealed.id}"]
+    assert contract_pin.prerequisites == [f"dzackgarza/lean-cas-dsl-leaf-contracts#202:{published.id}",
+                                          "dzackgarza/cas-dsl#200:T361", "dzackgarza/lean-cas-dsl-leaves#10:T611"]
+    assert leaf.prerequisites == [contract_pin.id]
+    assert sealed.milestone == task(cas, "Integrate Group").milestone == "v2.4"
+    assert "push it" not in task(cas, "Integrate Group").description
+    table = trees / "lean-cas-dsl-leaves/specs/094-version-2/sealed-inputs.tsv"
+    assert f"v2.4\t{contract_pin.id}\t{leaf.id}\t200\t{sealed.id}\tv2.4" in table.read_text().splitlines()
     release = cas.tasks[-1]
     assert release.description.startswith("Release version 2.")
     assert "T189" in task(cas, "Set the formal revision to milestone v2.3").prerequisites
@@ -265,7 +278,7 @@ def test_closing_tasks_keep_their_id_and_stand_in_their_category(trees):
     generate(trees)
     cas = document(trees, "cas-dsl", "002-version-2")
     placed = {entry.id: entry.milestone for entry in cas.tasks}
-    assert (placed["T004"], placed["T005"]) == ("v2.3b", "v2.4a")
+    assert (placed["T004"], placed["T005"]) == ("v2.3", "v2.4")
     closing = next(entry for entry in cas.tasks if entry.id == "T004")
     assert closing.prerequisites == [task(cas, "Integrate Sets").id]
     assert "Formal milestone: lean-categories 015 v2.3; Leaves milestone: lean-cas-dsl-leaves 092 v1.19." in closing.description
@@ -403,7 +416,7 @@ def test_extra_formal_milestones_stand_before_the_parts_of_a_scope(trees):
     path.write_text(f"# Milestone {{V2-GRP.F1}}: Quotients\n{FIELDS}\n" + record("T020", "Publish quotients", "formalization"), encoding="utf-8")
     generate(trees)
     assert path.read_text(encoding="utf-8").startswith("# Milestone v2.4: Quotients")
-    assert "v2.5a" in document(trees, "cas-dsl", "002-version-2").milestones
+    assert "v2.5" in document(trees, "cas-dsl", "002-version-2").milestones
 
 
 def test_a_record_can_wait_for_the_tasks_of_its_catalogue_items(trees):
@@ -480,3 +493,28 @@ def test_focused_preparation_is_a_line_of_the_unit():
     document = plan_records.render_document("cas-dsl", "001-x", [section], issues, "")
     assert document.count("Focused preparation:") == 1
     assert "Paths: docs/a.md, docs/b.md, README.md\nFocused preparation: just _prepare-test\nBudget: 2h\n" in document
+
+def test_fresh_outputs_preserve_source_and_held_inputs(trees, tmp_path):
+    outputs = []
+    for name in ("first", "second"):
+        out = tmp_path / name
+        assert generate(trees, "--out", str(out), "--generated-only") == 0
+        outputs.append({p.relative_to(out): p.read_bytes() for p in out.rglob("*") if p.is_file()})
+    assert outputs[0] == outputs[1]
+    assert any(path.name == "sealed-inputs.tsv" for path in outputs[0])
+    assert not (trees / "cas-dsl/specs/002-version-2/tasks.md").exists()
+
+
+def test_approved_outcome_survives_test_split_and_rejects_drift():
+    doc = check_plan.Document("cas-dsl", "002-version-2")
+    text = "## Milestone v2.5: Compute a sum\n"
+    for index in (1, 2):
+        task = check_plan.Task(f"T00{index}", doc.repo, doc.feature, milestone="v2.5",
+                               description=f"Role: test. Items: `001.add{index}`.")
+        doc.tasks.append(task)
+        text += f"### Unit {index}: {task.id}\n- [x] {task.id} id = \"{task.id}\"\n"
+    row = ["v2.5", "Compute a sum", "T001,T002", "001.add1,001.add2"]
+    assert pv.approved_document(doc, text, [row]) == text
+    for rows in ([], [row, row], [[*row[:2], "T001", row[3]]], [[*row[:3], "001.add1,001.add1"]]):
+        with pytest.raises(plan_records.RecordError):
+            pv.approved_document(doc, text, rows)
