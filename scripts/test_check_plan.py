@@ -203,6 +203,31 @@ def test_delivery_of_catalogue_items(plan, tmp_path):
     assert not any("no test task" in line or "no leaf task" in line for line in findings)
 
 
+@pytest.mark.parametrize("dependency", ["needs: 001.map", "origin: derived 001.map"])
+def test_catalogue_result_requires_a_proof_path_to_its_inputs(plan, tmp_path, dependency):
+    items = tmp_path / "items"
+    items.mkdir()
+    (items / "001-sets.md").write_text(
+        "# 001-sets: Sets\n\n### 001.map: Map\nkind: map\n\n"
+        f"### 001.compose: Composition\nkind: map\n{dependency}\n", encoding="utf-8")
+    cas = document("cas-dsl", 2, milestone(
+        "v2.1", unit(0, "T004", [], f"Role: test. Items: `001.map`, `001.compose`. {LINKS}")))
+    base = "Role: formalization. Items: `001.map`."
+    use = "Role: formalization. Items: `001.compose`."
+
+    def check(*tasks):
+        formal = document("lean-categories", 15, milestone("v2.1", *tasks))
+        return [s for s in plan(cas, formal, items) if s.startswith("catalogue ")]
+
+    start = unit(0, "T20001", [], base)
+    mention = unit(1, "T20002", [], use)
+    relay = unit(2, "T20003", ["T20001"], "Derive the domain and codomain.")
+    assert check(start, mention, relay, unit(3, "T20004", [], use)) == [
+        "catalogue 001.compose: no formalization reaches the required 001.map"]
+    assert not check(start, mention, relay, unit(3, "T20004", ["T20003"], use))
+    assert not check(unit(0, "T20001", [], "Role: formalization. Items: `001.map`, `001.compose`."))
+
+
 def test_original_ids_occur_once(tmp_path):
     path = tmp_path / "specs/001-x/tasks.md"
     path.parent.mkdir(parents=True)

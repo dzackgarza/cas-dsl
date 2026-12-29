@@ -168,6 +168,14 @@ def task(found: check_plan.Document, start: str) -> check_plan.Task:
     return next(entry for entry in found.tasks if entry.description.startswith(start))
 
 
+def test_mutually_dependent_items_need_a_corrected_catalogue(trees, capsys):
+    source = trees / "lean-categories/specs/012-category-interfaces/items/001-sets.md"
+    source.write_text(SETS.replace("needs:\n", "needs: 001.compose\n"), encoding="utf-8")
+    assert generate(trees) == 2
+    assert "catalogue cycle: 001.map -> 001.compose -> 001.map" in capsys.readouterr().err
+    assert not (trees / "cas-dsl" / pv.PLAN / "milestones.tsv").exists()
+
+
 def test_items_move_behind_their_needs(trees):
     inputs = pv.read_inputs(trees / "cas-dsl" / pv.PLAN, trees / "lean-categories/specs/012-category-interfaces/items")
     home, final = pv.allocate(inputs)
