@@ -290,3 +290,12 @@ def test_token_budget_keeps_the_native_task_format(tmp_path):
     assert check_plan.workflow_refusal(repos, Path(os.environ["SPECKIT_FLOW"])) is None
     found = check_plan.parse_document(text, "cas-dsl", "002-version-2")
     assert [(t.token_budget, t.done) for t in found.tasks] == [(173, True), (None, False)]
+
+
+def test_structured_title_keeps_issue_identity():
+    text = document("cas-dsl", 30, milestone("v2.5", unit(0, "T100", [], LINKS)))
+    text = text.replace("[name]", "a worked calculation [dzackgarza/cas-dsl#30]")
+    doc = check_plan.parse_document(text, "cas-dsl", "002-version-2")
+    assert (doc.name, doc.issue, doc.errors) == ("a worked calculation", 30, [])
+    changed = text.replace("cas-dsl#30", "cas-dsl#31")
+    assert check_plan.parse_document(changed, "cas-dsl", "002-version-2").errors
