@@ -105,9 +105,23 @@ _check-projections:
         python3 scripts/check_version_links.py --formal-checkout "$FORMAL_CATEGORIES_CHECKOUT"
     fi
 
-[doc("Verify the Sage inventory and its classification; both depend only on their data and scripts.")]
 [private]
-check-sage-inventory:
+_check-raw-sage-snapshots:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    snapshots=':(glob)data/sage-functionality/sage-*/**'
+    tracked=$(git ls-files -- "$snapshots")
+    history=$(git rev-list -1 --full-history HEAD -- "$snapshots")
+    if [[ -n "$tracked" || -n "$history" ]]; then
+        echo "Raw Sage snapshots belong in cold storage. Keep the consolidated inventory in Git." >&2
+        [[ -z "$tracked" ]] || printf '%s\n' "$tracked" >&2
+        [[ -z "$history" ]] || echo "Snapshot history at $history. Base the work on the cleaned main branch." >&2
+        exit 1
+    fi
+
+[doc("Check for raw snapshots and verify the consolidated Sage inventory and classification.")]
+[private]
+check-sage-inventory: _check-raw-sage-snapshots
     uv run --script scripts/sage_inventory_consolidate.py check
     uv run --script scripts/sage_classification_consolidate.py check
 
