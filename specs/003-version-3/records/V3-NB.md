@@ -11,8 +11,8 @@ Agent: weaker
 Budget: 2.5h
 Prerequisites: T377
 Paths: notebooks/research-session.ipynb, tests/notebook/**, tests/expected.tsv, tests/sealed.sha256, tests/SUITE
-Formal milestone: lean-categories 005 T391
-Leaves milestone: lean-cas-dsl-leaves 090 v3.117
+Formal milestone: lean-categories 005 v3.111
+Leaves milestone: lean-cas-dsl-leaves 090 v3.118
 Requirements: FR-007, FR-008, SC-004
 Catalogue items: none, infrastructure
 Proves: what a user sees in the notebook is fixed before it is run
@@ -53,8 +53,8 @@ Agent: weaker
 Budget: 4h
 Prerequisites: T254, lean-jupyter-kernel 002 T007
 Paths: releases/notebook-v3.txt, README.md, docs/notebook.md
-Formal milestone: lean-categories 005 T391
-Leaves milestone: lean-cas-dsl-leaves 090 v3.117
+Formal milestone: lean-categories 005 v3.111
+Leaves milestone: lean-cas-dsl-leaves 090 v3.118
 Requirements: FR-008, FR-009, SC-004
 Catalogue items: none, infrastructure
 Proves: the same session serves files, the notebook and later the Python client
@@ -80,8 +80,8 @@ Agent: weaker
 Budget: 3.5h
 Prerequisites: T055, lean-cas-dsl-leaves 000 T003, lean-cas-dsl-leaf-contracts 001 T035
 Paths: releases/assessment-v3.md, releases/timing/**
-Formal milestone: lean-categories 005 T391
-Leaves milestone: lean-cas-dsl-leaves 090 v3.117
+Formal milestone: lean-categories 005 v3.111
+Leaves milestone: lean-cas-dsl-leaves 090 v3.118
 Requirements: FR-001, FR-002, FR-012, SC-005, SC-006
 Catalogue items: none, infrastructure
 Proves: the finished part of the specification and the open part are distinguished in public
@@ -115,8 +115,8 @@ Agent: weaker
 Budget: 1h
 Prerequisites: T056
 Paths: scripts/milestones/**
-Formal milestone: lean-categories 005 T391
-Leaves milestone: lean-cas-dsl-leaves 090 v3.117
+Formal milestone: lean-categories 005 v3.111
+Leaves milestone: lean-cas-dsl-leaves 090 v3.118
 Requirements: FR-008, FR-010
 Catalogue items: none, infrastructure
 Proves: the notebook is executed again by one command

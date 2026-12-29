@@ -4,16 +4,14 @@
     python3 scripts/plan_versions.py render --repo-root DIR [--issues FILE] [--out DIR] [--feature NAME]
     python3 scripts/plan_versions.py check [--repos DIR] [--catalogue DIR]
 
-`generate` turns the catalogue into the tasks of versions 2 to 5 in all four repositories, places the
-hand-written records of those versions, numbers every milestone and replaces every `{SCOPE.k}` label in the Markdown files of the repositories.
-`render` writes `specs/<feature>/tasks.md` of one repository from its numbered records.
-`check` repeats both in memory and compares the structure with the committed documents. It ignores
-checkbox states, evidence values and documents that do not exist yet. It also compares the first and last
-milestone of each version in the table of `roadmap.md` with `milestones.tsv`.
+Each active plan.json supplies the work, its acceptance and the examples to inspect.
+outcomes.tsv fixes the programme order and deliveries.tsv fixes the membership of each
+catalogue outcome. Generate into a fresh directory. The checker independently rebuilds
+all views, the milestone index and the backend test bindings, including Git evidence.
 
-THE DOCUMENTS ARE THE AUTHORITY AFTER THEIR FIRST GENERATION. The program refuses to write over a
-document that has a checked box. A later change of a task is made in its document, by the workflow;
-`check` then prints the difference and its reader judges it.
+Bootstrap uses one named outcome per catalogue scope. Divide an oversized outcome
+by mathematical capability in the inputs before generating its tasks. A numbered
+record supplies the work for a feature that has no structured plan yet.
 
 DIR of `--repos` and `--out` holds the repository trees `cas-dsl`, `lean-categories`,
 `lean-cas-dsl-leaf-contracts`, `lean-cas-dsl-leaves` (and `ai`, `ai-review-ci`) side by side.
@@ -32,7 +30,6 @@ from __future__ import annotations
 
 import argparse
 import collections
-import fnmatch
 import heapq
 import re
 import sys
@@ -50,7 +47,7 @@ CAS, FORMAL, CONTRACT, LEAVES = "cas-dsl", "lean-categories", "lean-cas-dsl-leaf
 REPOSITORIES = (CAS, FORMAL, CONTRACT, LEAVES, "ai", "ai-review-ci")
 FIRST_FEATURE = {CAS: 2, FORMAL: 15, CONTRACT: 6, LEAVES: 94}
 VERSIONS = (2, 3, 4, 5)
-PLAN = "specs/001-categorical-research-language/plan"
+PLAN = check_plan.PLAN
 CATALOGUE_URL = "https://github.com/dzackgarza/lean-categories/blob/main/specs/012-category-interfaces/items"
 
 HOUR = 40
@@ -59,7 +56,7 @@ FORMAL_WEIGHT = {"universal": 40, "functor": 30, "constructor": 30, "method": 30
                  "map": 20, "decision": 20, "theorem": 20}
 FORMAL_LIMIT, TEST_LIMIT, CONTRACT_LIMIT, LEAF_LIMIT = 120, 96, 80, 120
 CATEGORY_ROW, TEST_WEIGHT, CONTRACT_WEIGHT, LEAF_WEIGHT = 40, 16, 10, 30
-PART_LIMIT = 44 * HOUR
+PART_LIMIT = check_plan.MILESTONE_HOURS * HOUR
 INTEGRATION = RELEASE = 1 * HOUR
 PIN = QUARTER
 
@@ -140,31 +137,20 @@ def read_inputs(plan: Path, catalogue: Path) -> Inputs:
     for path in sorted(catalogue.glob("*.md")):
         first = path.read_text(encoding="utf-8").split("\n", 1)[0]
         names[path.stem] = first.split(":", 1)[1].strip() if ":" in first else path.stem
-    needs = {}
-    for identifier, item in items.items():
-        text = item.get("needs", "")
-        if not check_plan.is_native(item):
-            text += " " + item.get("origin", "")
-        named = [word.strip(".,;()`") for word in text.replace(",", " ").split()]
-        needs[identifier] = [word for word in dict.fromkeys(named) if word in items and word != identifier]
-    messages = []
-    while cycle := check_plan.find_cycle(needs):
-        steps = list(zip(cycle, cycle[1:]))
-        user, provider = next(((a, b) for a, b in steps if check_plan.is_native(items[a]) and not check_plan.is_native(items[b])), steps[-1])
-        needs[user].remove(provider)
-        messages.append(f"catalogue: {' -> '.join(cycle)} need each other; the entry {provider} of {user} is ignored")
+    needs = check_plan.catalogue_needs(items)
+    if cycle := check_plan.find_cycle(needs):
+        raise RecordError("catalogue cycle: " + " -> ".join(cycle))
     scopes = {}
     for order, label, version, kind, area, title, listed in (
         [*row, ""][:7] for row in read_tsv(plan / "scopes.tsv")
     ):
         scopes[label] = Scope(label, int(version), int(order), kind, area, title, listed.split())
-    rules = []
-    for pattern, target in read_tsv(plan / "allocation-rules.tsv"):
+    rules = check_plan.allocation_rules(plan / "allocation-rules.tsv")
+    for _, target in rules:
         if target not in scopes and not re.fullmatch(r"v1\.\d+", target):
             raise SystemExit(f"allocation-rules.tsv: unknown scope {target}")
-        rules.append((pattern, target))
     categories = {row[0]: (row[1], row[2]) for row in read_tsv(plan / "categories.tsv")}
-    return Inputs(items, names, needs, rules, scopes, categories, Issues.read(plan / "issues.tsv"), messages,
+    return Inputs(items, names, needs, rules, scopes, categories, Issues.read(plan / "issues.tsv"), [],
                   read_item_table(plan / "surface-names.tsv", items), read_item_table(plan / "value-forms.tsv", items))
 
 
@@ -181,14 +167,8 @@ def module_name(inputs: Inputs, category: str) -> str:
 
 
 def home_scope(inputs: Inputs, identifier: str) -> str:
-    """The first matching rule: on the item id, and for an unnumbered category also on its slug."""
-    category = inputs.items[identifier]["category"]
-    numbered = re.match(r"\d{3}-", category)
-    for pattern, target in inputs.rules:
-        if pattern.startswith("group:"):
-            continue
-        if fnmatch.fnmatchcase(identifier, pattern) or (not numbered and fnmatch.fnmatchcase(category + ".x", pattern)):
-            return target
+    if target := check_plan.catalogue_scope(identifier, inputs.items[identifier]["category"], inputs.rules):
+        return target
     raise SystemExit(f"allocation-rules.tsv: no rule matches {identifier}")
 
 
@@ -391,48 +371,17 @@ def cut_into_parts(
     inputs: Inputs, scope: Scope, runs: list[tuple[str, list[str]]], closings: dict[int, list[Closing]],
     seen: set[str], reserved: dict[int, int], last: bool,
 ) -> list[Part]:
-    """Parts of at most 44 hours. A run is kept whole unless it is larger than a part of its own."""
-    parts = [Part(scope, 1, reserved=reserved.get(1, 0), release=last)]
-
-    def fits(extra: list) -> bool:
-        trial = Part(scope, 0, parts[-1].formal + [e for e in extra if not isinstance(e, Closing)],
-                     parts[-1].closings + [e for e in extra if isinstance(e, Closing)], parts[-1].reserved, last)
-        return part_units(inputs, trial) <= PART_LIMIT
-
-    def open_part() -> None:
-        index = len(parts) + 1
-        parts.append(Part(scope, index, reserved=reserved.get(index, 0), release=last))
-
-    def add(entries: list) -> None:
-        for entry in entries:
-            (parts[-1].closings if isinstance(entry, Closing) else parts[-1].formal).append(entry)
-
+    """Keep the authored outcome intact. Packing only chooses the units inside it."""
+    part = Part(scope, 1, reserved=reserved.get(1, 0), release=last)
     for position, (category, identifiers) in enumerate(runs):
         first = 0 if category in seen else CATEGORY_ROW
         seen.add(category)
         weights = [(i, formal_weight(inputs.items[i])) for i in identifiers]
-        pieces = [(category, names, units) for names, units in pack(weights, FORMAL_LIMIT, first)]
-        pieces += closings.get(position, [])
-        if fits(pieces):
-            add(pieces)
-            continue
-        used = part_units(inputs, parts[-1])
-        alone = part_units(inputs, Part(scope, 0, [p for p in pieces if not isinstance(p, Closing)],
-                                        [p for p in pieces if isinstance(p, Closing)], 0, last))
-        if parts[-1].formal and (alone <= PART_LIMIT or used > PART_LIMIT // 2):
-            open_part()
-        for piece in pieces:
-            if not fits([piece]) and (parts[-1].formal or parts[-1].closings or parts[-1].reserved):
-                open_part()
-            add([piece])
-    while len(parts) < max(reserved, default=0):
-        open_part()
-    parts = [part for part in parts if part.formal or part.closings or part.reserved]
-    for part in parts:
-        part.release = last and part is parts[-1]
-    return parts
-
-
+        part.formal.extend((category, names, units) for names, units in pack(weights, FORMAL_LIMIT, first))
+        part.closings.extend(closings.get(position, ()))
+    if part_units(inputs, part) > PART_LIMIT or set(reserved) - {1}:
+        raise RecordError(f"{scope.label}: define separate outcomes for the independent results before allocating tasks")
+    return [part] if part.formal or part.closings or part.reserved else []
 
 
 @dataclass
@@ -582,6 +531,7 @@ class Writer:
         self.test_count: collections.Counter = collections.Counter()
         self.delivered_by_version_1: dict[str, Key] = {}
         self.latest = {FORMAL: FALLBACK_FORMAL, LEAVES: FALLBACK_LEAVES}
+        self.sealed_inputs: dict[int, list[str]] = collections.defaultdict(list)
         self.previous_end: dict[int, list[Key]] = {}
         self.release_of: dict[int, Key] = {1: LAST_TASK_OF_VERSION_1}
         self.category_home: dict[str, str] = {}
@@ -861,24 +811,14 @@ class Writer:
 
         before = self.previous_end.get(version) or [self.release_of[version - 1]]
         pinned = [self.pin_task(part, formal, links, before)] if formal else []
-        shown = self.sample(part.items())
         tests = pinned + self.test_tasks(part, links, self.key(CAS, version, pinned[0].id) if pinned else None)
-        section = Section(part.number + "a", f"Sealed statements: {part.title}", {
-            "Deliverable": f"the sealed statements of {names}, with a Lean proof of every fixed value",
-            "Inspect": f"open {joined([f'`tests/fixed/{c}/`' for c in categories], 4) if categories else '`tests/fixed/`'}; each "
-                       "file states one fact, and the refused and false sentences stand beside it"
-                       + (f"; `{shown[0]}` says: {shown[1]}" if shown[1] else ""),
-            "Acceptance": "just test-push",
-        }, tests)
-        if early:
-            self.index.add(CAS, version_feature(CAS, version), section.number, [c.record.id for c in early])
-            for closing in early:
-                own = [self.last_formal[c] for c in self.closing_categories(closing) if c in self.last_formal]
-                section.tasks.append(self.closing_task(closing, links, own))
-        section.tasks += [task for task in extra_records.get(CAS, []) if task.role == "test"]
-        if section.tasks:
-            self.add_section(CAS, version, section)
-            note(CAS, section)
+        feature = version_feature(CAS, version)
+        for closing in early:
+            own = [self.last_formal[c] for c in self.closing_categories(closing) if c in self.last_formal]
+            tests.append(self.closing_task(closing, links, own))
+        tests.extend(t for t in extra_records.get(CAS, []) if t.role == "test")
+        self.index.add(CAS, feature, part.number, [t.id for t in tests])
+        graph.extend((self.key(CAS, version, t.id), t.prerequisites) for t in tests)
 
         if any(tasks["contract"] for tasks in packed.values()) or extra_records.get(CONTRACT):
             section = self.contract_section(part, packed, formal)
@@ -890,7 +830,7 @@ class Writer:
             section.tasks += extra_records.get(LEAVES, [])
             self.add_section(LEAVES, version, section)
             note(LEAVES, section)
-        self.integration_section(part, names, links, late, graph, extra_records)
+        self.integration_section(part, names, links, late, graph, extra_records, tests)
 
     def closing_categories(self, closing: Closing) -> list[str]:
         named = re.split(r"[,\s]+", closing.record.fields.get("Category", ""))
@@ -982,14 +922,16 @@ class Writer:
         version = part.scope.version
         tasks = []
         served = [i for roles in packed.values() for names, _ in roles["leaf"] for i in names]
+        bindings = []
         if served:
+            issue = self.inputs.issues.rows[CAS, version_feature(CAS, version)][0]
             published = list(dict.fromkeys(self.owner["contract", i] for i in served))
             tasks.append(self.second_pin(
                 part, LEAVES, f"Set the contract revision to milestone {part.number}", ["contract.pin"],
                 "`just setup` and `cas-peer audit leaves.json` exit 0; `just test-commit` exits 0.",
                 f"Set `contract.pin` to the revision published by {CONTRACT} {version_feature(CONTRACT, version)[:3]} {part.number}. "
                 "Earlier claims stay admitted and the new obligations are listed as open.",
-                [published[-1]], "FR-002"))
+                [published[-1], self.key(CAS, 2, "T361"), (LEAVES, "000-feedback-loop", "T611")], "FR-002"))
         for category, roles in packed.items():
             total = len(roles["leaf"])
             for number, (names, units) in enumerate(roles["leaf"], start=1):
@@ -1005,7 +947,13 @@ class Writer:
                         own = True
                     files.append(f"backends/{prefix}_{re.sub(r'^[0-9]{3}-', '', category).replace('-', '_')}.py")
                 files = list(dict.fromkeys(files))
-                needs = [self.key(LEAVES, version, tasks[0].id)] + [self.owner["test", i] for i in names]
+                pin = tasks[0].id
+                needs = [self.key(LEAVES, version, pin)]
+                sealed = list(dict.fromkeys(self.owner["test", i][2] for i in names))
+                bindings.append(f"{identifier} uses {', '.join(sealed)}")
+                for test in sealed:
+                    self.sealed_inputs[version].append(
+                        f"{part.number}\t{pin}\t{identifier}\t{issue}\t{test}\t{part.number}")
                 text = [
                     "Read `api/obligations/<item>.md` of the pinned contract for each item; the `compute:` line of its entry in the "
                     f"category file {category_link(self.inputs, category)} names the domain and the method.",
@@ -1036,6 +984,15 @@ class Writer:
                     ["FR-001", "FR-002", "FR-003", "FR-004"], entries))
                 for i in names:
                     self.owner["leaf", i] = self.key(LEAVES, version, identifier)
+        if bindings:
+            tasks[0].body += (
+                " The integration workspace must pass the T611 seal check for this pin using sealed-inputs.tsv "
+                f"before admitting backend work. Required test commits from dzackgarza/cas-dsl#{issue}: "
+                + "; ".join(bindings) + ".")
+            tasks[0].acceptance = (
+                f"The T611 check must match every sealed-inputs.tsv row for {tasks[0].id} to the task list and "
+                "immutable suite target. Record its receipt in task evidence. Missing or stale evidence must "
+                "prevent this pin from landing. " + tasks[0].acceptance)
         categories = [category for category, roles in packed.items() if roles["leaf"]]
         first, fact = self.sample(served)
         return Section(part.number, part.title, {
@@ -1048,7 +1005,8 @@ class Writer:
         }, tasks)
 
     def integration_section(self, part: Part, names: str, links: str, late: list[Closing],
-                            graph: list[tuple[Key, list[Key]]], extra_records: dict[str, list[Planned]]) -> None:
+                            graph: list[tuple[Key, list[Key]]], extra_records: dict[str, list[Planned]],
+                            tests: list[Planned]) -> None:
         version = part.scope.version
         tasks = []
         before = self.previous_end.get(version) or [self.release_of[version - 1]]
@@ -1059,8 +1017,9 @@ class Writer:
                 ["lakefile.lean", "lake-manifest.json", "leaves.pin", "tests/green.txt", f"releases/v{version}.cells", "README.md"],
                 "`just accept` ends `result: CONSISTENT`; `just audit --require releases/v" + f"{version}.cells` exits 0; "
                 '`python3 scripts/check_frozen.py "$(cat frozen.tag)"` prints `frozen: no kernel change`.',
-                f"Create the tag `suite-<content of tests/SUITE>` on the last commit of milestone {part.number}a, push it, and continue when "
-                "`pins/suites.tsv` of ai-review-ci has a row for it. "
+                "Verify the immutable suite tag set on the last independent test commit before backend work. "
+                "Keep the expected answers fixed during integration. Publish the tag with the accepted capability and "
+                "verify its row in ai-review-ci pins/suites.tsv before relying on the release. "
                 "Set the contract revision in `lakefile.lean` and `lake-manifest.json` and the leaves revision in `leaves.pin` to those "
                 f"published by milestone {part.number}. Append to `tests/green.txt` every row of the suite that passes now and was not green. Append to "
                 f"`releases/v{version}.cells` each pair of obligation and region that the audit reports as covered and that passes. "
@@ -1070,14 +1029,15 @@ class Writer:
                 f"[docs/roles/integration.md](../../docs/roles/integration.md). {links}",
                 self.sinks(graph), ["FR-102", "FR-103", "FR-105", "SC-102", "SC-104"]))
             before = [self.key(CAS, version, identifier)]
-        self.index.add(CAS, version_feature(CAS, version), part.number + "b", [t.id for t in tasks] + [c.record.id for c in late])
+        self.index.add(CAS, version_feature(CAS, version), part.number, [t.id for t in tasks] + [c.record.id for c in late])
         tasks += [self.closing_task(closing, links, before) for closing in late]
         tasks += [task for task in extra_records.get(CAS, []) if task.role != "test"]
+        tasks = tests + tasks
         if not tasks:
             return
         sample = ": ".join(filter(None, self.sample(part.items()))).replace(": ", "`: ", 1)
         sample = f"`{sample}" if "`: " in sample else ""
-        section = Section(part.number + "b", part.title, {
+        section = Section(part.number, part.title, {
             "Deliverable": f"{part.title}, computed through the language" + (f"; a statement that runs is {sample}" if sample else ""),
             "Inspect": "read the lines of these categories in `README.md`, each with a statement and its answer, and run one of "
                        "them; `just accept` counts the statements that hold, the gaps and the claims and ends `result: CONSISTENT`",
@@ -1097,12 +1057,9 @@ class Writer:
             self.release_of[version] = (CAS, feature, existing[-1].id)
             return
         if section is None:
-            section = Section(number, title, {
-                "Deliverable": f"version {version} as one published set of revisions",
-                "Inspect": f"open `releases/v{version}.toml`; run `just accept`",
-                "Acceptance": "just accept",
-            })
-            sections.append(section)
+            if not sections:
+                raise RecordError(f"version {version}: release needs a delivery in cas-dsl")
+            section = sections[-1]
         graph = []
         for (repo, other), found in self.sections.items():
             if other == version:
@@ -1243,6 +1200,186 @@ def version_1_owners(files: list[RecordFile], inputs: Inputs, index: Index) -> d
             if earlier:
                 owners[identifier] = last[max(earlier)]
     return owners
+
+
+def render_plan(root: Path, feature: str) -> str:
+    """Use the native renderer and recover unchanged completions even without tasks.md."""
+    src = root.parent / "ai/spec-kit/structured/src"
+    if src.is_dir() and str(src) not in sys.path:
+        sys.path.insert(0, str(src))
+    try:
+        from speckit_structured.checkout import completion_states
+        from speckit_structured.plan import load_plan
+        from speckit_structured.render import render_tasks_markdown
+    except ImportError as error:
+        raise RecordError("provide the ai checkout with the structured plan renderer beside the repositories") from error
+    path = root / "specs" / feature / "plan.json"
+    try:
+        plan = load_plan(path)
+        if plan.feature != feature:
+            raise RecordError(f"{path} belongs to {plan.feature}")
+        states = completion_states(root, plan) if (root / ".git").exists() else {}
+        return render_tasks_markdown(plan, states)
+    except (ValueError, OSError) as error:
+        raise RecordError(f"{path}: {error}") from error
+
+
+def approved_document(document: check_plan.Document, text: str, rows: list[list[str]]) -> str:
+    """A task split can change the ordered task list while preserving the approved result."""
+    label = f"{document.repo}/{document.feature}"
+    outcomes = collections.defaultdict(list)
+    for task in document.tasks:
+        outcomes[task.milestone].append(task)
+    titles = re.findall(r"^## Milestone (\S+): (.+)$", text, re.M)
+    if titles != [(number, title) for number, title, _, _ in rows] or list(outcomes) != [r[0] for r in rows]:
+        raise RecordError(f"{label}: missing, repeated or changed outcome")
+    for number, title, identifiers, expected in rows:
+        work = outcomes[number]
+        if not title.strip() or [t.id for t in work] != identifiers.split(","):
+            raise RecordError(f"{label} {number}: missing, moved or repeated task")
+        items = set()
+        for task in work:
+            _, listed = check_plan.role_and_items(task.description)
+            if len(listed) != len(set(listed)):
+                raise RecordError(f"{label} {task.id}: duplicate catalogue item")
+            items.update(listed)
+        if (",".join(sorted(items)) or "-") != expected:
+            raise RecordError(f"{label} {number}: catalogue membership differs")
+    return text
+
+
+def outcome_rows(outcomes: list[list[str]], documents: list[check_plan.Document],
+                 catalogue: dict[str, dict[str, str]]) -> list[list[str]]:
+    """Recompute each outcome from the work actually assigned to every contributor."""
+    cells = collections.defaultdict(lambda: collections.defaultdict(collections.Counter))
+    hours = collections.Counter()
+    items = collections.defaultdict(set)
+    titles = collections.defaultdict(set)
+    providers = {}
+    prerequisites = collections.defaultdict(set)
+    for doc in documents:
+        issue = f"{check_plan.OWNER}/{doc.repo}#{doc.issue}"
+        previous = None
+        for task in doc.tasks:
+            stage = check_plan.MILESTONE_NUMBER.fullmatch(task.milestone)
+            if not stage or int(stage[1]) not in VERSIONS or not check_plan.in_plan(task):
+                continue
+            number = f"v{stage[1]}.{stage[2]}"
+            if previous and previous != number:
+                prerequisites[number].add(previous)
+            previous = number
+            providers[f"{issue}:{task.id}"] = number
+            for ref in task.prerequisites:
+                prerequisites[number].add(ref if ":" in ref else f"{issue}:{ref}")
+            if task.milestone in doc.milestones:
+                titles[number].add(doc.milestones[task.milestone]["title"])
+            cells[number][doc.repo][doc.feature[:3], task.milestone] += 1
+            hours[number] += task.planned
+            items[number].update(check_plan.role_and_items(task.description)[1])
+    rows = [["number", "scope", "part", "title", "hours", *REPOSITORIES, "categories", "items"]]
+    slots = set()
+    for row in outcomes:
+        if len(row) != 4 or not all(field.strip() for field in row):
+            raise RecordError(f"outcomes.tsv: incomplete outcome {row}")
+        number, scope, part, title = row
+        if number not in cells or (scope, part) in slots or not scope.startswith(number[:2].upper() + "-"):
+            raise RecordError(f"outcomes.tsv: unused or duplicate outcome {number} at {scope}.{part}")
+        if titles[number] and title not in titles[number]:
+            raise RecordError(f"outcomes.tsv: title of {number} differs from the contributing plans")
+        for ref in sorted(prerequisites[number]):
+            provider = providers.get(ref, ref)
+            if provider != number and provider in cells:
+                raise RecordError(f"outcomes.tsv: {provider} must precede {number}")
+        slots.add((scope, part))
+        if not 0 < hours[number] <= check_plan.MILESTONE_HOURS:
+            raise RecordError(f"{number}: check the outcome budget of {hours[number]:g}h")
+        entries = cells.pop(number)
+        owners = ["; ".join(f"{feature} {name} ({count})" for (feature, name), count in entries[repo].items()) or "-"
+                  for repo in REPOSITORIES]
+        categories = sorted({catalogue[item]["category"] for item in items[number]})
+        rows.append([*row, f"{hours[number]:g}", *owners, " ".join(categories) or "-", str(len(items[number]))])
+    if cells:
+        raise RecordError(f"outcomes.tsv: missing outcomes for {', '.join(cells)}")
+    return rows
+
+
+def sealed_table(leaves: check_plan.Document, cas: check_plan.Document) -> str:
+    """Every native computation must have the complete independent tests for its items."""
+    tests = {t.id: t for t in cas.tasks if check_plan.role_and_items(t.description)[0] == "test"}
+    work = {t.id: (t.milestone, set(items)) for t in leaves.tasks for role, items in [check_plan.role_and_items(t.description)]
+            if role == "leaf"}
+    bindings = ["delivery\tpin\tbackend\tcas_issue\tsealed_task\tcas_delivery"]
+    for pin in leaves.tasks:
+        for backend, names in check_plan.sealed_pairs(pin, cas.issue):
+            if backend not in work or "dzackgarza/lean-cas-dsl-leaves#10:T611" not in pin.prerequisites:
+                raise RecordError(f"{leaves.feature} {pin.id}: invalid sealed input for {backend}")
+            delivery, remaining = work.pop(backend)
+            if delivery != pin.milestone:
+                raise RecordError(f"{leaves.feature} {backend}: pin belongs to another delivery")
+            for name in names.split(", "):
+                test = tests.get(name)
+                if test and test.milestone != delivery:
+                    raise RecordError(f"{leaves.feature} {backend}: test {name} belongs to another delivery")
+                covered = remaining.intersection(check_plan.role_and_items(test.description)[1]) if test else set()
+                if not covered:
+                    raise RecordError(f"{leaves.feature} {backend}: missing or unrelated test {name}")
+                remaining.difference_update(covered)
+                bindings.append(f"{pin.milestone}\t{pin.id}\t{backend}\t{cas.issue}\t{name}\t{test.milestone}")
+            if remaining:
+                raise RecordError(f"{leaves.feature} {backend}: unsealed items {sorted(remaining)}")
+    if work:
+        raise RecordError(f"{leaves.feature}: missing sealed inputs for {', '.join(work)}")
+    return "\n".join(bindings) + "\n"
+
+
+def approved_build(repos: Path, catalogue: Path, plan: Path) -> Result:
+    """Prepare and verify all views before opening any output for writing."""
+    items = check_plan.read_catalogue(catalogue)
+    if not items:
+        raise RecordError(f"missing catalogue in {catalogue}")
+    if not (plan / "outcomes.tsv").is_file():
+        raise RecordError("missing outcomes.tsv for approved plans")
+    rows = collections.defaultdict(list)
+    for row in read_tsv(plan / "deliveries.tsv"):
+        if len(row) != 6:
+            raise RecordError("deliveries.tsv needs six columns per outcome")
+        rows[tuple(row[:2])].append(row[2:])
+    files = {}
+    versions = {(r, version_feature(r, v)) for r in FIRST_FEATURE for v in VERSIONS}
+    if set(rows) != versions:
+        raise RecordError(f"deliveries.tsv: missing or unknown plans {sorted(versions ^ set(rows))}")
+    issues = Issues.read(plan / "issues.tsv")
+    by_feature = {}
+    for key, (issue, _) in issues.rows.items():
+        repo, feature = key
+        if repo not in REPOSITORIES or issue >= check_plan.PLACEHOLDER_ISSUE:
+            continue
+        directory = repos / repo / "specs" / feature
+        if not (directory / "plan.json").is_file() and key not in versions:
+            if not (directory / "tasks.md").is_file():
+                raise RecordError(f"{key}: missing companion plan")
+            continue
+        text = render_plan(repos / repo, feature)
+        doc = check_plan.parse_document(text, repo, feature)
+        if doc.issue != issue or doc.errors:
+            raise RecordError(f"{repo}/{feature}: expected issue {issue}, got {doc.issue}. {' '.join(doc.errors)}")
+        if key in versions:
+            text = approved_document(doc, text, rows.pop(key))
+        files[repo, f"specs/{feature}/tasks.md"] = text
+        by_feature[key] = doc
+    if rows:
+        raise RecordError(f"unregistered catalogue plan {next(iter(rows))}")
+    for version in VERSIONS:
+        feature = version_feature(LEAVES, version)
+        cas = by_feature[CAS, version_feature(CAS, version)]
+        files[LEAVES, f"specs/{feature}/sealed-inputs.tsv"] = sealed_table(by_feature[LEAVES, feature], cas)
+    roots = {r: repos / r for r in REPOSITORIES}
+    findings, documents, _ = check_plan.check(roots, catalogue, files, plan)
+    if findings:
+        raise RecordError("\n".join(findings))
+    milestones = outcome_rows(read_tsv(plan / "outcomes.tsv"), documents, items)
+    files[CAS, f"{PLAN}/milestones.tsv"] = "".join("\t".join(row) + "\n" for row in milestones)
+    return Result(files, milestones, ["Rendered approved catalogue deliveries."])
 
 
 def build(repos: Path, catalogue: Path, plan: Path, partial: bool = False) -> Result:
@@ -1410,8 +1547,7 @@ def build(repos: Path, catalogue: Path, plan: Path, partial: bool = False) -> Re
                 by_number[re.sub("[a-z]$", "", milestone.label)].append((file, milestone))
     for number, _, _, part in program:
         for file, milestone in by_number.get(number, []):
-            suffix = "" if not part or file.repo != CAS else "b"
-            writer.index.add(file.repo, file.feature, milestone.label + suffix if part else milestone.label, [t.id for t in milestone.tasks])
+            writer.index.add(file.repo, file.feature, number if part else milestone.label, [t.id for t in milestone.tasks])
 
     for (label, run), found in placed.items():
         for closing in found:
@@ -1455,6 +1591,10 @@ def build(repos: Path, catalogue: Path, plan: Path, partial: bool = False) -> Re
             repo, feature, sections, inputs.issues,
             "The first list was produced by `scripts/plan_versions.py` of cas-dsl from the category catalogue"
             + (" and from the records in [records/](records/)." if any(f.repo == repo and f.feature == feature for f in files) else "."))
+    for version, bindings in writer.sealed_inputs.items():
+        feature = version_feature(LEAVES, version)
+        output[LEAVES, f"specs/{feature}/sealed-inputs.tsv"] = (
+            "delivery\tpin\tbackend\tcas_issue\tsealed_task\tcas_delivery\n" + "\n".join(bindings) + "\n")
     rows = milestone_rows(writer, table, renumbered, documents, output)
     output[CAS, f"{PLAN}/milestones.tsv"] = "\n".join("\t".join(row) for row in rows) + "\n"
     return Result(output, rows, messages + sorted(set(writer.index.dropped)))
@@ -1712,17 +1852,37 @@ def main(arguments: list[str] | None = None) -> int:
 def run_render(options: argparse.Namespace) -> int:
     root = options.repo_root.resolve()
     issues = options.issues or root.parent / CAS / PLAN / "issues.tsv"
-    rendered = render_repository(root, issues, options.feature, options.partial)
-    for feature, text in rendered.items():
-        protect_token_budgets((options.out or root) / "specs" / feature / "tasks.md", text, root.name)
+    structured = sorted(p for p in root.glob("specs/*/plan.json") if p.parent.name.startswith(options.feature))
+    if structured:
+        rendered = {p.parent.name: render_plan(root, p.parent.name) for p in structured}
+    else:
+        rendered = render_repository(root, issues, options.feature, options.partial)
+    prepared = {}
     for feature, text in rendered.items():
         path = f"specs/{feature}/tasks.md"
+        target = (options.out or root) / path
+        protect_token_budgets(target, text, root.name)
         existing = (root / path).read_text(encoding="utf-8") if (root / path).exists() else ""
         state = recorded_state(existing)
         document = check_plan.parse_document(text, root.name, feature)
         kept = {task.id for task in document.tasks}
-        text = restore_state(text, {name: entry for name, entry in state.items() if name in kept})
-        write_file((options.out or root) / path, text)
+        if not structured:
+            text = restore_state(text, {name: entry for name, entry in state.items() if name in kept})
+        else:
+            proposed = {task.id: (task.done, task.evidence) for task in document.tasks}
+            for prior in {root / path, target}:
+                if not prior.is_file():
+                    continue
+                old = state if prior == root / path else recorded_state(prior.read_text(encoding="utf-8"))
+                for name, (done, evidence) in old.items():
+                    if name not in kept:
+                        raise RecordError(f"{prior}: {name} is absent from the structured plan")
+                    if (done or isinstance(evidence, dict) and evidence.get("resolved")) and proposed[name] != (done, evidence):
+                        raise RecordError(f"{prior}: reconcile the evidence of {name} before rendering")
+        prepared[target] = text, document, kept, state
+    for target, (text, document, kept, state) in prepared.items():
+        path = f"specs/{document.feature}/tasks.md"
+        write_file(target, text)
         print(f"{path}: {len(document.milestones)} milestones, {len(kept)} tasks, {sum(t.budget for t in document.tasks):g} hours")
         if dropped := [name for name in state if name not in kept]:
             print(f"  not in the records: {' '.join(dropped)}")
@@ -1750,32 +1910,43 @@ def run_build(options: argparse.Namespace) -> int:
     catalogue = options.catalogue or repos / FORMAL / "specs/012-category-interfaces"
     if (catalogue / "items").is_dir():
         catalogue = catalogue / "items"
-    result = build(repos, catalogue, plan, options.partial)
+    approved = (plan / "deliveries.tsv").is_file()
+    if not approved and ((plan / "outcomes.tsv").exists() or any(
+            (repos / r / "specs" / version_feature(r, v) / "plan.json").exists() for r in FIRST_FEATURE for v in VERSIONS)):
+        raise RecordError("missing deliveries.tsv for structured catalogue plans")
+    result = approved_build(repos, catalogue, plan) if approved else build(repos, catalogue, plan, options.partial)
     if options.command == "check":
         differences = []
         for (repo, path), text in result.files.items():
             target = repos / repo / path
-            if path.endswith("/tasks.md") and target.exists():
+            if approved and not target.is_file():
+                differences.append(f"{repo}/{path}: missing")
+            elif approved and target.read_text(encoding="utf-8") != text:
+                differences.append(f"{repo}/{path}: differs from the approved plan or its Git evidence")
+            elif path.endswith("/tasks.md") and target.exists():
                 differences += compare(f"{repo}/{path}", text, target.read_text(encoding="utf-8"))
-            elif path.endswith("milestones.tsv") and target.exists() and target.read_text(encoding="utf-8") != text:
+            elif path.endswith(".tsv") and target.exists() and target.read_text(encoding="utf-8") != text:
                 differences.append(f"{repo}/{path}: differs")
             if path.endswith("milestones.tsv") and (roadmap := (target.parent.parent / "roadmap.md")).exists():
                 differences += roadmap_differences(roadmap.read_text(encoding="utf-8"), text)
-        for repo in REPOSITORIES:
-            if (repos / repo / "specs").is_dir():
-                for feature, text in render_repository(repos / repo, plan / "issues.tsv", partial=options.partial).items():
-                    target = repos / repo / f"specs/{feature}/tasks.md"
-                    if target.exists():
-                        differences += compare(f"{repo}/specs/{feature}/tasks.md", text, target.read_text(encoding="utf-8"))
+        if not approved:
+            for repo in REPOSITORIES:
+                if (repos / repo / "specs").is_dir():
+                    for feature, text in render_repository(repos / repo, plan / "issues.tsv", partial=options.partial).items():
+                        target = repos / repo / f"specs/{feature}/tasks.md"
+                        if target.exists():
+                            differences += compare(f"{repo}/specs/{feature}/tasks.md", text, target.read_text(encoding="utf-8"))
         for line in differences:
             print(line)
         print(f"{len(differences)} differences")
         return 1 if differences else 0
     out = (options.out or repos).resolve()
     outputs = {key: value for key, value in result.files.items()
-               if not options.generated_only or re.search(r"-version-[2-5]/tasks\.md$|/milestones\.tsv$", key[1])}
+               if not options.generated_only or re.search(r"-version-[2-5]/(tasks\.md|sealed-inputs\.tsv)$|/milestones\.tsv$", key[1])}
     for (repo, path), text in sorted(outputs.items()):
         target = out / repo / path
+        if approved and target.exists():
+            raise RecordError(f"{target}: render approved plans into a fresh output directory")
         protect_token_budgets(target, text, repo)
         if re.search(r"-version-[2-5]/tasks\.md$", path) and target.exists() and not options.force:
             if any(done for done, _ in recorded_state(target.read_text(encoding="utf-8")).values()):

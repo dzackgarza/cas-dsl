@@ -908,8 +908,8 @@ workflow records the time used. When the time used passes the budget of a
 task, the workflow hands the task back as too large and it is split into new
 tasks. When a milestone passes the sum of its tasks, the rest of the
 milestone is replanned. Budgets never grow. A milestone that ends within
-budget without its deliverable is recorded as stalled, not as done. Version
-1 has a total budget; work added to it moves other work to a later version.
+budget without its deliverable is recorded as stalled, not as done. Project
+and version totals estimate effort over the full planning horizon.
 
 **Roles.** There are six roles: formalization, contract, test, leaf, core
 and integration. Each works in its own workspace, which contains only what

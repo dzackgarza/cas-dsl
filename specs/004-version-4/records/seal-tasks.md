@@ -4,10 +4,10 @@ The section below is the sealing task of version 4 that belongs to categories wi
 Role: test
 Agent: weaker
 Budget: 1h
-Prerequisites: v3.119
+Prerequisites: 003 T30590, lean-categories 017 T40008, T40007
 Paths: tests/expected.tsv
-Formal milestone: lean-categories 016 v3.94
-Leaves milestone: lean-cas-dsl-leaves 095 v3.94
+Formal milestone: lean-categories 017 v4.3
+Leaves milestone: lean-cas-dsl-leaves 096 v4.3
 Requirements: FR-001, FR-010, SC-001
 Catalogue items: none, infrastructure
 Category: 031-bil-wform

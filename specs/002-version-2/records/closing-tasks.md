@@ -10,7 +10,7 @@ The entry of a task in [tasks.md](../tasks.md) names its milestone and the miles
 Role: test
 Agent: weaker
 Budget: 2h
-Prerequisites: T234, T266
+Prerequisites: T234, T266, lean-categories 015 T20026, lean-categories 015 T29001, lean-categories 015 T29004, lean-categories 015 T20032, lean-categories 015 T20031, T29065
 Paths: tests/fixed/001-sets/**, tests/checked/Sets.lean, tests/expected.tsv, tests/sealed.sha256, tests/SUITE
 Requirements: FR-001, FR-004, FR-005, FR-006, FR-009, SC-001
 Catalogue items: 001.strings, 001.finite-set, 001.map, 001.evaluate, 001.identity, 001.compose, 001.equal-elements, 001.equal-maps, 001.inverse, 006.contains, 006.equal-subobjects, 006.empty, 005.cardinality
@@ -66,7 +66,7 @@ tests/fixed/001-sets/acceptance-v0.cas	pass	default	-
 Role: test
 Agent: weaker
 Budget: 2h
-Prerequisites: T234, T266
+Prerequisites: T234, T266, lean-categories 015 T20045, lean-categories 015 T20014, lean-categories 015 T20015, lean-categories 015 T20016, T28008
 Paths: tests/fixed/041-arrows-sets/**, tests/checked/ArrowsSets.lean, tests/expected.tsv, tests/sealed.sha256, tests/SUITE
 Requirements: FR-001, FR-004, FR-005, FR-006, FR-009, SC-001
 Catalogue items: 041.arrow, 041.square, 041.domain, 041.codomain, 041.arrow-map, 041.whole-comparison, 041.isomorphism, 041.hom-set, 001.compose, 001.equal-maps
@@ -139,7 +139,7 @@ tests/fixed/041-arrows-sets/refused/acceptance-v0-square.cas	refused:invalid	def
 Role: test
 Agent: weaker
 Budget: 3h
-Prerequisites: T234, T174, T175, T004, T057, T013, T266
+Prerequisites: T234, T174, T175, T004, T057, T013, T266, lean-categories 015 T20099, lean-categories 015 T20003, lean-categories 015 T20013, lean-categories 015 T20006, lean-categories 015 T20005, lean-categories 015 T29001, lean-categories 015 T20033, lean-categories 015 T20034, lean-categories 015 T20019, lean-categories 015 T20018, T20110
 Paths: tests/fixed/001-sets/**, tests/checked/Sets.lean, tests/expected.tsv, tests/sealed.sha256, tests/SUITE
 Requirements: FR-001, FR-004, FR-005, FR-006, FR-009, SC-001
 Catalogue items: 001.product, 001.coproduct, 001.equalizer, 001.coequalizer, 001.pullback, 001.powerset, 001.curry, 001.terminal, 001.initial, 001.limit-map, 006.join, 006.meet, 006.difference, 003.product, 003.sum
@@ -206,7 +206,7 @@ tests/acceptance/sets.cas	pass	default	-
 Role: test
 Agent: weaker
 Budget: 2h
-Prerequisites: T234, T007, T008
+Prerequisites: T234, T007, T008, lean-categories 015 T20099, lean-categories 015 T20001, lean-categories 015 T29006, lean-categories 015 T20019, lean-categories 015 T20023, lean-categories 015 T20073, T20110
 Paths: tests/fixed/001-sets/**, tests/checked/Sets.lean, tests/expected.tsv, tests/sealed.sha256, tests/SUITE
 Requirements: FR-001, FR-004, FR-005, FR-006, FR-009, SC-001
 Catalogue items: 001.number-sets, 001.naturals, 001.residue-set, 001.product, 001.map, 001.compose, 001.terminal, 003.power, 003.product, 005.is-finite, 045.cardinality
@@ -264,7 +264,7 @@ tests/fixed/001-sets/acceptance-v2.cas	pass	default	-
 Role: test
 Agent: weaker
 Budget: 2h
-Prerequisites: T234, T030, T014, T043
+Prerequisites: T234, T030, T014, T043, lean-categories 015 T20099, lean-categories 015 T20240, lean-categories 015 T20242, lean-categories 015 T20280, lean-categories 015 T20218, lean-categories 015 T20247, lean-categories 015 T20419, lean-categories 015 T20353, lean-categories 015 T20426, lean-categories 015 T20314, lean-categories 015 T29038, lean-categories 015 T20342, lean-categories 015 T20319, lean-categories 015 T20318, T28077
 Paths: tests/fixed/001-sets/**, tests/checked/Sets.lean, tests/expected.tsv, tests/sealed.sha256, tests/SUITE
 Requirements: FR-001, FR-004, FR-005, FR-006, FR-009, SC-001
 Catalogue items: 001.map, 001.compose, 020.numeral, 022.evaluation, 022.divides, 021.factorization, 021.gcd-lcm, integer-ring.integers, integer-ring.is-prime, polynomial-rings.degree, polynomial-rings.roots-with-multiplicity, polynomial-rings.gcd-over-field, matrices-r.composition, matrices-r.determinant, matrices-r.rank, matrices-r.trace, matrices-r.characteristic-polynomial, matrices-r.kernel, matrices-r.inverse, matrices-r.solve
@@ -341,7 +341,7 @@ tests/acceptance/inverses.cas	pass	default	-
 Role: test
 Agent: weaker
 Budget: 2h
-Prerequisites: T234
+Prerequisites: T234, lean-categories 015 T20022, lean-categories 015 T20021, lean-categories 015 T20020, lean-categories 015 T29004, lean-categories 015 T29003, T28003
 Paths: tests/fixed/002-core-sets/**, tests/checked/CoreSets.lean, tests/expected.tsv, tests/sealed.sha256, tests/SUITE
 Requirements: FR-001, FR-004, FR-005, FR-006, FR-009, SC-001
 Catalogue items: 002.iso, 002.compose, 002.inclusion, 002.cardinality, 002.iso-set, 003.equality, 001.inverse, 001.is-bijective
@@ -405,7 +405,7 @@ tests/fixed/002-core-sets/acceptance-v0.cas	pass	default	-
 Role: test
 Agent: weaker
 Budget: 1h
-Prerequisites: T234
+Prerequisites: T234, lean-categories 015 T20020, lean-categories 015 T20018, lean-categories 015 T20019, T20020
 Paths: tests/fixed/003-cardinals/**, tests/checked/Cardinals.lean, tests/expected.tsv, tests/sealed.sha256, tests/SUITE
 Requirements: FR-001, FR-004, FR-005, FR-006, FR-009, SC-001
 Catalogue items: 003.cardinal, 003.equality, 003.sum, 003.product, 003.power, 003.to-natural, 005.cardinality
@@ -465,7 +465,7 @@ tests/fixed/003-cardinals/acceptance-v0.cas	pass	default	-
 Role: test
 Agent: weaker
 Budget: 1h
-Prerequisites: T234, T007
+Prerequisites: T234, T007, lean-categories 015 T20085, lean-categories 015 T20023, lean-categories 015 T20024, lean-categories 015 T20025, lean-categories 015 T20003, T20110
 Paths: tests/fixed/005-finite-sets/**, tests/checked/FiniteSets.lean, tests/expected.tsv, tests/sealed.sha256, tests/SUITE
 Requirements: FR-001, FR-004, FR-005, FR-006, FR-009, SC-001
 Catalogue items: 005.is-finite, 005.forget-to-sets, 005.cardinality, 005.finite-limits, 005.finite-colimits, 005.finite-map, 005.pigeonhole, 001.pullback
@@ -530,7 +530,7 @@ tests/fixed/005-finite-sets/acceptance-v0.cas	pass	default	-
 Role: test
 Agent: weaker
 Budget: 3h
-Prerequisites: T174, T175, T234
+Prerequisites: T174, T175, T234, lean-categories 015 T20035, lean-categories 015 T20029, lean-categories 015 T20030, lean-categories 015 T20032, lean-categories 015 T20034, lean-categories 015 T29005, lean-categories 015 T20003, T29065
 Paths: tests/fixed/006-subobjects-sets/**, tests/checked/SubobjectsSets.lean, tests/expected.tsv, tests/sealed.sha256, tests/SUITE
 Requirements: FR-001, FR-003, FR-004, FR-005, FR-006, FR-007, FR-009, SC-001
 Catalogue items: 006.from-mono, 006.morphism, 006.domain, 006.ambient, 006.inclusion-map, 006.contains, 006.equal-subobjects, 006.inclusion, 006.preimage, 006.direct-image, 006.image-adjunctions, 006.mono-over, 001.image, 001.pullback, 001.factor-through-mono
@@ -603,7 +603,7 @@ tests/fixed/006-subobjects-sets/acceptance-v0.cas	pass	default	-
 Role: test
 Agent: weaker
 Budget: 1h
-Prerequisites: T234, T013
+Prerequisites: T234, T013, lean-categories 015 T20219, lean-categories 015 T20036, lean-categories 015 T20037, lean-categories 015 T20042, lean-categories 015 T20029, lean-categories 015 T29005, T28036
 Paths: tests/fixed/042-core-subobjects-sets/**, tests/checked/CoreSubobjectsSets.lean, tests/expected.tsv, tests/sealed.sha256, tests/SUITE
 Requirements: FR-001, FR-004, FR-005, FR-006, FR-009, SC-001
 Catalogue items: 042.iso, 042.inclusion, 042.ambient, 042.domain, 042.classification, 042.contains, 042.set-eq, 042.transport, 006.from-mono, 001.factor-through-mono
@@ -680,7 +680,7 @@ tests/fixed/042-core-subobjects-sets/refused/acceptance-v0-image.cas	refused:inv
 Role: test
 Agent: weaker
 Budget: 1h
-Prerequisites: T234, T013
+Prerequisites: T234, T013, lean-categories 015 T20039, lean-categories 015 T20038, lean-categories 015 T20031, lean-categories 015 T20032, lean-categories 015 T20008, T20038
 Paths: tests/fixed/043-subsets-point-predicates/**, tests/checked/SubsetsPointPredicates.lean, tests/expected.tsv, tests/sealed.sha256, tests/SUITE
 Requirements: FR-001, FR-004, FR-005, FR-006, FR-009, SC-001
 Catalogue items: 043.object, 043.projection, 043.evaluate, 043.transport, 043.extent, 043.boolean-operations, 006.from-predicate, 006.contains, 001.singleton
@@ -742,7 +742,7 @@ tests/fixed/043-subsets-point-predicates/acceptance-v0.cas	pass	default	-
 Role: test
 Agent: weaker
 Budget: 1h
-Prerequisites: T234, T013
+Prerequisites: T234, T013, lean-categories 015 T20043, lean-categories 015 T20040, lean-categories 015 T20041, lean-categories 015 T20032, T20046
 Paths: tests/fixed/044-subsets-subset-predicates/**, tests/checked/SubsetsSubsetPredicates.lean, tests/expected.tsv, tests/sealed.sha256, tests/SUITE
 Requirements: FR-001, FR-004, FR-005, FR-006, FR-009, SC-001
 Catalogue items: 044.object, 044.projection, 044.evaluate, 044.transport, 044.equality-predicate, 044.inclusion-predicates, 044.quantifiers, 044.restrict-to-singletons, 006.equal-subobjects, 006.inclusion
@@ -804,14 +804,14 @@ tests/fixed/044-subsets-subset-predicates/acceptance-v0.cas	pass	default	-
 Role: test
 Agent: weaker
 Budget: 2h
-Prerequisites: T007, T234
+Prerequisites: T007, T234, lean-categories 015 T20022, lean-categories 015 T29003, T20110
 Paths: tests/fixed/087-mono-sets/**, tests/checked/MonoSets.lean, tests/expected.tsv, tests/sealed.sha256, tests/SUITE
-Formal milestone: lean-categories 014 v1.19
-Leaves milestone: lean-cas-dsl-leaves 092 v1.19
+Formal milestone: lean-categories 015 v2.48
+Leaves milestone: lean-cas-dsl-leaves 094 v2.208
 Requirements: FR-001, FR-003, FR-004, FR-005, FR-006, FR-007, FR-009, SC-001
 Catalogue items: 087.injection, 087.to-sets, 087.core-inclusion, 087.core-triangle, 087.k-subsets, 087.k-subsets-inclusion, 087.two-subsets-comparison, 087.count-injections, 002.two-subsets, 001.is-injective
 Category: 087-mono-sets
-Scope: v2.38
+Scope: v2.48
 Proves: subsets with k elements are functorial exactly for injections
 
 ### Write
@@ -870,7 +870,7 @@ tests/fixed/087-mono-sets/acceptance-v0.cas	pass	default	-
 Role: test
 Agent: weaker
 Budget: 1h
-Prerequisites: T234, T006
+Prerequisites: T234, T006, lean-categories 015 T20065, lean-categories 015 T20018, lean-categories 015 T20020, lean-categories 015 T20019, lean-categories 015 T20073, lean-categories 015 T29012, T20093
 Paths: tests/fixed/003-cardinals/**, tests/checked/Cardinals.lean, tests/expected.tsv, tests/sealed.sha256, tests/SUITE
 Requirements: FR-001, FR-004, FR-005, FR-006, FR-009, SC-001
 Catalogue items: 003.cardinal, 003.equality, 003.power, 003.cantor, 003.aleph, 003.beth, 045.cardinality, 001.cantor
@@ -923,7 +923,7 @@ tests/fixed/003-cardinals/acceptance-v1.cas	pass	default	-
 Role: test
 Agent: weaker
 Budget: 3h
-Prerequisites: T234, T005, T156
+Prerequisites: T234, T005, T156, lean-categories 015 T20217, lean-categories 015 T20084, lean-categories 015 T20022, lean-categories 015 T20021, lean-categories 015 T20034, T28036
 Paths: tests/fixed/002-core-sets/**, tests/checked/CoreSets.lean, tests/expected.tsv, tests/sealed.sha256, tests/SUITE
 Requirements: FR-001, FR-004, FR-005, FR-006, FR-009, SC-001
 Catalogue items: 002.automorphism-group, 002.displacement, 002.reversal, 002.two-subsets, 002.compose, 002.inclusion, 002.iso-set, 087.two-subsets-comparison, 006.direct-image
@@ -987,7 +987,7 @@ tests/acceptance/extensions/rx02-two-subsets.cas	pass	default	-
 Role: test
 Agent: weaker
 Budget: 2h
-Prerequisites: T234, T013, T010
+Prerequisites: T234, T013, T010, lean-categories 015 T20035, lean-categories 015 T20031, lean-categories 015 T20032, lean-categories 015 T20033, lean-categories 015 T20034, lean-categories 015 T20007, lean-categories 015 T29005, lean-categories 015 T20006, T20110
 Paths: tests/fixed/006-subobjects-sets/**, tests/checked/SubobjectsSets.lean, tests/expected.tsv, tests/sealed.sha256, tests/SUITE
 Requirements: FR-001, FR-004, FR-005, FR-006, FR-009, SC-001
 Catalogue items: 006.from-predicate, 006.contains, 006.equal-subobjects, 006.inclusion, 006.meet, 006.join, 006.difference, 006.symmetric-difference, 006.inclusion-exclusion, 006.direct-image, 001.subset-by-predicate, 001.image, 001.powerset
@@ -1045,7 +1045,7 @@ tests/acceptance/finite_sets.cas	pass	default	-
 Role: test
 Agent: weaker
 Budget: 1h
-Prerequisites: T234, T011, T069
+Prerequisites: T234, T011, T069, lean-categories 015 T20085, lean-categories 015 T20023, lean-categories 015 T20025, lean-categories 015 T20031, lean-categories 015 T20030, lean-categories 015 T20007, lean-categories 015 T20001, T20110
 Paths: tests/fixed/005-finite-sets/**, tests/checked/FiniteSets.lean, tests/expected.tsv, tests/sealed.sha256, tests/SUITE
 Requirements: FR-001, FR-004, FR-005, FR-006, FR-009, SC-001
 Catalogue items: 005.is-finite, 005.forget-to-sets, 005.cardinality, 005.finite-map, 006.from-predicate, 006.domain, 001.subset-by-predicate, 001.number-sets
@@ -1099,7 +1099,7 @@ tests/acceptance/extensions/rx04-square-bound.cas	pass	default	-
 Role: test
 Agent: weaker
 Budget: 1h
-Prerequisites: T234, T010, T012
+Prerequisites: T234, T010, T012, lean-categories 015 T20217, lean-categories 015 T20022, lean-categories 015 T20145, lean-categories 015 T20020, lean-categories 015 T20073, T28036
 Paths: tests/fixed/002-core-sets/**, tests/checked/CoreSets.lean, tests/expected.tsv, tests/sealed.sha256, tests/SUITE
 Requirements: FR-001, FR-004, FR-005, FR-006, FR-009, SC-001
 Catalogue items: 002.cardinality, 002.automorphism-group, 002.endomorphism-monoid, 002.units-of-endomorphisms, 002.exists-isomorphism, 003.equality, 045.cardinality
@@ -1154,7 +1154,7 @@ tests/fixed/002-core-sets/acceptance-v2.cas	pass	default	-
 Role: test
 Agent: weaker
 Budget: 3h
-Prerequisites: T234, T007
+Prerequisites: T234, T007, lean-categories 015 T20048, lean-categories 015 T20046, lean-categories 015 T20047, lean-categories 015 T20003, lean-categories 015 T20013, T20113
 Paths: tests/fixed/060-slice-sets/**, tests/checked/SliceSets.lean, tests/expected.tsv, tests/sealed.sha256, tests/SUITE
 Requirements: FR-001, FR-003, FR-004, FR-005, FR-006, FR-007, FR-009, SC-001
 Catalogue items: 060.object, 060.morphism, 060.domain, 060.fibre, 060.base-change, 060.sum, 060.limits, 060.colimits, 060.classification, 001.pullback, 001.coequalizer
@@ -1225,7 +1225,7 @@ tests/fixed/060-slice-sets/acceptance-v0.cas	pass	default	-
 Role: test
 Agent: weaker
 Budget: 3h
-Prerequisites: T234, T007
+Prerequisites: T234, T007, lean-categories 015 T20053, lean-categories 015 T20051, lean-categories 015 T20052, lean-categories 015 T20013, lean-categories 015 T20003, T20113
 Paths: tests/fixed/061-coslice-sets/**, tests/checked/CosliceSets.lean, tests/expected.tsv, tests/sealed.sha256, tests/SUITE
 Requirements: FR-001, FR-003, FR-004, FR-005, FR-006, FR-007, FR-009, SC-001
 Catalogue items: 061.object, 061.morphism, 061.codomain, 061.restriction, 061.cobase-change, 061.colimits, 061.limits, 061.duality-with-slice, 061.classification, 001.pushout, 001.equalizer
@@ -1293,7 +1293,7 @@ tests/fixed/061-coslice-sets/acceptance-v0.cas	pass	default	-
 Role: test
 Agent: weaker
 Budget: 3h
-Prerequisites: T234, T007, T128
+Prerequisites: T234, T007, T128, lean-categories 015 T20056, lean-categories 015 T20054, lean-categories 015 T20055, T20113
 Paths: tests/fixed/062-pointed-sets/**, tests/checked/PointedSets.lean, tests/expected.tsv, tests/sealed.sha256, tests/SUITE
 Requirements: FR-001, FR-003, FR-004, FR-005, FR-006, FR-007, FR-009, SC-001
 Catalogue items: 062.pointed-set, 062.point, 062.forget, 062.coslice-comparison, 062.zero-object, 062.limits, 062.colimits, 062.wedge, 062.smash, 062.pointed-hom, 062.kernel, 062.cokernel, 062.add-point
@@ -1359,7 +1359,7 @@ tests/fixed/062-pointed-sets/acceptance-v0.cas	pass	default	-
 Role: test
 Agent: weaker
 Budget: 3h
-Prerequisites: T234, T007
+Prerequisites: T234, T007, lean-categories 015 T20100, lean-categories 015 T20059, lean-categories 015 T20060, lean-categories 015 T20061, lean-categories 015 T20005, lean-categories 015 T20008, lean-categories 015 T20034, T29071
 Paths: tests/fixed/064-endofunctors-sets/**, tests/checked/EndofunctorsSets.lean, tests/expected.tsv, tests/sealed.sha256, tests/SUITE
 Requirements: FR-001, FR-003, FR-004, FR-005, FR-006, FR-009, FR-010, SC-001
 Catalogue items: 064.functor, 064.transformation, 064.evaluate, 064.compose, 064.evaluate-composite, 064.vertical-composite, 064.horizontal-composite, 064.interchange, 064.limits-and-colimits, 064.product-exponential-adjunction, 064.powerset-functors, 001.curry, 001.singleton, 006.direct-image, 006.preimage
@@ -1430,7 +1430,7 @@ tests/fixed/064-endofunctors-sets/acceptance-v0.cas	pass	default	-
 Role: test
 Agent: weaker
 Budget: 2h
-Prerequisites: T234, T130, T010
+Prerequisites: T234, T130, T010, lean-categories 015 T20100, lean-categories 015 T20062, lean-categories 015 T20061, lean-categories 015 T20060, lean-categories 015 T29010, T29071
 Paths: tests/fixed/064-endofunctors-sets/**, tests/checked/EndofunctorsSets.lean, tests/expected.tsv, tests/sealed.sha256, tests/SUITE
 Requirements: FR-001, FR-003, FR-004, FR-005, FR-006, FR-009, FR-010, SC-001
 Catalogue items: 064.list-functor, 064.list-reversal, 064.monad, 064.horizontal-composite, 064.evaluate, 064.vertical-composite, 001.lists
@@ -1492,7 +1492,7 @@ tests/fixed/064-endofunctors-sets/acceptance-v1.cas	pass	default	-
 Role: test
 Agent: weaker
 Budget: 1h
-Prerequisites: T234, T006
+Prerequisites: T234, T006, lean-categories 015 T20066, lean-categories 015 T20063, lean-categories 015 T20064, lean-categories 015 T20065, T20073
 Paths: tests/fixed/004-cardinalities/**, tests/checked/Cardinalities.lean, tests/expected.tsv, tests/sealed.sha256, tests/SUITE
 Requirements: FR-001, FR-004, FR-005, FR-006, FR-009, SC-001
 Catalogue items: 004.order, 004.from-equality, 004.total, 004.monotone-operations, 004.finite-part, 004.surjection-comparison, 003.to-cardinalities, 003.cantor
@@ -1546,7 +1546,7 @@ tests/fixed/004-cardinalities/acceptance-v0.cas	pass	default	-
 Role: test
 Agent: weaker
 Budget: 2h
-Prerequisites: T234, T011, T010
+Prerequisites: T234, T011, T010, lean-categories 015 T20078, lean-categories 015 T20073, lean-categories 015 T20072, lean-categories 015 T20023, lean-categories 015 T20085, T28020
 Paths: tests/fixed/045-countable-sets/**, tests/checked/CountableSets.lean, tests/expected.tsv, tests/sealed.sha256, tests/SUITE
 Requirements: FR-001, FR-003, FR-004, FR-005, FR-006, FR-007, FR-009, SC-001
 Catalogue items: 045.countable, 045.forget-to-sets, 045.closure, 045.finite-limits, 045.cardinality, 045.no-canonical-enumeration, 005.to-countable, 005.countable-triangle, 046.forget-to-countable, 046.forget-triangle
@@ -1611,7 +1611,7 @@ tests/fixed/045-countable-sets/refused/acceptance-v0-power-set.cas	refused:inval
 Role: test
 Agent: weaker
 Budget: 3h
-Prerequisites: T234, T061
+Prerequisites: T234, T061, lean-categories 015 T20074, lean-categories 015 T20068, lean-categories 015 T20069, T28020
 Paths: tests/fixed/046-enumerated-sets/**, tests/checked/EnumeratedSets.lean, tests/expected.tsv, tests/sealed.sha256, tests/SUITE
 Requirements: FR-001, FR-003, FR-004, FR-005, FR-006, FR-007, FR-009, SC-001
 Catalogue items: 046.enumeration, 046.rank, 046.nth, 046.from-encoding, 046.realized-positions, 046.singleton, 046.integers-traversal, 046.rationals-traversal, 046.change-of-enumeration, 046.forget-to-sets
@@ -1685,7 +1685,7 @@ tests/fixed/046-enumerated-sets/acceptance-v0.cas	pass	default	-
 Role: test
 Agent: weaker
 Budget: 1h
-Prerequisites: T061, T234
+Prerequisites: T061, T234, lean-categories 015 T20078, lean-categories 015 T20072, lean-categories 015 T20073, T28020
 Paths: tests/fixed/045-countable-sets/**, tests/checked/CountableSets.lean, tests/expected.tsv, tests/sealed.sha256, tests/SUITE
 Requirements: FR-001, FR-004, FR-005, FR-006, FR-009, FR-014, SC-001
 Catalogue items: 045.countable, 045.closure, 045.countable-colimits, 045.cardinality, 045.countably-infinite-unique, 046.finite-support-traversal
@@ -1737,7 +1737,7 @@ tests/fixed/045-countable-sets/acceptance-v1.cas	pass	default	-
 Role: test
 Agent: weaker
 Budget: 2h
-Prerequisites: T234, T062, T131
+Prerequisites: T234, T062, T131, lean-categories 015 T20131, lean-categories 015 T20075, lean-categories 015 T20076, lean-categories 015 T20079, lean-categories 015 T20071, T20141
 Paths: tests/fixed/067-enumerated-monotone-sets/**, tests/checked/EnumeratedMonotoneSets.lean, tests/expected.tsv, tests/sealed.sha256, tests/SUITE
 Requirements: FR-001, FR-003, FR-004, FR-005, FR-006, FR-007, FR-009, SC-001
 Catalogue items: 067.monotone-map, 067.to-enumerated, 067.to-linear-orders, 067.order-route, 067.order-equivalence, 067.rigid, 067.count-monotone-maps, 046.induced-order, 046.rank
@@ -1792,7 +1792,7 @@ tests/fixed/067-enumerated-monotone-sets/acceptance-v0.cas	pass	default	-
 Role: test
 Agent: weaker
 Budget: 3h
-Prerequisites: T174, T175, T234, T007, T013
+Prerequisites: T174, T175, T234, T007, T013, lean-categories 015 T20089, lean-categories 015 T20086, lean-categories 015 T20087, lean-categories 015 T20088, lean-categories 015 T20012, lean-categories 015 T29007, lean-categories 015 T29005, T20110
 Paths: tests/fixed/073-quotients-sets/**, tests/checked/QuotientsSets.lean, tests/expected.tsv, tests/sealed.sha256, tests/SUITE
 Requirements: FR-001, FR-003, FR-004, FR-005, FR-006, FR-007, FR-009, SC-001
 Catalogue items: 073.from-surjection, 073.from-relation, 073.domain, 073.codomain, 073.descend, 073.kernel-pair, 073.relation-comparison, 073.generated-equivalence, 073.class, 073.equivalent, 073.number-of-classes, 073.image-comparison, 073.inclusion-to-arrows, 001.coimage-image, 001.factor-through-mono
@@ -1857,7 +1857,7 @@ tests/fixed/073-quotients-sets/acceptance-v0.cas	pass	default	-
 Role: test
 Agent: weaker
 Budget: 2h
-Prerequisites: T234, T007, T013, T268
+Prerequisites: T234, T007, T013, T268, lean-categories 015 T20141, lean-categories 015 T20140, lean-categories 015 T20034, lean-categories 015 T20142, lean-categories 015 T20031, T20158
 Paths: tests/fixed/007-boolean-algebras/**, tests/checked/BooleanAlgebras.lean, tests/expected.tsv, tests/sealed.sha256, tests/SUITE
 Requirements: FR-001, FR-003, FR-004, FR-005, FR-006, FR-007, FR-009, SC-001
 Catalogue items: 007.boolean-algebra, 007.power-set, 007.complement, 007.meet-join-difference, 007.symmetric-difference, 007.subset-relation, 006.preimage, 006.direct-image, 006.to-boolean-algebras, 006.whole
@@ -1919,7 +1919,7 @@ tests/fixed/007-boolean-algebras/acceptance-v0.cas	pass	default	-
 Role: test
 Agent: weaker
 Budget: 3h
-Prerequisites: T234, T007
+Prerequisites: T234, T007, lean-categories 015 T20028, lean-categories 015 T20105, lean-categories 015 T20106, lean-categories 015 T20107, lean-categories 015 T20110, lean-categories 015 T20108, lean-categories 015 T20104, T29074
 Paths: tests/fixed/008-partial-orders/**, tests/checked/PartialOrders.lean, tests/expected.tsv, tests/sealed.sha256, tests/SUITE
 Requirements: FR-001, FR-003, FR-004, FR-005, FR-006, FR-007, FR-009, SC-001
 Catalogue items: 008.poset, 008.monotone-map, 008.le, 008.dual, 008.upper-bounds, 008.supremum, 008.product, 008.subposet, 008.embedding, 008.isomorphism, 008.limit, 008.colimit, 008.coproduct, 008.forget-to-sets, preorders.antisymmetrization
@@ -1990,7 +1990,7 @@ tests/acceptance/extensions/rx01-selected-orders.cas	pass	default	-
 Role: test
 Agent: weaker
 Budget: 2h
-Prerequisites: T234, T015
+Prerequisites: T234, T015, lean-categories 015 T20044, lean-categories 015 T20113, lean-categories 015 T20114, lean-categories 015 T20105, lean-categories 015 T20106, T29074
 Paths: tests/fixed/009-linear-orders/**, tests/checked/LinearOrders.lean, tests/expected.tsv, tests/sealed.sha256, tests/SUITE
 Requirements: FR-001, FR-003, FR-004, FR-005, FR-006, FR-007, FR-009, SC-001
 Catalogue items: 009.linear-order, 009.forget-to-partial-orders, 009.forget-to-sets, 009.compare, 009.dual, 009.finite-chain, 009.finite-classification, 009.isomorphism, 008.monotone-map, 008.strict-order-equivalence
@@ -2055,7 +2055,7 @@ tests/fixed/009-linear-orders/acceptance-v0.cas	pass	default	-
 Role: test
 Agent: weaker
 Budget: 1h
-Prerequisites: T234, T268, T016
+Prerequisites: T234, T268, T016, lean-categories 015 T20119, lean-categories 015 T20114, lean-categories 015 T20113, lean-categories 015 T29011, lean-categories 015 T20001, T28022
 Paths: tests/fixed/009-linear-orders/**, tests/checked/LinearOrders.lean, tests/expected.tsv, tests/sealed.sha256, tests/SUITE
 Requirements: FR-001, FR-004, FR-005, FR-006, FR-009, SC-001
 Catalogue items: 009.number-orders, 009.compare, 009.forget-to-partial-orders, 001.approximate-real, 001.number-sets
@@ -2110,7 +2110,7 @@ tests/acceptance/factorization.cas	pass	default	-
 Role: test
 Agent: weaker
 Budget: 1h
-Prerequisites: T234, T268, T015, T085
+Prerequisites: T234, T268, T015, T085, lean-categories 015 T20118, lean-categories 015 T20112, lean-categories 015 T20107, lean-categories 015 T20106, lean-categories 015 T20032, T28022
 Paths: tests/fixed/008-partial-orders/**, tests/checked/PartialOrders.lean, tests/expected.tsv, tests/sealed.sha256, tests/SUITE
 Requirements: FR-001, FR-004, FR-005, FR-006, FR-009, SC-001
 Catalogue items: 008.number-orders, 008.divisibility-order, 008.product, 008.le, 006.inclusion
@@ -2164,7 +2164,7 @@ tests/fixed/008-partial-orders/acceptance-v1.cas	pass	default	-
 Role: test
 Agent: weaker
 Budget: 1h
-Prerequisites: T234, T016, T085
+Prerequisites: T234, T016, T085, lean-categories 015 T20120, lean-categories 015 T20116, lean-categories 015 T20117, lean-categories 015 T20113, lean-categories 015 T20125, T20141
 Paths: tests/fixed/065-well-ordered-sets/**, tests/checked/WellOrderedSetsInterface.lean, tests/expected.tsv, tests/sealed.sha256, tests/SUITE
 Requirements: FR-001, FR-003, FR-004, FR-005, FR-006, FR-007, FR-009, SC-001
 Catalogue items: 065.is-well-ordered, 065.forget-to-linear-orders, 065.least-element, 065.finite-and-omega-isomorphisms, 065.initial-segment, 009.finite-chain, 068.cardinality
@@ -2221,7 +2221,7 @@ tests/fixed/065-well-ordered-sets/refused/acceptance-v0-integers.cas	refused:inv
 Role: test
 Agent: weaker
 Budget: 1h
-Prerequisites: T234, T131, T134
+Prerequisites: T234, T131, T134, lean-categories 015 T20126, lean-categories 015 T20123, lean-categories 015 T20114, T20141
 Paths: tests/fixed/066-core-well-ordered-sets/**, tests/checked/CoreWellOrderedSets.lean, tests/expected.tsv, tests/sealed.sha256, tests/SUITE
 Requirements: FR-001, FR-003, FR-004, FR-005, FR-006, FR-007, FR-009, SC-001
 Catalogue items: 066.core-isomorphism, 066.inclusion, 066.at-most-one-arrow, 066.order-type, 009.isomorphism
@@ -2272,7 +2272,7 @@ tests/fixed/066-core-well-ordered-sets/acceptance-v0.cas	pass	default	-
 Role: test
 Agent: weaker
 Budget: 2h
-Prerequisites: T234, T009, T131
+Prerequisites: T234, T009, T131, lean-categories 015 T20128, lean-categories 015 T20124, lean-categories 015 T20127, lean-categories 015 T20125, lean-categories 015 T20063, T20141
 Paths: tests/fixed/068-ordinals/**, tests/checked/OrdinalsInterface.lean, tests/expected.tsv, tests/sealed.sha256, tests/SUITE
 Requirements: FR-001, FR-003, FR-004, FR-005, FR-006, FR-007, FR-009, SC-001
 Catalogue items: 068.ordinal, 068.le, 068.addition, 068.multiplication, 068.exponentiation, 068.natural-sum, 068.natural-product, 068.sum-to-natural-sum, 068.cardinality, 068.cantor-normal-form, 004.order
@@ -2334,7 +2334,7 @@ tests/fixed/068-ordinals/acceptance-v0.cas	pass	default	-
 Role: test
 Agent: weaker
 Budget: 2h
-Prerequisites: T234, T266
+Prerequisites: T234, T266, lean-categories 015 T20153, lean-categories 015 T20129, lean-categories 015 T20147, lean-categories 015 T20152, lean-categories 015 T20151, lean-categories 015 T20148, T20173
 Paths: tests/fixed/010-magmas/**, tests/checked/MagmasInterface.lean, tests/expected.tsv, tests/sealed.sha256, tests/SUITE
 Requirements: FR-001, FR-004, FR-005, FR-006, FR-009, SC-001
 Catalogue items: 010.magma, 010.op, 010.hom, 010.is-associative, 010.is-commutative, 010.free-magma, 010.free-adjunction, 010.table, 010.forget-to-sets, 010.product, 010.hom-set
@@ -2393,7 +2393,7 @@ tests/acceptance/extensions/rx05-carrier-diamond.cas	pass	default	-
 Role: test
 Agent: weaker
 Budget: 1h
-Prerequisites: T234, T017
+Prerequisites: T234, T017, lean-categories 015 T20158, lean-categories 015 T20130, lean-categories 015 T20156, lean-categories 015 T20129, lean-categories 015 T20152, T20179
 Paths: tests/fixed/011-semigroups/**, tests/checked/Semigroups.lean, tests/expected.tsv, tests/sealed.sha256, tests/SUITE
 Requirements: FR-001, FR-004, FR-005, FR-006, FR-009, SC-001
 Catalogue items: 011.semigroup, 011.forget-to-magmas, 011.free-semigroup, 011.free-adjunction, 011.natural-idempotent-order, 011.fold, 010.is-associative, 010.is-commutative
@@ -2452,7 +2452,7 @@ tests/fixed/011-semigroups/acceptance-v0.cas	pass	default	-
 Role: test
 Agent: weaker
 Budget: 2h
-Prerequisites: T234, T018
+Prerequisites: T234, T018, lean-categories 015 T20188, lean-categories 015 T20144, lean-categories 015 T20159, lean-categories 015 T20160, lean-categories 015 T20161, lean-categories 015 T20130, T20212
 Paths: tests/fixed/012-monoids/**, tests/checked/Monoids.lean, tests/expected.tsv, tests/sealed.sha256, tests/SUITE
 Requirements: FR-001, FR-004, FR-005, FR-006, FR-009, SC-001
 Catalogue items: 012.monoid, 012.one, 012.power, 012.free-monoid, 012.free-adjunction, 012.word-letters, 012.units, 012.forget-to-semigroups, 012.fold, 020.multiplicative-monoid, 011.semigroup
@@ -2508,7 +2508,7 @@ tests/fixed/012-monoids/acceptance-v0.cas	pass	default	-
 Role: test
 Agent: weaker
 Budget: 1h
-Prerequisites: T234, T017
+Prerequisites: T234, T017, lean-categories 015 T20166, lean-categories 015 T20165, lean-categories 015 T20129, T20189
 Paths: tests/fixed/014-additive-magmas/**, tests/checked/AdditiveMagmas.lean, tests/expected.tsv, tests/sealed.sha256, tests/SUITE
 Requirements: FR-001, FR-004, FR-005, FR-006, FR-009, SC-001
 Catalogue items: 014.additive-magma, 014.add, 014.multiplicative, 014.carrier-cell, 014.forget-to-sets, 010.magma, 020.additive-group
@@ -2575,7 +2575,7 @@ tests/fixed/014-additive-magmas/refused/acceptance-v0-notation.cas	refused:inval
 Role: test
 Agent: weaker
 Budget: 1h
-Prerequisites: T234, T018, T021
+Prerequisites: T234, T018, T021, lean-categories 015 T20168, lean-categories 015 T20167, lean-categories 015 T20130, T20189
 Paths: tests/fixed/015-additive-semigroups/**, tests/checked/AdditiveSemigroups.lean, tests/expected.tsv, tests/sealed.sha256, tests/SUITE
 Requirements: FR-001, FR-004, FR-005, FR-006, FR-009, SC-001
 Catalogue items: 015.additive-semigroup, 015.forget-to-additive-magmas, 015.multiplicative, 015.route-cell, 015.fold, 011.semigroup
@@ -2635,7 +2635,7 @@ tests/fixed/015-additive-semigroups/refused/acceptance-v0-associativity.cas	refu
 Role: test
 Agent: weaker
 Budget: 1h
-Prerequisites: T234, T019, T022
+Prerequisites: T234, T019, T022, lean-categories 015 T20170, lean-categories 015 T20169, lean-categories 015 T20144, T20189
 Paths: tests/fixed/016-additive-monoids/**, tests/checked/AdditiveMonoids.lean, tests/expected.tsv, tests/sealed.sha256, tests/SUITE
 Requirements: FR-001, FR-004, FR-005, FR-006, FR-009, SC-001
 Catalogue items: 016.additive-monoid, 016.zero, 016.sum, 016.multiplicative, 016.route-cell, 016.forget-to-additive-semigroups, 012.monoid, 020.additive-group
@@ -2690,7 +2690,7 @@ tests/fixed/016-additive-monoids/acceptance-v0.cas	pass	default	-
 Role: test
 Agent: weaker
 Budget: 1h
-Prerequisites: T234, T023
+Prerequisites: T234, T023, lean-categories 015 T20176, lean-categories 015 T20175, lean-categories 015 T20170, lean-categories 015 T20171, T20196
 Paths: tests/fixed/018-additive-commutative-monoids/**, tests/checked/AdditiveCommutativeMonoids.lean, tests/expected.tsv, tests/sealed.sha256, tests/SUITE
 Requirements: FR-001, FR-004, FR-005, FR-006, FR-009, SC-001
 Catalogue items: 018.additive-commutative-monoid, 018.finite-sum, 018.forget-to-additive-monoids, 018.route-cell, 016.sum, 021.commutative-monoid
@@ -2749,7 +2749,7 @@ tests/acceptance/composed.cas	pass	default	-
 Role: test
 Agent: weaker
 Budget: 1h
-Prerequisites: T234, T019, T025
+Prerequisites: T234, T019, T025, lean-categories 015 T20218, lean-categories 015 T20171, lean-categories 015 T20172, lean-categories 015 T20173, lean-categories 015 T29018, lean-categories 015 T20241, T29096
 Paths: tests/fixed/021-commutative-monoids/**, tests/checked/CommutativeMonoidsInterface.lean, tests/expected.tsv, tests/sealed.sha256, tests/SUITE
 Requirements: FR-001, FR-004, FR-005, FR-006, FR-009, SC-001
 Catalogue items: 021.commutative-monoid, 021.forget-to-monoids, 021.forget-to-sets, 021.unordered-product, 021.biproduct, 021.limit, 021.divisibility, 021.gcd-lcm, 021.factorization, 021.irreducible-and-prime, 021.free-commutative-monoid, 022.multiplicative-commutative-monoid
@@ -2809,7 +2809,7 @@ tests/fixed/021-commutative-monoids/acceptance-v0.cas	pass	default	-
 Role: test
 Agent: weaker
 Budget: 3h
-Prerequisites: T234, T019, T007
+Prerequisites: T234, T019, T007, lean-categories 015 T20199, lean-categories 015 T20181, lean-categories 015 T20182, lean-categories 015 T29019, lean-categories 015 T20185, lean-categories 015 T20184, lean-categories 015 T20183, lean-categories 015 T20198, lean-categories 015 T20186, lean-categories 015 T29020, lean-categories 015 T20189, lean-categories 015 T20192, T28030
 Paths: tests/fixed/013-groups/**, tests/checked/Groups.lean, tests/expected.tsv, tests/sealed.sha256, tests/SUITE
 Requirements: FR-001, FR-003, FR-004, FR-005, FR-006, FR-007, FR-009, SC-001
 Catalogue items: 013.group, 013.homomorphism, 013.inverse, 013.free-group, 013.free-adjunction, 013.free-group-element-methods, 013.coproduct, 013.quotient, 013.colimit, 013.limit, 013.kernel, 013.abelianization, 013.hom-set, 013.is-abelian, 013.trivial-group, 040.generated, 040.normal-closure
@@ -2886,7 +2886,7 @@ tests/fixed/013-groups/refused/acceptance-v0-inverse.cas	refused:invalid	default
 Role: test
 Agent: weaker
 Budget: 3h
-Prerequisites: T234, T020
+Prerequisites: T234, T020, lean-categories 015 T20299, lean-categories 015 T20214, lean-categories 015 T20215, lean-categories 015 T20216, lean-categories 015 T20198, lean-categories 015 T29019, T20338
 Paths: tests/fixed/088-abelian-groups/**, tests/checked/AbelianGroups.lean, tests/expected.tsv, tests/sealed.sha256, tests/SUITE
 Requirements: FR-001, FR-004, FR-005, FR-006, FR-009, SC-001
 Catalogue items: 088.abelian-group, 088.forget-to-groups, 088.biproduct, 088.equalizer, 088.coequalizer, 088.free-abelian, 088.hom-group, 088.torsion-subgroup, 013.abelianization, 013.free-adjunction
@@ -2953,7 +2953,7 @@ tests/fixed/088-abelian-groups/acceptance-v0.cas	pass	default	-
 Role: test
 Agent: weaker
 Budget: 1h
-Prerequisites: T234, T020, T023
+Prerequisites: T234, T020, T023, lean-categories 015 T20213, lean-categories 015 T20212, lean-categories 015 T20181, T28034
 Paths: tests/fixed/017-additive-groups/**, tests/checked/AdditiveGroups.lean, tests/expected.tsv, tests/sealed.sha256, tests/SUITE
 Requirements: FR-001, FR-004, FR-005, FR-006, FR-009, SC-001
 Catalogue items: 017.additive-group, 017.neg, 017.integer-multiple, 017.multiplicative, 017.route-cell, 017.carrier-cell, 017.residue-groups, 013.group
@@ -3006,7 +3006,7 @@ tests/fixed/017-additive-groups/acceptance-v0.cas	pass	default	-
 Role: test
 Agent: weaker
 Budget: 2h
-Prerequisites: T234, T020
+Prerequisites: T234, T020, lean-categories 015 T20206, lean-categories 015 T20202, lean-categories 015 T20203, lean-categories 015 T20187, lean-categories 015 T20183, lean-categories 015 T20198, lean-categories 015 T20188, T28032
 Paths: tests/fixed/024-core-groups/**, tests/checked/CoreGroups.lean, tests/expected.tsv, tests/sealed.sha256, tests/SUITE
 Requirements: FR-001, FR-004, FR-005, FR-006, FR-009, SC-001
 Catalogue items: 024.isomorphism, 024.inclusion, 024.automorphism-group, 024.iso-bitorsor, 024.inner-automorphisms, 013.isomorphism, 013.quotient, 013.standard-groups, 012.units
@@ -3070,7 +3070,7 @@ tests/acceptance/extensions/rx03-complete-automorphism-arrows.cas	pass	default	-
 Role: test
 Agent: weaker
 Budget: 2h
-Prerequisites: T234, T020
+Prerequisites: T234, T020, lean-categories 015 T20211, lean-categories 015 T20208, lean-categories 015 T20209, lean-categories 015 T20183, T20235
 Paths: tests/fixed/039-arrows-groups/**, tests/checked/ArrowsGroups.lean, tests/expected.tsv, tests/sealed.sha256, tests/SUITE
 Requirements: FR-001, FR-004, FR-005, FR-006, FR-009, SC-001
 Catalogue items: 039.arrow, 039.domain-codomain, 039.kernel, 039.image, 039.cokernel-and-exactness, 039.limits-colimits, 013.kernel, 013.image
@@ -3133,7 +3133,7 @@ tests/category-versions/b0-required-positives.cas	pass	default	-
 Role: test
 Agent: weaker
 Budget: 3h
-Prerequisites: T234, T067, T135
+Prerequisites: T234, T067, T135, lean-categories 015 T20210, lean-categories 015 T20189, lean-categories 015 T20190, lean-categories 015 T20191, lean-categories 015 T29021, lean-categories 015 T20192, lean-categories 015 T20205, lean-categories 015 T20183, lean-categories 015 T20196, T20235
 Paths: tests/fixed/040-subobjects-groups/**, tests/checked/SubobjectsGroups.lean, tests/expected.tsv, tests/sealed.sha256, tests/SUITE
 Requirements: FR-001, FR-004, FR-005, FR-006, FR-009, SC-001
 Catalogue items: 040.subgroup, 040.domain, 040.ambient, 040.inclusion, 040.membership, 040.generated, 040.cosets, 040.index, 040.double-cosets, 040.normal-subgroup, 040.stabilizer-subgroup, 040.quotient-functor, 013.quotient, 074.stabilizer
@@ -3202,7 +3202,7 @@ tests/fixed/040-subobjects-groups/acceptance-v0.cas	pass	default	-
 Role: test
 Agent: weaker
 Budget: 1h
-Prerequisites: T234, T017, T023
+Prerequisites: T234, T017, T023, lean-categories 015 T20227, lean-categories 015 T20228, lean-categories 015 T20229, lean-categories 015 T29022, lean-categories 015 T20231, T29090
 Paths: tests/fixed/019-semirings/**, tests/checked/SemiringsInterface.lean, tests/expected.tsv, tests/sealed.sha256, tests/SUITE
 Requirements: FR-001, FR-004, FR-005, FR-006, FR-009, SC-001
 Catalogue items: 019.additive-monoid, 019.multiplicative-monoid, 019.carrier-agreement, 019.naturals, 019.numeral, 019.sum-and-product, 019.sum-distributes, 019.hom, 019.is-semiring, 019.matrix-semiring, 019.tropical, 020.to-semirings
@@ -3262,7 +3262,7 @@ tests/fixed/019-semirings/acceptance-v0.cas	pass	default	-
 Role: test
 Agent: weaker
 Budget: 2h
-Prerequisites: T234, T026, T020, T024
+Prerequisites: T234, T026, T020, T024, lean-categories 015 T20240, lean-categories 015 T20231, lean-categories 015 T20232, lean-categories 015 T20233, lean-categories 015 T20234, lean-categories 015 T20279, T20312
 Paths: tests/fixed/020-rings/**, tests/checked/RingsInterface.lean, tests/expected.tsv, tests/sealed.sha256, tests/SUITE
 Requirements: FR-001, FR-004, FR-005, FR-006, FR-009, SC-001
 Catalogue items: 020.hom, 020.additive-group, 020.multiplicative-monoid, 020.carrier-agreement, 020.no-additive-multiplicative-cell, 020.forget-to-sets, 020.integers, 020.numeral, 020.operations, 020.units, 020.nilpotent-elements, 020.idempotents, 020.characteristic, 022.residue-ring
@@ -3330,7 +3330,7 @@ tests/fixed/020-rings/acceptance-v0.cas	pass	default	-
 Role: test
 Agent: weaker
 Budget: 2h
-Prerequisites: T234, T027, T028
+Prerequisites: T234, T027, T028, lean-categories 015 T20281, lean-categories 015 T29035, lean-categories 015 T20241, lean-categories 015 T20279, lean-categories 015 T29034, lean-categories 015 T20280, lean-categories 015 T20298, lean-categories 015 T20236, T29113
 Paths: tests/fixed/022-commutative-rings/**, tests/checked/CommutativeRings.lean, tests/expected.tsv, tests/sealed.sha256, tests/SUITE
 Requirements: FR-001, FR-003, FR-004, FR-005, FR-006, FR-007, FR-009, SC-001
 Catalogue items: 022.to-rings, 022.multiplicative-commutative-monoid, 022.monoid-square, 022.residue-ring, 022.localization, 022.principal-localization, 022.quotient, 022.coproduct, 022.divides, 023.integers-in-fractions, 020.inverse-morphism
@@ -3397,7 +3397,7 @@ tests/acceptance/extensions/rx06-reindexing.cas	pass	default	-
 Role: test
 Agent: weaker
 Budget: 1h
-Prerequisites: T234, T029
+Prerequisites: T234, T029, lean-categories 015 T20298, lean-categories 015 T20245, lean-categories 015 T20246, lean-categories 015 T29025, T29113
 Paths: tests/fixed/023-fields/**, tests/checked/FieldsInterface.lean, tests/expected.tsv, tests/sealed.sha256, tests/SUITE
 Requirements: FR-001, FR-004, FR-005, FR-006, FR-009, SC-001
 Catalogue items: 023.is-field, 023.to-commutative-rings, 023.prime-fields, 023.units-and-inverse, 023.morphisms-are-injective, 023.fraction-field, 023.integers-in-fractions, 020.is-domain
@@ -3468,7 +3468,7 @@ tests/acceptance/fractions.cas	pass	default	-
 Role: test
 Agent: weaker
 Budget: 2h
-Prerequisites: T234, T029
+Prerequisites: T234, T029, lean-categories 015 T20391, lean-categories 015 T20242, lean-categories 015 T20279, lean-categories 015 T20280, lean-categories 015 T29034, lean-categories 015 T20218, lean-categories 015 T20426, lean-categories 015 T20353, lean-categories 015 T20247, T28077
 Paths: tests/fixed/022-commutative-rings/**, tests/checked/CommutativeRings.lean, tests/expected.tsv, tests/sealed.sha256, tests/SUITE
 Requirements: FR-001, FR-004, FR-005, FR-006, FR-009, SC-001
 Catalogue items: 022.polynomial-ring, 022.evaluation, 022.quotient, 022.divides, 022.prime-element, 022.adjoin-root, 022.is-reduced, 022.frobenius, 021.factorization, polynomial-rings.roots-with-multiplicity, polynomial-rings.gcd-over-field, polynomial-rings.degree, integer-ring.integers
@@ -3529,7 +3529,7 @@ tests/fixed/022-commutative-rings/acceptance-v1.cas	pass	default	-
 Role: test
 Agent: weaker
 Budget: 2h
-Prerequisites: T234, T030, T044
+Prerequisites: T234, T030, T044, lean-categories 015 T20418, lean-categories 015 T20349, lean-categories 015 T20417, lean-categories 015 T20350, lean-categories 015 T29034, lean-categories 015 T20236, lean-categories 015 T20422, lean-categories 015 T20423, T28075
 Paths: tests/fixed/023-fields/**, tests/checked/FieldsInterface.lean, tests/expected.tsv, tests/sealed.sha256, tests/SUITE
 Requirements: FR-001, FR-004, FR-005, FR-006, FR-009, SC-001
 Catalogue items: 023.simple-extension, 023.embeddings, 023.normal-and-galois, 023.extension-degree, 023.square-root-branches, 023.real-and-complex-fields, 022.adjoin-root, 022.adjoin-root-translation, 022.hom-from-presentation, 020.inverse-morphism, finite-fields.presentation, finite-fields.frobenius, finite-fields.existence-and-uniqueness
@@ -3596,7 +3596,7 @@ tests/acceptance/extensions/rx07-f9-transport.cas	pass	default	-
 Role: test
 Agent: weaker
 Budget: 2h
-Prerequisites: T234, T027, T067
+Prerequisites: T234, T027, T067, lean-categories 015 T20364, lean-categories 015 T20276, lean-categories 015 T20277, lean-categories 015 T20278, lean-categories 015 T20363, lean-categories 015 T29036, lean-categories 015 T20300, lean-categories 015 T20403, lean-categories 015 T20301, lean-categories 015 T20404, T20460
 Paths: tests/fixed/047-ideals-r/**, tests/checked/IdealsR.lean, tests/expected.tsv, tests/sealed.sha256, tests/SUITE
 Requirements: FR-001, FR-004, FR-005, FR-006, FR-009, FR-013, SC-001
 Catalogue items: 047.ideal, 047.core, 047.containment, 047.membership, 047.to-submodules, 047.cyclic-quotient, 047.zero-and-unit, 047.generated-by, 047.sum, 047.intersection, 047.product, 047.colon, 047.radical, 047.annihilator, 047.is-principal, 047.is-prime, generated-ideals.from-family, generated-ideals.forget-generators, generated-ideals.free-cover-map, generated-ideals.principal-generator, generated-ideals.bezout-relation
@@ -3662,7 +3662,7 @@ tests/fixed/047-ideals-r/acceptance-v0.cas	pass	default	-
 Role: test
 Agent: weaker
 Budget: 3h
-Prerequisites: T270, T234, T063, T044
+Prerequisites: T270, T234, T063, T044, lean-categories 015 T20405, lean-categories 015 T20276, lean-categories 015 T20277, lean-categories 015 T20363, lean-categories 015 T20364, lean-categories 015 T20351, lean-categories 015 T20279, lean-categories 015 T29034, lean-categories 015 T20391, lean-categories 015 T20403, lean-categories 015 T20302, lean-categories 015 T20250, T28059
 Paths: tests/fixed/groebner-ideals/**, tests/checked/GroebnerIdeals.lean, tests/expected.tsv, tests/sealed.sha256, tests/SUITE
 Requirements: FR-001, FR-004, FR-005, FR-006, FR-009, SC-001
 Catalogue items: 047.membership, 047.quotient-comparison, 047.cyclic-quotient, 047.colon, 047.saturation, 047.radical, 047.intersection, 047.jacobian-ideal, 047.contraction, 047.is-prime, 022.quotient, 022.polynomial-ring, 022.hom-from-presentation, 022.is-reduced, generated-ideals.syzygies, generated-ideals.lift, groebner-ideals.groebner-basis, groebner-ideals.normal-form
@@ -3750,7 +3750,7 @@ tests/fixed/groebner-ideals/acceptance-v1.cas	pass	default	-
 Role: test
 Agent: weaker
 Budget: 2h
-Prerequisites: T234, T271, T030
+Prerequisites: T234, T271, T030, lean-categories 015 T20282, lean-categories 015 T20255, lean-categories 015 T20257, lean-categories 015 T20265, lean-categories 015 T20258, lean-categories 015 T20259, lean-categories 015 T20272, lean-categories 015 T20262, lean-categories 015 T20261, lean-categories 015 T20256, lean-categories 015 T20254, lean-categories 015 T20266, lean-categories 015 T20271, T28048
 Paths: tests/fixed/025-modules-r/**, tests/checked/ModulesR.lean, tests/expected.tsv, tests/sealed.sha256, tests/SUITE
 Requirements: FR-001, FR-004, FR-005, FR-006, FR-009, SC-001
 Catalogue items: 025.from-action, 025.regular, 025.scalar-action, 025.addition, 025.linear-combination, 025.linear-map, 025.compose, 025.apply, 025.map-equality, 025.is-isomorphism, 025.kernel, 025.integer-modules, 025.forget-to-sets, 025.represented-by-regular, 025.hom-group, 025.biproduct, 028.span
@@ -3822,7 +3822,7 @@ tests/acceptance/extensions/rx10-fixed-execution-question.cas	pass	default	-
 Role: test
 Agent: weaker
 Budget: 2h
-Prerequisites: T234, T271, T033
+Prerequisites: T234, T271, T033, lean-categories 015 T20397, lean-categories 015 T20284, lean-categories 015 T20285, lean-categories 015 T20287, lean-categories 015 T20286, lean-categories 015 T29030, lean-categories 015 T20275, T29136
 Paths: tests/fixed/026-modules-total/**, tests/checked/ModulesTotal.lean, tests/expected.tsv, tests/sealed.sha256, tests/SUITE
 Requirements: FR-001, FR-004, FR-005, FR-006, FR-009, SC-001
 Catalogue items: 026.object, 026.semilinear-map, 026.compose, 026.projection, 026.fibre-inclusion, 026.cartesian-lift, 026.is-cartesian, 026.factorization, 026.fibre-forget-cell, 026.forget-to-sets, 025.restriction-of-scalars, 025.extension-of-scalars, 025.extension-restriction-adjunction
@@ -3893,7 +3893,7 @@ tests/fixed/026-modules-total/acceptance-v0.cas	pass	default	-
 Role: test
 Agent: weaker
 Budget: 2h
-Prerequisites: T234, T271, T033
+Prerequisites: T234, T271, T033, lean-categories 015 T20393, lean-categories 015 T20288, lean-categories 015 T20289, lean-categories 015 T20290, lean-categories 015 T20392, lean-categories 015 T20358, lean-categories 015 T20366, T20445
 Paths: tests/fixed/027-arrows-modules-r/**, tests/checked/ArrowsModulesR.lean, tests/expected.tsv, tests/sealed.sha256, tests/SUITE
 Requirements: FR-001, FR-004, FR-005, FR-006, FR-009, SC-001
 Catalogue items: 027.arrow, 027.square, 027.domain, 027.codomain, 027.kernel, 027.kernel-cell, 027.image, 027.cokernel, 027.coimage-image, 027.lift, 027.rank, 027.nullity, 027.rank-nullity, 028.inclusion, 048.quotient-by-submodule
@@ -3956,7 +3956,7 @@ tests/acceptance/extensions/rx08-ordinary-kernel.cas	pass	default	-
 Role: test
 Agent: weaker
 Budget: 1h
-Prerequisites: T234, T063
+Prerequisites: T234, T063, lean-categories 015 T20294, lean-categories 015 T29037, lean-categories 015 T20291, lean-categories 015 T20292, lean-categories 015 T20293, lean-categories 015 T20277, lean-categories 015 T20403, T20460
 Paths: tests/fixed/051-free-cover-indexed/**, tests/checked/FreeCoverIndexed.lean, tests/expected.tsv, tests/sealed.sha256, tests/SUITE
 Requirements: FR-001, FR-004, FR-005, FR-006, FR-009, FR-013, SC-001
 Catalogue items: 051.from-generators, 051.generators, 051.forget-to-modules, 051.forget-to-index, 051.relations, 051.span-cover, 051.canonical-cover, 051.representations, 047.generated-by, generated-ideals.free-cover-map, generated-ideals.cover-ideal-comparison, generated-ideals.syzygies
@@ -4015,7 +4015,7 @@ tests/fixed/051-free-cover-indexed/acceptance-v0.cas	pass	default	-
 Role: test
 Agent: weaker
 Budget: 1h
-Prerequisites: T234, T271, T097
+Prerequisites: T234, T271, T097, lean-categories 015 T20394, lean-categories 015 T20295, lean-categories 015 T20329, lean-categories 015 T20267, T20460
 Paths: tests/fixed/052-free-cover/**, tests/checked/FreeCover.lean, tests/expected.tsv, tests/sealed.sha256, tests/SUITE
 Requirements: FR-001, FR-004, FR-005, FR-006, FR-009, SC-001
 Catalogue items: 052.free-cover, 052.to-indexed, 052.source-comparison, 052.forget-to-finitely-generated, 052.forget-square, 052.relation-quotient, 025.free-to-functions
@@ -4074,7 +4074,7 @@ tests/fixed/052-free-cover/acceptance-v0.cas	pass	default	-
 Role: test
 Agent: weaker
 Budget: 2h
-Prerequisites: T234, T271, T035, T157
+Prerequisites: T234, T271, T035, T157, lean-categories 015 T20393, lean-categories 015 T20290, lean-categories 015 T20392, lean-categories 015 T20289, lean-categories 015 T20261, lean-categories 015 T20263, T20445
 Paths: tests/fixed/027-arrows-modules-r/**, tests/checked/ArrowsModulesR.lean, tests/expected.tsv, tests/sealed.sha256, tests/SUITE
 Requirements: FR-001, FR-004, FR-005, FR-006, FR-009, SC-001
 Catalogue items: 027.kernel, 027.image, 027.cokernel, 027.coimage, 027.coimage-image, 027.lift, 027.colift, 027.kernel-cokernel-sequence, 027.is-abelian, 027.induced-on-kernel-image, 025.equalizer, 025.coequalizer
@@ -4161,7 +4161,7 @@ tests/fixed/027-arrows-modules-r/refused/acceptance-v1-lift.cas	refused:invalid	
 Role: test
 Agent: weaker
 Budget: 1h
-Prerequisites: T271, T234, T097
+Prerequisites: T271, T234, T097, lean-categories 015 T20294, lean-categories 015 T29037, lean-categories 015 T20292, lean-categories 015 T20293, lean-categories 015 T20394, T20460
 Paths: tests/fixed/051-free-cover-indexed/**, tests/checked/FreeCoverIndexed.lean, tests/expected.tsv, tests/sealed.sha256, tests/SUITE
 Requirements: FR-001, FR-004, FR-005, FR-006, FR-009, SC-001
 Catalogue items: 051.relations, 051.canonical-cover, 051.reindex, 051.hom-by-images, 051.compatible-lifts, 051.schanuel, 051.quotient-cover, 051.direct-sum, 051.tensor, 051.base-change, 052.relation-quotient
@@ -4233,7 +4233,7 @@ tests/fixed/051-free-cover-indexed/refused/acceptance-v1-relation.cas	refused:in
 Role: test
 Agent: weaker
 Budget: 1h
-Prerequisites: T271, T234, T098, T110
+Prerequisites: T271, T234, T098, T110, lean-categories 015 T20394, lean-categories 015 T20295, lean-categories 015 T20329, lean-categories 015 T20296, T20460
 Paths: tests/fixed/052-free-cover/**, tests/checked/FreeCover.lean, tests/expected.tsv, tests/sealed.sha256, tests/SUITE
 Requirements: FR-001, FR-004, FR-005, FR-006, FR-009, SC-001
 Catalogue items: 052.free-cover, 052.to-indexed, 052.matrix-lift, 052.relation-quotient, 052.minimal-cover, 052.enumeration-with-repetition, 052.source-comparison
@@ -4291,7 +4291,7 @@ tests/fixed/052-free-cover/acceptance-v1.cas	pass	default	-
 Role: test
 Agent: weaker
 Budget: 2h
-Prerequisites: T234, T027, T030
+Prerequisites: T234, T027, T030, lean-categories 015 T20342, lean-categories 015 T20237, lean-categories 015 T20341, lean-categories 015 T20231, lean-categories 015 T20233, lean-categories 015 T20242, lean-categories 015 T29038, lean-categories 015 T20319, lean-categories 015 T20353, T20397
 Paths: tests/fixed/020-rings/**, tests/checked/RingsInterface.lean, tests/expected.tsv, tests/sealed.sha256, tests/SUITE
 Requirements: FR-001, FR-004, FR-005, FR-006, FR-009, SC-001
 Catalogue items: 020.matrix-ring, 020.matrix-ring-as-endomorphisms, 020.hom, 020.centralizer, 020.units, 020.is-commutative, 022.polynomial-ring, 022.evaluation, matrices-r.matrix-ring, matrices-r.determinant, matrices-r.trace, matrices-r.characteristic-polynomial, polynomial-rings.coefficients
@@ -4357,7 +4357,7 @@ tests/fixed/020-rings/acceptance-v1.cas	pass	default	-
 Role: test
 Agent: weaker
 Budget: 1h
-Prerequisites: T234, T063, T097, T064
+Prerequisites: T234, T063, T097, T064, lean-categories 015 T20398, lean-categories 015 T20327, lean-categories 015 T20328, lean-categories 015 T20277, lean-categories 015 T20278, lean-categories 015 T20356, T20460
 Paths: tests/fixed/085-cyclic-modules/**, tests/checked/CyclicModules.lean, tests/expected.tsv, tests/sealed.sha256, tests/SUITE
 Requirements: FR-001, FR-003, FR-004, FR-005, FR-006, FR-009, SC-001
 Catalogue items: 085.cyclic, 085.forget-to-finitely-generated, 085.from-ideal, 085.generator-cover, 085.generators, 085.hom, 085.endomorphism-ring, 085.chinese-remainder, 047.cyclic-quotient, 047.annihilator, 030.annihilator
@@ -4419,7 +4419,7 @@ tests/fixed/085-cyclic-modules/acceptance-v0.cas	pass	default	-
 Role: test
 Agent: weaker
 Budget: 1h
-Prerequisites: T234, T097
+Prerequisites: T234, T097, lean-categories 015 T20322, lean-categories 015 T20303, lean-categories 015 T20304, lean-categories 015 T20305, lean-categories 015 T20306, T28066
 Paths: tests/fixed/053-based-module-indexed/**, tests/checked/BasedModuleIndexed.lean, tests/expected.tsv, tests/sealed.sha256, tests/SUITE
 Requirements: FR-001, FR-004, FR-005, FR-006, FR-009, SC-001
 Catalogue items: 053.from-basis, 053.standard, 053.forget-to-index, 053.forget-to-modules, 053.to-free-cover, 053.coordinates, 053.coordinate-functional, 053.support, 053.linear-combination, 053.change-of-frame, 053.reindex, 053.direct-sum, 053.tensor
@@ -4482,7 +4482,7 @@ tests/fixed/053-based-module-indexed/acceptance-v0.cas	pass	default	-
 Role: test
 Agent: weaker
 Budget: 1h
-Prerequisites: T234, T099, T098
+Prerequisites: T234, T099, T098, lean-categories 015 T20335, lean-categories 015 T20307, lean-categories 015 T20308, lean-categories 015 T20309, lean-categories 015 T20305, T28066
 Paths: tests/fixed/054-based-module/**, tests/checked/BasedModule.lean, tests/expected.tsv, tests/sealed.sha256, tests/SUITE
 Requirements: FR-001, FR-004, FR-005, FR-006, FR-009, SC-001
 Catalogue items: 054.basis, 054.to-indexed, 054.to-free-cover, 054.to-finite-free, 054.generated-square, 054.length, 054.coordinates, 054.transport, 054.basis-torsor, 054.dual-basis, 054.direct-sum, 054.tensor, 053.change-of-frame
@@ -4538,7 +4538,7 @@ tests/fixed/054-based-module/acceptance-v0.cas	pass	default	-
 Role: test
 Agent: weaker
 Budget: 2h
-Prerequisites: T234, T099
+Prerequisites: T234, T099, lean-categories 015 T20323, lean-categories 015 T20310, lean-categories 015 T20311, lean-categories 015 T20312, lean-categories 015 T20306, T28066
 Paths: tests/fixed/055-coord-indexed/**, tests/checked/CoordIndexed.lean, tests/expected.tsv, tests/sealed.sha256, tests/SUITE
 Requirements: FR-001, FR-004, FR-005, FR-006, FR-009, SC-001
 Catalogue items: 055.from-based, 055.forget-to-free, 055.based-square, 055.on-basis, 055.coordinate-map, 055.composition, 055.change-of-basis, 055.direct-sum, 055.scalar-diagonal-map, 055.quotient-basis, 053.projection-section
@@ -4609,7 +4609,7 @@ tests/fixed/055-coord-indexed/acceptance-v0.cas	pass	default	-
 Role: test
 Agent: weaker
 Budget: 2h
-Prerequisites: T234, T101, T100
+Prerequisites: T234, T101, T100, lean-categories 015 T20343, lean-categories 015 T20336, lean-categories 015 T20337, lean-categories 015 T20338, lean-categories 015 T20339, lean-categories 015 T20314, lean-categories 015 T20342, T28066
 Paths: tests/fixed/056-coord/**, tests/checked/Coord.lean, tests/expected.tsv, tests/sealed.sha256, tests/SUITE
 Requirements: FR-001, FR-004, FR-005, FR-006, FR-009, SC-001
 Catalogue items: 056.from-based, 056.to-indexed, 056.forget-to-finite-free, 056.based-square, 056.free-square, 056.coordinates, 056.matrix-of-map, 056.composition, 056.change-of-basis, 056.equivalence-matrices, 056.dual, 056.tensor, 056.direct-sum, 056.general-linear-group, 056.based-submodule, 056.adapted-bases, matrices-r.to-modules, matrices-r.equivalence-finite-free
@@ -4676,7 +4676,7 @@ tests/fixed/056-coord/acceptance-v0.cas	pass	default	-
 Role: test
 Agent: weaker
 Budget: 2h
-Prerequisites: T234, T078, T098
+Prerequisites: T234, T078, T098, lean-categories 015 T20389, lean-categories 015 T20325, lean-categories 015 T20330, lean-categories 015 T20326, lean-categories 015 T29041, lean-categories 015 T20331, lean-categories 015 T20273, lean-categories 015 T20274, lean-categories 015 T20266, T28067
 Paths: tests/fixed/058-finitely-generated-modules/**, tests/checked/FinitelyGeneratedModules.lean, tests/expected.tsv, tests/sealed.sha256, tests/SUITE
 Requirements: FR-001, FR-004, FR-005, FR-006, FR-009, SC-001
 Catalogue items: 058.finitely-generated, 058.forget-to-modules, 058.choose-cover, 058.closure, 058.noetherian, 058.minimal-number-of-generators, 058.structure-theorem, 058.invariant-factors, 058.torsion-splitting, 058.annihilator, 058.order-and-length, 058.isomorphism-decision, 058.homomorphism-group, 025.tensor, 025.tensor-direct-sum, 025.direct-sum
@@ -4736,7 +4736,7 @@ tests/fixed/058-finitely-generated-modules/acceptance-v0.cas	pass	default	-
 Role: test
 Agent: weaker
 Budget: 1h
-Prerequisites: T234, T100, T104
+Prerequisites: T234, T100, T104, lean-categories 015 T20340, lean-categories 015 T20333, lean-categories 015 T20334, lean-categories 015 T20321, T28067
 Paths: tests/fixed/059-finite-rank-modules/**, tests/checked/FiniteRankModules.lean, tests/expected.tsv, tests/sealed.sha256, tests/SUITE
 Requirements: FR-001, FR-004, FR-005, FR-006, FR-009, FR-013, SC-001
 Catalogue items: 059.finite-free, 059.forget-to-free, 059.forget-to-finitely-generated, 059.forget-square, 059.choose-basis, 059.rank, 059.isomorphism-iff-rank, 059.determinant, 059.trace, 059.dual, 059.tensor-closure, 059.base-change, 057.invariant-basis-number
@@ -4786,7 +4786,7 @@ tests/fixed/059-finite-rank-modules/acceptance-v0.cas	pass	default	-
 Role: test
 Agent: weaker
 Budget: 1h
-Prerequisites: T234, T105, T093
+Prerequisites: T234, T105, T093, lean-categories 015 T20332, lean-categories 015 T20320, lean-categories 015 T20324, lean-categories 015 T20321, T20473
 Paths: tests/fixed/057-free-modules/**, tests/checked/FreeModules.lean, tests/expected.tsv, tests/sealed.sha256, tests/SUITE
 Requirements: FR-001, FR-004, FR-005, FR-006, FR-009, SC-001
 Catalogue items: 057.free, 057.forget-to-modules, 057.free-module, 057.choose-basis, 057.closure, 057.submodules-over-pid, 057.projective-torsion-free, 057.invariant-basis-number, 057.rank, 057.isomorphism-decision, 057.torsion-free-decision, 057.vector-spaces
@@ -4842,7 +4842,7 @@ tests/fixed/057-free-modules/acceptance-v0.cas	pass	default	-
 Role: test
 Agent: weaker
 Budget: 1h
-Prerequisites: T234, T035
+Prerequisites: T234, T035, lean-categories 015 T20365, lean-categories 015 T20271, lean-categories 015 T20358, lean-categories 015 T20359, lean-categories 015 T20360, T20445
 Paths: tests/fixed/028-subobjects-modules-r/**, tests/checked/SubobjectsModulesR.lean, tests/expected.tsv, tests/sealed.sha256, tests/SUITE
 Requirements: FR-001, FR-004, FR-005, FR-006, FR-009, SC-001
 Catalogue items: 028.submodule, 028.domain, 028.ambient, 028.inclusion, 028.membership, 028.order, 028.equality, 028.span, 028.sum, 028.intersection, 028.bottom-top, 028.lattice
@@ -4903,7 +4903,7 @@ tests/fixed/028-subobjects-modules-r/acceptance-v0.cas	pass	default	-
 Role: test
 Agent: weaker
 Budget: 1h
-Prerequisites: T234, T036
+Prerequisites: T234, T036, lean-categories 015 T20375, lean-categories 015 T20370, lean-categories 015 T20371, T20445
 Paths: tests/fixed/029-core-subobjects-modules-r/**, tests/checked/CoreSubobjectsModulesR.lean, tests/expected.tsv, tests/sealed.sha256, tests/SUITE
 Requirements: FR-001, FR-004, FR-005, FR-006, FR-009, SC-001
 Catalogue items: 029.isomorphism, 029.domain, 029.ambient, 029.forget, 029.transport, 029.rank, 029.index, 029.quotient-invariants
@@ -4960,7 +4960,7 @@ tests/fixed/029-core-subobjects-modules-r/acceptance-v0.cas	pass	default	-
 Role: test
 Agent: weaker
 Budget: 1h
-Prerequisites: T234, T033, T063
+Prerequisites: T234, T033, T063, lean-categories 015 T20374, lean-categories 015 T20354, lean-categories 015 T20356, lean-categories 015 T20355, lean-categories 015 T20278, lean-categories 015 T20334, T28067
 Paths: tests/fixed/030-core-modules-r/**, tests/checked/CoreModulesR.lean, tests/expected.tsv, tests/sealed.sha256, tests/SUITE
 Requirements: FR-001, FR-004, FR-005, FR-006, FR-009, SC-001
 Catalogue items: 030.isomorphism, 030.forget-to-modules, 030.cardinality, 030.rank, 030.annihilator, 030.aut, 030.end, 030.faithful, 047.annihilator, 059.rank
@@ -5023,7 +5023,7 @@ tests/fixed/030-core-modules-r/acceptance-v0.cas	pass	default	-
 Role: test
 Agent: weaker
 Budget: 1h
-Prerequisites: T234, T036
+Prerequisites: T234, T036, lean-categories 015 T20372, lean-categories 015 T20366, lean-categories 015 T20367, lean-categories 015 T20368, lean-categories 015 T20261, lean-categories 015 T20262, T20445
 Paths: tests/fixed/048-quotients-modules-r/**, tests/checked/QuotientsModulesR.lean, tests/expected.tsv, tests/sealed.sha256, tests/SUITE
 Requirements: FR-001, FR-004, FR-005, FR-006, FR-009, SC-001
 Catalogue items: 048.quotient, 048.quotient-by-submodule, 048.ambient, 048.codomain, 048.kernel-correspondence, 048.point-equality, 048.descend, 048.induced-map, 048.order, 025.quotient, 025.cokernel
@@ -5094,7 +5094,7 @@ tests/fixed/048-quotients-modules-r/refused/acceptance-v0-descent.cas	refused:in
 Role: test
 Agent: weaker
 Budget: 1h
-Prerequisites: T234, T033
+Prerequisites: T234, T033, lean-categories 015 T20382, lean-categories 015 T20380, lean-categories 015 T20381, lean-categories 015 T20258, T20430
 Paths: tests/fixed/049-module-points/**, tests/checked/ModulePoints.lean, tests/expected.tsv, tests/sealed.sha256, tests/SUITE
 Requirements: FR-001, FR-004, FR-005, FR-006, FR-009, SC-001
 Catalogue items: 049.point, 049.morphism, 049.projection, 049.zero-point, 049.forget-to-pointed-sets, 049.fibre-operations, 049.image-of-point, 049.annihilator-of-point, 025.represented-by-regular
@@ -5147,7 +5147,7 @@ tests/fixed/049-module-points/acceptance-v0.cas	pass	default	-
 Role: test
 Agent: weaker
 Budget: 3h
-Prerequisites: T234, T038, T073
+Prerequisites: T234, T038, T073, lean-categories 015 T20374, lean-categories 015 T20357, lean-categories 015 T20355, lean-categories 015 T20356, lean-categories 015 T29041, lean-categories 015 T20389, lean-categories 015 T20318, lean-categories 015 T29040, lean-categories 015 T20388, lean-categories 015 T20394, T28067
 Paths: tests/fixed/030-core-modules-r/**, tests/checked/CoreModulesR.lean, tests/expected.tsv, tests/sealed.sha256, tests/SUITE
 Requirements: FR-001, FR-004, FR-005, FR-006, FR-009, FR-013, SC-001
 Catalogue items: 030.invariant-factors, 030.fitting-ideal, 030.isomorphism-decision, 030.choose-isomorphism, 030.rank, 030.cardinality, 030.annihilator, 030.number-of-generators, 058.structure-theorem, 058.smith-generators, 058.elementary-divisors, 058.divisors-conversion, matrices-r.smith-form, matrices-r.smith-uniqueness, matrices-r.equivalence-decision, presentations-r.smith-decomposition, presentations-r.fitting-ideal, 052.relation-quotient
@@ -5213,7 +5213,7 @@ tests/fixed/030-core-modules-r/acceptance-v1.cas	pass	default	-
 Role: test
 Agent: weaker
 Budget: 3h
-Prerequisites: T234, T033, T078
+Prerequisites: T234, T033, T078, lean-categories 015 T20379, lean-categories 015 T20259, lean-categories 015 T29030, lean-categories 015 T29032, lean-categories 015 T20273, lean-categories 015 T20274, lean-categories 015 T29031, lean-categories 015 T20270, lean-categories 015 T20264, lean-categories 015 T20356, lean-categories 015 T20387, T20473
 Paths: tests/fixed/025-modules-r/**, tests/checked/ModulesR.lean, tests/expected.tsv, tests/sealed.sha256, tests/SUITE
 Requirements: FR-001, FR-004, FR-005, FR-006, FR-009, SC-001
 Catalogue items: 025.hom-module, 025.dual, 025.dual-map, 025.double-dual, 025.evaluation-pairing, 025.tensor, 025.pure-tensors, 025.tensor-map, 025.tensor-hom-adjunction, 025.tensor-direct-sum, 025.torsion, 025.torsion-free-quotient, 025.point-annihilator, 025.solution-fibre, 030.action-by-functors, finitely-presented-modules-r.tensor-and-hom-objects, presentations-r.tensor, presentations-r.hom-module
@@ -5277,7 +5277,7 @@ tests/fixed/025-modules-r/acceptance-v1.cas	pass	default	-
 Role: test
 Agent: weaker
 Budget: 1h
-Prerequisites: T234, T064, T078
+Prerequisites: T234, T064, T078, lean-categories 015 T20372, lean-categories 015 T20366, lean-categories 015 T20367, lean-categories 015 T20368, lean-categories 015 T20369, lean-categories 015 T20270, lean-categories 015 T20402, T20473
 Paths: tests/fixed/048-quotients-modules-r/**, tests/checked/QuotientsModulesR.lean, tests/expected.tsv, tests/sealed.sha256, tests/SUITE
 Requirements: FR-001, FR-004, FR-005, FR-006, FR-009, SC-001
 Catalogue items: 048.quotient-by-relations, 048.point-equality, 048.representative, 048.descend, 048.third-isomorphism, 048.quotient-isomorphism, 048.subquotient, 048.section-of-torsion-free-quotient, 048.dual-of-quotient, 025.torsion-free-quotient, endomorphism-modules.invariants-coinvariants
@@ -5342,7 +5342,7 @@ tests/fixed/048-quotients-modules-r/acceptance-v1.cas	pass	default	-
 Role: test
 Agent: weaker
 Budget: 2h
-Prerequisites: T234, T036, T089
+Prerequisites: T234, T036, T089, lean-categories 015 T20365, lean-categories 015 T20360, lean-categories 015 T20359, lean-categories 015 T29042, lean-categories 015 T20361, lean-categories 015 T20362, lean-categories 015 T29031, lean-categories 015 T29040, lean-categories 015 T20402, lean-categories 015 T20248, T20473
 Paths: tests/fixed/028-subobjects-modules-r/**, tests/checked/SubobjectsModulesR.lean, tests/expected.tsv, tests/sealed.sha256, tests/SUITE
 Requirements: FR-001, FR-004, FR-005, FR-006, FR-009, SC-001
 Catalogue items: 028.sum, 028.intersection, 028.saturation, 028.is-saturated, 028.complement, 028.projection-along, 028.modular-isomorphism, 028.comap, 028.map, 028.cyclic-submodule, 028.invariant-submodules, 025.torsion, matrices-r.saturation, matrices-r.unimodular-completion, endomorphism-modules.invariants-coinvariants, polynomial-rings.partial-derivative
@@ -5415,7 +5415,7 @@ tests/fixed/028-subobjects-modules-r/acceptance-v1.cas	pass	default	-
 Role: test
 Agent: weaker
 Budget: 3h
-Prerequisites: T234, T099
+Prerequisites: T234, T099, lean-categories 015 T20384, lean-categories 015 T20303, lean-categories 015 T20305, lean-categories 015 T20306, lean-categories 015 T20308, lean-categories 015 T20310, lean-categories 015 T20383, lean-categories 015 T20073, T28066
 Paths: tests/fixed/vector-spaces-k/**, tests/checked/VectorSpacesK.lean, tests/expected.tsv, tests/sealed.sha256, tests/SUITE
 Requirements: FR-014, SC-001
 Catalogue items: 053.standard, 053.coordinates, 053.change-of-frame, 053.cardinality, 053.enumeration, 054.enumeration, 055.from-based, vector-spaces-k.dimension, 046.rank, 046.nth, 045.cardinality

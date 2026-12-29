@@ -31,7 +31,7 @@ This milestone moves the inventory to the newest release of Sage, gives the rows
 Role: integration
 Agent: weaker
 Budget: 3.5h
-Prerequisites: v4.51
+Prerequisites: 004 T40142
 Paths: data/sage-functionality/**, scripts/sage_inventory_consolidate.py
 Formal milestone: lean-categories 017 v4.45
 Leaves milestone: lean-cas-dsl-leaves 096 v4.45
@@ -286,10 +286,10 @@ The categories of version 5 are complete when this milestone starts. The test of
 Role: test
 Agent: weaker
 Budget: 3.5h
-Prerequisites: T400, v5.10, v5.15, v5.26, v5.54, v5.66, v5.81, v5.85, v5.480, v5.91, v5.497, v5.99
+Prerequisites: T400, T50057, T50088, T50150, T50294, T50365, T50446, T50471, T50609, T50511, T50700, T50559
 Paths: tests/category-versions/b0-remaining.cas, tests/category-versions/b0-questions.tsv, tests/category-versions/sage-parity/**, tests/checked/RouteControls.lean, tests/expected.tsv, tests/sealed.sha256, tests/SUITE
-Formal milestone: lean-categories 018 v5.99
-Leaves milestone: lean-cas-dsl-leaves 097 v5.99
+Formal milestone: lean-categories 018 v5.497
+Leaves milestone: lean-cas-dsl-leaves 097 v5.497
 Requirements: FR-001, FR-002, FR-005, FR-006, SC-002
 Catalogue items: none, infrastructure
 Proves: the questions of the former implementation and the constructions of Sage have fixed answers
@@ -349,8 +349,8 @@ Agent: weaker
 Budget: 3.5h
 Prerequisites: T255
 Paths: scripts/sage_parity.py, data/sage-functionality/capabilities.tsv, data/sage-functionality/README.md
-Formal milestone: lean-categories 018 v5.99
-Leaves milestone: lean-cas-dsl-leaves 097 v5.99
+Formal milestone: lean-categories 018 v5.497
+Leaves milestone: lean-cas-dsl-leaves 097 v5.497
 Requirements: FR-001, FR-010, SC-002
 Catalogue items: none, infrastructure
 Proves: the coverage of Sage is a statement about tests that pass
@@ -377,8 +377,8 @@ Agent: weaker
 Budget: 3.5h
 Prerequisites: T401
 Paths: tests/green.txt, lake-manifest.json, leaves.pin, releases/v5.cells, specs/001-categorical-research-language/category-versions.md
-Formal milestone: lean-categories 018 v5.99
-Leaves milestone: lean-cas-dsl-leaves 097 v5.99
+Formal milestone: lean-categories 018 v5.497
+Leaves milestone: lean-cas-dsl-leaves 097 v5.497
 Requirements: FR-001, FR-002, FR-005, FR-006
 Catalogue items: none, infrastructure
 Proves: no question of the former implementation is left open
@@ -400,8 +400,8 @@ Agent: weaker
 Budget: 1h
 Prerequisites: T193
 Paths: scripts/milestones/**
-Formal milestone: lean-categories 018 v5.99
-Leaves milestone: lean-cas-dsl-leaves 097 v5.99
+Formal milestone: lean-categories 018 v5.497
+Leaves milestone: lean-cas-dsl-leaves 097 v5.497
 Requirements: FR-010, SC-002
 Catalogue items: none, infrastructure
 Proves: the comparison with Sage is checked again by one command

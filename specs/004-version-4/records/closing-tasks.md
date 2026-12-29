@@ -10,7 +10,7 @@ The entry of a task in [tasks.md](../tasks.md) names its milestone and the miles
 Role: test
 Agent: weaker
 Budget: 2h
-Prerequisites: T248, T091, T118
+Prerequisites: T248, 003 T091, 003 T118, lean-categories 017 T40008, lean-categories 017 T40001, lean-categories 017 T40003, lean-categories 017 T40002, lean-categories 017 T40004, lean-categories 017 T49001, lean-categories 017 T40007, lean-categories 017 T40009, lean-categories 017 T40012, lean-categories 017 T40013, lean-categories 017 T40011, T40019
 Paths: tests/fixed/031-bil-wform/**, tests/checked/BilWform.lean, tests/expected.tsv, tests/sealed.sha256, tests/SUITE
 Requirements: FR-001, FR-004, FR-005, FR-006, FR-009, SC-001
 Catalogue items: 031.formed, 031.hom, 031.isomorphism, 031.carrier, 031.value, 031.zero-form, 031.pairing, 031.transpose, 031.left-radical, 031.kernel, 032.form, 032.rational-diagonal, 032.degenerate-plane, 032.kernel-restriction
@@ -90,7 +90,7 @@ tests/category-versions/b0-formed-positives.cas	pass	default	-
 Role: test
 Agent: weaker
 Budget: 2h
-Prerequisites: T248, T039
+Prerequisites: T248, T039, lean-categories 017 T40019, lean-categories 017 T40009, lean-categories 017 T40010, lean-categories 017 T49002, lean-categories 017 T40012, lean-categories 017 T40013, lean-categories 017 T40015, lean-categories 017 T40017, lean-categories 017 T40003, lean-categories 017 T40004, T40019
 Paths: tests/fixed/032-bilin-module/**, tests/checked/BilinModule.lean, tests/expected.tsv, tests/sealed.sha256, tests/SUITE
 Requirements: FR-001, FR-003, FR-004, FR-005, FR-006, FR-007, FR-009, SC-001
 Catalogue items: 032.form, 032.hom, 032.forget, 032.fixed-value, 032.restriction, 032.symmetric, 032.radicals, 032.orthogonal-sum, 032.orthogonal-complement, 032.perfect-splitting, 032.quotient-descent, 032.coequalizer, 032.adjoint-endomorphism, 031.left-adjoint-map, 031.right-adjoint-map
@@ -153,7 +153,7 @@ tests/fixed/032-bilin-module/acceptance-v0.cas	pass	default	-
 Role: test
 Agent: weaker
 Budget: 2h
-Prerequisites: T248, T040
+Prerequisites: T248, T040, lean-categories 017 T40023, lean-categories 017 T40020, lean-categories 017 T40021, lean-categories 017 T40022, lean-categories 017 T40011, lean-categories 017 T40015, T40019
 Paths: tests/fixed/033-arrows-bilin-module/**, tests/checked/ArrowsBilinModule.lean, tests/expected.tsv, tests/sealed.sha256, tests/SUITE
 Requirements: FR-001, FR-004, FR-005, FR-006, FR-009, SC-001
 Catalogue items: 033.arrow, 033.source, 033.target, 033.to-module-arrows, 033.kernel-lift, 033.image-factorization, 033.carrier-comparison, 032.kernel-restriction, 032.quotient-descent
@@ -218,7 +218,7 @@ tests/fixed/033-arrows-bilin-module/acceptance-v0.cas	pass	default	-
 Role: test
 Agent: weaker
 Budget: 2h
-Prerequisites: T248, T041
+Prerequisites: T248, T041, lean-categories 017 T40100, lean-categories 017 T40062, lean-categories 017 T40063, lean-categories 017 T40064, lean-categories 017 T40066, lean-categories 017 T40071, lean-categories 017 T40067, T40108
 Paths: tests/fixed/034-integral-lattice/**, tests/checked/IntegralLattice.lean, tests/expected.tsv, tests/sealed.sha256, tests/SUITE
 Requirements: FR-001, FR-004, FR-005, FR-006, FR-009, SC-001
 Catalogue items: 034.lattice, 034.forget-form, 034.rank, 034.underlying-cardinality, 034.norm, 034.even, 034.determinant, 034.unimodular, 034.root-lattice, 034.even-unimodular, 034.scaling, 034.orthogonal-sum
@@ -275,7 +275,7 @@ tests/acceptance/lattices.cas	pass	default	-
 Role: test
 Agent: weaker
 Budget: 1h
-Prerequisites: T248, T041
+Prerequisites: T248, T041, lean-categories 017 T40050, lean-categories 017 T40048, lean-categories 017 T40049, lean-categories 017 T40021, T40051
 Paths: tests/fixed/050-subobjects-bilin-module/**, tests/checked/SubobjectsBilinModule.lean, tests/expected.tsv, tests/sealed.sha256, tests/SUITE
 Requirements: FR-001, FR-004, FR-005, FR-006, FR-009, SC-001
 Catalogue items: 050.subobject, 050.domain, 050.inclusion, 050.domain-comparison, 050.to-module-subobjects, 050.meet-join, 050.orthogonal-lift, 050.isotropic, 033.lift-mono
@@ -345,12 +345,12 @@ tests/fixed/050-subobjects-bilin-module/refused/acceptance-v0-isometric.cas	refu
 Role: test
 Agent: weaker
 Budget: 2h
-Prerequisites: T248, T042, T089
+Prerequisites: T248, T042, 002 T089, lean-categories 017 T40008, lean-categories 017 T40007, lean-categories 017 T40001, lean-categories 017 T40005, lean-categories 017 T40003, lean-categories 017 T40066, lean-categories 017 T40065, lean-categories 017 T40071, T48013
 Paths: tests/fixed/031-bil-wform/**, tests/checked/BilWform.lean, tests/expected.tsv, tests/sealed.sha256, tests/SUITE
 Requirements: FR-001, FR-003, FR-004, FR-005, FR-006, FR-007, FR-009, SC-001
 Catalogue items: 031.cokernel, 031.colimit, 031.hom, 031.change-value, 031.pairing, 034.discriminant-form-arrows, 034.metric-dual, 034.discriminant-bilinear-form, 034.root-a-dual
 Category: 031-bil-wform
-Scope: v4.45
+Scope: v4.206
 Proves: the cokernel divides the values by all pairings with the relations
 
 ### Write
@@ -412,12 +412,12 @@ tests/fixed/031-bil-wform/acceptance-v1.cas	pass	default	-
 Role: test
 Agent: weaker
 Budget: 2h
-Prerequisites: T248, T040, T072
+Prerequisites: T248, T040, T072, lean-categories 017 T40019, lean-categories 017 T40013, lean-categories 017 T40014, lean-categories 017 T40010, lean-categories 017 T40022, lean-categories 017 T40023, T48013
 Paths: tests/fixed/032-bilin-module/**, tests/checked/BilinModule.lean, tests/expected.tsv, tests/sealed.sha256, tests/SUITE
 Requirements: FR-001, FR-004, FR-005, FR-006, FR-009, SC-001
 Catalogue items: 032.change-value, 032.degenerate-plane, 032.pulled-back, 032.restriction, 033.lift-change-value, 033.lift-composition, 033.lift-transport
 Category: 032-bilin-module
-Scope: v4.45
+Scope: v4.206
 Proves: a second form on the same module survives the restriction to a kernel
 
 ### Write
@@ -475,12 +475,12 @@ tests/acceptance/extensions/rx-lift-source-comparison.cas	pass	default	-
 Role: test
 Agent: weaker
 Budget: 2h
-Prerequisites: T248, T041, T066
+Prerequisites: T248, T041, T066, lean-categories 017 T40023, lean-categories 017 T40021, lean-categories 017 T40022, lean-categories 017 T40013, T48013
 Paths: tests/fixed/033-arrows-bilin-module/**, tests/checked/ArrowsBilinModule.lean, tests/expected.tsv, tests/sealed.sha256, tests/SUITE
 Requirements: FR-001, FR-004, FR-005, FR-006, FR-009, SC-001
 Catalogue items: 033.lift-mono, 033.lift-change-value, 033.lift-composition, 033.lift-transport, 033.change-functors, 033.to-module-arrows, 033.kernel-lift, 032.degenerate-plane
 Category: 033-arrows-bilin-module
-Scope: v4.45
+Scope: v4.206
 Proves: maps into a restricted form are maps whose image lies in the submodule
 
 ### Write
@@ -535,12 +535,12 @@ tests/fixed/033-arrows-bilin-module/acceptance-v1.cas	pass	default	-
 Role: test
 Agent: weaker
 Budget: 3h
-Prerequisites: T248, T042, T074
+Prerequisites: T248, T042, T074, lean-categories 017 T40100, lean-categories 017 T40065, lean-categories 017 T40066, lean-categories 017 T40071, lean-categories 017 T40068, lean-categories 017 T40072, T48014
 Paths: tests/fixed/034-integral-lattice/**, tests/checked/IntegralLattice.lean, tests/expected.tsv, tests/sealed.sha256, tests/SUITE
 Requirements: FR-001, FR-004, FR-005, FR-006, FR-009, SC-001
 Catalogue items: 034.metric-dual, 034.dual-comparison, 034.discriminant-group, 034.discriminant-bilinear-form, 034.discriminant-quadratic-form, 034.discriminant-form-arrows, 034.root-lattice, 034.root-a-dual, 034.determinant, 034.unimodular, 034.hyperbolic-plane, 034.discriminant-representation
 Category: 034-integral-lattice
-Scope: v4.45
+Scope: v4.207
 Proves: the dual lattice, its quotient and the form on the quotient
 
 ### Write
@@ -601,12 +601,12 @@ tests/fixed/034-integral-lattice/acceptance-v1.cas	pass	default	-
 Role: test
 Agent: weaker
 Budget: 1h
-Prerequisites: T248, T066, T075, T084
+Prerequisites: T248, T066, T075, T084, lean-categories 017 T40050, lean-categories 017 T40048, lean-categories 017 T40049, lean-categories 017 T49009, lean-categories 017 T40069, T48014
 Paths: tests/fixed/050-subobjects-bilin-module/**, tests/checked/SubobjectsBilinModule.lean, tests/expected.tsv, tests/sealed.sha256, tests/SUITE
 Requirements: FR-001, FR-004, FR-005, FR-006, FR-009, SC-001
 Catalogue items: 050.subobject, 050.inclusion, 050.domain-comparison, 050.change-lifts, 050.to-module-subobjects, 050.inverse-image, 050.saturation, 050.meet-join, 034.primitive, 034.overlattice
 Category: 050-subobjects-bilin-module
-Scope: v4.45
+Scope: v4.207
 Proves: successive restrictions of a form equal the restriction to the composite
 
 ### Write

@@ -10,26 +10,28 @@ When the version is released, a reader can write a statement about any object, c
 
 ## What the version delivers
 
-| Milestones | Mathematics |
-| --- | --- |
-| v3.3–v3.11 | Constructions on sets, orders, cardinals and monoids that version 2 does not need: ordinal functions beyond the basic arithmetic, dualities and completions of ordered sets, list and polynomial functors, finite selections, free magmas. |
-| v3.12–v3.22 | Groups given by generators, permutations, matrices, presentations or polycyclic data; group extensions; crossed modules; free products with amalgamation, special subgroups and classifications of actions. |
-| v3.23–v3.42 | The classes of integral domains from unique factorization to Euclidean; local and Noetherian rings; polynomial and power series rings; number fields and function fields; ordered and valued fields; real numbers with enclosures. |
-| v3.43–v3.53 | Classes of modules and what distinguishes them: chain conditions, simple and semisimple modules, projective, injective and flat modules; tensor, symmetric, exterior and divided powers; Ext and Tor; localization and completion; extension of scalars as a fibration. |
-| v3.54–v3.62 | Algebras over a commutative ring, commutative and associative algebras, structure constants for a chosen basis, bimodules. |
-| v3.63–v3.74 | Bialgebras, Hopf algebras and coalgebras; graded, filtered and super modules; complexes and homology; modules over a group. |
-| v3.75–v3.77 | Categories, functors, natural transformations and adjunctions as objects of computation. |
-| v3.78–v3.85 | Topological, Hausdorff, compact, metric, complete and uniform spaces; topological commutative monoids; infinite sums. |
-| v3.86–v3.94 | Schemes, schemes over a ring, affine and projective schemes with chosen equations, varieties, quasi-coherent sheaves, divisors and line bundles. |
+Use the [programme index](../001-categorical-research-language/plan/milestones.tsv) for execution order and [the task list](tasks.md) for the examples and checks. The identifiers in each row locate the work in that scope.
 
-Further milestones have no catalogue categories:
-
-| Milestones | Mathematics |
+| Scope and milestones | Mathematics |
 | --- | --- |
-| v3.112–v3.113 | Statements that recover symbolic answers: roots, factorizations, primality, power series. |
-| v3.114–v3.115 | The questions of the original acceptance corpus run as sealed statements. |
-| v3.116–v3.118 | One published set of revisions passes the baseline, and constructions contributed independently pass on it. |
-| v3.119 | A notebook evaluates sessions. |
+| `V3-SET` · v3.3–v3.11, v3.200–v3.214, v3.263, v3.400–v3.405 | Constructions on sets, orders, cardinals and monoids that version 2 does not need: ordinal functions beyond the basic arithmetic, dualities and completions of ordered sets, list and polynomial functors, finite selections, free magmas, images and preimages of affine integer maps. |
+| `V3-GRP` · v3.12–v3.22, v3.215–v3.219, v3.406–v3.411 | Groups given by generators, permutations, matrices, presentations or polycyclic data; group extensions; crossed modules; free products with amalgamation, special subgroups and classifications of actions. |
+| `V3-RNG` · v3.23–v3.42, v3.220–v3.222, v3.224–v3.234, v3.412–v3.426 | The classes of integral domains from unique factorization to Euclidean; local and Noetherian rings; polynomial and power series rings; number fields and function fields; ordered and valued fields; real numbers with enclosures. |
+| `V3-MOD` · v3.43–v3.53, v3.235–v3.239, v3.241–v3.242, v3.427–v3.442 | Classes of modules and what distinguishes them: chain conditions, simple and semisimple modules, projective, injective and flat modules; tensor, symmetric, exterior and divided powers; Ext and Tor; localization and completion; extension of scalars as a fibration. |
+| `V3-ALG-A` · v3.54–v3.62, v3.443–v3.447 | Algebras over a commutative ring, commutative and associative algebras, structure constants for a chosen basis, bimodules. |
+| `V3-ALG-B` · v3.63–v3.74, v3.244–v3.245, v3.247–v3.249, v3.448–v3.455 | Bialgebras, Hopf algebras and coalgebras; graded, filtered and super modules; complexes and homology; modules over a group. |
+| `V3-CAT` · v3.75–v3.77, v3.251, v3.456–v3.458 | Categories, functors, natural transformations and adjunctions as objects of computation. |
+| `V3-TOP` · v3.78–v3.85, v3.253–v3.258, v3.459–v3.462 | Topological, Hausdorff, compact, metric, complete and uniform spaces; topological commutative monoids; infinite sums. |
+| `V3-GEO` · v3.87–v3.94, v3.259–v3.262, v3.463–v3.465 | Schemes, schemes over a ring, affine and projective schemes with chosen equations, varieties, quasi-coherent sheaves, divisors and line bundles. |
+
+The following rows include separately specified results and controls.
+
+| Scope and milestones | Mathematics |
+| --- | --- |
+| `V3-SYM` · v3.112–v3.113, v3.300–v3.302 | Statements that recover symbolic answers: roots, factorizations, primality, power series. |
+| `V3-ACC` · v3.115 | The questions of the original acceptance corpus run as sealed statements. |
+| `V3-BASE` · v3.116, v3.118, v3.303 | One published set of revisions passes the baseline, and constructions contributed independently pass on it. |
+| `V3-NB` · v3.119 | A notebook evaluates sessions. |
 
 ## Requirements
 

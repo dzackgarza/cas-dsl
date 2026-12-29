@@ -3,6 +3,14 @@ Deliverable: The discriminant group of an overlattice, both quotients by an isot
 Inspect: `just run tests/research/lattices/discriminant-of-an-overlattice.cas tests/category-versions/isotropic-quotient-v2.cas`; compare the first file with the entry of research.md that it names.
 Acceptance: just test-milestone v4.49
 
+**Overlattices, isotropic quotients and discriminant actions as maps**
+
+The discriminant group of an overlattice, both quotients by an isotropic submodule and the action of the isometries are computed with their maps.
+
+`just run tests/research/lattices/discriminant-of-an-overlattice.cas tests/category-versions/isotropic-quotient-v2.cas`; compare the first file with the entry of research.md that it names.
+
+Run `just test-milestone v4.49` for this check.
+
 This milestone answers the questions on lattices that need the actual maps: the discriminant group of an overlattice as a quotient of a subgroup, the two quotients that belong to an isotropic submodule, and the homomorphism from the isometries to the discriminant group. The sources are [the entry on an overlattice of larger index](../../001-categorical-research-language/research.md#nonmaximal-glue-and-selected-discriminant-action), [the entry on the two quotients](../../001-categorical-research-language/research.md#literal-isotropic-quotient-versus-primitive-lattice-reduction) and [the lattice sources](../../001-categorical-research-language/research.md#issue-8-lattice-sources).
 
 The spelling of an item `C.k` in the language is the one that `tests/fixed/C/k.cas` uses; these files exist since the version of the category. A statement that is written out below is used without a change.
@@ -13,7 +21,7 @@ A file passes only when every statement in it passes. When a file prints a line 
 Role: test
 Agent: weaker
 Budget: 3.5h
-Prerequisites: v4.47
+Prerequisites: T388
 Paths: tests/research/lattices/**, tests/checked/ResearchLattices.lean, tests/expected.tsv, tests/sealed.sha256, tests/SUITE
 Formal milestone: lean-categories 017 v4.45
 Leaves milestone: lean-cas-dsl-leaves 096 v4.45
@@ -232,10 +240,18 @@ Write `scripts/milestones/v4.49.txt`. For each file it contains the command `$ j
 ### Accept
 - `just test-milestone v4.49` ends with `milestone v4.49 holds`.
 
-# Milestone v4.50: Indefinite lattices and the two lists of 2-elementary lattices
-Deliverable: Orbits of isotropic vectors of indefinite lattices are answered, and the 75 invariant lattices and 128 definite lattices are checked entry by entry.
-Inspect: `just run tests/research/lattices/indefinite/boundary-points.cas`; open `tests/research/lattices/two-elementary/definite-lattices.cas` next to Table 2 of arXiv:2208.10383.
-Acceptance: just test-milestone v4.50
+# Milestone v4.50: Compute orbits of indefinite lattices with checked hypotheses
+Deliverable: A researcher can recognize equivalent isotropic data, compute involutions and boundary points and see which theorem reduces the infinite action.
+Inspect: Compare the orbit representatives and basis changes in the indefinite lattice examples.
+Acceptance: just run tests/research/lattices/indefinite/basis-changes.cas tests/research/lattices/indefinite/involutions.cas && just accept
+
+**Indefinite lattices and the two lists of 2-elementary lattices**
+
+Orbits of isotropic vectors of indefinite lattices are answered, and the 75 invariant lattices and 128 definite lattices are checked entry by entry.
+
+`just run tests/research/lattices/indefinite/boundary-points.cas`; open `tests/research/lattices/two-elementary/definite-lattices.cas` next to Table 2 of arXiv:2208.10383.
+
+Run `just test-milestone v4.50` for this check.
 
 This milestone answers questions on indefinite lattices, where a computation cannot list all vectors or all isometries, and enumerates the two families of lattices on which the research on surfaces with an involution depends: the 75 invariant lattices and the 128 definite lattices at the boundary.
 
@@ -315,6 +331,34 @@ The four orbits together with the class 0 are the five boundary points that Ster
 ### Accept
 - `grep -c '^test ' tests/research/lattices/indefinite/*.cas` prints four numbers whose sum is at least `30`.
 - `python3 scripts/check_corpus.py` exits with status 0.
+
+## T392: Answer the questions on isotropic orbits, involutions and boundary points
+Role: integration
+Agent: weaker
+Budget: 3.5h
+Prerequisites: T390
+Paths: tests/green.txt, lake-manifest.json, leaves.pin, releases/v4.cells
+Formal milestone: lean-categories 017 v4.45
+Leaves milestone: lean-cas-dsl-leaves 096 v4.45
+Requirements: FR-001, FR-003, FR-004, FR-005, FR-007, FR-010
+Catalogue items: none, infrastructure
+Proves: orbits of an infinite group are answered by a theorem with checked hypotheses
+
+### Write
+Run the four files of `tests/research/lattices/indefinite/` in the order basis-changes, involutions, isotropic-orbits, boundary-points.
+
+The isometry group of an indefinite lattice of rank at least 3 is infinite and is never listed. The orbits of its vectors are answered by the criterion of Eichler, whose hypothesis is that the lattice contains two orthogonal copies of U: then two primitive vectors with the same square and the same class of v/div(v) are in one orbit of the group that acts as the identity on the discriminant group. N = U ⊥ U(2) ⊥ E₈(−2) does not satisfy this hypothesis; its two orbits come from the theorem that a primitive isotropic vector of an indefinite 2-elementary lattice of signature (p, q) with p, q ≥ 2 is determined up to isometry by its type. The two theorems are two claims with two regions. A leaf that finds an isometry between two indefinite lattices returns the matrix, and the core checks it.
+
+Add the files that pass to `tests/green.txt`.
+
+### Accept
+- `just run tests/research/lattices/indefinite/basis-changes.cas tests/research/lattices/indefinite/involutions.cas tests/research/lattices/indefinite/isotropic-orbits.cas tests/research/lattices/indefinite/boundary-points.cas` prints four `pass` lines.
+- `just accept` ends with `result: CONSISTENT`.
+
+# Milestone v4.302: Reconstruct the invariant and definite lattice classifications
+Deliverable: The two classifications display a lattice for every one of the 75 invariant and 128 definite entries.
+Inspect: Compare both lists entry by entry, check the realization of each representative and rerun the indefinite orbit examples.
+Acceptance: just test-milestone v4.50
 
 ## T391: Seal the 75 invariant lattices and the 128 definite lattices
 Role: test
@@ -434,34 +478,11 @@ Write for each of the 84 labels without a star one test that compares the triple
 - `grep -c '^test ' tests/research/lattices/two-elementary/*.cas` prints numbers that are at least `154`, `99` and `7`, in the order of the names definite, invariant, two.
 - `python3 scripts/check_corpus.py` exits with status 0.
 
-## T392: Answer the questions on isotropic orbits, involutions and boundary points
-Role: integration
-Agent: weaker
-Budget: 3.5h
-Prerequisites: T391
-Paths: tests/green.txt, lake-manifest.json, leaves.pin, releases/v4.cells
-Formal milestone: lean-categories 017 v4.45
-Leaves milestone: lean-cas-dsl-leaves 096 v4.45
-Requirements: FR-001, FR-003, FR-004, FR-005, FR-007, FR-010
-Catalogue items: none, infrastructure
-Proves: orbits of an infinite group are answered by a theorem with checked hypotheses
-
-### Write
-Run the four files of `tests/research/lattices/indefinite/` in the order basis-changes, involutions, isotropic-orbits, boundary-points.
-
-The isometry group of an indefinite lattice of rank at least 3 is infinite and is never listed. The orbits of its vectors are answered by the criterion of Eichler, whose hypothesis is that the lattice contains two orthogonal copies of U: then two primitive vectors with the same square and the same class of v/div(v) are in one orbit of the group that acts as the identity on the discriminant group. N = U ⊥ U(2) ⊥ E₈(−2) does not satisfy this hypothesis; its two orbits come from the theorem that a primitive isotropic vector of an indefinite 2-elementary lattice of signature (p, q) with p, q ≥ 2 is determined up to isometry by its type. The two theorems are two claims with two regions. A leaf that finds an isometry between two indefinite lattices returns the matrix, and the core checks it.
-
-Add the files that pass to `tests/green.txt`.
-
-### Accept
-- `just run tests/research/lattices/indefinite/basis-changes.cas tests/research/lattices/indefinite/involutions.cas tests/research/lattices/indefinite/isotropic-orbits.cas tests/research/lattices/indefinite/boundary-points.cas` prints four `pass` lines.
-- `just accept` ends with `result: CONSISTENT`.
-
 ## T393: Answer the questions on the two lists of lattices
 Role: integration
 Agent: weaker
 Budget: 3.5h
-Prerequisites: T392, lean-categories 003 T049
+Prerequisites: T392, lean-categories 003 T049, T391
 Paths: tests/green.txt, lake-manifest.json, leaves.pin, releases/v4.cells
 Formal milestone: lean-categories 017 v4.45
 Leaves milestone: lean-cas-dsl-leaves 096 v4.45
@@ -502,6 +523,14 @@ Write `scripts/milestones/v4.50.txt`. For each file it contains the command `$ j
 Deliverable: Kernels, resolutions, Tor, Ext, Fitting ideals and localizations over polynomial rings and their quotients are computed with their maps.
 Inspect: `just run tests/research/modules/resolutions.cas tests/research/modules/fitting-ideals.cas`; open both files next to the output.
 Acceptance: just test-milestone v4.51
+
+**Modules, resolutions and localizations over polynomial rings**
+
+Kernels, resolutions, Tor, Ext, Fitting ideals and localizations over polynomial rings and their quotients are computed with their maps.
+
+`just run tests/research/modules/resolutions.cas tests/research/modules/fitting-ideals.cas`; open both files next to the output.
+
+Run `just test-milestone v4.51` for this check.
 
 Modules over ℤ have a normal form; modules over ℚ[x,y] do not. This milestone answers the questions on modules over polynomial rings and their quotients and localizations by presentations and Gröbner bases. The statements on modules over ℤ from [the module sources](../../001-categorical-research-language/research.md#issue-7-module-sources) hold since version 2.
 

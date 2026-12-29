@@ -1,7 +1,15 @@
-# Milestone v3.114: The permanent questions of the original specification
-Deliverable: 145 of the 153 permanent assertions hold in the language, sorted by mathematical area.
-Inspect: run `just run tests/acceptance/composed.cas tests/acceptance/linear_algebra.cas`; open `tests/acceptance/areas.tsv` for the list by area.
-Acceptance: just test-milestone v3.114
+# Milestone v3.115: Run the original questions and four connected calculations in one session
+Deliverable: The language answers all 238 applicable questions in the original corpus, including the 145 permanent and 93 further assertions. The four connected calculations preserve the results of earlier steps across all 17 notebook assertions.
+Inspect: Run `just run tests/acceptance/composed.cas tests/acceptance/linear_algebra.cas`; open `tests/acceptance/areas.tsv` for the list by area. Then run `just run tests/session/connected/01-selected-arithmetic.cas tests/session/connected/04-presentation-transport.cas`; open `releases/v3-corpus.txt`.
+Acceptance: just test-milestone v3.114 && just test-milestone v3.115
+
+**The permanent questions of the original specification**
+
+145 of the 153 permanent assertions hold in the language, sorted by mathematical area.
+
+Run `just run tests/acceptance/composed.cas tests/acceptance/linear_algebra.cas`; open `tests/acceptance/areas.tsv` for the list by area.
+
+Run `just test-milestone v3.114` for this check.
 
 The acceptance corpus of the original specification consists of 153 permanent assertions in the 17 files of `tests/acceptance/` and of 134 further assertions in 14 files of `tests/acceptance/extensions/`; a fifteenth file there, `rx09-constant-one-rejection.cas`, must be refused. No statement, no expected value and no condition of these files is ever changed.
 
@@ -9,14 +17,24 @@ Of these, 145 permanent and 93 further assertions need only the categories of th
 
 A file passes only when every statement in it passes. When a file prints a line that begins with `gap`, the integration role opens the task for the leaf role by section 4 of [roles.md](../../001-categorical-research-language/architecture/roles.md), and the task that names the file ends after the region is published. When a file prints `false`, the answer is wrong and not the file.
 
+**The further questions and the connected computations**
+
+93 further assertions on orders, automorphisms, comparisons of structures, reindexing and finite fields hold, and the 17 assertions of the original notebook run in one session.
+
+Run `just run tests/session/connected/01-selected-arithmetic.cas tests/session/connected/04-presentation-transport.cas`; open `releases/v3-corpus.txt`.
+
+Run `just test-milestone v3.115` for this check.
+
+The preamble of v3.114 applies. The lists of assertions are complete.
+
 ## T252: Add the rows of the acceptance corpus
 Role: test
 Agent: weaker
 Budget: 2.5h
-Prerequisites: v3.113
+Prerequisites: T363
 Paths: tests/expected.tsv, tests/acceptance/areas.tsv, tests/sealed.sha256, tests/SUITE
-Formal milestone: lean-categories 016 v3.94
-Leaves milestone: lean-cas-dsl-leaves 095 v3.94
+Formal milestone: lean-categories 016 v3.262
+Leaves milestone: lean-cas-dsl-leaves 095 v3.262
 Requirements: FR-002, FR-010, SC-003
 Catalogue items: none, infrastructure
 Proves: every question of the corpus has a row before it is run
@@ -62,8 +80,8 @@ Agent: weaker
 Budget: 1.5h
 Prerequisites: T252
 Paths: tests/session/connected/**, tests/checked/ConnectedComputations.lean, tests/expected.tsv, tests/sealed.sha256, tests/SUITE
-Formal milestone: lean-categories 016 v3.94
-Leaves milestone: lean-cas-dsl-leaves 095 v3.94
+Formal milestone: lean-categories 016 v3.262
+Leaves milestone: lean-cas-dsl-leaves 095 v3.262
 Requirements: FR-007, FR-008, SC-004
 Catalogue items: none, infrastructure
 Proves: a later step uses the value that an earlier step returned
@@ -208,8 +226,8 @@ Agent: weaker
 Budget: 3h
 Prerequisites: T364
 Paths: lake-manifest.json, lakefile.lean, leaves.pin, tests/green.txt, releases/v3.cells
-Formal milestone: lean-categories 016 v3.94
-Leaves milestone: lean-cas-dsl-leaves 095 v3.94
+Formal milestone: lean-categories 016 v3.262
+Leaves milestone: lean-cas-dsl-leaves 095 v3.262
 Requirements: FR-003, FR-007, SC-001, SC-002
 Catalogue items: none, infrastructure
 Proves: the first questions of the original specification hold in a session with memory
@@ -247,8 +265,8 @@ Agent: weaker
 Budget: 2.5h
 Prerequisites: T052
 Paths: lake-manifest.json, lakefile.lean, leaves.pin, tests/green.txt, releases/v3.cells
-Formal milestone: lean-categories 016 v3.94
-Leaves milestone: lean-cas-dsl-leaves 095 v3.94
+Formal milestone: lean-categories 016 v3.262
+Leaves milestone: lean-cas-dsl-leaves 095 v3.262
 Requirements: FR-001, FR-005, SC-002, SC-003
 Catalogue items: none, infrastructure
 Proves: number systems are related by chosen inclusions, not by equality
@@ -277,8 +295,8 @@ Agent: weaker
 Budget: 3h
 Prerequisites: T365
 Paths: lake-manifest.json, lakefile.lean, leaves.pin, tests/green.txt, releases/v3.cells
-Formal milestone: lean-categories 016 v3.94
-Leaves milestone: lean-cas-dsl-leaves 095 v3.94
+Formal milestone: lean-categories 016 v3.262
+Leaves milestone: lean-cas-dsl-leaves 095 v3.262
 Requirements: FR-001, FR-005, SC-002, SC-003
 Catalogue items: none, infrastructure
 Proves: a result of one construction is the input of the next
@@ -309,8 +327,8 @@ Agent: weaker
 Budget: 2.5h
 Prerequisites: T366
 Paths: lake-manifest.json, lakefile.lean, leaves.pin, tests/green.txt, releases/v3.cells
-Formal milestone: lean-categories 016 v3.94
-Leaves milestone: lean-cas-dsl-leaves 095 v3.94
+Formal milestone: lean-categories 016 v3.262
+Leaves milestone: lean-cas-dsl-leaves 095 v3.262
 Requirements: FR-001, FR-005, SC-003
 Catalogue items: none, infrastructure
 Proves: limits, integrals and formal sums keep the variable that they bind
@@ -339,8 +357,8 @@ Agent: weaker
 Budget: 1h
 Prerequisites: T367
 Paths: scripts/milestones/**
-Formal milestone: lean-categories 016 v3.94
-Leaves milestone: lean-cas-dsl-leaves 095 v3.94
+Formal milestone: lean-categories 016 v3.262
+Leaves milestone: lean-cas-dsl-leaves 095 v3.262
 Requirements: FR-010, SC-002, SC-003
 Catalogue items: none, infrastructure
 Proves: 145 permanent assertions hold on one combination of revisions
@@ -351,21 +369,14 @@ Write `scripts/milestones/v3.114.txt`. For each file it contains the command `$ 
 ### Accept
 - `just test-milestone v3.114` ends with `milestone v3.114 holds`.
 
-# Milestone v3.115: The further questions and the connected computations
-Deliverable: 93 further assertions on orders, automorphisms, comparisons of structures, reindexing and finite fields hold, and the 17 assertions of the original notebook run in one session.
-Inspect: run `just run tests/session/connected/01-selected-arithmetic.cas tests/session/connected/04-presentation-transport.cas`; open `releases/v3-corpus.txt`.
-Acceptance: just test-milestone v3.115
-
-The preamble of v3.114 applies. The lists of assertions are complete.
-
 ## T053: Run the questions on orders, actions of isomorphisms and automorphisms
 Role: integration
 Agent: weaker
 Budget: 3h
 Prerequisites: T368
 Paths: lake-manifest.json, lakefile.lean, leaves.pin, tests/green.txt, releases/v3.cells
-Formal milestone: lean-categories 016 v3.94
-Leaves milestone: lean-cas-dsl-leaves 095 v3.94
+Formal milestone: lean-categories 016 v3.262
+Leaves milestone: lean-cas-dsl-leaves 095 v3.262
 Requirements: FR-003, FR-004, SC-002
 Catalogue items: none, infrastructure
 Proves: two different structures on one set stay different
@@ -399,8 +410,8 @@ Agent: weaker
 Budget: 3h
 Prerequisites: T053
 Paths: lake-manifest.json, lakefile.lean, leaves.pin, tests/green.txt, releases/v3.cells
-Formal milestone: lean-categories 016 v3.94
-Leaves milestone: lean-cas-dsl-leaves 095 v3.94
+Formal milestone: lean-categories 016 v3.262
+Leaves milestone: lean-cas-dsl-leaves 095 v3.262
 Requirements: FR-003, FR-004, SC-002, SC-003
 Catalogue items: none, infrastructure
 Proves: the comparison of two routes is a map with an inverse that later statements use
@@ -432,8 +443,8 @@ Agent: weaker
 Budget: 2.5h
 Prerequisites: T369
 Paths: lake-manifest.json, lakefile.lean, leaves.pin, tests/green.txt, releases/v3.cells, releases/connected-computations.txt
-Formal milestone: lean-categories 016 v3.94
-Leaves milestone: lean-cas-dsl-leaves 095 v3.94
+Formal milestone: lean-categories 016 v3.262
+Leaves milestone: lean-cas-dsl-leaves 095 v3.262
 Requirements: FR-007, FR-008, SC-004
 Catalogue items: none, infrastructure
 Proves: every returned value can be used in the next cell
@@ -463,8 +474,8 @@ Agent: weaker
 Budget: 3h
 Prerequisites: T176
 Paths: lake-manifest.json, lakefile.lean, leaves.pin, tests/green.txt, releases/v3.cells, releases/v3-corpus.txt
-Formal milestone: lean-categories 016 v3.94
-Leaves milestone: lean-cas-dsl-leaves 095 v3.94
+Formal milestone: lean-categories 016 v3.262
+Leaves milestone: lean-cas-dsl-leaves 095 v3.262
 Requirements: FR-001, FR-002, FR-010, SC-003
 Catalogue items: none, infrastructure
 Proves: one combination of revisions answers all questions, and no question was changed
@@ -494,8 +505,8 @@ Agent: weaker
 Budget: 1h
 Prerequisites: T054
 Paths: scripts/milestones/**, README.md
-Formal milestone: lean-categories 016 v3.94
-Leaves milestone: lean-cas-dsl-leaves 095 v3.94
+Formal milestone: lean-categories 016 v3.262
+Leaves milestone: lean-cas-dsl-leaves 095 v3.262
 Requirements: FR-010, SC-003
 Catalogue items: none, infrastructure
 Proves: the corpus is one command

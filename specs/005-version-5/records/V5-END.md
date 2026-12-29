@@ -1,7 +1,15 @@
-# Milestone v5.517: Every obligation of the specification has a command that shows it
-Deliverable: One table lists all 25 requirements and success criteria with a command and its output; a session can be traced and used from Python.
-Inspect: open `releases/assessment-v5.md` and run the command of any row; `uv run --project python/cas_client pytest tests/client -q`.
-Acceptance: just test-milestone v5.517
+# Milestone v5.517: Trace evaluation of a notebook cell through the public kernel
+Deliverable: Every expression reaches the same evaluator. A user can inspect how a cell was answered and distinguish a mathematical refusal, a missing implementation and a broken call.
+Inspect: Compare `CompleteCatalogue.lean` and `CompleteInvocation.lean` against the trace of a notebook cell. Replaying it produces the same answer.
+Acceptance: lake env lean --run tests/checked/CompleteKernel.lean && lake env lean --run tests/checked/NotebookExecutionTrace.lean && python3 scripts/check_kernel_generic.py
+
+**Every obligation of the specification has a command that shows it**
+
+One table lists all 25 requirements and success criteria with a command and its output; a session can be traced and used from Python.
+
+Open `releases/assessment-v5.md` and run the command of any row; `uv run --project python/cas_client pytest tests/client -q`.
+
+Run `just test-milestone v5.517` for this check.
 
 All categories, both parity tables and the higher mathematics exist when this milestone starts. What remains are the obligations of the original specification that speak about the whole: every published statement is checked in one environment, every form of the language runs through the one evaluator, every way in which a call can end is exercised, a session can be observed and used from Python, and each requirement has a command that shows it.
 
@@ -11,10 +19,10 @@ T003 and T185 change `CasElaborator/`. They are the only tasks of versions 2 to 
 Role: test
 Agent: weaker
 Budget: 4h
-Prerequisites: v5.516, v4.51, lean-categories 005 v5.514
+Prerequisites: T402, 004 T40142, lean-categories 005 T209
 Paths: tests/closure/**, tests/trace/**, tests/client/**, tests/checked/CompleteKernel.lean, tests/checked/CompleteInvocation.lean, tests/checked/NotebookExecutionTrace.lean, tests/expected.tsv, tests/sealed.sha256, tests/SUITE
-Formal milestone: lean-categories 018 v5.99
-Leaves milestone: lean-cas-dsl-leaves 097 v5.99
+Formal milestone: lean-categories 018 v5.497
+Leaves milestone: lean-cas-dsl-leaves 097 v5.497
 Requirements: FR-002, FR-004, FR-005, FR-007, FR-008, SC-001, SC-005
 Catalogue items: none, infrastructure
 Proves: the closing obligations are fixed as tables and programs before they are met
@@ -59,8 +67,8 @@ Agent: frontier
 Budget: 4h
 Prerequisites: T256, lean-categories 005 T209
 Paths: tests/checked/CompleteCatalogue.lean, lake-manifest.json, lakefile.lean
-Formal milestone: lean-categories 018 v5.99
-Leaves milestone: lean-cas-dsl-leaves 097 v5.99
+Formal milestone: lean-categories 018 v5.497
+Leaves milestone: lean-cas-dsl-leaves 097 v5.497
 Requirements: FR-012, FR-013, FR-005
 Catalogue items: 022.quotient, 025.free, 030.rank
 Proves: the ordinary catalogue and its higher interface are consistent with each other in one Lean environment
@@ -85,8 +93,8 @@ Agent: frontier
 Budget: 4h
 Prerequisites: T001
 Paths: lake-manifest.json, lakefile.lean, leaves.pin, tests/green.txt, releases/v5.cells
-Formal milestone: lean-categories 018 v5.99
-Leaves milestone: lean-cas-dsl-leaves 097 v5.99
+Formal milestone: lean-categories 018 v5.497
+Leaves milestone: lean-cas-dsl-leaves 097 v5.497
 Requirements: FR-002, FR-005, FR-009
 Catalogue items: none, infrastructure
 Proves: a user can distinguish wrong mathematics, a missing implementation and a broken program in all cases
@@ -112,8 +120,8 @@ Agent: frontier
 Budget: 4h
 Prerequisites: T002
 Paths: CasElaborator/**
-Formal milestone: lean-categories 018 v5.99
-Leaves milestone: lean-cas-dsl-leaves 097 v5.99
+Formal milestone: lean-categories 018 v5.497
+Leaves milestone: lean-cas-dsl-leaves 097 v5.497
 Requirements: FR-003, FR-004, FR-006, FR-007, FR-013, SC-005
 Catalogue items: none, infrastructure
 Proves: every form that the language defines runs through the one evaluator
@@ -141,8 +149,8 @@ Agent: frontier
 Budget: 3.5h
 Prerequisites: T003
 Paths: CasElaborator/Session.lean, CasElaborator/Runtime.lean, CasElaborator/Notebook.lean, README.md
-Formal milestone: lean-categories 018 v5.99
-Leaves milestone: lean-cas-dsl-leaves 097 v5.99
+Formal milestone: lean-categories 018 v5.497
+Leaves milestone: lean-cas-dsl-leaves 097 v5.497
 Requirements: FR-008, FR-014
 Catalogue items: none, infrastructure
 Proves: a user can see which calls answered a cell without changing the answer
@@ -169,8 +177,8 @@ Agent: frontier
 Budget: 3h
 Prerequisites: T185
 Paths: scripts/check_kernel_generic.py, frozen.tag, releases/timing/**, releases/kernel-v5.txt
-Formal milestone: lean-categories 018 v5.99
-Leaves milestone: lean-cas-dsl-leaves 097 v5.99
+Formal milestone: lean-categories 018 v5.497
+Leaves milestone: lean-cas-dsl-leaves 097 v5.497
 Requirements: FR-009, FR-011, FR-015, SC-005, SC-006
 Catalogue items: none, infrastructure
 Proves: the kernel of version 5 is one fixed state that answers everything the earlier ones answered
@@ -188,14 +196,19 @@ Proves: the kernel of version 5 is one fixed state that answers everything the e
 - `git tag --list core-final` prints `core-final`.
 - `lake env lean --run tests/checked/FullExtensionAcceptance.lean trials` ends with a line `trials: <n> ok`.
 
+# Milestone v5.620: Run the notebook calculation from an existing Python application
+Deliverable: A Python caller uses the same session as the notebook. The research application replaces its duplicate computation with a checked call.
+Inspect: Compare the application result at the recorded revision with the first-party client examples and the notebook transcript.
+Acceptance: uv run --project python/cas_client pytest tests/client -q && just accept
+
 ## T186: Provide a Python client for the session
 Role: integration
 Agent: weaker
 Budget: 4h
 Prerequisites: T403, lean-jupyter-kernel 002 T008
 Paths: python/cas_client/**, docs/python-client.md, README.md
-Formal milestone: lean-categories 018 v5.99
-Leaves milestone: lean-cas-dsl-leaves 097 v5.99
+Formal milestone: lean-categories 018 v5.497
+Leaves milestone: lean-cas-dsl-leaves 097 v5.497
 Requirements: FR-007, FR-009
 Catalogue items: none, infrastructure
 Proves: a Python program uses the same session as the notebook and keeps no mathematics of its own
@@ -225,8 +238,8 @@ Agent: weaker
 Budget: 2h
 Prerequisites: T186
 Paths: docs/python-client.md
-Formal milestone: lean-categories 018 v5.99
-Leaves milestone: lean-cas-dsl-leaves 097 v5.99
+Formal milestone: lean-categories 018 v5.497
+Leaves milestone: lean-cas-dsl-leaves 097 v5.497
 Requirements: FR-009
 Catalogue items: none, infrastructure
 Proves: one existing research program uses the client for a computation it had implemented itself
@@ -244,14 +257,19 @@ No other computation of that repository moves in this task.
 - The tests of sage-extensions pass at the commit that `docs/python-client.md` names.
 - `grep -c 'sage-extensions' docs/python-client.md` prints a number greater than 0.
 
+# Milestone v5.621: Reproduce a research session and locate each unsatisfied request
+Deliverable: A researcher can reproduce each of the 25 requirements and success criteria and route a session question to the responsible interface.
+Inspect: Run `python3 scripts/research_sessions.py check`, then replay the commands and compare their output with every row of `releases/assessment-v5.md`.
+Acceptance: just test-milestone v5.517
+
 ## T187: Turn research sessions into statements with an owner
 Role: integration
 Agent: weaker
 Budget: 3h
 Prerequisites: T404
 Paths: justfile, docs/research-sessions/**, notebooks/sessions/**, scripts/research_sessions.py, specs/001-categorical-research-language/research.md
-Formal milestone: lean-categories 018 v5.99
-Leaves milestone: lean-cas-dsl-leaves 097 v5.99
+Formal milestone: lean-categories 018 v5.497
+Leaves milestone: lean-cas-dsl-leaves 097 v5.497
 Requirements: FR-001, FR-008, FR-014
 Catalogue items: none, infrastructure
 Proves: a question that a session could not answer becomes a statement for the part that has to answer it
@@ -283,8 +301,8 @@ Agent: frontier
 Budget: 4h
 Prerequisites: T187
 Paths: releases/assessment-v5.md, docs/owner-requirements.md, specs/001-categorical-research-language/spec.md, HISTORY.md
-Formal milestone: lean-categories 018 v5.99
-Leaves milestone: lean-cas-dsl-leaves 097 v5.99
+Formal milestone: lean-categories 018 v5.497
+Leaves milestone: lean-cas-dsl-leaves 097 v5.497
 Requirements: FR-010, FR-012, SC-005
 Catalogue items: none, infrastructure
 Proves: the state of every requirement can be reproduced by a reader
@@ -339,8 +357,8 @@ Agent: weaker
 Budget: 1h
 Prerequisites: T405
 Paths: scripts/milestones/**
-Formal milestone: lean-categories 018 v5.99
-Leaves milestone: lean-cas-dsl-leaves 097 v5.99
+Formal milestone: lean-categories 018 v5.497
+Leaves milestone: lean-cas-dsl-leaves 097 v5.497
 Requirements: FR-010, SC-005
 Catalogue items: none, infrastructure
 Proves: the closing obligations are checked again by one command
@@ -351,10 +369,18 @@ Write `scripts/milestones/v5.517.txt` with the commands `$ lake env lean tests/c
 ### Accept
 - `just test-milestone v5.517` ends with `milestone v5.517 holds`.
 
-# Milestone v5.518: The corrected research statements on surfaces, curves and pairs
-Deliverable: The examples of the research files on surfaces, covers, toric varieties and stable curves are answered as statements about these objects.
-Inspect: `just run tests/research/surfaces/covers.cas tests/research/surfaces/stability-and-pairs.cas`; compare the rows marked "corrected" with the entries of research.md.
-Acceptance: just test-milestone v5.518
+# Milestone v5.518: Compute positivity and sections of a linear system on a surface
+Deliverable: The answer uses the actual surface and point conditions. A K3 example exhibits a nonvanishing higher cohomology group, and the examples distinguish big from nef.
+Inspect: Compare the dimensions of sections for the special and general configurations in the del Pezzo and K3 examples.
+Acceptance: just run tests/research/surfaces/del-pezzo.cas tests/research/surfaces/k3-and-elliptic.cas && just accept
+
+**The corrected research statements on surfaces, curves and pairs**
+
+The examples of the research files on surfaces, covers, toric varieties and stable curves are answered as statements about these objects.
+
+`just run tests/research/surfaces/covers.cas tests/research/surfaces/stability-and-pairs.cas`; compare the rows marked "corrected" with the entries of research.md.
+
+Run `just test-milestone v5.518` for this check.
 
 v4.47 answered the exact part of the corrected statements on surfaces, curves and families: matrices, ideals, lattices and finite groups. The categories of curves, surfaces, toric varieties, stable curves and pairs now exist, and the same examples are asked as statements about these objects. The source is [the entries on geometry](../../001-categorical-research-language/research.md#issue-9-geometry-sources) with their proofs. A row with the word "corrected" is one that the research files had wrong.
 
@@ -370,8 +396,8 @@ Agent: weaker
 Budget: 3.5h
 Prerequisites: T406
 Paths: tests/research/surfaces/del-pezzo.cas, tests/research/surfaces/k3-and-elliptic.cas, tests/expected.tsv, tests/sealed.sha256, tests/SUITE
-Formal milestone: lean-categories 018 v5.480
-Leaves milestone: lean-cas-dsl-leaves 097 v5.480
+Formal milestone: lean-categories 018 v5.497
+Leaves milestone: lean-cas-dsl-leaves 097 v5.497
 Requirements: FR-001, FR-006, FR-010, SC-002
 Catalogue items: none, infrastructure
 Proves: ampleness, sections and invariants of surfaces are fixed
@@ -412,14 +438,44 @@ Items: `algebraic-surfaces.k3`, `.hodge-decomposition`, `.neron-severi`, `.ellip
 - `grep -c '^test ' tests/research/surfaces/del-pezzo.cas tests/research/surfaces/k3-and-elliptic.cas` prints `8` and `9` or greater numbers.
 - `python3 scripts/check_corpus.py` exits with status 0.
 
+## T410: Answer the questions on surfaces and linear systems
+Role: integration
+Agent: weaker
+Budget: 3.5h
+Prerequisites: T407
+Paths: tests/green.txt, lake-manifest.json, leaves.pin, releases/v5.cells
+Formal milestone: lean-categories 018 v5.497
+Leaves milestone: lean-cas-dsl-leaves 097 v5.497
+Requirements: FR-001, FR-004, FR-005, FR-006
+Catalogue items: none, infrastructure
+Proves: positivity and sections are computed from the actual surface and not from a generic formula
+
+### Write
+Run the two files. The formulas for general points hold only under conditions on the points, and the examples are chosen so that these conditions fail or hold visibly: a leaf that uses the generic value for the three collinear points or for the nine points gives a wrong answer. The conditions are checked by the determinants of `tests/research/geometry/points.cas`.
+
+The number of sections of a line bundle on a K3 surface is χ only when the higher cohomology vanishes. For 2H + 3R it does not. The leaf computes sections from the graded module of the line bundle.
+
+"Big" and "nef" are separate: D² = 0 excludes that a nef divisor is big, and says nothing about a divisor that is not nef.
+
+Add the files that pass to `tests/green.txt`.
+
+### Accept
+- `just run tests/research/surfaces/del-pezzo.cas tests/research/surfaces/k3-and-elliptic.cas` prints two `pass` lines.
+- `just accept` ends with `result: CONSISTENT`.
+
+# Milestone v5.622: Distinguish normalization, embedded resolution and surface resolution
+Deliverable: A researcher can recover the relevant resolution maps of a cusp and double points and compute automorphisms of the specified quartic.
+Inspect: Compare the exceptional loci of the three resolutions and verify that the listed automorphisms preserve the quartic.
+Acceptance: just run tests/research/surfaces/curves-and-resolutions.cas tests/research/surfaces/automorphisms.cas && just accept
+
 ## T408: Seal the questions on curves, resolutions and automorphisms
 Role: test
 Agent: weaker
 Budget: 3.5h
 Prerequisites: T407
 Paths: tests/research/surfaces/curves-and-resolutions.cas, tests/research/surfaces/automorphisms.cas, tests/expected.tsv, tests/sealed.sha256, tests/SUITE
-Formal milestone: lean-categories 018 v5.480
-Leaves milestone: lean-cas-dsl-leaves 097 v5.480
+Formal milestone: lean-categories 018 v5.497
+Leaves milestone: lean-cas-dsl-leaves 097 v5.497
 Requirements: FR-001, FR-006, FR-010, SC-002
 Catalogue items: none, infrastructure
 Proves: a curve, its normalization, a surface singularity and an embedded resolution are kept apart
@@ -462,14 +518,42 @@ Items: `algebraic-curves.genus`, `algebraic-curves.plane-curve`, `algebraic-surf
 - `grep -c '^test ' tests/research/surfaces/curves-and-resolutions.cas tests/research/surfaces/automorphisms.cas` prints `12` and `9` or greater numbers.
 - `python3 scripts/check_corpus.py` exits with status 0.
 
+## T411: Answer the questions on curves, resolutions and automorphisms
+Role: integration
+Agent: weaker
+Budget: 3.5h
+Prerequisites: T410, T408
+Paths: tests/green.txt, lake-manifest.json, leaves.pin, releases/v5.cells
+Formal milestone: lean-categories 018 v5.497
+Leaves milestone: lean-cas-dsl-leaves 097 v5.497
+Requirements: FR-001, FR-004, FR-005, FR-006
+Catalogue items: none, infrastructure
+Proves: three different resolutions of the cusp and of double points are three different objects
+
+### Write
+Run the two files. The normalization of a curve, the embedded resolution of a curve in a surface, and the minimal resolution of a surface singularity have different sources, and each answer returns its map. The Betti numbers of a singular curve are those of its space of complex points; they are not computed from the arithmetic genus.
+
+The trace of an automorphism on the second cohomology follows from the Euler number of the fixed points by the fixed point formula: for a K3 surface it is this number minus 2. The three values are −4 + 1 − 2 = −5, 0 − 2 = −2 and 8 − 2 = 6. An automorphism without a structure that it preserves is a different question from an automorphism of the pair of the surface and a line bundle; the first group is infinite for the Fermat quartic, the second has order 1536.
+
+Add the files that pass to `tests/green.txt`.
+
+### Accept
+- `just run tests/research/surfaces/curves-and-resolutions.cas tests/research/surfaces/automorphisms.cas` prints two `pass` lines.
+- `just accept` ends with `result: CONSISTENT`.
+
+# Milestone v5.623: Recover covers and stable pairs with their polarization data
+Deliverable: A reader can reconstruct covers, toric varieties and stable objects with the required choices, then reproduce all surface, curve and pair calculations at the recorded version.
+Inspect: Compare the inputs in the covers, toric and stability examples with their outputs, check the negative controls and replay the full release inventory.
+Acceptance: just test-milestone v5.518
+
 ## T409: Seal the questions on covers, toric varieties, stable curves and pairs
 Role: test
 Agent: weaker
 Budget: 3.5h
 Prerequisites: T408
 Paths: tests/research/surfaces/covers.cas, tests/research/surfaces/toric.cas, tests/research/surfaces/stability-and-pairs.cas, tests/expected.tsv, tests/sealed.sha256, tests/SUITE
-Formal milestone: lean-categories 018 v5.480
-Leaves milestone: lean-cas-dsl-leaves 097 v5.480
+Formal milestone: lean-categories 018 v5.497
+Leaves milestone: lean-cas-dsl-leaves 097 v5.497
 Requirements: FR-001, FR-006, FR-010, SC-002
 Catalogue items: none, infrastructure
 Proves: covers, polarizations and stability are fixed with all the data on which they depend
@@ -523,62 +607,14 @@ Items: `divisors-line-bundles.cyclic-cover`, `algebraic-curves.hurwitz`, `algebr
 - `grep -c '^test ' tests/research/surfaces/covers.cas tests/research/surfaces/toric.cas tests/research/surfaces/stability-and-pairs.cas` prints `11`, `5` and `11` or greater numbers.
 - `python3 scripts/check_corpus.py` exits with status 0.
 
-## T410: Answer the questions on surfaces and linear systems
-Role: integration
-Agent: weaker
-Budget: 3.5h
-Prerequisites: T409
-Paths: tests/green.txt, lake-manifest.json, leaves.pin, releases/v5.cells
-Formal milestone: lean-categories 018 v5.480
-Leaves milestone: lean-cas-dsl-leaves 097 v5.480
-Requirements: FR-001, FR-004, FR-005, FR-006
-Catalogue items: none, infrastructure
-Proves: positivity and sections are computed from the actual surface and not from a generic formula
-
-### Write
-Run the two files. The formulas for general points hold only under conditions on the points, and the examples are chosen so that these conditions fail or hold visibly: a leaf that uses the generic value for the three collinear points or for the nine points gives a wrong answer. The conditions are checked by the determinants of `tests/research/geometry/points.cas`.
-
-The number of sections of a line bundle on a K3 surface is χ only when the higher cohomology vanishes. For 2H + 3R it does not. The leaf computes sections from the graded module of the line bundle.
-
-"Big" and "nef" are separate: D² = 0 excludes that a nef divisor is big, and says nothing about a divisor that is not nef.
-
-Add the files that pass to `tests/green.txt`.
-
-### Accept
-- `just run tests/research/surfaces/del-pezzo.cas tests/research/surfaces/k3-and-elliptic.cas` prints two `pass` lines.
-- `just accept` ends with `result: CONSISTENT`.
-
-## T411: Answer the questions on curves, resolutions and automorphisms
-Role: integration
-Agent: weaker
-Budget: 3.5h
-Prerequisites: T410
-Paths: tests/green.txt, lake-manifest.json, leaves.pin, releases/v5.cells
-Formal milestone: lean-categories 018 v5.480
-Leaves milestone: lean-cas-dsl-leaves 097 v5.480
-Requirements: FR-001, FR-004, FR-005, FR-006
-Catalogue items: none, infrastructure
-Proves: three different resolutions of the cusp and of double points are three different objects
-
-### Write
-Run the two files. The normalization of a curve, the embedded resolution of a curve in a surface, and the minimal resolution of a surface singularity have different sources, and each answer returns its map. The Betti numbers of a singular curve are those of its space of complex points; they are not computed from the arithmetic genus.
-
-The trace of an automorphism on the second cohomology follows from the Euler number of the fixed points by the fixed point formula: for a K3 surface it is this number minus 2. The three values are −4 + 1 − 2 = −5, 0 − 2 = −2 and 8 − 2 = 6. An automorphism without a structure that it preserves is a different question from an automorphism of the pair of the surface and a line bundle; the first group is infinite for the Fermat quartic, the second has order 1536.
-
-Add the files that pass to `tests/green.txt`.
-
-### Accept
-- `just run tests/research/surfaces/curves-and-resolutions.cas tests/research/surfaces/automorphisms.cas` prints two `pass` lines.
-- `just accept` ends with `result: CONSISTENT`.
-
 ## T412: Answer the questions on covers, toric varieties and stability
 Role: integration
 Agent: weaker
 Budget: 3.5h
-Prerequisites: T411
+Prerequisites: T411, T409
 Paths: tests/green.txt, lake-manifest.json, leaves.pin, releases/v5.cells
-Formal milestone: lean-categories 018 v5.480
-Leaves milestone: lean-cas-dsl-leaves 097 v5.480
+Formal milestone: lean-categories 018 v5.497
+Leaves milestone: lean-cas-dsl-leaves 097 v5.497
 Requirements: FR-001, FR-004, FR-005, FR-006
 Catalogue items: none, infrastructure
 Proves: a cover, a polytope and a stable object are determined only with their additional data
@@ -602,8 +638,8 @@ Agent: weaker
 Budget: 1h
 Prerequisites: T412
 Paths: scripts/milestones/**
-Formal milestone: lean-categories 018 v5.480
-Leaves milestone: lean-cas-dsl-leaves 097 v5.480
+Formal milestone: lean-categories 018 v5.497
+Leaves milestone: lean-cas-dsl-leaves 097 v5.497
 Requirements: FR-008, SC-002
 Catalogue items: none, infrastructure
 Proves: the milestone is checked again by one command

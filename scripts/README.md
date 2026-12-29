@@ -51,16 +51,37 @@ The workflow owns preparation, builds, and the commit and milestone checks.
   the companion repositories too; without it they are counted as not checked.
   `--self-test` runs the negative controls.
 - `check_plan.py`: parses the task documents of all repositories of the plan and
-  checks sizes, budgets, prerequisites and named milestones across them. The
-  table `VERSION_HOURS` has the fixed total budget of a version. The
-  options are in the head of the file; its tests are `test_check_plan.py`.
-- `plan_versions.py` and `plan_records.py`: generate the plan. `plan_versions.py
-  generate` derives the records of versions 2 to 5 from the catalogue of
+  checks sizes, budgets, prerequisites and named milestones across them. Totals by
+  repository and version estimate planned hours. For each versioned construction
+  one formalization must reach all the items it needs, including the inputs
+  named in a derived definition. The first matching allocation rule and a
+  version 1 proof together identify a construction already delivered there.
+  A correction may use that construction before its later generalization.
+  A cycle requires a correction to the catalogue.
+  Each backend pin must match
+  its feature’s `sealed-inputs.tsv` and the corresponding CAS test delivery.
+  See `test_check_plan.py` for the focused cases.
+- `plan_versions.py` and `plan_records.py` generate the plan. Start with the
+  result a reader can inspect and the example or proof that establishes it.
+  Record the ordered outcomes of versions 2 to 5 in `plan/outcomes.tsv`.
+  Write the contributing milestones, units and tasks in each feature's
+  `plan.json`. Each row of `plan/deliveries.tsv` identifies a repository,
+  feature, delivery, outcome, ordered task IDs and sorted catalogue item IDs.
+  `plan/issues.tsv` identifies the companion plans.
+  Run `plan_versions.py generate --repos .. --out DIR` with a fresh directory.
+  The generator reads Git evidence for completion, renders the task lists,
+  matches backend items to sealed tests and builds `plan/milestones.tsv`.
+  Review the results against the worked examples before updating the files.
+  `plan_versions.py check --repos ..` checks the dependencies, bindings,
+  roadmap and every generated file against the working repositories.
+  For a new plan without approved outcomes, the bootstrap writer derives the
+  records of versions 2 to 5 from the catalogue of
   lean-categories and `plan/allocation-rules.tsv`; `plan/surface-names.tsv`
   gives the name that a user writes where it differs from the item, and
   `plan/value-forms.tsv` lists the derived items whose input or output needs a
   form of its own in the contract. The command `plan_versions.py
-  render` writes the task documents from the records. The tests are
+  render` writes a repository's task documents from its structured plans
+  and checks existing evidence before writing. The tests are
   `test_plan_versions.py`.
 - `sage_inventory_consolidate.py`: builds the T190 (#20) Sage functionality
   inventory in `data/sage-functionality/` by consolidating the existing

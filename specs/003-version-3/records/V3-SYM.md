@@ -1,7 +1,15 @@
-# Milestone v3.112: Infinite sets given by formulas, and metric spaces
-Deliverable: statements about infinite subsets of ℕ and ℤ, their Boolean operations, progressions, and finite metric spaces with exact distances run in the language.
-Inspect: run `just run tests/fixed/006-subobjects-sets/multiples.cas tests/fixed/083-metric-spaces/path-of-three-points.cas`; both files pass; change 12 to 24 in a copy of the first and see the outcome `false`.
-Acceptance: just test-milestone v3.112
+# Milestone v3.112: Compute with infinite subsets given by formulas
+Deliverable: A reader can enumerate progressions and powers and decide inclusions and Boolean operations on predicates over an infinite set.
+Inspect: Run the enumeration and inclusion examples, compare the predicate proofs with the actual maps and check the distinction between a finite subset and its ambient Boolean algebra.
+Acceptance: just run tests/fixed/046-enumerated-sets/progressions.cas tests/category-versions/object-discovery.cas && just accept
+
+**Infinite sets given by formulas, and metric spaces**
+
+statements about infinite subsets of ℕ and ℤ, their Boolean operations, progressions, and finite metric spaces with exact distances run in the language.
+
+Run `just run tests/fixed/006-subobjects-sets/multiples.cas tests/fixed/083-metric-spaces/path-of-three-points.cas`; both files pass; change 12 to 24 in a copy of the first and see the outcome `false`.
+
+Run `just test-milestone v3.112` for this check.
 
 The original corpus asks questions whose answers are exact symbolic objects: roots, factorizations, primality, primitives, power series and infinite sets that are given by a predicate. The categories are delivered by the generated tasks of the earlier milestones; this scope runs the statements on them. No task changes `CasElaborator/`.
 
@@ -13,10 +21,10 @@ An answer of these tasks is a mathematical object and not a printed form. A fact
 Role: test
 Agent: weaker
 Budget: 4h
-Prerequisites: v3.94, lean-categories 001 v3.2
+Prerequisites: T30589, lean-categories 001 T633
 Paths: tests/fixed/**, tests/checked/Symbolic.lean, tests/expected.tsv, tests/sealed.sha256, tests/SUITE
-Formal milestone: lean-categories 016 v3.94
-Leaves milestone: lean-cas-dsl-leaves 095 v3.94
+Formal milestone: lean-categories 016 v3.262
+Leaves milestone: lean-cas-dsl-leaves 095 v3.262
 Requirements: FR-001, FR-010, SC-003
 Catalogue items: none, infrastructure
 Proves: exact answers are independent of the program that finds them
@@ -221,8 +229,8 @@ Agent: weaker
 Budget: 2h
 Prerequisites: T247
 Paths: lake-manifest.json, lakefile.lean, leaves.pin, tests/green.txt, releases/v3.cells
-Formal milestone: lean-categories 016 v3.94
-Leaves milestone: lean-cas-dsl-leaves 095 v3.94
+Formal milestone: lean-categories 016 v3.262
+Leaves milestone: lean-cas-dsl-leaves 095 v3.262
 Requirements: FR-001, FR-004, FR-005, FR-006, FR-009
 Catalogue items: none, infrastructure
 Proves: a singleton has one enumeration, and a power is enumerated from the chosen enumeration of its factor
@@ -243,8 +251,8 @@ Agent: weaker
 Budget: 1.5h
 Prerequisites: T247
 Paths: lake-manifest.json, lakefile.lean, leaves.pin, tests/green.txt, releases/v3.cells
-Formal milestone: lean-categories 016 v3.94
-Leaves milestone: lean-cas-dsl-leaves 095 v3.94
+Formal milestone: lean-categories 016 v3.262
+Leaves milestone: lean-cas-dsl-leaves 095 v3.262
 Requirements: FR-001, FR-004, FR-005, FR-006, FR-009
 Catalogue items: none, infrastructure
 Proves: membership in an infinite set is a computation on the predicate
@@ -264,8 +272,8 @@ Agent: weaker
 Budget: 1.5h
 Prerequisites: T095
 Paths: lake-manifest.json, lakefile.lean, leaves.pin, tests/green.txt, releases/v3.cells
-Formal milestone: lean-categories 016 v3.94
-Leaves milestone: lean-cas-dsl-leaves 095 v3.94
+Formal milestone: lean-categories 016 v3.262
+Leaves milestone: lean-cas-dsl-leaves 095 v3.262
 Requirements: FR-001, FR-004, FR-005, FR-006, FR-009
 Catalogue items: none, infrastructure
 Proves: an inclusion of infinite sets is decided from their predicates, not from samples
@@ -285,8 +293,8 @@ Agent: weaker
 Budget: 2h
 Prerequisites: T096
 Paths: lake-manifest.json, lakefile.lean, leaves.pin, tests/green.txt, releases/v3.cells
-Formal milestone: lean-categories 016 v3.94
-Leaves milestone: lean-cas-dsl-leaves 095 v3.94
+Formal milestone: lean-categories 016 v3.262
+Leaves milestone: lean-cas-dsl-leaves 095 v3.262
 Requirements: FR-001, FR-004, FR-005, FR-006, FR-009
 Catalogue items: none, infrastructure
 Proves: images, intersections and unions of infinite subsets keep their inclusion maps
@@ -306,8 +314,8 @@ Agent: weaker
 Budget: 1.5h
 Prerequisites: T094
 Paths: lake-manifest.json, lakefile.lean, leaves.pin, tests/green.txt, releases/v3.cells
-Formal milestone: lean-categories 016 v3.94
-Leaves milestone: lean-cas-dsl-leaves 095 v3.94
+Formal milestone: lean-categories 016 v3.262
+Leaves milestone: lean-cas-dsl-leaves 095 v3.262
 Requirements: FR-001, FR-004, FR-005, FR-006, FR-009
 Catalogue items: none, infrastructure
 Proves: two injective maps with one image are related by a unique isomorphism over the ambient set
@@ -327,8 +335,8 @@ Agent: weaker
 Budget: 2h
 Prerequisites: T081
 Paths: lake-manifest.json, lakefile.lean, leaves.pin, tests/green.txt, releases/v3.cells
-Formal milestone: lean-categories 016 v3.94
-Leaves milestone: lean-cas-dsl-leaves 095 v3.94
+Formal milestone: lean-categories 016 v3.262
+Leaves milestone: lean-cas-dsl-leaves 095 v3.262
 Requirements: FR-001, FR-004, FR-005, FR-006, FR-009
 Catalogue items: none, infrastructure
 Proves: a finite subset of an infinite set does not make its Boolean algebra finite
@@ -342,14 +350,19 @@ Append the rows of the named files to `tests/green.txt`, and the pairs of obliga
 - `just run tests/fixed/007-boolean-algebras/progressions.cas tests/spike/finite-sets.cas tests/spike/functions.cas` prints three `pass` lines.
 - `just accept` ends with `result: CONSISTENT`.
 
+# Milestone v3.300: Check distances and recognize nonexpansive maps
+Deliverable: The same finite set with different metrics can have one topology. The examples distinguish a nonexpansive map from a merely continuous one.
+Inspect: Run the three-point path in `tests/fixed/083-metric-spaces/path-of-three-points.cas` and compare the distances before and after the map. Recheck all symbolic controls.
+Acceptance: just test-milestone v3.112
+
 ## T151: Qualify metric spaces with nonexpansive maps
 Role: integration
 Agent: weaker
 Budget: 3h
-Prerequisites: T247, v3.85
+Prerequisites: T247, T30544
 Paths: lake-manifest.json, lakefile.lean, leaves.pin, tests/green.txt, releases/v3.cells
-Formal milestone: lean-categories 016 v3.94
-Leaves milestone: lean-cas-dsl-leaves 095 v3.94
+Formal milestone: lean-categories 016 v3.262
+Leaves milestone: lean-cas-dsl-leaves 095 v3.262
 Requirements: FR-001, FR-004, FR-005, FR-006, FR-009
 Catalogue items: none, infrastructure
 Proves: a metric is data of the object, and its topology forgets part of it
@@ -379,8 +392,8 @@ Agent: weaker
 Budget: 1h
 Prerequisites: T082, T076, T151
 Paths: scripts/milestones/**, README.md
-Formal milestone: lean-categories 016 v3.94
-Leaves milestone: lean-cas-dsl-leaves 095 v3.94
+Formal milestone: lean-categories 016 v3.262
+Leaves milestone: lean-cas-dsl-leaves 095 v3.262
 Requirements: FR-010, SC-003
 Catalogue items: none, infrastructure
 Proves: the milestone is one command
@@ -391,10 +404,18 @@ Write `scripts/milestones/v3.112.txt`. For each file it contains the command `$ 
 ### Accept
 - `just test-milestone v3.112` ends with `milestone v3.112 holds`.
 
-# Milestone v3.113: Exact roots, factorizations, primitives and power series
-Deliverable: statements that recover exact radicals, roots, factorizations, primitives, Taylor coefficients and infinite formal sums run in the language.
-Inspect: run `just run tests/fixed/022-commutative-rings/one-polynomial-over-four-rings.cas tests/fixed/020-rings/geometric-series.cas`; both files pass; run `just run tests/fixed/001-sets/refused/constant-geometric-series.cas` and see `refused invalid`.
-Acceptance: just test-milestone v3.113
+# Milestone v3.113: Compute roots over different rings and bound their approximations
+Deliverable: A reader can compare roots and factorizations of one polynomial across rings, then request a certified approximation to an exact radical.
+Inspect: Compare the exact answer with the reported bound and compare all four coefficient rings.
+Acceptance: just run tests/fixed/023-fields/radicals.cas tests/fixed/022-commutative-rings/one-polynomial-over-four-rings.cas && just accept
+
+**Exact roots, factorizations, primitives and power series**
+
+statements that recover exact radicals, roots, factorizations, primitives, Taylor coefficients and infinite formal sums run in the language.
+
+Run `just run tests/fixed/022-commutative-rings/one-polynomial-over-four-rings.cas tests/fixed/020-rings/geometric-series.cas`; both files pass; run `just run tests/fixed/001-sets/refused/constant-geometric-series.cas` and see `refused invalid`.
+
+Run `just test-milestone v3.113` for this check.
 
 The rule on gaps and on wrong answers of milestone v3.112 applies here as well.
 
@@ -402,10 +423,10 @@ The rule on gaps and on wrong answers of milestone v3.112 applies here as well.
 Role: integration
 Agent: weaker
 Budget: 2.5h
-Prerequisites: T362, v3.42
+Prerequisites: T362, T30258
 Paths: lake-manifest.json, lakefile.lean, leaves.pin, tests/green.txt, releases/v3.cells
-Formal milestone: lean-categories 016 v3.94
-Leaves milestone: lean-cas-dsl-leaves 095 v3.94
+Formal milestone: lean-categories 016 v3.262
+Leaves milestone: lean-cas-dsl-leaves 095 v3.262
 Requirements: FR-001, FR-004, FR-005, FR-006, FR-009
 Catalogue items: none, infrastructure
 Proves: a real number stays exact, and an approximation is a separate object with a proved bound
@@ -429,8 +450,8 @@ Agent: weaker
 Budget: 3h
 Prerequisites: T083
 Paths: lake-manifest.json, lakefile.lean, leaves.pin, tests/green.txt, releases/v3.cells
-Formal milestone: lean-categories 016 v3.94
-Leaves milestone: lean-cas-dsl-leaves 095 v3.94
+Formal milestone: lean-categories 016 v3.262
+Leaves milestone: lean-cas-dsl-leaves 095 v3.262
 Requirements: FR-001, FR-004, FR-005, FR-006, FR-009
 Catalogue items: none, infrastructure
 Proves: the same polynomial has different roots and factors over different rings
@@ -444,14 +465,19 @@ Append the rows of the named files to `tests/green.txt`, and the pairs of obliga
 - `just run tests/fixed/022-commutative-rings/one-polynomial-over-four-rings.cas tests/spike/polynomials.cas` prints two `pass` lines.
 - `just accept` ends with `result: CONSISTENT`.
 
+# Milestone v3.301: Recognize a coset independently of its representative and basis
+Deliverable: A reader can describe all primitives of a differential as a coset, and test equality of the submodules given by two bases.
+Inspect: Compare two choices of primitive and two generating sets for the same submodule in the checked examples.
+Acceptance: just run tests/fixed/049-module-points/primitives.cas tests/fixed/029-core-subobjects-modules-r/two-bases.cas && just accept
+
 ## T086: Qualify cosets of primitives
 Role: integration
 Agent: weaker
 Budget: 2h
 Prerequisites: T077
 Paths: lake-manifest.json, lakefile.lean, leaves.pin, tests/green.txt, releases/v3.cells
-Formal milestone: lean-categories 016 v3.94
-Leaves milestone: lean-cas-dsl-leaves 095 v3.94
+Formal milestone: lean-categories 016 v3.262
+Leaves milestone: lean-cas-dsl-leaves 095 v3.262
 Requirements: FR-001, FR-004, FR-005, FR-006, FR-009
 Catalogue items: none, infrastructure
 Proves: an indefinite integral is a coset, not one function
@@ -471,8 +497,8 @@ Agent: weaker
 Budget: 1.5h
 Prerequisites: T086
 Paths: lake-manifest.json, lakefile.lean, leaves.pin, tests/green.txt, releases/v3.cells
-Formal milestone: lean-categories 016 v3.94
-Leaves milestone: lean-cas-dsl-leaves 095 v3.94
+Formal milestone: lean-categories 016 v3.262
+Leaves milestone: lean-cas-dsl-leaves 095 v3.262
 Requirements: FR-001, FR-004, FR-005, FR-006, FR-009
 Catalogue items: none, infrastructure
 Proves: a submodule does not depend on the vectors that present it
@@ -486,14 +512,19 @@ Append the rows of the named files to `tests/green.txt`, and the pairs of obliga
 - `just run tests/fixed/029-core-subobjects-modules-r/two-bases.cas tests/spike/linear-algebra.cas` prints two `pass` lines.
 - `just accept` ends with `result: CONSISTENT`.
 
+# Milestone v3.302: Distinguish formal coefficients from convergence of a series
+Deliverable: The language computes coefficients of a formal power series and separately accepts a sum only with the required summability evidence.
+Inspect: Run `tests/fixed/020-rings/geometric-series.cas` and `tests/fixed/001-sets/families-of-series.cas`. Compare a formal coefficient with the result of a justified limit and repeat the factorization controls.
+Acceptance: just test-milestone v3.113
+
 ## T050: Qualify power series rings and the factorization of integers
 Role: integration
 Agent: weaker
 Budget: 2.5h
 Prerequisites: T080
 Paths: lake-manifest.json, lakefile.lean, leaves.pin, tests/green.txt, releases/v3.cells
-Formal milestone: lean-categories 016 v3.94
-Leaves milestone: lean-cas-dsl-leaves 095 v3.94
+Formal milestone: lean-categories 016 v3.262
+Leaves milestone: lean-cas-dsl-leaves 095 v3.262
 Requirements: FR-001, FR-004, FR-005, FR-006, FR-009
 Catalogue items: none, infrastructure
 Proves: an infinite formal sum is a ring element with computable coefficients
@@ -513,8 +544,8 @@ Agent: weaker
 Budget: 2.5h
 Prerequisites: T050
 Paths: lake-manifest.json, lakefile.lean, leaves.pin, tests/green.txt, releases/v3.cells
-Formal milestone: lean-categories 016 v3.94
-Leaves milestone: lean-cas-dsl-leaves 095 v3.94
+Formal milestone: lean-categories 016 v3.262
+Leaves milestone: lean-cas-dsl-leaves 095 v3.262
 Requirements: FR-001, FR-004, FR-005, FR-006, FR-009
 Catalogue items: none, infrastructure
 Proves: a sum is formed only for a family that is proved summable
@@ -537,8 +568,8 @@ Agent: weaker
 Budget: 1h
 Prerequisites: T051
 Paths: scripts/milestones/**, README.md
-Formal milestone: lean-categories 016 v3.94
-Leaves milestone: lean-cas-dsl-leaves 095 v3.94
+Formal milestone: lean-categories 016 v3.262
+Leaves milestone: lean-cas-dsl-leaves 095 v3.262
 Requirements: FR-010, SC-003
 Catalogue items: none, infrastructure
 Proves: the milestone is one command

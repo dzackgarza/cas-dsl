@@ -290,7 +290,7 @@ Status: adopted
 
 Status: adopted
 
-**A12. Drift.** Version one has a total budget in addition to the limits on each item, so added work displaces other work to a later version. A milestone that finishes on budget without proving its claim counts as stalled. The riskiest claims come first: transport on a real example, a 2-cell between two routes, and a leaf written from the contract alone.
+**A12. Drift.** Project and version totals forecast effort over the full planning horizon. Apply time limits to individual tasks and milestones. A milestone that finishes on budget without proving its claim counts as stalled. The riskiest claims come first: transport on a real example, a 2-cell between two routes, and a leaf written from the contract alone.
 
 Status: adopted
 

@@ -17,12 +17,14 @@ from __future__ import annotations
 
 import argparse
 import collections
+import fnmatch
 import json
 import re
 import subprocess
 import sys
 import tempfile
 from dataclasses import dataclass, field
+from graphlib import TopologicalSorter
 from pathlib import Path
 
 OWNER = "dzackgarza"
@@ -30,6 +32,10 @@ START = "<!-- itree-task-document:v1:start -->\n"
 END = "<!-- itree-task-document:v1:end -->"
 TASK_ID = r"T[0-9]+[a-z]?"
 TITLE = re.compile(rf"# Tasks for \[(?P<name>[^\n]+)\]\(https://github\.com/{OWNER}/(?P<repo>[^/\s]+)/issues/(?P<issue>\d+)\)")
+RENDERED_TITLE = re.compile(
+    rf"# (?:Tasks for )?(?P<name>.+) \[{OWNER}/(?P<repo>[^/\s#]+)#(?P<issue>\d+)\]"
+    rf"\(https://github\.com/{OWNER}/(?P=repo)/issues/(?P=issue)\)"
+)
 FIRST = re.compile(rf"^- \[(?P<state>[ x])\] (?P<visible>{TASK_ID}) id = (?P<raw>[^\r\n]+)\n$")
 MEMBER = re.compile(r"^    (?P<name>[a-z]+) = (?P<raw>[^\r\n]+)\n$")
 MEMBERS = ("order", "prerequisites", "requirements", "evidence", "goals", "description", "acceptance")
@@ -44,13 +50,13 @@ FLOW = Path("spec-kit/workflows/formal/.lake/build/bin/flow")
 EVIDENCE_KINDS = ("issue_comment", "commit", "pull_request", "documented_test")
 UNIT_HOURS = 4
 MILESTONE_HOURS = 48
-VERSION_HOURS = {1: 707}
 PLAN_FEATURES = {"ai": {"050"}, "ai-review-ci": {"005"}}
 PLACEHOLDER_ISSUE = 90000
 PLANNING_VERBS = {"decide", "plan", "specify", "investigate", "design", "explore", "research"}
 ORIGINAL_TASKS = {f"T{n:03d}" for n in range(1, 194)} - {"T152"}
 ROLES = ("formalization", "test", "contract", "leaf")
-EXEMPTIONS = "specs/001-categorical-research-language/plan/test-exemptions.tsv"
+PLAN = "specs/001-categorical-research-language/plan"
+EXEMPTIONS = f"{PLAN}/test-exemptions.tsv"
 REGISTER = "docs/owner-requirements.md"
 FIRST_FEATURE = "001-categorical-research-language"
 PIN_FILES = {"lakefile.lean", "lakefile.toml", "lake-manifest.json", "leaves.pin", "contract.pin"}
@@ -178,13 +184,14 @@ def parse_document(text: str, repo: str, feature: str) -> Document:
     if text.count(START) != 1 or text.count(END) != 1 or text.index(END) < text.index(START):
         document.errors.append("expected exactly one v1 document wrapper")
         return document
-    title = TITLE.fullmatch(text.split("\n", 1)[0])
+    first_line = text.split("\n", 1)[0]
+    title = TITLE.fullmatch(first_line) or RENDERED_TITLE.fullmatch(first_line)
     if title:
         document.issue, document.name = int(title["issue"]), title["name"]
         if title["repo"] != repo:
             document.errors.append(f"the title links to an issue of {title['repo']}")
     else:
-        document.errors.append("the first line is not `# Tasks for [name](issue URL)`")
+        document.errors.append("the first line needs a title and a consistent issue link")
 
     lines = text[text.index(START) + len(START):text.index(END)].splitlines(keepends=True)
     milestone = unit = ""
@@ -328,6 +335,80 @@ def is_native(item: dict[str, str]) -> bool:
     return item.get("origin", "").startswith("native")
 
 
+def catalogue_needs(items: dict[str, dict[str, str]]) -> dict[str, list[str]]:
+    """Derived constructions also depend on the items named by their definition."""
+    needs = {}
+    for identifier, item in items.items():
+        text = item.get("needs", "")
+        if not is_native(item):
+            text += " " + item.get("origin", "")
+        named = [word.strip(".,;()`") for word in text.replace(",", " ").split()]
+        needs[identifier] = [word for word in dict.fromkeys(named) if word in items]
+    return needs
+
+
+def allocation_rules(path: Path) -> list[tuple[str, str]]:
+    rules = []
+    for i, row in enumerate(path.read_text(encoding="utf-8").splitlines()[1:], start=2):
+        if row.strip():
+            fields = row.split("\t")
+            if len(fields) != 2 or not all(fields):
+                raise SystemExit(f"{path.name}:{i}: expected an item pattern and a scope")
+            rules.append((fields[0], fields[1]))
+    return rules
+
+
+def catalogue_scope(identifier: str, category: str, rules: list[tuple[str, str]]) -> str:
+    """The first matching item rule also applies to the slug of an unnumbered category."""
+    numbered = re.match(r"\d{3}-", category)
+    for pattern, target in rules:
+        if pattern.startswith("group:"):
+            continue
+        if fnmatch.fnmatchcase(identifier, pattern) or (not numbered and fnmatch.fnmatchcase(category + ".x", pattern)):
+            return target
+    return ""
+
+
+def catalogue_dependencies(items: dict[str, dict[str, str]], tasks: dict[tuple, Task], work: dict,
+                           rules: list[tuple[str, str]]) -> list[str]:
+    """One formalization of the general result must obtain all of its inputs together.
+
+    Earlier special cases can use narrower hypotheses. A provider may be part of
+    the same task, an earlier version or a transitive prerequisite.
+    """
+    needs = catalogue_needs(items)
+    if cycle := find_cycle(needs):
+        return ["catalogue cycle: " + " -> ".join(cycle)]
+    bit = {name: 1 << i for i, name in enumerate(items)}
+    proofs = collections.defaultdict(list)
+    prior = set()
+    available = {}
+    for key in TopologicalSorter(work).static_order():
+        mask = 0
+        for provider in work.get(key, ()):
+            mask |= available[provider]
+        if key in tasks:
+            task = tasks[key]
+            role, listed = role_and_items(task.description)
+            if role == "formalization":
+                for name in listed:
+                    mask |= bit.get(name, 0)
+                    if task.milestone.startswith("v1."):
+                        prior.add(name)
+                    if name in items and "-version-" in task.feature:
+                        proofs[name].append(key)
+        available[key] = mask
+    findings = []
+    for name, keys in proofs.items():
+        if name in prior and catalogue_scope(name, items[name]["category"], rules).startswith("v1."):
+            continue
+        required = sum(bit[d] for d in needs[name])
+        if all(available[key] & required != required for key in keys):
+            missing = [d for d in needs[name] if any(not available[key] & bit[d] for key in keys)]
+            findings.append(f"catalogue {name}: no formalization reaches the required {', '.join(missing)}")
+    return findings
+
+
 def is_computable(item: dict[str, str]) -> bool:
     return not item.get("compute", "").lower().startswith("not computable")
 
@@ -409,18 +490,85 @@ def requirement_ids(text: str) -> set[str]:
     return set(re.findall(r"(?<![\w-])(?:[A-Z]{1,4}-?\d+[a-z]?)(?![\w-])", text))
 
 
-def load(repos: dict[str, Path]) -> list[Document]:
+def load(repos: dict[str, Path], outputs: dict[tuple[str, str], str] | None = None) -> list[Document]:
+    outputs = outputs or {}
     documents = []
     for repo, root in repos.items():
-        for path in sorted(root.glob("specs/*/tasks.md")):
-            documents.append(parse_document(path.read_text(encoding="utf-8"), repo, path.parent.name))
+        paths = {str(p.relative_to(root)) for p in root.glob("specs/*/tasks.md")}
+        paths.update(path for owner, path in outputs if owner == repo and path.endswith("/tasks.md"))
+        for path in sorted(paths):
+            text = outputs.get((repo, path))
+            if text is None:
+                text = (root / path).read_text(encoding="utf-8")
+            documents.append(parse_document(text, repo, Path(path).parent.name))
     return documents
 
 
-def check(repos: dict[str, Path], catalogue: Path | None) -> tuple[list[str], list[Document], list[str]]:
+def sealed_pairs(pin: Task, issue: int) -> list[tuple[str, str]]:
+    marker = f"Required test commits from {OWNER}/cas-dsl#{issue}: "
+    _, _, declarations = pin.description.partition(marker)
+    return re.findall(rf"({TASK_ID}) uses ({TASK_ID}(?:, {TASK_ID})*)", declarations)
+
+
+def sealed_input_findings(root: Path, leaves: Document, cas: dict[int, Document],
+                          held: dict | None = None, table: str | None = None) -> list[str]:
+    """Check declared held inputs separately from published prerequisites."""
+    path = root / "specs" / leaves.feature / "sealed-inputs.tsv"
+    guard = f"{OWNER}/lean-cas-dsl-leaves#10:T611"
+    pins = [t for t in leaves.tasks if guard in t.prerequisites
+            or "Required test commits from " in t.description]
+    if table is None:
+        if not pins and not path.exists():
+            return []
+        if not path.is_file():
+            return [f"{path}: missing held inputs"]
+        table = path.read_text(encoding="utf-8")
+    lines = table.splitlines()
+    if lines[:1] != ["delivery\tpin\tbackend\tcas_issue\tsealed_task\tcas_delivery"]:
+        return [f"{path}: wrong held input columns"]
+    expected = set()
+    backends = {t.id: t for t in leaves.tasks}
+    binding = {t.id: t.prerequisites for t in leaves.tasks}
+    sources = {(i, t.id): t for i, doc in cas.items() for t in doc.tasks}
+    for pin in pins:
+        issue = re.search(rf"Required test commits from {OWNER}/cas-dsl#([0-9]+): ", pin.description)
+        if not issue:
+            return [f"{path}: {pin.id} has no sealed input declaration"]
+        pairs = sealed_pairs(pin, int(issue[1]))
+        if not pairs:
+            return [f"{path}: {pin.id} has no backend bindings"]
+        downstream = reaches(binding, lambda identifier, target=pin.id: identifier == target)
+        for backend, tests in pairs:
+            task = backends.get(backend)
+            if not task or task.milestone != pin.milestone or backend not in downstream:
+                return [f"{path}: {backend} must wait for {pin.id} in {pin.milestone}"]
+            for test in tests.split(", "):
+                edge = (pin.milestone, pin.id, backend, issue[1], test)
+                if edge in expected:
+                    return [f"{path}: repeated declaration {edge}"]
+                expected.add(edge)
+                source = sources.get((int(issue[1]), test))
+                if source and held is not None:
+                    held.setdefault(pin.key, set()).add(source.key)
+    for line in lines[1:]:
+        fields = line.split("\t")
+        if len(fields) != 6 or tuple(fields[:5]) not in expected:
+            return [f"{path}: unexpected or repeated binding {line!r}"]
+        expected.remove(tuple(fields[:5]))
+        _, _, _, issue_id, test, delivery = fields
+        if cas:
+            source = sources.get((int(issue_id), test))
+            if not source or source.milestone != delivery or "Role: test." not in source.description:
+                return [f"{path}: expected sealed test {test} in cas-dsl#{issue_id} {delivery}"]
+    return [f"{path}: missing binding {min(expected)}"] if expected else []
+
+
+def check(repos: dict[str, Path], catalogue: Path | None, outputs: dict[tuple[str, str], str] | None = None,
+          plan: Path | None = None
+          ) -> tuple[list[str], list[Document], list[str]]:
     findings: list[str] = []
     notes: list[str] = []
-    documents = load(repos)
+    documents = load(repos, outputs)
     legacy = [document for document in documents if not document.wrapped]
     documents = [document for document in documents if document.wrapped]
     if legacy:
@@ -441,6 +589,39 @@ def check(repos: dict[str, Path], catalogue: Path | None) -> tuple[list[str], li
             findings.append(f"{document.repo} {document.feature} and {other.feature} link to the same issue {document.issue}")
         by_issue[document.repo, document.issue] = document
 
+    held: dict[tuple, set] = {}
+    cas = {doc.issue: doc for doc in documents if doc.repo == "cas-dsl"}
+    for doc in documents:
+        if doc.repo == "lean-cas-dsl-leaves":
+            table = (outputs or {}).get((doc.repo, f"specs/{doc.feature}/sealed-inputs.tsv"))
+            findings.extend(sealed_input_findings(repos[doc.repo], doc, cas, held, table))
+
+    for doc in documents:
+        if doc.repo != "lean-cas-dsl-leaf-contracts":
+            continue
+        for task in doc.tasks:
+            inputs = re.search(r"verifies the held commits for ([^.]+)\.", task.description)
+            if inputs:
+                for name in inputs[1].split(" and "):
+                    entry = re.fullmatch(r"([\w-]+) (\d{3}) (T\d+)", name)
+                    if entry and entry[1] not in repos:
+                        notes.append(f"{doc.feature} {task.id}: held commit {name} outside the supplied repositories")
+                        continue
+                    matches = [t for d in documents if entry and d.repo == entry[1] and d.feature.startswith(entry[2] + "-")
+                               for t in d.tasks if t.id == entry[3]]
+                    if len(matches) != 1:
+                        findings.append(f"{doc.feature} {task.id}: expected one held commit {name}")
+                    else:
+                        held.setdefault(task.key, set()).add(matches[0].key)
+            guard = re.search(r"verifies CAS (\d+) (T\d+) on the held suite-[\d.]+ tag for (v\d+\.\d+[a-z]?)", task.description)
+            if guard and cas:
+                matches = [t for d in cas.values() if d.feature.startswith(guard[1] + "-")
+                           for t in d.tasks if t.id == guard[2] and t.milestone == guard[3]
+                           and role_and_items(t.description)[0] == "test"]
+                if len(matches) != 1:
+                    findings.append(f"{doc.feature} {task.id}: expected independent test {guard[2]} in {guard[3]}")
+                else:
+                    held.setdefault(task.key, set()).add(matches[0].key)
     tasks = {task.key: task for document in documents for task in document.tasks}
     position = {task.key: index for document in documents for index, task in enumerate(document.tasks)}
     needs: dict[tuple, list[tuple]] = {}
@@ -470,8 +651,10 @@ def check(repos: dict[str, Path], catalogue: Path | None) -> tuple[list[str], li
             needs[task.key].append(key)
     for name, count in unknown_repositories.items():
         notes.append(f"{count} prerequisites in {name}, which was not given with --repo")
-    if cycle := find_cycle(needs):
-        findings.append("task cycle: " + " -> ".join(f"{r} {f[:3]} {t}" for r, f, t in cycle))
+    work = {key: providers + sorted(held.get(key, ())) for key, providers in needs.items()}
+    task_cycle = find_cycle(work)
+    if task_cycle:
+        findings.append("task cycle: " + " -> ".join(f"{r} {f[:3]} {t}" for r, f, t in task_cycle))
 
     stages: dict[tuple, dict] = {}
     for document in documents:
@@ -498,10 +681,6 @@ def check(repos: dict[str, Path], catalogue: Path | None) -> tuple[list[str], li
     for (version, number), hours in sorted(program_hours.items()):
         if hours > MILESTONE_HOURS + 1e-6:
             findings.append(f"milestone v{version}.{number} plans {hours:g}h over all repositories, more than {MILESTONE_HOURS}h")
-    for version, limit in VERSION_HOURS.items():
-        hours = sum(planned for (number, _), planned in program_hours.items() if number == version)
-        if hours > limit + 1e-6:
-            findings.append(f"version {version} plans {hours:g}h, more than its total budget of {limit:g}h")
 
     sections = {(repo, feature[:3], name) for repo, feature, name in stages}
     for task in tasks.values():
@@ -527,7 +706,7 @@ def check(repos: dict[str, Path], catalogue: Path | None) -> tuple[list[str], li
                 findings.append(f"cas-dsl {identifier}: occurs {counts[identifier]} times, not once")
 
     exemptions = read_exemptions(repos["cas-dsl"] / EXEMPTIONS if "cas-dsl" in repos else Path("none"))
-    findings += order_findings(tasks, needs, exemptions)
+    findings += order_findings(tasks, work, exemptions)
 
     def defined_in(repo: str, relative: str) -> set[str]:
         path = repos[repo] / relative if repo in repos else Path("none")
@@ -552,12 +731,22 @@ def check(repos: dict[str, Path], catalogue: Path | None) -> tuple[list[str], li
             findings.append(f"{document.repo} {document.feature}: requirement {name} of {' '.join(users[:5])} is not defined in spec.md")
     for task in tasks.values():
         verb = re.match(r"[\W_]*(\w+)", task.description)
+        if (verb and verb[1].lower() == "decide" and "Role: formalization." in task.description
+                and re.search(r"\bDecidable(?:Eq|Pred|Rel)?\b", task.description)):
+            continue
         if verb and verb[1].lower() in PLANNING_VERBS and MILESTONE_NUMBER.fullmatch(task.milestone):
             findings.append(f"{task.repo} {task.feature[:3]} {task.id}: the title begins with a planning verb ({verb[1]})")
 
     if catalogue and catalogue.is_dir():
         delivered: dict[str, set[str]] = collections.defaultdict(set)
         items = read_catalogue(catalogue)
+        if not task_cycle:
+            if plan is None and "cas-dsl" in repos:
+                plan = repos["cas-dsl"] / PLAN
+            rules = []
+            if plan and (path := plan / "allocation-rules.tsv").is_file():
+                rules = allocation_rules(path)
+            findings += catalogue_dependencies(items, tasks, work, rules)
         for task in tasks.values():
             role, listed = role_and_items(task.description)
             for item in listed:
@@ -586,15 +775,31 @@ def workflow_refusal(repos: dict[str, Path], flow: Path) -> str | None:
                               capture_output=True, text=True, check=False)
         return ({}, " ".join(done.stderr.split()) or "no message") if done.returncode else (json.loads(done.stdout), "")
 
-    documents = {}
-    for repo, root in repos.items():
-        found, refusal = run(["stage", "read", "task-documents"], {"revision": "worktree"}, root)
-        if refusal:
-            return f"{repo}: {refusal}"
-        documents |= {f"{repo}/{path}": document for path, document in found.items()}
     with tempfile.TemporaryDirectory() as scratch:
+        directory = Path(scratch)
+        documents = {}
+        for repo, root in repos.items():
+            if not re.fullmatch(r"[\w.-]+", repo) or repo in (".", ".."):
+                return f"invalid repository name {repo!r}"
+            (directory / repo).symlink_to(root.resolve(), target_is_directory=True)
+            with tempfile.TemporaryDirectory() as reading:
+                git = subprocess.run(["git", "rev-parse", "--absolute-git-dir"], cwd=root,
+                                     capture_output=True, text=True, check=False)
+                if git.returncode:
+                    return f"{repo}: {git.stderr.strip()}"
+                (Path(reading) / ".git").symlink_to(git.stdout.strip(), target_is_directory=True)
+                specs = Path(reading) / "specs"
+                specs.mkdir()
+                for path in root.glob("specs/*/tasks.md"):
+                    source = path.read_text(encoding="utf-8")
+                    if "<!-- itree-task-document:" in source:
+                        (specs / path.parent.name).symlink_to(path.parent.resolve(), target_is_directory=True)
+                found, refusal = run(["stage", "read", "task-documents"], {"revision": "worktree"}, Path(reading))
+            if refusal:
+                return f"{repo}: {refusal}"
+            documents.update((f"{repo}/{path}", document) for path, document in found.items())
         request = {"target": None, "documents": documents, "output": f"{scratch}/plan.dot", "repository": f"{OWNER}/{next(iter(repos))}"}
-        return run(["tasks"], request, Path(scratch))[1] or None
+        return run(["tasks"], request, directory)[1] or None
 
 
 def in_plan(task: Task) -> bool:
@@ -614,7 +819,7 @@ def totals(documents: list[Document]) -> list[str]:
                 row = table.setdefault((int(number[1]), repo), {"milestones": set(), "tasks": 0, "hours": 0.0})
                 row["milestones"].add(number[2])
                 row["tasks"] += 1
-                row["hours"] += task.budget
+                row["hours"] += task.planned
     return [
         f"version {version}  {repo:<27} milestones {len(row['milestones']):>4}  tasks {row['tasks']:>5}  hours {row['hours']:>9g}"
         for (version, repo), row in sorted(table.items(), key=lambda entry: (entry[0][0], entry[0][1] != "all repositories", entry[0][1]))

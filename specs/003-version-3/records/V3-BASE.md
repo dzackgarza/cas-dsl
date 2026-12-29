@@ -1,9 +1,17 @@
-# Milestone v3.116: The notebook plugin and one fixed baseline
-Deliverable: A notebook cell is evaluated by the session of the kernel, and one set of revisions passes all questions, refusals, notebook runs and the audit.
-Inspect: `cat releases/baseline-v3.toml` prints the revisions; `lake env lean --run tests/checked/FullExtensionAcceptance.lean baseline v1.additional.arithmetic.integer` runs one question of the baseline.
-Acceptance: just test-milestone v3.116
+# Milestone v3.116: Run a CAS session through the notebook plugin
+Deliverable: A notebook author can execute connected cells, inspect the committed context and see each committed result once through the public worker interface.
+Inspect: Replay `tests/notebook/display.tsv` through the plugin. Compare the selected parents and displayed results with the sealed transcript and verify the published adapter against the generic worker.
+Acceptance: lake exe cas-elaborator notebook tests/notebook/display.tsv && just test-push
 
-This milestone makes the notebook reach the kernel and then fixes one combination of revisions, called baseline B, on which everything of the versions 1 to 3 has been run. Mathematics that is added later is compared with this combination: v3.117 runs nine additions and checks that nothing of B had to change.
+**The notebook plugin and one fixed baseline**
+
+A notebook cell is evaluated by the session of the kernel, and one set of revisions passes all questions, refusals, notebook runs and the audit.
+
+`cat releases/baseline-v3.toml` prints the revisions; `lake env lean --run tests/checked/FullExtensionAcceptance.lean baseline v1.additional.arithmetic.integer` runs one question of the baseline.
+
+Run `just test-milestone v3.116` for this check.
+
+This milestone makes the notebook reach the kernel and then fixes one combination of revisions, called baseline B, on which everything of the versions 1 to 3 has been run. Mathematics that is added later is compared with this combination: v3.118 runs nine additions and checks that nothing of B had to change.
 
 The notebook program is a separate repository, `dzackgarza/lean-jupyter-kernel`. Its worker is a Lean library with a plugin interface: a plugin registers a session, and for each cell the operations prepare, commit, cancel, force and drain. `CasElaborator/Notebook.lean` is the plugin of this repository. It contains no mathematics and no second evaluator: it hands the text of a cell to the session of the kernel and returns what the session committed.
 
@@ -15,8 +23,8 @@ Agent: weaker
 Budget: 3.5h
 Prerequisites: T370
 Paths: tests/notebook/**, tests/fixtures/**, tests/checked/FullExtensionAcceptance.lean, tests/additions/modes.tsv, tests/expected.tsv, tests/sealed.sha256, tests/SUITE
-Formal milestone: lean-categories 016 v3.94
-Leaves milestone: lean-cas-dsl-leaves 095 v3.94
+Formal milestone: lean-categories 016 v3.262
+Leaves milestone: lean-cas-dsl-leaves 095 v3.262
 Requirements: FR-007, FR-008, FR-010, SC-004
 Catalogue items: none, infrastructure
 Proves: what a notebook cell may keep, lose and show is fixed before the plugin exists
@@ -66,8 +74,8 @@ Agent: frontier
 Budget: 4h
 Prerequisites: T253, lean-jupyter-kernel 002 T008
 Paths: CasElaborator/Notebook.lean, CasElaborator/Main.lean, lakefile.lean, lake-manifest.json
-Formal milestone: lean-categories 016 v3.94
-Leaves milestone: lean-cas-dsl-leaves 095 v3.94
+Formal milestone: lean-categories 016 v3.262
+Leaves milestone: lean-cas-dsl-leaves 095 v3.262
 Requirements: FR-007, FR-008, FR-014
 Catalogue items: none, infrastructure
 Proves: a notebook cell and a file are evaluated by the same program
@@ -98,8 +106,8 @@ Agent: frontier
 Budget: 4h
 Prerequisites: T173
 Paths: CasElaborator/Notebook.lean
-Formal milestone: lean-categories 016 v3.94
-Leaves milestone: lean-cas-dsl-leaves 095 v3.94
+Formal milestone: lean-categories 016 v3.262
+Leaves milestone: lean-cas-dsl-leaves 095 v3.262
 Requirements: FR-008, FR-014
 Catalogue items: none, infrastructure
 Proves: what the notebook shows about an object is what the session has recorded
@@ -121,8 +129,8 @@ Agent: frontier
 Budget: 1.5h
 Prerequisites: T371
 Paths: frozen.tag, README.md, releases/notebook-plugin.toml
-Formal milestone: lean-categories 016 v3.94
-Leaves milestone: lean-cas-dsl-leaves 095 v3.94
+Formal milestone: lean-categories 016 v3.262
+Leaves milestone: lean-cas-dsl-leaves 095 v3.262
 Requirements: FR-007, FR-015
 Catalogue items: none, infrastructure
 Proves: later work compares the kernel with the state that has the plugin
@@ -138,14 +146,19 @@ The installation, the display in the browser and the complete tests of the insta
 - `python3 scripts/check_frozen.py "$(cat frozen.tag)"` prints `frozen: no kernel change`.
 - `git diff --name-only <previous tag> core-notebook -- CasElaborator` prints at most the two paths of point 2.
 
+# Milestone v3.303: Reproduce the original calculations at one installed baseline
+Deliverable: A reader can install baseline B from the exact worker, plugin, contract and backend revisions and repeat all connected workflows, refusals and session controls.
+Inspect: Read `releases/baseline-v3.toml`, verify the notebook receipt for the same revisions and run `lake env lean --run tests/checked/FullExtensionAcceptance.lean baseline`.
+Acceptance: just test-milestone v3.116
+
 ## T178: Fix baseline B after a complete run on one set of revisions
 Role: integration
 Agent: frontier
 Budget: 4h
-Prerequisites: T372, lean-jupyter-kernel 002 T006, lean-categories 005 v3.109
+Prerequisites: T372, lean-jupyter-kernel 002 T006, lean-categories 005 T025
 Paths: releases/baseline-v3.toml, releases/baseline-v3.txt, lake-manifest.json, lakefile.lean, leaves.pin, tests/green.txt, releases/v3.cells
-Formal milestone: lean-categories 016 v3.94
-Leaves milestone: lean-cas-dsl-leaves 095 v3.94
+Formal milestone: lean-categories 016 v3.262
+Leaves milestone: lean-cas-dsl-leaves 095 v3.262
 Requirements: FR-002, FR-015, SC-005
 Catalogue items: none, infrastructure
 Proves: all later additions are compared with one state that passed everything before
@@ -175,8 +188,8 @@ Agent: weaker
 Budget: 1h
 Prerequisites: T178
 Paths: scripts/milestones/**
-Formal milestone: lean-categories 016 v3.94
-Leaves milestone: lean-cas-dsl-leaves 095 v3.94
+Formal milestone: lean-categories 016 v3.262
+Leaves milestone: lean-cas-dsl-leaves 095 v3.262
 Requirements: FR-010, FR-015
 Catalogue items: none, infrastructure
 Proves: the baseline is run again by one command
@@ -187,10 +200,18 @@ Write `scripts/milestones/v3.116.txt` with the two commands `$ lake exe cas-elab
 ### Accept
 - `just test-milestone v3.116` ends with `milestone v3.116 holds`.
 
-# Milestone v3.117: The statements that the nine additions must satisfy
-Deliverable: The statements on nine additions of new mathematics, and on an exchanged implementation, are fixed after the baseline and before any implementation of them exists.
-Inspect: `just run tests/additions/quandles.cas` prints a line `gap` with the obligation and the region of the first statement; open `tests/additions/quandles.cas` for the statements on quandles.
-Acceptance: python3 scripts/check_corpus.py
+# Milestone v3.118: Extend the frozen kernel with nine contributions and exchange the Smith form implementation
+Deliverable: Nine additions of new mathematics and an exchanged implementation pass statements fixed after the baseline, with no change to an old file.
+Inspect: Before implementation, `just run tests/additions/quandles.cas` prints a line `gap` with the obligation and the region of the first statement; open `tests/additions/quandles.cas` for the statements on quandles. Keep the sealed suite local at T374. After integration, compare both Smith forms and run `just run tests/additions/quandles.cas tests/additions/heisenberg.cas` against `audits/additions-v3.md`.
+Acceptance: python3 scripts/check_corpus.py && just test-milestone v3.118
+
+**Nine independent additions on the unchanged baseline**
+
+Nine additions of new mathematics and an exchanged implementation pass statements fixed after the baseline, with no change to an old file.
+
+Before implementation, `just run tests/additions/quandles.cas` prints a line `gap` with the obligation and the region of the first statement; open `tests/additions/quandles.cas` for the statements on quandles. Keep the sealed suite local at T374. After integration, compare both Smith forms and run `just run tests/additions/quandles.cas tests/additions/heisenberg.cas` against `audits/additions-v3.md`.
+
+Run `python3 scripts/check_corpus.py && just test-milestone v3.118` for this check.
 
 Nine additions of new mathematics are published in lean-categories 005 T373 to T391 by an author who has not worked on the registry. Each of them tests one way in which the language must grow without a change of the kernel, of an old leaf or of an old statement:
 
@@ -216,8 +237,8 @@ Agent: weaker
 Budget: 1h
 Prerequisites: T375, lean-categories 005 T616
 Paths: lakefile.lean, lake-manifest.json, releases/additions.txt
-Formal milestone: lean-categories 005 T391
-Leaves milestone: lean-cas-dsl-leaves 095 v3.94
+Formal milestone: lean-categories 005 v3.111
+Leaves milestone: lean-cas-dsl-leaves 095 v3.262
 Requirements: FR-009, FR-015
 Catalogue items: none, infrastructure
 Proves: the additions arrive as rows of the registry and change nothing else
@@ -238,8 +259,8 @@ Agent: weaker
 Budget: 4h
 Prerequisites: T376
 Paths: tests/additions/**, tests/checked/Additions.lean, tests/expected.tsv, tests/sealed.sha256, tests/SUITE
-Formal milestone: lean-categories 005 T391
-Leaves milestone: lean-cas-dsl-leaves 095 v3.94
+Formal milestone: lean-categories 005 v3.111
+Leaves milestone: lean-cas-dsl-leaves 095 v3.262
 Requirements: FR-009, FR-010, SC-004
 Catalogue items: none, infrastructure
 Proves: the expected mathematics comes from the definitions and not from a program
@@ -370,8 +391,8 @@ Agent: weaker
 Budget: 4h
 Prerequisites: T181
 Paths: tests/additions/**, tests/checked/Additions.lean, tests/expected.tsv, tests/sealed.sha256, tests/SUITE
-Formal milestone: lean-categories 005 T391
-Leaves milestone: lean-cas-dsl-leaves 095 v3.94
+Formal milestone: lean-categories 005 v3.111
+Leaves milestone: lean-cas-dsl-leaves 095 v3.262
 Requirements: FR-009, FR-010, SC-004
 Catalogue items: none, infrastructure
 Proves: some of the questions cannot be known before the baseline is fixed
@@ -487,8 +508,8 @@ Agent: weaker
 Budget: 2.5h
 Prerequisites: T373
 Paths: tests/additions/exchange/**, tests/fixtures/**, tests/checked/Additions.lean, tests/additions/modes.tsv, tests/expected.tsv, tests/sealed.sha256, tests/SUITE
-Formal milestone: lean-categories 005 T391
-Leaves milestone: lean-cas-dsl-leaves 095 v3.94
+Formal milestone: lean-categories 005 v3.111
+Leaves milestone: lean-cas-dsl-leaves 095 v3.262
 Requirements: FR-002, FR-009, SC-004, SC-005
 Catalogue items: none, infrastructure
 Proves: the meaning of a question does not depend on who computes it
@@ -540,10 +561,6 @@ The six fixtures are manifests that name the programs in `.leaves/current/`. A f
 - `grep -c 'exchange/smith.cas' tests/expected.tsv` prints `5`.
 - `python3 -c "import json;[json.load(open('tests/fixtures/additions-'+n+'.json')) for n in ('replacement','both','both-reversed','none')]"` exits with status 0.
 
-# Milestone v3.118: Nine independent additions on the unchanged baseline
-Deliverable: Nine additions of new mathematics and an exchanged implementation pass statements that were fixed after the baseline, with no change of an old file.
-Inspect: open `audits/additions-v3.md`; run `just run tests/additions/quandles.cas tests/additions/heisenberg.cas`.
-Acceptance: just test-milestone v3.118
 
 The statements of the preceding milestone run against the Sage leaf and the GAP leaf of lean-cas-dsl-leaves 090.
 
@@ -553,8 +570,8 @@ Agent: weaker
 Budget: 4h
 Prerequisites: T374, lean-cas-dsl-leaves 090 T003
 Paths: leaves.pin, tests/green.txt, releases/v3.cells, audits/additions-v3.md
-Formal milestone: lean-categories 005 T391
-Leaves milestone: lean-cas-dsl-leaves 090 v3.117
+Formal milestone: lean-categories 005 v3.111
+Leaves milestone: lean-cas-dsl-leaves 090 v3.118
 Requirements: FR-002, FR-009, SC-004, SC-005
 Catalogue items: none, infrastructure
 Proves: new mathematics and new implementations reach old users without a change of the old parts
@@ -583,8 +600,8 @@ Agent: weaker
 Budget: 1h
 Prerequisites: T177
 Paths: scripts/milestones/**, README.md
-Formal milestone: lean-categories 005 T391
-Leaves milestone: lean-cas-dsl-leaves 090 v3.117
+Formal milestone: lean-categories 005 v3.111
+Leaves milestone: lean-cas-dsl-leaves 090 v3.118
 Requirements: FR-009, FR-010
 Catalogue items: none, infrastructure
 Proves: the additions are run again by one command

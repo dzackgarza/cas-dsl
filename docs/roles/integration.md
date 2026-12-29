@@ -25,7 +25,7 @@ Pins (the two revisions in `lakefile.lean`, `lake-manifest.json`, `leaves.pin`),
 
 ## How a milestone is closed
 
-A part of a milestone changes a pin at most once, in its first task. Nothing is pushed before the last task of the part is committed.
+A pin changes once per input revision. Publish the accepted capability after all its roles have finished. Follow the [delivery order](../../specs/002-version-2/plan.md#independent-seal-handoff) for versions 2–5.
 
 1. **The formal revision first.** Set it in a commit of its own before the test role seals statements that import it. Then make the working area of the test task and copy the program that reads the language into it:
 
@@ -33,8 +33,8 @@ A part of a milestone changes a pin at most once, in its first task. Nothing is 
    $ python3 ~/ai/spec-kit/workflows/roles.py materialise --role test --task T356 --root ~/ws/T356
    $ mkdir -p ~/ws/T356/test/bin && cp .lake/build/bin/cas-elaborator ~/ws/T356/test/bin/
    ```
-2. **The suite tag.** The last test commit of a part has the tag `suite-<content of tests/SUITE>`. It is local until the part is pushed, and it is published with the part. Then start the watch and continue when `pins/suites.tsv` of ai-review-ci has a row for the tag.
-3. **The other pins.** In the first task of the next part set the contract and the leaves together. The file `contract.pin` of the leaves must name the contract revision of `lakefile.lean`; otherwise the push is refused. In the repository of the leaves this file is set by a task of yours before the leaf task begins, and the leaf task begins only after the statements that judge it are published.
+2. **The suite tag.** Tag the final independent test commit locally. For each backend feature with a `sealed-inputs.tsv` table, use the [leaf integration procedure](https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/main/CONTRIBUTING.md) to qualify the staged contract revision against that tag. Check the `cas_delivery` column in the feature's `sealed-inputs.tsv` when the two deliveries have different numbers. Keep the receipt in the integration workspace. Compare its target and tag object with the held tag again before acceptance. Publish the tag with the accepted milestone and confirm the same target in the suite watch.
+3. **The other pins.** After the independent seal set the contract and the leaves together. The file `contract.pin` of the leaves must name the contract revision of `lakefile.lean`; otherwise the push is refused. In the repository of the leaves this file is set by a task of yours before the leaf task begins, and the leaf task begins only after the independent test commit has been sealed and its identity verified.
 4. **Evaluate.** Run the rows of the milestone. Append those with their expected outcome to `tests/green.txt` below the line `# v<N>` with the letter of the part, for example `# v1.18c`. Write the commands that show the deliverable, with their output, to `scripts/milestones/<ID>.txt`. A row is never removed.
 5. **Accept.** Run `just accept`. Only its last line `result: CONSISTENT` closes a milestone. Your own reading of the output does not.
 6. **Publish.** Push, wait for CI, then create the tag `core-v<N>` in the closing part and the release tag that the record names. No tag is ever moved.

@@ -6,10 +6,10 @@ The common rules are those of [tests.md](../../001-categorical-research-language
 Role: test
 Agent: weaker
 Budget: 3h
-Prerequisites: v2.18
+Prerequisites: T361, lean-categories 015 T20013, T20014
 Paths: tests/expected.tsv
-Formal milestone: lean-categories 014 v1.19
-Leaves milestone: lean-cas-dsl-leaves 092 v1.19
+Formal milestone: lean-categories 015 v2.32
+Leaves milestone: lean-cas-dsl-leaves 094 v2.32
 Requirements: FR-001, FR-010, SC-001
 Catalogue items: none, infrastructure
 Category: 001-sets
@@ -47,10 +47,10 @@ The scope after each group names the milestone whose closing tasks make the rows
 Role: test
 Agent: weaker
 Budget: 1.5h
-Prerequisites: T234
+Prerequisites: T234, lean-categories 015 T20016, lean-categories 015 T20014, lean-categories 015 T20015, T28001
 Paths: tests/fixed/041-arrows-sets/**, tests/checked/ArrowsSets.lean, tests/expected.tsv, tests/sealed.sha256, tests/SUITE
-Formal milestone: lean-categories 014 v1.19
-Leaves milestone: lean-cas-dsl-leaves 092 v1.19
+Formal milestone: lean-categories 015 v2.200
+Leaves milestone: lean-cas-dsl-leaves 094 v2.200
 Requirements: FR-001, FR-004, SC-001
 Catalogue items: 041.arrow, 041.square, 041.arrow-map, 041.domain, 041.codomain
 Category: 041-arrows-sets
@@ -94,10 +94,10 @@ The square requires id(m(0)) = zero(m(0)), which is 1 = 0 in Fin(4). Outcome `re
 Role: integration
 Agent: weaker
 Budget: 2h
-Prerequisites: T360
+Prerequisites: T360, T28001, T20019
 Paths: lake-manifest.json, lakefile.lean, leaves.pin, tests/green.txt
-Formal milestone: lean-categories 015 v2.32
-Leaves milestone: lean-cas-dsl-leaves 094 v2.32
+Formal milestone: lean-categories 015 v2.200
+Leaves milestone: lean-cas-dsl-leaves 094 v2.200
 Requirements: FR-001, FR-004, FR-005, FR-006, FR-009
 Catalogue items: none, infrastructure
 Category: 041-arrows-sets
@@ -123,10 +123,10 @@ Append the two rows to `tests/green.txt`. The kernel does not change. A statemen
 Role: test
 Agent: weaker
 Budget: 2.5h
-Prerequisites: T234
+Prerequisites: T234, lean-categories 015 T20013, lean-categories 015 T20003, lean-categories 015 T29005, T20014
 Paths: tests/fixed/001-sets/**, tests/checked/Sets.lean, tests/expected.tsv, tests/sealed.sha256, tests/SUITE
-Formal milestone: lean-categories 014 v1.19
-Leaves milestone: lean-cas-dsl-leaves 092 v1.19
+Formal milestone: lean-categories 015 v2.32
+Leaves milestone: lean-cas-dsl-leaves 094 v2.32
 Requirements: FR-001, FR-004, SC-001
 Catalogue items: 001.pullback, 001.equalizer, 001.pushout, 001.coequalizer, 001.image, 001.factor-through-mono
 Category: 001-sets
@@ -221,10 +221,10 @@ test sets.image_factor "The image {0} factors through j by the position 1":
 Role: integration
 Agent: weaker
 Budget: 2.5h
-Prerequisites: T174, T266, lean-categories 001 T436
+Prerequisites: T174, T266, lean-categories 001 T436, T28001, T20019
 Paths: lake-manifest.json, lakefile.lean, leaves.pin, tests/green.txt
-Formal milestone: lean-categories 015 v2.32
-Leaves milestone: lean-cas-dsl-leaves 094 v2.32
+Formal milestone: lean-categories 015 v2.200
+Leaves milestone: lean-cas-dsl-leaves 094 v2.200
 Requirements: FR-001, FR-004, FR-005, FR-006, FR-009
 Catalogue items: none, infrastructure
 Category: 001-sets
@@ -250,10 +250,10 @@ The refusals occur before a leaf is called: `lake exe cas-elaborator check FILE`
 Role: test
 Agent: weaker
 Budget: 2h
-Prerequisites: v2.41
+Prerequisites: T29067
 Paths: tests/fixed/046-enumerated-sets/**, tests/fixed/045-countable-sets/**, tests/checked/EnumeratedSets.lean, tests/expected.tsv, tests/sealed.sha256, tests/SUITE
-Formal milestone: lean-categories 015 v2.41
-Leaves milestone: lean-cas-dsl-leaves 094 v2.41
+Formal milestone: lean-categories 015 v2.409
+Leaves milestone: lean-cas-dsl-leaves 094 v2.409
 Requirements: FR-001, FR-004, SC-001
 Catalogue items: 046.product-traversal
 Category: 046-enumerated-sets
@@ -319,10 +319,10 @@ test countable_sets.quotient.card "The quotient is countably infinite":
 Role: test
 Agent: weaker
 Budget: 1h
-Prerequisites: v2.48
+Prerequisites: lean-categories 015 T20118, lean-categories 015 T20122, lean-categories 015 T20110, T28022
 Paths: tests/fixed/008-partial-orders/**, tests/checked/PartialOrders.lean, tests/expected.tsv, tests/sealed.sha256, tests/SUITE
-Formal milestone: lean-categories 015 v2.48
-Leaves milestone: lean-cas-dsl-leaves 094 v2.47
+Formal milestone: lean-categories 015 v2.212
+Leaves milestone: lean-cas-dsl-leaves 094 v2.212
 Requirements: FR-001, SC-001
 Catalogue items: linear-extensions.linear-extension, 008.maximal-elements, 008.supremum
 Category: 008-partial-orders
@@ -355,10 +355,10 @@ test partial_orders.join "The least common multiple of 2 and 3 is 6":
 Role: test
 Agent: weaker
 Budget: 1h
-Prerequisites: v2.56
+Prerequisites: lean-categories 015 T20153, lean-categories 015 T20152, lean-categories 015 T20129, lean-categories 015 T20185, T29082
 Paths: tests/fixed/010-magmas/**, tests/fixed/013-groups/**, tests/checked/Magmas.lean, tests/expected.tsv, tests/sealed.sha256, tests/SUITE
-Formal milestone: lean-categories 015 v2.56
-Leaves milestone: lean-cas-dsl-leaves 094 v2.56
+Formal milestone: lean-categories 015 v2.417
+Leaves milestone: lean-cas-dsl-leaves 094 v2.417
 Requirements: FR-001, SC-001
 Catalogue items: 010.is-commutative, 010.is-associative, 013.element-order
 Category: 010-magmas
@@ -410,10 +410,10 @@ The second file needs groups; its row passes with v2.70.
 Role: test
 Agent: weaker
 Budget: 1h
-Prerequisites: v2.76
+Prerequisites: lean-categories 015 T20302, lean-categories 015 T20250, lean-categories 015 T20249, T28054
 Paths: tests/fixed/groebner-ideals/**, tests/expected.tsv, tests/sealed.sha256, tests/SUITE
-Formal milestone: lean-categories 015 v2.76
-Leaves milestone: lean-cas-dsl-leaves 094 v2.76
+Formal milestone: lean-categories 015 v2.228
+Leaves milestone: lean-cas-dsl-leaves 094 v2.228
 Requirements: FR-001, SC-001
 Catalogue items: groebner-ideals.groebner-basis, groebner-ideals.normal-form, groebner-ideals.named-orders
 Category: groebner-ideals
@@ -448,10 +448,10 @@ test groebner.quotient "x and y are equal in the quotient ring":
 Role: test
 Agent: weaker
 Budget: 1h
-Prerequisites: v2.77
+Prerequisites: lean-categories 015 T20282, lean-categories 015 T20255, lean-categories 015 T20257, T20338
 Paths: tests/fixed/025-modules-r/**, tests/checked/Modules.lean, tests/expected.tsv, tests/sealed.sha256, tests/SUITE
-Formal milestone: lean-categories 015 v2.77
-Leaves milestone: lean-cas-dsl-leaves 094 v2.77
+Formal milestone: lean-categories 015 v2.226
+Leaves milestone: lean-cas-dsl-leaves 094 v2.226
 Requirements: FR-001, FR-004, SC-001
 Catalogue items: 025.from-action, 025.scalar-action
 Category: 025-modules-r

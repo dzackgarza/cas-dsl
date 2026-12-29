@@ -1,34 +1,43 @@
 # Receiving repository tasks
 
-This document links the tasks of cas-dsl to the milestones and tasks of the companion repositories. The [roadmap](roadmap.md) owns the order of work, and the task records own prerequisites and completion; this document carries neither. A task is not complete because a link to it exists.
+This document links the tasks of cas-dsl to the milestones and tasks of the companion repositories. The [roadmap](roadmap.md) owns the order of work, and the structured plans own prerequisites. Their task lists show completion from Git. A task is not complete because a link to it exists.
 
 ## Milestones of version 1
 
-Every named milestone of a companion repository has its complete records in `specs/<feature>/records/` of that repository. A cas-dsl task that needs a formal declaration or a native operation names the milestone of this table that publishes it.
+Use each companion feature’s `plan.json` and its linked task records. A cas-dsl task that needs a formal declaration or a native operation names the milestone of this table that publishes it.
 
 | Milestone | lean-categories | lean-cas-dsl-leaf-contracts | lean-cas-dsl-leaves | cas-dsl 001 |
 | --- | --- | --- | --- | --- |
-| v1.1 | 010 v1.1: T041 | 002 v1.1a: T020; 002 v1.1b: T022, T034, T035, T011 | 089 v1.1: T032, T033, T034, T035, T036, T010 | — |
-| v1.2 | — | 002 v1.2: T023 | 089 v1.2: T009 | v1.2a: T194, T195, T301, T196, T300, T556, T197, T198, T199, T200, T201; v1.2b: T557, T558, T302 |
-| v1.3 | 010 v1.3a: T042, T001, T002, T003, T004, T005, T006, T007, T008, T024, T025; 010 v1.3b: T040, T011 | 002 v1.3: T021, T001, T007, T002, T010 | 000 v1.3: T001, T002 | — |
-| v1.4 | — | — | 089 v1.4a: T013, T001; 089 v1.4b: T002 | v1.4a: T202, T303, T334; v1.4b: T203, T204, T205, T206, T160, T208, T213, T332, T162 |
-| v1.5 | — | — | 089 v1.5: T003 | v1.5a: T207, T304; v1.5b: T500, T209, T164; v1.5c: T210, T161, T163, T211, T509, T165; v1.5d: T212, T167; v1.5e: T214, T215, T216, T230, T166 |
-| v1.6 | 011 v1.6: T001, T002, T003, T004, T005, T006, T007, T008 | 003 v1.6: T012, T001, T002 | — | — |
-| v1.7 | — | — | 091 v1.7a: T013, T001; 091 v1.7b: T002, T003, T004 | v1.7a: T257a, T257, T506, T305; v1.7b: T501, T258, T259, T260, T261 |
-| v1.8 | 011 v1.8: T023, T009, T010, T011, T012, T013, T014, T015, T026, T016, T017 | 003 v1.8: T013, T003, T014 | — | — |
-| v1.9 | — | — | 091 v1.9a: T014; 091 v1.9b: T005, T006, T007, T015, T008 | v1.9a: T502, T262, T503, T306; v1.9b: T504, T507, T263, T505, T561, T264, T265 |
-| v1.10 | 013 v1.10: T001, T002, T003, T004, T005, T006, T009, T013, T012, T010 | — | — | — |
-| v1.11 | — | 004 v1.11: T007, T001, T002, T003, T004, T005 | 093 v1.11a: T004; 093 v1.11b: T001, T002 | v1.11a: T540, T310, T311; v1.11b: T312, T313, T314, T315 |
-| v1.12 | 013 v1.12: T007, T008, T014, T015, T011 | 004 v1.12: T008, T006, T009 | 093 v1.12a: T005; 093 v1.12b: T006, T003 | v1.12a: T541, T320, T542, T555; v1.12b: T543, T321, T544, T322, T323 |
+| v1.1 | — | — | 089 v1.1: T032, T037, T038, T039, T033, T034, T040, T035, T041, T036, T010, T009 | — |
+| v1.2 | — | 002 v1.2: T020, T022, T034, T037, T038, T035, T011, T023 | — | v1.2a: T194, T195, T301, T196, T300, T556, T197, T198, T199, T200, T201, T557, T558, T302 |
+| v1.3 | 010 v1.3b: T041, T042, T001, T002, T003, T004, T005, T006, T007, T008, T024, T025, T040, T011 | 002 v1.3: T021, T001, T007, T002, T010 | — | — |
+| v1.4 | — | — | 000 v1.4: T001, T002; 089 v1.4a: T013, T001, T002, T003 | v1.4b: T202, T303, T334, T207, T304, T203, T204, T205, T206, T160, T208 |
+| v1.5 | — | — | — | v1.5e: T213, T332, T162, T500, T209, T164, T210, T161, T163, T211, T509, T165, T212, T167, T214, T215, T216, T230, T166 |
+| v1.6 | 011 v1.6: T046, T047, T048, T049, T050, T001, T027, T028, T029, T030, T031, T032, T033, T034, T035, T036, T037, T038, T039, T040, T041, T042, T043, T044, T045, T002 | 003 v1.6: T012, T001, T002 | — | — |
+| v1.7 | — | — | 091 v1.7b: T013, T001, T002, T003, T004 | v1.7b: T257a, T257, T506, T305, T501, T258, T259, T260, T261 |
+| v1.8 | 011 v1.8: T023, T148, T149, T150, T151, T152, T009, T153, T154, T155, T156, T157, T158, T010, T164, T165, T166, T011 | 003 v1.8: T013, T003, T014 | — | — |
+| v1.9 | — | — | 091 v1.9b: T014, T005, T006, T007, T015, T008 | v1.9b: T502, T262, T503, T306, T504, T507, T263, T505, T561, T264, T265 |
+| v1.10 | 013 v1.10: T006, T009, T013, T012, T010 | — | — | — |
+| v1.11 | — | 004 v1.11: T007, T001, T002, T003, T004, T005 | 093 v1.11b: T004, T001, T002 | v1.11b: T540, T310, T311, T312, T313, T314, T315 |
+| v1.12 | 013 v1.12: T007, T040, T041, T042, T043, T044, T008, T014 | 004 v1.12: T008, T006, T009 | 093 v1.12b: T005, T006, T003 | v1.12b: T541, T320, T542, T555, T543, T321, T544, T322, T323 |
 | v1.13 | — | — | — | v1.13: T331, T333, T330, T335, T336 |
-| v1.14 | 011 v1.14: T020, T024, T021, T025, T022; 013 v1.14: T016 | 003 v1.14: T020, T011 | 091 v1.14: T030, T011, T012 | v1.14a: T340; v1.14b: T545, T546, T559, T341 |
-| v1.15 | 010 v1.15: T020 | 002 v1.15: T003 | 089 v1.15: T012 | v1.15a: T342, T217; v1.15b: T170, T218, T232, T231, T219, T168 |
-| v1.16 | — | 002 v1.16: T030, T004, T008 | 089 v1.16: T004, T011 | v1.16a: T560, T220, T221; v1.16b: T222 |
-| v1.17 | 010 v1.17a: T009, T021; 010 v1.17b: T010, T608, T022; 011 v1.17: T018, T019 | 002 v1.17: T031, T005; 003 v1.17: T004 | 089 v1.17: T005; 091 v1.17: T031, T009, T010 | v1.17a: T224, T180, T223, T279; v1.17b: T547, T179, T171, T169 |
-| v1.18 | 010 v1.18a: T012; 010 v1.18b: T605, T023, T016, T606; 010 v1.18c: T017; 010 v1.18d: T607 | 002 v1.18a: T032, T006; 002 v1.18b: T033, T009 | 000 v1.18: T004; 089 v1.18a: T030, T006; 089 v1.18b: T031, T007; 089 v1.18c: T008 | v1.18a: T182; v1.18b: T357, T183; v1.18c: T184; v1.18d: T172 |
-| v1.19 | 014 v1.19: T002, T001, T007, T003, T005, T004, T006 | 005 v1.19: T002, T003, T001 | 092 v1.19: T002, T003, T001 | v1.19a: T351; v1.19b: T358, T354; v1.19c: T356; v1.19d: T355, T352, T353 |
+| v1.14 | 011 v1.14: T111, T112, T113, T114, T115, T116, T117, T118, T119, T120, T121, T122, T123, T020; 013 v1.14: T016, T049 | 003 v1.14: T020, T011, T021 | 091 v1.14: T030, T011, T012, T032 | v1.14b: T340, T546, T545, T559, T341 |
+| v1.15 | — | — | — | v1.15b: T342, T217, T170, T218, T232, T231, T219, T168 |
+| v1.16 | — | 002 v1.16: T030, T004, T008 | 089 v1.16: T004, T011 | v1.16a: T560, T220, T221, T222 |
+| v1.17 | 010 v1.17b: T009, T021, T010, T608, T022, T012, T605; 011 v1.17: T133, T134, T135, T136, T137, T138, T139, T140, T141, T142, T143, T144, T145, T018, T019 | 002 v1.17: T031, T005, T039 | 091 v1.17: T031, T009, T010 | v1.17a: T224, T180, T223, T279, T547 |
+| v1.18 | 010 v1.18b: T023, T016, T606, T017, T607 | 002 v1.18a: T032, T006; 002 v1.18b: T033, T009 | 089 v1.18a: T005, T030, T006; 089 v1.18b: T031, T007, T008, T042 | v1.18a: T179, T171, T169, T182; v1.18d: T357, T183, T184, T172 |
+| v1.19 | 014 v1.19: T047, T048, T049, T050, T051, T052, T063, T064, T065, T066, T067, T068, T005, T004, T006 | 005 v1.19: T002, T003, T001 | 092 v1.19: T002, T003, T001 | v1.19d: T351, T358, T354, T356, T355, T352, T353 |
+| v1.20 | 011 v1.20: T051, T052, T003, T053, T054, T055, T056, T057, T004, T058, T059, T060, T061, T062, T063, T064, T065, T066, T067, T068, T069, T070, T071, T072, T005 | — | — | — |
+| v1.21 | 011 v1.21: T073, T074, T075, T076, T077, T078, T079, T080, T081, T006, T082, T083, T084, T085, T086, T087, T088, T089, T007, T008 | — | — | — |
+| v1.22 | 011 v1.22: T090, T091, T092, T012, T093, T094, T095, T096, T097, T013, T159, T160, T161, T162, T163, T014 | — | — | — |
+| v1.23 | 011 v1.23: T098, T099, T100, T101, T102, T103, T104, T105, T106, T107, T108, T109, T110, T015, T026, T016, T017 | — | — | — |
+| v1.24 | 013 v1.24: T001, T002, T017, T018, T019, T020, T021, T022, T023, T024, T025, T026, T027, T028, T029, T030, T031, T032, T003, T033, T034, T035, T036, T037, T038, T039, T004, T005 | — | — | — |
+| v1.25 | 013 v1.25: T045, T046, T047, T048, T015, T011 | — | — | — |
+| v1.26 | 011 v1.26: T124, T125, T126, T127, T128, T129, T130, T131, T132, T024, T167, T168, T169, T170, T172, T173, T174, T021, T146, T147, T171, T025, T022 | — | — | — |
+| v1.27 | 014 v1.27: T002, T008, T009, T010, T011, T012, T013, T014, T015, T016, T017, T018, T019, T020, T021, T059, T061, T062, T001, T053, T054, T055, T007 | — | — | — |
+| v1.28 | 014 v1.28: T022, T023, T024, T025, T026, T027, T028, T029, T030, T031, T032, T033, T034, T035, T036, T037, T038, T039, T040, T041, T042, T043, T044, T045, T046, T056, T057, T058, T003 | — | — | — |
 
-The features are lean-categories 010 public API and functorial transport, 011 rankings and frames, 013 obligations and routes, 014 closing category; lean-cas-dsl-leaf-contracts 002 core functorial transport, 003 slice ports, 004 claims, 005 closing category; lean-cas-dsl-leaves 000 feedback loop, 089 core transport witnesses, 091 enumeration slice, 092 closing category, 093 claims. The workspaces, budgets and shared recipes are ai 050 and ai-review-ci 005 in v1.1 and v1.2.
+The features are lean-categories 010 public API and functorial transport, 011 rankings and frames, 013 obligations and routes, 014 closing category; lean-cas-dsl-leaf-contracts 002 core functorial transport, 003 slice ports, 004 claims, 005 closing category; lean-cas-dsl-leaves 000 feedback loop, 089 core transport witnesses, 091 enumeration slice, 092 closing category, 093 claims. The workspaces, budgets and shared recipes are ai 050 and ai-review-ci 005 in v1.1, v1.2 and v1.16.
 
 ## Milestones of versions 2 to 5
 

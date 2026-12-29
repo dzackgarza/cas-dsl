@@ -41,7 +41,7 @@ The [dependency graph](core-dependencies.dot) ([rendering](core-dependencies.svg
 
 ## Governing order
 
-The [roadmap](roadmap.md) owns the order: five versions, their milestones, the claim that each version-1 milestone proves, the strategy and its reason, and the rule that turns a category into tasks. The core comes before the leaves, version 1 contains only what its demonstrations need, and advanced mathematics is in versions 4 and 5. The [task list](tasks.md) and its [records](records/) hold version 1; the features `002-version-2` to `005-version-5` hold the later versions. No earlier task is discarded: the scope tables of the roadmap give its place. The [architecture documents](architecture/README.md) own the contract language, the residual, the route audit, the suite, the roles and the budgets.
+The [roadmap](roadmap.md) owns the order: five versions, their milestones, the claim that each version-1 milestone proves, the strategy and its reason, and the examples from which tasks are derived. The core comes before the leaves, version 1 contains only what its demonstrations need, and advanced mathematics is in versions 4 and 5. The [structured plan](plan.json), [task list](tasks.md) and [records](records/) hold version 1. the features `002-version-2` to `005-version-5` hold the later versions. No earlier task is discarded: the scope tables of the roadmap give its place. The [architecture documents](architecture/README.md) own the contract language, the residual, the route audit, the suite, the roles and the budgets.
 
 A task is one commit, checked by `just test-commit`; the last task of a repository milestone is followed by `just test-push` and the push, and by the acceptance recipe that the milestone names. Both tiers come from the shared recipes of ai-review-ci. A tier that prints "No result" is not evidence. `just test-ci` is the full build with the axiom audit.
 
@@ -67,13 +67,34 @@ Each native implementer imports its accepted category interface and an existing 
 
 Build the direct checked API before the corresponding surface reader. Then execute the identical independent questions through that public session. The live notebook and typed Python client consume the same session; they do not introduce another interpreter. Preserve all existing higher-universe declarations and adequacy obligations; the first executable witness is their specified ordinary finite realization. After T172, the separate [formal005 T204–T209 and T213–T372 decomposition](owner-tasks.md#full-higher-interface-and-realization) establishes the full model, classifiers, ordinary/derived comparisons and the separately proved generic theorem plus all 149 version-specific comparison proofs for T001/T056. Ordinary version releases remain independent of those later comparisons. The existing complex constructor/action children precede T208; their full law release consumes that comparison.
 
+## What counts as a delivery
+
+A reader can check the laws of maps on ordinary and pointed sets before
+using those maps in the language. The same independent corpus covers
+both cases. The next deliveries first evaluate ordinary maps and then
+show how choosing a point restricts the maps a user can apply.
+
+For polynomials, the reference result includes both the coordinate
+examples and the Lean proofs. Evaluate them against the implementation
+only after those values have been fixed. For multiple engines, demonstrate
+the same laws with Sage and GAP and show that the same kernel can use
+the new diagonal and arrow constructions. Freeze the reproducible
+combination only after the constructions work. The independent trial
+then answers whether someone outside the original team can extend it.
+The report and the post-trial comparison are part of that answer.
+
+The [task list](tasks.md) defines publication. Lettered names inside
+transcripts, test selectors and tags also identify intermediate evidence.
+Keep those identifiers for reproducibility. They do not trigger a push.
+The [ownership table](owner-tasks.md) identifies the current boundaries.
+
 ## Repository ownership and handoff
 
 Each cas-dsl record names in `Formal milestone:` and `Leaves milestone:` the published milestones of lean-categories and lean-cas-dsl-leaves that it uses, and lists other prerequisites by repository, feature and task. The table at the head of [owner-tasks.md](owner-tasks.md) gives the milestones of the companion repositories for every version-1 milestone, and its sections map the 149 later category versions to their formal statements. The work is done by the role that owns it; the cas-dsl task consumes the published result. An issue link or an unfinished task cannot satisfy a prerequisite.
 
 The order inside version 1 is the order of the roadmap: formal declarations, then sealed statements, then the generated contract, then the leaf, then the kernel and the integration. The kernel is frozen by the tag `core-baseline-A` in v1.15, the final base by `core-B` in v1.18 before the independent statements are chosen, and the released revisions are `releases/core-exit.toml`. Additions after a freeze never change the base.
 
-The notebook and the published baseline are v3.119 and v3.116–v3.118. T173 completes the qualification of the adapter launch with the published worker and leaves; notebook002 T001 then qualifies the published adapter in an installed session; notebook002 T008 publishes its worker library on the compiler revision of T172 before T173 compiles the adapter. T178 qualifies and freezes the complete baseline before the authors of the independent contributions (lean-categories 005 T373–T391, lean-cas-dsl-leaves 090) choose their additions; T181 fixes the protected statements before the native implementations; T177 runs the complete trials, and T055 and T056 make the final assessment. T173 carries T153's committed context, comparisons, hypotheses, operations and realization distinctions through the existing observation interface.
+In v3.116 a notebook plugin author can run the session. In v3.303 a researcher can install and reproduce the baseline. The independent additions and backend exchange in v3.118 run in the installed notebook in v3.119. Notebook 002 T008 supplies the worker library on the compiler revision of T172. T173 and T371 implement the adapter and its display against that library. T372 publishes the usable plugin. Notebook 002 T001–T006 then check the installed session. T178 qualifies and freezes the complete baseline before the authors of the independent contributions (lean-categories 005 T373–T391, lean-cas-dsl-leaves 090) choose their additions. The integrator verifies T181, T373 and T374 at the held test commit before the native implementations. T177 runs the complete trials, and T055 and T056 make the final assessment. T173 carries T153's committed context, comparisons, hypotheses, operations and realization distinctions through the existing observation interface.
 
 The [downstream implementation notes](downstream-implementation.md) retain the source-backed native decisions, supported domains, maps and exact controls; they constrain the corresponding task and do not schedule. [research.md](research.md), the category-local research and [HISTORY.md](../../HISTORY.md) retain the comparative evidence and the failures of the predecessors.
 

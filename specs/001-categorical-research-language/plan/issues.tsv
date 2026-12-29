@@ -21,7 +21,6 @@ lean-categories	015-version-2	278	Version 2: formal interfaces of the ordinary c
 lean-categories	016-version-3	279	Version 3: formal interfaces of algebras, presented groups, commutative algebra, topology, geometry
 lean-categories	017-version-4	280	Version 4: formal interfaces of forms, lattices and research computations
 lean-categories	018-version-5	281	Version 5: formal interfaces of the Sage families, comparison and closing obligations
-lean-cas-dsl-leaf-contracts	000-feedback-loop	1	native development feedback
 lean-cas-dsl-leaf-contracts	001-released-contract-v2	1	core contract, protocol 3 migration
 lean-cas-dsl-leaf-contracts	002-core-functorial-transport	16	core public-API composition
 lean-cas-dsl-leaf-contracts	003-slice-ports	17	ports of the enumeration slice
@@ -48,4 +47,4 @@ ai-review-ci	000-feedback-loop	573	complete shared timing history
 lean-cas-dsl-leaves	001-sets	0	native implementation of sets
 lean-cas-dsl-leaves	006-subobjects-sets	0	native implementation of subobjects of sets
 lean-jupyter-kernel	001-worker-protocol-2	0	Worker protocol 2 and the notebook client
-lean-jupyter-kernel	002-cas-public-session	0	The current CAS public session in a live notebook
+lean-jupyter-kernel	002-cas-public-session	23	The current CAS public session in a live notebook

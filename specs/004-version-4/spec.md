@@ -10,17 +10,19 @@ When the version is released, a reader can write a statement about any object, c
 
 ## What the version delivers
 
-| Milestones | Mathematics |
-| --- | --- |
-| v4.1–v4.10 | Bilinear, quadratic, sesquilinear and symplectic forms with values in a module; radicals, orthogonal sums, change of rings; forms relative to a chosen basis; sums of squares. |
-| v4.30–v4.45 | Integral lattices, duals, discriminant groups with their forms, overlattices, isometries, genera and spinor genera, binary quadratic forms, definite and Lorentzian lattices. |
+Use the [programme index](../001-categorical-research-language/plan/milestones.tsv) for execution order and [the task list](tasks.md) for the examples and checks. The identifiers in each row locate the work in that scope.
 
-Further milestones have no catalogue categories:
-
-| Milestones | Mathematics |
+| Scope and milestones | Mathematics |
 | --- | --- |
-| v4.46–v4.48 | Research computations with groups, ideals, algebras and schemes run as statements. |
-| v4.49–v4.51 | Research computations with lattices and modules run as statements. |
+| `V4-FORM-A` · v4.2–v4.10, v4.200, v4.400–v4.406 | Bilinear, quadratic, sesquilinear and symplectic forms with values in a module; radicals, orthogonal sums, change of rings; forms relative to a chosen basis; sums of squares. |
+| `V4-FORM-B` · v4.30–v4.45, v4.201–v4.207, v4.407–v4.415 | Integral lattices, duals, discriminant groups with their forms, overlattices, isometries, genera and spinor genera, binary quadratic forms, definite and Lorentzian lattices. |
+
+The following rows include separately specified results and controls.
+
+| Scope and milestones | Mathematics |
+| --- | --- |
+| `V4-RES-A` · v4.46–v4.47, v4.300–v4.301 | Research computations with groups, ideals, algebras and schemes run as statements. |
+| `V4-RES-B` · v4.49–v4.51, v4.302 | Research computations with lattices and modules run as statements. |
 
 ## Requirements
 
