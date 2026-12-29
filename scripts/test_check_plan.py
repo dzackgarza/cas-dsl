@@ -228,6 +228,27 @@ def test_catalogue_result_requires_a_proof_path_to_its_inputs(plan, tmp_path, de
     assert not check(unit(0, "T20001", [], "Role: formalization. Items: `001.map`, `001.compose`."))
 
 
+def test_a_correction_of_a_prior_result_does_not_consume_the_later_generalization(plan, tmp_path):
+    items = tmp_path / "items"
+    items.mkdir()
+    (items / "053-based.md").write_text(
+        "# 053-based: Based modules\n\n### 053.from-basis: Basis\nneeds: 025.free\n"
+        "\n### 025.free: Free module\nkind: constructor\n", encoding="utf-8")
+    rules = tmp_path / "cas-dsl/specs/001-categorical-research-language/plan/allocation-rules.tsv"
+    rules.parent.mkdir(parents=True)
+    rules.write_text("pattern\tmilestone\n053.from-basis\tv1.14\n053.*\tV2-MOD\n025.*\tV2-MOD\n")
+    basis = "Role: formalization. Items: `053.from-basis`."
+    earlier = milestone("v1.14", unit(0, "T001", [], basis))
+    correction = milestone("v2.1", unit(1, "T20001", ["T001"], basis))
+    general = milestone("v2.2", unit(2, "T20002", [], "Role: formalization. Items: `025.free`."))
+    cas = document("cas-dsl", 2, milestone(
+        "v2.1", unit(0, "T004", [], f"Role: test. Items: `053.from-basis`, `025.free`. {LINKS}")))
+    formal = document("lean-categories", 15, earlier, correction, general)
+    assert not [s for s in plan(cas, formal, items) if s.startswith("catalogue ")]
+    rules.write_text("pattern\tmilestone\n053.*\tV2-MOD\n053.from-basis\tv1.14\n025.*\tV2-MOD\n")
+    assert "catalogue 053.from-basis: no formalization reaches the required 025.free" in plan(cas, formal, items)
+
+
 def test_original_ids_occur_once(tmp_path):
     path = tmp_path / "specs/001-x/tasks.md"
     path.parent.mkdir(parents=True)
