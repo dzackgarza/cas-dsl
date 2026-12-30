@@ -734,7 +734,7 @@ The order is the order of the task document. *After* lists the prerequisites in 
 | T196 | State the cardinality of the standard finite sets | test | 0.5 h | T301 | — | FR-003, FR-005, SC-001 |
 | T300 | Generate cardinality statements from a family | test | 3 h | T196 | — | FR-001, FR-002, FR-009 |
 | T556 | Write the checks that judge the kernel | integration | 1 h | T300 | — | FR-003, FR-006 |
-| T197 | Load the registry and look up objects and methods by name | core | 3.5 h | T556 | — | FR-003, FR-006, FR-015 |
+| T197 | Load the registry and look up objects and methods by name | core | 3.5 h | T556 | ai#119 T006, ai#102 T007 | FR-003, FR-006, FR-015 |
 | T198 | Parse the statements of the first tests | core | 4 h | T197 | — | FR-001, FR-003 |
 | T199 | Check the meaning of a statement against the catalogue | core | 4 h | T198 | — | FR-001, FR-003, FR-006 |
 | T200 | Compute through a leaf and compare | core | 4 h | T199 | lean-cas-dsl-leaves#11 T009 | FR-003, FR-005, FR-009, SC-001 |

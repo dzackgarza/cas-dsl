@@ -95,7 +95,7 @@ Budget: 3.5h
 Agent: frontier
 - [ ] T197 id = "T197"
     order = 6
-    prerequisites = ["T556"]
+    prerequisites = ["T556", "dzackgarza/ai#119:T006", "dzackgarza/ai#102:T007"]
     requirements = ["FR-003", "FR-006", "FR-015"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []

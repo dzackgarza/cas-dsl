@@ -185,6 +185,8 @@ digraph Version1 {
     "T352" [label="T352\nWrite the report of the closing\naudit"];
     "T353" [label="T353\nPublish version 1"];
   }
+  "dzackgarza/ai#102:T007" [label="ai\n025 T007", style=dashed];
+  "dzackgarza/ai#119:T006" [label="ai\n024 T006", style=dashed];
   "dzackgarza/ai#201:T004" [label="ai\n050 T004", style=dashed];
   "dzackgarza/ai#201:T005" [label="ai\n050 T005", style=dashed];
   "dzackgarza/ai#201:T006" [label="ai\n050 T006", style=dashed];
@@ -234,6 +236,8 @@ digraph Version1 {
   "T196" -> "T300";
   "T300" -> "T556";
   "T556" -> "T197";
+  "dzackgarza/ai#102:T007" -> "T197";
+  "dzackgarza/ai#119:T006" -> "T197";
   "T197" -> "T198";
   "T198" -> "T199";
   "T199" -> "T200";

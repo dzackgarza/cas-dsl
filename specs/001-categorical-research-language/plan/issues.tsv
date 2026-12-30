@@ -41,6 +41,8 @@ lean-cas-dsl-leaves	095-version-3	19	Version 3: native implementations of algebr
 lean-cas-dsl-leaves	096-version-4	20	Version 4: native implementations of forms, lattices and research computations
 lean-cas-dsl-leaves	097-version-5	21	Version 5: native implementations of the Sage families, comparison and closing obligations
 ai	000-feedback-loop	84	shared feedback timing completion
+ai	024-evaluator-workspace-boundary	119	evaluator workspace boundary
+ai	025-workflow-controlled-feedback	102	workflow-controlled feedback
 ai	050-role-workspaces-and-budgets	201	role workspaces and budgets
 ai-review-ci	005-lean-tiers-and-suite-guard	589	Lean check tiers and suite guard
 ai-review-ci	000-feedback-loop	573	complete shared timing history

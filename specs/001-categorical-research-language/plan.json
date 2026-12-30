@@ -2399,7 +2399,15 @@
       "id": "T197",
       "description": "Load the registry and look up objects and methods by name. Role: core. Items: `005.cardinality`. Agent: frontier. Proves: the kernel takes names and meanings from the published catalogue and from nowhere else. Full text: [records/v1.2.md](records/v1.2.md), section T197. Formal milestone: lean-categories published at 79c8765; Leaves milestone: lean-cas-dsl-leaves 089 v1.2.",
       "prerequisites": [
-        "T556"
+        "T556",
+        {
+          "issue": "dzackgarza/ai#119",
+          "task": "T006"
+        },
+        {
+          "issue": "dzackgarza/ai#102",
+          "task": "T007"
+        }
       ],
       "requirements": [
         "FR-003",
