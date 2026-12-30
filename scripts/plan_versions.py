@@ -1313,7 +1313,7 @@ def sealed_table(leaves: check_plan.Document, cas: check_plan.Document) -> str:
     bindings = ["delivery\tpin\tbackend\tcas_issue\tsealed_task\tcas_delivery"]
     for pin in leaves.tasks:
         for backend, names in check_plan.sealed_pairs(pin, cas.issue):
-            if backend not in work or "dzackgarza/lean-cas-dsl-leaves#10:T611" not in pin.prerequisites:
+            if backend not in work or "dzackgarza/lean-cas-dsl-leaves#12:T611" not in pin.prerequisites:
                 raise RecordError(f"{leaves.feature} {pin.id}: invalid sealed input for {backend}")
             delivery, remaining = work.pop(backend)
             if delivery != pin.milestone:

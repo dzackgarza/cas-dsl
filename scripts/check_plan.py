@@ -515,7 +515,7 @@ def sealed_input_findings(root: Path, leaves: Document, cas: dict[int, Document]
                           held: dict | None = None, table: str | None = None) -> list[str]:
     """Check declared held inputs separately from published prerequisites."""
     path = root / "specs" / leaves.feature / "sealed-inputs.tsv"
-    guard = f"{OWNER}/lean-cas-dsl-leaves#10:T611"
+    guard = f"{OWNER}/lean-cas-dsl-leaves#12:T611"
     pins = [t for t in leaves.tasks if guard in t.prerequisites
             or "Required test commits from " in t.description]
     if table is None:

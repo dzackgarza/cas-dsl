@@ -120,14 +120,14 @@ def trees(tmp_path: Path) -> Path:
     write(plan + "allocation-rules.tsv", RULES)
     write(plan + "scopes.tsv", SCOPES)
     write(plan + "categories.tsv", CATEGORIES)
-    rows = [("lean-cas-dsl-leaves", "000-feedback-loop", 10), ("cas-dsl", "001-categorical-research-language", 2), ("lean-categories", "013-obligations-and-routes", 13),
+    rows = [("lean-cas-dsl-leaves", "000-feedback-loop", 12), ("cas-dsl", "001-categorical-research-language", 2), ("lean-categories", "013-obligations-and-routes", 13),
             ("lean-categories", "010-api", 264)]
     rows += [(repo, pv.version_feature(repo, version), 100 * version + n if version < 3 else 0)
              for n, repo in enumerate(pv.FIRST_FEATURE) for version in pv.VERSIONS]
     write(plan + "issues.tsv", "repository\tfeature\tissue\tname\n"
           + "".join(f"{repo}\t{feature}\t{issue}\tName of {feature}\n" for repo, feature, issue in rows))
     write("lean-cas-dsl-leaves/specs/000-feedback-loop/tasks.md",
-          "# Tasks for [Native feedback](https://github.com/dzackgarza/lean-cas-dsl-leaves/issues/10)\n\n"
+          "# Tasks for [Native feedback](https://github.com/dzackgarza/lean-cas-dsl-leaves/issues/12)\n\n"
           + check_plan.START + "## Milestone v1.1: Verified inputs\n" + FIELDS
           + '\n### Unit 1: T611\nPaths: scripts/**\nBudget: 1h\n- [ ] T611 id = "T611"\n'
           + '    order = 0\n    prerequisites = []\n    requirements = []\n    evidence = {"pending":"receipt"}\n'
@@ -238,7 +238,7 @@ def test_prerequisites(trees):
     published = task(contract, "Publish the obligations of Group actions")
     contract_pin = task(leaves, "Set the contract revision to milestone v2.4")
     assert contract_pin.prerequisites == [f"dzackgarza/lean-cas-dsl-leaf-contracts#202:{published.id}",
-                                          "dzackgarza/cas-dsl#200:T361", "dzackgarza/lean-cas-dsl-leaves#10:T611"]
+                                          "dzackgarza/cas-dsl#200:T361", "dzackgarza/lean-cas-dsl-leaves#12:T611"]
     assert leaf.prerequisites == [contract_pin.id]
     assert sealed.milestone == task(cas, "Integrate Group").milestone == "v2.4"
     assert "push it" not in task(cas, "Integrate Group").description
@@ -605,7 +605,7 @@ def test_held_tests_and_generated_backend_belong_to_the_same_result():
                                      description="Role: test. Items: `001.map`."))
     leaves.tasks.append(check_plan.Task("T002", leaves.repo, leaves.feature, milestone="v2.1",
                                         description="Required test commits from dzackgarza/cas-dsl#30: T003 uses T001.",
-                                        prerequisites=["dzackgarza/lean-cas-dsl-leaves#10:T611"]))
+                                        prerequisites=["dzackgarza/lean-cas-dsl-leaves#12:T611"]))
     leaves.tasks.append(check_plan.Task("T003", leaves.repo, leaves.feature, milestone="v2.1",
                                         description="Role: leaf. Items: `001.map`.",
                                         prerequisites=["T002"]))

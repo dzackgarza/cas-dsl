@@ -180,7 +180,7 @@ def test_held_inputs_follow_the_approved_delivery(tmp_path):
     table = directory / "sealed-inputs.tsv"
     header = "delivery\tpin\tbackend\tcas_issue\tsealed_task\tcas_delivery\n"
     row = "v2.30\tT201\tT202\t30\tT123\tv2.30\n"
-    pin = unit(0, "T201", ["dzackgarza/lean-cas-dsl-leaves#10:T611"],
+    pin = unit(0, "T201", ["dzackgarza/lean-cas-dsl-leaves#12:T611"],
                "Required test commits from dzackgarza/cas-dsl#30: T202 uses T123.")
     leaf = check_plan.parse_document(document("lean-cas-dsl-leaves", 18, milestone(
         "v2.30", pin, unit(1, "T202", ["T201"]))), "lean-cas-dsl-leaves", directory.name)
