@@ -30,7 +30,7 @@ lean-cas-dsl-leaf-contracts	006-version-2	20	Version 2: contract of the ordinary
 lean-cas-dsl-leaf-contracts	007-version-3	21	Version 3: contract of algebras, presented groups, commutative algebra, topology, geometry
 lean-cas-dsl-leaf-contracts	008-version-4	22	Version 4: contract of forms, lattices and research computations
 lean-cas-dsl-leaf-contracts	009-version-5	23	Version 5: contract of the Sage families, comparison and closing obligations
-lean-cas-dsl-leaves	000-feedback-loop	10	native development feedback
+lean-cas-dsl-leaves	000-feedback-loop	12	native development feedback
 lean-cas-dsl-leaves	089-core-transport-witnesses	11	core transport witnesses
 lean-cas-dsl-leaves	090-independent-extension-trials	14	independent extension and replacement trials
 lean-cas-dsl-leaves	091-enumeration-slice	15	enumeration slice

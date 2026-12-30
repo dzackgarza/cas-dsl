@@ -13655,7 +13655,7 @@ Budget: 3.5h
 Agent: weaker
 - [ ] T056 id = "T056"
     order = 963
-    prerequisites = ["T055", "dzackgarza/lean-cas-dsl-leaves#10:T003", "dzackgarza/lean-cas-dsl-leaf-contracts#1:T035"]
+    prerequisites = ["T055", "dzackgarza/lean-cas-dsl-leaves#12:T003", "dzackgarza/lean-cas-dsl-leaf-contracts#1:T035"]
     requirements = ["FR-001", "FR-002", "FR-012", "SC-005", "SC-006"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []

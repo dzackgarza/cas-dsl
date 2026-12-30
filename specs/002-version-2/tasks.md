@@ -138,7 +138,7 @@ Budget: 4h
 Agent: frontier
 - [ ] T225 id = "T225"
     order = 9
-    prerequisites = ["T287", "dzackgarza/ai#84:T001", "dzackgarza/ai#84:T004", "dzackgarza/ai-review-ci#573:T009", "dzackgarza/lean-categories#264:T013", "dzackgarza/lean-categories#264:T018", "dzackgarza/lean-categories#264:T019", "dzackgarza/lean-cas-dsl-leaf-contracts#1:T036", "dzackgarza/lean-cas-dsl-leaves#10:T003"]
+    prerequisites = ["T287", "dzackgarza/ai#84:T001", "dzackgarza/ai#84:T004", "dzackgarza/ai-review-ci#573:T009", "dzackgarza/lean-categories#264:T013", "dzackgarza/lean-categories#264:T018", "dzackgarza/lean-categories#264:T019", "dzackgarza/lean-cas-dsl-leaf-contracts#1:T036", "dzackgarza/lean-cas-dsl-leaves#12:T003"]
     requirements = ["FR-010", "FR-011"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -195,7 +195,7 @@ Budget: 2h
 Agent: weaker
 - [ ] T549 id = "T549"
     order = 13
-    prerequisites = ["T548", "dzackgarza/lean-cas-dsl-leaf-contracts#20:T612", "dzackgarza/lean-cas-dsl-leaves#10:T610"]
+    prerequisites = ["T548", "dzackgarza/lean-cas-dsl-leaf-contracts#20:T612", "dzackgarza/lean-cas-dsl-leaves#12:T610"]
     requirements = ["FR-008", "FR-010", "FR-011"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
