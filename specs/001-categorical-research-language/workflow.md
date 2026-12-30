@@ -876,7 +876,7 @@ The order is the order of the task document. *After* lists the prerequisites in 
 
 | Task | Title | Role | Budget | After | Elsewhere | Requirements |
 |---|---|---|---:|---|---|---|
-| T560 | Compare every commit and the contract library with the tag | integration | 1 h | T559 | — | FR-015 |
+| ~~T560~~ | Compare every commit and the contract library with the tag | integration | 1 h | T559 | — | FR-015 |
 | T220 | Compare every commit and the contract library with the baseline | integration | 1 h | T168, T560 | — | FR-015 |
 | T221 | State that the answers do not depend on the engine | test | 3 h | T220 | — | FR-015, SC-007 |
 | T222 | Connect the second engine and close the milestone | integration | 1 h | T221 | lean-cas-dsl-leaves#11 T011 | FR-015, SC-007 |

@@ -1342,7 +1342,7 @@ Acceptance: just test-ci && just test-milestone v1.16b
 Paths: scripts/check_frozen.py
 Budget: 1h
 Agent: open-high
-- [ ] T560 id = "T560"
+- [x] T560 id = "T560"
     order = 98
     prerequisites = ["T559"]
     requirements = ["FR-015"]
