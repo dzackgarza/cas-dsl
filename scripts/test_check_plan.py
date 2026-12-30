@@ -127,6 +127,13 @@ def test_program_milestone_counts_all_repositories(plan):
     assert any("milestone v2.1 plans 56h over all repositories" in line for line in plan(cas, formal))
 
 
+def test_program_requires_less_than_two_days(plan):
+    cas = document("cas-dsl", 2, milestone("v2.1a", *(unit(n, f"T{100 + n}", [], LINKS, "4h") for n in range(6))))
+    formal = document("lean-categories", 15, milestone("v2.1", *(unit(n, f"T{200 + n}", [], budget="4h") for n in range(6))))
+    assert not any("over all repositories" in line for line in plan(cas, formal.replace("4h", "3.5h", 1)))
+    assert any("milestone v2.1 plans 48h over all repositories" in line for line in plan(cas, formal))
+
+
 def test_a_feature_outside_the_plan_adds_no_hours(tmp_path):
     """Feature 002 of ai numbers its own milestones from v1.0; feature 050 belongs to this plan."""
     root = tmp_path / "ai"

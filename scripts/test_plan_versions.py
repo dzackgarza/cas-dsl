@@ -316,6 +316,12 @@ def test_an_oversized_outcome_requires_a_human_cut(trees):
         pv.cut_into_parts(inputs, inputs.scopes["V2-GRP"], [("groups", ["groups.group"]), ("big", names)], {}, set(), {2: 400}, True)
 
 
+def test_reserved_work_counts_towards_the_strict_limit(trees):
+    inputs = pv.read_inputs(trees / "cas-dsl" / pv.PLAN, trees / "lean-categories/specs/012-category-interfaces/items")
+    with pytest.raises(plan_records.RecordError, match="V2-GRP"):
+        pv.cut_into_parts(inputs, inputs.scopes["V2-GRP"], [], {}, set(), {1: 47 * pv.HOUR}, True)
+
+
 def test_labels_are_replaced_everywhere(trees):
     generate(trees)
     records = (trees / "cas-dsl/specs/003-version-3/records/V3-SYM.md").read_text(encoding="utf-8")
@@ -538,6 +544,17 @@ def test_regeneration_rebuilds_the_index_from_live_work():
     for bad in [[], outcomes * 2, outcomes + [["v2.6", "V2-SETS", "2", "Unused"]]]:
         with pytest.raises(plan_records.RecordError):
             pv.outcome_rows(bad, [doc], {"001.map": {"category": "001-sets"}})
+
+
+def test_regeneration_checks_the_budget_of_the_whole_outcome():
+    plans = [check_plan.Document("cas-dsl", "002-version-2"), check_plan.Document("lean-categories", "015-version-2")]
+    for doc in plans:
+        doc.tasks.extend(check_plan.Task(f"T{n:03d}", doc.repo, doc.feature, milestone="v2.5", budget=4) for n in range(6))
+    outcomes = [["v2.5", "V2-SETS", "1", "Compose functions"]]
+    with pytest.raises(plan_records.RecordError, match="budget of 48h"):
+        pv.outcome_rows(outcomes, plans, {})
+    plans[1].tasks[-1].budget = 3.5
+    assert pv.outcome_rows(outcomes, plans, {})[1][4] == "47.5"
 
 
 def test_approved_check_catches_stale_evidence_and_missing_outputs(trees, monkeypatch, capsys):
