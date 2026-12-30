@@ -89,6 +89,24 @@ test-ci: check-caps check-projections check-sage-inventory
 _lean-axiom-audit:
     @lake build AxiomAudit
 
+[doc("Check the task documents: those of this repository, or with DIR those of all repositories of the plan in DIR.")]
+check-plan dir="":
+    #!/usr/bin/env bash
+    set -euo pipefail
+    dir={{ quote(dir) }}
+    repos=(--repo cas-dsl=.)
+    if [ -n "$dir" ]; then
+        for name in lean-categories lean-cas-dsl-leaf-contracts lean-cas-dsl-leaves ai ai-review-ci; do
+            if [ ! -d "$dir/$name" ]; then
+                echo "check-plan: no checkout $dir/$name" >&2
+                exit 1
+            fi
+            repos+=(--repo "$name=$dir/$name")
+        done
+        (cd "$dir/ai/spec-kit/workflows/formal" && lake build flow) >&2
+    fi
+    exec python3 scripts/check_plan.py "${repos[@]}"
+
 [private]
 _check-projections:
     #!/usr/bin/env bash

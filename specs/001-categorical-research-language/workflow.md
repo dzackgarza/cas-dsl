@@ -740,7 +740,7 @@ The order is the order of the task document. *After* lists the prerequisites in 
 | T200 | Compute through a leaf and compare | core | 4 h | T199 | lean-cas-dsl-leaves#11 T009 | FR-003, FR-005, FR-009, SC-001 |
 | T201 | Prepare the first evaluation rows, instructions and CI | integration | 2 h | T200 | ai-review-ci#589 T004 | FR-005, FR-011, SC-001 |
 | ~~T557~~ | Judge an exemption only when the repository of its task is given | integration | 0.5 h | — | — | FR-011 |
-| T558 | Check the plan with one recipe | integration | 0.5 h | T557 | — | FR-011 |
+| ~~T558~~ | Check the plan with one recipe | integration | 0.5 h | T557 | — | FR-011 |
 | T302 | Check the plan and its derived view in the push tier | integration | 0.5 h | T201, T557, T558 | — | FR-011 |
 
 ### v1.4b: Finite and pointed maps run through the contract

@@ -173,7 +173,7 @@ Paths: justfile
 Budget: 0.5h
 Token budget: 2057
 Agent: open-high
-- [ ] T558 id = "T558"
+- [x] T558 id = "T558"
     order = 12
     prerequisites = ["T557"]
     requirements = ["FR-011"]
