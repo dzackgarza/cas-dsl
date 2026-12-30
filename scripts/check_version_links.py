@@ -20,6 +20,7 @@ the two.
 import argparse
 import hashlib
 import json
+import os
 import re
 import subprocess
 import sys
@@ -95,8 +96,10 @@ def owner_links(root):
 
 def formal_projection(formal_checkout):
     checkout = formal_checkout.resolve()
+    local = subprocess.check_output(["git", "rev-parse", "--local-env-vars"], text=True).splitlines()
+    env = {key: value for key, value in os.environ.items() if key not in local}
     pin = subprocess.check_output(
-        ["git", "-C", str(checkout), "rev-parse", "HEAD"], text=True
+        ["git", "-C", str(checkout), "rev-parse", "HEAD"], text=True, env=env
     ).strip()
     changes = subprocess.check_output(
         [
@@ -111,6 +114,7 @@ def formal_projection(formal_checkout):
             FORMAL_TOOL_PATH,
         ],
         text=True,
+        env=env,
     )
     if changes:
         raise ValueError(
@@ -133,6 +137,7 @@ def formal_projection(formal_checkout):
         capture_output=True,
         text=True,
         cwd=tempfile.gettempdir(),
+        env=env,
     )
     if owner.returncode != 0:
         raise ValueError(
@@ -205,7 +210,6 @@ def validate_owner_and_tasks(root, projection):
             f"version IDs differ: missing {sorted(set(versions) - set(links))}; "
             f"extra {sorted(set(links) - set(versions))}"
         )
-    # Versions 2 to 5 have their own features; an id is unique over all task documents.
     task_text = "\n".join(path.read_text() for path in sorted(root.glob(TASKS_GLOB)))
     for task, expected in versions.items():
         actual = links[task]

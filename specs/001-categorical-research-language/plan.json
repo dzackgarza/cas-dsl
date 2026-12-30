@@ -2194,7 +2194,7 @@
   "tasks": [
     {
       "id": "T194",
-      "description": "Bootstrap a clean clone and wire the corpus into the recipes. Role: integration. Agent: frontier. Proves: every later check runs from a clean clone with one command. Full text: [records/v1.2.md](records/v1.2.md), section T194. Formal milestone: lean-categories published at 79c8765; Leaves milestone: lean-cas-dsl-leaves 089 v1.1.",
+      "description": "Bootstrap a clean clone and wire the corpus into the recipes. Role: integration. Agent: frontier. Proves: every later check runs from a clean clone with one command. Full text: [records/v1.2.md](records/v1.2.md), section T194. Formal milestone: lean-categories published at 79c8765; Leaves milestone: lean-cas-dsl-leaves 089 v1.2.",
       "prerequisites": [
         {
           "issue": "dzackgarza/ai-review-ci#589",
@@ -2214,7 +2214,7 @@
     },
     {
       "id": "T195",
-      "description": "Write the check of the sealed corpus. Role: integration. Agent: frontier. Proves: a published statement and its expected outcome cannot be edited unnoticed. Full text: [records/v1.2.md](records/v1.2.md), section T195. Formal milestone: lean-categories published at 79c8765; Leaves milestone: lean-cas-dsl-leaves 089 v1.1.",
+      "description": "Write the check of the sealed corpus. Role: integration. Agent: frontier. Proves: a published statement and its expected outcome cannot be edited unnoticed. Full text: [records/v1.2.md](records/v1.2.md), section T195. Formal milestone: lean-categories published at 79c8765; Leaves milestone: lean-cas-dsl-leaves 089 v1.2.",
       "prerequisites": [
         "T194"
       ],
@@ -2227,7 +2227,7 @@
     },
     {
       "id": "T301",
-      "description": "Seal the existing corpus and open its registers. Role: test. Agent: open-standard. Proves: the independent questions are fixed before any implementation reads them. Full text: [records/v1.2.md](records/v1.2.md), section T301. Formal milestone: lean-categories published at 79c8765; Leaves milestone: lean-cas-dsl-leaves 089 v1.1.",
+      "description": "Seal the existing corpus and open its registers. Role: test. Agent: open-standard. Proves: the independent questions are fixed before any implementation reads them. Full text: [records/v1.2.md](records/v1.2.md), section T301. Formal milestone: lean-categories published at 79c8765; Leaves milestone: lean-cas-dsl-leaves 089 v1.2.",
       "prerequisites": [
         "T195"
       ],
@@ -2240,7 +2240,7 @@
     },
     {
       "id": "T196",
-      "description": "State the cardinality of the standard finite sets. Role: test. Items: `005.cardinality`. Agent: open-standard. Proves: the expected outcomes of the first evaluation exist before the kernel. Full text: [records/v1.2.md](records/v1.2.md), section T196. Formal milestone: lean-categories published at 79c8765; Leaves milestone: lean-cas-dsl-leaves 089 v1.1.",
+      "description": "State the cardinality of the standard finite sets. Role: test. Items: `005.cardinality`. Agent: open-standard. Proves: the expected outcomes of the first evaluation exist before the kernel. Full text: [records/v1.2.md](records/v1.2.md), section T196. Formal milestone: lean-categories published at 79c8765; Leaves milestone: lean-cas-dsl-leaves 089 v1.2.",
       "prerequisites": [
         "T301"
       ],
@@ -2254,7 +2254,7 @@
     },
     {
       "id": "T300",
-      "description": "Generate cardinality statements from a family. Role: test. Items: `005.cardinality`. Agent: frontier. Proves: statements with values that no implementer has seen can be added at any time. Full text: [records/v1.2.md](records/v1.2.md), section T300. Formal milestone: lean-categories published at 79c8765; Leaves milestone: lean-cas-dsl-leaves 089 v1.1.",
+      "description": "Generate cardinality statements from a family. Role: test. Items: `005.cardinality`. Agent: frontier. Proves: statements with values that no implementer has seen can be added at any time. Full text: [records/v1.2.md](records/v1.2.md), section T300. Formal milestone: lean-categories published at 79c8765; Leaves milestone: lean-cas-dsl-leaves 089 v1.2.",
       "prerequisites": [
         "T196"
       ],
@@ -2268,7 +2268,7 @@
     },
     {
       "id": "T556",
-      "description": "Write the checks that judge the kernel. Role: integration. Agent: frontier. Proves: the author of the kernel does not write the checks that judge it. Full text: [records/v1.2.md](records/v1.2.md), section T556. Formal milestone: lean-categories published at 79c8765; Leaves milestone: lean-cas-dsl-leaves 089 v1.1.",
+      "description": "Write the checks that judge the kernel. Role: integration. Agent: frontier. Proves: the author of the kernel does not write the checks that judge it. Full text: [records/v1.2.md](records/v1.2.md), section T556. Formal milestone: lean-categories published at 79c8765; Leaves milestone: lean-cas-dsl-leaves 089 v1.2.",
       "prerequisites": [
         "T300"
       ],
@@ -2281,7 +2281,7 @@
     },
     {
       "id": "T197",
-      "description": "Load the registry and look up objects and methods by name. Role: core. Items: `005.cardinality`. Agent: frontier. Proves: the kernel takes names and meanings from the published catalogue and from nowhere else. Full text: [records/v1.2.md](records/v1.2.md), section T197. Formal milestone: lean-categories published at 79c8765; Leaves milestone: lean-cas-dsl-leaves 089 v1.1.",
+      "description": "Load the registry and look up objects and methods by name. Role: core. Items: `005.cardinality`. Agent: frontier. Proves: the kernel takes names and meanings from the published catalogue and from nowhere else. Full text: [records/v1.2.md](records/v1.2.md), section T197. Formal milestone: lean-categories published at 79c8765; Leaves milestone: lean-cas-dsl-leaves 089 v1.2.",
       "prerequisites": [
         "T556"
       ],
@@ -2295,7 +2295,7 @@
     },
     {
       "id": "T198",
-      "description": "Parse the statements of the first tests. Role: core. Agent: frontier. Proves: the kernel reads the independently written files themselves. Full text: [records/v1.2.md](records/v1.2.md), section T198. Formal milestone: lean-categories published at 79c8765; Leaves milestone: lean-cas-dsl-leaves 089 v1.1.",
+      "description": "Parse the statements of the first tests. Role: core. Agent: frontier. Proves: the kernel reads the independently written files themselves. Full text: [records/v1.2.md](records/v1.2.md), section T198. Formal milestone: lean-categories published at 79c8765; Leaves milestone: lean-cas-dsl-leaves 089 v1.2.",
       "prerequisites": [
         "T197"
       ],
@@ -2308,7 +2308,7 @@
     },
     {
       "id": "T199",
-      "description": "Check the meaning of a statement against the catalogue. Role: core. Items: `005.cardinality`. Agent: frontier. Proves: a statement has a checked meaning before any engine exists. Full text: [records/v1.2.md](records/v1.2.md), section T199. Formal milestone: lean-categories published at 79c8765; Leaves milestone: lean-cas-dsl-leaves 089 v1.1.",
+      "description": "Check the meaning of a statement against the catalogue. Role: core. Items: `005.cardinality`. Agent: frontier. Proves: a statement has a checked meaning before any engine exists. Full text: [records/v1.2.md](records/v1.2.md), section T199. Formal milestone: lean-categories published at 79c8765; Leaves milestone: lean-cas-dsl-leaves 089 v1.2.",
       "prerequisites": [
         "T198"
       ],
@@ -2322,7 +2322,7 @@
     },
     {
       "id": "T200",
-      "description": "Compute through a leaf and compare. Role: core. Items: `005.cardinality`. Agent: frontier. Proves: a real engine answers a checked statement through the published contract. Full text: [records/v1.2.md](records/v1.2.md), section T200. Formal milestone: lean-categories published at 79c8765; Leaves milestone: lean-cas-dsl-leaves 089 v1.1.",
+      "description": "Compute through a leaf and compare. Role: core. Items: `005.cardinality`. Agent: frontier. Proves: a real engine answers a checked statement through the published contract. Full text: [records/v1.2.md](records/v1.2.md), section T200. Formal milestone: lean-categories published at 79c8765; Leaves milestone: lean-cas-dsl-leaves 089 v1.2.",
       "prerequisites": [
         "T199",
         {
@@ -2341,7 +2341,7 @@
     },
     {
       "id": "T201",
-      "description": "Prepare the first evaluation rows, instructions and CI. Role: integration. Items: `005.cardinality`. Agent: weaker. Proves: the first evaluation holds from a clean clone and is protected from now on. Full text: [records/v1.2.md](records/v1.2.md), section T201. Formal milestone: lean-categories published at 79c8765; Leaves milestone: lean-cas-dsl-leaves 089 v1.1.",
+      "description": "Prepare the first evaluation rows, instructions and CI. Role: integration. Items: `005.cardinality`. Agent: weaker. Proves: the first evaluation holds from a clean clone and is protected from now on. Full text: [records/v1.2.md](records/v1.2.md), section T201. Formal milestone: lean-categories published at 79c8765; Leaves milestone: lean-cas-dsl-leaves 089 v1.2.",
       "prerequisites": [
         "T200",
         {
@@ -2359,7 +2359,7 @@
     },
     {
       "id": "T557",
-      "description": "Judge an exemption only when the repository of its task is given. Role: integration. Agent: open-standard. Proves: the plan check of this repository alone reports no false finding. Full text: [records/v1.2.md](records/v1.2.md), section T557. Formal milestone: lean-categories published at 79c8765; Leaves milestone: lean-cas-dsl-leaves 089 v1.1.",
+      "description": "Judge an exemption only when the repository of its task is given. Role: integration. Agent: open-standard. Proves: the plan check of this repository alone reports no false finding. Full text: [records/v1.2.md](records/v1.2.md), section T557. Formal milestone: lean-categories published at 79c8765; Leaves milestone: lean-cas-dsl-leaves 089 v1.2.",
       "prerequisites": [],
       "requirements": [
         "FR-011"
@@ -2370,7 +2370,7 @@
     },
     {
       "id": "T558",
-      "description": "Check the plan with one recipe. Role: integration. Agent: open-high. Proves: one command checks the plan of this repository, or of all repositories. Full text: [records/v1.2.md](records/v1.2.md), section T558. Formal milestone: lean-categories published at 79c8765; Leaves milestone: lean-cas-dsl-leaves 089 v1.1.",
+      "description": "Check the plan with one recipe. Role: integration. Agent: open-high. Proves: one command checks the plan of this repository, or of all repositories. Full text: [records/v1.2.md](records/v1.2.md), section T558. Formal milestone: lean-categories published at 79c8765; Leaves milestone: lean-cas-dsl-leaves 089 v1.2.",
       "prerequisites": [
         "T557"
       ],
@@ -2383,7 +2383,7 @@
     },
     {
       "id": "T302",
-      "description": "Check the plan and its derived view in the push tier. Role: integration. Agent: weaker. Proves: a task that is too large, a cycle or a missing prerequisite is refused before it is published. Full text: [records/v1.2.md](records/v1.2.md), section T302. Formal milestone: lean-categories published at 79c8765; Leaves milestone: lean-cas-dsl-leaves 089 v1.1.",
+      "description": "Check the plan and its derived view in the push tier. Role: integration. Agent: weaker. Proves: a task that is too large, a cycle or a missing prerequisite is refused before it is published. Full text: [records/v1.2.md](records/v1.2.md), section T302. Formal milestone: lean-categories published at 79c8765; Leaves milestone: lean-cas-dsl-leaves 089 v1.2.",
       "prerequisites": [
         "T201",
         "T557",
@@ -3115,7 +3115,7 @@
     },
     {
       "id": "T561",
-      "description": "Audit which backend answers the operations of one category. Role: integration. Items: `054.enumeration`. Agent: open-high. Proves: that a module backend contains no traversal is checked by a program. Full text: [records/v1.9.md](records/v1.9.md), section T561. Formal milestone: lean-categories published at 79c8765; Leaves milestone: lean-cas-dsl-leaves 089 v1.1.",
+      "description": "Audit which backend answers the operations of one category. Role: integration. Items: `054.enumeration`. Agent: open-high. Proves: that a module backend contains no traversal is checked by a program. Full text: [records/v1.9.md](records/v1.9.md), section T561. Formal milestone: lean-categories published at 79c8765; Leaves milestone: lean-cas-dsl-leaves 089 v1.2.",
       "prerequisites": [],
       "requirements": [
         "FR-006",
@@ -3537,7 +3537,7 @@
     },
     {
       "id": "T559",
-      "description": "Compare the kernel in the working tree with a tag. Role: integration. Agent: open-high. Proves: that the kernel did not change since a tag is found by a program. Full text: [records/v1.14.md](records/v1.14.md), section T559. Formal milestone: lean-categories published at 79c8765; Leaves milestone: lean-cas-dsl-leaves 089 v1.1.",
+      "description": "Compare the kernel in the working tree with a tag. Role: integration. Agent: open-high. Proves: that the kernel did not change since a tag is found by a program. Full text: [records/v1.14.md](records/v1.14.md), section T559. Formal milestone: lean-categories published at 79c8765; Leaves milestone: lean-cas-dsl-leaves 089 v1.2.",
       "prerequisites": [],
       "requirements": [
         "FR-006",
@@ -3689,7 +3689,7 @@
     },
     {
       "id": "T560",
-      "description": "Compare every commit and the contract library with the tag. Role: integration. Agent: open-high. Proves: an unchanged kernel is a checked fact about every commit after the baseline. Full text: [records/v1.16.md](records/v1.16.md), section T560. Formal milestone: lean-categories published at 79c8765; Leaves milestone: lean-cas-dsl-leaves 089 v1.1.",
+      "description": "Compare every commit and the contract library with the tag. Role: integration. Agent: open-high. Proves: an unchanged kernel is a checked fact about every commit after the baseline. Full text: [records/v1.16.md](records/v1.16.md), section T560. Formal milestone: lean-categories published at 79c8765; Leaves milestone: lean-cas-dsl-leaves 089 v1.2.",
       "prerequisites": [
         "T559"
       ],

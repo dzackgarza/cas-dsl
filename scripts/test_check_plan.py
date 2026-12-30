@@ -57,7 +57,7 @@ def test_a_correct_plan_has_no_findings(plan):
 
 @pytest.mark.parametrize("units, expected", [
     ([unit(0, "T004", [], LINKS, "5h")], "needs a Budget of at most 4h"),
-    ([unit(0, "T004", [], LINKS, "4h"), *(unit(n, f"T{100 + n}", [], LINKS, "4h") for n in range(1, 13))], "plans 52h, more than 48h"),
+    ([unit(0, "T004", [], LINKS, "4h"), *(unit(n, f"T{100 + n}", [], LINKS, "4h") for n in range(1, 13))], "plans 52h, expected less than 48h"),
     ([unit(0, "T004", [], LINKS), unit(1, "T004", [], LINKS)], "duplicate task id T004"),
     ([unit(1, "T004", [], LINKS)], "order 1 is not its position 0"),
     ([unit(0, "T004", ["T009"], LINKS)], "T009 does not exist"),
@@ -145,7 +145,7 @@ def test_a_feature_outside_the_plan_adds_no_hours(tmp_path):
             "v1.1b", *(unit(n - 1, f"T{n:03d}", [], budget="4h") for n in range(8, 15)))), encoding="utf-8")
     findings, _, _ = check_plan.check({"ai": root}, None)
     assert [line for line in findings if "over all repositories" in line] == [
-        "milestone v1.1 plans 56h over all repositories, more than 48h"]
+        "milestone v1.1 plans 56h over all repositories, expected less than 48h"]
 
 
 def test_a_finished_correction_is_not_planned_work():

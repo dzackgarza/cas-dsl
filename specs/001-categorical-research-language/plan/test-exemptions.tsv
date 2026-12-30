@@ -11,3 +11,4 @@ lean-cas-dsl-leaves 000 T001	test	runs the tests of the leaves and computes no v
 lean-cas-dsl-leaves 000 T002	test	calls the tests before a commit and computes no value of an obligation
 lean-cas-dsl-leaves 089 T010	test	checks the sources of the leaves and computes no value of an obligation
 lean-cas-dsl-leaves 089 T009	test	its statements are fixed in its record as the file tests/conformance/cardinality.json, because no kernel runs the suite before it
+lean-cas-dsl-leaves 089 T043	test	only the installed helper inventory changes. T009 supplies the same 13 fixed cardinality cases for source and installed trials. test_package_uses_only_reachable_helpers checks the import closure.

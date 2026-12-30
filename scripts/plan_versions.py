@@ -31,6 +31,7 @@ from __future__ import annotations
 import argparse
 import collections
 import heapq
+import math
 import re
 import sys
 from dataclasses import dataclass, field
@@ -379,7 +380,7 @@ def cut_into_parts(
         weights = [(i, formal_weight(inputs.items[i])) for i in identifiers]
         part.formal.extend((category, names, units) for names, units in pack(weights, FORMAL_LIMIT, first))
         part.closings.extend(closings.get(position, ()))
-    if part_units(inputs, part) > PART_LIMIT or set(reserved) - {1}:
+    if part_units(inputs, part) >= PART_LIMIT or set(reserved) - {1}:
         raise RecordError(f"{scope.label}: define separate outcomes for the independent results before allocating tasks")
     return [part] if part.formal or part.closings or part.reserved else []
 
@@ -1252,7 +1253,7 @@ def outcome_rows(outcomes: list[list[str]], documents: list[check_plan.Document]
                  catalogue: dict[str, dict[str, str]]) -> list[list[str]]:
     """Recompute each outcome from the work actually assigned to every contributor."""
     cells = collections.defaultdict(lambda: collections.defaultdict(collections.Counter))
-    hours = collections.Counter()
+    contributions = collections.defaultdict(list)
     items = collections.defaultdict(set)
     titles = collections.defaultdict(set)
     providers = {}
@@ -1274,7 +1275,7 @@ def outcome_rows(outcomes: list[list[str]], documents: list[check_plan.Document]
             if task.milestone in doc.milestones:
                 titles[number].add(doc.milestones[task.milestone]["title"])
             cells[number][doc.repo][doc.feature[:3], task.milestone] += 1
-            hours[number] += task.planned
+            contributions[number].append(task.planned)
             items[number].update(check_plan.role_and_items(task.description)[1])
     rows = [["number", "scope", "part", "title", "hours", *REPOSITORIES, "categories", "items"]]
     slots = set()
@@ -1291,13 +1292,14 @@ def outcome_rows(outcomes: list[list[str]], documents: list[check_plan.Document]
             if provider != number and provider in cells:
                 raise RecordError(f"outcomes.tsv: {provider} must precede {number}")
         slots.add((scope, part))
-        if not 0 < hours[number] <= check_plan.MILESTONE_HOURS:
-            raise RecordError(f"{number}: check the outcome budget of {hours[number]:g}h")
+        hours = math.fsum(contributions[number])
+        if not 0 < hours < check_plan.MILESTONE_HOURS:
+            raise RecordError(f"{number}: check the outcome budget of {hours:g}h")
         entries = cells.pop(number)
         owners = ["; ".join(f"{feature} {name} ({count})" for (feature, name), count in entries[repo].items()) or "-"
                   for repo in REPOSITORIES]
         categories = sorted({catalogue[item]["category"] for item in items[number]})
-        rows.append([*row, f"{hours[number]:g}", *owners, " ".join(categories) or "-", str(len(items[number]))])
+        rows.append([*row, f"{hours:g}", *owners, " ".join(categories) or "-", str(len(items[number]))])
     if cells:
         raise RecordError(f"outcomes.tsv: missing outcomes for {', '.join(cells)}")
     return rows

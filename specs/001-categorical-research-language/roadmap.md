@@ -114,16 +114,17 @@ size; it is first divided into units as above, and what is left keeps the old
 identifier. `Agent: frontier` stays with the frontier agents.
 
 **Pushes.** In every task document a heading `## Milestone` begins a milestone
-or a lettered part of one. Each section delivers an independently usable result. Only its completion\npermits a push after `just test-push` has passed. The command of
-the line `Acceptance:` is run after it. A tag that a record names is pushed when
-the record says so.
+or a lettered part of one. Each section delivers an independently usable
+result. Once the result is complete, the workflow runs `just test-push`
+and the command on the `Acceptance:` line at the push boundary. Each task
+record specifies when to push its tags.
 
 | Milestone | What a person can do or verify | Mathematics used as evidence | Budget |
 | --- | --- | --- | --- |
-| v1.1 Ground: role workspaces, measured budgets, guarded recipes | One hosting account can still give each role its own checkout and push credential, measure every task and make a weakened check visible. | none | 42.5 h |
-| v1.2 First evaluation | A statement written before any kernel code is parsed, checked against the catalogue, sent to a real engine through the contract and reported as pass, false or refused. | `002.cardinality` on `Fin(n)` | 45.5 h |
+| v1.1 Contributors can verify changes in isolated workspaces | Each role can test its own changes, see which commits the checks covered and track work against its budget under a single hosting account. | Sage cardinality on a three-element set | 46.5 h |
+| v1.2 First evaluation | A statement written before any kernel code is parsed, checked against the catalogue, sent to a real engine through the contract and reported as pass, false or refused. | `002.cardinality` on `Fin(n)` | 47 h |
 | v1.3 Formal witness interface, generated contract, one toolchain | The formal repository publishes finite sets, maps, sums, products and pointed sets as a typed public interface, and the contract generates the wire signatures from it, on one Lean toolchain in all repositories. | finite sets, maps, sums, products and pointed sets, formal side | 43.5 h |
-| v1.4 Finite sets and maps through the contract | Arrows are values: a map built by one leaf call is composed, applied and compared by later calls, and the kernel uses parameterized constructions of the catalogue without a line specific to any of them. | `001.map`, `001.compose`, `001.identity`, `001.product`, `001.coproduct`, `001.equal-maps` | 48 h |
+| v1.4 Finite sets and maps through the contract | Arrows are values: a map built by one leaf call is composed, applied and compared by later calls, and the kernel uses parameterized constructions of the catalogue without a line specific to any of them. | `001.map`, `001.compose`, `001.identity`, `001.product`, `001.coproduct`, `001.equal-maps` | 43 h |
 | v1.5 Chosen structure: pointed sets, functors, route selection | A category whose objects carry chosen data (a point) is declared only in the formal repository; the kernel applies its functors to objects and arrows, evaluates derived definitions and follows structural functors to the first implementation. | `062.point` and the pointed-set constructions | 47 h |
 | v1.6 Ranked sets and integer positions | Compute a position from an element and recover the element from that position. | Integer ranks and missing positions | 37 h |
 | v1.7 Enumerated sets and the product traversal in the language | An enumeration is chosen data: a countable set without one has no n-th element, and the traversal of a finite power is computed by one operation of the sets backend. | `046.enumeration`, `046.nth`, `046.product-traversal`, and `045.countable` against 046 | 31.5 h |
@@ -149,7 +150,7 @@ the record says so.
 | v1.27 Category of injections and preservation laws | Sets and injective maps form the full intended category; its functors and their limit and filtered-colimit preservation laws are proved. | Composition of injections and preservation of limits | 27 h |
 | v1.28 Subsets, partial inverses and injection counts | The category has natural fixed-size subset operations, partial and total inverses, and proved finite injection-count formulas. | Fixed-size subsets and inverses of injections | 32 h |
 
-Version 1 spans 559 tasks across 28 numbered milestones. Estimated effort is 949.5 hours. As in the checker, completed corrections retain their actual work and evidence outside the planned hours. Identifiers remain stable when a prerequisite is added, so follow the dependencies below for the order of work.
+Version 1 spans 562 tasks across 28 numbered milestones. Estimated effort is 950 hours. As in the checker, completed corrections retain their actual work and evidence outside the planned hours. Identifiers remain stable when a prerequisite is added, so follow the dependencies below for the order of work.
 
 ### How a task depends on another repository
 
@@ -170,16 +171,18 @@ The commands under **Inspection** are run in the integration workspace of the
 named repository, cas-dsl where none is named. `<…>` marks values that depend
 on the run.
 
-### v1.1 Ground: role workspaces, measured budgets, guarded recipes
+### v1.1 Contributors can verify changes in isolated workspaces
 
-- **Claim.** One hosting account can still give each role its own checkout and push credential, measure every task and make a weakened check visible.
+- **Claim.** Each role can test its own changes, see which commits the checks covered and track work against its budget under a single hosting account. A change to the shared checks that weakens protection is detectable.
 - **Reason for its place.** Every later claim about isolation, budgets and test protection is measured with these tools, and the largest risk outside mathematics, that one account cannot separate roles, is tested first.
-- **Deliverable.** A command that creates the workspace of a role, a budget recorder, the check of changed paths per role, guarded shared Lean recipes with a measured commit-tier limit, and tag and branch rules on cas-dsl.
-- **Budget.** 42.5 hours across 30 tasks.
-- **Tasks.** ai 050 v1.1a T008, T010, T003, T011, T012, T013, T014, T015, T009, T007; ai 050 v1.1b T004, T005, T006; ai-review-ci 005 v1.1a T003, T011, T013, T010, T009; lean-cas-dsl-leaves 089 v1.1 T032, T037, T038, T039, T033, T034, T040, T035, T041, T036, T010, T009.
+- **Deliverable.** A command that creates the workspace of a role, a budget recorder, the check of changed paths per role, guarded shared Lean recipes with a measured commit-tier limit, and tag and branch rules on cas-dsl. A contract author can build on the pinned Lean toolchain and detect a damaged scenario or stale export before sharing a change. A backend author can verify the exact change about to ship. The [released Sage backend](https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/main/docs/releases/v1.2.md) from 089 T009 already supplies the case for 000 T001.
+- **Budget.** 46.5 hours across 29 tasks.
+- **Tasks.** ai 050 v1.1a T008, T010, T003, T011, T012, T013, T014, T015, T016, T009, T007; ai 050 v1.1b T004, T005, T006; ai-review-ci 005 v1.1a T003, T011, T013, T010, T009; lean-cas-dsl-leaf-contracts 002 v1.1 T020, T022, T034, T037, T038, T035, T011, T023; lean-cas-dsl-leaves 000 v1.1 T001, T002.
 - **Inspection.**
 
 ```text
+lean-cas-dsl-leaf-contracts$ just test-push && just test-ci
+lean-cas-dsl-leaves$ just test-file backends/sage_backend.py tests/test_feedback_hooks.py::test_index_is_the_test_input
 ai$ python3 spec-kit/workflows/roles.py materialise --role core --task T197 --root /tmp/ws
 ai$ ls /tmp/ws/core/cas-dsl          # contains no tests/ directory
 ai$ python3 spec-kit/workflows/protect.py check
@@ -194,9 +197,9 @@ protect-suite-and-core-tags
 
 - **Claim.** A statement written before any kernel code is parsed, checked against the catalogue, sent to a real engine through the contract and reported as pass, false or refused.
 - **Reason for its place.** Nothing can be shown until one statement passes through all repositories; this is the least such run, and it fixes the output lines that every later milestone uses.
-- **Deliverable.** `just run FILE` evaluates a surface file against a published leaf.
-- **Budget.** 45.5 hours across 24 tasks.
-- **Tasks.** ai-review-ci 005 v1.2a T004, T005; cas-dsl 001 v1.2a T194, T195, T301, T196, T300, T556, T197, T198, T199, T200, T201, T557, T558, T302; lean-cas-dsl-leaf-contracts 002 v1.2 T020, T022, T034, T037, T038, T035, T011, T023.
+- **Deliverable.** `just run FILE` evaluates a surface file against a published leaf. Run the same cardinality requests against the Sage source and the installed package. Compare the 13 answers and refusals at both installations with the [public results](https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/main/docs/releases/v1.2.md).
+- **Budget.** 47 hours across 30 tasks.
+- **Tasks.** ai-review-ci 005 v1.2a T004, T005; cas-dsl 001 v1.2a T194, T195, T301, T196, T300, T556, T197, T198, T199, T200, T201, T557, T558, T302; lean-cas-dsl-leaves 089 v1.2 T032, T037, T038, T039, T033, T034, T040, T035, T041, T036, T010, T009, T043, T044.
 - **Inspection.**
 
 ```text
@@ -231,8 +234,8 @@ $ cat lean-toolchain          # the same line in lean-categories and lean-cas-ds
 - **Claim.** Arrows are values: a map built by one leaf call is composed, applied and compared by later calls, and the kernel uses parameterized constructions of the catalogue without a line specific to any of them.
 - **Reason for its place.** Transport acts on arrows, so the kernel must hold arrows before a functor can be applied. From here on the test, core and leaf roles work in separate workspaces and acceptance runs from a suite tag.
 - **Deliverable.** Statements about maps, sums and products run against a Sage leaf, and `just accept` runs the tagged suite.
-- **Budget.** 48 hours across 17 tasks.
-- **Tasks.** cas-dsl 001 v1.4b T202, T303, T334, T207, T304, T203, T204, T205, T206, T160, T208; lean-cas-dsl-leaves 000 v1.4 T001, T002; lean-cas-dsl-leaves 089 v1.4a T013, T001, T002, T003.
+- **Budget.** 43 hours across 15 tasks.
+- **Tasks.** cas-dsl 001 v1.4b T202, T303, T334, T207, T304, T203, T204, T205, T206, T160, T208; lean-cas-dsl-leaves 089 v1.4a T013, T001, T002, T003.
 - **Inspection.**
 
 ```text
@@ -661,7 +664,7 @@ the participating features, ordered tasks and catalogue items. Use
    milestone when it has an independent use. Never add tasks for size.
 3. Work back to the units in each repository. Each unit has at most four
    hours and one commit. Sum the planned hours across all contributors to
-   the same milestone. Above 48 hours, identify a smaller result a reader
+   the same milestone. At 48 hours or more, identify a smaller result a reader
    can actually use and state what remains. Give each unit its paths,
    prerequisites, acceptance checks and expected evidence. Preserve completed
    work, task identities, token limits, examples and recorded evidence.

@@ -19,6 +19,7 @@ import argparse
 import collections
 import fnmatch
 import json
+import math
 import re
 import subprocess
 import sys
@@ -269,9 +270,9 @@ def parse_document(text: str, repo: str, feature: str) -> Document:
                 document.errors.append(f"milestone {name} does not declare {', '.join(missing)}")
             if not entry["units"]:
                 document.errors.append(f"milestone {name} has no unit")
-            hours = sum(unit_budget.get(member, 0) for member in entry["units"])
-            if hours > MILESTONE_HOURS:
-                document.errors.append(f"milestone {name} plans {hours:g}h, more than {MILESTONE_HOURS}h")
+            hours = math.fsum(unit_budget.get(member, 0) for member in entry["units"])
+            if hours >= MILESTONE_HOURS:
+                document.errors.append(f"milestone {name} plans {hours:g}h, expected less than {MILESTONE_HOURS}h")
     for task in document.tasks:
         size = len(unit_tasks.get(task.unit, [1]))
         task.budget = unit_budget.get(task.unit, 0) / size
@@ -672,15 +673,16 @@ def check(repos: dict[str, Path], catalogue: Path | None, outputs: dict[tuple[st
     if cycle := find_cycle(stages):
         findings.append("milestone cycle: " + " -> ".join(f"{r} {f[:3]} {m}" for r, f, m in cycle))
 
-    program_hours: collections.Counter = collections.Counter()
+    program_hours = collections.defaultdict(list)
     for task in tasks.values():
         if not in_plan(task):
             continue
         if number := MILESTONE_NUMBER.fullmatch(task.milestone):
-            program_hours[int(number[1]), int(number[2])] += task.planned
-    for (version, number), hours in sorted(program_hours.items()):
-        if hours > MILESTONE_HOURS + 1e-6:
-            findings.append(f"milestone v{version}.{number} plans {hours:g}h over all repositories, more than {MILESTONE_HOURS}h")
+            program_hours[int(number[1]), int(number[2])].append(task.planned)
+    for (version, number), contributions in sorted(program_hours.items()):
+        hours = math.fsum(contributions)
+        if hours >= MILESTONE_HOURS:
+            findings.append(f"milestone v{version}.{number} plans {hours:g}h over all repositories, expected less than {MILESTONE_HOURS}h")
 
     sections = {(repo, feature[:3], name) for repo, feature, name in stages}
     for task in tasks.values():
