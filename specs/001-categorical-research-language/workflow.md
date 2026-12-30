@@ -856,7 +856,7 @@ The order is the order of the task document. *After* lists the prerequisites in 
 | T340 | Write the statements about positions of polynomials | test | 4 h | T336 | lean-categories#276 T016, lean-cas-dsl-leaf-contracts#17 T011 | FR-001, FR-005, FR-009 |
 | T546 | Prove the values for polynomials from the published definitions | test | 1 h | T340 | lean-categories#276 T016 | FR-001, FR-009 |
 | T545 | Pin the polynomial module, its contract and its leaf | integration | 0.5 h | T546 | lean-categories#276 T016, lean-cas-dsl-leaf-contracts#17 T011, lean-cas-dsl-leaves#15 T012 | FR-009 |
-| T559 | Compare the kernel in the working tree with a tag | integration | 1 h | — | — | FR-006, FR-015 |
+| ~~T559~~ | Compare the kernel in the working tree with a tag | integration | 1 h | — | — | FR-006, FR-015 |
 | T341 | Close the milestone and compare the kernel with v1.13 | integration | 1 h | T545, T546, T559 | — | FR-006, FR-009, FR-015 |
 
 ### v1.15b: Sessions and the first core baseline

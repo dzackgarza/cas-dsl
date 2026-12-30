@@ -1202,7 +1202,7 @@ Agent: weaker
 Paths: scripts/check_frozen.py
 Budget: 1h
 Agent: open-high
-- [ ] T559 id = "T559"
+- [x] T559 id = "T559"
     order = 88
     prerequisites = []
     requirements = ["FR-006", "FR-015"]
