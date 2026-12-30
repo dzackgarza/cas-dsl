@@ -316,6 +316,18 @@ def test_exemptions_need_a_reason_and_a_use(tmp_path):
         "test-exemptions.tsv: lean-cas-dsl-leaves 094 T9 needs no exemption of the rule `test`"]
 
 
+def test_an_exemption_of_an_absent_repository_is_not_judged(plan, tmp_path):
+    table = tmp_path / "cas-dsl" / check_plan.EXEMPTIONS
+    table.parent.mkdir(parents=True)
+    rows = ["lean-cas-dsl-leaves 094 T9", "cas-dsl 002 T9"]
+    table.write_text("task\trule\treason\n" + "".join(f"{row}\ttest\ta reason\n" for row in rows), encoding="utf-8")
+    text = document("cas-dsl", 2, milestone("v2.1", unit(0, "T004", [], LINKS)))
+    needless = [f"test-exemptions.tsv: {row} needs no exemption of the rule `test`" for row in rows]
+    assert [line for line in plan(text) if "exemption" in line] == needless[1:]
+    leaves = document("lean-cas-dsl-leaves", 94, milestone("v2.1", unit(0, "T20001", [])))
+    assert [line for line in plan(text, leaves=leaves) if "exemption" in line] == needless
+
+
 @pytest.mark.parametrize("role, found", [("leaf", True), ("integration", False)])
 def test_only_the_integration_role_changes_a_pin(plan, role, found):
     lines = plan(SEALED, leaves=leaf_document(["dzackgarza/cas-dsl#2:T004"], role, "contract.pin"))

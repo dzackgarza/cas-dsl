@@ -708,6 +708,9 @@ def check(repos: dict[str, Path], catalogue: Path | None, outputs: dict[tuple[st
                 findings.append(f"cas-dsl {identifier}: occurs {counts[identifier]} times, not once")
 
     exemptions = read_exemptions(repos["cas-dsl"] / EXEMPTIONS if "cas-dsl" in repos else Path("none"))
+    # The use of an exemption can be judged only when the repository of its task was given.
+    exemptions = {rule: {task: reason for task, reason in rows.items() if task.split()[0] in repos}
+                  for rule, rows in exemptions.items()}
     findings += order_findings(tasks, work, exemptions)
 
     def defined_in(repo: str, relative: str) -> set[str]:

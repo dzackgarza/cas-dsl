@@ -159,7 +159,7 @@ Paths: scripts/check_plan.py, scripts/test_check_plan.py
 Budget: 0.5h
 Token budget: 1734
 Agent: open-standard
-- [ ] T557 id = "T557"
+- [x] T557 id = "T557"
     order = 11
     prerequisites = []
     requirements = ["FR-011"]
