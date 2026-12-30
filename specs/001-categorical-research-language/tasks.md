@@ -831,7 +831,7 @@ Paths: scripts/audit_owner.py
 Budget: 1h
 Token budget: 4522
 Agent: open-high
-- [ ] T561 id = "T561"
+- [x] T561 id = "T561"
     order = 61
     prerequisites = []
     requirements = ["FR-006", "FR-010"]

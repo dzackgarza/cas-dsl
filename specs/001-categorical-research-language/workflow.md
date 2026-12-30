@@ -809,7 +809,7 @@ The order is the order of the task document. *After* lists the prerequisites in 
 | T507 | Check hypotheses and equality of objects, and apply maps with parameters to elements | core | 3 h | T504 | — | FR-003, FR-005, FR-006, FR-015 |
 | T263 | Evaluate selected isomorphisms and functors with parameters | core | 4 h | T507 | — | FR-003, FR-005, FR-006, FR-015 |
 | T505 | Build an object from another object and from data with laws | core | 3 h | T263 | — | FR-003, FR-005, FR-006, FR-015 |
-| T561 | Audit which backend answers the operations of one category | integration | 1 h | — | — | FR-006, FR-010 |
+| ~~T561~~ | Audit which backend answers the operations of one category | integration | 1 h | — | — | FR-006, FR-010 |
 | T264 | Audit who answers questions about positions | integration | 1.5 h | T505, T561 | — | FR-006, FR-010 |
 | T265 | Close the milestone with its rows, the README and its tag | integration | 2 h | T264 | — | FR-005, FR-009, SC-007 |
 
